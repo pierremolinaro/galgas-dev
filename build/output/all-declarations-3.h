@@ -9,7 +9,7 @@
 #include "all-declarations-2.h"
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'semanticComponentGenerationTemplate'
+// Filewrapper semanticComponentGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -740,7 +740,7 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'semanticFileGenerationTemplate'
+// Filewrapper semanticFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -4235,7 +4235,7 @@ class cPtr_extensionMethodForGeneration : public cPtr_semanticDeclarationWithHea
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'grammarRulesInTexDocumentTemplate'
+// Filewrapper grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
 
 

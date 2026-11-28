@@ -567,7 +567,7 @@ class GGS_programRuleAST final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_programRuleAST ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'typeDumpGenerationTemplate'
+// Filewrapper typeDumpGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -3007,7 +3007,7 @@ class GGS__5B_BuildFile_5D_ final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_BuildFile_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'xcodeProjectGenerationFilewrapper'
+// Filewrapper xcodeProjectGenerationFilewrapper
 //--------------------------------------------------------------------------------------------------
 
 

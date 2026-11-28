@@ -638,7 +638,7 @@ const GALGAS_TypeDescriptor * GGS_templateLexiqueComponentAST::staticTypeDescrip
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'templateLexiqueGenerationTemplates'
+//   Filewrapper templateLexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -2755,7 +2755,7 @@ const GALGAS_TypeDescriptor * GGS__5B_ruleLabelImplementationAST_5D_::staticType
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'syntaxFileGenerationTemplate'
+//   Filewrapper syntaxFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory

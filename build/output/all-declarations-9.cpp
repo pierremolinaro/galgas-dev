@@ -68,9 +68,7 @@ GGS_string callExtensionGetter_generateSwiftCocoaCode (const cPtr_abstractLexica
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//     L E X I Q U E
-//
+//   Lexique
 //--------------------------------------------------------------------------------------------------
 
 #include "utf32.h"
@@ -1780,7 +1778,7 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7E_
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'attributeKeyWordList'      
+//             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 28 ;
@@ -1821,7 +1819,7 @@ int32_t Lexique_galgasScanner_34_::search_into_attributeKeyWordList (const Strin
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'galgasDelimitorsList'      
+//             Key words table 'galgasDelimitorsList'
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t ktable_size_galgasScanner_34__galgasDelimitorsList = 49 ;
@@ -1883,7 +1881,7 @@ int32_t Lexique_galgasScanner_34_::search_into_galgasDelimitorsList (const Strin
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'galgasKeyWordList'      
+//             Key words table 'galgasKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t ktable_size_galgasScanner_34__galgasKeyWordList = 74 ;
@@ -2886,185 +2884,6 @@ String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenP
 //                           Template Replacements
 //--------------------------------------------------------------------------------------------------
 
-
-//--------------------------------------------------------------------------------------------------
-//            Terminal Symbols as end of script in template mark
-//--------------------------------------------------------------------------------------------------
-
-// static const bool galgasScanner_34__kEndOfScriptInTemplateArray [172] = {
-  // false /* identifier */,
-  // false /* double.xxx */,
-  // false /* literalInt */,
-  // false /* 'char' */,
-  // false /* $terminal$ */,
-  // false /* comment */,
-  // false /* commentMark */,
-  // false /* @type */,
-  // false /* ?selector: */,
-  // false /* ? */,
-  // false /* ?!selector: */,
-  // false /* ?! */,
-  // false /* !selector: */,
-  // false /* ! */,
-  // false /* !?selector: */,
-  // false /* !? */,
-  // false /* < */,
-  // false /* <= */,
-  // false /* << */,
-  // false /* <non_terminal> */,
-  // false /* "string" */,
-  // false /* abstract */,
-  // false /* after */,
-  // false /* as */,
-  // false /* before */,
-  // false /* between */,
-  // false /* block */,
-  // false /* optionset */,
-  // false /* case */,
-  // false /* class */,
-  // false /* default */,
-  // false /* do */,
-  // false /* drop */,
-  // false /* else */,
-  // false /* elsif */,
-  // false /* end */,
-  // false /* enum */,
-  // false /* error */,
-  // false /* extension */,
-  // false /* extern */,
-  // false /* false */,
-  // false /* fileprivate */,
-  // false /* filewrapper */,
-  // false /* final */,
-  // false /* for */,
-  // false /* fixit */,
-  // false /* func */,
-  // false /* grammar */,
-  // false /* graph */,
-  // false /* guard */,
-  // false /* gui */,
-  // false /* if */,
-  // false /* in */,
-  // false /* indexing */,
-  // false /* init */,
-  // false /* is */,
-  // false /* label */,
-  // false /* let */,
-  // false /* lexique */,
-  // false /* list */,
-  // false /* loop */,
-  // false /* map */,
-  // false /* mutating */,
-  // false /* nil */,
-  // false /* not */,
-  // false /* on */,
-  // false /* or */,
-  // false /* override */,
-  // false /* package */,
-  // false /* public */,
-  // false /* protected */,
-  // false /* private */,
-  // false /* proc */,
-  // false /* project */,
-  // false /* repeat */,
-  // false /* rewind */,
-  // false /* rule */,
-  // false /* select */,
-  // false /* self */,
-  // false /* send */,
-  // false /* sortedarray */,
-  // false /* spoil */,
-  // false /* super */,
-  // false /* struct */,
-  // false /* style */,
-  // false /* switch */,
-  // false /* syntax */,
-  // false /* tag */,
-  // false /* template */,
-  // false /* then */,
-  // false /* true */,
-  // false /* var */,
-  // false /* warning */,
-  // false /* while */,
-  // false /* with */,
-  // false /* #binaryFileExtension */,
-  // false /* #clonable */,
-  // false /* #comparable */,
-  // false /* #equatable */,
-  // false /* #errorMessage */,
-  // false /* #from */,
-  // false /* #generatedInSeparateFile */,
-  // false /* #initArgLabel */,
-  // false /* #insertAfter */,
-  // false /* #insertBefore */,
-  // false /* #insertOrReplaceSetter */,
-  // false /* #insertSetter */,
-  // false /* #nonAtomicSelection */,
-  // false /* #preserved */,
-  // false /* #replaceBy */,
-  // false /* #remove */,
-  // false /* #removeSetter */,
-  // false /* #replaceSetter */,
-  // false /* #searchMethod */,
-  // false /* #searchSubscript */,
-  // false /* #searchString */,
-  // false /* #template */,
-  // false /* #templateEndMark */,
-  // false /* #templateReplacement */,
-  // false /* #textFileExtension */,
-  // false /* #translatable */,
-  // false /* #unused */,
-  // false /* #usefull */,
-  // false /* * */,
-  // false /* , */,
-  // false /* + */,
-  // false /* &+ */,
-  // false /* &- */,
-  // false /* &* */,
-  // false /* &/ */,
-  // false /* > */,
-  // false /* ; */,
-  // false /* : */,
-  // false /* :> */,
-  // false /* - */,
-  // false /* ( */,
-  // false /* ) */,
-  // false /* -> */,
-  // false /* == */,
-  // false /* = */,
-  // false /* && */,
-  // false /* % */,
-  // false /* [ */,
-  // false /* ] */,
-  // false /* ++= */,
-  // false /* . */,
-  // false /* @( */,
-  // false /* ... */,
-  // false /* ..< */,
-  // false /* += */,
-  // false /* -= */,
-  // false /* *= */,
-  // false /* /= */,
-  // false /* &= */,
-  // false /* |= */,
-  // false /* ^= */,
-  // false /* / */,
-  // false /* != */,
-  // false /* >= */,
-  // false /* & */,
-  // false /* { */,
-  // false /* } */,
-  // false /* || */,
-  // false /* | */,
-  // false /* ^ */,
-  // false /* >> */,
-  // false /* ~ */,
-  // false /* === */,
-  // false /* !== */,
-  // false /* ?^ */,
-  // false /* !^ */,
-  // false /* -^ */
-// } ;
 
 //--------------------------------------------------------------------------------------------------
 //               INTERNAL PARSE LEXICAL TOKEN
@@ -16511,5 +16330,109 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateBlockInstructionAST_5
 
 const GALGAS_TypeDescriptor * GGS_templateBlockInstructionAST_5F_EX::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateBlockInstructionAST_5F_EX ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionGetColumnLocationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionGetColumnLocationAST::objectCompare (const GGS_templateInstructionGetColumnLocationAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionGetColumnLocationAST::GGS_templateInstructionGetColumnLocationAST (void) :
+GGS_templateInstructionAST_5F_EX () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionGetColumnLocationAST GGS_templateInstructionGetColumnLocationAST::
+init (Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionGetColumnLocationAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionGetColumnLocationAST (inCompiler COMMA_THERE)) ;
+  object->templateInstructionGetColumnLocationAST_init (inCompiler) ;
+  const GGS_templateInstructionGetColumnLocationAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionGetColumnLocationAST::
+templateInstructionGetColumnLocationAST_init (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionGetColumnLocationAST::GGS_templateInstructionGetColumnLocationAST (const cPtr_templateInstructionGetColumnLocationAST * inSourcePtr) :
+GGS_templateInstructionAST_5F_EX (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionGetColumnLocationAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionGetColumnLocationAST class
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionGetColumnLocationAST::cPtr_templateInstructionGetColumnLocationAST (Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionAST_5F_EX (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionGetColumnLocationAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionGetColumnLocationAST ;
+}
+
+void cPtr_templateInstructionGetColumnLocationAST::description (String & ioString,
+                                                                const int32_t /* inIndentation */) const {
+  ioString.appendCString ("[@templateInstructionGetColumnLocationAST]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionGetColumnLocationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionGetColumnLocationAST (inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionGetColumnLocationAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionAST_5F_EX::printNonNullClassInstanceProperties () ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionGetColumnLocationAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionGetColumnLocationAST ("templateInstructionGetColumnLocationAST",
+                                                                                            & kTypeDescriptor_GALGAS_templateInstructionAST_5F_EX) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionGetColumnLocationAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionGetColumnLocationAST ;
 }
 

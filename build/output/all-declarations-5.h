@@ -636,7 +636,7 @@ class GGS__5B_galgasGUIComponentAST_5D_ final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgasGUIComponentAST_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'guiGenerationTemplates'
+// Filewrapper guiGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 
@@ -5114,7 +5114,7 @@ class cPtr_buildOptionTypeForGeneration : public cPtr_semanticTypeForGeneration 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'buildOptionGenerationTemplate'
+// Filewrapper buildOptionGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -5513,7 +5513,7 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'buildOptionStringGenerationTemplate'
+// Filewrapper buildOptionStringGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -6265,7 +6265,7 @@ class GGS_propertyInCollectionAST final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionAST ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'predefinedTypeGenerationTemplate'
+// Filewrapper predefinedTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -8100,7 +8100,7 @@ class GGS_syntaxRuleAST final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'programFileGenerationTemplate'
+// Filewrapper programFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -9534,7 +9534,7 @@ class cPtr_arrayTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'arrayTypeGenerationTemplate'
+// Filewrapper arrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 

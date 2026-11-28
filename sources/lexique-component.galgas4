@@ -642,7 +642,8 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 filewrapper @lexiqueGenerationTemplates : "+generation-templates/lexique_generation" {
-  template headerZone2 : "lexique_header_template_zone_2.h.galgasTemplate" (
+  
+  #template headerZone2 : "lexique_header_template_zone_2.h.galgasTemplate" (
     ?@string LEXIQUE_IDENTIFIER,
     ?[@lexicalListDeclarationAST] DELIMITOR_LIST_LIST,
     ?@lexiqueAnalysisContext LEXIQUE_ANALYSIS_CONTEXT,
@@ -651,7 +652,7 @@ filewrapper @lexiqueGenerationTemplates : "+generation-templates/lexique_generat
     ?@stringset STRINGS_IN_EXPLICIT_RULES
   )
 
-  template implementationZone2Galgas3 : "lexique_implementation-galgas3.cpp.galgasTemplate" (
+  #template implementationZone2Galgas3 : "lexique_implementation-galgas3.cpp.galgasTemplate" (
     ?@string LEXIQUE_IDENTIFIER,
     ?@bool USE_LOOP_LOCAL_VARIABLE,
     ?@lexicalAttributeMap LEXICAL_ATTRIBUTE_MAP,

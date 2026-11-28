@@ -1,6 +1,6 @@
 #include "all-declarations-3.h"
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'semanticComponentGenerationTemplate'
+//   Filewrapper semanticComponentGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -1613,7 +1613,7 @@ const GALGAS_TypeDescriptor * GGS_semanticTypeForGeneration::staticTypeDescripto
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'semanticFileGenerationTemplate'
+//   Filewrapper semanticFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -7018,7 +7018,7 @@ const GALGAS_TypeDescriptor * GGS_extensionMethodForGeneration::staticTypeDescri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'grammarRulesInTexDocumentTemplate'
+//   Filewrapper grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory

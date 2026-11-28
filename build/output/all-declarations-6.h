@@ -123,7 +123,7 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'dictionaryGenerationTemplate'
+// Filewrapper dictionaryGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -517,7 +517,7 @@ class cPtr_structTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'structureGenerationTemplate'
+// Filewrapper structureGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -2323,7 +2323,7 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'enumGenerationTemplate'
+// Filewrapper enumGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -2620,7 +2620,7 @@ class cPtr_optionSetTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'structGenerationTemplate'
+// Filewrapper structGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -3185,7 +3185,7 @@ class cPtr_graphDeclarationForGeneration : public cPtr_semanticTypeForGeneration
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'graphGenerationTemplate'
+// Filewrapper graphGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -3479,7 +3479,7 @@ class cPtr_optionalTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'optionalTypeGenerationTemplate'
+// Filewrapper optionalTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -5450,7 +5450,7 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'mapGenerationTemplate'
+// Filewrapper mapGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 

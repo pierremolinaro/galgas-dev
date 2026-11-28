@@ -41,7 +41,7 @@ class GGS_string callExtensionGetter_generateSwiftCocoaDefaultSendCode (const cl
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//LEXIQUE galgasScanner_34_
+//   LEXIQUE  galgasScanner_34_
 //--------------------------------------------------------------------------------------------------
 //  EXTERN ROUTINES
 //--------------------------------------------------------------------------------------------------
@@ -301,56 +301,56 @@ class Lexique_galgasScanner_34_ : public Lexique {
 
 
 //--- indexing keys
-public: static const uint32_t kIndexing_classDefinition = 0 ;
-public: static const uint32_t kIndexing_enumDefinition = 1 ;
-public: static const uint32_t kIndexing_structDefinition = 2 ;
-public: static const uint32_t kIndexing_mapDefinition = 3 ;
-public: static const uint32_t kIndexing_dictionaryDefinition = 4 ;
-public: static const uint32_t kIndexing_externTypeDefinition = 5 ;
-public: static const uint32_t kIndexing_filewrapperDefinition = 6 ;
-public: static const uint32_t kIndexing_filewrapperReference = 7 ;
-public: static const uint32_t kIndexing_graphDefinition = 8 ;
-public: static const uint32_t kIndexing_classReferencedAsSuperClass = 9 ;
-public: static const uint32_t kIndexing_typeReferenceInConstructor = 10 ;
-public: static const uint32_t kIndexing_typeReferenceInTypeMethod = 11 ;
-public: static const uint32_t kIndexing_routineDefinition = 12 ;
-public: static const uint32_t kIndexing_routineCall = 13 ;
-public: static const uint32_t kIndexing_functionDefinition = 14 ;
-public: static const uint32_t kIndexing_functionCall = 15 ;
-public: static const uint32_t kIndexing_terminalDeclaration = 16 ;
-public: static const uint32_t kIndexing_terminalReference = 17 ;
-public: static const uint32_t kIndexing_ruleDefinition = 18 ;
-public: static const uint32_t kIndexing_ruleReference = 19 ;
-public: static const uint32_t kIndexing_abstractExtensionSetterDefinition = 20 ;
-public: static const uint32_t kIndexing_typeReferenceAbstractExtensionSetter = 21 ;
-public: static const uint32_t kIndexing_overrideabstractExtensionSetterDefinition = 22 ;
-public: static const uint32_t kIndexing_extensionSetterDefinition = 23 ;
-public: static const uint32_t kIndexing_typeReferenceExtensionSetter = 24 ;
-public: static const uint32_t kIndexing_overrideExtensionSetterDefinition = 25 ;
-public: static const uint32_t kIndexing_typeReferenceOverrideExtensionSetterDefinition = 26 ;
-public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionSetter = 27 ;
-public: static const uint32_t kIndexing_abstractExtensionMethodDefinition = 28 ;
-public: static const uint32_t kIndexing_typeReferenceAbstractExtensionMethod = 29 ;
-public: static const uint32_t kIndexing_overrideAbstractExtensionMethodDefinition = 30 ;
-public: static const uint32_t kIndexing_extensionMethodDefinition = 31 ;
-public: static const uint32_t kIndexing_typeReferenceExtensionMethod = 32 ;
-public: static const uint32_t kIndexing_overrideExtensionMethodDefinition = 33 ;
-public: static const uint32_t kIndexing_typeReferenceOverrideExtensionMethodDefinition = 34 ;
-public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionMethod = 35 ;
-public: static const uint32_t kIndexing_abstractExtensionGetterDefinition = 36 ;
-public: static const uint32_t kIndexing_typeReferenceAbstractExtensionGetter = 37 ;
-public: static const uint32_t kIndexing_overrideAbstractExtensionGetterDefinition = 38 ;
-public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionGetter = 39 ;
-public: static const uint32_t kIndexing_extensionGetterDefinition = 40 ;
-public: static const uint32_t kIndexing_typeReferenceExtensionGetter = 41 ;
-public: static const uint32_t kIndexing_overrideExtensionGetterDefinition = 42 ;
-public: static const uint32_t kIndexing_typeReferenceOverrideExtensionGetter = 43 ;
-public: static const uint32_t kIndexing_optionComponentDefinition = 44 ;
-public: static const uint32_t kIndexing_optionComponentReference = 45 ;
-public: static const uint32_t kIndexing_grammarComponentDefinition = 46 ;
-public: static const uint32_t kIndexing_grammarComponentReference = 47 ;
-public: static const uint32_t kIndexing_indexingNameDefinition = 48 ;
-public: static const uint32_t kIndexing_indexingNameReference = 49 ;
+  public: static const uint32_t kIndexing_classDefinition = 0 ;
+  public: static const uint32_t kIndexing_enumDefinition = 1 ;
+  public: static const uint32_t kIndexing_structDefinition = 2 ;
+  public: static const uint32_t kIndexing_mapDefinition = 3 ;
+  public: static const uint32_t kIndexing_dictionaryDefinition = 4 ;
+  public: static const uint32_t kIndexing_externTypeDefinition = 5 ;
+  public: static const uint32_t kIndexing_filewrapperDefinition = 6 ;
+  public: static const uint32_t kIndexing_filewrapperReference = 7 ;
+  public: static const uint32_t kIndexing_graphDefinition = 8 ;
+  public: static const uint32_t kIndexing_classReferencedAsSuperClass = 9 ;
+  public: static const uint32_t kIndexing_typeReferenceInConstructor = 10 ;
+  public: static const uint32_t kIndexing_typeReferenceInTypeMethod = 11 ;
+  public: static const uint32_t kIndexing_routineDefinition = 12 ;
+  public: static const uint32_t kIndexing_routineCall = 13 ;
+  public: static const uint32_t kIndexing_functionDefinition = 14 ;
+  public: static const uint32_t kIndexing_functionCall = 15 ;
+  public: static const uint32_t kIndexing_terminalDeclaration = 16 ;
+  public: static const uint32_t kIndexing_terminalReference = 17 ;
+  public: static const uint32_t kIndexing_ruleDefinition = 18 ;
+  public: static const uint32_t kIndexing_ruleReference = 19 ;
+  public: static const uint32_t kIndexing_abstractExtensionSetterDefinition = 20 ;
+  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionSetter = 21 ;
+  public: static const uint32_t kIndexing_overrideabstractExtensionSetterDefinition = 22 ;
+  public: static const uint32_t kIndexing_extensionSetterDefinition = 23 ;
+  public: static const uint32_t kIndexing_typeReferenceExtensionSetter = 24 ;
+  public: static const uint32_t kIndexing_overrideExtensionSetterDefinition = 25 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionSetterDefinition = 26 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionSetter = 27 ;
+  public: static const uint32_t kIndexing_abstractExtensionMethodDefinition = 28 ;
+  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionMethod = 29 ;
+  public: static const uint32_t kIndexing_overrideAbstractExtensionMethodDefinition = 30 ;
+  public: static const uint32_t kIndexing_extensionMethodDefinition = 31 ;
+  public: static const uint32_t kIndexing_typeReferenceExtensionMethod = 32 ;
+  public: static const uint32_t kIndexing_overrideExtensionMethodDefinition = 33 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionMethodDefinition = 34 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionMethod = 35 ;
+  public: static const uint32_t kIndexing_abstractExtensionGetterDefinition = 36 ;
+  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionGetter = 37 ;
+  public: static const uint32_t kIndexing_overrideAbstractExtensionGetterDefinition = 38 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionGetter = 39 ;
+  public: static const uint32_t kIndexing_extensionGetterDefinition = 40 ;
+  public: static const uint32_t kIndexing_typeReferenceExtensionGetter = 41 ;
+  public: static const uint32_t kIndexing_overrideExtensionGetterDefinition = 42 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionGetter = 43 ;
+  public: static const uint32_t kIndexing_optionComponentDefinition = 44 ;
+  public: static const uint32_t kIndexing_optionComponentReference = 45 ;
+  public: static const uint32_t kIndexing_grammarComponentDefinition = 46 ;
+  public: static const uint32_t kIndexing_grammarComponentReference = 47 ;
+  public: static const uint32_t kIndexing_indexingNameDefinition = 48 ;
+  public: static const uint32_t kIndexing_indexingNameReference = 49 ;
 
 //--- Parse lexical token
   protected: void internalParseLexicalToken (cTokenFor_galgasScanner_34_ & token) ;
@@ -7651,6 +7651,91 @@ class cPtr_templateBlockInstructionAST_5F_EX : public cPtr_templateInstructionAS
                                                   const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_mBlockInstructionList,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateInstructionGetColumnLocationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateInstructionGetColumnLocationAST : public GGS_templateInstructionAST_5F_EX {
+//--------------------------------- Default constructor
+  public: GGS_templateInstructionGetColumnLocationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateInstructionGetColumnLocationAST (const class cPtr_templateInstructionGetColumnLocationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateInstructionGetColumnLocationAST init (Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateInstructionGetColumnLocationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionGetColumnLocationAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateInstructionGetColumnLocationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateInstructionGetColumnLocationAST : public cPtr_templateInstructionAST_5F_EX {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateInstructionGetColumnLocationAST_init (Compiler * inCompiler) ;
+
+
+//--- Extension proc templateInstructionAnalysis
+  public: virtual void method_templateInstructionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS__5B_templateInstructionForGeneration_5D_ & arg_ioInstructionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+
+
+
+//--- Constructor
+  public: cPtr_templateInstructionGetColumnLocationAST (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;

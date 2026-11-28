@@ -194,7 +194,7 @@ class cPtr_templateLexiqueComponentAST : public cPtr_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'templateLexiqueGenerationTemplates'
+// Filewrapper templateLexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 
@@ -869,7 +869,7 @@ class GGS_ruleLabelImplementationAST final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'syntaxFileGenerationTemplate'
+// Filewrapper syntaxFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 

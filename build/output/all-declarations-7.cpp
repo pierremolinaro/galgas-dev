@@ -2862,7 +2862,7 @@ const GALGAS_TypeDescriptor * GGS_filewrapperTypeForGeneration::staticTypeDescri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'filewrapperGenerationTemplate'
+//   Filewrapper filewrapperGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -2892,95 +2892,6 @@ const DirectoryWrapper gWrapperDirectory_0_filewrapperGenerationTemplate (
 
 GGS_filewrapper GGS_filewrapperGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_filewrapperGenerationTemplate) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @filewrapperGenerationTemplate, template filewrapperDeclaration
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration (const GGS__5B_string_5D_ & in_FILE_5F_INDEX_5F_STRING_5F_LIST,
-                                                                                 const GGS__5B_string_5D_ & in_DIRECTORY_5F_INDEX_5F_STRING_5F_LIST,
-                                                                                 const GGS__5B_string_5D_ & in_TEXT_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST,
-                                                                                 const GGS__5B_string_5D_ & in_BINARY_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST,
-                                                                                 const GGS_string & in_FILEWRAPPER_5F_NAME,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//") ;
-  result.appendString (GGS_string ("§Filewrapper§ '").add_operation (in_FILEWRAPPER_5F_NAME, inCompiler COMMA_SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 2)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 2)).stringValue ()) ;
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  GGS_u_33__32_ index_303_idx (0) ;
-  if (in_TEXT_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST.isValid ()) {
-    UpEnumerator__5B_string_5D_ enumerator_303 (in_TEXT_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST) ;
-    while (enumerator_303.hasCurrentObject ()) {
-      result.appendString ("extern const char * gWrapperFileContent_") ;
-      result.appendString (enumerator_303.current_entry (HERE).stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 6)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_303.gotoNextObject () ;
-      index_303_idx.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  GGS_u_33__32_ index_573_idx (0) ;
-  if (in_BINARY_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST.isValid ()) {
-    UpEnumerator__5B_string_5D_ enumerator_573 (in_BINARY_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST) ;
-    while (enumerator_573.hasCurrentObject ()) {
-      result.appendString ("extern const uint8_t gWrapperFileContent_") ;
-      result.appendString (enumerator_573.current_entry (HERE).stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 12)).stringValue ()) ;
-      result.appendString (" [] ;\n") ;
-      enumerator_573.gotoNextObject () ;
-      index_573_idx.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  GGS_u_33__32_ index_837_idx (0) ;
-  if (in_FILE_5F_INDEX_5F_STRING_5F_LIST.isValid ()) {
-    UpEnumerator__5B_string_5D_ enumerator_837 (in_FILE_5F_INDEX_5F_STRING_5F_LIST) ;
-    while (enumerator_837.hasCurrentObject ()) {
-      result.appendString ("extern const RegularFileWrapper gWrapperFile_") ;
-      result.appendString (enumerator_837.current_entry (HERE).stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 18)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_837.gotoNextObject () ;
-      index_837_idx.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  GGS_u_33__32_ index_1103_ (0) ;
-  if (in_DIRECTORY_5F_INDEX_5F_STRING_5F_LIST.isValid ()) {
-    UpEnumerator__5B_string_5D_ enumerator_1103 (in_DIRECTORY_5F_INDEX_5F_STRING_5F_LIST) ;
-    while (enumerator_1103.hasCurrentObject ()) {
-      result.appendString ("extern const DirectoryWrapper gWrapperDirectory_") ;
-      result.appendString (enumerator_1103.current_entry (HERE).stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 24)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_1103.gotoNextObject () ;
-      index_1103_.increment () ;
-    }
-  }
-  result.appendString ("\n") ;
-  return GGS_string (result) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @filewrapperGenerationTemplate, template filewrapperImplementation
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementation (const GGS_string & in_FILEWRAPPER_5F_NAME,
-                                                                                    const GGS_string & in_FILEWRAPPER_5F_IMPLEMENTATION,
-                                                                                    Compiler * /* inCompiler */
-                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//Filewrapper '") ;
-  result.appendString (in_FILEWRAPPER_5F_NAME.stringValue ()) ;
-  result.appendString ("'\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  result.appendString (in_FILEWRAPPER_5F_IMPLEMENTATION.stringValue ()) ;
-  result.appendString ("\n") ;
-  return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @filewrapperGenerationTemplate, template filewrapperTypeHeader1
@@ -3089,6 +3000,79 @@ GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTemplateImpl
     result.incIndentation (- int32_t (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).uintValue ())) ;
   }
   result.appendString ("  return GGS_string (result) ;\n}\n") ;
+  return GGS_string (result) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperDeclaration
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration (const GGS__5B_string_5D_ & in_FILE_5F_INDEX_5F_STRING_5F_LIST,
+                                                                                 const GGS__5B_string_5D_ & in_DIRECTORY_5F_INDEX_5F_STRING_5F_LIST,
+                                                                                 const GGS__5B_string_5D_ & in_TEXT_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST,
+                                                                                 const GGS__5B_string_5D_ & in_BINARY_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST,
+                                                                                 const GGS_string & in_FILEWRAPPER_5F_NAME,
+                                                                                 Compiler * /* inCompiler */
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  String result ;
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n// Filewrapper ") ;
+  result.appendString (in_FILEWRAPPER_5F_NAME.stringValue ()) ;
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_256 (in_TEXT_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST) ;
+  while (enumerator_256.hasCurrentObject ()) {
+  result.appendString ("extern const char * gWrapperFileContent_") ;
+  result.appendString (enumerator_256.current (HERE).stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 6)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_256.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_519 (in_BINARY_5F_CONTENT_5F_INDEX_5F_STRING_5F_LIST) ;
+  while (enumerator_519.hasCurrentObject ()) {
+  result.appendString ("extern const uint8_t gWrapperFileContent_") ;
+  result.appendString (enumerator_519.current (HERE).stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 11)).stringValue ()) ;
+  result.appendString (" [] ;\n") ;
+    enumerator_519.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_788 (in_FILE_5F_INDEX_5F_STRING_5F_LIST) ;
+  while (enumerator_788.hasCurrentObject ()) {
+  result.appendString ("extern const RegularFileWrapper gWrapperFile_") ;
+  result.appendString (enumerator_788.current (HERE).stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 16)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_788.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_1048 (in_DIRECTORY_5F_INDEX_5F_STRING_5F_LIST) ;
+  while (enumerator_1048.hasCurrentObject ()) {
+  result.appendString ("extern const DirectoryWrapper gWrapperDirectory_") ;
+  result.appendString (enumerator_1048.current (HERE).stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (in_FILEWRAPPER_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-contents-declaration.h.galgasTemplate", 21)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_1048.gotoNextObject () ;
+  }
+  result.appendString ("\n") ;
+  return GGS_string (result) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperImplementation
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementation (const GGS_string & in_FILEWRAPPER_5F_NAME,
+                                                                                    const GGS_string & in_FILEWRAPPER_5F_IMPLEMENTATION,
+                                                                                    Compiler * /* inCompiler */
+                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
+  String result ;
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   Filewrapper ") ;
+  result.appendString (in_FILEWRAPPER_5F_NAME.stringValue ()) ;
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  result.appendString (in_FILEWRAPPER_5F_IMPLEMENTATION.stringValue ()) ;
+  result.appendString ("\n") ;
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -4887,7 +4871,7 @@ const GALGAS_TypeDescriptor * GGS_sortedArrayTypeForGeneration::staticTypeDescri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'sortedArrayTypeGenerationTemplate'
+//   Filewrapper sortedArrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -5918,7 +5902,7 @@ const GALGAS_TypeDescriptor * GGS_classTypeForGeneration::staticTypeDescriptor (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'classGenerationTemplate'
+//   Filewrapper classGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -14052,7 +14036,7 @@ GGS_bool callExtensionGetter_compareInstructionSyntaxSignature (const cPtr_seman
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'projectCreationFileWrapper'
+//   Filewrapper projectCreationFileWrapper
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of 'helpers' directory

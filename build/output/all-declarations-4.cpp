@@ -910,7 +910,7 @@ const GALGAS_TypeDescriptor * GGS_programRuleAST::staticTypeDescriptor (void) co
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'typeDumpGenerationTemplate'
+//   Filewrapper typeDumpGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of 'makefile-arm64-linux-on-macosx' directory
@@ -8740,7 +8740,7 @@ const GALGAS_TypeDescriptor * GGS__5B_BuildFile_5D_::staticTypeDescriptor (void)
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'xcodeProjectGenerationFilewrapper'
+//   Filewrapper xcodeProjectGenerationFilewrapper
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of 'Base.lproj' directory

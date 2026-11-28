@@ -10102,7 +10102,7 @@ const GALGAS_TypeDescriptor * GGS_lexiqueComponentAST::staticTypeDescriptor (voi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'lexiqueGenerationTemplates'
+//   Filewrapper lexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -10132,853 +10132,6 @@ const DirectoryWrapper gWrapperDirectory_0_lexiqueGenerationTemplates (
 
 GGS_filewrapper GGS_lexiqueGenerationTemplates::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_lexiqueGenerationTemplates) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @lexiqueGenerationTemplates, template headerZone2
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (const GGS_string & in_LEXIQUE_5F_IDENTIFIER,
-                                                                      const GGS__5B_lexicalListDeclarationAST_5D_ & in_DELIMITOR_5F_LIST_5F_LIST,
-                                                                      const GGS_lexiqueAnalysisContext & in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT,
-                                                                      const GGS__5B_templateDelimitor_32_AST_5D_ & /* in_TEMPLATE_5F_DELIMITOR_5F_LIST */,
-                                                                      const GGS__5B_indexingAST_5D_ & in_INDEXING_5F_LIST,
-                                                                      const GGS_stringset & /* in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES */,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  uint32_t columnMarker = 0 ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//") ;
-  result.appendString (GGS_string ("LEXIQUE ").add_operation (in_LEXIQUE_5F_IDENTIFIER, inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 2)).stringValue ()) ;
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//  EXTERN ROUTINES\n//--------------------------------------------------------------------------------------------------\n") ;
-  GGS_u_33__32_ index_491_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalRoutineMessageMap ().isValid ()) {
-    UpEnumerator_lexicalRoutineMap enumerator_491 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalRoutineMessageMap ()) ;
-    while (enumerator_491.hasCurrentObject ()) {
-      const GalgasBool test_0 = enumerator_491.current_mIsExtern (HERE).boolEnum () ;
-      switch (test_0) {
-      case GalgasBool::boolTrue : {
-        result.appendString ("\nvoid scanner_routine_") ;
-        result.appendString (enumerator_491.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-        result.appendString (" (Lexique & inLexique") ;
-        GGS_u_33__32_ index_641_ (0) ;
-        if (enumerator_491.current_mLexicalRoutineFormalArgumentList (HERE).isValid ()) {
-          UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ enumerator_641 (enumerator_491.current_mLexicalRoutineFormalArgumentList (HERE)) ;
-          while (enumerator_641.hasCurrentObject ()) {
-            result.appendString (",\n                ") ;
-            result.appendString (extensionGetter_cppConstInFormalArgument (enumerator_641.current_entry (HERE).readProperty_mLexicalFormalArgumentMode (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 11)).stringValue ()) ;
-            result.appendString (extensionGetter_cppTypeName (enumerator_641.current_entry (HERE).readProperty_mLexicalFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 12)).stringValue ()) ;
-            result.appendString (extensionGetter_cppReferenceInFormalArgument (enumerator_641.current_entry (HERE).readProperty_mLexicalFormalArgumentMode (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 13)).stringValue ()) ;
-            result.appendString (" ") ;
-            result.appendString (enumerator_641.current_entry (HERE).readProperty_mArgumentNameForComment ().stringValue ()) ;
-            enumerator_641.gotoNextObject () ;
-            index_641_.increment () ;
-          }
-        }
-        GGS_u_33__32_ index_1030_ (0) ;
-        if (enumerator_491.current_mErrorMessageList (HERE).isValid ()) {
-          UpEnumerator__5B_string_5D_ enumerator_1030 (enumerator_491.current_mErrorMessageList (HERE)) ;
-          while (enumerator_1030.hasCurrentObject ()) {
-            result.appendString (",\n                const char * ") ;
-            result.appendString (enumerator_1030.current_entry (HERE).stringValue ()) ;
-            enumerator_1030.gotoNextObject () ;
-            index_1030_.increment () ;
-          }
-        }
-        result.appendString (") ;\n") ;
-        } break ;
-      case GalgasBool::boolFalse : {
-        } break ;
-      case GalgasBool::boolNotValid :
-        break ;
-      }
-      enumerator_491.gotoNextObject () ;
-      index_491_.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//  EXTERN FUNCTIONS\n//--------------------------------------------------------------------------------------------------\n") ;
-  GGS_u_33__32_ index_1482_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalFunctionMap ().isValid ()) {
-    UpEnumerator_lexicalFunctionMap enumerator_1482 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalFunctionMap ()) ;
-    while (enumerator_1482.hasCurrentObject ()) {
-      const GalgasBool test_1 = enumerator_1482.current_mIsExtern (HERE).boolEnum () ;
-      switch (test_1) {
-      case GalgasBool::boolTrue : {
-        result.appendString ("\n") ;
-        result.appendString (extensionGetter_cppTypeName (enumerator_1482.current_mReturnedLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 29)).stringValue ()) ;
-        result.appendString (" scanner_function_") ;
-        result.appendString (enumerator_1482.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-        result.appendString (" (Lexique & inLexique") ;
-        GGS_u_33__32_ index_1649_ (0) ;
-        if (enumerator_1482.current_mLexicalTypeList (HERE).isValid ()) {
-          UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ enumerator_1649 (enumerator_1482.current_mLexicalTypeList (HERE)) ;
-          while (enumerator_1649.hasCurrentObject ()) {
-            result.appendString (",\n                const ") ;
-            result.appendString (extensionGetter_cppTypeName (enumerator_1649.current_entry (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 31)).stringValue ()) ;
-            result.appendString (" ") ;
-            result.appendString (enumerator_1649.current_entry (HERE).readProperty_mArgumentNameForComment ().stringValue ()) ;
-            enumerator_1649.gotoNextObject () ;
-            index_1649_.increment () ;
-          }
-        }
-        result.appendString (") ;\n") ;
-        } break ;
-      case GalgasBool::boolFalse : {
-        } break ;
-      case GalgasBool::boolNotValid :
-        break ;
-      }
-      enumerator_1482.gotoNextObject () ;
-      index_1482_.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//   TOKEN CLASS\n//--------------------------------------------------------------------------------------------------\n\nclass cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" : public cToken {\n") ;
-  GGS_u_33__32_ index_2153_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ().isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_2153 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ()) ;
-    while (enumerator_2153.hasCurrentObject ()) {
-      result.appendString ("  public: ") ;
-      result.appendString (extensionGetter_cppTypeName (enumerator_2153.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 44)).stringValue ()) ;
-      result.appendString (" mLexicalAttribute_") ;
-      result.appendString (enumerator_2153.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 44)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_2153.gotoNextObject () ;
-      index_2153_.increment () ;
-    }
-  }
-  result.appendString ("\n  public: cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (void) ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n//   SCANNER CLASS\n//--------------------------------------------------------------------------------------------------\n\nclass Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" : public Lexique {\n\n//--- Constructors\n  public: Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (") ;
-  columnMarker = result.currentColumn () ;
-  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const String & inSourceFileName,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("COMMA_LOCATION_ARGS) ;\n\n  public: Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (") ;
-  columnMarker = result.currentColumn () ;
-  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const String & inSourceString,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const String & inStringForError,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("COMMA_LOCATION_ARGS) ;\n\n//--- Instrospection\n  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;\n\n//--- Declaring a protected virtual destructor enables the compiler to raise\n//    an error if a direct delete is performed; only the static proc\n//    SharedObject::detachPointer may invoke delete.\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    protected: virtual ~ Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (void) { }\n  #endif\n\n\n//--- Terminal symbols enumeration\n  public: const static int32_t kToken_ = 0 ;\n") ;
-  GGS_u_33__32_ index_4145_idx (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().isValid ()) {
-    UpEnumerator__5B_terminalAST_5D_ enumerator_4145 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ()) ;
-    while (enumerator_4145.hasCurrentObject ()) {
-      result.appendString ("  public: static const int32_t kToken_") ;
-      result.appendString (enumerator_4145.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 88)).stringValue ()) ;
-      result.appendString (" = ") ;
-      result.appendString (index_4145_idx.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 88)).getter_string (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 88)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_4145.gotoNextObject () ;
-      index_4145_idx.increment () ;
-    }
-  }
-  GGS_u_33__32_ index_4331_ (0) ;
-  if (in_DELIMITOR_5F_LIST_5F_LIST.isValid ()) {
-    UpEnumerator__5B_lexicalListDeclarationAST_5D_ enumerator_4331 (in_DELIMITOR_5F_LIST_5F_LIST) ;
-    while (enumerator_4331.hasCurrentObject ()) {
-      result.appendString ("\n//--- Key words table '") ;
-      result.appendString (enumerator_4331.current_entry (HERE).readProperty_mName ().readProperty_string ().stringValue ()) ;
-      result.appendString ("'\n  public: static int32_t search_into_") ;
-      result.appendString (enumerator_4331.current_entry (HERE).readProperty_mName ().readProperty_string ().stringValue ()) ;
-      result.appendString (" (const String & inSearchedString) ;\n") ;
-      enumerator_4331.gotoNextObject () ;
-      index_4331_.increment () ;
-    }
-  }
-  result.appendString ("\n\n//--- Assign from attribute\n") ;
-  GGS_u_33__32_ index_4623_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ().isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_4623 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ()) ;
-    while (enumerator_4623.hasCurrentObject ()) {
-      result.appendString ("  public: GGS_l") ;
-      result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_4623.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 99)).getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 99)).stringValue ()) ;
-      result.appendString (" synthetizedAttribute_") ;
-      result.appendString (enumerator_4623.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 99)).stringValue ()) ;
-      result.appendString (" (void) const ;\n") ;
-      enumerator_4623.gotoNextObject () ;
-      index_4623_.increment () ;
-    }
-  }
-  result.appendString ("\n\n//--- Attribute access\n") ;
-  GGS_u_33__32_ index_4894_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ().isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_4894 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ()) ;
-    while (enumerator_4894.hasCurrentObject ()) {
-      result.appendString ("  public: ") ;
-      result.appendString (extensionGetter_cppTypeName (enumerator_4894.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 106)).stringValue ()) ;
-      result.appendString (" attributeValue_") ;
-      result.appendString (enumerator_4894.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 106)).stringValue ()) ;
-      result.appendString (" (void) const ;\n") ;
-      enumerator_4894.gotoNextObject () ;
-      index_4894_.increment () ;
-    }
-  }
-  result.appendString ("\n\n//--- indexing keys\n") ;
-  GGS_u_33__32_ index_5076_idx (0) ;
-  if (in_INDEXING_5F_LIST.isValid ()) {
-    UpEnumerator__5B_indexingAST_5D_ enumerator_5076 (in_INDEXING_5F_LIST) ;
-    while (enumerator_5076.hasCurrentObject ()) {
-      result.appendString ("public: static const uint32_t kIndexing_") ;
-      result.appendString (enumerator_5076.current_entry (HERE).readProperty_mIndexName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 113)).stringValue ()) ;
-      result.appendString (" = ") ;
-      result.appendString (index_5076_idx.getter_string (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 113)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_5076.gotoNextObject () ;
-      index_5076_idx.increment () ;
-    }
-  }
-  result.appendString ("\n//--- Parse lexical token\n  protected: void internalParseLexicalToken (cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" & token) ;\n  protected: virtual bool parseLexicalToken (void) override ;\n\n//--- Get terminal message\n  protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;\n\n//--- Get terminal count\n  public: virtual int32_t terminalVocabularyCount (void) const override { return ") ;
-  result.appendString (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().getter_count (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 124)).getter_string (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 124)).stringValue ()) ;
-  result.appendString (" ; }\n\n//--- Get Token String\n  public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;\n\n//--- Enter Token\n  protected: void enterToken (cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" & ioToken) ;\n\n//--- Style index\n  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;\n} ;\n\n") ;
-  return GGS_string (result) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @lexiqueGenerationTemplates, template implementationZone2Galgas3
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_lexiqueGenerationTemplates::class_func_implementationZone_32_Galgas_33_ (const GGS_string & in_LEXIQUE_5F_IDENTIFIER,
-                                                                                        const GGS_bool & in_USE_5F_LOOP_5F_LOCAL_5F_VARIABLE,
-                                                                                        const GGS_lexicalAttributeMap & in_LEXICAL_5F_ATTRIBUTE_5F_MAP,
-                                                                                        const GGS_lexicalMessageMap & in_LEXICAL_5F_MESSAGE_5F_MAP,
-                                                                                        const GGS__5B_terminalAST_5D_ & in_TERMINAL_5F_LIST,
-                                                                                        const GGS_lexicalExplicitTokenListMapMap & in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP,
-                                                                                        const GGS_stringset & in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES,
-                                                                                        const GGS__5B_abstractLexicalRuleAST_5D_ & in_LEXICAL_5F_RULE_5F_LIST,
-                                                                                        const GGS_lexiqueAnalysisContext & in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT,
-                                                                                        const GGS__5B_templateDelimitor_32_AST_5D_ & in_TEMPLATE_5F_DELIMITOR_5F_LIST,
-                                                                                        const GGS_string & in_LEXIQUE_5F_COMPONENT_5F_NAME,
-                                                                                        const GGS__5B_templateReplacementAST_5D_ & in_TEMPLATE_5F_REPLACEMENT_5F_LIST,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  uint32_t columnMarker = 0 ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//\n//     L E X I Q U E\n//\n//--------------------------------------------------------------------------------------------------\n\n#include \"utf32.h\"\n#include \"scanner_actions.h\"\n#include \"LexiqueIntrospection.h\"\n\n//--------------------------------------------------------------------------------------------------\n\ncTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (void)") ;
-  GGS_u_33__32_ index_557_ (0) ;
-  if (in_LEXICAL_5F_ATTRIBUTE_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_557 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
-    const bool nonEmpty_enumerator_557 = enumerator_557.hasCurrentObject () ;
-    if (nonEmpty_enumerator_557) {
-      result.appendString (" :\n") ;
-    }
-    while (enumerator_557.hasCurrentObject ()) {
-      result.appendString ("mLexicalAttribute_") ;
-      result.appendString (enumerator_557.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 16)).stringValue ()) ;
-      result.appendString (" ()") ;
-      enumerator_557.gotoNextObject () ;
-      if (enumerator_557.hasCurrentObject ()) {
-        result.appendString (",\n") ;
-      }
-      index_557_.increment () ;
-    }
-  }
-  result.appendString (" {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nLexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (") ;
-  columnMarker = result.currentColumn () ;
-  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const String & inSourceFileName,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("COMMA_LOCATION_ARGS) :\nLexique (\n  inCallerCompiler, inSourceFileName,\n  inOpenTemplateDelimiter, inCloseTemplateDelimiter,\n  inTemplateReplacementArray, inTemplateReplacementArrayCount\n  COMMA_THERE) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nLexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (") ;
-  columnMarker = result.currentColumn () ;
-  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const String & inSourceString,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const String & inStringForError,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("COMMA_LOCATION_ARGS) :\nLexique (\n  inCallerCompiler, inSourceString, inStringForError,\n  inOpenTemplateDelimiter, inCloseTemplateDelimiter,\n  inTemplateReplacementArray, inTemplateReplacementArrayCount\n  COMMA_THERE) {\n}\n\n//--------------------------------------------------------------------------------------------------\n//                        Lexical error message list\n//--------------------------------------------------------------------------------------------------\n") ;
-  GGS_u_33__32_ index_2580_ (0) ;
-  if (in_LEXICAL_5F_MESSAGE_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalMessageMap enumerator_2580 (in_LEXICAL_5F_MESSAGE_5F_MAP) ;
-    while (enumerator_2580.hasCurrentObject ()) {
-      result.appendString ("\nstatic const char * gLexicalMessage_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_2580.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString (" = ") ;
-      result.appendString (enumerator_2580.current_mLexicalMessage (HERE).readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 60)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_2580.gotoNextObject () ;
-      index_2580_.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//                getMessageForTerminal\n//--------------------------------------------------------------------------------------------------\n\nString Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::getMessageForTerminal (const int32_t inTerminalIndex) const {\n  String result = \"<unknown>\" ;\n  if ((inTerminalIndex >= 0) && (inTerminalIndex < ") ;
-  result.appendString (in_TERMINAL_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 69)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 69)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 69)).stringValue ()) ;
-  result.appendString (")) {\n    static const char * syntaxErrorMessageArray [") ;
-  result.appendString (in_TERMINAL_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 70)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 70)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 70)).stringValue ()) ;
-  result.appendString ("] = {kEndOfSourceLexicalErrorMessage") ;
-  GGS_u_33__32_ index_3364_ (0) ;
-  if (in_TERMINAL_5F_LIST.isValid ()) {
-    UpEnumerator__5B_terminalAST_5D_ enumerator_3364 (in_TERMINAL_5F_LIST) ;
-    while (enumerator_3364.hasCurrentObject ()) {
-      result.appendString (",\n        ") ;
-      result.appendString (enumerator_3364.current_entry (HERE).readProperty_mSyntaxErrorMessage ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 72)).stringValue ()) ;
-      enumerator_3364.gotoNextObject () ;
-      index_3364_.increment () ;
-    }
-  }
-  result.appendString ("\n    } ;\n    result = syntaxErrorMessageArray [inTerminalIndex] ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//                      U N I C O D E    S T R I N G S\n//--------------------------------------------------------------------------------------------------\n") ;
-  GGS_u_33__32_ index_3853_ (0) ;
-  if (in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES.isValid ()) {
-    UpEnumerator_stringset enumerator_3853 (in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES) ;
-    while (enumerator_3853.hasCurrentObject ()) {
-      const GalgasBool test_0 = GGS_bool (ComparisonKind::greaterThan, enumerator_3853.current_key (HERE).getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 85)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-      switch (test_0) {
-      case GalgasBool::boolTrue : {
-        result.appendString ("\n//--- Unicode string for '$") ;
-        result.appendString (enumerator_3853.current_key (HERE).getter_utf_38_RepresentationWithoutDelimiters (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 86)).stringValue ()) ;
-        result.appendString ("$'\nstatic const std::initializer_list <utf32> kUnicodeString_") ;
-        result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-        result.appendString ("_") ;
-        result.appendString (enumerator_3853.current_key (HERE).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 87)).stringValue ()) ;
-        result.appendString (" = ") ;
-        result.appendString (enumerator_3853.current_key (HERE).getter_utf_33__32_Representation (GGS_bool (false) COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 87)).stringValue ()) ;
-        result.appendString (" ;\n") ;
-        } break ;
-      case GalgasBool::boolFalse : {
-        } break ;
-      case GalgasBool::boolNotValid :
-        break ;
-      }
-      enumerator_3853.gotoNextObject () ;
-      index_3853_.increment () ;
-    }
-  }
-  result.appendString ("\n") ;
-  GGS_u_33__32_ index_4302_ (0) ;
-  if (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalExplicitTokenListMapMap enumerator_4302 (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP) ;
-    while (enumerator_4302.hasCurrentObject ()) {
-      result.appendString ("//--------------------------------------------------------------------------------------------------\n//             Key words table '") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString ("'      \n//--------------------------------------------------------------------------------------------------\n\nstatic const int32_t ktable_size_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString (" = ") ;
-      result.appendString (enumerator_4302.current_mExplicitTokenListMap (HERE).getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 96)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 96)).stringValue ()) ;
-      result.appendString (" ;\n\nstatic const C_unicode_lexique_table_entry ktable_for_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString (" [ktable_size_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString ("] = {\n") ;
-      GGS_u_33__32_ index_4971_ (0) ;
-      if (enumerator_4302.current_mTokenSortedList (HERE).isValid ()) {
-        UpEnumerator_sortedTokenArray enumerator_4971 (enumerator_4302.current_mTokenSortedList (HERE)) ;
-        while (enumerator_4971.hasCurrentObject ()) {
-          result.appendString ("  C_unicode_lexique_table_entry (kUnicodeString_") ;
-          result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-          result.appendString ("_") ;
-          result.appendString (enumerator_4971.current_entry (HERE).readProperty_mName ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 99)).stringValue ()) ;
-          result.appendString (", Lexique_") ;
-          result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-          result.appendString ("::kToken_") ;
-          result.appendString (enumerator_4971.current_entry (HERE).readProperty_mTerminalName ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 99)).stringValue ()) ;
-          result.appendString (")") ;
-          enumerator_4971.gotoNextObject () ;
-          if (enumerator_4971.hasCurrentObject ()) {
-            result.appendString (",\n") ;
-          }
-          index_4971_.increment () ;
-        }
-      }
-      result.appendString ("\n} ;\n\nint32_t Lexique_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("::search_into_") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString (" (const String & inSearchedString) {\n  return searchInList (inSearchedString, ktable_for_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString (", ktable_size_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_4302.current_lkey (HERE).readProperty_string ().stringValue ()) ;
-      result.appendString (") ;\n}\n\n") ;
-      enumerator_4302.gotoNextObject () ;
-      index_4302_.increment () ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//                          getCurrentTokenString\n//--------------------------------------------------------------------------------------------------\n\nString Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::getCurrentTokenString (const cToken * inTokenPtr) const {\n  const cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" * ptr = (const cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" *) inTokenPtr ;\n  String s ;\n  if (ptr == nullptr) {\n    s.appendCString (\"$$\") ;\n  }else{\n    switch (ptr->mTokenCode) {\n    case kToken_:\n      s.appendCString (\"$$\") ;\n      break ;\n") ;
-  GGS_u_33__32_ index_6188_ (0) ;
-  if (in_TERMINAL_5F_LIST.isValid ()) {
-    UpEnumerator__5B_terminalAST_5D_ enumerator_6188 (in_TERMINAL_5F_LIST) ;
-    while (enumerator_6188.hasCurrentObject ()) {
-      result.appendString ("    case kToken_") ;
-      result.appendString (enumerator_6188.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 123)).stringValue ()) ;
-      result.appendString (":\n      s.appendChar (utf32 ('$')) ;\n      s.appendCString (") ;
-      result.appendString (enumerator_6188.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 125)).stringValue ()) ;
-      result.appendString (") ;\n      s.appendChar (utf32 ('$')) ;\n") ;
-      GGS_u_33__32_ index_6513_ (0) ;
-      if (enumerator_6188.current_entry (HERE).readProperty_mSentAttributeList ().isValid ()) {
-        UpEnumerator__5B_lexicalSentValue_5D_ enumerator_6513 (enumerator_6188.current_entry (HERE).readProperty_mSentAttributeList ()) ;
-        while (enumerator_6513.hasCurrentObject ()) {
-          result.appendString ("      s.appendChar (utf32 (' ')) ;\n      s.") ;
-          result.appendString (extensionGetter_appendMethodName (enumerator_6513.current_entry (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 129)).stringValue ()) ;
-          result.appendString (" (ptr->mLexicalAttribute_") ;
-          result.appendString (enumerator_6513.current_entry (HERE).readProperty_mLexicalAttributeName ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 129)).stringValue ()) ;
-          result.appendString (extensionGetter_appendArgumentOfMethod (enumerator_6513.current_entry (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 129)).stringValue ()) ;
-          result.appendString (") ;\n") ;
-          enumerator_6513.gotoNextObject () ;
-          index_6513_.increment () ;
-        }
-      }
-      result.appendString ("      break ;\n") ;
-      enumerator_6188.gotoNextObject () ;
-      index_6188_.increment () ;
-    }
-  }
-  result.appendString ("    default:\n      break ;\n    }\n  }\n  return s ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//                           Template Delimiters\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  GGS_u_33__32_ index_7305_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTemplateDelimitorList ().isValid ()) {
-    UpEnumerator__5B_templateDelimitorAST_5D_ enumerator_7305 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTemplateDelimitorList ()) ;
-    const bool nonEmpty_enumerator_7305 = enumerator_7305.hasCurrentObject () ;
-    if (nonEmpty_enumerator_7305) {
-      result.appendString ("static const TemplateDelimiter ") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_kTemplateDefinitionArray [") ;
-      result.appendString (in_TEMPLATE_5F_DELIMITOR_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 145)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 145)).stringValue ()) ;
-      result.appendString ("] = {\n") ;
-    }
-    while (enumerator_7305.hasCurrentObject ()) {
-      result.appendString ("  TemplateDelimiter (kUnicodeString_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_7305.current_entry (HERE).readProperty_mStartString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 146)).stringValue ()) ;
-      result.appendString (", ") ;
-      result.appendString (enumerator_7305.current_entry (HERE).readProperty_mStartString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 146)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 146)).stringValue ()) ;
-      result.appendString (", ") ;
-      const GalgasBool test_1 = GGS_bool (ComparisonKind::equal, enumerator_7305.current_entry (HERE).readProperty_mEndString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 147)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-      switch (test_1) {
-      case GalgasBool::boolTrue : {
-        result.appendString ("{}, 0,") ;
-        } break ;
-      case GalgasBool::boolFalse : {
-        result.appendString ("kUnicodeString_") ;
-        result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-        result.appendString ("_") ;
-        result.appendString (enumerator_7305.current_entry (HERE).readProperty_mEndString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 150)).stringValue ()) ;
-        result.appendString (", ") ;
-        result.appendString (enumerator_7305.current_entry (HERE).readProperty_mEndString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 150)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 150)).stringValue ()) ;
-        result.appendString (",") ;
-        } break ;
-      case GalgasBool::boolNotValid :
-        break ;
-      }
-      result.appendString (" nullptr, ") ;
-      result.appendString (enumerator_7305.current_entry (HERE).readProperty_mPreservesStartDelimiter ().operator_not (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 153)).getter_cString (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 153)).stringValue ()) ;
-      result.appendString (")") ;
-      enumerator_7305.gotoNextObject () ;
-      if (enumerator_7305.hasCurrentObject ()) {
-        result.appendString (",\n") ;
-      }
-      index_7305_.increment () ;
-    }
-    if (nonEmpty_enumerator_7305) {
-      result.appendString ("\n} ;\n") ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//                           Template Replacements\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  GGS_u_33__32_ index_8270_ (0) ;
-  if (in_TEMPLATE_5F_REPLACEMENT_5F_LIST.isValid ()) {
-    UpEnumerator__5B_templateReplacementAST_5D_ enumerator_8270 (in_TEMPLATE_5F_REPLACEMENT_5F_LIST) ;
-    const bool nonEmpty_enumerator_8270 = enumerator_8270.hasCurrentObject () ;
-    if (nonEmpty_enumerator_8270) {
-      result.appendString ("static const TemplateDelimiter ") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_kTemplateReplacementArray [") ;
-      result.appendString (in_TEMPLATE_5F_REPLACEMENT_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 164)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 164)).stringValue ()) ;
-      result.appendString ("] = {\n") ;
-    }
-    while (enumerator_8270.hasCurrentObject ()) {
-      result.appendString ("  TemplateDelimiter (kUnicodeString_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_8270.current_entry (HERE).readProperty_mMatchString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 166)).stringValue ()) ;
-      result.appendString (", ") ;
-      result.appendString (enumerator_8270.current_entry (HERE).readProperty_mMatchString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 166)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 166)).stringValue ()) ;
-      result.appendString (", kUnicodeString_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("_") ;
-      result.appendString (enumerator_8270.current_entry (HERE).readProperty_mReplacementString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 167)).stringValue ()) ;
-      result.appendString (", ") ;
-      result.appendString (enumerator_8270.current_entry (HERE).readProperty_mReplacementString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 167)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 167)).stringValue ()) ;
-      result.appendString (", ") ;
-      const GalgasBool test_2 = GGS_bool (ComparisonKind::equal, enumerator_8270.current_entry (HERE).readProperty_mReplacementFunction ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 168)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-      switch (test_2) {
-      case GalgasBool::boolTrue : {
-        result.appendString ("nullptr") ;
-        } break ;
-      case GalgasBool::boolFalse : {
-        result.appendString ("scanner_routine_") ;
-        result.appendString (enumerator_8270.current_entry (HERE).readProperty_mReplacementFunction ().readProperty_string ().stringValue ()) ;
-        } break ;
-      case GalgasBool::boolNotValid :
-        break ;
-      }
-      result.appendString (", true)") ;
-      enumerator_8270.gotoNextObject () ;
-      if (enumerator_8270.hasCurrentObject ()) {
-        result.appendString (",\n") ;
-      }
-      index_8270_.increment () ;
-    }
-    if (nonEmpty_enumerator_8270) {
-      result.appendString ("\n} ;\n") ;
-    }
-  }
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//            Terminal Symbols as end of script in template mark\n//--------------------------------------------------------------------------------------------------\n\n// static const bool ") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("_kEndOfScriptInTemplateArray [") ;
-  result.appendString (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 182)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 182)).stringValue ()) ;
-  result.appendString ("] = {\n") ;
-  GGS_u_33__32_ index_9247_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().isValid ()) {
-    UpEnumerator__5B_terminalAST_5D_ enumerator_9247 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ()) ;
-    while (enumerator_9247.hasCurrentObject ()) {
-      result.appendString ("  // ") ;
-      result.appendString (enumerator_9247.current_entry (HERE).readProperty_isEndOfTemplateMark ().getter_cString (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 184)).stringValue ()) ;
-      result.appendString (" /* ") ;
-      result.appendString (enumerator_9247.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().stringValue ()) ;
-      result.appendString (" */") ;
-      enumerator_9247.gotoNextObject () ;
-      if (enumerator_9247.hasCurrentObject ()) {
-        result.appendString (",\n") ;
-      }
-      index_9247_.increment () ;
-    }
-  }
-  result.appendString ("\n// } ;\n\n//--------------------------------------------------------------------------------------------------\n//               INTERNAL PARSE LEXICAL TOKEN\n//--------------------------------------------------------------------------------------------------\n\nvoid Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::internalParseLexicalToken (cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" & token) {\n") ;
-  const GalgasBool test_3 = in_USE_5F_LOOP_5F_LOCAL_5F_VARIABLE.boolEnum () ;
-  switch (test_3) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("  bool loop = true ;\n") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  GGS_u_33__32_ index_9838_ (0) ;
-  if (in_LEXICAL_5F_ATTRIBUTE_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_9838 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
-    while (enumerator_9838.hasCurrentObject ()) {
-      result.appendString ("  token.mLexicalAttribute_") ;
-      result.appendString (enumerator_9838.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 200)).stringValue ()) ;
-      result.appendString (extensionGetter_initialization (enumerator_9838.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 200)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_9838.gotoNextObject () ;
-      index_9838_.increment () ;
-    }
-  }
-  result.appendString ("  mTokenStartLocation = mCurrentLocation ;\n  try{\n") ;
-  if (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).isValid ()) {
-    result.incIndentation (int32_t (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).uintValue ())) ;
-  }
-  GGS_u_33__32_ index_10059_ (0) ;
-  if (in_LEXICAL_5F_RULE_5F_LIST.isValid ()) {
-    UpEnumerator__5B_abstractLexicalRuleAST_5D_ enumerator_10059 (in_LEXICAL_5F_RULE_5F_LIST) ;
-    while (enumerator_10059.hasCurrentObject ()) {
-      result.appendString (callExtensionGetter_generateLexicalRuleCode ((const cPtr_abstractLexicalRuleAST *) enumerator_10059.current_entry (HERE).ptr (), in_LEXIQUE_5F_IDENTIFIER, in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT, inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 207)).stringValue ()) ;
-      enumerator_10059.gotoNextObject () ;
-      index_10059_.increment () ;
-    }
-  }
-  if (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).isValid ()) {
-    result.incIndentation (- int32_t (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 205)).uintValue ())) ;
-  }
-  result.appendString ("if (testForInputUTF32Char (utf32 ('\\0'))) { // End of source text \?\n      token.mTokenCode = kToken_ ; // Empty string code\n    }else{ // Unknown input character\n      unknownCharacterLexicalError (LINE_AND_SOURCE_FILE) ;\n      token.mTokenCode = -1 ; // No token\n      advance () ; // ... go throught unknown character\n    }\n  }catch (const C_lexicalErrorException &) {\n    token.mTokenCode = -1 ; // No token\n    advance () ; // ... go throught unknown character\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nbool Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::parseLexicalToken (void) {\n  cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" token ;\n  token.mTokenCode = -1 ;\n//--- Loop until found token or reached end of text\n  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\\0')) {\n  //--- Reached open delimiter in text mode \?\n    if (mTemplateTextMode && (mCurrentChar.u32 () != '\\0')) {\n      const bool foundEnterCodeModeString = testForInputUTF32String (mEnterCodeModeString, true) ;\n      if (foundEnterCodeModeString) {\n        mTemplateTextMode = false ; // Go to code mode\n      }\n    }\n  //--- In text mode perform replacement if needed\n    if (mTemplateTextMode && (mCurrentChar.u32 () != '\\0')) {\n      bool found = false ;\n      for (int32_t i=0 ; (i<mTemplateReplacementArrayCount) && !found ; i++) {\n        found = testForInputUTF32String (mTemplateReplacementArray [i].mStartString, true) ;\n        if (found) {\n          token.mTemplateStringBeforeToken.appendString (mTemplateReplacementArray [i].mEndString) ;\n        }\n      }\n      if (!found) {\n        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;\n        advance () ;\n      }\n    }\n  //--- In code mode, parse token\n    if (!mTemplateTextMode && (mCurrentChar.u32 () != '\\0')) {\n      const bool foundExitCodeModeString = (mExitCodeModeString.size () > 0) && testForInputUTF32String (mExitCodeModeString, true) ;\n      if (foundExitCodeModeString) {\n        token.mTokenCode = -1 ; // No token found\n        mTemplateTextMode = true ; // Go to text mode\n      }else{\n        internalParseLexicalToken (token) ;\n      }\n    }\n  }\n//--- If reached end of text, return token code 0\n  if (mCurrentChar.u32 () == '\\0') {\n    token.mTokenCode = kToken_ ; // Reached end of text\n    enterToken (token) ;\n  }\n  return token.mTokenCode > 0 ;\n}\n\n/* bool Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::parseLexicalToken (void) {\n  cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" token ;\n  token.mTokenCode = -1 ;\n  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\\0')) {\n    internalParseLexicalToken (token) ;\n  }\n  if (mCurrentChar.u32 () == '\\0') {\n    token.mTokenCode = 0 ;\n    enterToken (token) ;\n  }\n  return token.mTokenCode > 0 ;\n} */\n\n//--------------------------------------------------------------------------------------------------\n//                         E N T E R    T O K E N\n//--------------------------------------------------------------------------------------------------\n\nvoid Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::enterToken (cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" & ioToken) {\n  cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" * ptr = nullptr ;\n  macroMyNew (ptr, cTokenFor_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" ()) ;\n  ptr->mTokenCode = ioToken.mTokenCode ;\n  ptr->mStartLocation = mTokenStartLocation ;\n  ptr->mEndLocation = mTokenEndLocation ;\n  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;\n  ioToken.mTemplateStringBeforeToken = \"\" ;\n") ;
-  GGS_u_33__32_ index_13669_ (0) ;
-  if (in_LEXICAL_5F_ATTRIBUTE_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_13669 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
-    while (enumerator_13669.hasCurrentObject ()) {
-      result.appendString ("  ptr->mLexicalAttribute_") ;
-      result.appendString (enumerator_13669.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 297)).stringValue ()) ;
-      result.appendString (" = ioToken.mLexicalAttribute_") ;
-      result.appendString (enumerator_13669.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 297)).stringValue ()) ;
-      result.appendString (" ;\n") ;
-      enumerator_13669.gotoNextObject () ;
-      index_13669_.increment () ;
-    }
-  }
-  result.appendString ("  enterTokenFromPointer (ptr) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//               A T T R I B U T E   A C C E S S\n") ;
-  GGS_u_33__32_ index_14050_ (0) ;
-  if (in_LEXICAL_5F_ATTRIBUTE_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_14050 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
-    while (enumerator_14050.hasCurrentObject ()) {
-      result.appendString ("//--------------------------------------------------------------------------------------------------\n\n") ;
-      result.appendString (extensionGetter_cppTypeName (enumerator_14050.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 307)).stringValue ()) ;
-      result.appendString (" Lexique_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("::attributeValue_") ;
-      result.appendString (enumerator_14050.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 307)).stringValue ()) ;
-      result.appendString (" (void) const {\n  cTokenFor_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString (" * ptr = (cTokenFor_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString (" *) currentTokenPtr (HERE) ;\n  return ptr->mLexicalAttribute_") ;
-      result.appendString (enumerator_14050.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 309)).stringValue ()) ;
-      result.appendString (" ;\n}\n\n") ;
-      enumerator_14050.gotoNextObject () ;
-      index_14050_.increment () ;
-    }
-  }
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//         A S S I G N    F R O M    A T T R I B U T E\n") ;
-  GGS_u_33__32_ index_14712_ (0) ;
-  if (in_LEXICAL_5F_ATTRIBUTE_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalAttributeMap enumerator_14712 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
-    while (enumerator_14712.hasCurrentObject ()) {
-      result.appendString ("//--------------------------------------------------------------------------------------------------\n\nGGS_l") ;
-      result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_14712.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 317)).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 317)).stringValue ()) ;
-      result.appendString (" Lexique_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString ("::synthetizedAttribute_") ;
-      result.appendString (enumerator_14712.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 317)).stringValue ()) ;
-      result.appendString (" (void) const {\n  cTokenFor_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString (" * ptr = (cTokenFor_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString (" *) currentTokenPtr (HERE) ;\n  macroValidSharedObject (ptr, cTokenFor_") ;
-      result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-      result.appendString (") ;\n  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;\n  GGS_") ;
-      result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_14712.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 321)).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 321)).stringValue ()) ;
-      result.appendString (" value (ptr->mLexicalAttribute_") ;
-      result.appendString (enumerator_14712.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 321)).stringValue ()) ;
-      result.appendString (") ;\n  GGS_l") ;
-      result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_14712.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 322)).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 322)).stringValue ()) ;
-      result.appendString (" result (value, currentLocation) ;\n  return result ;\n}\n\n") ;
-      enumerator_14712.gotoNextObject () ;
-      index_14712_.increment () ;
-    }
-  }
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//                         I N T R O S P E C T I O N\n//--------------------------------------------------------------------------------------------------\n\n GGS__5B_string_5D_ Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::symbols (LOCATION_ARGS) {\n  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;\n") ;
-  GGS_u_33__32_ index_16066_ (0) ;
-  if (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().isValid ()) {
-    UpEnumerator__5B_terminalAST_5D_ enumerator_16066 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ()) ;
-    while (enumerator_16066.hasCurrentObject ()) {
-      result.appendString ("  result.plusPlusAssignOperation (GGS_string (") ;
-      result.appendString (enumerator_16066.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 333)).stringValue ()) ;
-      result.appendString (") COMMA_HERE) ;\n") ;
-      enumerator_16066.gotoNextObject () ;
-      index_16066_.increment () ;
-    }
-  }
-  result.appendString ("  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void getKeywordLists_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (GenericUniqueArray <String> & ") ;
-  const GalgasBool test_4 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 341)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-  switch (test_4) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("/* ioList */") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    result.appendString ("ioList") ;
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  result.appendString (") {\n") ;
-  GGS_u_33__32_ index_16593_ (0) ;
-  if (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalExplicitTokenListMapMap enumerator_16593 (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP) ;
-    while (enumerator_16593.hasCurrentObject ()) {
-      result.appendString ("  ioList.appendObject (") ;
-      result.appendString (in_LEXIQUE_5F_COMPONENT_5F_NAME.add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 345)).add_operation (enumerator_16593.current_lkey (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 345)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 345)).stringValue ()) ;
-      result.appendString (") ;\n") ;
-      enumerator_16593.gotoNextObject () ;
-      index_16593_.increment () ;
-    }
-  }
-  result.appendString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void getKeywordsForIdentifier_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" (") ;
-  columnMarker = result.currentColumn () ;
-  result.appendString ("const String & ") ;
-  const GalgasBool test_5 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 351)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-  switch (test_5) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("/* inIdentifier */") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    result.appendString ("inIdentifier") ;
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  result.appendString (",\n     ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("bool & ") ;
-  const GalgasBool test_6 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 352)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-  switch (test_6) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("/* ioFound */") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    result.appendString ("ioFound") ;
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  result.appendString (",\n     ") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("GenericUniqueArray <String> & ") ;
-  const GalgasBool test_7 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 353)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-  switch (test_7) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("/* ioList */") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    result.appendString ("ioList") ;
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  result.appendString (") {\n") ;
-  GGS_u_33__32_ index_17306_ (0) ;
-  if (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.isValid ()) {
-    UpEnumerator_lexicalExplicitTokenListMapMap enumerator_17306 (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP) ;
-    while (enumerator_17306.hasCurrentObject ()) {
-      result.appendString ("  if (inIdentifier == ") ;
-      result.appendString (in_LEXIQUE_5F_COMPONENT_5F_NAME.add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 357)).add_operation (enumerator_17306.current_lkey (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 357)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 357)).stringValue ()) ;
-      result.appendString (") {\n    ioFound = true ;\n") ;
-      GGS_u_33__32_ index_17481_ (0) ;
-      if (enumerator_17306.current_mTokenSortedList (HERE).isValid ()) {
-        UpEnumerator_sortedTokenArray enumerator_17481 (enumerator_17306.current_mTokenSortedList (HERE)) ;
-        while (enumerator_17481.hasCurrentObject ()) {
-          result.appendString ("    ioList.appendObject (") ;
-          result.appendString (enumerator_17481.current_entry (HERE).readProperty_mName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 360)).stringValue ()) ;
-          result.appendString (") ;\n") ;
-          enumerator_17481.gotoNextObject () ;
-          index_17481_.increment () ;
-        }
-      }
-      result.appendString ("    ioList.sortArrayUsingCompareMethod() ;\n  }\n") ;
-      enumerator_17306.gotoNextObject () ;
-      index_17306_.increment () ;
-    }
-  }
-  result.appendString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic LexiqueIntrospection lexiqueIntrospection_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("\n__attribute__ ((used))\n__attribute__ ((unused)) (getKeywordLists_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (", getKeywordsForIdentifier_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (") ;\n\n//--------------------------------------------------------------------------------------------------\n//   S T Y L E   I N D E X    F O R    T E R M I N A L\n//--------------------------------------------------------------------------------------------------\n\nuint32_t Lexique_") ;
-  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§\n  static const uint32_t kTerminalSymbolStyles [") ;
-  result.appendString (in_TERMINAL_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 378)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 378)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 378)).stringValue ()) ;
-  result.appendString ("] = {0") ;
-  GGS_u_33__32_ index_18451_ (0) ;
-  if (in_TERMINAL_5F_LIST.isValid ()) {
-    UpEnumerator__5B_terminalAST_5D_ enumerator_18451 (in_TERMINAL_5F_LIST) ;
-    while (enumerator_18451.hasCurrentObject ()) {
-      result.appendString (",\n    ") ;
-      result.appendString (enumerator_18451.current_entry (HERE).readProperty_mStyleIndex ().getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 380)).stringValue ()) ;
-      result.appendString (" /* ") ;
-      result.appendString (in_LEXIQUE_5F_COMPONENT_5F_NAME.stringValue ()) ;
-      result.appendString ("_1_") ;
-      result.appendString (enumerator_18451.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 380)).stringValue ()) ;
-      result.appendString (" */") ;
-      enumerator_18451.gotoNextObject () ;
-      index_18451_.increment () ;
-    }
-  }
-  result.appendString ("\n  } ;\n  return (inTerminalIndex >= 0) \? kTerminalSymbolStyles [inTerminalIndex] : 0 ;\n}\n\n") ;
-  return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @lexiqueGenerationTemplates, template swiftUIImplementationZone2
@@ -11295,6 +10448,690 @@ GGS_string GGS_lexiqueGenerationTemplates::class_func_swiftUIImplementationZone_
   result.appendString ("_2_TEMPLATE : UInt16 = ") ;
   result.appendString (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().getter_count (SOURCE_FILE ("lexique_swiftui_implementation.swift.galgasTemplate", 437)).add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique_swiftui_implementation.swift.galgasTemplate", 437)).getter_string (SOURCE_FILE ("lexique_swiftui_implementation.swift.galgasTemplate", 437)).stringValue ()) ;
   result.appendString ("\n\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  return GGS_string (result) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Filewrapper @lexiqueGenerationTemplates, template headerZone2
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (const GGS_string & in_LEXIQUE_5F_IDENTIFIER,
+                                                                      const GGS__5B_lexicalListDeclarationAST_5D_ & in_DELIMITOR_5F_LIST_5F_LIST,
+                                                                      const GGS_lexiqueAnalysisContext & in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT,
+                                                                      const GGS__5B_templateDelimitor_32_AST_5D_ & /* in_TEMPLATE_5F_DELIMITOR_5F_LIST */,
+                                                                      const GGS__5B_indexingAST_5D_ & in_INDEXING_5F_LIST,
+                                                                      const GGS_stringset & /* in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES */,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+  String result ;
+  uint32_t columnMarker = 0 ;
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   LEXIQUE  ") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//  EXTERN ROUTINES\n//--------------------------------------------------------------------------------------------------\n") ;
+  UpEnumerator_lexicalRoutineMap enumerator_431 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalRoutineMessageMap ()) ;
+  while (enumerator_431.hasCurrentObject ()) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = enumerator_431.current_mIsExtern (HERE).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+    result.appendString ("\nvoid scanner_routine_") ;
+    result.appendString (enumerator_431.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+    result.appendString (" (Lexique & inLexique") ;
+    UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ enumerator_614 (enumerator_431.current_mLexicalRoutineFormalArgumentList (HERE)) ;
+    while (enumerator_614.hasCurrentObject ()) {
+    result.appendString (",\n                ") ;
+    result.appendString (extensionGetter_cppConstInFormalArgument (enumerator_614.current (HERE).readProperty_mLexicalFormalArgumentMode (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 11)).stringValue ()) ;
+    result.appendString (extensionGetter_cppTypeName (enumerator_614.current (HERE).readProperty_mLexicalFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 12)).stringValue ()) ;
+    result.appendString (extensionGetter_cppReferenceInFormalArgument (enumerator_614.current (HERE).readProperty_mLexicalFormalArgumentMode (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 13)).stringValue ()) ;
+    result.appendString (" ") ;
+    result.appendString (enumerator_614.current (HERE).readProperty_mArgumentNameForComment ().stringValue ()) ;
+      enumerator_614.gotoNextObject () ;
+    }
+    UpEnumerator__5B_string_5D_ enumerator_1015 (enumerator_431.current_mErrorMessageList (HERE)) ;
+    while (enumerator_1015.hasCurrentObject ()) {
+    result.appendString (",\n                const char * ") ;
+    result.appendString (enumerator_1015.current (HERE).stringValue ()) ;
+      enumerator_1015.gotoNextObject () ;
+    }
+    result.appendString (") ;\n") ;
+    }
+  }
+    enumerator_431.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//  EXTERN FUNCTIONS\n//--------------------------------------------------------------------------------------------------\n") ;
+  UpEnumerator_lexicalFunctionMap enumerator_1436 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalFunctionMap ()) ;
+  while (enumerator_1436.hasCurrentObject ()) {
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = enumerator_1436.current_mIsExtern (HERE).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+    result.appendString ("\n") ;
+    result.appendString (extensionGetter_cppTypeName (enumerator_1436.current_mReturnedLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 29)).stringValue ()) ;
+    result.appendString (" scanner_function_") ;
+    result.appendString (enumerator_1436.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+    result.appendString (" (Lexique & inLexique") ;
+    UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ enumerator_1636 (enumerator_1436.current_mLexicalTypeList (HERE)) ;
+    while (enumerator_1636.hasCurrentObject ()) {
+    result.appendString (",\n                const ") ;
+    result.appendString (extensionGetter_cppTypeName (enumerator_1636.current_entry (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 31)).stringValue ()) ;
+    result.appendString (" ") ;
+    result.appendString (enumerator_1636.current_entry (HERE).readProperty_mArgumentNameForComment ().stringValue ()) ;
+      enumerator_1636.gotoNextObject () ;
+    }
+    result.appendString (") ;\n") ;
+    }
+  }
+    enumerator_1436.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//   TOKEN CLASS\n//--------------------------------------------------------------------------------------------------\n\nclass cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" : public cToken {\n") ;
+  UpEnumerator_lexicalAttributeMap enumerator_2116 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ()) ;
+  while (enumerator_2116.hasCurrentObject ()) {
+  result.appendString ("  public: ") ;
+  result.appendString (extensionGetter_cppTypeName (enumerator_2116.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 44)).stringValue ()) ;
+  result.appendString (" mLexicalAttribute_") ;
+  result.appendString (enumerator_2116.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 44)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_2116.gotoNextObject () ;
+  }
+  result.appendString ("\n  public: cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (void) ;\n} ;\n\n//--------------------------------------------------------------------------------------------------\n//   SCANNER CLASS\n//--------------------------------------------------------------------------------------------------\n\nclass Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" : public Lexique {\n\n//--- Constructors\n  public: Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (") ;
+  columnMarker = result.currentColumn () ;
+  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const String & inSourceFileName,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("COMMA_LOCATION_ARGS) ;\n\n  public: Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (") ;
+  columnMarker = result.currentColumn () ;
+  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const String & inSourceString,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const String & inStringForError,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("COMMA_LOCATION_ARGS) ;\n\n//--- Instrospection\n  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;\n\n//--- Declaring a protected virtual destructor enables the compiler to raise\n//    an error if a direct delete is performed; only the static proc\n//    SharedObject::detachPointer may invoke delete.\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    protected: virtual ~ Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (void) { }\n  #endif\n\n\n//--- Terminal symbols enumeration\n  public: const static int32_t kToken_ = 0 ;\n") ;
+  UpEnumerator__5B_terminalAST_5D_ enumerator_4164 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ()) ;
+  GGS_u_33__32_ index_4159 (uint32_t (0)) ;
+  while (enumerator_4164.hasCurrentObject ()) {
+  result.appendString ("  public: static const int32_t kToken_") ;
+  result.appendString (enumerator_4164.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 88)).stringValue ()) ;
+  result.appendString (" = ") ;
+  result.appendString (index_4159.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 88)).getter_string (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 88)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_4164.gotoNextObject () ;
+    index_4159.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 87)) ;
+  }
+  UpEnumerator__5B_lexicalListDeclarationAST_5D_ enumerator_4372 (in_DELIMITOR_5F_LIST_5F_LIST) ;
+  while (enumerator_4372.hasCurrentObject ()) {
+  result.appendString ("\n//--- Key words table '") ;
+  result.appendString (enumerator_4372.current_entry (HERE).readProperty_mName ().readProperty_string ().stringValue ()) ;
+  result.appendString ("'\n  public: static int32_t search_into_") ;
+  result.appendString (enumerator_4372.current_entry (HERE).readProperty_mName ().readProperty_string ().stringValue ()) ;
+  result.appendString (" (const String & inSearchedString) ;\n") ;
+    enumerator_4372.gotoNextObject () ;
+  }
+  result.appendString ("\n\n//--- Assign from attribute\n") ;
+  UpEnumerator_lexicalAttributeMap enumerator_4650 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ()) ;
+  while (enumerator_4650.hasCurrentObject ()) {
+  result.appendString ("  public: GGS_l") ;
+  result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_4650.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 99)).getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 99)).stringValue ()) ;
+  result.appendString (" synthetizedAttribute_") ;
+  result.appendString (enumerator_4650.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 99)).stringValue ()) ;
+  result.appendString (" (void) const ;\n") ;
+    enumerator_4650.gotoNextObject () ;
+  }
+  result.appendString ("\n\n//--- Attribute access\n") ;
+  UpEnumerator_lexicalAttributeMap enumerator_4931 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mLexicalAttributeMap ()) ;
+  while (enumerator_4931.hasCurrentObject ()) {
+  result.appendString ("  public: ") ;
+  result.appendString (extensionGetter_cppTypeName (enumerator_4931.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 106)).stringValue ()) ;
+  result.appendString (" attributeValue_") ;
+  result.appendString (enumerator_4931.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 106)).stringValue ()) ;
+  result.appendString (" (void) const ;\n") ;
+    enumerator_4931.gotoNextObject () ;
+  }
+  result.appendString ("\n\n//--- indexing keys\n") ;
+  UpEnumerator__5B_indexingAST_5D_ enumerator_5159 (in_INDEXING_5F_LIST) ;
+  GGS_u_33__32_ index_5154 (uint32_t (0)) ;
+  while (enumerator_5159.hasCurrentObject ()) {
+  result.appendString ("  public: static const uint32_t kIndexing_") ;
+  result.appendString (enumerator_5159.current_entry (HERE).readProperty_mIndexName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 113)).stringValue ()) ;
+  result.appendString (" = ") ;
+  result.appendString (index_5154.getter_string (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 113)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_5159.gotoNextObject () ;
+    index_5154.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 112)) ;
+  }
+  result.appendString ("\n//--- Parse lexical token\n  protected: void internalParseLexicalToken (cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" & token) ;\n  protected: virtual bool parseLexicalToken (void) override ;\n\n//--- Get terminal message\n  protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;\n\n//--- Get terminal count\n  public: virtual int32_t terminalVocabularyCount (void) const override { return ") ;
+  result.appendString (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ().getter_count (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 124)).getter_string (SOURCE_FILE ("lexique_header_template_zone_2.h.galgasTemplate", 124)).stringValue ()) ;
+  result.appendString (" ; }\n\n//--- Get Token String\n  public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;\n\n//--- Enter Token\n  protected: void enterToken (cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" & ioToken) ;\n\n//--- Style index\n  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;\n} ;\n\n") ;
+  return GGS_string (result) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Filewrapper @lexiqueGenerationTemplates, template implementationZone2Galgas3
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexiqueGenerationTemplates::class_func_implementationZone_32_Galgas_33_ (const GGS_string & in_LEXIQUE_5F_IDENTIFIER,
+                                                                                        const GGS_bool & in_USE_5F_LOOP_5F_LOCAL_5F_VARIABLE,
+                                                                                        const GGS_lexicalAttributeMap & in_LEXICAL_5F_ATTRIBUTE_5F_MAP,
+                                                                                        const GGS_lexicalMessageMap & in_LEXICAL_5F_MESSAGE_5F_MAP,
+                                                                                        const GGS__5B_terminalAST_5D_ & in_TERMINAL_5F_LIST,
+                                                                                        const GGS_lexicalExplicitTokenListMapMap & in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP,
+                                                                                        const GGS_stringset & in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES,
+                                                                                        const GGS__5B_abstractLexicalRuleAST_5D_ & in_LEXICAL_5F_RULE_5F_LIST,
+                                                                                        const GGS_lexiqueAnalysisContext & in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT,
+                                                                                        const GGS__5B_templateDelimitor_32_AST_5D_ & in_TEMPLATE_5F_DELIMITOR_5F_LIST,
+                                                                                        const GGS_string & in_LEXIQUE_5F_COMPONENT_5F_NAME,
+                                                                                        const GGS__5B_templateReplacementAST_5D_ & in_TEMPLATE_5F_REPLACEMENT_5F_LIST,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  String result ;
+  uint32_t columnMarker = 0 ;
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   Lexique\n//--------------------------------------------------------------------------------------------------\n\n#include \"utf32.h\"\n#include \"scanner_actions.h\"\n#include \"LexiqueIntrospection.h\"\n\n//--------------------------------------------------------------------------------------------------\n\ncTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (void)") ;
+  UpEnumerator_lexicalAttributeMap enumerator_492 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
+  const bool bool_0 = true ;
+  if (enumerator_492.hasCurrentObject () && bool_0) {
+  result.appendString (" :\n") ;
+    while (enumerator_492.hasCurrentObject () && bool_0) {
+    result.appendString ("mLexicalAttribute_") ;
+    result.appendString (enumerator_492.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 14)).stringValue ()) ;
+    result.appendString (" ()") ;
+      enumerator_492.gotoNextObject () ;
+      if (enumerator_492.hasCurrentObject () && bool_0) {
+      result.appendString (",\n") ;
+      }
+    }
+  }
+  result.appendString (" {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nLexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (") ;
+  columnMarker = result.currentColumn () ;
+  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const String & inSourceFileName,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("COMMA_LOCATION_ARGS) :\nLexique (\n  inCallerCompiler, inSourceFileName,\n  inOpenTemplateDelimiter, inCloseTemplateDelimiter,\n  inTemplateReplacementArray, inTemplateReplacementArrayCount\n  COMMA_THERE) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nLexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (") ;
+  columnMarker = result.currentColumn () ;
+  result.appendString ("Compiler * inCallerCompiler,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const String & inSourceString,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const String & inStringForError,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inOpenTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const std::initializer_list <utf32> & inCloseTemplateDelimiter,\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const TemplateDelimiter inTemplateReplacementArray [],\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("const int32_t inTemplateReplacementArrayCount\n              ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("COMMA_LOCATION_ARGS) :\nLexique (\n  inCallerCompiler, inSourceString, inStringForError,\n  inOpenTemplateDelimiter, inCloseTemplateDelimiter,\n  inTemplateReplacementArray, inTemplateReplacementArrayCount\n  COMMA_THERE) {\n}\n\n//--------------------------------------------------------------------------------------------------\n//                        Lexical error message list\n//--------------------------------------------------------------------------------------------------\n") ;
+  UpEnumerator_lexicalMessageMap enumerator_2577 (in_LEXICAL_5F_MESSAGE_5F_MAP) ;
+  while (enumerator_2577.hasCurrentObject ()) {
+  result.appendString ("\nstatic const char * gLexicalMessage_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_2577.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString (" = ") ;
+  result.appendString (enumerator_2577.current_mLexicalMessage (HERE).readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 58)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_2577.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//                getMessageForTerminal\n//--------------------------------------------------------------------------------------------------\n\nString Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::getMessageForTerminal (const int32_t inTerminalIndex) const {\n  String result = \"<unknown>\" ;\n  if ((inTerminalIndex >= 0) && (inTerminalIndex < ") ;
+  result.appendString (in_TERMINAL_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 67)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 67)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 67)).stringValue ()) ;
+  result.appendString (")) {\n    static const char * syntaxErrorMessageArray [") ;
+  result.appendString (in_TERMINAL_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 68)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 68)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 68)).stringValue ()) ;
+  result.appendString ("] = {kEndOfSourceLexicalErrorMessage") ;
+  UpEnumerator__5B_terminalAST_5D_ enumerator_3376 (in_TERMINAL_5F_LIST) ;
+  while (enumerator_3376.hasCurrentObject ()) {
+  result.appendString (",\n        ") ;
+  result.appendString (enumerator_3376.current_entry (HERE).readProperty_mSyntaxErrorMessage ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 70)).stringValue ()) ;
+    enumerator_3376.gotoNextObject () ;
+  }
+  result.appendString ("\n    } ;\n    result = syntaxErrorMessageArray [inTerminalIndex] ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//                      U N I C O D E    S T R I N G S\n//--------------------------------------------------------------------------------------------------\n") ;
+  UpEnumerator_stringset enumerator_3860 (in_STRINGS_5F_IN_5F_EXPLICIT_5F_RULES) ;
+  while (enumerator_3860.hasCurrentObject ()) {
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = GGS_bool (ComparisonKind::greaterThan, enumerator_3860.current_key (HERE).getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 83)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+    result.appendString ("\n//--- Unicode string for '$") ;
+    result.appendString (enumerator_3860.current_key (HERE).getter_utf_38_RepresentationWithoutDelimiters (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 84)).stringValue ()) ;
+    result.appendString ("$'\nstatic const std::initializer_list <utf32> kUnicodeString_") ;
+    result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+    result.appendString ("_") ;
+    result.appendString (enumerator_3860.current_key (HERE).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 85)).stringValue ()) ;
+    result.appendString (" = ") ;
+    result.appendString (enumerator_3860.current_key (HERE).getter_utf_33__32_Representation (GGS_bool (false) COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 85)).stringValue ()) ;
+    result.appendString (" ;\n") ;
+    }
+  }
+    enumerator_3860.gotoNextObject () ;
+  }
+  result.appendString ("\n") ;
+  UpEnumerator_lexicalExplicitTokenListMapMap enumerator_4297 (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP) ;
+  while (enumerator_4297.hasCurrentObject ()) {
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//             Key words table '") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString ("'\n//--------------------------------------------------------------------------------------------------\n\nstatic const int32_t ktable_size_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString (" = ") ;
+  result.appendString (enumerator_4297.current_mExplicitTokenListMap (HERE).getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 94)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 94)).stringValue ()) ;
+  result.appendString (" ;\n\nstatic const C_unicode_lexique_table_entry ktable_for_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString (" [ktable_size_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString ("] = {\n") ;
+  UpEnumerator_sortedTokenArray enumerator_4968 (enumerator_4297.current_mTokenSortedList (HERE)) ;
+  while (enumerator_4968.hasCurrentObject ()) {
+  result.appendString ("  C_unicode_lexique_table_entry (kUnicodeString_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_4968.current_entry (HERE).readProperty_mName ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 97)).stringValue ()) ;
+  result.appendString (", Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::kToken_") ;
+  result.appendString (enumerator_4968.current_entry (HERE).readProperty_mTerminalName ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 97)).stringValue ()) ;
+  result.appendString (")") ;
+    enumerator_4968.gotoNextObject () ;
+    if (enumerator_4968.hasCurrentObject ()) {
+    result.appendString (",\n") ;
+    }
+  }
+  result.appendString ("\n} ;\n\nint32_t Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::search_into_") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString (" (const String & inSearchedString) {\n  return searchInList (inSearchedString, ktable_for_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString (", ktable_size_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_") ;
+  result.appendString (enumerator_4297.current_lkey (HERE).readProperty_string ().stringValue ()) ;
+  result.appendString (") ;\n}\n\n") ;
+    enumerator_4297.gotoNextObject () ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//                          getCurrentTokenString\n//--------------------------------------------------------------------------------------------------\n\nString Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::getCurrentTokenString (const cToken * inTokenPtr) const {\n  const cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" * ptr = (const cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" *) inTokenPtr ;\n  String s ;\n  if (ptr == nullptr) {\n    s.appendCString (\"$$\") ;\n  }else{\n    switch (ptr->mTokenCode) {\n    case kToken_:\n      s.appendCString (\"$$\") ;\n      break ;\n") ;
+  UpEnumerator__5B_terminalAST_5D_ enumerator_6237 (in_TERMINAL_5F_LIST) ;
+  while (enumerator_6237.hasCurrentObject ()) {
+  result.appendString ("    case kToken_") ;
+  result.appendString (enumerator_6237.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 121)).stringValue ()) ;
+  result.appendString (":\n      s.appendChar (utf32 ('$')) ;\n      s.appendCString (") ;
+  result.appendString (enumerator_6237.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 123)).stringValue ()) ;
+  result.appendString (") ;\n      s.appendChar (utf32 ('$')) ;\n") ;
+  UpEnumerator__5B_lexicalSentValue_5D_ enumerator_6558 (enumerator_6237.current_entry (HERE).readProperty_mSentAttributeList ()) ;
+  while (enumerator_6558.hasCurrentObject ()) {
+  result.appendString ("      s.appendChar (utf32 (' ')) ;\n      s.") ;
+  result.appendString (extensionGetter_appendMethodName (enumerator_6558.current_entry (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 127)).stringValue ()) ;
+  result.appendString (" (ptr->mLexicalAttribute_") ;
+  result.appendString (enumerator_6558.current_entry (HERE).readProperty_mLexicalAttributeName ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 127)).stringValue ()) ;
+  result.appendString (extensionGetter_appendArgumentOfMethod (enumerator_6558.current_entry (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 127)).stringValue ()) ;
+  result.appendString (") ;\n") ;
+    enumerator_6558.gotoNextObject () ;
+  }
+  result.appendString ("      break ;\n") ;
+    enumerator_6237.gotoNextObject () ;
+  }
+  result.appendString ("    default:\n      break ;\n    }\n  }\n  return s ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//                           Template Delimiters\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  UpEnumerator__5B_templateDelimitorAST_5D_ enumerator_7186 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTemplateDelimitorList ()) ;
+  const bool bool_2 = true ;
+  if (enumerator_7186.hasCurrentObject () && bool_2) {
+  result.appendString ("static const TemplateDelimiter ") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_kTemplateDefinitionArray [") ;
+  result.appendString (in_TEMPLATE_5F_DELIMITOR_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 143)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 143)).stringValue ()) ;
+  result.appendString ("] = {\n") ;
+    while (enumerator_7186.hasCurrentObject () && bool_2) {
+    result.appendString ("  TemplateDelimiter (kUnicodeString_") ;
+    result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+    result.appendString ("_") ;
+    result.appendString (enumerator_7186.current_entry (HERE).readProperty_mStartString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 144)).stringValue ()) ;
+    result.appendString (", ") ;
+    result.appendString (enumerator_7186.current_entry (HERE).readProperty_mStartString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 144)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 144)).stringValue ()) ;
+    result.appendString (", ") ;
+    GalgasBool test_3 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_3) {
+      test_3 = GGS_bool (ComparisonKind::equal, enumerator_7186.current_entry (HERE).readProperty_mEndString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 145)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      if (GalgasBool::boolTrue == test_3) {
+      result.appendString ("{}, 0,") ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_3) {
+    result.appendString ("kUnicodeString_") ;
+    result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+    result.appendString ("_") ;
+    result.appendString (enumerator_7186.current_entry (HERE).readProperty_mEndString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 148)).stringValue ()) ;
+    result.appendString (", ") ;
+    result.appendString (enumerator_7186.current_entry (HERE).readProperty_mEndString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 148)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 148)).stringValue ()) ;
+    result.appendString (",") ;
+    }
+    result.appendString (" nullptr, ") ;
+    result.appendString (enumerator_7186.current_entry (HERE).readProperty_mPreservesStartDelimiter ().operator_not (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 151)).getter_cString (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 151)).stringValue ()) ;
+    result.appendString (")") ;
+      enumerator_7186.gotoNextObject () ;
+      if (enumerator_7186.hasCurrentObject () && bool_2) {
+      result.appendString (",\n") ;
+      }
+    }
+  result.appendString ("\n} ;\n") ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//                           Template Replacements\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  UpEnumerator__5B_templateReplacementAST_5D_ enumerator_8227 (in_TEMPLATE_5F_REPLACEMENT_5F_LIST) ;
+  const bool bool_4 = true ;
+  if (enumerator_8227.hasCurrentObject () && bool_4) {
+  result.appendString ("static const TemplateDelimiter ") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("_kTemplateReplacementArray [") ;
+  result.appendString (in_TEMPLATE_5F_REPLACEMENT_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 162)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 162)).stringValue ()) ;
+  result.appendString ("] = {\n") ;
+    while (enumerator_8227.hasCurrentObject () && bool_4) {
+    result.appendString ("  TemplateDelimiter (kUnicodeString_") ;
+    result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+    result.appendString ("_") ;
+    result.appendString (enumerator_8227.current_entry (HERE).readProperty_mMatchString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 164)).stringValue ()) ;
+    result.appendString (", ") ;
+    result.appendString (enumerator_8227.current_entry (HERE).readProperty_mMatchString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 164)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 164)).stringValue ()) ;
+    result.appendString (", kUnicodeString_") ;
+    result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+    result.appendString ("_") ;
+    result.appendString (enumerator_8227.current_entry (HERE).readProperty_mReplacementString ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 165)).stringValue ()) ;
+    result.appendString (", ") ;
+    result.appendString (enumerator_8227.current_entry (HERE).readProperty_mReplacementString ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 165)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 165)).stringValue ()) ;
+    result.appendString (", ") ;
+    GalgasBool test_5 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_5) {
+      test_5 = GGS_bool (ComparisonKind::equal, enumerator_8227.current_entry (HERE).readProperty_mReplacementFunction ().readProperty_string ().getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 166)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      if (GalgasBool::boolTrue == test_5) {
+      result.appendString ("nullptr") ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_5) {
+    result.appendString ("scanner_routine_") ;
+    result.appendString (enumerator_8227.current_entry (HERE).readProperty_mReplacementFunction ().readProperty_string ().stringValue ()) ;
+    }
+    result.appendString (", true)") ;
+      enumerator_8227.gotoNextObject () ;
+      if (enumerator_8227.hasCurrentObject () && bool_4) {
+      result.appendString (",\n") ;
+      }
+    }
+  result.appendString ("\n} ;\n") ;
+  }
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n//               INTERNAL PARSE LEXICAL TOKEN\n//--------------------------------------------------------------------------------------------------\n\nvoid Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::internalParseLexicalToken (cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" & token) {\n") ;
+  GalgasBool test_6 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_6) {
+    test_6 = in_USE_5F_LOOP_5F_LOCAL_5F_VARIABLE.boolEnum () ;
+    if (GalgasBool::boolTrue == test_6) {
+    result.appendString ("  bool loop = true ;\n") ;
+    }
+  }
+  UpEnumerator_lexicalAttributeMap enumerator_9410 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
+  while (enumerator_9410.hasCurrentObject ()) {
+  result.appendString ("  token.mLexicalAttribute_") ;
+  result.appendString (enumerator_9410.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 186)).stringValue ()) ;
+  result.appendString (extensionGetter_initialization (enumerator_9410.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 186)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_9410.gotoNextObject () ;
+  }
+  result.appendString ("  mTokenStartLocation = mCurrentLocation ;\n  try{\n") ;
+  if (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).isValid ()) {
+    result.incIndentation (int32_t (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).uintValue ())) ;
+  }
+  UpEnumerator__5B_abstractLexicalRuleAST_5D_ enumerator_9643 (in_LEXICAL_5F_RULE_5F_LIST) ;
+  while (enumerator_9643.hasCurrentObject ()) {
+  result.appendString (callExtensionGetter_generateLexicalRuleCode ((const cPtr_abstractLexicalRuleAST *) enumerator_9643.current_entry (HERE).ptr (), in_LEXIQUE_5F_IDENTIFIER, in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT, inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 193)).stringValue ()) ;
+    enumerator_9643.gotoNextObject () ;
+  }
+  if (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).isValid ()) {
+    result.incIndentation (- int32_t (GGS_bigint ("4", inCompiler  COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 191)).uintValue ())) ;
+  }
+  result.appendString ("if (testForInputUTF32Char (utf32 ('\\0'))) { // End of source text \?\n      token.mTokenCode = kToken_ ; // Empty string code\n    }else{ // Unknown input character\n      unknownCharacterLexicalError (LINE_AND_SOURCE_FILE) ;\n      token.mTokenCode = -1 ; // No token\n      advance () ; // ... go throught unknown character\n    }\n  }catch (const C_lexicalErrorException &) {\n    token.mTokenCode = -1 ; // No token\n    advance () ; // ... go throught unknown character\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nbool Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::parseLexicalToken (void) {\n  cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" token ;\n  token.mTokenCode = -1 ;\n//--- Loop until found token or reached end of text\n  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\\0')) {\n  //--- Reached open delimiter in text mode \?\n    if (mTemplateTextMode && (mCurrentChar.u32 () != '\\0')) {\n      const bool foundEnterCodeModeString = testForInputUTF32String (mEnterCodeModeString, true) ;\n      if (foundEnterCodeModeString) {\n        mTemplateTextMode = false ; // Go to code mode\n      }\n    }\n  //--- In text mode perform replacement if needed\n    if (mTemplateTextMode && (mCurrentChar.u32 () != '\\0')) {\n      bool found = false ;\n      for (int32_t i=0 ; (i<mTemplateReplacementArrayCount) && !found ; i++) {\n        found = testForInputUTF32String (mTemplateReplacementArray [i].mStartString, true) ;\n        if (found) {\n          token.mTemplateStringBeforeToken.appendString (mTemplateReplacementArray [i].mEndString) ;\n        }\n      }\n      if (!found) {\n        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;\n        advance () ;\n      }\n    }\n  //--- In code mode, parse token\n    if (!mTemplateTextMode && (mCurrentChar.u32 () != '\\0')) {\n      const bool foundExitCodeModeString = (mExitCodeModeString.size () > 0) && testForInputUTF32String (mExitCodeModeString, true) ;\n      if (foundExitCodeModeString) {\n        token.mTokenCode = -1 ; // No token found\n        mTemplateTextMode = true ; // Go to text mode\n      }else{\n        internalParseLexicalToken (token) ;\n      }\n    }\n  }\n//--- If reached end of text, return token code 0\n  if (mCurrentChar.u32 () == '\\0') {\n    token.mTokenCode = kToken_ ; // Reached end of text\n    enterToken (token) ;\n  }\n  return token.mTokenCode > 0 ;\n}\n\n/* bool Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::parseLexicalToken (void) {\n  cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" token ;\n  token.mTokenCode = -1 ;\n  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\\0')) {\n    internalParseLexicalToken (token) ;\n  }\n  if (mCurrentChar.u32 () == '\\0') {\n    token.mTokenCode = 0 ;\n    enterToken (token) ;\n  }\n  return token.mTokenCode > 0 ;\n} */\n\n//--------------------------------------------------------------------------------------------------\n//                         E N T E R    T O K E N\n//--------------------------------------------------------------------------------------------------\n\nvoid Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::enterToken (cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" & ioToken) {\n  cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" * ptr = nullptr ;\n  macroMyNew (ptr, cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" ()) ;\n  ptr->mTokenCode = ioToken.mTokenCode ;\n  ptr->mStartLocation = mTokenStartLocation ;\n  ptr->mEndLocation = mTokenEndLocation ;\n  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;\n  ioToken.mTemplateStringBeforeToken = \"\" ;\n") ;
+  UpEnumerator_lexicalAttributeMap enumerator_13267 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
+  while (enumerator_13267.hasCurrentObject ()) {
+  result.appendString ("  ptr->mLexicalAttribute_") ;
+  result.appendString (enumerator_13267.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 283)).stringValue ()) ;
+  result.appendString (" = ioToken.mLexicalAttribute_") ;
+  result.appendString (enumerator_13267.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 283)).stringValue ()) ;
+  result.appendString (" ;\n") ;
+    enumerator_13267.gotoNextObject () ;
+  }
+  result.appendString ("  enterTokenFromPointer (ptr) ;\n}\n\n//--------------------------------------------------------------------------------------------------\n//               A T T R I B U T E   A C C E S S\n") ;
+  UpEnumerator_lexicalAttributeMap enumerator_13656 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
+  while (enumerator_13656.hasCurrentObject ()) {
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n\n") ;
+  result.appendString (extensionGetter_cppTypeName (enumerator_13656.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 293)).stringValue ()) ;
+  result.appendString (" Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::attributeValue_") ;
+  result.appendString (enumerator_13656.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 293)).stringValue ()) ;
+  result.appendString (" (void) const {\n  cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" * ptr = (cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" *) currentTokenPtr (HERE) ;\n  return ptr->mLexicalAttribute_") ;
+  result.appendString (enumerator_13656.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 295)).stringValue ()) ;
+  result.appendString (" ;\n}\n\n") ;
+    enumerator_13656.gotoNextObject () ;
+  }
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//         A S S I G N    F R O M    A T T R I B U T E\n") ;
+  UpEnumerator_lexicalAttributeMap enumerator_14349 (in_LEXICAL_5F_ATTRIBUTE_5F_MAP) ;
+  while (enumerator_14349.hasCurrentObject ()) {
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n\nGGS_l") ;
+  result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_14349.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 303)).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 303)).stringValue ()) ;
+  result.appendString (" Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::synthetizedAttribute_") ;
+  result.appendString (enumerator_14349.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 303)).stringValue ()) ;
+  result.appendString (" (void) const {\n  cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" * ptr = (cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" *) currentTokenPtr (HERE) ;\n  macroValidSharedObject (ptr, cTokenFor_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (") ;\n  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;\n  GGS_") ;
+  result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_14349.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 307)).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 307)).stringValue ()) ;
+  result.appendString (" value (ptr->mLexicalAttribute_") ;
+  result.appendString (enumerator_14349.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 307)).stringValue ()) ;
+  result.appendString (") ;\n  GGS_l") ;
+  result.appendString (extensionGetter_lexicalTypeBaseName (enumerator_14349.current_mLexicalType (HERE), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 308)).getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 308)).stringValue ()) ;
+  result.appendString (" result (value, currentLocation) ;\n  return result ;\n}\n\n") ;
+    enumerator_14349.gotoNextObject () ;
+  }
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//                         I N T R O S P E C T I O N\n//--------------------------------------------------------------------------------------------------\n\n GGS__5B_string_5D_ Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::symbols (LOCATION_ARGS) {\n  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;\n") ;
+  UpEnumerator__5B_terminalAST_5D_ enumerator_15726 (in_LEXIQUE_5F_ANALYSIS_5F_CONTEXT.readProperty_mTerminalList ()) ;
+  while (enumerator_15726.hasCurrentObject ()) {
+  result.appendString ("  result.plusPlusAssignOperation (GGS_string (") ;
+  result.appendString (enumerator_15726.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 319)).stringValue ()) ;
+  result.appendString (") COMMA_HERE) ;\n") ;
+    enumerator_15726.gotoNextObject () ;
+  }
+  result.appendString ("  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void getKeywordLists_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (GenericUniqueArray <String> & ") ;
+  GalgasBool test_7 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_7) {
+    test_7 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 327)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_7) {
+    result.appendString ("/* ioList */") ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_7) {
+  result.appendString ("ioList") ;
+  }
+  result.appendString (") {\n") ;
+  UpEnumerator_lexicalExplicitTokenListMapMap enumerator_16246 (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP) ;
+  while (enumerator_16246.hasCurrentObject ()) {
+  result.appendString ("  ioList.appendObject (") ;
+  result.appendString (in_LEXIQUE_5F_COMPONENT_5F_NAME.add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 331)).add_operation (enumerator_16246.current_lkey (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 331)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 331)).stringValue ()) ;
+  result.appendString (") ;\n") ;
+    enumerator_16246.gotoNextObject () ;
+  }
+  result.appendString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic void getKeywordsForIdentifier_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (" (") ;
+  columnMarker = result.currentColumn () ;
+  result.appendString ("const String & ") ;
+  GalgasBool test_8 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_8) {
+    test_8 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 337)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_8) {
+    result.appendString ("/* inIdentifier */") ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_8) {
+  result.appendString ("inIdentifier") ;
+  }
+  result.appendString (",\n     ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("bool & ") ;
+  GalgasBool test_9 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_9) {
+    test_9 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 338)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_9) {
+    result.appendString ("/* ioFound */") ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_9) {
+  result.appendString ("ioFound") ;
+  }
+  result.appendString (",\n     ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("GenericUniqueArray <String> & ") ;
+  GalgasBool test_10 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_10) {
+    test_10 = GGS_bool (ComparisonKind::equal, in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 339)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_10) {
+    result.appendString ("/* ioList */") ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_10) {
+  result.appendString ("ioList") ;
+  }
+  result.appendString (") {\n") ;
+  UpEnumerator_lexicalExplicitTokenListMapMap enumerator_16951 (in_LEXICAL_5F_TOKEN_5F_LIST_5F_MAP) ;
+  while (enumerator_16951.hasCurrentObject ()) {
+  result.appendString ("  if (inIdentifier == ") ;
+  result.appendString (in_LEXIQUE_5F_COMPONENT_5F_NAME.add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 343)).add_operation (enumerator_16951.current_lkey (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 343)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 343)).stringValue ()) ;
+  result.appendString (") {\n    ioFound = true ;\n") ;
+  UpEnumerator_sortedTokenArray enumerator_17134 (enumerator_16951.current_mTokenSortedList (HERE)) ;
+  while (enumerator_17134.hasCurrentObject ()) {
+  result.appendString ("    ioList.appendObject (") ;
+  result.appendString (enumerator_17134.current_entry (HERE).readProperty_mName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 346)).stringValue ()) ;
+  result.appendString (") ;\n") ;
+    enumerator_17134.gotoNextObject () ;
+  }
+  result.appendString ("    ioList.sortArrayUsingCompareMethod() ;\n  }\n") ;
+    enumerator_16951.gotoNextObject () ;
+  }
+  result.appendString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic LexiqueIntrospection lexiqueIntrospection_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("\n__attribute__ ((used))\n__attribute__ ((unused)) (getKeywordLists_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (", getKeywordsForIdentifier_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString (") ;\n\n//--------------------------------------------------------------------------------------------------\n//   S T Y L E   I N D E X    F O R    T E R M I N A L\n//--------------------------------------------------------------------------------------------------\n\nuint32_t Lexique_") ;
+  result.appendString (in_LEXIQUE_5F_IDENTIFIER.stringValue ()) ;
+  result.appendString ("::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§\n  static const uint32_t kTerminalSymbolStyles [") ;
+  result.appendString (in_TERMINAL_5F_LIST.getter_count (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 364)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 364)).getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 364)).stringValue ()) ;
+  result.appendString ("] = {0") ;
+  UpEnumerator__5B_terminalAST_5D_ enumerator_18120 (in_TERMINAL_5F_LIST) ;
+  while (enumerator_18120.hasCurrentObject ()) {
+  result.appendString (",\n    ") ;
+  result.appendString (enumerator_18120.current_entry (HERE).readProperty_mStyleIndex ().getter_string (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 366)).stringValue ()) ;
+  result.appendString (" /* ") ;
+  result.appendString (in_LEXIQUE_5F_COMPONENT_5F_NAME.stringValue ()) ;
+  result.appendString ("_1_") ;
+  result.appendString (enumerator_18120.current_entry (HERE).readProperty_mTerminalName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique_implementation-galgas3.cpp.galgasTemplate", 366)).stringValue ()) ;
+  result.appendString (" */") ;
+    enumerator_18120.gotoNextObject () ;
+  }
+  result.appendString ("\n  } ;\n  return (inTerminalIndex >= 0) \? kTerminalSymbolStyles [inTerminalIndex] : 0 ;\n}\n\n") ;
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -14211,7 +14048,7 @@ const GALGAS_TypeDescriptor * GGS_sortedLexicalStyleArray::staticTypeDescriptor 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'lexicalTemplates'
+//   Filewrapper lexicalTemplates
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -14366,7 +14203,7 @@ GGS_string GGS_lexicalTemplates::class_func_swiftUILexicalStyles (const GGS_sort
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'targetGalgas3GenerationFileWrapper'
+//   Filewrapper targetGalgas3GenerationFileWrapper
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of 'makefile-arm64-linux-on-macosx' directory

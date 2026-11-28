@@ -7140,7 +7140,7 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ : public AC_GALG
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'grammarGenerationTemplate'
+// Filewrapper grammarGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 

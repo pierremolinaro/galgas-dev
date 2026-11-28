@@ -1553,7 +1553,7 @@ class cPtr_filewrapperTypeForGeneration : public cPtr_semanticTypeForGeneration 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'filewrapperGenerationTemplate'
+// Filewrapper filewrapperGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -2643,7 +2643,7 @@ class cPtr_sortedArrayTypeForGeneration : public cPtr_semanticTypeForGeneration 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'sortedArrayTypeGenerationTemplate'
+// Filewrapper sortedArrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -3012,7 +3012,7 @@ class cPtr_classTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'classGenerationTemplate'
+// Filewrapper classGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -7890,7 +7890,7 @@ class GGS_bool callExtensionGetter_compareInstructionSyntaxSignature (const cPtr
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'projectCreationFileWrapper'
+// Filewrapper projectCreationFileWrapper
 //--------------------------------------------------------------------------------------------------
 
 

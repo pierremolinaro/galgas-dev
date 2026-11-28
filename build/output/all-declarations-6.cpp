@@ -187,7 +187,7 @@ const GALGAS_TypeDescriptor * GGS_dictionaryTypeForGeneration::staticTypeDescrip
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'dictionaryGenerationTemplate'
+//   Filewrapper dictionaryGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -1076,7 +1076,7 @@ const GALGAS_TypeDescriptor * GGS_structTypeForGeneration::staticTypeDescriptor 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'structureGenerationTemplate'
+//   Filewrapper structureGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -4198,7 +4198,7 @@ const GALGAS_TypeDescriptor * GGS_enumTypeForGeneration::staticTypeDescriptor (v
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'enumGenerationTemplate'
+//   Filewrapper enumGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -5041,7 +5041,7 @@ const GALGAS_TypeDescriptor * GGS_optionSetTypeForGeneration::staticTypeDescript
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'structGenerationTemplate'
+//   Filewrapper structGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -6217,7 +6217,7 @@ const GALGAS_TypeDescriptor * GGS_graphDeclarationForGeneration::staticTypeDescr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'graphGenerationTemplate'
+//   Filewrapper graphGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -7356,7 +7356,7 @@ const GALGAS_TypeDescriptor * GGS_optionalTypeForGeneration::staticTypeDescripto
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'optionalTypeGenerationTemplate'
+//   Filewrapper optionalTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -10803,7 +10803,7 @@ const GALGAS_TypeDescriptor * GGS_mapTypeForGeneration::staticTypeDescriptor (vo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'mapGenerationTemplate'
+//   Filewrapper mapGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory

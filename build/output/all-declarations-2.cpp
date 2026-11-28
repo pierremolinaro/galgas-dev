@@ -1,8 +1,6 @@
 #include "all-declarations-2.h"
 //--------------------------------------------------------------------------------------------------
-//
-//     L E X I Q U E
-//
+//   Lexique
 //--------------------------------------------------------------------------------------------------
 
 #include "utf32.h"
@@ -550,7 +548,7 @@ static const std::initializer_list <utf32> kUnicodeString_projectComponentScanne
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'attributeKeyWordList'      
+//             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t ktable_size_projectComponentScanner_attributeKeyWordList = 19 ;
@@ -582,7 +580,7 @@ int32_t Lexique_projectComponentScanner::search_into_attributeKeyWordList (const
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'galgasDelimitorsList'      
+//             Key words table 'galgasDelimitorsList'
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t ktable_size_projectComponentScanner_galgasDelimitorsList = 3 ;
@@ -776,41 +774,6 @@ String Lexique_projectComponentScanner::getCurrentTokenString (const cToken * in
 //                           Template Replacements
 //--------------------------------------------------------------------------------------------------
 
-
-//--------------------------------------------------------------------------------------------------
-//            Terminal Symbols as end of script in template mark
-//--------------------------------------------------------------------------------------------------
-
-// static const bool projectComponentScanner_kEndOfScriptInTemplateArray [28] = {
-  // false /* identifier */,
-  // false /* literalInt */,
-  // false /* 'char' */,
-  // false /* comment */,
-  // false /* commentMark */,
-  // false /* "string" */,
-  // false /* #macAppBundleBaseName */,
-  // false /* #codeblocks-linux32 */,
-  // false /* #codeblocks-linux64 */,
-  // false /* #codeblocks-windows */,
-  // false /* #libpmCustomPath */,
-  // false /* #productName */,
-  // false /* #version */,
-  // false /* #macCodeSign */,
-  // false /* #makefile-macosx */,
-  // false /* #makefile-unix */,
-  // false /* #makefile-x86linux32-on-macosx */,
-  // false /* #makefile-x86linux64-on-macosx */,
-  // false /* #makefile-arm64-linux-on-macosx */,
-  // false /* #makefile-win32-on-macosx */,
-  // false /* #macSwiftApp */,
-  // false /* #lexical-style */,
-  // false /* #bool-build-option */,
-  // false /* #string-build-option */,
-  // false /* #u32-build-option */,
-  // false /* . */,
-  // false /* : */,
-  // false /* -> */
-// } ;
 
 //--------------------------------------------------------------------------------------------------
 //               INTERNAL PARSE LEXICAL TOKEN
@@ -15561,7 +15524,7 @@ const GALGAS_TypeDescriptor * GGS_formalInputParameterForGeneration::staticTypeD
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'typeGenerationTemplate'
+//   Filewrapper typeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- File '/galgas-predefined-entities.txt'

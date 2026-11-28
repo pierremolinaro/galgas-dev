@@ -60,9 +60,9 @@ syntax extension galgas4DeclarationsSyntax {
       filewrapperBinaryFileExtensionList ++= pathExtension
     while
       $#template$
-      $identifier$ (?let mFilewrapperTemplateName)
+      $identifier$ (?let filewrapperTemplateName)
       $:$
-      $"string"$ (?let mFilewrapperTemplatePath)
+      $"string"$ (?let filewrapperTemplatePath)
       var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()
       $($
       select
@@ -87,15 +87,16 @@ syntax extension galgas4DeclarationsSyntax {
       end
       $)$
       filewrapperTemplateList ++= @(
-        mFilewrapperTemplateName,
-        mFilewrapperTemplatePath,
+        filewrapperTemplateName,
+        filewrapperTemplatePath,
         filewrapperTemplateFormalInputParameters
       )
     while
       $template$
-      $identifier$ (?let mFilewrapperTemplateName)
+      $identifier$ (?let filewrapperTemplateName)
+      warning filewrapperTemplateName : "DEPRECATED"
       $:$
-      $"string"$ (?let mFilewrapperTemplatePath)
+      $"string"$ (?let filewrapperTemplatePath)
       var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()
       $($
       select
@@ -120,8 +121,8 @@ syntax extension galgas4DeclarationsSyntax {
       end
       $)$
       filewrapperTemplateListEX ++= @(
-        mFilewrapperTemplateName,
-        mFilewrapperTemplatePath,
+        filewrapperTemplateName,
+        filewrapperTemplatePath,
         filewrapperTemplateFormalInputParameters
       )
     end
@@ -674,7 +675,7 @@ filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_gene
     ?@string GENERATED_INSTRUCTION_STRING
   )
 
-  template filewrapperDeclaration : "filewrapper-contents-declaration.h.galgasTemplate" (
+  #template filewrapperDeclaration : "filewrapper-contents-declaration.h.galgasTemplate" (
     ?[@string] FILE_INDEX_STRING_LIST,
     ?[@string] DIRECTORY_INDEX_STRING_LIST,
     ?[@string] TEXT_CONTENT_INDEX_STRING_LIST,
@@ -682,7 +683,7 @@ filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_gene
     ?@string FILEWRAPPER_NAME
   )
 
-  template filewrapperImplementation : "filewrapper-contents-implementation.cpp.galgasTemplate" (
+  #template filewrapperImplementation : "filewrapper-contents-implementation.cpp.galgasTemplate" (
     ?@string FILEWRAPPER_NAME,
     ?@string FILEWRAPPER_IMPLEMENTATION
   )

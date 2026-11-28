@@ -9,7 +9,7 @@
 #include "all-declarations-1.h"
 
 //--------------------------------------------------------------------------------------------------
-//LEXIQUE projectComponentScanner
+//   LEXIQUE  projectComponentScanner
 //--------------------------------------------------------------------------------------------------
 //  EXTERN ROUTINES
 //--------------------------------------------------------------------------------------------------
@@ -8549,7 +8549,7 @@ class GGS_formalInputParameterForGeneration final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalInputParameterForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
-//§Filewrapper§ 'typeGenerationTemplate'
+// Filewrapper typeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 extern const char * gWrapperFileContent_0_typeGenerationTemplate ;

@@ -953,7 +953,7 @@ const GALGAS_TypeDescriptor * GGS__5B_galgasGUIComponentAST_5D_::staticTypeDescr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'guiGenerationTemplates'
+//   Filewrapper guiGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -6740,7 +6740,7 @@ const GALGAS_TypeDescriptor * GGS_buildOptionTypeForGeneration::staticTypeDescri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'buildOptionGenerationTemplate'
+//   Filewrapper buildOptionGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -7561,7 +7561,7 @@ const GALGAS_TypeDescriptor * GGS_buildOptionStringTypeForGeneration::staticType
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'buildOptionStringGenerationTemplate'
+//   Filewrapper buildOptionStringGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -8472,7 +8472,7 @@ const GALGAS_TypeDescriptor * GGS__5B_propertyInCollectionAST_5D_::staticTypeDes
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'predefinedTypeGenerationTemplate'
+//   Filewrapper predefinedTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -11219,7 +11219,7 @@ const GALGAS_TypeDescriptor * GGS__5B_productionRuleForGrammarAnalysis_5D_::stat
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'programFileGenerationTemplate'
+//   Filewrapper programFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
@@ -13796,7 +13796,7 @@ const GALGAS_TypeDescriptor * GGS_arrayTypeForGeneration::staticTypeDescriptor (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'arrayTypeGenerationTemplate'
+//   Filewrapper arrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory

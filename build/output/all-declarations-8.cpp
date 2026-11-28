@@ -15737,7 +15737,7 @@ const GALGAS_TypeDescriptor * GGS_nonTerminalSymbolMapForGrammarAnalysis::static
 }
 
 //--------------------------------------------------------------------------------------------------
-//Filewrapper 'grammarGenerationTemplate'
+//   Filewrapper grammarGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 //--- All files of '' directory
