@@ -32,7 +32,7 @@ syntax extension galgasTemplateInstructionSyntax {
   rule <template_instruction> (?!@galgasDeclarationAST _ioDeclarations,
                                !@templateAbstractInstructionAST outInstruction) {
     $!^$
-    outInstruction = @templateInstructionSetColumnAST ()
+    outInstruction = @templateInstructionApplyColumnAST ()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,7 +43,7 @@ syntax extension galgasTemplateInstructionSyntax {
 // AST
 //--------------------------------------------------------------------------------------------------
 
-final class @templateInstructionSetColumnAST : @templateAbstractInstructionAST {
+final class @templateInstructionApplyColumnAST : @templateAbstractInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -53,7 +53,7 @@ final class @templateInstructionSetColumnAST : @templateAbstractInstructionAST {
                                              ?!@unifiedTypeMap _ioTypeMap,
                                              ?!@localVarManager _ioVariableMap,
                                              ?![@templateInstructionForGeneration] ioInstructionList) {
-    ioInstructionList ++= @templateInstructionSetColumnForGeneration ()
+    ioInstructionList ++= @templateInstructionApplyColumnForGeneration ()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -64,7 +64,7 @@ final class @templateInstructionSetColumnAST : @templateAbstractInstructionAST {
 // CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @templateInstructionSetColumnForGeneration : @templateInstructionForGeneration {
+final class @templateInstructionApplyColumnForGeneration : @templateInstructionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -75,6 +75,7 @@ final class @templateInstructionSetColumnForGeneration : @templateInstructionFor
                                         ?!@bool ioUseColumnMarker) {
     ioUseColumnMarker = true
     ioGeneratedCode += "result.appendSpacesUntilColumn (columnMarker) ;\n"
+//    ioGeneratedCode += "columnMarker = result.currentColumn () ;\n"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

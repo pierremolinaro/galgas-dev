@@ -28,7 +28,7 @@ indexing grammar newTemplateGrammar "SLR" #template "#(" ... ")#" {
   syntax galgas4TypeDefinitionSyntax
   syntax galgasTemplateInstructionSyntax
 
-//  #templateReplacement "\\n" -> "\n"
+  #templateReplacement "\\n" -> "\n"
 
   #templateReplacement "##" -> "#"
 

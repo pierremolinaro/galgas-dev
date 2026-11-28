@@ -15611,7 +15611,7 @@ GGS_filewrapper GGS_typeGenerationTemplate::class_func_contents (UNUSED_LOCATION
   return GGS_filewrapper (gWrapperDirectory_0_typeGenerationTemplate) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @typeGenerationTemplate  unifiedClassBodyForType  §$§
+//Filewrapper @typeGenerationTemplate, template unifiedClassBodyForType
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_typeGenerationTemplate::class_func_unifiedClassBodyForType (const GGS_string & /* in_TYPE_5F_NAME */,
@@ -16754,7 +16754,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_unifiedClassBodyForType (const
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @typeGenerationTemplate  unifiedClassBodyForPackage  §$§
+//Filewrapper @typeGenerationTemplate, template unifiedClassBodyForPackage
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (const GGS_string & /* in_TYPE_5F_NAME */,
@@ -16958,7 +16958,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (co
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @typeGenerationTemplate  genericTypeImplementation  §$§
+//Filewrapper @typeGenerationTemplate, template genericTypeImplementation
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_typeGenerationTemplate::class_func_genericTypeImplementation (const GGS_string & in_TYPE_5F_NAME,
@@ -16998,7 +16998,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_genericTypeImplementation (con
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @typeGenerationTemplate  externTypeHeader1  §$§
+//Filewrapper @typeGenerationTemplate, template externTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_typeGenerationTemplate::class_func_externTypeHeader_31_ (const GGS_string & in_TYPE_5F_NAME,

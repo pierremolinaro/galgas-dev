@@ -10134,7 +10134,7 @@ GGS_filewrapper GGS_lexiqueGenerationTemplates::class_func_contents (UNUSED_LOCA
   return GGS_filewrapper (gWrapperDirectory_0_lexiqueGenerationTemplates) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @lexiqueGenerationTemplates  headerZone2  §$§
+//Filewrapper @lexiqueGenerationTemplates, template headerZone2
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (const GGS_string & in_LEXIQUE_5F_IDENTIFIER,
@@ -10366,7 +10366,7 @@ GGS_string GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (const GGS_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @lexiqueGenerationTemplates  implementationZone2Galgas3  §$§
+//Filewrapper @lexiqueGenerationTemplates, template implementationZone2Galgas3
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexiqueGenerationTemplates::class_func_implementationZone_32_Galgas_33_ (const GGS_string & in_LEXIQUE_5F_IDENTIFIER,
@@ -10981,7 +10981,7 @@ GGS_string GGS_lexiqueGenerationTemplates::class_func_implementationZone_32_Galg
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @lexiqueGenerationTemplates  swiftUIImplementationZone2  §$§
+//Filewrapper @lexiqueGenerationTemplates, template swiftUIImplementationZone2
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexiqueGenerationTemplates::class_func_swiftUIImplementationZone_32_ (const GGS_string & /* in_LEXIQUE_5F_HEADER_5F_FILE_5F_NAME */,
@@ -14243,7 +14243,7 @@ GGS_filewrapper GGS_lexicalTemplates::class_func_contents (UNUSED_LOCATION_ARGS)
   return GGS_filewrapper (gWrapperDirectory_0_lexicalTemplates) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @lexicalTemplates  swiftUILexicalStyles  §$§
+//Filewrapper @lexicalTemplates, template swiftUILexicalStyles
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexicalTemplates::class_func_swiftUILexicalStyles (const GGS_sortedLexicalStyleArray & in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY,
@@ -14653,7 +14653,7 @@ GGS_filewrapper GGS_targetGalgas_33_GenerationFileWrapper::class_func_contents (
   return GGS_filewrapper (gWrapperDirectory_0_targetGalgas_33_GenerationFileWrapper) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  clean_macosx  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template clean_macosx
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_macosx (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -14664,7 +14664,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_macosx
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_macosx  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_macosx
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_macosx (const GGS_string & in_PROJECT_5F_NAME,
@@ -14682,7 +14682,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_macosx
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_verbose_macosx  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_macosx
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbose_5F_macosx (Compiler * /* inCompiler */
@@ -14692,7 +14692,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_debug_macosx  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_macosx
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_5F_macosx (Compiler * /* inCompiler */
@@ -14702,7 +14702,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_release_macosx  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_macosx
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_release_5F_macosx (Compiler * /* inCompiler */
@@ -14712,7 +14712,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_lto_macosx  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_macosx
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F_macosx (Compiler * /* inCompiler */
@@ -14722,7 +14722,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  clean_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template clean_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_unix (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -14733,7 +14733,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_unix (
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_unix (const GGS_string & in_PROJECT_5F_NAME,
@@ -14751,7 +14751,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_unix (
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_verbose_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbose_5F_unix (Compiler * /* inCompiler */
@@ -14761,7 +14761,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_debug_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_5F_unix (Compiler * /* inCompiler */
@@ -14771,7 +14771,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_release_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_release_5F_unix (Compiler * /* inCompiler */
@@ -14781,7 +14781,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_lto_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F_unix (Compiler * /* inCompiler */
@@ -14791,7 +14791,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  install_unix  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template install_unix
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_install_5F_unix (Compiler * /* inCompiler */
@@ -14801,7 +14801,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_install_5F_unix
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  clean_x86linux32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template clean_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -14812,7 +14812,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_x_38__
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_x86linux32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const GGS_string & in_PROJECT_5F_NAME,
@@ -14830,7 +14830,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_x_38__
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_verbose_x86linux32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbose_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14840,7 +14840,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_debug_x86linux32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14850,7 +14850,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_release_x86linux32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_release_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14860,7 +14860,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_lto_x86linux32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14870,7 +14870,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  clean_x86linux64_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template clean_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_x_38__36_linux_36__34__5F_on_5F_mac (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -14881,7 +14881,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_x_38__
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_x86linux64_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_x_38__36_linux_36__34__5F_on_5F_mac (const GGS_string & in_PROJECT_5F_NAME,
@@ -14899,7 +14899,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_x_38__
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_verbose_x86linux64_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbose_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14909,7 +14909,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_debug_x86linux64_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14919,7 +14919,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_release_x86linux64_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_release_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14929,7 +14929,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_lto_x86linux64_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14939,7 +14939,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  clean_win32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template clean_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_win_33__32__5F_on_5F_mac (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -14950,7 +14950,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_win_33
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_win32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_win_33__32__5F_on_5F_mac (const GGS_string & in_PROJECT_5F_NAME,
@@ -14968,7 +14968,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_win_33
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_verbose_win32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbose_5F_win_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14978,7 +14978,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_debug_win32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_5F_win_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14988,7 +14988,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_lto_win32_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_win32_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F_win_33__32__5F_on_5F_mac (Compiler * /* inCompiler */
@@ -14998,7 +14998,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  clean_arm64_linux_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template clean_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_arm_36__34__5F_linux_5F_on_5F_mac (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -15009,7 +15009,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_arm_36
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_arm64_linux_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const GGS_string & in_PROJECT_5F_NAME,
@@ -15027,7 +15027,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_arm_36
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_verbose_arm64_linux_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbose_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * /* inCompiler */
@@ -15037,7 +15037,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_debug_arm64_linux_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * /* inCompiler */
@@ -15047,7 +15047,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_release_arm64_linux_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_release_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * /* inCompiler */
@@ -15057,7 +15057,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  build_lto_arm64_linux_on_mac  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * /* inCompiler */
@@ -15067,7 +15067,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  codeblocks_project  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template codeblocks_project
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_codeblocks_5F_project (const GGS_string & in_PROJECT_5F_NAME,
@@ -15416,7 +15416,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_codeblocks_5F_p
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  makefile_info_plist  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template makefile_info_plist
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_info_5F_plist (const GGS_string & in_PROJECT_5F_NAME,
@@ -15474,7 +15474,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_inf
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  makefile_build_xcode  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template makefile_build_xcode
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_build_5F_xcode (Compiler * /* inCompiler */
@@ -15484,7 +15484,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_bui
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  makefile_info_plist_strings  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template makefile_info_plist_strings
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_info_5F_plist_5F_strings (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -15495,7 +15495,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_inf
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  json_file_list  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template json_file_list
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_json_5F_file_5F_list (const GGS_stringset & in_HAND_5F_CODED_5F_SOURCE_5F_DIR_5F_SET,
@@ -15587,7 +15587,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_json_5F_file_5F
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @targetGalgas3GenerationFileWrapper  project_header  §$§
+//Filewrapper @targetGalgas3GenerationFileWrapper, template project_header
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_project_5F_header (const GGS_string & in_VERSION_5F_STRING,

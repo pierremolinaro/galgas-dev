@@ -2202,6 +2202,214 @@ const GALGAS_TypeDescriptor * GGS_templateInstructionSwitchForGeneration::static
   return & kTypeDescriptor_GALGAS_templateInstructionSwitchForGeneration ;
 }
 
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionApplyColumnAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionApplyColumnAST::objectCompare (const GGS_templateInstructionApplyColumnAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnAST::GGS_templateInstructionApplyColumnAST (void) :
+GGS_templateAbstractInstructionAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnAST GGS_templateInstructionApplyColumnAST::
+init (Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionApplyColumnAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionApplyColumnAST (inCompiler COMMA_THERE)) ;
+  object->templateInstructionApplyColumnAST_init (inCompiler) ;
+  const GGS_templateInstructionApplyColumnAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionApplyColumnAST::
+templateInstructionApplyColumnAST_init (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnAST::GGS_templateInstructionApplyColumnAST (const cPtr_templateInstructionApplyColumnAST * inSourcePtr) :
+GGS_templateAbstractInstructionAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionApplyColumnAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionApplyColumnAST class
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionApplyColumnAST::cPtr_templateInstructionApplyColumnAST (Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) :
+cPtr_templateAbstractInstructionAST (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionApplyColumnAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnAST ;
+}
+
+void cPtr_templateInstructionApplyColumnAST::description (String & ioString,
+                                                          const int32_t /* inIndentation */) const {
+  ioString.appendCString ("[@templateInstructionApplyColumnAST]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionApplyColumnAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionApplyColumnAST (inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionApplyColumnAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateAbstractInstructionAST::printNonNullClassInstanceProperties () ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionApplyColumnAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionApplyColumnAST ("templateInstructionApplyColumnAST",
+                                                                                      & kTypeDescriptor_GALGAS_templateAbstractInstructionAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionApplyColumnAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionApplyColumnForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionApplyColumnForGeneration::objectCompare (const GGS_templateInstructionApplyColumnForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnForGeneration::GGS_templateInstructionApplyColumnForGeneration (void) :
+GGS_templateInstructionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnForGeneration GGS_templateInstructionApplyColumnForGeneration::
+init (Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionApplyColumnForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionApplyColumnForGeneration (inCompiler COMMA_THERE)) ;
+  object->templateInstructionApplyColumnForGeneration_init (inCompiler) ;
+  const GGS_templateInstructionApplyColumnForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionApplyColumnForGeneration::
+templateInstructionApplyColumnForGeneration_init (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnForGeneration::GGS_templateInstructionApplyColumnForGeneration (const cPtr_templateInstructionApplyColumnForGeneration * inSourcePtr) :
+GGS_templateInstructionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionApplyColumnForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionApplyColumnForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionApplyColumnForGeneration::cPtr_templateInstructionApplyColumnForGeneration (Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionForGeneration (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionApplyColumnForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnForGeneration ;
+}
+
+void cPtr_templateInstructionApplyColumnForGeneration::description (String & ioString,
+                                                                    const int32_t /* inIndentation */) const {
+  ioString.appendCString ("[@templateInstructionApplyColumnForGeneration]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionApplyColumnForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionApplyColumnForGeneration (inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionApplyColumnForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionForGeneration::printNonNullClassInstanceProperties () ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionApplyColumnForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionApplyColumnForGeneration ("templateInstructionApplyColumnForGeneration",
+                                                                                                & kTypeDescriptor_GALGAS_templateInstructionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionApplyColumnForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnForGeneration ;
+}
+
 
 
 //------------------------------------------------------------------------------------------------
@@ -2265,7 +2473,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
     }
   }
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 46)) ;
-  outArgument_outInstruction = GGS_templateBlockInstructionAST::init_21__21__21_ (var_expression_1892, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 49)), var_blockInstructionList_1945, inCompiler COMMA_HERE) ;
+  outArgument_outInstruction = GGS_templateBlockInstructionAST::init_21__21__21_ (var_expression_1892, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 47)), var_blockInstructionList_1945, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -2287,23 +2495,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i2_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
-                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
-                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
-  outArgument_outInstruction.drop () ; // Release 'out' argument
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-set-column.galgas4", 34)) ;
-  outArgument_outInstruction = GGS_templateInstructionSetColumnAST::init (inCompiler COMMA_HERE) ;
-}
-
-//------------------------------------------------------------------------------------------------
-
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i2_indexing (Lexique_galgasScanner_34_ * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-set-column.galgas4", 34)) ;
-}
-
-//------------------------------------------------------------------------------------------------
-
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i3_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i2_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                 GGS_templateAbstractInstructionAST & outArgument_outInstruction,
                                                                                                                 Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -2413,7 +2605,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i3_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i2_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_for COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 33)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -2491,7 +2683,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_element_i4_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_element_i3_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                       GGS__5B_templateForInstructionEnumeratedElementAST_5D_ & ioArgument_ioElementList,
                                                                                                                       Lexique_galgasScanner_34_ * inCompiler) {
   GGS_lstring var_typeName_4437 ;
@@ -2523,7 +2715,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_element_i4_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_element_i3_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgasTemplateInstructionSyntax_9 (inCompiler)) {
   case 1: {
   } break ;
@@ -2547,7 +2739,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i5_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i4_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                                    GGS_abstractTemplateEnumeratedCollectionAST & outArgument_outEnumeratedObject,
                                                                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEnumeratedObject.drop () ; // Release 'out' argument
@@ -2572,7 +2764,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i5_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i4_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 136)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -2590,7 +2782,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i6_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i5_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                                    GGS_abstractTemplateEnumeratedCollectionAST & outArgument_outEnumeratedObject,
                                                                                                                                    Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outEnumeratedObject.drop () ; // Release 'out' argument
@@ -2626,7 +2818,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i6_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i5_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   switch (select_galgasTemplateInstructionSyntax_12 (inCompiler)) {
   case 1: {
   } break ;
@@ -2652,7 +2844,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i7_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i6_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                 GGS_templateAbstractInstructionAST & outArgument_outInstruction,
                                                                                                                 Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -2665,14 +2857,46 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i7_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i6_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_ COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 34)) ;
   nt_expression_indexing (inCompiler) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i8_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i7_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__5E_ COMMA_SOURCE_FILE ("template-instruction-acquire-column.galgas4", 34)) ;
+  outArgument_outInstruction = GGS_templateInstructionAcquireColumnAST::init (inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i7_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__5E_ COMMA_SOURCE_FILE ("template-instruction-acquire-column.galgas4", 34)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i8_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-apply-column.galgas4", 34)) ;
+  outArgument_outInstruction = GGS_templateInstructionApplyColumnAST::init (inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i8_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-apply-column.galgas4", 34)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i9_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
                                                                                                                 GGS_templateAbstractInstructionAST & outArgument_outInstruction,
                                                                                                                 Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
@@ -2683,7 +2907,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i8_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i9_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_if COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 33)) ;
   nt_template_5F_if_5F_instruction_5F_core_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 35)) ;
@@ -2691,9 +2915,9 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_if_5F_instruction_5F_core_i9_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
-                                                                                                                              GGS_templateAbstractInstructionAST & outArgument_outInstruction,
-                                                                                                                              Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_if_5F_instruction_5F_core_i10_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                               GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
   GGS__5B_CommaSeparatedExpressionElement_5D_ var_testExpression_2301 ;
   nt_comma_5F_separated_5F_expression_ (ioArgument_ioDeclarations, var_testExpression_2301, inCompiler) ;
@@ -2726,7 +2950,7 @@ void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSynt
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_if_5F_instruction_5F_core_i9_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_if_5F_instruction_5F_core_i10_indexing (Lexique_galgasScanner_34_ * inCompiler) {
   nt_comma_5F_separated_5F_expression_indexing (inCompiler) ;
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_then COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 43)) ;
   nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
@@ -14966,351 +15190,5 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_orExpressionAST ("orExpressio
 
 const GALGAS_TypeDescriptor * GGS_orExpressionAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_orExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @orShortExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_orShortExpressionAST::objectCompare (const GGS_orShortExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_orShortExpressionAST::GGS_orShortExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_orShortExpressionAST GGS_orShortExpressionAST::
-init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_orShortExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_orShortExpressionAST (inCompiler COMMA_THERE)) ;
-  object->orShortExpressionAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_orShortExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_orShortExpressionAST::
-orShortExpressionAST_init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                                       const GGS_semanticExpressionAST & in_mLeftExpression,
-                                       const GGS_semanticExpressionAST & in_mRightExpression,
-                                       Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_orShortExpressionAST::GGS_orShortExpressionAST (const cPtr_orShortExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_orShortExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_orShortExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_orShortExpressionAST * p = (cPtr_orShortExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_orShortExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_orShortExpressionAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_orShortExpressionAST * p = (cPtr_orShortExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_orShortExpressionAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_orShortExpressionAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_orShortExpressionAST * p = (cPtr_orShortExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_orShortExpressionAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @orShortExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_orShortExpressionAST::cPtr_orShortExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_orShortExpressionAST::cPtr_orShortExpressionAST (const GGS_location & in_mOperatorLocation,
-                                                      const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                      const GGS_semanticExpressionAST & in_mRightExpression,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_orShortExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_orShortExpressionAST ;
-}
-
-void cPtr_orShortExpressionAST::description (String & ioString,
-                                             const int32_t inIndentation) const {
-  ioString.appendCString ("[@orShortExpressionAST:") ;
-  mProperty_mOperatorLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_orShortExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_orShortExpressionAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_orShortExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mOperatorLocation.printNonNullClassInstanceProperties ("mOperatorLocation") ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-//     @orShortExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_orShortExpressionAST ("orShortExpressionAST",
-                                                                         & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_orShortExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_orShortExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @xorExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_xorExpressionAST::objectCompare (const GGS_xorExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_xorExpressionAST::GGS_xorExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_xorExpressionAST GGS_xorExpressionAST::
-init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_xorExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_xorExpressionAST (inCompiler COMMA_THERE)) ;
-  object->xorExpressionAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_xorExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_xorExpressionAST::
-xorExpressionAST_init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                                   const GGS_semanticExpressionAST & in_mLeftExpression,
-                                   const GGS_semanticExpressionAST & in_mRightExpression,
-                                   Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_xorExpressionAST::GGS_xorExpressionAST (const cPtr_xorExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_xorExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_xorExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_xorExpressionAST * p = (cPtr_xorExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_xorExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_xorExpressionAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_xorExpressionAST * p = (cPtr_xorExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_xorExpressionAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_xorExpressionAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_xorExpressionAST * p = (cPtr_xorExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_xorExpressionAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @xorExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_xorExpressionAST::cPtr_xorExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_xorExpressionAST::cPtr_xorExpressionAST (const GGS_location & in_mOperatorLocation,
-                                              const GGS_semanticExpressionAST & in_mLeftExpression,
-                                              const GGS_semanticExpressionAST & in_mRightExpression,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_xorExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_xorExpressionAST ;
-}
-
-void cPtr_xorExpressionAST::description (String & ioString,
-                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@xorExpressionAST:") ;
-  mProperty_mOperatorLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_xorExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_xorExpressionAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_xorExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mOperatorLocation.printNonNullClassInstanceProperties ("mOperatorLocation") ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-//     @xorExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_xorExpressionAST ("xorExpressionAST",
-                                                                     & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_xorExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_xorExpressionAST ;
 }
 

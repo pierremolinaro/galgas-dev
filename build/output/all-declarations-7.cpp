@@ -2894,94 +2894,7 @@ GGS_filewrapper GGS_filewrapperGenerationTemplate::class_func_contents (UNUSED_L
   return GGS_filewrapper (gWrapperDirectory_0_filewrapperGenerationTemplate) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @filewrapperGenerationTemplate  filewrapperTemplateImplementation  §$§
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTemplateImplementation (const GGS_string & in_TYPE_5F_NAME,
-                                                                                            const GGS_string & in_TEMPLATE_5F_NAME,
-                                                                                            const GGS__5B_formalInputParameterForGeneration_5D_ & in_FORMAL_5F_ARGUMENT_5F_LIST,
-                                                                                            const GGS_stringset & in_UNUSED_5F_VAR_5F_SET,
-                                                                                            const GGS_bool & in_USES_5F_COLUMN_5F_MARKER,
-                                                                                            const GGS_string & in_GENERATED_5F_INSTRUCTION_5F_STRING,
-                                                                                            Compiler * inCompiler
-                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  uint32_t columnMarker = 0 ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//Filewrapper template @") ;
-  result.appendString (in_TYPE_5F_NAME.stringValue ()) ;
-  result.appendString ("  ") ;
-  result.appendString (in_TEMPLATE_5F_NAME.stringValue ()) ;
-  result.appendString ("  §$§\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
-  result.appendString (in_TYPE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 5)).stringValue ()) ;
-  result.appendString ("::class_func_") ;
-  result.appendString (in_TEMPLATE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 5)).stringValue ()) ;
-  result.appendString (" (") ;
-  columnMarker = result.currentColumn () ;
-  GGS_u_33__32_ index_421_ (0) ;
-  if (in_FORMAL_5F_ARGUMENT_5F_LIST.isValid ()) {
-    UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_421 (in_FORMAL_5F_ARGUMENT_5F_LIST) ;
-    while (enumerator_421.hasCurrentObject ()) {
-      result.appendString ("const GGS_") ;
-      result.appendString (extensionGetter_identifierRepresentation (enumerator_421.current_entry (HERE).readProperty_mFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 7)).stringValue ()) ;
-      result.appendString (" & ") ;
-      const GalgasBool test_0 = in_UNUSED_5F_VAR_5F_SET.getter_contains (enumerator_421.current_entry (HERE).readProperty_mFormalArgumentCppName () COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 8)).boolEnum () ;
-      switch (test_0) {
-      case GalgasBool::boolTrue : {
-        result.appendString ("/* ") ;
-        result.appendString (enumerator_421.current_entry (HERE).readProperty_mFormalArgumentCppName ().stringValue ()) ;
-        result.appendString (" */") ;
-        } break ;
-      case GalgasBool::boolFalse : {
-        result.appendString (enumerator_421.current_entry (HERE).readProperty_mFormalArgumentCppName ().stringValue ()) ;
-        } break ;
-      case GalgasBool::boolNotValid :
-        break ;
-      }
-      result.appendString (",\n") ;
-      result.appendSpacesUntilColumn (columnMarker) ;
-      enumerator_421.gotoNextObject () ;
-      index_421_.increment () ;
-    }
-  }
-  result.appendString ("Compiler * ") ;
-  const GalgasBool test_1 = in_UNUSED_5F_VAR_5F_SET.getter_contains (function_gCompilerCppName (inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 16)).boolEnum () ;
-  switch (test_1) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("/* ") ;
-    result.appendString (function_gCompilerCppName (inCompiler COMMA_HERE).stringValue ()) ;
-    result.appendString (" */") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    result.appendString (function_gCompilerCppName (inCompiler COMMA_HERE).stringValue ()) ;
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  result.appendString ("\n") ;
-  result.appendSpacesUntilColumn (columnMarker) ;
-  result.appendString ("COMMA_UNUSED_LOCATION_ARGS) {\n  String result ;\n") ;
-  const GalgasBool test_2 = in_USES_5F_COLUMN_5F_MARKER.boolEnum () ;
-  switch (test_2) {
-  case GalgasBool::boolTrue : {
-    result.appendString ("  uint32_t columnMarker = 0 ;\n") ;
-    } break ;
-  case GalgasBool::boolFalse : {
-    } break ;
-  case GalgasBool::boolNotValid :
-    break ;
-  }
-  if (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).isValid ()) {
-    result.incIndentation (int32_t (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).uintValue ())) ;
-  }
-  result.appendString (in_GENERATED_5F_INSTRUCTION_5F_STRING.stringValue ()) ;
-  if (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).isValid ()) {
-    result.incIndentation (- int32_t (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).uintValue ())) ;
-  }
-  result.appendString ("  return GGS_string (result) ;\n}\n") ;
-  return GGS_string (result) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper template @filewrapperGenerationTemplate  filewrapperDeclaration  §$§
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperDeclaration
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration (const GGS__5B_string_5D_ & in_FILE_5F_INDEX_5F_STRING_5F_LIST,
@@ -3054,7 +2967,7 @@ GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration 
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @filewrapperGenerationTemplate  filewrapperImplementation  §$§
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperImplementation
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementation (const GGS_string & in_FILEWRAPPER_5F_NAME,
@@ -3070,7 +2983,7 @@ GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementati
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @filewrapperGenerationTemplate  filewrapperTypeHeader1  §$§
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeHeader_31_ (const GGS_string & in_TYPE_5F_NAME,
@@ -3086,7 +2999,7 @@ GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeHeader_3
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @filewrapperGenerationTemplate  filewrapperTypeSpecificImplementation  §$§
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeSpecificImplementation (const GGS_string & in_TYPE_5F_IDENTIFIER,
@@ -3098,6 +3011,84 @@ GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeSpecific
   result.appendString ("::class_func_contents (UNUSED_LOCATION_ARGS) {\n  return GGS_filewrapper (gWrapperDirectory_0_") ;
   result.appendString (in_TYPE_5F_IDENTIFIER.stringValue ()) ;
   result.appendString (") ;\n}\n") ;
+  return GGS_string (result) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Filewrapper @filewrapperGenerationTemplate, template filewrapperTemplateImplementation
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTemplateImplementation (const GGS_string & in_TYPE_5F_NAME,
+                                                                                            const GGS_string & in_TEMPLATE_5F_NAME,
+                                                                                            const GGS__5B_formalInputParameterForGeneration_5D_ & in_FORMAL_5F_ARGUMENT_5F_LIST,
+                                                                                            const GGS_stringset & in_UNUSED_5F_VAR_5F_SET,
+                                                                                            const GGS_bool & in_USES_5F_COLUMN_5F_MARKER,
+                                                                                            const GGS_string & in_GENERATED_5F_INSTRUCTION_5F_STRING,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  String result ;
+  uint32_t columnMarker = 0 ;
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//Filewrapper @") ;
+  result.appendString (in_TYPE_5F_NAME.stringValue ()) ;
+  result.appendString (", template ") ;
+  result.appendString (in_TEMPLATE_5F_NAME.stringValue ()) ;
+  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
+  result.appendString (in_TYPE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 5)).stringValue ()) ;
+  result.appendString ("::class_func_") ;
+  result.appendString (in_TEMPLATE_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 5)).stringValue ()) ;
+  result.appendString (" (") ;
+  columnMarker = result.currentColumn () ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_398 (in_FORMAL_5F_ARGUMENT_5F_LIST) ;
+  while (enumerator_398.hasCurrentObject ()) {
+  result.appendString ("const GGS_") ;
+  result.appendString (extensionGetter_identifierRepresentation (enumerator_398.current (HERE).readProperty_mFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 7)).stringValue ()) ;
+  result.appendString (" & ") ;
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = in_UNUSED_5F_VAR_5F_SET.getter_contains (enumerator_398.current (HERE).readProperty_mFormalArgumentCppName () COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 8)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+    result.appendString ("/* ") ;
+    result.appendString (enumerator_398.current (HERE).readProperty_mFormalArgumentCppName ().stringValue ()) ;
+    result.appendString (" */") ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+  result.appendString (enumerator_398.current (HERE).readProperty_mFormalArgumentCppName ().stringValue ()) ;
+  }
+  result.appendString (",\n") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+    enumerator_398.gotoNextObject () ;
+  }
+  result.appendString ("Compiler * ") ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = in_UNUSED_5F_VAR_5F_SET.getter_contains (function_gCompilerCppName (inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 16)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+    result.appendString ("/* ") ;
+    result.appendString (function_gCompilerCppName (inCompiler COMMA_HERE).stringValue ()) ;
+    result.appendString (" */") ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_1) {
+  result.appendString (function_gCompilerCppName (inCompiler COMMA_HERE).stringValue ()) ;
+  }
+  result.appendString ("\n  ") ;
+  result.appendSpacesUntilColumn (columnMarker) ;
+  result.appendString ("COMMA_UNUSED_LOCATION_ARGS) {\n  String result ;\n") ;
+  GalgasBool test_2 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_2) {
+    test_2 = in_USES_5F_COLUMN_5F_MARKER.boolEnum () ;
+    if (GalgasBool::boolTrue == test_2) {
+    result.appendString ("  uint32_t columnMarker = 0 ;\n") ;
+    }
+  }
+  if (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).isValid ()) {
+    result.incIndentation (int32_t (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).uintValue ())) ;
+  }
+  result.appendString (in_GENERATED_5F_INSTRUCTION_5F_STRING.stringValue ()) ;
+  if (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).isValid ()) {
+    result.incIndentation (- int32_t (GGS_bigint ("2", inCompiler  COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("filewrapper-type-template.cpp.galgasTemplate", 27)).uintValue ())) ;
+  }
+  result.appendString ("  return GGS_string (result) ;\n}\n") ;
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -4928,7 +4919,7 @@ GGS_filewrapper GGS_sortedArrayTypeGenerationTemplate::class_func_contents (UNUS
   return GGS_filewrapper (gWrapperDirectory_0_sortedArrayTypeGenerationTemplate) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @sortedArrayTypeGenerationTemplate  arrayTypeHeader1  §$§
+//Filewrapper @sortedArrayTypeGenerationTemplate, template arrayTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_sortedArrayTypeGenerationTemplate::class_func_arrayTypeHeader_31_ (const GGS_string & in_TYPE_5F_NAME,
@@ -4997,7 +4988,7 @@ GGS_string GGS_sortedArrayTypeGenerationTemplate::class_func_arrayTypeHeader_31_
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @sortedArrayTypeGenerationTemplate  arrayTypeSpecificImplementation  §$§
+//Filewrapper @sortedArrayTypeGenerationTemplate, template arrayTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_sortedArrayTypeGenerationTemplate::class_func_arrayTypeSpecificImplementation (const GGS_string & /* in_TYPE_5F_NAME */,
@@ -5959,7 +5950,7 @@ GGS_filewrapper GGS_classGenerationTemplate::class_func_contents (UNUSED_LOCATIO
   return GGS_filewrapper (gWrapperDirectory_0_classGenerationTemplate) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @classGenerationTemplate  referenceClassTypeHeader1  §$§
+//Filewrapper @classGenerationTemplate, template referenceClassTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeHeader_31_ (const GGS_string & /* in_TYPE_5F_NAME */,
@@ -6025,7 +6016,7 @@ GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeHeader_31_ 
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @classGenerationTemplate  referenceClassTypeHeader2part1  §$§
+//Filewrapper @classGenerationTemplate, template referenceClassTypeHeader2part1
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeHeader_32_part_31_ (const GGS_string & in_TYPE_5F_NAME,
@@ -6134,7 +6125,7 @@ GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeHeader_32_p
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @classGenerationTemplate  referenceClassTypeHeader2part2  §$§
+//Filewrapper @classGenerationTemplate, template referenceClassTypeHeader2part2
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeHeader_32_part_32_ (const GGS_string & /* in_TYPE_5F_NAME */,
@@ -6230,7 +6221,7 @@ GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeHeader_32_p
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @classGenerationTemplate  referenceClassTypeSpecificImplementation  §$§
+//Filewrapper @classGenerationTemplate, template referenceClassTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_classGenerationTemplate::class_func_referenceClassTypeSpecificImplementation (const GGS_string & in_TYPE_5F_NAME,
@@ -14139,7 +14130,7 @@ GGS_filewrapper GGS_projectCreationFileWrapper::class_func_contents (UNUSED_LOCA
   return GGS_filewrapper (gWrapperDirectory_0_projectCreationFileWrapper) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_project  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_project
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_project (const GGS_string & in_PROJECT_5F_NAME,
@@ -14152,7 +14143,7 @@ GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_project (const 
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_cocoa  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_cocoa
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_cocoa (const GGS_string & in_PROJECT_5F_NAME,
@@ -14167,7 +14158,7 @@ GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_cocoa (const GG
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_grammar  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_grammar
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_grammar (const GGS_string & in_PROJECT_5F_NAME,
@@ -14182,7 +14173,7 @@ GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_grammar (const 
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_lexique  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_lexique
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_lexique (const GGS_string & in_PROJECT_5F_NAME,
@@ -14195,7 +14186,7 @@ GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_lexique (const 
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_program  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_program
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_program (const GGS_string & in_PROJECT_5F_NAME,
@@ -14214,7 +14205,7 @@ GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_program (const 
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_semantics  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_semantics
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_semantics (const GGS_string & /* in_PROJECT_5F_NAME */,
@@ -14225,7 +14216,7 @@ GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_semantics (cons
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Filewrapper template @projectCreationFileWrapper  PROJECT_syntax  §$§
+//Filewrapper @projectCreationFileWrapper, template PROJECT_syntax
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_projectCreationFileWrapper::class_func_PROJECT_5F_syntax (const GGS_string & in_PROJECT_5F_NAME,

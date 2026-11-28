@@ -665,7 +665,7 @@ filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_gene
     ?@string TYPE_IDENTIFIER
   )
 
-  template filewrapperTemplateImplementation : "filewrapper-type-template.cpp.galgasTemplate" (
+  #template filewrapperTemplateImplementation : "filewrapper-type-template.cpp.galgasTemplate" (
     ?@string TYPE_NAME,
     ?@string TEMPLATE_NAME,
     ?[@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,

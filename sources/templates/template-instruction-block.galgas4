@@ -44,11 +44,7 @@ syntax extension galgasTemplateInstructionSyntax {
     end
   //---
     $end$
-    outInstruction = @templateBlockInstructionAST (
-      expression,
-      @location.here,
-      blockInstructionList
-    )
+    outInstruction = @templateBlockInstructionAST (expression, .here, blockInstructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
