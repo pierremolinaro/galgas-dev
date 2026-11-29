@@ -188,8 +188,7 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
     ioLexiqueAnalysisContext.mLexicalRoutineMessageMap.searchKey
       (self.mRoutineName,
       ?let lexicalRoutineFormalArgumentList,
-      ?let routineErrorMessageList,
-      ?*
+      ?let routineErrorMessageList
     )
   //--- Check actual argument count
     if lexicalRoutineFormalArgumentList.count != self.mActualArgumentList.count then
@@ -197,7 +196,6 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
       + self.mActualArgumentList.count.string
       + " actual argument(s), but the lexical routine prototype requires "
       + lexicalRoutineFormalArgumentList.count + " actual argument(s)"
-      
     end
   //--- Check actual argument against formal parameters
     for formal in lexicalRoutineFormalArgumentList, actual in self.mActualArgumentList do
@@ -244,12 +242,23 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
 
   override func generateLexicalInstructionCode (?let @string inScannerClassName,
                                                 ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
-    result = "::scanner_routine_" + self.mRoutineName + " (*this"
+    result = "proc_" + self.mRoutineName + " ("
+    var first = true
     for lexicalRoutineActualArgument in self.mActualArgumentList do
-      result += ", " + lexicalRoutineActualArgument.generateRoutineArgument
+      if first then
+        first = false
+      else
+        result += ", "
+      end
+      result += lexicalRoutineActualArgument.generateRoutineArgument
     end
     for entry in self.mErrorMessageList do
-      result += ", gLexicalMessage_" + inScannerClassName + "_" + entry
+      if first then
+        first = false
+      else
+        result += ", "
+      end
+      result += "gLexicalMessage_" + inScannerClassName + "_" + entry
     end
     result += ") ;\n"
   }

@@ -163,7 +163,6 @@
    <Unit filename="../build/libpm/galgas/AbstractPtrClass.cpp" />
    <Unit filename="../build/libpm/galgas/AbstractStrongPtrClass.cpp" />
    <Unit filename="../build/libpm/galgas/PtrObject.cpp" />
-   <Unit filename="../build/libpm/galgas/scanner_actions.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_application.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_bigint.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_binaryset.cpp" />

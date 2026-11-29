@@ -888,3 +888,777 @@ void Lexique::generateLatexFile (void) {
 }
 
 //--------------------------------------------------------------------------------------------------
+//  SCANNER ROUTINES
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Scanner routines
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  #define LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS , sourceText ().sourceFilePath ().cString (), lineNumber ()
+#else
+  #define LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterHexDigitIntoASCIIcharacter (utf32 & ioValue,
+                                                    const utf32 inChar,
+                                                    const char * inErrorCodeGreaterThan255,
+                                                    const char * inErrorNotHexDigitCharacter) {
+  if (isxdigit (int (inChar.u32 ()))) {
+    uint32_t tempo = ioValue.u32 () << 4 ;
+    if ((inChar.u32 () >= '0') && (inChar.u32 () <= '9')) {
+      tempo += inChar.u32 () - '0' ;
+    }else if ((inChar.u32 () >= 'A') && (inChar.u32 () <= 'F')) {
+      tempo += inChar.u32 () + 10 - 'A' ;
+    }else{
+      tempo += inChar.u32 () + 10 - 'a' ;
+    }
+    if (tempo > 255) {
+      lexicalError (inErrorCodeGreaterThan255 LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      ioValue = utf32 (tempo) ;
+    }
+  }else{
+    lexicalError (inErrorNotHexDigitCharacter LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterDigitIntoASCIIcharacter (utf32 & ioValue,
+                                                 const utf32 inChar,
+                                                 const char * inErrorCodeGreaterThan255,
+                                                 const char * inErrorNotDigitCharacter) {
+  if ((inChar.u32 () >= '0') && (inChar.u32 () <= '9')) {
+    uint32_t tempo = ioValue.u32 () ;
+    tempo *= 10  ;
+    tempo += inChar.u32 () - '0' ;
+    if (tempo > 255) {
+      lexicalError (inErrorCodeGreaterThan255 LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      ioValue = utf32 (tempo) ;
+    }
+  }else{
+    lexicalError (inErrorNotDigitCharacter LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterCharacterIntoString (String & ioString,
+                                             const utf32 inChar) {
+  ioString.appendChar (inChar) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_prependCharacter (String & ioString,
+                                     const utf32 inCharacter) {
+  ioString.insertCharacterAtIndex (inCharacter, 0 COMMA_HERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertStringToF64 (const String & inString,
+                                       double & outValue,
+                                       const char * inConversionError) {
+  const double value = ::strtod (inString.cString (), nullptr) ;
+  if (errno == ERANGE) {
+    lexicalError (inConversionError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    outValue = value ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterCharacterIntoCharacter (utf32 & outCharacter,
+                                                const utf32 inCharacter) {
+  outCharacter = inCharacter ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_negateS32 (int32_t & ioValue,
+                              const char * inNumberTooLargeError) {
+  if (ioValue == INT32_MIN) {
+    lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    ioValue = - ioValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_negateS64 (int64_t & ioValue,
+                              const char * inNumberTooLargeError) {
+  if (ioValue == INT64_MIN) {
+    lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    ioValue = - ioValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertU32ToS32 (const uint32_t inValue,
+                                    int32_t & outValue,
+                                    const char * inNumberTooLargeError) {
+  if (inValue > INT32_MAX) {
+    lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    outValue = (int32_t) inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertU64ToS64 (const uint64_t inValue,
+                                    int64_t & outValue,
+                                    const char * inNumberTooLargeError) {
+  if (inValue > INT64_MAX) {
+    lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    outValue = (int64_t) inValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterDigitIntoU32 (const utf32 inCharacter,
+                                      uint32_t & inValue,
+                                      const char * inNumberTooLargeError,
+                                      const char * inCharacterIsNotDecimalDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '9')) {
+    lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint32_t digit = inCharacter.u32 () - '0' ;
+    const uint32_t max = UINT32_MAX / 10 ;
+    if (inValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else if ((inValue == max) && (digit > 5)) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      inValue = inValue * 10 + digit ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterDigitIntoU64 (const utf32 inCharacter,
+                                      uint64_t & ioValue,
+                                      const char * inNumberTooLargeError,
+                                      const char * inCharacterIsNotDecimalDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '9')) {
+    lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint64_t digit = inCharacter.u32 () - '0' ;
+    const uint64_t max = UINT64_MAX / 10 ;
+    if (ioValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else if ((ioValue == max) && (digit > 5)) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      ioValue = ioValue * 10 + digit ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterHexDigitIntoU32 (const utf32 inCharacter,
+                                          uint32_t & ioValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotHexDigitError) {
+  bool carOk = (inCharacter.u32 () >= '0') && (inCharacter.u32 () <= '9') ;
+  uint32_t digit = inCharacter.u32 () - '0' ;
+  if (! carOk) {
+    carOk = (inCharacter.u32 () >= 'A') && (inCharacter.u32 () <= 'F') ;
+    digit = inCharacter.u32 () - 'A' + 10 ;
+  }
+  if (! carOk) {
+    carOk = (inCharacter.u32 () >= 'a') && (inCharacter.u32 () <= 'f') ;
+    digit = inCharacter.u32 () - 'a' + 10 ;
+  }
+  if (! carOk) {
+    lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint32_t max = UINT32_MAX >> 4 ;
+    if (ioValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      ioValue = (ioValue << 4) + digit ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterHexDigitIntoU64 (const utf32 inCharacter,
+                                         uint64_t & ioValue,
+                                         const char * inNumberTooLargeError,
+                                         const char * inCharacterIsNotHexDigitError) {
+  bool carOk = (inCharacter.u32 () >= '0') && (inCharacter.u32 () <= '9') ;
+  uint64_t digit = inCharacter.u32 () - '0' ;
+  if (! carOk) {
+    carOk = (inCharacter.u32 () >= 'A') && (inCharacter.u32 () <= 'F') ;
+    digit = inCharacter.u32 () - 'A' + 10 ;
+  }
+  if (! carOk) {
+    carOk = (inCharacter.u32 () >= 'a') && (inCharacter.u32 () <= 'f') ;
+    digit = inCharacter.u32 () - 'a' + 10 ;
+  }
+  if (! carOk) {
+    lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint64_t max = UINT64_MAX >> 4 ;
+    if (ioValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      ioValue = (ioValue << 4) + digit ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertDecimalStringToU32 (const String & inDecimalString,
+                                              uint32_t & outValue,
+                                              const char * inNumberTooLargeError,
+                                              const char * inCharacterIsNotDecimalDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  const uint32_t max = UINT32_MAX / 10 ;
+  for (int32_t i=0 ; (i<inDecimalString.length ()) && ok ; i++) {
+    const utf32 c = inDecimalString.charAtIndex (i COMMA_HERE) ;
+    if ((c.u32 () < '0') || (c.u32 () > '9')) {
+      lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }else{
+      const uint32_t digit = (uint32_t) (c.u32 () - '0') ;
+      if (outValue > max) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else if ((outValue == max) && (digit > (UINT32_MAX % 10))) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else{
+        outValue = outValue * 10 + digit ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertDecimalStringToS32 (const String & inDecimalString,
+                                              int32_t & outValue,
+                                              const char * inNumberTooLargeError,
+                                              const char * inCharacterIsNotDecimalDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  for (int32_t i=0 ; (i<inDecimalString.length ()) && ok ; i++) {
+    const utf32 c = inDecimalString.charAtIndex (i COMMA_HERE) ;
+    if ((c.u32 () < '0') || (c.u32 () > '9')) {
+      lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const int32_t digit = (int32_t) (c.u32 () - '0') ;
+      const int32_t max = INT32_MAX / 10 ;
+      if (outValue > max) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else if ((outValue == max) && (digit > (INT32_MAX % 10))) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else{
+        outValue = outValue * 10 + digit ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertDecimalStringToU64 (const String & inDecimalString,
+                                              uint64_t & outValue,
+                                              const char * inNumberTooLargeError,
+                                              const char * inCharacterIsNotDecimalDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  for (int32_t i=0 ; (i<inDecimalString.length ()) && ok ; i++) {
+    const utf32 c = inDecimalString.charAtIndex (i COMMA_HERE) ;
+    if ((c.u32 () < '0') || (c.u32 () > '9')) {
+      lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const uint64_t digit = (uint64_t) (c.u32 () - '0') ;
+      const uint64_t max = UINT64_MAX / 10 ;
+      if (outValue > max) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else if ((outValue == max) && (UINT64_MAX % 10)) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else{
+        outValue = outValue * 10 + digit ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertDecimalStringToS64 (const String & inDecimalString,
+                                              int64_t & outValue,
+                                              const char * inNumberTooLargeError,
+                                              const char * inCharacterIsNotDecimalDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  for (int32_t i=0 ; (i<inDecimalString.length ()) && ok ; i++) {
+    const utf32 c = inDecimalString.charAtIndex (i COMMA_HERE) ;
+    if ((c.u32 () < '0') || (c.u32 () > '9')) {
+      lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const int64_t digit = (int64_t) (c.u32 () - '0') ;
+      const int64_t max = INT64_MAX / 10 ;
+      if (outValue > max) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else if ((outValue == max) && (digit > (INT64_MAX % 10))) {
+        lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+        ok = false ;
+      }else{
+        outValue = outValue * 10 + digit ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterBinDigitIntoU32 (const utf32 inCharacter,
+                                         uint32_t & inValue,
+                                         const char * inNumberTooLargeError,
+                                         const char * inCharacterIsNotBinDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '1')) {
+    lexicalError (inCharacterIsNotBinDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint32_t max = UINT32_MAX >> 1 ;
+    if (inValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const uint32_t bit = inCharacter.u32 () - '0' ;
+      inValue = (inValue << 1) | bit ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterBinDigitIntoU64 (const utf32 inCharacter,
+                                         uint64_t & ioValue,
+                                         const char * inNumberTooLargeError,
+                                         const char * inCharacterIsNotBinDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '1')) {
+    lexicalError (inCharacterIsNotBinDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint64_t max = UINT64_MAX >> 1 ;
+    if (ioValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const uint64_t bit = (uint64_t) (inCharacter.u32 () - '0') ;
+      ioValue = (ioValue << 1) | bit ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterOctDigitIntoU32 (const utf32 inCharacter,
+                                         uint32_t & inValue,
+                                         const char * inNumberTooLargeError,
+                                         const char * inCharacterIsNotOctDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '7')) {
+    lexicalError (inCharacterIsNotOctDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint32_t max = UINT32_MAX >> 3 ;
+    if (inValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const uint32_t octVal = inCharacter.u32 () - '0' ;
+      inValue = (inValue << 3) | octVal ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterOctDigitIntoU64 (const utf32 inCharacter,
+                                         uint64_t & ioValue,
+                                         const char * inNumberTooLargeError,
+                                         const char * inCharacterIsNotOctDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '7')) {
+    lexicalError (inCharacterIsNotOctDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint64_t max = UINT64_MAX >> 3 ;
+    if (ioValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+    }else{
+      const uint64_t octVal = inCharacter.u32 () - '0' ;
+      ioValue = (ioValue << 3) | octVal ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_multiplyU32 (const uint32_t inFactor,
+                                uint32_t & ioValue,
+                                const char * inResultTooLargeError) {
+  const uint64_t factor = inFactor ;
+  const uint64_t value = ioValue ;
+  const uint64_t result = factor * value ;
+  if (result > UINT32_MAX) {
+    lexicalError (inResultTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    ioValue = (uint32_t) (result & UINT32_MAX) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_multiplyU64 (const uint64_t inFactor,
+                                uint64_t & ioValue,
+                                const char * inResultTooLargeError) {
+  const uint64_t lowWord1 = inFactor & UINT32_MAX ;
+  const uint64_t highWord1 = inFactor >> 32 ;
+  const uint64_t lowWord2 = ioValue & UINT32_MAX ;
+  const uint64_t highWord2 = ioValue >> 32 ;
+  const uint64_t lowResult = lowWord1 * lowWord2 ;
+  const uint64_t crossResult = (lowWord1 * highWord2) + (lowWord2 * highWord1) + (lowResult >> 32) ;
+  const uint64_t highResult = (highWord1 * highWord2) + (crossResult >> 32) ;
+  if (highResult > 0) {
+    lexicalError (inResultTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    ioValue = (crossResult << 32) + (lowResult & UINT32_MAX) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertHexStringToU32 (const String & inHexString,
+                                          uint32_t & outValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotHexDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  const uint32_t max = UINT32_MAX >> 4 ;
+  for (int32_t i=0 ; (i<inHexString.length ()) && ok ; i++) {
+    const utf32 c = inHexString.charAtIndex (i COMMA_HERE) ;
+    if (outValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }else if ((c.u32 () >= '0') && (c.u32 () <= '9')) {
+      const uint32_t digit = (uint32_t) (c.u32 () - '0') ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'A') && (c.u32 () <= 'F')) {
+      const uint32_t digit = (uint32_t) (c.u32 () - 'A' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'a') && (c.u32 () <= 'f')) {
+      const uint32_t digit = (uint32_t) (c.u32 () - 'a' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else{
+      lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertHexStringToU64 (const String & inHexString,
+                                          uint64_t & outValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotHexDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  const uint64_t max = UINT64_MAX >> 4 ;
+  for (int32_t i=0 ; (i<inHexString.length ()) && ok ; i++) {
+    const utf32 c = inHexString.charAtIndex (i COMMA_HERE) ;
+    if (outValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }else if ((c.u32 () >= '0') && (c.u32 () <= '9')) {
+      const uint64_t digit = (uint64_t) (c.u32 () - '0') ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'A') && (c.u32 () <= 'F')) {
+      const uint64_t digit = (uint64_t) (c.u32 () - 'A' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'a') && (c.u32 () <= 'f')) {
+      const uint64_t digit = (uint64_t) (c.u32 () - 'a' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else{
+      lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertHexStringToS32 (const String & inHexString,
+                                          int32_t & outValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotHexDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  const int32_t max = INT32_MAX >> 4 ;
+  for (int32_t i=0 ; (i<inHexString.length ()) && ok ; i++) {
+    const utf32 c = inHexString.charAtIndex (i COMMA_HERE) ;
+    if (outValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }else if ((c.u32 () >= '0') && (c.u32 () <= '9')) {
+      const int32_t digit = (int32_t) (c.u32 () - '0') ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'A') && (c.u32 () <= 'F')) {
+      const int32_t digit = (int32_t) (c.u32 () - 'A' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'a') && (c.u32 () <= 'f')) {
+      const int32_t digit = (int32_t) (c.u32 () - 'a' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else{
+      lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertHexStringToS64 (const String & inHexString,
+                                          int64_t & outValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotHexDigitError) {
+  outValue = 0 ;
+  bool ok = true ;
+  const int64_t max = INT64_MAX >> 4 ;
+  for (int32_t i=0 ; (i<inHexString.length ()) && ok ; i++) {
+    const utf32 c = inHexString.charAtIndex (i COMMA_HERE) ;
+    if (outValue > max) {
+      lexicalError (inNumberTooLargeError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }else if ((c.u32 () >= '0') && (c.u32 () <= '9')) {
+      const int64_t digit = (int64_t) (c.u32 () - '0') ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'A') && (c.u32 () <= 'F')) {
+      const int64_t digit = (int64_t) (c.u32 () - 'A' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else if ((c.u32 () >= 'a') && (c.u32 () <= 'f')) {
+      const int64_t digit = (int64_t) (c.u32 () - 'a' + 10) ;
+      outValue = (outValue << 4) + digit ;
+    }else{
+      lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+      ok = false ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertU32ToUnicodeChar (uint32_t & ioValue,
+                                                       utf32 & outUnicodeCharacter,
+                                                       const char * inUnassignedUnicodeValueError) {
+  outUnicodeCharacter = utf32 (ioValue) ;
+  if (!outUnicodeCharacter.isAssigned ()) {
+    lexicalError (inUnassignedUnicodeValueError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+  ioValue = 0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertHTMLSequenceToUnicodeCharacter (String & ioStringValue,
+                                                          utf32 & outUnicodeCharacter,
+                                                          const char * inUnassignedHTMLSequenceError) {
+  outUnicodeCharacter = unicodeCharacterFromHTMLSequence (ioStringValue) ;
+  if (outUnicodeCharacter.u32 () == 0) {
+    lexicalError (inUnassignedHTMLSequenceError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+  ioStringValue.removeAllKeepingCapacity () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_codePointToUnicode (const String & inElementString,
+                                       String & ioTemplateString) {
+  if (inElementString.length () == 0) {
+    lexicalError ("the escape sequence '&#...;' contains no character(s)" COMMA_HERE) ;
+  }else if ((inElementString.charAtIndex (0 COMMA_HERE).u32 () == 'x') || (inElementString.charAtIndex (0 COMMA_HERE).u32 () == 'X')) {
+    bool ok = true ;
+    uint32_t code = 0 ;
+    for (int32_t i=1 ; (i<inElementString.length ()) && ok ; i++) {
+      code <<= 4 ;
+      const utf32 c = inElementString.charAtIndex (i COMMA_HERE) ;
+      if ((c.u32 () >= '0') && (c.u32 () <= '9')) {
+        code += c.u32 () - '0' ;
+      }else if ((c.u32 () >= 'A') && (c.u32 () <= 'F')) {
+        code += c.u32 () + 10 - 'A' ;
+      }else if ((c.u32 () >= 'a') && (c.u32 () <= 'f')) {
+        code += c.u32 () + 10 - 'a' ;
+      }else{
+        ok = false ;
+        lexicalError ("the escape sequence '&#...;' contains non hexadecimal character(s)" COMMA_HERE) ;
+      }
+    }
+    if (utf32 (code).isAssigned ()) {
+      ioTemplateString.appendChar (utf32 (code)) ;
+    }else{
+      lexicalError ("the escape sequence '&#...;' is not an assigned unicode character" COMMA_HERE) ;
+    }
+  }else{ // Decimal value
+    bool ok = true ;
+    uint32_t code = 0 ;
+    for (int32_t i=0 ; (i<inElementString.length ()) && ok ; i++) {
+      code *= 10 ;
+      const utf32 c = inElementString.charAtIndex (i COMMA_HERE) ;
+      if ((c.u32 () >= '0') && (c.u32 () <= '9')) {
+        code += c.u32 () - '0' ;
+      }else{
+        ok = false ;
+        lexicalError ("the escape sequence '&#...;' contains non decimal character(s)" COMMA_HERE) ;
+      }
+    }
+    if (utf32 (code).isAssigned ()) {
+      ioTemplateString.appendChar (utf32 (code)) ;
+    }else{
+      lexicalError ("the escape sequence '&#...;' is not an assigned unicode character" COMMA_HERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_resetString (String & ioString) {
+  ioString.removeAllKeepingCapacity () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterDecimalDigitIntoBigInt (const utf32 inCharacter,
+                                                BigSigned & ioBigInt,
+                                                const char * inCharacterIsNotDecimalDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '9')) {
+    lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint8_t digit = uint8_t (inCharacter.u32 () - '0') ;
+    ioBigInt *= 10 ;
+    ioBigInt += digit ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterHexDigitIntoBigInt (const utf32 inCharacter,
+                                            BigSigned & ioBigInt,
+                                            const char * inCharacterIsNotDecimalDigitError) {
+
+  if ((inCharacter.u32 () >= '0') && (inCharacter.u32 () <= '9')) {
+    const uint8_t digit = uint8_t (inCharacter.u32 () - '0') ;
+    ioBigInt *= 16 ;
+    ioBigInt += digit ;
+  }else if ((inCharacter.u32 () >= 'A') && (inCharacter.u32 () <= 'F')) {
+    const uint8_t digit = uint8_t (inCharacter.u32 () - 'A' + 10) ;
+    ioBigInt *= 16 ;
+    ioBigInt += digit ;
+  }else if ((inCharacter.u32 () >= 'a') && (inCharacter.u32 () <= 'f')) {
+    const uint8_t digit = uint8_t (inCharacter.u32 () - 'a' + 10) ;
+    ioBigInt *= 16 ;
+    ioBigInt += digit ;
+  }else{
+    lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertDecimalStringIntoBigInt (const String & inDecimalString,
+                                                   BigSigned & outValue,
+                                                   const char * inCharacterIsNotDecimalDigitError) {
+  bool ok = true ;
+  outValue = BigSigned (inDecimalString.cString (), BigUnsignedBase::ten, ok) ;
+  if (! ok) {
+    lexicalError (inCharacterIsNotDecimalDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertHexStringIntoBigInt (const String & inHexString,
+                                               BigSigned & outValue,
+                                               const char * inCharacterIsNotHexDigitError) {
+  bool ok = true ;
+  outValue = BigSigned (inHexString.cString (), BigUnsignedBase::sixteen, ok) ;
+  if (! ok) {
+    lexicalError (inCharacterIsNotHexDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_enterBinaryDigitIntoBigInt (const utf32 inCharacter,
+                                               BigSigned & ioBigInt,
+                                               const char * inCharacterIsNotBinaryDigitError) {
+  if ((inCharacter.u32 () < '0') || (inCharacter.u32 () > '1')) {
+    lexicalError (inCharacterIsNotBinaryDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }else{
+    const uint8_t digit = uint8_t (inCharacter.u32 () - '0') ;
+    ioBigInt *= 2 ;
+    ioBigInt += digit ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_convertBinaryStringIntoBigInt (const String & inBinaryString,
+                                                  BigSigned & outValue,
+                                                  const char * inCharacterIsNotBinaryDigitError) {
+  bool ok = true ;
+  outValue = BigSigned (inBinaryString.cString (), BigUnsignedBase::two, ok) ;
+  if (! ok) {
+    lexicalError (inCharacterIsNotBinaryDigitError LINE_AND_SOURCE_FILE_FOR_SCANNER_ACTIONS) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void Lexique::proc_negateBigInt (BigSigned & ioValue) {
+  ioValue.negateInPlace () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  SCANNER FUNCTION
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Scanner function
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+utf32 Lexique::func_toLower (const utf32 c) const {
+  return c.toLower () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+utf32 Lexique::func_toUpper (const utf32 c) const {
+  return c.toUpper () ;
+}
+
+//--------------------------------------------------------------------------------------------------

@@ -113,9 +113,9 @@ func scanner_cocoa_routine_convertHexStringIntoBigInt (_ ioScanningOk : inout Bo
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_convertDecimalStringIntoUInt (_ ioScanningOk : inout Bool,
-                                                         _ inString : String,
-                                                         _ outValue : inout UInt32) {
+func scanner_cocoa_routine_convertDecimalStringToU32 (_ ioScanningOk : inout Bool,
+                                                      _ inString : String,
+                                                      _ outValue : inout UInt32) {
   outValue = 0
   var ok = true
   let max = UInt32.max / 10
@@ -162,9 +162,9 @@ func scanner_cocoa_routine_convertDecimalStringIntoBigInt (_ ioScanningOk : inou
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_convertStringToDouble (_ ioScanningOk : inout Bool,
-                                                  _ inString : String,
-                                                  _ outDouble : inout Double) {
+func scanner_cocoa_routine_convertStringToF64 (_ ioScanningOk : inout Bool,
+                                               _ inString : String,
+                                               _ outDouble : inout Double) {
   if let d = Double (inString) {
     outDouble = d
   }else{
@@ -182,9 +182,9 @@ func scanner_cocoa_routine_enterCharacterIntoCharacter (_ ioScanningOk : inout B
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_enterDigitIntoUInt (_ ioScanningOk : inout Bool,
-                                               _ inUnicodeCharacter : UInt32,
-                                               _ ioValue : inout UInt32) {
+func scanner_cocoa_routine_enterDigitIntoU32 (_ ioScanningOk : inout Bool,
+                                              _ inUnicodeCharacter : UInt32,
+                                              _ ioValue : inout UInt32) {
   var v = UInt64 (ioValue) * 10
   if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {
      v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))
@@ -202,9 +202,9 @@ func scanner_cocoa_routine_enterDigitIntoUInt (_ ioScanningOk : inout Bool,
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_enterHexDigitIntoUInt (_ ioScanningOk : inout Bool,
-                                                  _ inUnicodeCharacter : UInt32,
-                                                  _ ioValue : inout UInt32) {
+func scanner_cocoa_routine_enterHexDigitIntoU32 (_ ioScanningOk : inout Bool,
+                                                 _ inUnicodeCharacter : UInt32,
+                                                 _ ioValue : inout UInt32) {
   var v = UInt64 (ioValue) * 16
   if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {
      v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))
@@ -226,9 +226,9 @@ func scanner_cocoa_routine_enterHexDigitIntoUInt (_ ioScanningOk : inout Bool,
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_convertUnsignedNumberToUnicodeChar (_ ioScanningOk : inout Bool,
-                                                               _ inValue : inout UInt32,
-                                                               _ outUnicodeCharacter : inout UInt32) {
+func scanner_cocoa_routine_convertU32ToUnicodeChar (_ ioScanningOk : inout Bool,
+                                                    _ inValue : inout UInt32,
+                                                    _ outUnicodeCharacter : inout UInt32) {
   outUnicodeCharacter = inValue
 }
 
@@ -267,9 +267,9 @@ func scanner_cocoa_routine_enterHexDigitIntoASCIIcharacter (_ ioScanningOk : ino
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_enterBinDigitIntoUInt (_ ioScanningOk : inout Bool,
-                                                  _ inUnicodeCharacter : UInt32,
-                                                  _ ioValue : inout UInt32) {
+func scanner_cocoa_routine_enterBinDigitIntoU32 (_ ioScanningOk : inout Bool,
+                                                 _ inUnicodeCharacter : UInt32,
+                                                 _ ioValue : inout UInt32) {
   if (inUnicodeCharacter < UInt32 (ASCII.zero.rawValue)) || (inUnicodeCharacter > UInt32 (ASCII.nine.rawValue)) {
     ioScanningOk = false
   }else{
@@ -285,9 +285,9 @@ func scanner_cocoa_routine_enterBinDigitIntoUInt (_ ioScanningOk : inout Bool,
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_enterHexDigitIntoUInt64 (_ ioScanningOk : inout Bool,
-                                                    _ inUnicodeCharacter : UInt32,
-                                                    _ ioValue : inout UInt64) {
+func scanner_cocoa_routine_enterHexDigitIntoU64 (_ ioScanningOk : inout Bool,
+                                                 _ inUnicodeCharacter : UInt32,
+                                                 _ ioValue : inout UInt64) {
   var hexDigitValue : UInt64? = nil
   if (inUnicodeCharacter >= UInt32 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.nine.rawValue)) {
     hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))
@@ -310,9 +310,9 @@ func scanner_cocoa_routine_enterHexDigitIntoUInt64 (_ ioScanningOk : inout Bool,
 
 //--------------------------------------------------------------------------------------------------
 
-func scanner_cocoa_routine_enterDigitIntoUInt64 (_ ioScanningOk : inout Bool,
-                                                 _ inUnicodeCharacter : UInt32,
-                                                 _ ioValue : inout UInt64) {
+func scanner_cocoa_routine_enterDigitIntoU64 (_ ioScanningOk : inout Bool,
+                                              _ inUnicodeCharacter : UInt32,
+                                              _ ioValue : inout UInt64) {
   if (inUnicodeCharacter < UInt32 (ASCII.zero.rawValue)) || (inUnicodeCharacter > UInt32 (ASCII.nine.rawValue)) {
     ioScanningOk = false
   }else{

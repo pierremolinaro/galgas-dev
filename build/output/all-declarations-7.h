@@ -7231,6 +7231,26 @@ class GGS_string extensionGetter_lexicalFormalModeName (const class GGS_lexicalA
 
 //--------------------------------------------------------------------------------------------------
 //
+//Extension func '@lexicalArgumentModeAST cppConstInFormalArgument' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_cppConstInFormalArgument (const class GGS_lexicalArgumentModeAST & inObject,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@lexicalArgumentModeAST cppReferenceInFormalArgument' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_cppReferenceInFormalArgument (const class GGS_lexicalArgumentModeAST & inObject,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Extension func '@lexicalArgumentModeAST cocoaPointerInFormalArgument' (as function)
 //
 //--------------------------------------------------------------------------------------------------

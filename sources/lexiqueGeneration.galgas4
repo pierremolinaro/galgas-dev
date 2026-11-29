@@ -129,11 +129,16 @@ override func @lexicalCurrentCharacterInputArgumentAST.generateRoutineOrFunction
 
 //--------------------------------------------------------------------------------------------------
 
-override func @lexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @string {
-  result = "::scanner_function_" + self.mFunctionName + " (*this"
+override func @lexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument () -> @string {
+  result = "func_" + self.mFunctionName + " ("
+  var first = true
   for entry in self.mFunctionActualArgumentList do
-    result += ", " + entry.generateRoutineOrFunctionArgument
+    if first then
+      first = false
+    else
+      result += ", "
+    end
+    result += entry.generateRoutineOrFunctionArgument
   end
   result += ")"
 }

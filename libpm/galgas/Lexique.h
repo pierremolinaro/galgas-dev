@@ -42,6 +42,16 @@ static const int32_t BOTTOM_UP_ACCEPT = 1 ;
 static const int32_t BOTTOM_UP_END = -1 ;
 
 //--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  #define LINE_AND_SOURCE_FILE sourceText ().sourceFilePath ().cString (), lineNumber ()
+  #define COMMA_LINE_AND_SOURCE_FILE , LINE_AND_SOURCE_FILE
+#else
+  #define LINE_AND_SOURCE_FILE
+  #define COMMA_LINE_AND_SOURCE_FILE
+#endif
+
+//--------------------------------------------------------------------------------------------------
 //                 Lexique class
 //--------------------------------------------------------------------------------------------------
 
@@ -254,6 +264,178 @@ class Lexique : public Compiler {
 
 //--- Style index
   protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const = 0 ;
+
+//--- Lexical routines
+  protected: void proc_multiplyU32 (const uint32_t inFactor,
+                                    uint32_t & ioValue,
+                                    const char * inResultTooLargeError) ;
+
+  protected: void proc_multiplyU64 (const uint64_t inFactor,
+                                    uint64_t & ioValue,
+                                    const char * inResultTooLargeError) ;
+
+  protected: void proc_enterCharacterIntoCharacter (utf32 & outCharacter,
+                                                    const utf32 inCharacter) ;
+
+  protected: void proc_convertStringToF64 (const String & inString,
+                                           double & outValue,
+                                           const char * inConversionError) ;
+
+  protected: void proc_enterCharacterIntoString (String & ioString,
+                                                 const utf32 inCharacter) ;
+
+  protected: void proc_prependCharacter (String & ioString,
+                                         const utf32 inCharacter) ;
+
+  protected: void proc_enterHexDigitIntoASCIIcharacter (utf32 & ioValue,
+                                                        const utf32 inCharacter,
+                                                        const char * inNumberTooLargeError,
+                                                        const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_enterDigitIntoASCIIcharacter (utf32 & ioValue,
+                                                     const utf32 inCharacter,
+                                                     const char * inNumberTooLargeError,
+                                                     const char * inCharacterIsNotDigitError) ;
+
+  protected: void proc_convertDecimalStringToU32 (const String & inDecimalString,
+                                                  uint32_t & outValue,
+                                                  const char * inNumberTooLargeError,
+                                                  const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_convertDecimalStringToS32 (const String & inDecimalString,
+                                                  int32_t & outValue,
+                                                  const char * inNumberTooLargeError,
+                                                  const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_convertDecimalStringToU64 (const String & inDecimalString,
+                                                  uint64_t & outValue,
+                                                  const char * inNumberTooLargeError,
+                                                  const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_convertDecimalStringToS64 (const String & inDecimalString,
+                                                  int64_t & outValue,
+                                                  const char * inNumberTooLargeError,
+                                                  const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_enterDigitIntoU32 (const utf32 inCharacter,
+                                          uint32_t & ioValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_enterDigitIntoU64 (const utf32 inCharacter,
+                                          uint64_t & ioValue,
+                                          const char * inNumberTooLargeError,
+                                          const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_enterHexDigitIntoU32 (const utf32 inCharacter,
+                                             uint32_t & ioValue,
+                                             const char * inNumberTooLargeError,
+                                             const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_enterHexDigitIntoU64 (const utf32 inCharacter,
+                                             uint64_t & ioValue,
+                                             const char * inNumberTooLargeError,
+                                             const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_convertU32ToS32 (const uint32_t inValue,
+                                        int32_t & outValue,
+                                        const char * inNumberTooLargeError) ;
+
+  protected: void proc_convertU64ToS64 (const uint64_t inValue,
+                                        int64_t & outValue,
+                                        const char * inNumberTooLargeError) ;
+
+  protected: void proc_negateS32 (int32_t & ioValue,
+                                  const char * inNumberTooLargeError) ;
+
+  protected: void proc_negateS64 (int64_t & ioValue,
+                                  const char * inNumberTooLargeError) ;
+
+  protected: void proc_negateBigInt (class BigSigned & ioValue) ;
+
+  protected: void proc_enterBinDigitIntoU32 (const utf32 inCharacter,
+                                             uint32_t & ioValue,
+                                             const char * inNumberTooLargeError,
+                                             const char * inCharacterIsNotBinDigitError) ;
+
+  protected: void proc_enterBinDigitIntoU64 (const utf32 inCharacter,
+                                             uint64_t & ioValue,
+                                             const char * inNumberTooLargeError,
+                                             const char * inCharacterIsNotBinDigitError) ;
+
+  protected: void proc_enterOctDigitIntoU32 (const utf32 inCharacter,
+                                             uint32_t & ioValue,
+                                             const char * inNumberTooLargeError,
+                                             const char * inCharacterIsNotOctDigitError) ;
+
+  protected: void proc_enterOctDigitIntoU64 (const utf32 inCharacter,
+                                             uint64_t & ioValue,
+                                             const char * inNumberTooLargeError,
+                                             const char * inCharacterIsNotOctDigitError) ;
+
+  protected: void proc_convertHexStringToU32 (const String & inDecimalString,
+                                                uint32_t & outValue,
+                                                const char * inNumberTooLargeError,
+                                                const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_convertHexStringToU64 (const String & inDecimalString,
+                                              uint64_t & outValue,
+                                              const char * inNumberTooLargeError,
+                                              const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_convertHexStringToS32 (const String & inDecimalString,
+                                              int32_t & outValue,
+                                              const char * inNumberTooLargeError,
+                                              const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_convertHexStringToS64 (const String & inHexString,
+                                                   int64_t & outValue,
+                                                   const char * inNumberTooLargeError,
+                                                   const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_convertU32ToUnicodeChar (uint32_t & ioValue,
+                                                utf32 & outUnicodeCharacter,
+                                                const char * inUnassignedUnicodeValueError) ;
+
+  protected: void proc_convertHTMLSequenceToUnicodeCharacter (String & ioStringValue,
+                                                              utf32 & outUnicodeCharacter,
+                                                              const char * inUnassignedHTMLSequenceError) ;
+
+  protected: void proc_codePointToUnicode (const String & inElementString,
+                                           String & ioTemplateString) ;
+
+  protected: void proc_resetString (String & ioString) ;
+
+  protected: void proc_enterDecimalDigitIntoBigInt (const utf32 inCharacter,
+                                                    class BigSigned & ioBigInt,
+                                                    const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_enterHexDigitIntoBigInt (const utf32 inCharacter,
+                                                class BigSigned & ioBigInt,
+                                                const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_convertDecimalStringIntoBigInt (const String & inDecimalString,
+                                                       BigSigned & outValue,
+                                                       const char * inCharacterIsNotDecimalDigitError) ;
+
+  protected: void proc_convertHexStringIntoBigInt (const String & inHexString,
+                                                   BigSigned & outValue,
+                                                   const char * inCharacterIsNotHexDigitError) ;
+
+  protected: void proc_enterBinaryDigitIntoBigInt (const utf32 inCharacter,
+                                                   class BigSigned & ioBigInt,
+                                                   const char * inCharacterIsNotBinaryDigitError) ;
+
+  protected: void proc_convertBinaryStringIntoBigInt (const String & inBinaryString,
+                                                      BigSigned & outValue,
+                                                      const char * inCharacterIsNotBinaryDigitError) ;
+
+//--- Lexical functions
+
+  protected: utf32 func_toLower (const utf32 inCharacter) const ;
+
+  protected: utf32 func_toUpper (const utf32 inCharacter) const ;
+
 } ;
 
 //--------------------------------------------------------------------------------------------------

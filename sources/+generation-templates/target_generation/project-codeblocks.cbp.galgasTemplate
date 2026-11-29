@@ -170,7 +170,6 @@ end
    <Unit filename="%!LIBPM_PATH%/galgas/AbstractPtrClass.cpp" />
    <Unit filename="%!LIBPM_PATH%/galgas/AbstractStrongPtrClass.cpp" />
    <Unit filename="%!LIBPM_PATH%/galgas/PtrObject.cpp" />
-   <Unit filename="%!LIBPM_PATH%/galgas/scanner_actions.cpp" />
    <Unit filename="%!LIBPM_PATH%/galgas/GGS_application.cpp" />
    <Unit filename="%!LIBPM_PATH%/galgas/GGS_bigint.cpp" />
    <Unit filename="%!LIBPM_PATH%/galgas/GGS_binaryset.cpp" />

@@ -771,7 +771,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
           }
         }
         loop = true
-        scanner_cocoa_routine_convertStringToDouble (&scanningOk, mLexicalAttribute_tokenString, &self.mLexicalAttribute_floatValue)
+        scanner_cocoa_routine_convertStringToF64 (&scanningOk, mLexicalAttribute_tokenString, &self.mLexicalAttribute_floatValue)
         tokenCode = galgasScanner4_1_double_2E_xxx
       }else{
         scanner_cocoa_routine_convertDecimalStringIntoBigInt (&scanningOk, mLexicalAttribute_tokenString, &self.mLexicalAttribute_bigintValue)
@@ -816,14 +816,14 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
           scanner_cocoa_routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 39)
         }else if scanningOk && (self.testForInputChar (117)) {
           if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-            scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+            scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
             if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-              scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+              scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
               if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                 if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                  scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  scanner_cocoa_routine_convertUnsignedNumberToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
+                  scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                  scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                 }else{
                   scanningOk = false
                 }
@@ -838,22 +838,22 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
           }
         }else if scanningOk && (self.testForInputChar (85)) {
           if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-            scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+            scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
             if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-              scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+              scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
               if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                 if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                  scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                  scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                   if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                    scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                    scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                     if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                      scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                      scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                       if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                        scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                        scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                         if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                          scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                          scanner_cocoa_routine_convertUnsignedNumberToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
+                          scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                          scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                         }else{
                           scanningOk = false
                         }
@@ -1205,14 +1205,14 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 63)
           }else if scanningOk && (self.testForInputChar (117)) {
             if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-              scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+              scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
               if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                 if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                  scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                  scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                   if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                    scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                    scanner_cocoa_routine_convertUnsignedNumberToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
+                    scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                    scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                     scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
                   }else{
                     scanningOk = false
@@ -1228,22 +1228,22 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
             }
           }else if scanningOk && (self.testForInputChar (85)) {
             if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-              scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+              scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
               if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                 if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                  scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                  scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                   if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                    scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                    scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                     if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                      scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                      scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                       if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                        scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                        scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                         if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                          scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                          scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                           if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
-                            scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                            scanner_cocoa_routine_convertUnsignedNumberToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
+                            scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+                            scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
                           }else{
                             scanningOk = false

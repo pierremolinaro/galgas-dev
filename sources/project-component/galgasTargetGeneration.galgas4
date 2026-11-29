@@ -822,8 +822,6 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "GGS_u16.cpp",
         "GGS_u32.cpp",
         "GGS_u64.cpp",
-        "scanner_actions.cpp",
-        "scanner_actions.h",
         "ComparisonResult.h",
         "ComparisonKind.h",
         "EnumerationOrder.h",

@@ -42,7 +42,7 @@ rule '0'->'9' {
     enterCharacterIntoString (!?tokenString !*)
   while '_' :
   end
-  convertDecimalStringIntoUInt (!tokenString !?uint32value error decimalNumberTooLarge, internalError)
+  convertDecimalStringToU32 (!tokenString !?uint32value error decimalNumberTooLarge, internalError)
   send $integer$
 }
 

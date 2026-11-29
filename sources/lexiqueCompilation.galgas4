@@ -324,17 +324,11 @@ override proc @lexicalFunctionInputArgumentAST.checkLexicalFunctionCallArgument
   (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
   @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
 //--- Check attribute definition
-  ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey
-    (self.mFunctionName,
+  ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey (
+    self.mFunctionName,
     ?let lexicalFormalTypeList,
-    ?let returnedLexicalFormalType,
-    ?let replacementFunctionName,
-    ?*
+    ?let returnedLexicalFormalType
   )
-//--- Obsolete function ?
-  if replacementFunctionName != "" then
-    warning self.mFunctionName:"obsolete lexical function, replaced by '" + replacementFunctionName + "'"
-  end
 //--- Returned type check
   if returnedLexicalFormalType != inLexicalRoutineFormalArgumentType then
     error self.mFunctionName:"type error, the function returns an @"
@@ -435,17 +429,11 @@ override proc @lexicalFunctionInputArgumentAST.checkLexicalRoutineCallArgument
   (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
   @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
 //--- Check attribute definition
-  ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey
-    (self.mFunctionName,
+  ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey (
+    self.mFunctionName,
     ?let lexicalFormalTypeList,
-    ?let returnedLexicalFormalType,
-    ?let replacementFunctionName,
-    ?*
+    ?let returnedLexicalFormalType
   )
-//--- Obsolete function ?
-  if replacementFunctionName != "" then
-    warning self.mFunctionName:"obsolete lexical function, replaced by '" + replacementFunctionName + "'"
-  end
 //--- Returned type check
   if returnedLexicalFormalType != inLexicalRoutineFormalArgumentType then
     error self.mFunctionName:"type error, the function returns an @"

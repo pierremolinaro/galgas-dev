@@ -83,7 +83,7 @@ struct @lexicalRoutineFormalArgumentAST {
 map @lexicalRoutineMap {
   public let [@lexicalRoutineFormalArgumentAST] mLexicalRoutineFormalArgumentList
   public let [@string] mErrorMessageList
-  public let @bool mIsExtern
+
   #insertSetter insertKey #errorMessage "the '%K' lexical routine has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' lexical routine is not declared"
 }
@@ -100,8 +100,7 @@ struct @lexicalFunctionFormalArgumentAST {
 map @lexicalFunctionMap {
   public let [@lexicalFunctionFormalArgumentAST] mLexicalTypeList
   public let @lexicalTypeEnum mReturnedLexicalType
-  public let @string mReplacementFunctionName // If obsolete, the name of replacement routine
-  public let @bool mIsExtern
+
   #insertSetter insertKey #errorMessage "the '%K' lexical function has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' lexical function is not declared"
 }

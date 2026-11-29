@@ -146,17 +146,17 @@ lexique projectComponentScanner {
       case 'u' :
         select
         case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
           select
           case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
             select
             case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-             enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+             enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
               select
               case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
               default
                 error invalideUnicodeDefinition4
               end
@@ -172,29 +172,29 @@ lexique projectComponentScanner {
       case 'U' :
         select
         case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
           select
           case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
             select
             case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
               select
               case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                 select
                 case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                  enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                  enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                   select
                   case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                    enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                    enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                     select
                     case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                     enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                     enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                       select
                       case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                        convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                        convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
                       default
                         error invalideUnicodeDefinition8
                       end
@@ -300,17 +300,17 @@ lexique projectComponentScanner {
       case 'u' :
         select
         case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
           select
           case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
             select
             case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-             enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+             enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
               select
               case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
                 enterCharacterIntoString (!?tokenString !charValue )
               default
                 error invalideUnicodeDefinition4
@@ -327,29 +327,29 @@ lexique projectComponentScanner {
       case 'U' :
         select
         case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
           select
           case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
             select
             case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
               select
               case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                 select
                 case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                  enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                  enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                   select
                   case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                    enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                    enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                     select
                     case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                     enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                     enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
                       select
                       case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                        convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                        convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
                         enterCharacterIntoString (!?tokenString !charValue )
                       default
                         error invalideUnicodeDefinition8

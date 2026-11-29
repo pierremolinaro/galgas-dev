@@ -52,8 +52,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@lstring ("enterHexDigitIntoASCIIcharacter", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterDigitIntoASCIIcharacter
   lexicalRoutineFormalArgumentList = @()
@@ -65,8 +64,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@lstring ("enterDigitIntoASCIIcharacter", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterCharacterIntoString
   lexicalRoutineFormalArgumentList = @()
@@ -75,25 +73,22 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("enterCharacterIntoString", .here),
     lexicalRoutineFormalArgumentList,
-    @(),
-    false // Is not extern
+    @()
   )
 //--- prependCharacter
   lexicalRoutineFormalArgumentList = @()
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_string, "ioString")
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputMode, .lexicalType_char, "inCharacter")
-  !?outLexicalRoutineMap.insertKey
-    (@("prependCharacter", .here),
+  !?outLexicalRoutineMap.insertKey (
+    @("prependCharacter", .here),
     lexicalRoutineFormalArgumentList,
-    @(),
-    false // Is not extern
+    @()
   )
 //--- resetString
-  !?outLexicalRoutineMap.insertKey
-    (@lstring ("resetString", .here),
+  !?outLexicalRoutineMap.insertKey (
+    @lstring ("resetString", .here),
     [@(.lexicalInputOutputMode, .lexicalType_string, "ioString")],
-    @(),
-    false // Is not extern
+    @()
   )
 //--- convertStringToDouble
   lexicalRoutineFormalArgumentList = @()
@@ -102,10 +97,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_double, "ioDouble")
   errorMessageList ++= "inConversionError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertStringToDouble", .here),
+    (@lstring ("convertStringToF64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterCharacterIntoCharacter
   lexicalRoutineFormalArgumentList = @()
@@ -115,8 +109,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@lstring ("enterCharacterIntoCharacter", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- negateSInt
   lexicalRoutineFormalArgumentList = @()
@@ -124,10 +117,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_sint, "ioNumber")
   errorMessageList ++= "inNumberTooLargeError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("negateSInt", .here),
+    (@lstring ("negateS32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- negateSInt64
   lexicalRoutineFormalArgumentList = @()
@@ -135,10 +127,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_sint64, "ioNumber")
   errorMessageList ++= "inNumberTooLargeError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("negateSInt64", .here),
+    (@lstring ("negateS64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertUIntToSInt
   lexicalRoutineFormalArgumentList = @()
@@ -147,10 +138,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_sint, "ioSignedNumber")
   errorMessageList ++= "inNumberTooLargeError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertUIntToSInt", .here),
+    (@lstring ("convertU32ToS32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertUInt64ToSInt64
   lexicalRoutineFormalArgumentList = @()
@@ -159,10 +149,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_sint64, "ioSignedNumber")
   errorMessageList ++= "inNumberTooLargeError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertUInt64ToSInt64", .here),
+    (@lstring ("convertU64ToS64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterDigitIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -172,10 +161,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotDecimalDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterDigitIntoUInt", .here),
+    (@lstring ("enterDigitIntoU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterDigitIntoUInt64
   lexicalRoutineFormalArgumentList = @()
@@ -185,10 +173,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotDecimalDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterDigitIntoUInt64", .here),
+    (@lstring ("enterDigitIntoU64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterDecimalDigitIntoBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -197,8 +184,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("enterDecimalDigitIntoBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    ["inCharacterIsNotDecimalDigitError"],
-    false // Is not extern
+    ["inCharacterIsNotDecimalDigitError"]
   )
 //--- enterBinaryDigitIntoBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -207,8 +193,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("enterBinaryDigitIntoBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    ["inCharacterIsNotBinaryDigitError"],
-    false // Is not extern
+    ["inCharacterIsNotBinaryDigitError"]
   )
 //--- enterHexDigitIntoBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -217,8 +202,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("enterHexDigitIntoBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    ["inCharacterIsNotHexDigitError"],
-    false // Is not extern
+    ["inCharacterIsNotHexDigitError"]
   )
 //--- convertDecimalStringIntoBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -227,8 +211,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("convertDecimalStringIntoBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    ["inCharacterIsNotDecimalDigitError"],
-    false // Is not extern
+    ["inCharacterIsNotDecimalDigitError"]
   )
 //--- negateBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -236,8 +219,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("negateBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    @(),
-    false // Is not extern
+    @()
   )
 //--- convertBinaryStringIntoBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -246,8 +228,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("convertBinaryStringIntoBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    ["inCharacterIsNotBinaryDigitError"],
-    false // Is not extern
+    ["inCharacterIsNotBinaryDigitError"]
   )
 //--- convertHexStringIntoBigInt
   lexicalRoutineFormalArgumentList = @()
@@ -256,8 +237,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@("convertHexStringIntoBigInt", .here),
     lexicalRoutineFormalArgumentList,
-    ["inCharacterIsNotHexDigitError"],
-    false // Is not extern
+    ["inCharacterIsNotHexDigitError"]
   )
 //--- enterHexDigitIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -267,10 +247,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotHexDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterHexDigitIntoUInt", .here),
+    (@lstring ("enterHexDigitIntoU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterHexDigitIntoUInt64
   lexicalRoutineFormalArgumentList = @()
@@ -280,10 +259,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotHexDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterHexDigitIntoUInt64", .here),
+    (@lstring ("enterHexDigitIntoU64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertDecimalStringIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -293,10 +271,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotDecimalDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertDecimalStringIntoUInt", .here),
+    (@lstring ("convertDecimalStringToU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertDecimalStringIntoSInt
   lexicalRoutineFormalArgumentList = @()
@@ -306,20 +283,18 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotDecimalDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertDecimalStringIntoSInt", .here),
+    (@lstring ("convertDecimalStringToS32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertDecimalStringIntoUInt64
   lexicalRoutineFormalArgumentList = @()
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputMode, .lexicalType_string, "inString")
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_uint64, "ioUnsignedNumber")
   !?outLexicalRoutineMap.insertKey
-    (@("convertDecimalStringIntoUInt64", .here),
+    (@("convertDecimalStringToU64", .here),
     lexicalRoutineFormalArgumentList,
-    ["inNumberTooLargeError", "inCharacterIsNotDecimalDigitError"],
-    false // Is not extern
+    ["inNumberTooLargeError", "inCharacterIsNotDecimalDigitError"]
   )
 //--- convertDecimalStringIntoSInt64
   lexicalRoutineFormalArgumentList = @()
@@ -329,10 +304,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotDecimalDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertDecimalStringIntoSInt64", .here),
+    (@lstring ("convertDecimalStringToS64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterBinDigitIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -342,10 +316,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotBinDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterBinDigitIntoUInt", .here),
+    (@lstring ("enterBinDigitIntoU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterBinDigitIntoUInt64
   lexicalRoutineFormalArgumentList = @()
@@ -355,10 +328,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotBinDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterBinDigitIntoUInt64", .here),
+    (@lstring ("enterBinDigitIntoU64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterOctDigitIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -368,10 +340,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotOctDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterOctDigitIntoUInt", .here),
+    (@lstring ("enterOctDigitIntoU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- enterOctDigitIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -381,10 +352,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotOctDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("enterOctDigitIntoUInt64", .here),
+    (@lstring ("enterOctDigitIntoU64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- multiplyUInt
   lexicalRoutineFormalArgumentList = @()
@@ -393,10 +363,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_uint, "ioUnsignedNumber")
   errorMessageList ++= "inResultTooLargeError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("multiplyUInt", .here),
+    (@lstring ("multiplyU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- multiplyUInt64
   lexicalRoutineFormalArgumentList = @()
@@ -405,10 +374,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_uint64, "ioUnsignedNumber")
   errorMessageList ++= "inResultTooLargeError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("multiplyUInt64", .here),
+    (@lstring ("multiplyU64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertHexStringIntoUInt
   lexicalRoutineFormalArgumentList = @()
@@ -418,10 +386,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotHexDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertHexStringIntoUInt", .here),
+    (@lstring ("convertHexStringToU32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertHexStringIntoUInt64
   lexicalRoutineFormalArgumentList = @()
@@ -431,10 +398,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotHexDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertHexStringIntoUInt64", .here),
+    (@lstring ("convertHexStringToU64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertHexStringIntoSInt
   lexicalRoutineFormalArgumentList = @()
@@ -444,10 +410,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotHexDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertHexStringIntoSInt", .here),
+    (@lstring ("convertHexStringToS32", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertHexStringIntoSInt64
   lexicalRoutineFormalArgumentList = @()
@@ -457,10 +422,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   errorMessageList ++= "inNumberTooLargeError"
   errorMessageList ++= "inCharacterIsNotHexDigitError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertHexStringIntoSInt64", .here),
+    (@lstring ("convertHexStringToS64", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertUnsignedNumberToUnicodeChar
   lexicalRoutineFormalArgumentList = @()
@@ -469,10 +433,9 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   lexicalRoutineFormalArgumentList ++= @(.lexicalInputOutputMode, .lexicalType_char, "ioUnicodeCharacter")
   errorMessageList ++= "inUnassignedUnicodeValueError"
   !?outLexicalRoutineMap.insertKey
-    (@lstring ("convertUnsignedNumberToUnicodeChar", .here),
+    (@lstring ("convertU32ToUnicodeChar", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- convertHTMLSequenceToUnicodeCharacter
   lexicalRoutineFormalArgumentList = @()
@@ -483,8 +446,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@lstring ("convertHTMLSequenceToUnicodeCharacter", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 //--- codePointToUnicode
   lexicalRoutineFormalArgumentList = @()
@@ -494,8 +456,7 @@ proc buildLexicalRoutineMap (!@lexicalRoutineMap outLexicalRoutineMap ) {
   !?outLexicalRoutineMap.insertKey
     (@lstring ("codePointToUnicode", .here),
     lexicalRoutineFormalArgumentList,
-    errorMessageList,
-    false // Is not extern
+    errorMessageList
   )
 }
 
@@ -511,9 +472,7 @@ proc buildLexicalFunctionMap (!@lexicalFunctionMap outLexicalFunctionMap ) {
   !?outLexicalFunctionMap.insertKey
     (@lstring ("toLower", .here),
     lexicalTypeList,
-    .lexicalType_char,
-    "",
-    false // Is not extern
+    .lexicalType_char
   )
 //--- toUpper
   lexicalTypeList = [@lexicalFunctionFormalArgumentAST] ()
@@ -521,9 +480,7 @@ proc buildLexicalFunctionMap (!@lexicalFunctionMap outLexicalFunctionMap ) {
   !?outLexicalFunctionMap.insertKey
     (@lstring ("toUpper", .here),
     lexicalTypeList,
-    .lexicalType_char,
-    "",
-    false // Is not extern
+    .lexicalType_char
   )
 }
 
@@ -550,7 +507,7 @@ proc printPredefinedLexicalActions () {
     s += " ;\n\n"
   end
 //-------------------------------------- Build lexical function map
-  buildLexicalFunctionMap (?let lexicalFunctionMap )
+  buildLexicalFunctionMap (?let lexicalFunctionMap)
 //-------------------------------------- Display lexical functions
   s += "**************** Prefined lexical functions ****************\n"
   for lexicalFunction in lexicalFunctionMap do
@@ -559,9 +516,6 @@ proc printPredefinedLexicalActions () {
       s += " ?@" + lexicalType.mLexicalType.lexicalTypeBaseName + " " + lexicalType.mArgumentNameForComment
     end
     s += " -> @" + lexicalFunction.mReturnedLexicalType.lexicalTypeBaseName + " ;\n"
-    if lexicalFunction.mReplacementFunctionName != "" then
-      s += "Note: the '" + lexicalFunction.lkey + "' function is obsolete: use '" + lexicalFunction.mReplacementFunctionName + "' function.\n"
-    end
     s += "\n"
   end
 //-------------------------------------- Display

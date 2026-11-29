@@ -1,40 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE  #(!LEXIQUE_IDENTIFIER)#
 //--------------------------------------------------------------------------------------------------
-//  EXTERN ROUTINES
-//--------------------------------------------------------------------------------------------------
-#(
-  for (lkey, mLexicalRoutineFormalArgumentList, mErrorMessageList, mIsExtern) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalRoutineMessageMap do
-    if mIsExtern then
-      )#\nvoid scanner_routine_#(!lkey.string)# (Lexique & inLexique#(
-      for argument in mLexicalRoutineFormalArgumentList do
-        )#,\n                #(!argument.mLexicalFormalArgumentMode.cppConstInFormalArgument
-                             !argument.mLexicalFormalArgumentType.cppTypeName
-                             !argument.mLexicalFormalArgumentMode.cppReferenceInFormalArgument
-                             )# #(!argument.mArgumentNameForComment
-      end
-      for mValue in mErrorMessageList do
-        )#,\n                const char * #(!mValue
-      end
-      )#) ;\n#(
-    end
-  end
-)#
-//--------------------------------------------------------------------------------------------------
-//  EXTERN FUNCTIONS
-//--------------------------------------------------------------------------------------------------
-#(
-  for (lkey, mLexicalTypeList, mReturnedLexicalType, *, mIsExtern) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalFunctionMap do
-    if mIsExtern then
-      )#\n#(!mReturnedLexicalType.cppTypeName)# scanner_function_#(!lkey.string)# (Lexique & inLexique#(
-      for (argument) in mLexicalTypeList do
-        )#,\n                const #(!argument.mLexicalType.cppTypeName)# #(!argument.mArgumentNameForComment
-      end
-      )#) ;\n#(
-    end
-  end
-)#
-//--------------------------------------------------------------------------------------------------
 //   TOKEN CLASS
 //--------------------------------------------------------------------------------------------------
 

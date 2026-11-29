@@ -25,7 +25,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations ) {
+  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $lexique$
   //--- Lexique Component Name
     $identifier$ (?let @lstring lexiqueComponentName)
@@ -77,7 +77,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_indexing_declaration> (?![@indexingAST] ioIndexingListAST ) {
+  rule <lexical_indexing_declaration> (?![@indexingAST] ioIndexingListAST) {
     $indexing$
     $identifier$ (?let @lstring indexName) indexing (indexingNameDefinition)
     $:$
@@ -87,8 +87,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_message_declaration>
-    (?![@lexicalMessageDeclarationAST] ioLexicalMessageDeclarationList ) {
+  rule <lexical_message_declaration> (?![@lexicalMessageDeclarationAST] ioLexicalMessageDeclarationList) {
     $#errorMessage$
     $identifier$ (?let @lstring messageName)
     $:$
@@ -98,7 +97,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_implicit_rule> (?![@abstractLexicalRuleAST] ioLexicalImplicitRuleList ) {
+  rule <lexical_implicit_rule> (?![@abstractLexicalRuleAST] ioLexicalImplicitRuleList) {
     $rule$
     $list$
     $identifier$ (?let @lstring listName)
@@ -107,7 +106,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_explicit_rule> (?![@abstractLexicalRuleAST] ioLexicalExplicitRuleList ) {
+  rule <lexical_explicit_rule> (?![@abstractLexicalRuleAST] ioLexicalExplicitRuleList) {
     $rule$
     <lexical_expression> (?let @lexicalExpressionAST lexicalRuleExpression)
     ${$
@@ -122,7 +121,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList ) {
+  rule <lexical_instruction> (?![@lexicalInstructionAST] ioInstructionList) {
     $send$
     <lexical_send_instruction> (?let @lexicalInstructionAST instruction)
     ioInstructionList ++= instruction
@@ -130,7 +129,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <repeat_while_branch> (?![@lexicalWhileBranchAST] ioLexicalWhileBranchList ) {
+  rule <repeat_while_branch> (?![@lexicalWhileBranchAST] ioLexicalWhileBranchList) {
     $while$
     <lexical_expression> (?let @lexicalExpressionAST whileExpression)
     $:$
@@ -144,21 +143,21 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument ) {
+  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     $'char'$ (?let @lchar character)
     outEffectiveArgument = @lexicalCharacterInputArgumentAST (character)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument ) {
+  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     $literalInt$ (?let unsignedValue)
     outEffectiveArgument = @lexicalUnsignedInputArgumentAST (unsignedValue)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument ) {
+  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     let currentLocation = @location.here
     $*$
     outEffectiveArgument = @lexicalCurrentCharacterInputArgumentAST (currentLocation)
@@ -166,7 +165,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument ) {
+  rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
     $identifier$ (?let idf)
     select
       outEffectiveArgument = @lexicalAttributeInputArgumentAST (idf)
@@ -186,13 +185,13 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_expression> (!@lexicalExpressionAST outExpression ) {
+  rule <lexical_expression> (!@lexicalExpressionAST outExpression) {
     <lexical_term> (?outExpression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_term> (!@lexicalExpressionAST outExpression ) {
+  rule <lexical_term> (!@lexicalExpressionAST outExpression) {
     <lexical_factor> (?outExpression)
     repeat
     while
@@ -204,14 +203,14 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor>(!@lexicalExpressionAST outExpression ) {
+  rule <lexical_factor>(!@lexicalExpressionAST outExpression) {
     $"string"$ (?let string)
     outExpression = @lexicalStringMatchAST (string)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression ) {
+  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
     $~$
     $"string"$ (?let string)
     $error$
@@ -221,7 +220,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression ) {
+  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
     $'char'$ (?let @lchar character)
     select
       outExpression = @lexicalCharacterMatchAST (character)
@@ -234,14 +233,14 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor> (!@lexicalExpressionAST outExpression ) {
+  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
     $identifier$ (?let @lstring characterSet)
     outExpression = @lexicalCharacterSetMatchAST (characterSet)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_list_declaration> (?![@lexicalListDeclarationAST] ioLexicalListDeclarationList ) {
+  rule <lexical_list_declaration> (?![@lexicalListDeclarationAST] ioLexicalListDeclarationList) {
     $list$
     $identifier$ (?let name)
     var [@sentLexicalAttributeAST] sentAttributeList = @()
@@ -306,7 +305,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_property_declaration> (?![@lexicalAttributeAST] ioLexicalAttributeList ) {
+  rule <lexical_property_declaration> (?![@lexicalAttributeAST] ioLexicalAttributeList) {
     $var$
     $@type$ (?let @lstring typeName)
     $identifier$ (?let @lstring name)
@@ -384,28 +383,27 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph
-    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+  override proc enterDeclarationInGraph (
+    ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
     ?!@equatableExtensionMap _ioEquatableExtensionMap,
     ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
     ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
     ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
     ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @lstring ("lexique " + self.mLexiqueComponentName, self.mLexiqueComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext
-    (?!@equatableExtensionMap _ioEquatableExtensionMap,
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
     let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
     let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
     let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
     let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
     ?!@unifiedTypeMap _ioTypeMap,
-    ?!@semanticContext ioSemanticContext ) {
+    ?!@semanticContext ioSemanticContext) {
   //-------------------------------------- Build lexical attribute map
     let @lexicalTypeMap lexicalTypeMap = gLexicalTypeMap
     var @lexicalAttributeMap lexicalAttributeMap = @()
@@ -450,14 +448,13 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis
-                                        (?![@lstring] _ioUsefulnessRootEntities,
-                                        ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                        let @string _inProductDirectory,
-                                        let @semanticContext inSemanticContext,
-                                        ?!@unifiedTypeMap _ioTypeMap,
-                                        let @predefinedTypes _inPredefinedTypes,
-                                        ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration ) {
+  override proc semanticAnalysis (?![@lstring] _ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext inSemanticContext,
+                                  ?!@unifiedTypeMap _ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = lexiqueNameForUsefulEntitiesGraph (self.mLexiqueComponentName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)

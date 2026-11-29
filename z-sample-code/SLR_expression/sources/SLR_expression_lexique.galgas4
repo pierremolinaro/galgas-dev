@@ -13,10 +13,10 @@ rule list operator_list
 #errorMessage internalError : "internal error"
 
 rule '0'->'9'{
-  enterDigitIntoUInt (!* !?number error decimalNumberTooLarge, internalError)
+  enterDigitIntoU32 (!* !?number error decimalNumberTooLarge, internalError)
   repeat
   while '0'->'9':
-    enterDigitIntoUInt (!* !?number error decimalNumberTooLarge, internalError)
+    enterDigitIntoU32 (!* !?number error decimalNumberTooLarge, internalError)
   while '_' :
   end
   send $number$
