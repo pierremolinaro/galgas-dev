@@ -2300,11 +2300,6 @@ class cParser_galgas_34_LexiqueComponentSyntax {
 
   protected: virtual void nt_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
-  protected: virtual void nt_lexical_5F_attribute_5F_declaration_ (class GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
-                                                                   class Lexique_galgasScanner_34_ * inLexique) = 0 ;
-
-  protected: virtual void nt_lexical_5F_attribute_5F_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
-
   protected: virtual void nt_lexical_5F_explicit_5F_rule_ (class GGS__5B_abstractLexicalRuleAST_5D_ & ioArgument0,
                                                            class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
@@ -2354,6 +2349,11 @@ class cParser_galgas_34_LexiqueComponentSyntax {
                                                                           class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_lexical_5F_output_5F_effective_5F_argument_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
+
+  protected: virtual void nt_lexical_5F_property_5F_declaration_ (class GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
+                                                                  class Lexique_galgasScanner_34_ * inLexique) = 0 ;
+
+  protected: virtual void nt_lexical_5F_property_5F_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
 
   protected: virtual void nt_lexical_5F_send_5F_instruction_ (class GGS_lexicalInstructionAST & outArgument0,
                                                               class Lexique_galgasScanner_34_ * inLexique) = 0 ;
@@ -2482,10 +2482,10 @@ class cParser_galgas_34_LexiqueComponentSyntax {
 
   protected: void rule_galgas_34_LexiqueComponentSyntax_lexical_5F_list_5F_entry_i18_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_LexiqueComponentSyntax_lexical_5F_attribute_5F_declaration_i19_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
-                                                                                                  Lexique_galgasScanner_34_ * inLexique) ;
+  protected: void rule_galgas_34_LexiqueComponentSyntax_lexical_5F_property_5F_declaration_i19_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
+                                                                                                 Lexique_galgasScanner_34_ * inLexique) ;
 
-  protected: void rule_galgas_34_LexiqueComponentSyntax_lexical_5F_attribute_5F_declaration_i19_indexing (Lexique_galgasScanner_34_ * inLexique) ;
+  protected: void rule_galgas_34_LexiqueComponentSyntax_lexical_5F_property_5F_declaration_i19_indexing (Lexique_galgasScanner_34_ * inLexique) ;
 
   protected: void rule_galgas_34_LexiqueComponentSyntax_terminal_5F_declaration_i20_ (GGS__5B_terminalDeclarationAST_5D_ & ioArgument0,
                                                                                       Lexique_galgasScanner_34_ * inLexique) ;

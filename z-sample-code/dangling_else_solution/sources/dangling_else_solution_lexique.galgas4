@@ -8,9 +8,9 @@ list keyWordList #errorMessage "the '%K' key word"{
 rule list keyWordList
 
 //--- Identifiers
-$id$ #errorMessage "an identifier"
+  case $id$ #errorMessage "an identifier"
 
-@string identifierString
+  var @string identifierString
 
 rule 'a'->'z' | 'A'->'Z' {
   enterCharacterIntoString (!?identifierString !toLower (!*) )

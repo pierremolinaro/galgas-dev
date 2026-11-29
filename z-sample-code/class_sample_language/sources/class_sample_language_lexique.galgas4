@@ -1,8 +1,8 @@
 lexique class_sample_language_lexique {
 
-@string tokenString
+  var @string tokenString
 
-$identifier$ ! tokenString #errorMessage "an identifier"
+  case $identifier$ ! tokenString #errorMessage "an identifier"
 
 list keyWordList style keywordsStyle #errorMessage "the '%K' keyword" {
  "class"

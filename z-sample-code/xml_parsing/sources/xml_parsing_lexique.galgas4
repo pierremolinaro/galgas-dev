@@ -24,11 +24,11 @@ template lexique xml_parsing_lexique : xml_parsing_base_lexique {
 
 lexique xml_parsing_base_lexique {
 
-@string tokenString
+  var @string tokenString
 
 //------------------------- comment  --------------------
 
-$comment$ ! tokenString  style commentStyle #templateEndMark #errorMessage "a comment"
+  case $comment$ ! tokenString  style commentStyle #templateEndMark #errorMessage "a comment"
 
 #errorMessage incorrectCommentError : "incorrect XML comment"
 
@@ -66,7 +66,7 @@ rule list xmlDelimitorsList
 
 //------------------------- name  --------------------
 
-$name$ ! tokenString  style nameStyle #errorMessage "a name"
+  case $name$ ! tokenString  style nameStyle #errorMessage "a name"
 
 rule isUnicodeLetter {
   repeat
@@ -78,7 +78,7 @@ rule isUnicodeLetter {
 
 //------------------------- Attribute value  --------------------
 
-$value$ ! tokenString  style attributeValue #errorMessage "an attribute value"
+  case $value$ ! tokenString  style attributeValue #errorMessage "an attribute value"
 
 #errorMessage incorrectAttributeEnd : "attribute value should be enclosed between apostrophes (') or quotation marks (\")"
 

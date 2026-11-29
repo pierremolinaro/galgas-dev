@@ -45,9 +45,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
     while
       <template_replacement> (!? templateReplacementList)
     while
-      <lexical_attribute_declaration> (!? lexicalAttributeList)
-//    while
-//      <style_declaration> (!? lexicalStyleList)
+      <lexical_property_declaration> (!? lexicalAttributeList)
     while
       <terminal_declaration> (!? terminalDeclarationList)
     while
@@ -69,7 +67,6 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
       templateDelimitorList,
       templateReplacementList,
       lexicalAttributeList,
-//      lexicalStyleList,
       terminalDeclarationList,
       lexicalMessageDeclarationList,
       lexicalListDeclarationList,
@@ -309,7 +306,8 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_attribute_declaration> (?![@lexicalAttributeAST] ioLexicalAttributeList ) {
+  rule <lexical_property_declaration> (?![@lexicalAttributeAST] ioLexicalAttributeList ) {
+    $var$
     $@type$ (?let @lstring typeName)
     $identifier$ (?let @lstring name)
     ioLexicalAttributeList ++= @(typeName, name)
@@ -317,7 +315,8 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <terminal_declaration> (?![@terminalDeclarationAST] ioTerminalDeclarationList ) {
+  rule <terminal_declaration> (?![@terminalDeclarationAST] ioTerminalDeclarationList) {
+    $case$
     $\$terminal\$$ (?let @lstring name) indexing (terminalDeclaration)
     var sentAttributeList = [@sentLexicalAttributeAST] ()
     repeat

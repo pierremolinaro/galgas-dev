@@ -1,7 +1,7 @@
 lexique SLR_expression_lexique {
 
-@u32 number
-$number$ ! number #errorMessage "a number"
+  var @u32 number
+  case $number$ ! number #errorMessage "a number"
 
 list operator_list #errorMessage "the '%K' keyword"{
   "+", "*", "(", ")" }

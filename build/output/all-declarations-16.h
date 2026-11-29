@@ -1036,14 +1036,6 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
                                                          GGS__5B_formalParameterAST_5D_ & ioArgument2,
                                                          Lexique_galgasScanner_34_ * inCompiler) ;
 
-//------------------------------------- 'lexical_attribute_declaration' non terminal
-//--- indexing
-  public: virtual void nt_lexical_5F_attribute_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_lexical_5F_attribute_5F_declaration_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
-                                                                Lexique_galgasScanner_34_ * inCompiler) ;
-
 //------------------------------------- 'lexical_explicit_rule' non terminal
 //--- indexing
   public: virtual void nt_lexical_5F_explicit_5F_rule_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
@@ -1123,6 +1115,14 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
 //----------- '' label
   public: virtual void nt_lexical_5F_output_5F_effective_5F_argument_ (GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & outArgument0,
                                                                        Lexique_galgasScanner_34_ * inCompiler) ;
+
+//------------------------------------- 'lexical_property_declaration' non terminal
+//--- indexing
+  public: virtual void nt_lexical_5F_property_5F_declaration_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_lexical_5F_property_5F_declaration_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
+                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'lexical_send_instruction' non terminal
 //--- indexing

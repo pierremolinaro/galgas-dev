@@ -24,128 +24,142 @@
 
 lexique projectComponentScanner {
 
-//--- Scanner attributes
-@char charValue
-@string tokenString
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   PROPERTIES
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// ------------------------- identifier or key word --------------------
-// let $identifier$ (!@string) : syntaxErrorMessage "an identifier"
-$identifier$ !tokenString #errorMessage "an identifier"
+  var @char charValue
+  var @string tokenString
+  var @bigint bigintValue
+  var @u32 uint32value
 
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   IDENTIFIERS
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-rule isUnicodeLetter | '_' {
-  repeat
-    enterCharacterIntoString (!?tokenString !*)
-  while isUnicodeLetter | '_' | '0'->'9' :
-  end
-  send $identifier$
-}
+  case $identifier$ !tokenString #errorMessage "an identifier"
 
-//------------------------------ Integer, floating Point Constant ------------------
-@bigint bigintValue
-$literalInt$ !bigintValue style integerStyle #errorMessage "a literal integer"
-
-#errorMessage internalError : "internal error"
-
-rule '0'->'9' {
-  enterCharacterIntoString (!?tokenString !* )
-  repeat
-  while '0'->'9' :
-    enterCharacterIntoString (!?tokenString !* )
-  while '_' :
-  end
-  convertDecimalStringIntoBigInt (!tokenString !?bigintValue error internalError )
-  send $literalInt$
-}
-
-// ------------------------- Attribute -----------------------------
-
-#errorMessage attributeError : "in an attribute name, a letter or a digit should follow the '#' character"
-
-#errorMessage undefinedAttribute : "undefined attribute"
-
-list attributeKeyWordList style attributeStyle #errorMessage "the '%K' keyword" {
-  "macAppBundleBaseName" -> $#macAppBundleBaseName$,
-  "codeblocks-linux32" -> $#codeblocks-linux32$,
-  "codeblocks-linux64" -> $#codeblocks-linux64$,
-  "codeblocks-windows" -> $#codeblocks-windows$,
-  "libpmCustomPath" -> $#libpmCustomPath$,
-  "productName" -> $#productName$,
-  "version" -> $#version$,
-  "macCodeSign" -> $#macCodeSign$,
-  "makefile-macosx" -> $#makefile-macosx$,
-  "makefile-unix" -> $#makefile-unix$,
-  "makefile-x86linux32-on-macosx" -> $#makefile-x86linux32-on-macosx$,
-  "makefile-x86linux64-on-macosx" -> $#makefile-x86linux64-on-macosx$,
-  "makefile-arm64-linux-on-macosx" -> $#makefile-arm64-linux-on-macosx$,
-  "makefile-win32-on-macosx" -> $#makefile-win32-on-macosx$,
-  "macSwiftApp" -> $#macSwiftApp$,
-  "lexical-style" -> $#lexical-style$,
-  "bool-build-option" -> $#bool-build-option$,
-  "string-build-option" -> $#string-build-option$,
-  "u32-build-option" -> $#u32-build-option$
-}
-
-rule '#' {
-  select
-  case isUnicodeLetter :
+  rule isUnicodeLetter | '_' {
     repeat
+      enterCharacterIntoString (!?tokenString !*)
+    while isUnicodeLetter | '_' | '0'->'9' :
+    end
+    send $identifier$
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   INTEGER LITERAL
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  case $literalInt$ !bigintValue style integerStyle #errorMessage "a literal integer"
+  
+  #errorMessage internalError : "internal error"
+  
+  rule '0'->'9' {
+    enterCharacterIntoString (!?tokenString !* )
+    repeat
+    while '0'->'9' :
       enterCharacterIntoString (!?tokenString !* )
-    while isUnicodeLetter | '-' | '0'->'9' :
+    while '_' :
     end
-  default
-    error attributeError
-  end
-  send #searchString tokenString in attributeKeyWordList default error undefinedAttribute
-}
+    convertDecimalStringIntoBigInt (!tokenString !?bigintValue error internalError )
+    send $literalInt$
+  }
 
-//-------------------------------- Character constant ------------------------------------
-$'char'$ ! charValue style characterStyle #errorMessage "a character constant"
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   ATTRIBUTE
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#errorMessage incorrectCharConstant : "incorrect literal character"
-
-#errorMessage invalideUnicodeDefinition4 : "\\u should be followed by exactly four hexadecimal digits"
-
-#errorMessage invalideUnicodeDefinition8 : "\\U should be followed by exactly eight hexadecimal digits"
-
-#errorMessage unassignedUnicodeValue : "this value does not correspond to an assigned Unicode point"
-
-@u32 uint32value
-
-rule '\'' {
-  select
-  case '\\' :
+  #errorMessage attributeError : "in an attribute name, a letter or a digit should follow the '#' character"
+  
+  #errorMessage undefinedAttribute : "undefined attribute"
+  
+  list attributeKeyWordList style attributeStyle #errorMessage "the '%K' keyword" {
+    "macAppBundleBaseName" -> $#macAppBundleBaseName$,
+    "codeblocks-linux32" -> $#codeblocks-linux32$,
+    "codeblocks-linux64" -> $#codeblocks-linux64$,
+    "codeblocks-windows" -> $#codeblocks-windows$,
+    "libpmCustomPath" -> $#libpmCustomPath$,
+    "productName" -> $#productName$,
+    "version" -> $#version$,
+    "macCodeSign" -> $#macCodeSign$,
+    "makefile-macosx" -> $#makefile-macosx$,
+    "makefile-unix" -> $#makefile-unix$,
+    "makefile-x86linux32-on-macosx" -> $#makefile-x86linux32-on-macosx$,
+    "makefile-x86linux64-on-macosx" -> $#makefile-x86linux64-on-macosx$,
+    "makefile-arm64-linux-on-macosx" -> $#makefile-arm64-linux-on-macosx$,
+    "makefile-win32-on-macosx" -> $#makefile-win32-on-macosx$,
+    "macSwiftApp" -> $#macSwiftApp$,
+    "lexical-style" -> $#lexical-style$,
+    "bool-build-option" -> $#bool-build-option$,
+    "string-build-option" -> $#string-build-option$,
+    "u32-build-option" -> $#u32-build-option$
+  }
+  
+  rule '#' {
     select
-    case 'f' :
-      enterCharacterIntoCharacter (!?charValue !'\f')
-    case 'n' :
-      enterCharacterIntoCharacter (!?charValue !'\n')
-    case 'r' :
-      enterCharacterIntoCharacter (!?charValue !'\r')
-    case 't' :
-      enterCharacterIntoCharacter (!?charValue !'\t')
-    case 'v' :
-      enterCharacterIntoCharacter (!?charValue !'\v')
+    case isUnicodeLetter :
+      repeat
+        enterCharacterIntoString (!?tokenString !* )
+      while isUnicodeLetter | '-' | '0'->'9' :
+      end
+    default
+      error attributeError
+    end
+    send #searchString tokenString in attributeKeyWordList default error undefinedAttribute
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   CHARACTER LITERAL
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  case $'char'$ ! charValue style characterStyle #errorMessage "a character constant"
+  
+  #errorMessage incorrectCharConstant : "incorrect literal character"
+  
+  #errorMessage invalideUnicodeDefinition4 : "\\u should be followed by exactly four hexadecimal digits"
+  
+  #errorMessage invalideUnicodeDefinition8 : "\\U should be followed by exactly eight hexadecimal digits"
+  
+  #errorMessage unassignedUnicodeValue : "this value does not correspond to an assigned Unicode point"
+  
+  rule '\'' {
+    select
     case '\\' :
-      enterCharacterIntoCharacter (!?charValue !'\\')
-    case '0' :
-      enterCharacterIntoCharacter (!?charValue !'\0')
-    case '\'' :
-      enterCharacterIntoCharacter (!?charValue !'\'')
-    case 'u' :
       select
-      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+      case 'f' :
+        enterCharacterIntoCharacter (!?charValue !'\f')
+      case 'n' :
+        enterCharacterIntoCharacter (!?charValue !'\n')
+      case 'r' :
+        enterCharacterIntoCharacter (!?charValue !'\r')
+      case 't' :
+        enterCharacterIntoCharacter (!?charValue !'\t')
+      case 'v' :
+        enterCharacterIntoCharacter (!?charValue !'\v')
+      case '\\' :
+        enterCharacterIntoCharacter (!?charValue !'\\')
+      case '0' :
+        enterCharacterIntoCharacter (!?charValue !'\0')
+      case '\'' :
+        enterCharacterIntoCharacter (!?charValue !'\'')
+      case 'u' :
         select
         case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
           enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
           select
           case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-           enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
             select
             case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-              convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+             enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+              select
+              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+              default
+                error invalideUnicodeDefinition4
+              end
             default
               error invalideUnicodeDefinition4
             end
@@ -155,13 +169,7 @@ rule '\'' {
         default
           error invalideUnicodeDefinition4
         end
-      default
-        error invalideUnicodeDefinition4
-      end
-    case 'U' :
-      select
-      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+      case 'U' :
         select
         case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
           enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
@@ -179,11 +187,17 @@ rule '\'' {
                   enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
                   select
                   case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                   enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                    enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
                     select
                     case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                      enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                      convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                     enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                      select
+                      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                        convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                      default
+                        error invalideUnicodeDefinition8
+                      end
                     default
                       error invalideUnicodeDefinition8
                     end
@@ -206,171 +220,185 @@ rule '\'' {
           error invalideUnicodeDefinition8
         end
       default
-        error invalideUnicodeDefinition8
+        error incorrectCharConstant
       end
+    case ' ' -> '\uFFFD' :
+       enterCharacterIntoCharacter (!?charValue !* )
     default
       error incorrectCharConstant
     end
-  case ' ' -> '\uFFFD' :
-     enterCharacterIntoCharacter (!?charValue !* )
-  default
-    error incorrectCharConstant
-  end
-  select
-  case '\'' :
-    send $'char'$
-  default
-    error incorrectCharConstant
-  end
-}
-
-// ----------------------------------- Comment ----------------------------
-$comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
-$commentMark$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
-
-rule "//" {
-  select
-  case '!' :
-    repeat
-    while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :
-    end
-    drop $commentMark$
-  default
-    repeat
-    while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\U0010FFFF' :
-    end
-    drop $comment$
-  end
-}
-
-// ---------------------------- Delimitors ---------------------------------------
-list galgasDelimitorsList style delimitersStyle #errorMessage "the '%K' delimitor" {
-  ".", ":", "->"
-}
-
-rule list galgasDelimitorsList
-
-// ------------------- Characters string --------------------------------------
-$"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
-
-#errorMessage incorrectStringEnd : "string does not end with '\"'"
-
-rule '"' {
-  repeat
-  while '\\' :
     select
-    case 'f' :
-      enterCharacterIntoString (!?tokenString !'\f')
-    case 'n' :
-      enterCharacterIntoString (!?tokenString !'\n')
-    case 'r' :
-      enterCharacterIntoString (!?tokenString !'\r')
-    case 't' :
-      enterCharacterIntoString (!?tokenString !'\t')
-    case 'v' :
-      enterCharacterIntoString (!?tokenString !'\v')
-    case '\\' :
-      enterCharacterIntoString (!?tokenString !'\\')
+    case '\'' :
+      send $'char'$
+    default
+      error incorrectCharConstant
+    end
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   COMMENT
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
+  case $commentMark$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
+  
+  rule "//" {
+    select
+    case '!' :
+      repeat
+      while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :
+      end
+      drop $commentMark$
+    default
+      repeat
+      while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\U0010FFFF' :
+      end
+      drop $comment$
+    end
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   DELIMITORS
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  list galgasDelimitorsList style delimitersStyle #errorMessage "the '%K' delimitor" {
+    ".", ":", "->"
+  }
+  
+  rule list galgasDelimitorsList
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   CHARACTER STINGR
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  case $"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
+  
+  #errorMessage incorrectStringEnd : "string does not end with '\"'"
+  
+  rule '"' {
+    repeat
+    while '\\' :
+      select
+      case 'f' :
+        enterCharacterIntoString (!?tokenString !'\f')
+      case 'n' :
+        enterCharacterIntoString (!?tokenString !'\n')
+      case 'r' :
+        enterCharacterIntoString (!?tokenString !'\r')
+      case 't' :
+        enterCharacterIntoString (!?tokenString !'\t')
+      case 'v' :
+        enterCharacterIntoString (!?tokenString !'\v')
+      case '\\' :
+        enterCharacterIntoString (!?tokenString !'\\')
+      case '"' :
+        enterCharacterIntoString (!?tokenString !'"')
+      case '\'' :
+        enterCharacterIntoString (!?tokenString !'\'')
+      case '?' :
+        enterCharacterIntoString (!?tokenString !'?')
+      case 'u' :
+        select
+        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+          select
+          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            select
+            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+             enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+              select
+              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                enterCharacterIntoString (!?tokenString !charValue )
+              default
+                error invalideUnicodeDefinition4
+              end
+            default
+              error invalideUnicodeDefinition4
+            end
+          default
+            error invalideUnicodeDefinition4
+          end
+        default
+          error invalideUnicodeDefinition4
+        end
+      case 'U' :
+        select
+        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+          select
+          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+            select
+            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+              enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+              select
+              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                select
+                case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                  enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                  select
+                  case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                    enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                    select
+                    case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                     enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                      select
+                      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
+                        convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                        enterCharacterIntoString (!?tokenString !charValue )
+                      default
+                        error invalideUnicodeDefinition8
+                      end
+                    default
+                      error invalideUnicodeDefinition8
+                    end
+                  default
+                    error invalideUnicodeDefinition8
+                  end
+                default
+                  error invalideUnicodeDefinition8
+                end
+              default
+                error invalideUnicodeDefinition8
+              end
+            default
+              error invalideUnicodeDefinition8
+            end
+          default
+            error invalideUnicodeDefinition8
+          end
+        default
+          error invalideUnicodeDefinition8
+        end
+      default
+        error incorrectCharConstant
+      end
+     while ' ' | '!' | '#'-> '\uFFFD' :
+      enterCharacterIntoString (!?tokenString !* )
+    end
+    select
     case '"' :
-      enterCharacterIntoString (!?tokenString !'"')
-    case '\'' :
-      enterCharacterIntoString (!?tokenString !'\'')
-    case '?' :
-      enterCharacterIntoString (!?tokenString !'?')
-    case 'u' :
-      select
-      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-           enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-              convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-              enterCharacterIntoString (!?tokenString !charValue )
-            default
-              error invalideUnicodeDefinition4
-            end
-          default
-            error invalideUnicodeDefinition4
-          end
-        default
-          error invalideUnicodeDefinition4
-        end
-      default
-        error invalideUnicodeDefinition4
-      end
-    case 'U' :
-      select
-      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-        enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-              select
-              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                select
-                case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                  enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                  select
-                  case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                   enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                    select
-                    case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                      enterHexDigitIntoUInt (!* !?uint32value error internalError, internalError )
-                      convertUnsignedNumberToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-                      enterCharacterIntoString (!?tokenString !charValue )
-                    default
-                      error invalideUnicodeDefinition8
-                    end
-                  default
-                    error invalideUnicodeDefinition8
-                  end
-                default
-                  error invalideUnicodeDefinition8
-                end
-              default
-                error invalideUnicodeDefinition8
-              end
-            default
-              error invalideUnicodeDefinition8
-            end
-          default
-            error invalideUnicodeDefinition8
-          end
-        default
-          error invalideUnicodeDefinition8
-        end
-      default
-        error invalideUnicodeDefinition8
-      end
+      send $"string"$
     default
-      error incorrectCharConstant
+      error incorrectStringEnd
     end
-   while ' ' | '!' | '#'-> '\uFFFD' :
-    enterCharacterIntoString (!?tokenString !* )
-  end
-  select
-  case '"' :
-    send $"string"$
-  default
-    error incorrectStringEnd
-  end
-}
+  }
 
-// -------------------- separators -----------------------------------------
-rule '\u0001' -> ' ' {
-}
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   SEPARATORS
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule '\u0001' -> ' ' {
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
+
+//--------------------------------------------------------------------------------------------------
+
