@@ -94,7 +94,7 @@ syntax extension galgas4DeclarationsSyntax {
     while
       $template$
       $identifier$ (?let filewrapperTemplateName)
-      warning filewrapperTemplateName : "DEPRECATED"
+//      warning filewrapperTemplateName : "DEPRECATED"
       $:$
       $"string"$ (?let filewrapperTemplatePath)
       var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()

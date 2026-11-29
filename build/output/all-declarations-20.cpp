@@ -5826,36 +5826,36 @@ void cPtr_filewrapperDeclarationAST::method_enterDeclarationInGraph (GGS_semanti
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_filewrapperDeclarationAST temp_0 = this ;
   const GGS_filewrapperDeclarationAST temp_1 = this ;
-  GGS_lstring var_key_8829 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (temp_0.readProperty_mFilewrapperName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 220)), temp_1.readProperty_mFilewrapperName ().readProperty_location (), inCompiler COMMA_HERE) ;
+  GGS_lstring var_key_8831 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (temp_0.readProperty_mFilewrapperName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 220)), temp_1.readProperty_mFilewrapperName ().readProperty_location (), inCompiler COMMA_HERE) ;
   {
   const GGS_filewrapperDeclarationAST temp_2 = this ;
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_8829, temp_2, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 221)) ;
+  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_8831, temp_2, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 221)) ;
   }
   const GGS_filewrapperDeclarationAST temp_3 = this ;
-  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_8984 (temp_3.readProperty_mFilewrapperTemplateListEX ()) ;
-  while (enumerator_8984.hasCurrentObject ()) {
-    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_9040 (enumerator_8984.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-    while (enumerator_9040.hasCurrentObject ()) {
-      GGS_lstring var_argKey_9097 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (enumerator_9040.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 224)), enumerator_9040.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_location (), inCompiler COMMA_HERE) ;
+  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_8986 (temp_3.readProperty_mFilewrapperTemplateListEX ()) ;
+  while (enumerator_8986.hasCurrentObject ()) {
+    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_9042 (enumerator_8986.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+    while (enumerator_9042.hasCurrentObject ()) {
+      GGS_lstring var_argKey_9099 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (enumerator_9042.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 224)), enumerator_9042.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_location (), inCompiler COMMA_HERE) ;
       {
-      ioArgument_ioSemanticTypePrecedenceGraph.setter_noteNode (var_argKey_9097 COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 225)) ;
+      ioArgument_ioSemanticTypePrecedenceGraph.setter_noteNode (var_argKey_9099 COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 225)) ;
       }
-      enumerator_9040.gotoNextObject () ;
+      enumerator_9042.gotoNextObject () ;
     }
-    enumerator_8984.gotoNextObject () ;
+    enumerator_8986.gotoNextObject () ;
   }
   const GGS_filewrapperDeclarationAST temp_4 = this ;
-  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_9293 (temp_4.readProperty_mFilewrapperTemplateList ()) ;
-  while (enumerator_9293.hasCurrentObject ()) {
-    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_9347 (enumerator_9293.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-    while (enumerator_9347.hasCurrentObject ()) {
-      GGS_lstring var_argKey_9404 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (enumerator_9347.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 230)), enumerator_9347.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_location (), inCompiler COMMA_HERE) ;
+  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_9295 (temp_4.readProperty_mFilewrapperTemplateList ()) ;
+  while (enumerator_9295.hasCurrentObject ()) {
+    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_9349 (enumerator_9295.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+    while (enumerator_9349.hasCurrentObject ()) {
+      GGS_lstring var_argKey_9406 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (enumerator_9349.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 230)), enumerator_9349.current (HERE).readProperty_mFormalArgumentTypeName ().readProperty_location (), inCompiler COMMA_HERE) ;
       {
-      ioArgument_ioSemanticTypePrecedenceGraph.setter_noteNode (var_argKey_9404 COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 231)) ;
+      ioArgument_ioSemanticTypePrecedenceGraph.setter_noteNode (var_argKey_9406 COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 231)) ;
       }
-      enumerator_9347.gotoNextObject () ;
+      enumerator_9349.gotoNextObject () ;
     }
-    enumerator_9293.gotoNextObject () ;
+    enumerator_9295.gotoNextObject () ;
   }
 }
 
@@ -5872,55 +5872,55 @@ void cPtr_filewrapperDeclarationAST::method_enterDeclarationInSemanticContext (G
                                                                                GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_wrapperExtensionMap var_textExtensionMap_10462 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
+  GGS_wrapperExtensionMap var_textExtensionMap_10464 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
   const GGS_filewrapperDeclarationAST temp_0 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_10507 (temp_0.readProperty_mFilewrapperTextFileExtensionList ()) ;
-  while (enumerator_10507.hasCurrentObject ()) {
+  UpEnumerator__5B_lstring_5D_ enumerator_10509 (temp_0.readProperty_mFilewrapperTextFileExtensionList ()) ;
+  while (enumerator_10509.hasCurrentObject ()) {
     {
-    var_textExtensionMap_10462.setter_insertKey (enumerator_10507.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 248)) ;
+    var_textExtensionMap_10464.setter_insertKey (enumerator_10509.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 248)) ;
     }
-    enumerator_10507.gotoNextObject () ;
+    enumerator_10509.gotoNextObject () ;
   }
-  GGS_wrapperExtensionMap var_binaryFileExtensionMap_10664 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
+  GGS_wrapperExtensionMap var_binaryFileExtensionMap_10666 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
   const GGS_filewrapperDeclarationAST temp_1 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_10715 (temp_1.readProperty_mFilewrapperBinaryFileExtensionList ()) ;
-  while (enumerator_10715.hasCurrentObject ()) {
+  UpEnumerator__5B_lstring_5D_ enumerator_10717 (temp_1.readProperty_mFilewrapperBinaryFileExtensionList ()) ;
+  while (enumerator_10717.hasCurrentObject ()) {
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = var_textExtensionMap_10462.getter_contains (enumerator_10715.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 253)).boolEnum () ;
+      test_2 = var_textExtensionMap_10464.getter_contains (enumerator_10717.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 253)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (enumerator_10715.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_10715.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 254)).add_operation (GGS_string ("' extension is already used for text files"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 254)), fixItArray3  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 254)) ;
+        inCompiler->emitSemanticError (enumerator_10717.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_10717.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 254)).add_operation (GGS_string ("' extension is already used for text files"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 254)), fixItArray3  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 254)) ;
       }
     }
     if (GalgasBool::boolFalse == test_2) {
       {
-      var_binaryFileExtensionMap_10664.setter_insertKey (enumerator_10715.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 256)) ;
+      var_binaryFileExtensionMap_10666.setter_insertKey (enumerator_10717.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 256)) ;
       }
     }
-    enumerator_10715.gotoNextObject () ;
+    enumerator_10717.gotoNextObject () ;
   }
-  GGS_wrapperFileMap var_regularRootFileMap_11031 ;
-  GGS_wrapperDirectoryMap var_wrapperDirectoryMap_11079 ;
+  GGS_wrapperFileMap var_regularRootFileMap_11033 ;
+  GGS_wrapperDirectoryMap var_wrapperDirectoryMap_11081 ;
   const GGS_filewrapperDeclarationAST temp_4 = this ;
   const GGS_filewrapperDeclarationAST temp_5 = this ;
-  GGS_string var_absoluteSourcePath_11107 = temp_4.readProperty_mSourceFileAbsolutePath ().getter_deletingLastPathComponent (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 262)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 262)).add_operation (temp_5.readProperty_mFilewrapperPath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 262)) ;
+  GGS_string var_absoluteSourcePath_11109 = temp_4.readProperty_mSourceFileAbsolutePath ().getter_deletingLastPathComponent (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 262)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 262)).add_operation (temp_5.readProperty_mFilewrapperPath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 262)) ;
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = var_absoluteSourcePath_11107.getter_directoryExists (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 263)).operator_not (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 263)).boolEnum () ;
+    test_6 = var_absoluteSourcePath_11109.getter_directoryExists (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 263)).operator_not (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 263)).boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       const GGS_filewrapperDeclarationAST temp_7 = this ;
       GenericArray <FixItDescription> fixItArray8 ;
-      inCompiler->emitSemanticError (temp_7.readProperty_mFilewrapperPath ().readProperty_location (), GGS_string ("The '").add_operation (var_absoluteSourcePath_11107, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 264)).add_operation (GGS_string ("' directory does not exist"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 264)), fixItArray8  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 264)) ;
-      var_regularRootFileMap_11031.drop () ; // Release error dropped variable
-      var_wrapperDirectoryMap_11079.drop () ; // Release error dropped variable
+      inCompiler->emitSemanticError (temp_7.readProperty_mFilewrapperPath ().readProperty_location (), GGS_string ("The '").add_operation (var_absoluteSourcePath_11109, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 264)).add_operation (GGS_string ("' directory does not exist"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 264)), fixItArray8  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 264)) ;
+      var_regularRootFileMap_11033.drop () ; // Release error dropped variable
+      var_wrapperDirectoryMap_11081.drop () ; // Release error dropped variable
     }
   }
   if (GalgasBool::boolFalse == test_6) {
-    GGS_u_33__32_ var_wrapperFileIndex_11468 = GGS_u_33__32_ (uint32_t (0U)) ;
-    GGS_u_33__32_ var_wrapperDirectoryIndex_11504 = GGS_u_33__32_ (uint32_t (0U)) ;
+    GGS_u_33__32_ var_wrapperFileIndex_11470 = GGS_u_33__32_ (uint32_t (0U)) ;
+    GGS_u_33__32_ var_wrapperDirectoryIndex_11506 = GGS_u_33__32_ (uint32_t (0U)) ;
     {
-    routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (var_absoluteSourcePath_11107, GGS_string ("/"), var_textExtensionMap_10462, var_binaryFileExtensionMap_10664, var_regularRootFileMap_11031, var_wrapperDirectoryMap_11079, var_wrapperFileIndex_11468, var_wrapperDirectoryIndex_11504, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 270)) ;
+    routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (var_absoluteSourcePath_11109, GGS_string ("/"), var_textExtensionMap_10464, var_binaryFileExtensionMap_10666, var_regularRootFileMap_11033, var_wrapperDirectoryMap_11081, var_wrapperFileIndex_11470, var_wrapperDirectoryIndex_11506, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 270)) ;
     }
   }
   {
@@ -5928,77 +5928,77 @@ void cPtr_filewrapperDeclarationAST::method_enterDeclarationInSemanticContext (G
   const GGS_filewrapperDeclarationAST temp_10 = this ;
   const GGS_filewrapperDeclarationAST temp_11 = this ;
   const GGS_filewrapperDeclarationAST temp_12 = this ;
-  ioArgument_ioSemanticContext.mProperty_mFilewrapperMap.setter_insertKey (temp_9.readProperty_mFilewrapperName (), temp_10.readProperty_mFilewrapperPath (), temp_11.readProperty_mFilewrapperTextFileExtensionList (), var_regularRootFileMap_11031, var_wrapperDirectoryMap_11079, temp_12.readProperty_mIsInternal (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 282)) ;
+  ioArgument_ioSemanticContext.mProperty_mFilewrapperMap.setter_insertKey (temp_9.readProperty_mFilewrapperName (), temp_10.readProperty_mFilewrapperPath (), temp_11.readProperty_mFilewrapperTextFileExtensionList (), var_regularRootFileMap_11033, var_wrapperDirectoryMap_11081, temp_12.readProperty_mIsInternal (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 282)) ;
   }
-  GGS_getterMap var_getterMap_12137 ;
+  GGS_getterMap var_getterMap_12139 ;
   {
-  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_12137, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 291)) ;
+  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioTypeMap, var_getterMap_12139, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 291)) ;
   }
-  GGS_classFunctionMap var_classFunctionMap_12241 = GGS_classFunctionMap::init (inCompiler COMMA_HERE) ;
-  GGS_unifiedTypeMapEntry var_filewrapperType_12321 ;
+  GGS_classFunctionMap var_classFunctionMap_12243 = GGS_classFunctionMap::init (inCompiler COMMA_HERE) ;
+  GGS_unifiedTypeMapEntry var_filewrapperType_12323 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioTypeMap, GGS_string ("filewrapper"), var_filewrapperType_12321, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 294)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioTypeMap, GGS_string ("filewrapper"), var_filewrapperType_12323, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 294)) ;
   }
   {
   const GGS_filewrapperDeclarationAST temp_13 = this ;
   GGS__5B_functionSignatureElement_5D_ temp_14 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 297)) ;
-  var_classFunctionMap_12241.setter_insertKey (GGS_lstring::init_21__21_ (GGS_string ("contents"), temp_13.readProperty_mFilewrapperName ().readProperty_location (), inCompiler COMMA_HERE), temp_14, GGS_bool (false), var_filewrapperType_12321, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 295)) ;
+  var_classFunctionMap_12243.setter_insertKey (GGS_lstring::init_21__21_ (GGS_string ("contents"), temp_13.readProperty_mFilewrapperName ().readProperty_location (), inCompiler COMMA_HERE), temp_14, GGS_bool (false), var_filewrapperType_12323, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 295)) ;
   }
-  GGS_unifiedTypeMapEntry var_stringType_12627 ;
+  GGS_unifiedTypeMapEntry var_stringType_12629 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioTypeMap, GGS_string ("string"), var_stringType_12627, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 302)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioTypeMap, GGS_string ("string"), var_stringType_12629, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 302)) ;
   }
   const GGS_filewrapperDeclarationAST temp_15 = this ;
-  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_12665 (temp_15.readProperty_mFilewrapperTemplateListEX ()) ;
-  while (enumerator_12665.hasCurrentObject ()) {
-    GGS__5B_functionSignatureElement_5D_ var_formalArgumentList_12705 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_12800 (enumerator_12665.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-    while (enumerator_12800.hasCurrentObject ()) {
-      GGS_unifiedTypeMapEntry var_typeIndex_12926 ;
+  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_12667 (temp_15.readProperty_mFilewrapperTemplateListEX ()) ;
+  while (enumerator_12667.hasCurrentObject ()) {
+    GGS__5B_functionSignatureElement_5D_ var_formalArgumentList_12707 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_12802 (enumerator_12667.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+    while (enumerator_12802.hasCurrentObject ()) {
+      GGS_unifiedTypeMapEntry var_typeIndex_12928 ;
       {
-      extensionSetter_makeEntry (ioArgument_ioTypeMap, enumerator_12800.current (HERE).readProperty_mFormalArgumentTypeName (), var_typeIndex_12926, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 306)) ;
+      extensionSetter_makeEntry (ioArgument_ioTypeMap, enumerator_12802.current (HERE).readProperty_mFormalArgumentTypeName (), var_typeIndex_12928, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 306)) ;
       }
-      var_formalArgumentList_12705.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (enumerator_12800.current (HERE).readProperty_mFormalTemplateSelector (), var_typeIndex_12926, enumerator_12800.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 307)) ;
-      enumerator_12800.gotoNextObject () ;
+      var_formalArgumentList_12707.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (enumerator_12802.current (HERE).readProperty_mFormalTemplateSelector (), var_typeIndex_12928, enumerator_12802.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 307)) ;
+      enumerator_12802.gotoNextObject () ;
     }
     {
-    var_classFunctionMap_12241.setter_insertKey (enumerator_12665.current (HERE).readProperty_mFilewrapperTemplateName (), var_formalArgumentList_12705, GGS_bool (true), var_stringType_12627, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 314)) ;
+    var_classFunctionMap_12243.setter_insertKey (enumerator_12667.current (HERE).readProperty_mFilewrapperTemplateName (), var_formalArgumentList_12707, GGS_bool (true), var_stringType_12629, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 314)) ;
     }
-    enumerator_12665.gotoNextObject () ;
+    enumerator_12667.gotoNextObject () ;
   }
   const GGS_filewrapperDeclarationAST temp_16 = this ;
-  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_13384 (temp_16.readProperty_mFilewrapperTemplateList ()) ;
-  while (enumerator_13384.hasCurrentObject ()) {
-    GGS__5B_functionSignatureElement_5D_ var_formalArgumentList_13422 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_13517 (enumerator_13384.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-    while (enumerator_13517.hasCurrentObject ()) {
-      GGS_unifiedTypeMapEntry var_typeIndex_13643 ;
+  UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_13386 (temp_16.readProperty_mFilewrapperTemplateList ()) ;
+  while (enumerator_13386.hasCurrentObject ()) {
+    GGS__5B_functionSignatureElement_5D_ var_formalArgumentList_13424 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_13519 (enumerator_13386.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+    while (enumerator_13519.hasCurrentObject ()) {
+      GGS_unifiedTypeMapEntry var_typeIndex_13645 ;
       {
-      extensionSetter_makeEntry (ioArgument_ioTypeMap, enumerator_13517.current (HERE).readProperty_mFormalArgumentTypeName (), var_typeIndex_13643, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 324)) ;
+      extensionSetter_makeEntry (ioArgument_ioTypeMap, enumerator_13519.current (HERE).readProperty_mFormalArgumentTypeName (), var_typeIndex_13645, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 324)) ;
       }
-      var_formalArgumentList_13422.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (enumerator_13517.current (HERE).readProperty_mFormalTemplateSelector (), var_typeIndex_13643, enumerator_13517.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 325)) ;
-      enumerator_13517.gotoNextObject () ;
+      var_formalArgumentList_13424.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (enumerator_13519.current (HERE).readProperty_mFormalTemplateSelector (), var_typeIndex_13645, enumerator_13519.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 325)) ;
+      enumerator_13519.gotoNextObject () ;
     }
     {
-    var_classFunctionMap_12241.setter_insertKey (enumerator_13384.current (HERE).readProperty_mFilewrapperTemplateName (), var_formalArgumentList_13422, GGS_bool (true), var_stringType_12627, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 332)) ;
+    var_classFunctionMap_12243.setter_insertKey (enumerator_13386.current (HERE).readProperty_mFilewrapperTemplateName (), var_formalArgumentList_13424, GGS_bool (true), var_stringType_12629, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 332)) ;
     }
-    enumerator_13384.gotoNextObject () ;
+    enumerator_13386.gotoNextObject () ;
   }
-  GGS_setterMap var_setterMap_14117 = GGS_setterMap::init (inCompiler COMMA_HERE) ;
-  GGS_instanceMethodMap var_instanceMethodMap_14160 = GGS_instanceMethodMap::init (inCompiler COMMA_HERE) ;
-  GGS_initializerMap var_initializerMap_14208 = GGS_initializerMap::init (inCompiler COMMA_HERE) ;
+  GGS_setterMap var_setterMap_14119 = GGS_setterMap::init (inCompiler COMMA_HERE) ;
+  GGS_instanceMethodMap var_instanceMethodMap_14162 = GGS_instanceMethodMap::init (inCompiler COMMA_HERE) ;
+  GGS_initializerMap var_initializerMap_14210 = GGS_initializerMap::init (inCompiler COMMA_HERE) ;
   {
   const GGS_filewrapperDeclarationAST temp_17 = this ;
-  routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, temp_17.readProperty_mFilewrapperName (), GGS_bool (false), var_initializerMap_14208, var_getterMap_12137, var_setterMap_14117, var_instanceMethodMap_14160, GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 343)) ;
+  routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (constinArgument_inExtensionInitializerMapForBuildingContext, constinArgument_inExtensionMethodMapForBuildingContext, constinArgument_inExtensionGetterMapForBuildingContext, constinArgument_inExtensionSetterMapForBuildingContext, ioArgument_ioSemanticContext, ioArgument_ioTypeMap, temp_17.readProperty_mFilewrapperName (), GGS_bool (false), var_initializerMap_14210, var_getterMap_12139, var_setterMap_14119, var_instanceMethodMap_14162, GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 343)) ;
   }
-  GGS_typeFeatures var_features_14666 = GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 358)) ;
+  GGS_typeFeatures var_features_14668 = GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 358)) ;
   const GGS_filewrapperDeclarationAST temp_18 = this ;
   GGS__5B_typedProperty_5D_ temp_19 = GGS__5B_typedProperty_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 368)) ;
   GGS__5B_typedProperty_5D_ temp_20 = GGS__5B_typedProperty_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 370)) ;
   const GGS_filewrapperDeclarationAST temp_21 = this ;
-  GGS_unifiedTypeDefinition var_typeDefinition_14764 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (temp_18.readProperty_mFilewrapperName (), GGS_bool (false), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 365)), GGS_typeKindEnum::class_func_packageType (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 366)), GGS_bool (false), temp_19, GGS_propertyMap::init (inCompiler COMMA_HERE), temp_20, GGS_initializerMap::init (inCompiler COMMA_HERE), var_classFunctionMap_12241, var_getterMap_12137, var_setterMap_14117, var_instanceMethodMap_14160, GGS_classMethodMap::init (inCompiler COMMA_HERE), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 377)), GGS_readSubscriptMap::init (inCompiler COMMA_HERE), GGS_writeSubscriptMap::init (inCompiler COMMA_HERE), GGS__5B_enumerationDescriptor_5D_::init (inCompiler COMMA_HERE), var_features_14666, GGS_bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 383)), GGS_string ("filewrapper-").add_operation (temp_21.readProperty_mFilewrapperName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 384)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 384)), GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 385)), inCompiler COMMA_HERE) ;
+  GGS_unifiedTypeDefinition var_typeDefinition_14766 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (temp_18.readProperty_mFilewrapperName (), GGS_bool (false), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 365)), GGS_typeKindEnum::class_func_packageType (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 366)), GGS_bool (false), temp_19, GGS_propertyMap::init (inCompiler COMMA_HERE), temp_20, GGS_initializerMap::init (inCompiler COMMA_HERE), var_classFunctionMap_12243, var_getterMap_12139, var_setterMap_14119, var_instanceMethodMap_14162, GGS_classMethodMap::init (inCompiler COMMA_HERE), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 377)), GGS_readSubscriptMap::init (inCompiler COMMA_HERE), GGS_writeSubscriptMap::init (inCompiler COMMA_HERE), GGS__5B_enumerationDescriptor_5D_::init (inCompiler COMMA_HERE), var_features_14668, GGS_bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 383)), GGS_string ("filewrapper-").add_operation (temp_21.readProperty_mFilewrapperName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 384)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 384)), GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 385)), inCompiler COMMA_HERE) ;
   {
-  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_14764.readProperty_typeName (), var_typeDefinition_14764, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 387)) ;
+  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_14766.readProperty_typeName (), var_typeDefinition_14766, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 387)) ;
   }
 }
 
@@ -6016,154 +6016,154 @@ void cPtr_filewrapperDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D
                                                               Compiler * inCompiler
                                                               COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_filewrapperDeclarationAST temp_0 = this ;
-  GGS_lstring var_filewrapperNameForUsefulness_16438 = function_typeNameForUsefulEntitiesGraph (temp_0.readProperty_mFilewrapperName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 400)) ;
+  GGS_lstring var_filewrapperNameForUsefulness_16440 = function_typeNameForUsefulEntitiesGraph (temp_0.readProperty_mFilewrapperName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 400)) ;
   {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_filewrapperNameForUsefulness_16438, var_filewrapperNameForUsefulness_16438, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 401)) ;
+  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_filewrapperNameForUsefulness_16440, var_filewrapperNameForUsefulness_16440, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 401)) ;
   }
   const GGS_filewrapperDeclarationAST temp_1 = this ;
   const GGS_filewrapperDeclarationAST temp_2 = this ;
-  GGS_string var_absoluteSourcePath_16657 = temp_1.readProperty_mSourceFileAbsolutePath ().getter_deletingLastPathComponent (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 403)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 403)).add_operation (temp_2.readProperty_mFilewrapperPath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 403)) ;
+  GGS_string var_absoluteSourcePath_16659 = temp_1.readProperty_mSourceFileAbsolutePath ().getter_deletingLastPathComponent (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 403)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 403)).add_operation (temp_2.readProperty_mFilewrapperPath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 403)) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = var_absoluteSourcePath_16657.getter_directoryExists (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 404)).operator_not (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 404)).boolEnum () ;
+    test_3 = var_absoluteSourcePath_16659.getter_directoryExists (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 404)).operator_not (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 404)).boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
       const GGS_filewrapperDeclarationAST temp_4 = this ;
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (temp_4.readProperty_mFilewrapperPath ().readProperty_location (), GGS_string ("The '").add_operation (var_absoluteSourcePath_16657, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 405)).add_operation (GGS_string ("' directory does not exist"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 405)), fixItArray5  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 405)) ;
+      inCompiler->emitSemanticError (temp_4.readProperty_mFilewrapperPath ().readProperty_location (), GGS_string ("The '").add_operation (var_absoluteSourcePath_16659, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 405)).add_operation (GGS_string ("' directory does not exist"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 405)), fixItArray5  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 405)) ;
     }
   }
   if (GalgasBool::boolFalse == test_3) {
-    GGS_wrapperExtensionMap var_textExtensionMap_16996 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
+    GGS_wrapperExtensionMap var_textExtensionMap_16998 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
     const GGS_filewrapperDeclarationAST temp_6 = this ;
-    UpEnumerator__5B_lstring_5D_ enumerator_17043 (temp_6.readProperty_mFilewrapperTextFileExtensionList ()) ;
-    while (enumerator_17043.hasCurrentObject ()) {
+    UpEnumerator__5B_lstring_5D_ enumerator_17045 (temp_6.readProperty_mFilewrapperTextFileExtensionList ()) ;
+    while (enumerator_17045.hasCurrentObject ()) {
       {
-      var_textExtensionMap_16996.setter_insertKey (enumerator_17043.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 410)) ;
+      var_textExtensionMap_16998.setter_insertKey (enumerator_17045.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 410)) ;
       }
-      enumerator_17043.gotoNextObject () ;
+      enumerator_17045.gotoNextObject () ;
     }
-    GGS_wrapperExtensionMap var_binaryFileExtensionMap_17208 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
+    GGS_wrapperExtensionMap var_binaryFileExtensionMap_17210 = GGS_wrapperExtensionMap::init (inCompiler COMMA_HERE) ;
     const GGS_filewrapperDeclarationAST temp_7 = this ;
-    UpEnumerator__5B_lstring_5D_ enumerator_17261 (temp_7.readProperty_mFilewrapperBinaryFileExtensionList ()) ;
-    while (enumerator_17261.hasCurrentObject ()) {
+    UpEnumerator__5B_lstring_5D_ enumerator_17263 (temp_7.readProperty_mFilewrapperBinaryFileExtensionList ()) ;
+    while (enumerator_17263.hasCurrentObject ()) {
       GalgasBool test_8 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_8) {
-        test_8 = var_textExtensionMap_16996.getter_contains (enumerator_17261.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 415)).boolEnum () ;
+        test_8 = var_textExtensionMap_16998.getter_contains (enumerator_17263.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 415)).boolEnum () ;
         if (GalgasBool::boolTrue == test_8) {
           GenericArray <FixItDescription> fixItArray9 ;
-          inCompiler->emitSemanticError (enumerator_17261.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_17261.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 416)).add_operation (GGS_string ("' extension is already used for text files"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 416)), fixItArray9  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 416)) ;
+          inCompiler->emitSemanticError (enumerator_17263.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_17263.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 416)).add_operation (GGS_string ("' extension is already used for text files"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 416)), fixItArray9  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 416)) ;
         }
       }
       if (GalgasBool::boolFalse == test_8) {
         {
-        var_binaryFileExtensionMap_17208.setter_insertKey (enumerator_17261.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 418)) ;
+        var_binaryFileExtensionMap_17210.setter_insertKey (enumerator_17263.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 418)) ;
         }
       }
-      enumerator_17261.gotoNextObject () ;
+      enumerator_17263.gotoNextObject () ;
     }
-    GGS_wrapperFileMap var_regularRootFileMap_17593 ;
-    GGS_wrapperDirectoryMap var_wrapperDirectoryMap_17643 ;
+    GGS_wrapperFileMap var_regularRootFileMap_17595 ;
+    GGS_wrapperDirectoryMap var_wrapperDirectoryMap_17645 ;
     const GGS_filewrapperDeclarationAST temp_10 = this ;
     const GGS_filewrapperDeclarationAST temp_11 = this ;
-    GGS_string var_absoluteSourcePath_17673 = temp_10.readProperty_mSourceFileAbsolutePath ().getter_deletingLastPathComponent (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 424)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 424)).add_operation (temp_11.readProperty_mFilewrapperPath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 424)) ;
+    GGS_string var_absoluteSourcePath_17675 = temp_10.readProperty_mSourceFileAbsolutePath ().getter_deletingLastPathComponent (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 424)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 424)).add_operation (temp_11.readProperty_mFilewrapperPath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 424)) ;
     GalgasBool test_12 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_12) {
-      test_12 = var_absoluteSourcePath_17673.getter_directoryExists (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 425)).operator_not (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 425)).boolEnum () ;
+      test_12 = var_absoluteSourcePath_17675.getter_directoryExists (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 425)).operator_not (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 425)).boolEnum () ;
       if (GalgasBool::boolTrue == test_12) {
         const GGS_filewrapperDeclarationAST temp_13 = this ;
         GenericArray <FixItDescription> fixItArray14 ;
-        inCompiler->emitSemanticError (temp_13.readProperty_mFilewrapperPath ().readProperty_location (), GGS_string ("The '").add_operation (var_absoluteSourcePath_17673, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 426)).add_operation (GGS_string ("' directory does not exist"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 426)), fixItArray14  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 426)) ;
-        var_regularRootFileMap_17593.drop () ; // Release error dropped variable
-        var_wrapperDirectoryMap_17643.drop () ; // Release error dropped variable
+        inCompiler->emitSemanticError (temp_13.readProperty_mFilewrapperPath ().readProperty_location (), GGS_string ("The '").add_operation (var_absoluteSourcePath_17675, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 426)).add_operation (GGS_string ("' directory does not exist"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 426)), fixItArray14  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 426)) ;
+        var_regularRootFileMap_17595.drop () ; // Release error dropped variable
+        var_wrapperDirectoryMap_17645.drop () ; // Release error dropped variable
       }
     }
     if (GalgasBool::boolFalse == test_12) {
-      GGS_u_33__32_ var_wrapperFileIndex_18046 = GGS_u_33__32_ (uint32_t (0U)) ;
-      GGS_u_33__32_ var_wrapperDirectoryIndex_18084 = GGS_u_33__32_ (uint32_t (0U)) ;
+      GGS_u_33__32_ var_wrapperFileIndex_18048 = GGS_u_33__32_ (uint32_t (0U)) ;
+      GGS_u_33__32_ var_wrapperDirectoryIndex_18086 = GGS_u_33__32_ (uint32_t (0U)) ;
       {
-      routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (var_absoluteSourcePath_17673, GGS_string ("/"), var_textExtensionMap_16996, var_binaryFileExtensionMap_17208, var_regularRootFileMap_17593, var_wrapperDirectoryMap_17643, var_wrapperFileIndex_18046, var_wrapperDirectoryIndex_18084, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 432)) ;
+      routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (var_absoluteSourcePath_17675, GGS_string ("/"), var_textExtensionMap_16998, var_binaryFileExtensionMap_17210, var_regularRootFileMap_17595, var_wrapperDirectoryMap_17645, var_wrapperFileIndex_18048, var_wrapperDirectoryIndex_18086, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 432)) ;
       }
     }
     GGS__5B_filewrapperTemplateForGeneration_5D_ temp_15 = GGS__5B_filewrapperTemplateForGeneration_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 444)) ;
-    GGS__5B_filewrapperTemplateForGeneration_5D_ var_filewrapperTemplateListForGeneration_18517 = temp_15 ;
+    GGS__5B_filewrapperTemplateForGeneration_5D_ var_filewrapperTemplateListForGeneration_18519 = temp_15 ;
     const GGS_filewrapperDeclarationAST temp_16 = this ;
-    UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_18597 (temp_16.readProperty_mFilewrapperTemplateListEX ()) ;
-    while (enumerator_18597.hasCurrentObject ()) {
+    UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_18599 (temp_16.readProperty_mFilewrapperTemplateListEX ()) ;
+    while (enumerator_18599.hasCurrentObject ()) {
       GalgasBool test_17 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_17) {
-        test_17 = GGS_bool (ComparisonKind::equal, enumerator_18597.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string ().getter_firstCharacterOrNul (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 446)).objectCompare (GGS_char (utf32 (47)))).boolEnum () ;
+        test_17 = GGS_bool (ComparisonKind::equal, enumerator_18599.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string ().getter_firstCharacterOrNul (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 446)).objectCompare (GGS_char (utf32 (47)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_17) {
           GenericArray <FixItDescription> fixItArray18 ;
-          inCompiler->emitSemanticError (enumerator_18597.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), GGS_string ("the path should not begin with a '/'; it is relative to filewrapper path '").add_operation (var_absoluteSourcePath_17673, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 448)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 448)), fixItArray18  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 447)) ;
+          inCompiler->emitSemanticError (enumerator_18599.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), GGS_string ("the path should not begin with a '/'; it is relative to filewrapper path '").add_operation (var_absoluteSourcePath_17675, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 448)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 448)), fixItArray18  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 447)) ;
         }
       }
-      GGS_string var_absoluteTemplatePath_18924 = var_absoluteSourcePath_17673.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 450)).add_operation (enumerator_18597.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 450)) ;
-      GGS__5B_templateInstructionAST_5F_EX_5D_ var_resultingInstructionList_19113 ;
-      var_resultingInstructionList_19113.drop () ;
-      cGrammar_templateGrammar::_performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteTemplatePath_18924, enumerator_18597.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), inCompiler COMMA_HERE), var_resultingInstructionList_19113  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 452)) ;
-      GGS_templateVariableMap var_templateVariableMap_19313 = GGS_templateVariableMap::init (inCompiler COMMA_HERE) ;
-      GGS__5B_formalInputParameterForGeneration_5D_ var_filewrapperTemplateFormalInputParameters_19388 = GGS__5B_formalInputParameterForGeneration_5D_::init (inCompiler COMMA_HERE) ;
-      UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_19477 (enumerator_18597.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-      while (enumerator_19477.hasCurrentObject ()) {
-        GGS_unifiedTypeMapEntry var_type_19536 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_19477.current (HERE).readProperty_mFormalArgumentTypeName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 458)) ;
-        GGS_string var_cppVarName_19628 = GGS_string ("in_").add_operation (enumerator_19477.current (HERE).readProperty_mFormalArgumentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 459)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 459)) ;
+      GGS_string var_absoluteTemplatePath_18926 = var_absoluteSourcePath_17675.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 450)).add_operation (enumerator_18599.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 450)) ;
+      GGS__5B_templateInstructionAST_5F_EX_5D_ var_resultingInstructionList_19115 ;
+      var_resultingInstructionList_19115.drop () ;
+      cGrammar_templateGrammar::_performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteTemplatePath_18926, enumerator_18599.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), inCompiler COMMA_HERE), var_resultingInstructionList_19115  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 452)) ;
+      GGS_templateVariableMap var_templateVariableMap_19315 = GGS_templateVariableMap::init (inCompiler COMMA_HERE) ;
+      GGS__5B_formalInputParameterForGeneration_5D_ var_filewrapperTemplateFormalInputParameters_19390 = GGS__5B_formalInputParameterForGeneration_5D_::init (inCompiler COMMA_HERE) ;
+      UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_19479 (enumerator_18599.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+      while (enumerator_19479.hasCurrentObject ()) {
+        GGS_unifiedTypeMapEntry var_type_19538 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_19479.current (HERE).readProperty_mFormalArgumentTypeName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 458)) ;
+        GGS_string var_cppVarName_19630 = GGS_string ("in_").add_operation (enumerator_19479.current (HERE).readProperty_mFormalArgumentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 459)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 459)) ;
         {
-        var_templateVariableMap_19313.setter_insertKey (enumerator_19477.current (HERE).readProperty_mFormalArgumentName (), var_type_19536, var_cppVarName_19628, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 460)) ;
+        var_templateVariableMap_19315.setter_insertKey (enumerator_19479.current (HERE).readProperty_mFormalArgumentName (), var_type_19538, var_cppVarName_19630, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 460)) ;
         }
-        var_filewrapperTemplateFormalInputParameters_19388.plusPlusAssignOperation (GGS_formalInputParameterForGeneration::init_21__21__21__21__21_ (enumerator_19477.current (HERE).readProperty_mFormalTemplateSelector (), var_type_19536, var_cppVarName_19628, enumerator_19477.current (HERE).readProperty_mFormalArgumentName (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 461)) ;
-        enumerator_19477.gotoNextObject () ;
+        var_filewrapperTemplateFormalInputParameters_19390.plusPlusAssignOperation (GGS_formalInputParameterForGeneration::init_21__21__21__21__21_ (enumerator_19479.current (HERE).readProperty_mFormalTemplateSelector (), var_type_19538, var_cppVarName_19630, enumerator_19479.current (HERE).readProperty_mFormalArgumentName (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 461)) ;
+        enumerator_19479.gotoNextObject () ;
       }
-      GGS__5B_templateInstructionForGeneration_5D_ var_templateInstructionListForGeneration_19991 = GGS__5B_templateInstructionForGeneration_5D_::init (inCompiler COMMA_HERE) ;
-      GGS_templateAnalysisContext var_templateAnalysisContext_20081 = GGS_templateAnalysisContext::init_21__21__21_ (constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, var_templateVariableMap_19313, inCompiler COMMA_HERE) ;
+      GGS__5B_templateInstructionForGeneration_5D_ var_templateInstructionListForGeneration_19993 = GGS__5B_templateInstructionForGeneration_5D_::init (inCompiler COMMA_HERE) ;
+      GGS_templateAnalysisContext var_templateAnalysisContext_20083 = GGS_templateAnalysisContext::init_21__21__21_ (constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, var_templateVariableMap_19315, inCompiler COMMA_HERE) ;
       {
-      routine_templateInstructionListAnalysis_5F_EX_3F__26__3F__26__3F__26_ (var_filewrapperNameForUsefulness_16438, ioArgument_ioUsefulEntitiesGraph, var_templateAnalysisContext_20081, ioArgument_ioTypeMap, var_resultingInstructionList_19113, var_templateInstructionListForGeneration_19991, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 470)) ;
+      routine_templateInstructionListAnalysis_5F_EX_3F__26__3F__26__3F__26_ (var_filewrapperNameForUsefulness_16440, ioArgument_ioUsefulEntitiesGraph, var_templateAnalysisContext_20083, ioArgument_ioTypeMap, var_resultingInstructionList_19115, var_templateInstructionListForGeneration_19993, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 470)) ;
       }
-      var_filewrapperTemplateListForGeneration_18517.plusPlusAssignOperation (GGS_filewrapperTemplateForGeneration::init_21__21__21_ (enumerator_18597.current (HERE).readProperty_mFilewrapperTemplateName ().readProperty_string (), var_filewrapperTemplateFormalInputParameters_19388, var_templateInstructionListForGeneration_19991, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 479)) ;
-      enumerator_18597.gotoNextObject () ;
+      var_filewrapperTemplateListForGeneration_18519.plusPlusAssignOperation (GGS_filewrapperTemplateForGeneration::init_21__21__21_ (enumerator_18599.current (HERE).readProperty_mFilewrapperTemplateName ().readProperty_string (), var_filewrapperTemplateFormalInputParameters_19390, var_templateInstructionListForGeneration_19993, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 479)) ;
+      enumerator_18599.gotoNextObject () ;
     }
     const GGS_filewrapperDeclarationAST temp_19 = this ;
-    UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_20883 (temp_19.readProperty_mFilewrapperTemplateList ()) ;
-    while (enumerator_20883.hasCurrentObject ()) {
+    UpEnumerator__5B_filewrapperTemplateAST_5D_ enumerator_20885 (temp_19.readProperty_mFilewrapperTemplateList ()) ;
+    while (enumerator_20885.hasCurrentObject ()) {
       GalgasBool test_20 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_20) {
-        test_20 = GGS_bool (ComparisonKind::equal, enumerator_20883.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string ().getter_firstCharacterOrNul (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 487)).objectCompare (GGS_char (utf32 (47)))).boolEnum () ;
+        test_20 = GGS_bool (ComparisonKind::equal, enumerator_20885.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string ().getter_firstCharacterOrNul (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 487)).objectCompare (GGS_char (utf32 (47)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_20) {
           GenericArray <FixItDescription> fixItArray21 ;
-          inCompiler->emitSemanticError (enumerator_20883.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), GGS_string ("the path should not begin with a '/'; it is relative to filewrapper path '").add_operation (var_absoluteSourcePath_17673, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 489)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 489)), fixItArray21  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 488)) ;
+          inCompiler->emitSemanticError (enumerator_20885.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), GGS_string ("the path should not begin with a '/'; it is relative to filewrapper path '").add_operation (var_absoluteSourcePath_17675, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 489)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 489)), fixItArray21  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 488)) ;
         }
       }
-      GGS_string var_absoluteTemplatePath_21215 = var_absoluteSourcePath_17673.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 491)).add_operation (enumerator_20883.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 491)) ;
-      GGS_galgasDeclarationAST joker_21373 = GGS_galgasDeclarationAST::init (inCompiler COMMA_HERE) ;
-      GGS__5B_templateAbstractInstructionAST_5D_ var_resultingInstructionList_21392 ;
-      var_resultingInstructionList_21392.drop () ;
-      cGrammar_newTemplateGrammar::_performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteTemplatePath_21215, enumerator_20883.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), inCompiler COMMA_HERE), joker_21373, var_resultingInstructionList_21392  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 493)) ;
-      GGS_localVarManager var_variableMap_21588 = GGS_localVarManager::init_21_ (constinArgument_inSemanticContext.readProperty_mGlobalConstantMap (), inCompiler COMMA_HERE) ;
-      GGS_templateVariableMap var_templateVariableMap_21675 = GGS_templateVariableMap::init (inCompiler COMMA_HERE) ;
-      GGS__5B_formalInputParameterForGeneration_5D_ var_filewrapperTemplateFormalInputParameters_21750 = GGS__5B_formalInputParameterForGeneration_5D_::init (inCompiler COMMA_HERE) ;
-      UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_21839 (enumerator_20883.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-      while (enumerator_21839.hasCurrentObject ()) {
-        GGS_unifiedTypeMapEntry var_type_21898 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_21839.current (HERE).readProperty_mFormalArgumentTypeName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 500)) ;
-        GGS_string var_cppVarName_21990 = GGS_string ("in_").add_operation (enumerator_21839.current (HERE).readProperty_mFormalArgumentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 501)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 501)) ;
+      GGS_string var_absoluteTemplatePath_21217 = var_absoluteSourcePath_17675.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 491)).add_operation (enumerator_20885.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 491)) ;
+      GGS_galgasDeclarationAST joker_21375 = GGS_galgasDeclarationAST::init (inCompiler COMMA_HERE) ;
+      GGS__5B_templateAbstractInstructionAST_5D_ var_resultingInstructionList_21394 ;
+      var_resultingInstructionList_21394.drop () ;
+      cGrammar_newTemplateGrammar::_performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteTemplatePath_21217, enumerator_20885.current (HERE).readProperty_mFilewrapperTemplatePath ().readProperty_location (), inCompiler COMMA_HERE), joker_21375, var_resultingInstructionList_21394  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 493)) ;
+      GGS_localVarManager var_variableMap_21590 = GGS_localVarManager::init_21_ (constinArgument_inSemanticContext.readProperty_mGlobalConstantMap (), inCompiler COMMA_HERE) ;
+      GGS_templateVariableMap var_templateVariableMap_21677 = GGS_templateVariableMap::init (inCompiler COMMA_HERE) ;
+      GGS__5B_formalInputParameterForGeneration_5D_ var_filewrapperTemplateFormalInputParameters_21752 = GGS__5B_formalInputParameterForGeneration_5D_::init (inCompiler COMMA_HERE) ;
+      UpEnumerator__5B_formalTemplateInputParameterAST_5D_ enumerator_21841 (enumerator_20885.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+      while (enumerator_21841.hasCurrentObject ()) {
+        GGS_unifiedTypeMapEntry var_type_21900 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_21841.current (HERE).readProperty_mFormalArgumentTypeName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 500)) ;
+        GGS_string var_cppVarName_21992 = GGS_string ("in_").add_operation (enumerator_21841.current (HERE).readProperty_mFormalArgumentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 501)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 501)) ;
         {
-        var_templateVariableMap_21675.setter_insertKey (enumerator_21839.current (HERE).readProperty_mFormalArgumentName (), var_type_21898, var_cppVarName_21990, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 502)) ;
+        var_templateVariableMap_21677.setter_insertKey (enumerator_21841.current (HERE).readProperty_mFormalArgumentName (), var_type_21900, var_cppVarName_21992, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 502)) ;
         }
         {
-        extensionSetter_insertUsedLocalConstant (var_variableMap_21588, enumerator_21839.current (HERE).readProperty_mFormalArgumentName (), var_type_21898, var_cppVarName_21990, var_cppVarName_21990, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 503)) ;
+        extensionSetter_insertUsedLocalConstant (var_variableMap_21590, enumerator_21841.current (HERE).readProperty_mFormalArgumentName (), var_type_21900, var_cppVarName_21992, var_cppVarName_21992, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 503)) ;
         }
-        var_filewrapperTemplateFormalInputParameters_21750.plusPlusAssignOperation (GGS_formalInputParameterForGeneration::init_21__21__21__21__21_ (enumerator_21839.current (HERE).readProperty_mFormalTemplateSelector (), var_type_21898, var_cppVarName_21990, enumerator_21839.current (HERE).readProperty_mFormalArgumentName (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 509)) ;
-        enumerator_21839.gotoNextObject () ;
+        var_filewrapperTemplateFormalInputParameters_21752.plusPlusAssignOperation (GGS_formalInputParameterForGeneration::init_21__21__21__21__21_ (enumerator_21841.current (HERE).readProperty_mFormalTemplateSelector (), var_type_21900, var_cppVarName_21992, enumerator_21841.current (HERE).readProperty_mFormalArgumentName (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 509)) ;
+        enumerator_21841.gotoNextObject () ;
       }
-      GGS__5B_templateInstructionForGeneration_5D_ var_templateInstructionListForGeneration_22556 = GGS__5B_templateInstructionForGeneration_5D_::init (inCompiler COMMA_HERE) ;
-      GGS_analysisContext var_analysisContext_22663 = GGS_analysisContext::init_21__21__21_selfObjectCppName_21_selfAvailability_21_selfObjectCppPrefixForAccessingProperty (constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, GGS_string::makeEmptyString (), GGS_selfAvailability::class_func_none (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 517)), GGS_string::makeEmptyString (), inCompiler COMMA_HERE) ;
+      GGS__5B_templateInstructionForGeneration_5D_ var_templateInstructionListForGeneration_22558 = GGS__5B_templateInstructionForGeneration_5D_::init (inCompiler COMMA_HERE) ;
+      GGS_analysisContext var_analysisContext_22665 = GGS_analysisContext::init_21__21__21_selfObjectCppName_21_selfAvailability_21_selfObjectCppPrefixForAccessingProperty (constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, GGS_string::makeEmptyString (), GGS_selfAvailability::class_func_none (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 517)), GGS_string::makeEmptyString (), inCompiler COMMA_HERE) ;
       {
-      routine_templateInstructionListAnalysis_3F__26__3F__26__26__3F__26_ (var_filewrapperNameForUsefulness_16438, ioArgument_ioUsefulEntitiesGraph, var_analysisContext_22663, ioArgument_ioTypeMap, var_variableMap_21588, var_resultingInstructionList_21392, var_templateInstructionListForGeneration_22556, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 520)) ;
+      routine_templateInstructionListAnalysis_3F__26__3F__26__26__3F__26_ (var_filewrapperNameForUsefulness_16440, ioArgument_ioUsefulEntitiesGraph, var_analysisContext_22665, ioArgument_ioTypeMap, var_variableMap_21590, var_resultingInstructionList_21394, var_templateInstructionListForGeneration_22558, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 520)) ;
       }
-      var_filewrapperTemplateListForGeneration_18517.plusPlusAssignOperation (GGS_filewrapperTemplateForGeneration::init_21__21__21_ (enumerator_20883.current (HERE).readProperty_mFilewrapperTemplateName ().readProperty_string (), var_filewrapperTemplateFormalInputParameters_21750, var_templateInstructionListForGeneration_22556, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 530)) ;
-      enumerator_20883.gotoNextObject () ;
+      var_filewrapperTemplateListForGeneration_18519.plusPlusAssignOperation (GGS_filewrapperTemplateForGeneration::init_21__21__21_ (enumerator_20885.current (HERE).readProperty_mFilewrapperTemplateName ().readProperty_string (), var_filewrapperTemplateFormalInputParameters_21752, var_templateInstructionListForGeneration_22558, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 530)) ;
+      enumerator_20885.gotoNextObject () ;
     }
     const GGS_filewrapperDeclarationAST temp_22 = this ;
     const GGS_filewrapperDeclarationAST temp_23 = this ;
-    ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_filewrapperTypeForGeneration::init_21_infoMessage_21__21__21__21_ (GGS_string ("filewrapper ").add_operation (temp_22.readProperty_mFilewrapperName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 538)), extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_23.readProperty_mFilewrapperName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 539)), var_filewrapperTemplateListForGeneration_18517, var_regularRootFileMap_17593, var_wrapperDirectoryMap_17643, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 537)) ;
+    ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_filewrapperTypeForGeneration::init_21_infoMessage_21__21__21__21_ (GGS_string ("filewrapper ").add_operation (temp_22.readProperty_mFilewrapperName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 538)), extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_23.readProperty_mFilewrapperName (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 539)), var_filewrapperTemplateListForGeneration_18519, var_regularRootFileMap_17595, var_wrapperDirectoryMap_17645, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 537)) ;
   }
 }
 
@@ -6176,19 +6176,19 @@ void cPtr_filewrapperTypeForGeneration::method_appendDeclaration_31_ (GGS_string
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_filewrapperTypeForGeneration temp_0 = this ;
-  GGS_unifiedTypeDefinition var_selfTypeDefinition_24602 = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 564)) ;
-  GGS__5B_string_5D_ var_regularFileIndexStringList_24662 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-  GGS__5B_string_5D_ var_regularBinaryContentIndexStringList_24712 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-  GGS__5B_string_5D_ var_regularTextContentIndexStringList_24771 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-  GGS__5B_string_5D_ var_directoryIndexStringList_24828 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS_unifiedTypeDefinition var_selfTypeDefinition_24604 = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 564)) ;
+  GGS__5B_string_5D_ var_regularFileIndexStringList_24664 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_string_5D_ var_regularBinaryContentIndexStringList_24714 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_string_5D_ var_regularTextContentIndexStringList_24773 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_string_5D_ var_directoryIndexStringList_24830 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
   {
   const GGS_filewrapperTypeForGeneration temp_1 = this ;
   const GGS_filewrapperTypeForGeneration temp_2 = this ;
-  routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (temp_1.readProperty_regularRootFileMap (), temp_2.readProperty_wrapperDirectoryMap (), var_regularFileIndexStringList_24662, var_directoryIndexStringList_24828, var_regularTextContentIndexStringList_24771, var_regularBinaryContentIndexStringList_24712, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 569)) ;
+  routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (temp_1.readProperty_regularRootFileMap (), temp_2.readProperty_wrapperDirectoryMap (), var_regularFileIndexStringList_24664, var_directoryIndexStringList_24830, var_regularTextContentIndexStringList_24773, var_regularBinaryContentIndexStringList_24714, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 569)) ;
   }
-  outArgument_outHeader = GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration (var_regularFileIndexStringList_24662, var_directoryIndexStringList_24828, var_regularTextContentIndexStringList_24771, var_regularBinaryContentIndexStringList_24712, var_selfTypeDefinition_24602.readProperty_typeName ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 577)) ;
-  outArgument_outHeader.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeHeader_31_ (var_selfTypeDefinition_24602.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_24602.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 586)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 584)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 584)) ;
-  outArgument_outHeader.plusAssignOperation(GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (var_selfTypeDefinition_24602.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_24602.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 590)), var_selfTypeDefinition_24602.readProperty_classFunctionMap (), var_selfTypeDefinition_24602.readProperty_classMethodMap (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 588)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 588)) ;
+  outArgument_outHeader = GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration (var_regularFileIndexStringList_24664, var_directoryIndexStringList_24830, var_regularTextContentIndexStringList_24773, var_regularBinaryContentIndexStringList_24714, var_selfTypeDefinition_24604.readProperty_typeName ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 577)) ;
+  outArgument_outHeader.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeHeader_31_ (var_selfTypeDefinition_24604.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_24604.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 586)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 584)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 584)) ;
+  outArgument_outHeader.plusAssignOperation(GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (var_selfTypeDefinition_24604.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_24604.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 590)), var_selfTypeDefinition_24604.readProperty_classFunctionMap (), var_selfTypeDefinition_24604.readProperty_classMethodMap (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 588)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 588)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6203,36 +6203,36 @@ void cPtr_filewrapperTypeForGeneration::method_appendSpecificImplementation (con
   const GGS_filewrapperTypeForGeneration temp_0 = this ;
   extensionMethod_addHeaderFileName (temp_0.readProperty_mSelfTypeEntry (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 601)) ;
   outArgument_outImplementation = GGS_string::makeEmptyString () ;
-  GGS_string var_filewrapperImplementation_26318 = GGS_string::makeEmptyString () ;
+  GGS_string var_filewrapperImplementation_26320 = GGS_string::makeEmptyString () ;
   {
   const GGS_filewrapperTypeForGeneration temp_1 = this ;
   const GGS_filewrapperTypeForGeneration temp_2 = this ;
   const GGS_filewrapperTypeForGeneration temp_3 = this ;
-  routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (extensionGetter_definition (temp_1.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 606)).readProperty_typeName ().readProperty_string (), GGS_string::makeEmptyString (), GGS_u_33__32_ (uint32_t (0U)), temp_2.readProperty_regularRootFileMap (), temp_3.readProperty_wrapperDirectoryMap (), var_filewrapperImplementation_26318, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 605)) ;
+  routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (extensionGetter_definition (temp_1.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 606)).readProperty_typeName ().readProperty_string (), GGS_string::makeEmptyString (), GGS_u_33__32_ (uint32_t (0U)), temp_2.readProperty_regularRootFileMap (), temp_3.readProperty_wrapperDirectoryMap (), var_filewrapperImplementation_26320, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 605)) ;
   }
   const GGS_filewrapperTypeForGeneration temp_4 = this ;
-  outArgument_outImplementation.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementation (extensionGetter_definition (temp_4.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 614)).readProperty_typeName ().readProperty_string (), var_filewrapperImplementation_26318, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 613)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 613)) ;
+  outArgument_outImplementation.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementation (extensionGetter_definition (temp_4.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 614)).readProperty_typeName ().readProperty_string (), var_filewrapperImplementation_26320, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 613)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 613)) ;
   const GGS_filewrapperTypeForGeneration temp_5 = this ;
   outArgument_outImplementation.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeSpecificImplementation (extensionGetter_identifierRepresentation (temp_5.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 619)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 618)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 618)) ;
   const GGS_filewrapperTypeForGeneration temp_6 = this ;
-  UpEnumerator__5B_filewrapperTemplateForGeneration_5D_ enumerator_26961 (temp_6.readProperty_filewrapperTemplateListForGeneration ()) ;
-  while (enumerator_26961.hasCurrentObject ()) {
-    GGS_string var_generatedCodeForInstructionList_27071 = GGS_string::makeEmptyString () ;
-    GGS_u_33__32_ var_temporaryVariableIndex_27123 = GGS_u_33__32_ (uint32_t (0U)) ;
-    GGS_stringset var_unusedVariableCppNameSet_27171 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-    var_unusedVariableCppNameSet_27171.plusPlusAssignOperation (function_gCompilerCppName (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 627)) ;
-    UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_27293 (enumerator_26961.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
-    while (enumerator_27293.hasCurrentObject ()) {
-      var_unusedVariableCppNameSet_27171.plusPlusAssignOperation (enumerator_27293.current (HERE).readProperty_mFormalArgumentCppName ()  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 629)) ;
-      enumerator_27293.gotoNextObject () ;
+  UpEnumerator__5B_filewrapperTemplateForGeneration_5D_ enumerator_26963 (temp_6.readProperty_filewrapperTemplateListForGeneration ()) ;
+  while (enumerator_26963.hasCurrentObject ()) {
+    GGS_string var_generatedCodeForInstructionList_27073 = GGS_string::makeEmptyString () ;
+    GGS_u_33__32_ var_temporaryVariableIndex_27125 = GGS_u_33__32_ (uint32_t (0U)) ;
+    GGS_stringset var_unusedVariableCppNameSet_27173 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+    var_unusedVariableCppNameSet_27173.plusPlusAssignOperation (function_gCompilerCppName (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 627)) ;
+    UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_27295 (enumerator_26963.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters ()) ;
+    while (enumerator_27295.hasCurrentObject ()) {
+      var_unusedVariableCppNameSet_27173.plusPlusAssignOperation (enumerator_27295.current (HERE).readProperty_mFormalArgumentCppName ()  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 629)) ;
+      enumerator_27295.gotoNextObject () ;
     }
-    GGS_bool var_useColumnMarker_27430 = GGS_bool (false) ;
+    GGS_bool var_useColumnMarker_27432 = GGS_bool (false) ;
     {
-    routine_templateCodeGenerationForListInstruction_3F__26__26__26__26__26_ (enumerator_26961.current (HERE).readProperty_mTemplateInstructionListForGeneration (), var_generatedCodeForInstructionList_27071, ioArgument_ioInclusionSet, var_temporaryVariableIndex_27123, var_unusedVariableCppNameSet_27171, var_useColumnMarker_27430, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 632)) ;
+    routine_templateCodeGenerationForListInstruction_3F__26__26__26__26__26_ (enumerator_26963.current (HERE).readProperty_mTemplateInstructionListForGeneration (), var_generatedCodeForInstructionList_27073, ioArgument_ioInclusionSet, var_temporaryVariableIndex_27125, var_unusedVariableCppNameSet_27173, var_useColumnMarker_27432, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 632)) ;
     }
     const GGS_filewrapperTypeForGeneration temp_7 = this ;
-    outArgument_outImplementation.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperTemplateImplementation (extensionGetter_definition (temp_7.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 642)).readProperty_typeName ().readProperty_string (), enumerator_26961.current (HERE).readProperty_mFilewrapperTemplateName (), enumerator_26961.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters (), var_unusedVariableCppNameSet_27171, var_useColumnMarker_27430, var_generatedCodeForInstructionList_27071, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 641)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 641)) ;
-    enumerator_26961.gotoNextObject () ;
+    outArgument_outImplementation.plusAssignOperation(GGS_filewrapperGenerationTemplate::class_func_filewrapperTemplateImplementation (extensionGetter_definition (temp_7.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 642)).readProperty_typeName ().readProperty_string (), enumerator_26963.current (HERE).readProperty_mFilewrapperTemplateName (), enumerator_26963.current (HERE).readProperty_mFilewrapperTemplateFormalInputParameters (), var_unusedVariableCppNameSet_27173, var_useColumnMarker_27432, var_generatedCodeForInstructionList_27073, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 641)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 641)) ;
+    enumerator_26963.gotoNextObject () ;
   }
 }
 
@@ -6250,92 +6250,92 @@ void routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (const GGS_string c
                                                               GGS_string & ioArgument_ioImplementation,
                                                               Compiler * inCompiler
                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  UpEnumerator_wrapperFileMap enumerator_30993 (constinArgument_inFilewrapperRegularFileMap) ;
-  while (enumerator_30993.hasCurrentObject ()) {
+  UpEnumerator_wrapperFileMap enumerator_30995 (constinArgument_inFilewrapperRegularFileMap) ;
+  while (enumerator_30995.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = enumerator_30993.current (HERE).readProperty_mIsTextFile ().boolEnum () ;
+      test_0 = enumerator_30995.current (HERE).readProperty_mIsTextFile ().boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_string var_contents_31081 = GGS_string::class_func_stringWithContentsOfFile (enumerator_30993.current (HERE).readProperty_mAbsoluteFilePath (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 724)) ;
-        ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- File '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)).add_operation (enumerator_30993.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)).add_operation (GGS_string ("'\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)) ;
+        GGS_string var_contents_31083 = GGS_string::class_func_stringWithContentsOfFile (enumerator_30995.current (HERE).readProperty_mAbsoluteFilePath (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 724)) ;
+        ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- File '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)).add_operation (enumerator_30995.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)).add_operation (GGS_string ("'\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 725)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string ("const char * gWrapperFileContent_"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 726)) ;
-        ioArgument_ioImplementation.plusAssignOperation(enumerator_30993.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 727)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 727)) ;
+        ioArgument_ioImplementation.plusAssignOperation(enumerator_30995.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 727)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 727)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string ("_"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 728)) ;
         ioArgument_ioImplementation.plusAssignOperation(constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 729)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 729)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string (" = "), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 730)) ;
         GalgasBool test_1 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_1) {
-          test_1 = GGS_bool (ComparisonKind::greaterThan, var_contents_31081.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 731)).objectCompare (GGS_u_33__32_ (uint32_t (100U)))).boolEnum () ;
+          test_1 = GGS_bool (ComparisonKind::greaterThan, var_contents_31083.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 731)).objectCompare (GGS_u_33__32_ (uint32_t (100U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_1) {
-            GGS__5B_string_5D_ var_components_31595 = var_contents_31081.getter_componentsSeparatedByString (GGS_string ("\n") COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 732)) ;
-            GGS_string var_lastLine_31690 ;
+            GGS__5B_string_5D_ var_components_31597 = var_contents_31083.getter_componentsSeparatedByString (GGS_string ("\n") COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 732)) ;
+            GGS_string var_lastLine_31692 ;
             {
-            var_components_31595.setter_removeLast (var_lastLine_31690, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 733)) ;
+            var_components_31597.setter_removeLast (var_lastLine_31692, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 733)) ;
             }
-            UpEnumerator__5B_string_5D_ enumerator_31721 (var_components_31595) ;
+            UpEnumerator__5B_string_5D_ enumerator_31723 (var_components_31597) ;
             const bool bool_2 = true ;
-            if (enumerator_31721.hasCurrentObject () && bool_2) {
+            if (enumerator_31723.hasCurrentObject () && bool_2) {
               ioArgument_ioImplementation.plusAssignOperation(GGS_string ("\n  "), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 736)) ;
-              while (enumerator_31721.hasCurrentObject () && bool_2) {
-                GGS_string var_s_31809 = enumerator_31721.current (HERE).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 738)) ;
-                ioArgument_ioImplementation.plusAssignOperation(var_s_31809.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 739)).add_operation (GGS_string ("\n  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 739)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 739)) ;
-                enumerator_31721.gotoNextObject () ;
+              while (enumerator_31723.hasCurrentObject () && bool_2) {
+                GGS_string var_s_31811 = enumerator_31723.current (HERE).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 738)) ;
+                ioArgument_ioImplementation.plusAssignOperation(var_s_31811.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 739)).add_operation (GGS_string ("\n  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 739)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 739)) ;
+                enumerator_31723.gotoNextObject () ;
               }
             }
             GalgasBool test_3 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_3) {
-              test_3 = GGS_bool (ComparisonKind::greaterThan, var_lastLine_31690.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 741)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+              test_3 = GGS_bool (ComparisonKind::greaterThan, var_lastLine_31692.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 741)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
               if (GalgasBool::boolTrue == test_3) {
-                ioArgument_ioImplementation.plusAssignOperation(var_lastLine_31690.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 742)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 742)) ;
+                ioArgument_ioImplementation.plusAssignOperation(var_lastLine_31692.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 742)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 742)) ;
               }
             }
           }
         }
         if (GalgasBool::boolFalse == test_1) {
-          ioArgument_ioImplementation.plusAssignOperation(var_contents_31081.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 745)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 745)) ;
+          ioArgument_ioImplementation.plusAssignOperation(var_contents_31083.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 745)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 745)) ;
         }
         ioArgument_ioImplementation.plusAssignOperation(GGS_string (" ;\n\nconst RegularFileWrapper gWrapperFile_"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 747)) ;
-        ioArgument_ioImplementation.plusAssignOperation(enumerator_30993.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 748)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 748)) ;
+        ioArgument_ioImplementation.plusAssignOperation(enumerator_30995.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 748)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 748)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string ("_"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 749)) ;
         ioArgument_ioImplementation.plusAssignOperation(constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 750)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 750)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string (" (\n  "), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 751)) ;
-        ioArgument_ioImplementation.plusAssignOperation(enumerator_30993.current (HERE).readProperty_lkey ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 752)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 752)) ;
+        ioArgument_ioImplementation.plusAssignOperation(enumerator_30995.current (HERE).readProperty_lkey ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 752)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 752)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string (",\n  "), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 753)) ;
-        ioArgument_ioImplementation.plusAssignOperation(enumerator_30993.current (HERE).readProperty_lkey ().readProperty_string ().getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 754)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 754)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 754)) ;
+        ioArgument_ioImplementation.plusAssignOperation(enumerator_30995.current (HERE).readProperty_lkey ().readProperty_string ().getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 754)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 754)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 754)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string (",\n  true, // Text file\n "), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 755)) ;
-        ioArgument_ioImplementation.plusAssignOperation(var_contents_31081.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 756)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 756)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 756)) ;
+        ioArgument_ioImplementation.plusAssignOperation(var_contents_31083.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 756)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 756)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 756)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string (", // Text length\n  gWrapperFileContent_"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 757)) ;
-        ioArgument_ioImplementation.plusAssignOperation(enumerator_30993.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 758)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 758)) ;
+        ioArgument_ioImplementation.plusAssignOperation(enumerator_30995.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 758)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 758)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string ("_"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 759)) ;
         ioArgument_ioImplementation.plusAssignOperation(constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 760)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 760)) ;
         ioArgument_ioImplementation.plusAssignOperation(GGS_string ("\n) ;\n\n"), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 761)) ;
       }
     }
     if (GalgasBool::boolFalse == test_0) {
-      GGS_data var_contents_33070 = GGS_data::class_func_dataWithContentsOfFile (enumerator_30993.current (HERE).readProperty_mAbsoluteFilePath (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 763)) ;
-      ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- File '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (enumerator_30993.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (GGS_string ("'\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (GGS_string ("const uint8_t gWrapperFileContent_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (enumerator_30993.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 766)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 765)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 766)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 766)).add_operation (GGS_string (" ["), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (var_contents_33070.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (GGS_string ("] = {"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (var_contents_33070.getter_cStringRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 768)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (GGS_string ("} ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 768)).add_operation (GGS_string ("const RegularFileWrapper gWrapperFile_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 768)).add_operation (enumerator_30993.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 770)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)).add_operation (GGS_string (" (\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 770)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 770)).add_operation (enumerator_30993.current (HERE).readProperty_lkey ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)).add_operation (enumerator_30993.current (HERE).readProperty_lkey ().readProperty_string ().getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).add_operation (GGS_string ("  false, // binary file\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 773)).add_operation (var_contents_33070.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).add_operation (GGS_string (", // Length\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).add_operation (GGS_string ("  (const char *) gWrapperFileContent_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).add_operation (enumerator_30993.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (GGS_string (") ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)) ;
+      GGS_data var_contents_33072 = GGS_data::class_func_dataWithContentsOfFile (enumerator_30995.current (HERE).readProperty_mAbsoluteFilePath (), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 763)) ;
+      ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- File '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (enumerator_30995.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (GGS_string ("'\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (GGS_string ("const uint8_t gWrapperFileContent_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)).add_operation (enumerator_30995.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 766)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 765)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 766)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 766)).add_operation (GGS_string (" ["), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (var_contents_33072.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (GGS_string ("] = {"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (var_contents_33072.getter_cStringRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 768)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 767)).add_operation (GGS_string ("} ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 768)).add_operation (GGS_string ("const RegularFileWrapper gWrapperFile_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 768)).add_operation (enumerator_30995.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 770)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 769)).add_operation (GGS_string (" (\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 770)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 770)).add_operation (enumerator_30995.current (HERE).readProperty_lkey ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 771)).add_operation (enumerator_30995.current (HERE).readProperty_lkey ().readProperty_string ().getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).add_operation (GGS_string ("  false, // binary file\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 772)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 773)).add_operation (var_contents_33072.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).add_operation (GGS_string (", // Length\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).add_operation (GGS_string ("  (const char *) gWrapperFileContent_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 774)).add_operation (enumerator_30995.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)).add_operation (GGS_string (") ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 775)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 764)) ;
     }
-    enumerator_30993.gotoNextObject () ;
+    enumerator_30995.gotoNextObject () ;
   }
-  UpEnumerator_wrapperDirectoryMap enumerator_34213 (constinArgument_inFilewrapperDirectoryMap) ;
-  while (enumerator_34213.hasCurrentObject ()) {
+  UpEnumerator_wrapperDirectoryMap enumerator_34215 (constinArgument_inFilewrapperDirectoryMap) ;
+  while (enumerator_34215.hasCurrentObject ()) {
     {
-    routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (constinArgument_inFilewrapperName, enumerator_34213.current (HERE).readProperty_lkey ().readProperty_string (), enumerator_34213.current (HERE).readProperty_mWrapperDirectoryIndex (), enumerator_34213.current (HERE).readProperty_mRegularFileMap (), enumerator_34213.current (HERE).readProperty_mDirectoryMap (), ioArgument_ioImplementation, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 781)) ;
+    routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (constinArgument_inFilewrapperName, enumerator_34215.current (HERE).readProperty_lkey ().readProperty_string (), enumerator_34215.current (HERE).readProperty_mWrapperDirectoryIndex (), enumerator_34215.current (HERE).readProperty_mRegularFileMap (), enumerator_34215.current (HERE).readProperty_mDirectoryMap (), ioArgument_ioImplementation, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 781)) ;
     }
-    enumerator_34213.gotoNextObject () ;
+    enumerator_34215.gotoNextObject () ;
   }
   ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- All files of '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 791)).add_operation (GGS_string ("' directory\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 791)).add_operation (GGS_string ("static const RegularFileWrapper * gWrapperAllFiles_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 791)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 793)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 792)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 793)).add_operation (constinArgument_inFilewrapperDirectoryIndex.getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 793)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 793)).add_operation (GGS_string (" ["), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 793)).add_operation (constinArgument_inFilewrapperRegularFileMap.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 794)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 794)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 794)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 794)).add_operation (GGS_string ("] = {\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 794)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 791)) ;
-  UpEnumerator_wrapperFileMap enumerator_34887 (constinArgument_inFilewrapperRegularFileMap) ;
-  while (enumerator_34887.hasCurrentObject ()) {
-    ioArgument_ioImplementation.plusAssignOperation(GGS_string ("  & gWrapperFile_").add_operation (enumerator_34887.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)) ;
-    enumerator_34887.gotoNextObject () ;
+  UpEnumerator_wrapperFileMap enumerator_34889 (constinArgument_inFilewrapperRegularFileMap) ;
+  while (enumerator_34889.hasCurrentObject ()) {
+    ioArgument_ioImplementation.plusAssignOperation(GGS_string ("  & gWrapperFile_").add_operation (enumerator_34889.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 796)) ;
+    enumerator_34889.gotoNextObject () ;
   }
   ioArgument_ioImplementation.plusAssignOperation(GGS_string ("  nullptr\n").add_operation (GGS_string ("} ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 798)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 798)) ;
   ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- All sub-directories of '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 801)).add_operation (GGS_string ("' directory\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 801)).add_operation (GGS_string ("static const DirectoryWrapper * gWrapperAllDirectories_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 801)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 803)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 802)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 803)).add_operation (constinArgument_inFilewrapperDirectoryIndex.getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 803)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 803)).add_operation (GGS_string (" ["), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 803)).add_operation (constinArgument_inFilewrapperDirectoryMap.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 804)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 804)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 804)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 804)).add_operation (GGS_string ("] = {\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 804)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 801)) ;
-  UpEnumerator_wrapperDirectoryMap enumerator_35503 (constinArgument_inFilewrapperDirectoryMap) ;
-  while (enumerator_35503.hasCurrentObject ()) {
-    ioArgument_ioImplementation.plusAssignOperation(GGS_string ("  & gWrapperDirectory_").add_operation (enumerator_35503.current (HERE).readProperty_mWrapperDirectoryIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)) ;
-    enumerator_35503.gotoNextObject () ;
+  UpEnumerator_wrapperDirectoryMap enumerator_35505 (constinArgument_inFilewrapperDirectoryMap) ;
+  while (enumerator_35505.hasCurrentObject ()) {
+    ioArgument_ioImplementation.plusAssignOperation(GGS_string ("  & gWrapperDirectory_").add_operation (enumerator_35505.current (HERE).readProperty_mWrapperDirectoryIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 806)) ;
+    enumerator_35505.gotoNextObject () ;
   }
   ioArgument_ioImplementation.plusAssignOperation(GGS_string ("  nullptr\n").add_operation (GGS_string ("} ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 808)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 808)) ;
   ioArgument_ioImplementation.plusAssignOperation(GGS_string ("//--- Directory '").add_operation (constinArgument_inFilewrapperDirectory, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 811)).add_operation (GGS_string ("'\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 811)).add_operation (GGS_string ("const DirectoryWrapper gWrapperDirectory_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 811)).add_operation (constinArgument_inFilewrapperDirectoryIndex.getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 812)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 812)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 812)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 813)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 812)).add_operation (GGS_string (" (\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 813)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 813)).add_operation (constinArgument_inFilewrapperDirectory.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 814)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 814)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 814)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 814)).add_operation (constinArgument_inFilewrapperRegularFileMap.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 815)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 815)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 815)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 815)).add_operation (GGS_string ("  gWrapperAllFiles_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 815)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)).add_operation (constinArgument_inFilewrapperDirectoryIndex.getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 816)).add_operation (constinArgument_inFilewrapperDirectoryMap.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 817)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 817)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 817)).add_operation (GGS_string (",\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 817)).add_operation (GGS_string ("  gWrapperAllDirectories_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 817)).add_operation (constinArgument_inFilewrapperName.getter_identifierRepresentation (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)).add_operation (GGS_string ("_"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)).add_operation (constinArgument_inFilewrapperDirectoryIndex.getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)).add_operation (GGS_string (") ;\n\n"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 818)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 811)) ;
@@ -6360,19 +6360,19 @@ void routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (co
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outWrapperFileMap.drop () ; // Release 'out' argument
   outArgument_outWrapperDirectoryMap.drop () ; // Release 'out' argument
-  GGS_u_33__32_ var_currentDirectoryIndex_37243 = ioArgument_ioWrapperDirectoryIndex ;
+  GGS_u_33__32_ var_currentDirectoryIndex_37245 = ioArgument_ioWrapperDirectoryIndex ;
   ioArgument_ioWrapperDirectoryIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 833)) ;
-  GGS__5B_string_5D_ var_files_37369 = constinArgument_inAbsoluteSourcePath.getter_regularFiles (GGS_bool (false) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 835)) ;
+  GGS__5B_string_5D_ var_files_37371 = constinArgument_inAbsoluteSourcePath.getter_regularFiles (GGS_bool (false) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 835)) ;
   outArgument_outWrapperFileMap = GGS_wrapperFileMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_string_5D_ enumerator_37460 (var_files_37369) ;
-  while (enumerator_37460.hasCurrentObject ()) {
+  UpEnumerator__5B_string_5D_ enumerator_37462 (var_files_37371) ;
+  while (enumerator_37462.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = constinArgument_inTextFileExtensionMap.getter_contains (enumerator_37460.current (HERE).getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 838)) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 838)).boolEnum () ;
+      test_0 = constinArgument_inTextFileExtensionMap.getter_contains (enumerator_37462.current (HERE).getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 838)) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 838)).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_string var_absoluteFilePath_37553 = constinArgument_inAbsoluteSourcePath.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 839)).add_operation (enumerator_37460.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 839)) ;
+        GGS_string var_absoluteFilePath_37555 = constinArgument_inAbsoluteSourcePath.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 839)).add_operation (enumerator_37462.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 839)) ;
         {
-        outArgument_outWrapperFileMap.setter_insertKey (GGS_lstring::init_21__21_ (enumerator_37460.current (HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 841)), inCompiler COMMA_HERE), var_absoluteFilePath_37553, GGS_bool (true), var_currentDirectoryIndex_37243, ioArgument_ioWrapperFileIndex, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 840)) ;
+        outArgument_outWrapperFileMap.setter_insertKey (GGS_lstring::init_21__21_ (enumerator_37462.current (HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 841)), inCompiler COMMA_HERE), var_absoluteFilePath_37555, GGS_bool (true), var_currentDirectoryIndex_37245, ioArgument_ioWrapperFileIndex, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 840)) ;
         }
         ioArgument_ioWrapperFileIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 847)) ;
       }
@@ -6380,32 +6380,32 @@ void routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (co
     if (GalgasBool::boolFalse == test_0) {
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = constinArgument_inBinaryFileExtensionMap.getter_contains (enumerator_37460.current (HERE).getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 848)) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 848)).boolEnum () ;
+        test_1 = constinArgument_inBinaryFileExtensionMap.getter_contains (enumerator_37462.current (HERE).getter_pathExtension (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 848)) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 848)).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
-          GGS_string var_absoluteFilePath_37924 = constinArgument_inAbsoluteSourcePath.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 849)).add_operation (enumerator_37460.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 849)) ;
+          GGS_string var_absoluteFilePath_37926 = constinArgument_inAbsoluteSourcePath.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 849)).add_operation (enumerator_37462.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 849)) ;
           {
-          outArgument_outWrapperFileMap.setter_insertKey (GGS_lstring::init_21__21_ (enumerator_37460.current (HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 851)), inCompiler COMMA_HERE), var_absoluteFilePath_37924, GGS_bool (false), var_currentDirectoryIndex_37243, ioArgument_ioWrapperFileIndex, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 850)) ;
+          outArgument_outWrapperFileMap.setter_insertKey (GGS_lstring::init_21__21_ (enumerator_37462.current (HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 851)), inCompiler COMMA_HERE), var_absoluteFilePath_37926, GGS_bool (false), var_currentDirectoryIndex_37245, ioArgument_ioWrapperFileIndex, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 850)) ;
           }
           ioArgument_ioWrapperFileIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 857)) ;
         }
       }
     }
-    enumerator_37460.gotoNextObject () ;
+    enumerator_37462.gotoNextObject () ;
   }
-  GGS__5B_string_5D_ var_directories_38276 = constinArgument_inAbsoluteSourcePath.getter_directories (GGS_bool (false) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 861)) ;
+  GGS__5B_string_5D_ var_directories_38278 = constinArgument_inAbsoluteSourcePath.getter_directories (GGS_bool (false) COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 861)) ;
   outArgument_outWrapperDirectoryMap = GGS_wrapperDirectoryMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_string_5D_ enumerator_38377 (var_directories_38276) ;
-  while (enumerator_38377.hasCurrentObject ()) {
-    GGS_u_33__32_ var_theDirectoryIndex_38405 = ioArgument_ioWrapperDirectoryIndex ;
-    GGS_wrapperFileMap var_internalWrapperFileMap_38639 ;
-    GGS_wrapperDirectoryMap var_internalWrapperDirectoryMap_38674 ;
+  UpEnumerator__5B_string_5D_ enumerator_38379 (var_directories_38278) ;
+  while (enumerator_38379.hasCurrentObject ()) {
+    GGS_u_33__32_ var_theDirectoryIndex_38407 = ioArgument_ioWrapperDirectoryIndex ;
+    GGS_wrapperFileMap var_internalWrapperFileMap_38641 ;
+    GGS_wrapperDirectoryMap var_internalWrapperDirectoryMap_38676 ;
     {
-    routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (constinArgument_inAbsoluteSourcePath.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 866)).add_operation (enumerator_38377.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 866)), constinArgument_inPathInWrapper.add_operation (enumerator_38377.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 867)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 867)), constinArgument_inTextFileExtensionMap, constinArgument_inBinaryFileExtensionMap, var_internalWrapperFileMap_38639, var_internalWrapperDirectoryMap_38674, ioArgument_ioWrapperFileIndex, ioArgument_ioWrapperDirectoryIndex, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 865)) ;
+    routine_recursivelyEnumerateDirectories_3F__3F__3F__3F__21__21__26__26_ (constinArgument_inAbsoluteSourcePath.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 866)).add_operation (enumerator_38379.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 866)), constinArgument_inPathInWrapper.add_operation (enumerator_38379.current (HERE), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 867)).add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 867)), constinArgument_inTextFileExtensionMap, constinArgument_inBinaryFileExtensionMap, var_internalWrapperFileMap_38641, var_internalWrapperDirectoryMap_38676, ioArgument_ioWrapperFileIndex, ioArgument_ioWrapperDirectoryIndex, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 865)) ;
     }
     {
-    outArgument_outWrapperDirectoryMap.setter_insertKey (enumerator_38377.current (HERE).getter_here (inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 876)), var_internalWrapperFileMap_38639, var_internalWrapperDirectoryMap_38674, var_theDirectoryIndex_38405, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 875)) ;
+    outArgument_outWrapperDirectoryMap.setter_insertKey (enumerator_38379.current (HERE).getter_here (inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 876)), var_internalWrapperFileMap_38641, var_internalWrapperDirectoryMap_38676, var_theDirectoryIndex_38407, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 875)) ;
     }
-    enumerator_38377.gotoNextObject () ;
+    enumerator_38379.gotoNextObject () ;
   }
 }
 
@@ -6425,27 +6425,27 @@ void routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (const GGS_w
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   ioArgument_ioDirectoryIndexStringList.plusPlusAssignOperation (ioArgument_ioDirectoryIndexStringList.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 892)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 892))  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 892)) ;
-  UpEnumerator_wrapperFileMap enumerator_39680 (constinArgument_inFilewrapperFileMap) ;
-  while (enumerator_39680.hasCurrentObject ()) {
+  UpEnumerator_wrapperFileMap enumerator_39682 (constinArgument_inFilewrapperFileMap) ;
+  while (enumerator_39682.hasCurrentObject ()) {
     ioArgument_ioRegularFileIndexStringList.plusPlusAssignOperation (ioArgument_ioRegularFileIndexStringList.getter_count (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 894)).getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 894))  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 894)) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = enumerator_39680.current (HERE).readProperty_mIsTextFile ().boolEnum () ;
+      test_0 = enumerator_39682.current (HERE).readProperty_mIsTextFile ().boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        ioArgument_ioRegularTextContentIndexStringList.plusPlusAssignOperation (enumerator_39680.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 896))  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 896)) ;
+        ioArgument_ioRegularTextContentIndexStringList.plusPlusAssignOperation (enumerator_39682.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 896))  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 896)) ;
       }
     }
     if (GalgasBool::boolFalse == test_0) {
-      ioArgument_ioRegularBinaryContentIndexStringList.plusPlusAssignOperation (enumerator_39680.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 898))  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 898)) ;
+      ioArgument_ioRegularBinaryContentIndexStringList.plusPlusAssignOperation (enumerator_39682.current (HERE).readProperty_mWrapperFileIndex ().getter_string (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 898))  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 898)) ;
     }
-    enumerator_39680.gotoNextObject () ;
+    enumerator_39682.gotoNextObject () ;
   }
-  UpEnumerator_wrapperDirectoryMap enumerator_40052 (constinArgument_inFilewrapperDirectoryMap) ;
-  while (enumerator_40052.hasCurrentObject ()) {
+  UpEnumerator_wrapperDirectoryMap enumerator_40054 (constinArgument_inFilewrapperDirectoryMap) ;
+  while (enumerator_40054.hasCurrentObject ()) {
     {
-    routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (enumerator_40052.current (HERE).readProperty_mRegularFileMap (), enumerator_40052.current (HERE).readProperty_mDirectoryMap (), ioArgument_ioRegularFileIndexStringList, ioArgument_ioDirectoryIndexStringList, ioArgument_ioRegularTextContentIndexStringList, ioArgument_ioRegularBinaryContentIndexStringList, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 902)) ;
+    routine_recursivlyEnumerateRegularFile_3F__3F__26__26__26__26_ (enumerator_40054.current (HERE).readProperty_mRegularFileMap (), enumerator_40054.current (HERE).readProperty_mDirectoryMap (), ioArgument_ioRegularFileIndexStringList, ioArgument_ioDirectoryIndexStringList, ioArgument_ioRegularTextContentIndexStringList, ioArgument_ioRegularBinaryContentIndexStringList, inCompiler  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 902)) ;
     }
-    enumerator_40052.gotoNextObject () ;
+    enumerator_40054.gotoNextObject () ;
   }
 }
 
@@ -6465,10 +6465,10 @@ void routine_templateInstructionListAnalysis_3F__26__3F__26__26__3F__26_ (const 
                                                                           GGS__5B_templateInstructionForGeneration_5D_ & ioArgument_ioInstructionList,
                                                                           Compiler * inCompiler
                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  UpEnumerator__5B_templateAbstractInstructionAST_5D_ enumerator_41081 (constinArgument_inInstructionList) ;
-  while (enumerator_41081.hasCurrentObject ()) {
-    callExtensionMethod_templateInstructionAnalysis ((cPtr_templateAbstractInstructionAST *) enumerator_41081.current (HERE).ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, ioArgument_ioInstructionList, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 923)) ;
-    enumerator_41081.gotoNextObject () ;
+  UpEnumerator__5B_templateAbstractInstructionAST_5D_ enumerator_41083 (constinArgument_inInstructionList) ;
+  while (enumerator_41083.hasCurrentObject ()) {
+    callExtensionMethod_templateInstructionAnalysis ((cPtr_templateAbstractInstructionAST *) enumerator_41083.current (HERE).ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, ioArgument_ioInstructionList, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 923)) ;
+    enumerator_41083.gotoNextObject () ;
   }
 }
 
@@ -6487,10 +6487,10 @@ void routine_templateInstructionListAnalysis_5F_EX_3F__26__3F__26__3F__26_ (cons
                                                                             GGS__5B_templateInstructionForGeneration_5D_ & ioArgument_ioInstructionList,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  UpEnumerator__5B_templateInstructionAST_5F_EX_5D_ enumerator_41969 (constinArgument_inInstructionList) ;
-  while (enumerator_41969.hasCurrentObject ()) {
-    callExtensionMethod_templateInstructionAnalysis ((cPtr_templateInstructionAST_5F_EX *) enumerator_41969.current (HERE).ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioInstructionList, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 943)) ;
-    enumerator_41969.gotoNextObject () ;
+  UpEnumerator__5B_templateInstructionAST_5F_EX_5D_ enumerator_41971 (constinArgument_inInstructionList) ;
+  while (enumerator_41971.hasCurrentObject ()) {
+    callExtensionMethod_templateInstructionAnalysis ((cPtr_templateInstructionAST_5F_EX *) enumerator_41971.current (HERE).ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioInstructionList, inCompiler COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 943)) ;
+    enumerator_41971.gotoNextObject () ;
   }
 }
 

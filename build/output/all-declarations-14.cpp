@@ -8422,45 +8422,43 @@ void cParser_galgas_34_DeclarationsSyntax::rule_galgas_34_DeclarationsSyntax_fil
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_template COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 95)) ;
       GGS_lstring var_filewrapperTemplateName_3905 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 96)) ;
-      GenericArray <FixItDescription> fixItArray6 ;
-      inCompiler->emitSemanticWarning (var_filewrapperTemplateName_3905.readProperty_location (), GGS_string ("DEPRECATED"), fixItArray6  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 97)) ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 98)) ;
-      GGS_lstring var_filewrapperTemplatePath_4016 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_lstring var_filewrapperTemplatePath_4018 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__22_string_22_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 99)) ;
-      GGS__5B_formalTemplateInputParameterAST_5D_ var_filewrapperTemplateFormalInputParameters_4086 = GGS__5B_formalTemplateInputParameterAST_5D_::init (inCompiler COMMA_HERE) ;
+      GGS__5B_formalTemplateInputParameterAST_5D_ var_filewrapperTemplateFormalInputParameters_4088 = GGS__5B_formalTemplateInputParameterAST_5D_::init (inCompiler COMMA_HERE) ;
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 101)) ;
       switch (select_galgas_34_DeclarationsSyntax_32 (inCompiler)) {
       case 1: {
       } break ;
       case 2: {
-        bool repeatFlag_7 = true ;
-        while (repeatFlag_7) {
-          GGS_lstring var_selector_4203 ;
+        bool repeatFlag_6 = true ;
+        while (repeatFlag_6) {
+          GGS_lstring var_selector_4205 ;
           switch (select_galgas_34_DeclarationsSyntax_34 (inCompiler)) {
           case 1: {
-            var_selector_4203 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 107)) ;
+            var_selector_4205 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 107)) ;
           } break ;
           case 2: {
             inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 109)) ;
-            var_selector_4203 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 110)) ;
+            var_selector_4205 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("declaration-type-filewrapper.galgas4", 110)) ;
           } break ;
           case 3: {
-            var_selector_4203 = inCompiler->synthetizedAttribute_tokenString () ;
+            var_selector_4205 = inCompiler->synthetizedAttribute_tokenString () ;
             inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_selector_3A_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 112)) ;
           } break ;
           default:
             break ;
           }
-          GGS_lstring var_typeName_4442 ;
-          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_4442, inCompiler) ;
-          GGS_lstring var_argumentName_4481 = inCompiler->synthetizedAttribute_tokenString () ;
+          GGS_lstring var_typeName_4444 ;
+          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_4444, inCompiler) ;
+          GGS_lstring var_argumentName_4483 = inCompiler->synthetizedAttribute_tokenString () ;
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 115)) ;
-          GGS_bool var_isUnused_4509 = var_argumentName_4481.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 116)) ;
-          var_filewrapperTemplateFormalInputParameters_4086.plusPlusAssignOperation (GGS_formalTemplateInputParameterAST::init_21__21__21__21_ (var_selector_4203, var_typeName_4442, var_argumentName_4481, var_isUnused_4509, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 117)) ;
+          GGS_bool var_isUnused_4511 = var_argumentName_4483.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 116)) ;
+          var_filewrapperTemplateFormalInputParameters_4088.plusPlusAssignOperation (GGS_formalTemplateInputParameterAST::init_21__21__21__21_ (var_selector_4205, var_typeName_4444, var_argumentName_4483, var_isUnused_4511, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 117)) ;
           if (select_galgas_34_DeclarationsSyntax_33 (inCompiler) == 2) {
             inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 119)) ;
           }else{
-            repeatFlag_7 = false ;
+            repeatFlag_6 = false ;
           }
         }
       } break ;
@@ -8468,7 +8466,7 @@ void cParser_galgas_34_DeclarationsSyntax::rule_galgas_34_DeclarationsSyntax_fil
         break ;
       }
       inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 122)) ;
-      var_filewrapperTemplateListEX_2489.plusPlusAssignOperation (GGS_filewrapperTemplateAST::init_21__21__21_ (var_filewrapperTemplateName_3905, var_filewrapperTemplatePath_4016, var_filewrapperTemplateFormalInputParameters_4086, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 123)) ;
+      var_filewrapperTemplateListEX_2489.plusPlusAssignOperation (GGS_filewrapperTemplateAST::init_21__21__21_ (var_filewrapperTemplateName_3905, var_filewrapperTemplatePath_4018, var_filewrapperTemplateFormalInputParameters_4088, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-type-filewrapper.galgas4", 123)) ;
     } break ;
     default:
       repeatFlag_4 = false ;

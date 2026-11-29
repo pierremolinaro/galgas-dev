@@ -24,7 +24,7 @@
 //  EXTERN FUNCTIONS
 //--------------------------------------------------------------------------------------------------
 #(
-  for (lkey, mLexicalTypeList, mReturnedLexicalType, mReplacementFunctionName, mIsExtern) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalFunctionMap do
+  for (lkey, mLexicalTypeList, mReturnedLexicalType, *, mIsExtern) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalFunctionMap do
     if mIsExtern then
       )#\n#(!mReturnedLexicalType.cppTypeName)# scanner_function_#(!lkey.string)# (Lexique & inLexique#(
       for (argument) in mLexicalTypeList do
