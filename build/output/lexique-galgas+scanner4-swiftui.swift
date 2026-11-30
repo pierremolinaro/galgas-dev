@@ -105,7 +105,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
     let kTerminalSymbolStyles : [UInt8] = [
       0, // Default
       0, // 1 : galgasScanner4_1_identifier
-      7, // 2 : galgasScanner4_1_double_2E_xxx
+      7, // 2 : galgasScanner4_1_literalDouble
       6, // 3 : galgasScanner4_1_literalInt
       8, // 4 : galgasScanner4_1__27_char_27_
       4, // 5 : galgasScanner4_1__24_terminal_24_
@@ -288,7 +288,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
     let kTerminalAtomicSelection : [Bool] = [
       false, // Default
       true, // 1 : galgasScanner4_1_identifier
-      true, // 2 : galgasScanner4_1_double_2E_xxx
+      true, // 2 : galgasScanner4_1_literalDouble
       true, // 3 : galgasScanner4_1_literalInt
       true, // 4 : galgasScanner4_1__27_char_27_
       true, // 5 : galgasScanner4_1__24_terminal_24_
@@ -772,7 +772,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         }
         loop = true
         scanner_cocoa_routine_convertStringToF64 (&scanningOk, mLexicalAttribute_tokenString, &self.mLexicalAttribute_floatValue)
-        tokenCode = galgasScanner4_1_double_2E_xxx
+        tokenCode = galgasScanner4_1_literalDouble
       }else{
         scanner_cocoa_routine_convertDecimalStringIntoBigInt (&scanningOk, mLexicalAttribute_tokenString, &self.mLexicalAttribute_bigintValue)
         tokenCode = galgasScanner4_1_literalInt
@@ -962,6 +962,15 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         loop = true
         tokenCode = galgasScanner4_1_comment
       }
+    }else if scanningOk && (self.testForInputString ("/*", advance: true)) {
+      while (loop && scanningOk) {
+        if scanningOk && (self.notTestForInputString ("*/", error: &scanningOk)) {
+        }else{
+          loop = false
+        }
+      }
+      loop = true
+      tokenCode = galgasScanner4_1_comment
     }else if scanningOk && self.testForInputString ("===", advance: true) {
       tokenCode = galgasScanner4_1__3D__3D__3D_
     }else if scanningOk && self.testForInputString ("..<", advance: true) {
@@ -1469,7 +1478,7 @@ func galgasScanner4_styleIdentifierForEx (styleIndex inIndex : UInt8) -> String 
 
 let galgasScanner4_1_ : UInt16 = 0
 let galgasScanner4_1_identifier : UInt16 = 1
-let galgasScanner4_1_double_2E_xxx : UInt16 = 2
+let galgasScanner4_1_literalDouble : UInt16 = 2
 let galgasScanner4_1_literalInt : UInt16 = 3
 let galgasScanner4_1__27_char_27_ : UInt16 = 4
 let galgasScanner4_1__24_terminal_24_ : UInt16 = 5

@@ -29,7 +29,7 @@ fileprivate let kTemplateDefinitionArray_galgasTemplateScanner : [TemplateDelimi
 
 fileprivate let kEndOfScriptInTemplateArray_galgasTemplateScanner : [Bool] = [
   false /* identifier */,
-  false /* double.xxx */,
+  false /* literalDouble */,
   false /* literalInt */,
   false /* 'char' */,
   false /* $terminal$ */,

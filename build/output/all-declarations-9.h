@@ -94,7 +94,7 @@ class Lexique_galgasScanner_34_ : public Lexique {
 //--- Terminal symbols enumeration
   public: const static int32_t kToken_ = 0 ;
   public: static const int32_t kToken_identifier = 1 ;
-  public: static const int32_t kToken_double_2E_xxx = 2 ;
+  public: static const int32_t kToken_literalDouble = 2 ;
   public: static const int32_t kToken_literalInt = 3 ;
   public: static const int32_t kToken__27_char_27_ = 4 ;
   public: static const int32_t kToken__24_terminal_24_ = 5 ;

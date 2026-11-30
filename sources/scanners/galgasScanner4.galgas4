@@ -192,7 +192,7 @@ lexique galgasScanner4 {
   //   INTEGER, FLOAT LITERAL
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $double.xxx$ !floatValue !tokenString style floatStyle #errorMessage "a float number"
+  case $literalDouble$ !floatValue style floatStyle #errorMessage "a float number"
   case $literalInt$ !bigintValue style integerStyle #errorMessage "a literal integer"
   
   #errorMessage floatNumberConversionError : "invalid float number"
@@ -234,7 +234,7 @@ lexique galgasScanner4 {
       while '_' :
       end
       convertStringToF64 (!tokenString !?floatValue error floatNumberConversionError )
-      send $double.xxx$
+      send $literalDouble$
     default
       convertDecimalStringIntoBigInt (!tokenString !?bigintValue error internalError )
       send $literalInt$
@@ -495,21 +495,30 @@ lexique galgasScanner4 {
     end
   }
 
+  #errorMessage incorrect_block_comment : "incorrect block comment"
+  
+  rule "/*" {
+    repeat
+    while ~ "*/" error incorrect_block_comment :
+    end
+    drop $comment$
+  }
+
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   DELIMITORS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   list galgasDelimitorsList style delimitersStyle #errorMessage "the '%K' delimitor" {
-    "*",    ",",   "+",  "&+", "&-", "&*", "&/",
-    ">",    ";",   ":",  ":>",
-    "-",    "(",   ")",  "->",
-    "==",   "=",   "&&", "%",
-    "[",    "]",   "++=",
+    "*",    ",",  "+",  "&+", "&-", "&*", "&/",
+    ">",    ";",  ":",  ":>",
+    "-",    "(",  ")",  "->",
+    "==",   "=",  "&&", "%",
+    "[",    "]",  "++=",
     ".",    "@(", "...", "..<",
     "+=",   "-=", "*=", "/=", "&=", "|=", "^=",
-    "/",    "!=",  ">=", "&",
+    "/",    "!=", ">=", "&",
     "{",    "}",  "||", "|",
-    "^",    ">>",  "~",
+    "^",    ">>", "~",
     "===", "!==",
     "?^", "!^", "-^"
   }

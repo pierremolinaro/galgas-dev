@@ -34,7 +34,7 @@ syntax extension galgas4ExpressionSyntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $double.xxx$ (?let @lf64 literalDouble, ?*)
+    $literalDouble$ (?let @lf64 literalDouble)
     outExpression = @literalDoubleExpressionAST (literalDouble)
   }
 

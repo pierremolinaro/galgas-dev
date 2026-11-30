@@ -322,8 +322,7 @@ rule <primary_tpl> (!@templateExpressionAST outExpression) {
 //--------------------------------------------------------------------------------------------------
 
 rule <primary_tpl> (!@templateExpressionAST outExpression) {
-  let @lf64 literalDouble
-  $double.xxx$ (? literalDouble, ?*)
+  $literalDouble$ (?let @lf64 literalDouble)
   outExpression = @templateLiteralDoubleExpressionAST (literalDouble)
 }
 

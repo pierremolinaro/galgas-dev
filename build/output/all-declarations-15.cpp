@@ -4525,16 +4525,15 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i13_indexing (Le
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i14_ (GGS_templateExpressionAST & outArgument_outExpression,
                                                                       Lexique_galgasTemplateScanner * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  GGS_lf_36__34_ var_literalDouble_12583 ;
-  var_literalDouble_12583 = inCompiler->synthetizedAttribute_floatValue () ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_double_2E_xxx COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 326)) ;
-  outArgument_outExpression = GGS_templateLiteralDoubleExpressionAST::init_21_ (var_literalDouble_12583, inCompiler COMMA_HERE) ;
+  GGS_lf_36__34_ var_literalDouble_12601 = inCompiler->synthetizedAttribute_floatValue () ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_literalDouble COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 325)) ;
+  outArgument_outExpression = GGS_templateLiteralDoubleExpressionAST::init_21_ (var_literalDouble_12601, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i14_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_double_2E_xxx COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 326)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_literalDouble COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 325)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4542,15 +4541,15 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i14_indexing (Le
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i15_ (GGS_templateExpressionAST & outArgument_outExpression,
                                                                       Lexique_galgasTemplateScanner * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  GGS_lchar var_literalChar_13052 = inCompiler->synthetizedAttribute_charValue () ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 337)) ;
-  outArgument_outExpression = GGS_templateLiteralCharExpressionAST::init_21_ (var_literalChar_13052, inCompiler COMMA_HERE) ;
+  GGS_lchar var_literalChar_13034 = inCompiler->synthetizedAttribute_charValue () ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 336)) ;
+  outArgument_outExpression = GGS_templateLiteralCharExpressionAST::init_21_ (var_literalChar_13034, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i15_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 337)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 336)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4558,18 +4557,18 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i15_indexing (Le
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i16_ (GGS_templateExpressionAST & outArgument_outExpression,
                                                                       Lexique_galgasTemplateScanner * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  GGS__5B_string_5D_ var_literalStringList_13471 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_string_5D_ var_literalStringList_13453 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    GGS_lstring var_literalString_13534 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 350)) ;
-    var_literalStringList_13471.plusPlusAssignOperation (var_literalString_13534.readProperty_string ()  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 351)) ;
+    GGS_lstring var_literalString_13516 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 349)) ;
+    var_literalStringList_13453.plusPlusAssignOperation (var_literalString_13516.readProperty_string ()  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 350)) ;
     if (select_templateSyntax_6 (inCompiler) == 2) {
     }else{
       repeatFlag_0 = false ;
     }
   }
-  outArgument_outExpression = GGS_templateLiteralStringExpressionAST::init_21__21_ (var_literalStringList_13471, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 354)), inCompiler COMMA_HERE) ;
+  outArgument_outExpression = GGS_templateLiteralStringExpressionAST::init_21__21_ (var_literalStringList_13453, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 353)), inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4577,7 +4576,7 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i16_ (GGS_templa
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i16_indexing (Lexique_galgasTemplateScanner * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 350)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 349)) ;
     if (select_templateSyntax_6 (inCompiler) == 2) {
     }else{
       repeatFlag_0 = false ;
@@ -4590,52 +4589,52 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i16_indexing (Le
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i17_ (GGS_templateExpressionAST & outArgument_outExpression,
                                                                       Lexique_galgasTemplateScanner * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5B_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 370)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5B_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 369)) ;
   switch (select_templateSyntax_7 (inCompiler)) {
   case 1: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_template COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 373)) ;
-    GGS_templateExpressionAST var_receiverExpression_14495 ;
-    nt_expression_5F_template_ (var_receiverExpression_14495, inCompiler) ;
-    GGS_lstring var_templateName_14594 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 376)) ;
-    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_14648 ;
-    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_14648, inCompiler) ;
-    outArgument_outExpression = GGS_templateExtensionTemplateCallAST::init_21__21__21_ (var_receiverExpression_14495, var_templateName_14594, var_expressionList_14648, inCompiler COMMA_HERE) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 384)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_template COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 372)) ;
+    GGS_templateExpressionAST var_receiverExpression_14477 ;
+    nt_expression_5F_template_ (var_receiverExpression_14477, inCompiler) ;
+    GGS_lstring var_templateName_14576 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 375)) ;
+    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_14630 ;
+    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_14630, inCompiler) ;
+    outArgument_outExpression = GGS_templateExtensionTemplateCallAST::init_21__21__21_ (var_receiverExpression_14477, var_templateName_14576, var_expressionList_14630, inCompiler COMMA_HERE) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 383)) ;
   } break ;
   case 2: {
-    GGS_lstring var_typeName_14914 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 386)) ;
-    GGS_lstring var_constructorName_14956 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 387)) ;
-    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_15044 ;
-    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_15044, inCompiler) ;
-    outArgument_outExpression = GGS_templateClassFunctionAST::init_21__21__21_ (var_typeName_14914, var_constructorName_14956, var_expressionList_15044, inCompiler COMMA_HERE) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 394)) ;
+    GGS_lstring var_typeName_14896 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 385)) ;
+    GGS_lstring var_constructorName_14938 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 386)) ;
+    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_15026 ;
+    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_15026, inCompiler) ;
+    outArgument_outExpression = GGS_templateClassFunctionAST::init_21__21__21_ (var_typeName_14896, var_constructorName_14938, var_expressionList_15026, inCompiler COMMA_HERE) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 393)) ;
   } break ;
   case 3: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_filewrapper COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 396)) ;
-    GGS_lstring var_filewrapperName_15284 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 397)) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__2E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 398)) ;
-    GGS_lstring var_templateName_15341 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 399)) ;
-    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_15395 ;
-    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_15395, inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 402)) ;
-    outArgument_outExpression = GGS_templateFileWrapperTemplateCallAST::init_21__21__21_ (var_filewrapperName_15284, var_templateName_15341, var_expressionList_15395, inCompiler COMMA_HERE) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_filewrapper COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 395)) ;
+    GGS_lstring var_filewrapperName_15266 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 396)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__2E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 397)) ;
+    GGS_lstring var_templateName_15323 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 398)) ;
+    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_15377 ;
+    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_15377, inCompiler) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 401)) ;
+    outArgument_outExpression = GGS_templateFileWrapperTemplateCallAST::init_21__21__21_ (var_filewrapperName_15266, var_templateName_15323, var_expressionList_15377, inCompiler COMMA_HERE) ;
   } break ;
   case 4: {
-    GGS_location var_startLocation_15631 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 405)) ;
-    GGS_templateExpressionAST var_receiverExpression_15693 ;
-    nt_expression_5F_template_ (var_receiverExpression_15693, inCompiler) ;
-    GGS_lstring var_getterName_15792 = inCompiler->synthetizedAttribute_tokenString () ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 408)) ;
-    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_15844 ;
-    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_15844, inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 411)) ;
-    GGS_location var_endLocation_15926 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 412)) ;
-    outArgument_outExpression = GGS_templateGetterCallInExpressionAST::init_21__21__21__21_ (var_receiverExpression_15693, var_getterName_15792, var_expressionList_15844, var_startLocation_15631.getter_union (var_endLocation_15926, inCompiler COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 417)), inCompiler COMMA_HERE) ;
+    GGS_location var_startLocation_15613 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 404)) ;
+    GGS_templateExpressionAST var_receiverExpression_15675 ;
+    nt_expression_5F_template_ (var_receiverExpression_15675, inCompiler) ;
+    GGS_lstring var_getterName_15774 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 407)) ;
+    GGS__5B_templateExpressionElementAST_5D_ var_expressionList_15826 ;
+    nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_15826, inCompiler) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 410)) ;
+    GGS_location var_endLocation_15908 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 411)) ;
+    outArgument_outExpression = GGS_templateGetterCallInExpressionAST::init_21__21__21__21_ (var_receiverExpression_15675, var_getterName_15774, var_expressionList_15826, var_startLocation_15613.getter_union (var_endLocation_15908, inCompiler COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 416)), inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -4645,34 +4644,34 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i17_ (GGS_templa
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i17_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5B_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 370)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5B_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 369)) ;
   switch (select_templateSyntax_7 (inCompiler)) {
   case 1: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_template COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 373)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_template COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 372)) ;
     nt_expression_5F_template_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 376)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 375)) ;
     nt_output_5F_expression_5F_list_5F_tpl_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 384)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 383)) ;
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 386)) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 387)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 385)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 386)) ;
     nt_output_5F_expression_5F_list_5F_tpl_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 394)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 393)) ;
   } break ;
   case 3: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_filewrapper COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 396)) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 397)) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__2E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 398)) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 399)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_filewrapper COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 395)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 396)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__2E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 397)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 398)) ;
     nt_output_5F_expression_5F_list_5F_tpl_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 402)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 401)) ;
   } break ;
   case 4: {
     nt_expression_5F_template_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 408)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 407)) ;
     nt_output_5F_expression_5F_list_5F_tpl_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 411)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__5D_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 410)) ;
   } break ;
   default:
     break ;
@@ -4684,22 +4683,22 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i17_indexing (Le
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i18_ (GGS_templateExpressionAST & outArgument_outExpression,
                                                                       Lexique_galgasTemplateScanner * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
-  GGS_lstring var_functionName_16524 = inCompiler->synthetizedAttribute_tokenString () ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 430)) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__28_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 431)) ;
-  GGS__5B_templateExpressionElementAST_5D_ var_expressionList_16613 ;
-  nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_16613, inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__29_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 433)) ;
-  outArgument_outExpression = GGS_templateFunctionCallAST::init_21__21_ (var_functionName_16524, var_expressionList_16613, inCompiler COMMA_HERE) ;
+  GGS_lstring var_functionName_16506 = inCompiler->synthetizedAttribute_tokenString () ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 429)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__28_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 430)) ;
+  GGS__5B_templateExpressionElementAST_5D_ var_expressionList_16595 ;
+  nt_output_5F_expression_5F_list_5F_tpl_ (var_expressionList_16595, inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__29_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 432)) ;
+  outArgument_outExpression = GGS_templateFunctionCallAST::init_21__21_ (var_functionName_16506, var_expressionList_16595, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i18_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 430)) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__28_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 431)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_identifier COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 429)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__28_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 430)) ;
   nt_output_5F_expression_5F_list_5F_tpl_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__29_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 433)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__29_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 432)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4708,19 +4707,19 @@ void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i19_ (GGS_templa
                                                                       Lexique_galgasTemplateScanner * inCompiler) {
   outArgument_outExpression.drop () ; // Release 'out' argument
   nt_primary_5F_tpl_ (outArgument_outExpression, inCompiler) ;
-  GGS_location var_endOfReceiverExpression_16924 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 441)) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_is COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 442)) ;
-  GGS_lstring var_typeName_16997 = inCompiler->synthetizedAttribute_tokenString () ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 443)) ;
-  outArgument_outExpression = GGS_templateTestDynamicClassAST::init_21__21__21_ (outArgument_outExpression, var_endOfReceiverExpression_16924, var_typeName_16997, inCompiler COMMA_HERE) ;
+  GGS_location var_endOfReceiverExpression_16906 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 440)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_is COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 441)) ;
+  GGS_lstring var_typeName_16979 = inCompiler->synthetizedAttribute_tokenString () ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 442)) ;
+  outArgument_outExpression = GGS_templateTestDynamicClassAST::init_21__21__21_ (outArgument_outExpression, var_endOfReceiverExpression_16906, var_typeName_16979, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_primary_5F_tpl_i19_indexing (Lexique_galgasTemplateScanner * inCompiler) {
   nt_primary_5F_tpl_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_is COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 442)) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 443)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_is COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 441)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__40_type COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 442)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4733,18 +4732,18 @@ void cParser_templateSyntax::rule_templateSyntax_output_5F_expression_5F_list_5F
   while (repeatFlag_0) {
     switch (select_templateSyntax_8 (inCompiler)) {
     case 2: {
-      GGS_lstring var_selector_17539 = inCompiler->synthetizedAttribute_tokenString () ;
-      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 461)) ;
-      GGS_templateExpressionAST var_expression_17604 ;
-      nt_expression_5F_template_ (var_expression_17604, inCompiler) ;
-      outArgument_outExpressionList.plusPlusAssignOperation (GGS_templateExpressionElementAST::init_21__21__21_ (var_selector_17539, var_expression_17604, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 463)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 463)) ;
+      GGS_lstring var_selector_17521 = inCompiler->synthetizedAttribute_tokenString () ;
+      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 460)) ;
+      GGS_templateExpressionAST var_expression_17586 ;
+      nt_expression_5F_template_ (var_expression_17586, inCompiler) ;
+      outArgument_outExpressionList.plusPlusAssignOperation (GGS_templateExpressionElementAST::init_21__21__21_ (var_selector_17521, var_expression_17586, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 462)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 462)) ;
     } break ;
     case 3: {
-      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 465)) ;
-      GGS_lstring var_selector_17706 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 466)) ;
-      GGS_templateExpressionAST var_expression_17780 ;
-      nt_expression_5F_template_ (var_expression_17780, inCompiler) ;
-      outArgument_outExpressionList.plusPlusAssignOperation (GGS_templateExpressionElementAST::init_21__21__21_ (var_selector_17706, var_expression_17780, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 468)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 468)) ;
+      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 464)) ;
+      GGS_lstring var_selector_17688 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 465)) ;
+      GGS_templateExpressionAST var_expression_17762 ;
+      nt_expression_5F_template_ (var_expression_17762, inCompiler) ;
+      outArgument_outExpressionList.plusPlusAssignOperation (GGS_templateExpressionElementAST::init_21__21__21_ (var_selector_17688, var_expression_17762, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 467)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 467)) ;
     } break ;
     default:
       repeatFlag_0 = false ;
@@ -4760,11 +4759,11 @@ void cParser_templateSyntax::rule_templateSyntax_output_5F_expression_5F_list_5F
   while (repeatFlag_0) {
     switch (select_templateSyntax_8 (inCompiler)) {
     case 2: {
-      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 461)) ;
+      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_selector_3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 460)) ;
       nt_expression_5F_template_indexing (inCompiler) ;
     } break ;
     case 3: {
-      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 465)) ;
+      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 464)) ;
       nt_expression_5F_template_indexing (inCompiler) ;
     } break ;
     default:
@@ -4778,16 +4777,16 @@ void cParser_templateSyntax::rule_templateSyntax_output_5F_expression_5F_list_5F
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i21_ (GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument_ioResultingInstructionList,
                                                                                Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 479)) ;
-  GGS_templateExpressionAST var_expression_18255 ;
-  nt_expression_5F_template_ (var_expression_18255, inCompiler) ;
-  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionExpressionAST::init_21__21_ (var_expression_18255, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 481)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 481)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 478)) ;
+  GGS_templateExpressionAST var_expression_18237 ;
+  nt_expression_5F_template_ (var_expression_18237, inCompiler) ;
+  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionExpressionAST::init_21__21_ (var_expression_18237, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 480)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 480)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i21_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 479)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 478)) ;
   nt_expression_5F_template_indexing (inCompiler) ;
 }
 
@@ -4795,60 +4794,60 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i21_ind
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i22_ (GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument_ioResultingInstructionList,
                                                                                Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3F__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 487)) ;
-  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionGetColumnLocationAST::init (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 488)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3F__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 486)) ;
+  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionGetColumnLocationAST::init (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 487)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i22_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3F__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 487)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3F__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 486)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i23_ (GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument_ioResultingInstructionList,
                                                                                Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 494)) ;
-  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionGotoColumnLocationAST::init (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 495)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 493)) ;
+  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionGotoColumnLocationAST::init (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 494)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i23_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 494)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__21__5E_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 493)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i24_ (GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument_ioResultingInstructionList,
                                                                                Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_block COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 501)) ;
-  GGS_templateExpressionAST var_expression_19171 ;
-  nt_expression_5F_template_ (var_expression_19171, inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 503)) ;
-  GGS__5B_templateInstructionAST_5F_EX_5D_ var_blockInstructionList_19218 = GGS__5B_templateInstructionAST_5F_EX_5D_::init (inCompiler COMMA_HERE) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_block COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 500)) ;
+  GGS_templateExpressionAST var_expression_19153 ;
+  nt_expression_5F_template_ (var_expression_19153, inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 502)) ;
+  GGS__5B_templateInstructionAST_5F_EX_5D_ var_blockInstructionList_19200 = GGS__5B_templateInstructionAST_5F_EX_5D_::init (inCompiler COMMA_HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     {
-    routine_enterTemplateStringEx_26_ (var_blockInstructionList_19218, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 507)) ;
+    routine_enterTemplateStringEx_26_ (var_blockInstructionList_19200, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 506)) ;
     }
     if (select_templateSyntax_9 (inCompiler) == 2) {
-      nt_template_5F_instruction_ (var_blockInstructionList_19218, inCompiler) ;
+      nt_template_5F_instruction_ (var_blockInstructionList_19200, inCompiler) ;
     }else{
       repeatFlag_0 = false ;
     }
   }
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 512)) ;
-  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateBlockInstructionAST_5F_EX::init_21__21__21_ (var_expression_19171, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 515)), var_blockInstructionList_19218, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 513)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 511)) ;
+  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateBlockInstructionAST_5F_EX::init_21__21__21_ (var_expression_19153, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 514)), var_blockInstructionList_19200, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 512)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i24_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_block COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 501)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_block COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 500)) ;
   nt_expression_5F_template_indexing (inCompiler) ;
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 503)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken__3A_ COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 502)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     if (select_templateSyntax_9 (inCompiler) == 2) {
@@ -4857,52 +4856,52 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i24_ind
       repeatFlag_0 = false ;
     }
   }
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 512)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 511)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i25_ (GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument_ioResultingInstructionList,
                                                                                Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_if COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 523)) ;
-  GGS__5B_templateInstructionIfBranchAST_5D_ var_templateInstructionIfBranchList_19753 = GGS__5B_templateInstructionIfBranchAST_5D_::init (inCompiler COMMA_HERE) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_if COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 522)) ;
+  GGS__5B_templateInstructionIfBranchAST_5D_ var_templateInstructionIfBranchList_19735 = GGS__5B_templateInstructionIfBranchAST_5D_::init (inCompiler COMMA_HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    GGS_templateExpressionAST var_expression_19865 ;
-    nt_expression_5F_template_ (var_expression_19865, inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_then COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 527)) ;
-    GGS__5B_templateInstructionAST_5F_EX_5D_ var_instructionList_19925 = GGS__5B_templateInstructionAST_5F_EX_5D_::init (inCompiler COMMA_HERE) ;
+    GGS_templateExpressionAST var_expression_19847 ;
+    nt_expression_5F_template_ (var_expression_19847, inCompiler) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_then COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 526)) ;
+    GGS__5B_templateInstructionAST_5F_EX_5D_ var_instructionList_19907 = GGS__5B_templateInstructionAST_5F_EX_5D_::init (inCompiler COMMA_HERE) ;
     bool repeatFlag_1 = true ;
     while (repeatFlag_1) {
       {
-      routine_enterTemplateStringEx_26_ (var_instructionList_19925, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 530)) ;
+      routine_enterTemplateStringEx_26_ (var_instructionList_19907, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 529)) ;
       }
       if (select_templateSyntax_11 (inCompiler) == 2) {
-        nt_template_5F_instruction_ (var_instructionList_19925, inCompiler) ;
+        nt_template_5F_instruction_ (var_instructionList_19907, inCompiler) ;
       }else{
         repeatFlag_1 = false ;
       }
     }
-    var_templateInstructionIfBranchList_19753.plusPlusAssignOperation (GGS_templateInstructionIfBranchAST::init_21__21_ (var_expression_19865, var_instructionList_19925, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 534)) ;
+    var_templateInstructionIfBranchList_19735.plusPlusAssignOperation (GGS_templateInstructionIfBranchAST::init_21__21_ (var_expression_19847, var_instructionList_19907, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 533)) ;
     if (select_templateSyntax_10 (inCompiler) == 2) {
-      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_elsif COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 536)) ;
+      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_elsif COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 535)) ;
     }else{
       repeatFlag_0 = false ;
     }
   }
-  GGS__5B_templateInstructionAST_5F_EX_5D_ var_elseInstructionList_20216 = GGS__5B_templateInstructionAST_5F_EX_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_templateInstructionAST_5F_EX_5D_ var_elseInstructionList_20198 = GGS__5B_templateInstructionAST_5F_EX_5D_::init (inCompiler COMMA_HERE) ;
   switch (select_templateSyntax_12 (inCompiler)) {
   case 1: {
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_else COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 542)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_else COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 541)) ;
     bool repeatFlag_2 = true ;
     while (repeatFlag_2) {
       {
-      routine_enterTemplateStringEx_26_ (var_elseInstructionList_20216, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 544)) ;
+      routine_enterTemplateStringEx_26_ (var_elseInstructionList_20198, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 543)) ;
       }
       if (select_templateSyntax_13 (inCompiler) == 2) {
-        nt_template_5F_instruction_ (var_elseInstructionList_20216, inCompiler) ;
+        nt_template_5F_instruction_ (var_elseInstructionList_20198, inCompiler) ;
       }else{
         repeatFlag_2 = false ;
       }
@@ -4911,18 +4910,18 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i25_ (G
   default:
     break ;
   }
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 550)) ;
-  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionIfAST::init_21__21_ (var_templateInstructionIfBranchList_19753, var_elseInstructionList_20216, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 551)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 549)) ;
+  ioArgument_ioResultingInstructionList.plusPlusAssignOperation (GGS_templateInstructionIfAST::init_21__21_ (var_templateInstructionIfBranchList_19735, var_elseInstructionList_20198, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 550)) ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i25_indexing (Lexique_galgasTemplateScanner * inCompiler) {
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_if COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 523)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_if COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 522)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     nt_expression_5F_template_indexing (inCompiler) ;
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_then COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 527)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_then COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 526)) ;
     bool repeatFlag_1 = true ;
     while (repeatFlag_1) {
       if (select_templateSyntax_11 (inCompiler) == 2) {
@@ -4932,7 +4931,7 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i25_ind
       }
     }
     if (select_templateSyntax_10 (inCompiler) == 2) {
-      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_elsif COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 536)) ;
+      inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_elsif COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 535)) ;
     }else{
       repeatFlag_0 = false ;
     }
@@ -4941,7 +4940,7 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i25_ind
   case 1: {
   } break ;
   case 2: {
-    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_else COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 542)) ;
+    inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_else COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 541)) ;
     bool repeatFlag_2 = true ;
     while (repeatFlag_2) {
       if (select_templateSyntax_13 (inCompiler) == 2) {
@@ -4954,7 +4953,7 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_instruction_i25_ind
   default:
     break ;
   }
-  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 550)) ;
+  inCompiler->acceptTerminal (Lexique_galgasTemplateScanner::kToken_end COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 549)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4966,7 +4965,7 @@ void cParser_templateSyntax::rule_templateSyntax_template_5F_parser_5F_start_5F_
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     {
-    routine_enterTemplateStringEx_26_ (outArgument_outResultingInstructionList, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 562)) ;
+    routine_enterTemplateStringEx_26_ (outArgument_outResultingInstructionList, inCompiler  COMMA_SOURCE_FILE ("EX-templateSyntax.galgas4", 561)) ;
     }
     if (select_templateSyntax_14 (inCompiler) == 2) {
       nt_template_5F_instruction_ (outArgument_outResultingInstructionList, inCompiler) ;
@@ -6110,7 +6109,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6133,7 +6132,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6164,7 +6163,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6245,7 +6244,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6329,7 +6328,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6509,7 +6508,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6532,7 +6531,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6555,7 +6554,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6601,7 +6600,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -6780,7 +6779,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6803,7 +6802,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -6878,7 +6877,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -7365,7 +7364,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -7771,7 +7770,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (79)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (79)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (79)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (79)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (79)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (79)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (79)
 , BOTTOM_UP_END
@@ -7800,7 +7799,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -7928,7 +7927,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -7952,7 +7951,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8086,7 +8085,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (84)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (84)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (84)
 , BOTTOM_UP_END
@@ -8177,7 +8176,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8200,7 +8199,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8223,7 +8222,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8246,7 +8245,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8269,7 +8268,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8337,7 +8336,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8360,7 +8359,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8383,7 +8382,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8406,7 +8405,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8429,7 +8428,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8452,7 +8451,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8514,7 +8513,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8537,7 +8536,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8560,7 +8559,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8583,7 +8582,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8606,7 +8605,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8629,7 +8628,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8652,7 +8651,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8675,7 +8674,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8757,7 +8756,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8780,7 +8779,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8832,7 +8831,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8855,7 +8854,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8878,7 +8877,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8901,7 +8900,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8924,7 +8923,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -8988,7 +8987,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -9014,7 +9013,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -9178,7 +9177,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -9313,7 +9312,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -9444,7 +9443,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -9644,7 +9643,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (83)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (83)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (83)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (83)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (83)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (83)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (83)
 , BOTTOM_UP_END
@@ -9670,7 +9669,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -11035,7 +11034,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -11116,7 +11115,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -11196,7 +11195,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -11491,7 +11490,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (80)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (80)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (80)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (80)
 , BOTTOM_UP_END
@@ -11583,7 +11582,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -12566,7 +12565,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -12593,7 +12592,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -12751,7 +12750,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -12774,7 +12773,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -13012,7 +13011,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (84)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_REDUCE (84)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_REDUCE (84)
 , BOTTOM_UP_END
@@ -13277,7 +13276,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END
@@ -13355,7 +13354,7 @@ static const int32_t gActionTable_newTemplateGrammar [] = {
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (27)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (28)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (29)
-, Lexique_galgasScanner_34_::kToken_double_2E_xxx, BOTTOM_UP_SHIFT (30)
+, Lexique_galgasScanner_34_::kToken_literalDouble, BOTTOM_UP_SHIFT (30)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (31)
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (32)
 , BOTTOM_UP_END

@@ -133,6 +133,8 @@ static const char * gLexicalMessage_galgasScanner_34__incorrectStringEnd = "stri
 
 static const char * gLexicalMessage_galgasScanner_34__incorrectTypeNameError = "in a type name, a letter, a digit or the underscore character should follow the '@' character" ;
 
+static const char * gLexicalMessage_galgasScanner_34__incorrect_block_comment = "incorrect block comment" ;
+
 static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_end = "terminal does not end with '$'" ;
 
 static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_start = "incorrect terminal start" ;
@@ -423,6 +425,12 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A_
   utf32 ('*'),
 } ;
 
+//--- Unicode string for '$*/$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A__2F_ = {
+  utf32 ('*'),
+  utf32 ('/'),
+} ;
+
 //--- Unicode string for '$*=$'
 static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A__3D_ = {
   utf32 ('*'),
@@ -497,6 +505,12 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E_
 //--- Unicode string for '$/$'
 static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F_ = {
   utf32 ('/'),
+} ;
+
+//--- Unicode string for '$/*$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__2A_ = {
+  utf32 ('/'),
+  utf32 ('*'),
 } ;
 
 //--- Unicode string for '$//$'
@@ -1988,14 +2002,12 @@ String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenP
       s.appendChar (utf32 (' ')) ;
       s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
       break ;
-    case kToken_double_2E_xxx:
+    case kToken_literalDouble:
       s.appendChar (utf32 ('$')) ;
-      s.appendCString ("double.xxx") ;
+      s.appendCString ("literalDouble") ;
       s.appendChar (utf32 ('$')) ;
       s.appendChar (utf32 (' ')) ;
       s.appendDouble (ptr->mLexicalAttribute_floatValue) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
       break ;
     case kToken_literalInt:
       s.appendChar (utf32 ('$')) ;
@@ -2961,7 +2973,7 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
         }while (loop) ;
         loop = true ;
         proc_convertStringToF64 (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_floatValue, gLexicalMessage_galgasScanner_34__floatNumberConversionError) ;
-        token.mTokenCode = kToken_double_2E_xxx ;
+        token.mTokenCode = kToken_literalDouble ;
         enterToken (token) ;
       }else{
         proc_convertDecimalStringIntoBigInt (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_bigintValue, gLexicalMessage_galgasScanner_34__internalError) ;
@@ -3156,6 +3168,15 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
         loop = true ;
         enterDroppedTerminal (kToken_comment) ;
       }
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__2A_, true)) {
+      do {
+        if (notTestForInputUTF32String (kUnicodeString_galgasScanner_34___2A__2F_, gLexicalMessage_galgasScanner_34__incorrect_block_comment COMMA_LINE_AND_SOURCE_FILE)) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      enterDroppedTerminal (kToken_comment) ;
     }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D__3D__3D_, true)) {
       token.mTokenCode = kToken__3D__3D__3D_ ;
       enterToken (token) ;
@@ -3761,7 +3782,7 @@ GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value
  GGS__5B_string_5D_ Lexique_galgasScanner_34_::symbols (LOCATION_ARGS) {
   GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
   result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("double.xxx") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("literalDouble") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("literalInt") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("'char'") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("$terminal$") COMMA_HERE) ;
@@ -4126,7 +4147,7 @@ __attribute__ ((unused)) (getKeywordLists_galgasScanner_34_, getKeywordsForIdent
 uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§
   static const uint32_t kTerminalSymbolStyles [173] = {0,
     0 /* galgasScanner4_1_identifier */,
-    7 /* galgasScanner4_1_double_2E_xxx */,
+    7 /* galgasScanner4_1_literalDouble */,
     6 /* galgasScanner4_1_literalInt */,
     8 /* galgasScanner4_1__27_char_27_ */,
     4 /* galgasScanner4_1__24_terminal_24_ */,
@@ -6572,7 +6593,7 @@ static const TemplateDelimiter galgasTemplateScanner_kTemplateReplacementArray [
 
 static const bool galgasTemplateScanner_kEndOfScriptInTemplateArray [172] = {
   false /* identifier */,
-  false /* double.xxx */,
+  false /* literalDouble */,
   false /* literalInt */,
   false /* 'char' */,
   false /* $terminal$ */,
@@ -6807,7 +6828,7 @@ bool Lexique_galgasTemplateScanner::parseLexicalToken (void) {
 GGS__5B_string_5D_ Lexique_galgasTemplateScanner::symbols (LOCATION_ARGS) {
   GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
   result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("double.xxx") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("literalDouble") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("literalInt") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("'char'") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("$terminal$") COMMA_HERE) ;
