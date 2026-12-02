@@ -297,19 +297,6 @@ struct @indexingAST {
 //
 //--------------------------------------------------------------------------------------------------
 
-enum @lexicalTypeEnum #equatable {
-  case lexicalType_string
-  case lexicalType_char
-  case lexicalType_uint
-  case lexicalType_uint64
-  case lexicalType_sint
-  case lexicalType_sint64
-  case lexicalType_double
-  case lexicalType_bigint
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @lexicalSentValue {
   public let @lstring mLexicalFormalSelector
   public let @string mLexicalAttributeName
@@ -340,11 +327,11 @@ let @lexicalTypeMap gLexicalTypeMap = {
   result = @()
   !?result.insertKey ("string".here, .lexicalType_string)
   !?result.insertKey ("char".here, .lexicalType_char)
-  !?result.insertKey ("u32".here, .lexicalType_uint)
-  !?result.insertKey ("u64".here, .lexicalType_uint64)
-  !?result.insertKey ("s32".here, .lexicalType_sint)
-  !?result.insertKey ("s64".here, .lexicalType_sint64)
-  !?result.insertKey ("f64".here, .lexicalType_double)
+  !?result.insertKey ("u32".here, .lexicalType_u32)
+  !?result.insertKey ("u64".here, .lexicalType_u64)
+  !?result.insertKey ("s32".here, .lexicalType_s32)
+  !?result.insertKey ("s64".here, .lexicalType_s64)
+  !?result.insertKey ("f64".here, .lexicalType_f64)
   !?result.insertKey ("bigint".here, .lexicalType_bigint)
 }
 

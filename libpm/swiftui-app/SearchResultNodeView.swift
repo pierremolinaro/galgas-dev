@@ -39,7 +39,7 @@ struct SearchResultNodeView : View {
           self.mSearchResultSections.remove (self.mNode.id)
         }
       })) {
-      ForEach (self.mNode.entries, id: \.self.id) { entry in
+      ForEach (self.mNode.entries, id: \.id) { entry in
         SearchResultItemView (
           entry: entry,
           selectedResultItemID: self.$mSelectedResultItemID,

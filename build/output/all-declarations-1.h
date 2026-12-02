@@ -4976,11 +4976,11 @@ class GGS_lexicalTypeEnum final : public AC_GALGAS_root {
     invalid,
     enum_lexicalType_5F_string,
     enum_lexicalType_5F_char,
-    enum_lexicalType_5F_uint,
-    enum_lexicalType_5F_uint_36__34_,
-    enum_lexicalType_5F_sint,
-    enum_lexicalType_5F_sint_36__34_,
-    enum_lexicalType_5F_double,
+    enum_lexicalType_5F_u_33__32_,
+    enum_lexicalType_5F_u_36__34_,
+    enum_lexicalType_5F_s_33__32_,
+    enum_lexicalType_5F_s_36__34_,
+    enum_lexicalType_5F_f_36__34_,
     enum_lexicalType_5F_bigint
   } ;
   
@@ -5010,17 +5010,17 @@ class GGS_lexicalTypeEnum final : public AC_GALGAS_root {
 
   public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_char (LOCATION_ARGS) ;
 
-  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_double (LOCATION_ARGS) ;
+  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_f_36__34_ (LOCATION_ARGS) ;
 
-  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_sint (LOCATION_ARGS) ;
+  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_s_33__32_ (LOCATION_ARGS) ;
 
-  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_sint_36__34_ (LOCATION_ARGS) ;
+  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_s_36__34_ (LOCATION_ARGS) ;
 
   public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_string (LOCATION_ARGS) ;
 
-  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_uint (LOCATION_ARGS) ;
+  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_u_33__32_ (LOCATION_ARGS) ;
 
-  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_uint_36__34_ (LOCATION_ARGS) ;
+  public: static class GGS_lexicalTypeEnum class_func_lexicalType_5F_u_36__34_ (LOCATION_ARGS) ;
 
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
@@ -5038,17 +5038,17 @@ class GGS_lexicalTypeEnum final : public AC_GALGAS_root {
 
   public: class GGS_bool getter_isLexicalType_5F_char (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isLexicalType_5F_double (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_isLexicalType_5F_f_36__34_ (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isLexicalType_5F_sint (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_isLexicalType_5F_s_33__32_ (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isLexicalType_5F_sint_36__34_ (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_isLexicalType_5F_s_36__34_ (LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_isLexicalType_5F_string (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isLexicalType_5F_uint (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_isLexicalType_5F_u_33__32_ (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_isLexicalType_5F_uint_36__34_ (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_isLexicalType_5F_u_36__34_ (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts

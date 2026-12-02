@@ -691,11 +691,11 @@ override proc @inputParameterVariable.analyzeInputParameter
   switch inRequiredLexicalType
   case lexicalType_string : expectedType = inAnalysisContext.predefinedTypes.mLStringType
   case lexicalType_char : expectedType = inAnalysisContext.predefinedTypes.mLCharType
-  case lexicalType_uint : expectedType = inAnalysisContext.predefinedTypes.mLUIntType
-  case lexicalType_uint64 : expectedType = inAnalysisContext.predefinedTypes.mLUInt64Type
-  case lexicalType_sint : expectedType = inAnalysisContext.predefinedTypes.mLSIntType
-  case lexicalType_sint64 : expectedType = inAnalysisContext.predefinedTypes.mLSInt64Type
-  case lexicalType_double : expectedType = inAnalysisContext.predefinedTypes.mLDoubleType
+  case lexicalType_u32 : expectedType = inAnalysisContext.predefinedTypes.mLUIntType
+  case lexicalType_u64  : expectedType = inAnalysisContext.predefinedTypes.mLUInt64Type
+  case lexicalType_s32 : expectedType = inAnalysisContext.predefinedTypes.mLSIntType
+  case lexicalType_s64    : expectedType = inAnalysisContext.predefinedTypes.mLSInt64Type
+  case lexicalType_f64 : expectedType = inAnalysisContext.predefinedTypes.mLDoubleType
   case lexicalType_bigint : expectedType = inAnalysisContext.predefinedTypes.mLBigIntType
   end
   if expectedType != type then
@@ -723,11 +723,11 @@ override proc @inputParameterDeclaredVariable.analyzeInputParameter
   switch inRequiredLexicalType
   case lexicalType_string : expectedType = inAnalysisContext.predefinedTypes.mLStringType
   case lexicalType_char : expectedType = inAnalysisContext.predefinedTypes.mLCharType
-  case lexicalType_uint : expectedType = inAnalysisContext.predefinedTypes.mLUIntType
-  case lexicalType_uint64 : expectedType = inAnalysisContext.predefinedTypes.mLUInt64Type
-  case lexicalType_sint : expectedType = inAnalysisContext.predefinedTypes.mLSIntType
-  case lexicalType_sint64 : expectedType = inAnalysisContext.predefinedTypes.mLSInt64Type
-  case lexicalType_double : expectedType = inAnalysisContext.predefinedTypes.mLDoubleType
+  case lexicalType_u32 : expectedType = inAnalysisContext.predefinedTypes.mLUIntType
+  case lexicalType_u64  : expectedType = inAnalysisContext.predefinedTypes.mLUInt64Type
+  case lexicalType_s32 : expectedType = inAnalysisContext.predefinedTypes.mLSIntType
+  case lexicalType_s64 : expectedType = inAnalysisContext.predefinedTypes.mLSInt64Type
+  case lexicalType_f64 : expectedType = inAnalysisContext.predefinedTypes.mLDoubleType
   case lexicalType_bigint : expectedType = inAnalysisContext.predefinedTypes.mLBigIntType
   end
 //--- Type is named, or should be infered ?
@@ -756,23 +756,22 @@ override proc @inputParameterDeclaredVariable.analyzeInputParameter
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @inputParameterDeclaredConstant.analyzeInputParameter
-  (let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  let @lexicalTypeEnum inRequiredLexicalType,
-  let @string inLexicalAttributeName,
-  ?![@terminalCheckAssignement] ioTerminalCheckAssignementList,
-  ?!@localVarManager ioVariableMap ) {
+override proc @inputParameterDeclaredConstant.analyzeInputParameter (let @analysisContext inAnalysisContext,
+                                                                     ?!@unifiedTypeMap ioTypeMap,
+                                                                     let @lexicalTypeEnum inRequiredLexicalType,
+                                                                     let @string inLexicalAttributeName,
+                                                                     ?![@terminalCheckAssignement] ioTerminalCheckAssignementList,
+                                                                     ?!@localVarManager ioVariableMap) {
 //--- Expected type
   let @unifiedTypeMapEntry expectedType
   switch inRequiredLexicalType
   case lexicalType_string : expectedType = inAnalysisContext.predefinedTypes.mLStringType
   case lexicalType_char : expectedType = inAnalysisContext.predefinedTypes.mLCharType
-  case lexicalType_uint : expectedType = inAnalysisContext.predefinedTypes.mLUIntType
-  case lexicalType_uint64 : expectedType = inAnalysisContext.predefinedTypes.mLUInt64Type
-  case lexicalType_sint : expectedType = inAnalysisContext.predefinedTypes.mLSIntType
-  case lexicalType_sint64 : expectedType = inAnalysisContext.predefinedTypes.mLSInt64Type
-  case lexicalType_double : expectedType = inAnalysisContext.predefinedTypes.mLDoubleType
+  case lexicalType_u32  : expectedType = inAnalysisContext.predefinedTypes.mLUIntType
+  case lexicalType_u64  : expectedType = inAnalysisContext.predefinedTypes.mLUInt64Type
+  case lexicalType_s32  : expectedType = inAnalysisContext.predefinedTypes.mLSIntType
+  case lexicalType_s64  : expectedType = inAnalysisContext.predefinedTypes.mLSInt64Type
+  case lexicalType_f64 : expectedType = inAnalysisContext.predefinedTypes.mLDoubleType
   case lexicalType_bigint : expectedType = inAnalysisContext.predefinedTypes.mLBigIntType
   end
 //--- Type is named, or should be infered ?

@@ -1,0 +1,221 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Lexical Unicode Test Functions
+//
+//  Copyright (C) 2017, ..., 2026 Pierre Molinaro.
+//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+//--------------------------------------------------------------------------------------------------
+
+enum @lexicalTypeEnum #equatable {
+  case lexicalType_string
+  case lexicalType_char
+  case lexicalType_u32
+  case lexicalType_u64
+  case lexicalType_s32
+  case lexicalType_s64
+  case lexicalType_f64
+  case lexicalType_bigint
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func lexicalTypeBaseName () -> @string {
+    switch self
+      case lexicalType_string : result = "string"
+      case lexicalType_char   : result = "char"
+      case lexicalType_u32    : result = "u32"
+      case lexicalType_u64    : result = "u64"
+      case lexicalType_s32    : result = "s32"
+      case lexicalType_s64    : result = "s64"
+      case lexicalType_f64    : result = "f64"
+      case lexicalType_bigint : result = "bigint"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func cppTypeName () -> @string {
+    switch self
+      case lexicalType_string : result = "String"
+      case lexicalType_char   : result = "utf32"
+      case lexicalType_u32    : result = "uint32_t"
+      case lexicalType_u64    : result = "uint64_t"
+      case lexicalType_s32    : result = "int32_t"
+      case lexicalType_s64    : result = "int64_t"
+      case lexicalType_f64    : result = "double"
+      case lexicalType_bigint : result = "BigSigned"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func appendMethodName () -> @string {
+    switch self
+      case lexicalType_string : result = "appendStringAsCLiteralStringConstant"
+      case lexicalType_char   : result = "appendChar"
+      case lexicalType_u32    : result = "appendUnsigned"
+      case lexicalType_u64    : result = "appendUnsigned"
+      case lexicalType_s32    : result = "appendSigned"
+      case lexicalType_s64    : result = "appendSigned"
+      case lexicalType_f64    : result = "appendDouble"
+      case lexicalType_bigint : result = "appendStringAsCLiteralStringConstant"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func appendArgumentOfMethod () -> @string {
+    switch self
+      case lexicalType_string : result = ""
+      case lexicalType_char   : result = ""
+      case lexicalType_u32    : result = ""
+      case lexicalType_u64    : result = ""
+      case lexicalType_s32    : result = ""
+      case lexicalType_s64    : result = ""
+      case lexicalType_f64    : result = ""
+      case lexicalType_bigint : result = ".decimalString ()"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func initialization () -> @string {
+    switch self
+      case lexicalType_string : result = ".removeAllKeepingCapacity ()"
+      case lexicalType_char   : result = " = utf32 (0)"
+      case lexicalType_u32    : result = " = 0"
+      case lexicalType_u64    : result = " = 0"
+      case lexicalType_s32    : result = " = 0"
+      case lexicalType_s64    : result = " = 0"
+      case lexicalType_f64    : result = " = 0.0"
+      case lexicalType_bigint : result = " = BigSigned ()"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func cocoaTypeName () -> @string {
+    switch self
+      case lexicalType_string : result = "NSMutableString *"
+      case lexicalType_char   : result = "UInt32"
+      case lexicalType_u32    : result = "UInt32"
+      case lexicalType_u64    : result = "UInt64"
+      case lexicalType_s32    : result = "SInt32"
+      case lexicalType_s64    : result = "SInt64"
+      case lexicalType_f64    : result = "double"
+      case lexicalType_bigint : result = "NSMutableString *"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func swiftTypeName () -> @string {
+    switch self
+      case lexicalType_string : result = "String"
+      case lexicalType_char   : result = "UInt32"
+      case lexicalType_u32    : result = "UInt32"
+      case lexicalType_u64    : result = "UInt64"
+      case lexicalType_s32    : result = "Int32"
+      case lexicalType_s64    : result = "Int64"
+      case lexicalType_f64    : result = "Double"
+      case lexicalType_bigint : result = "String"
+    end
+  }
+
+//--------------------------------------------------------------------------------------------------
+
+func needsReferenceInInputOutputInCocoa () -> @bool {
+  switch self
+    case lexicalType_string : result = false
+    case lexicalType_char   : result = true
+    case lexicalType_u32    : result = true
+    case lexicalType_u64    : result = true
+    case lexicalType_s32    : result = true
+    case lexicalType_s64    : result = true
+    case lexicalType_f64    : result = true
+    case lexicalType_bigint : result = false
+  end
+}
+
+//--------------------------------------------------------------------------------------------------
+
+  func cocoaInitializationCode () -> @string {
+    switch self
+      case lexicalType_string : result = "[[NSMutableString alloc] init]"
+      case lexicalType_char   : result = "0"
+      case lexicalType_u32    : result = "0"
+      case lexicalType_u64    : result = "0"
+      case lexicalType_s32    : result = "0"
+      case lexicalType_s64    : result = "0"
+      case lexicalType_f64    : result = "0.0"
+      case lexicalType_bigint : result = "[[NSMutableString alloc] init]"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func swiftInitializationCode () -> @string {
+    switch self
+      case lexicalType_string : result = "\"\""
+      case lexicalType_char   : result = "0"
+      case lexicalType_u32    : result = "0"
+      case lexicalType_u64    : result = "0"
+      case lexicalType_s32    : result = "0"
+      case lexicalType_s64    : result = "0"
+      case lexicalType_f64    : result = "0.0"
+      case lexicalType_bigint : result = "\"\""
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func cocoaResetPrefix () -> @string {
+    switch self
+      case lexicalType_string : result = "["
+      case lexicalType_char   : result = ""
+      case lexicalType_u32    : result = ""
+      case lexicalType_u64    : result = ""
+      case lexicalType_s32    : result = ""
+      case lexicalType_s64    : result = ""
+      case lexicalType_f64    : result = ""
+      case lexicalType_bigint : result = "["
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func cocoaReset () -> @string {
+    switch self
+      case lexicalType_string : result = " setString:@\"\"]"
+      case lexicalType_char   : result = " = 0"
+      case lexicalType_u32    : result = " = 0"
+      case lexicalType_u64    : result = " = 0"
+      case lexicalType_s32    : result = " = 0"
+      case lexicalType_s64    : result = " = 0"
+      case lexicalType_f64    : result = " = 0.0"
+      case lexicalType_bigint : result = " setString:@\"\"]"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
