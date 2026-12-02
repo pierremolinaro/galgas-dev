@@ -11,7 +11,7 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var mProjectURL : URL
-  private(set) var mChildren : [SourceFileNode]
+  var mChildren : [SourceFileNode]
   var mSelectedFileNodeID : SourceFileNodeID? = nil
   private var mStream : FSEventStreamRef? = nil
 
@@ -208,8 +208,8 @@ import SwiftUI
       self.mSelectedFileNodeID = self.mSelectedFileNodeID
       self.mScheduledSaveDictionary [inID] = inString
       let keySet = Set (self.mScheduledSaveDictionary.keys)
-      for child in self.mChildren {
-        child.propagateFileEditionState (keySet)
+      for i in 0 ..< self.mChildren.count {
+        self.mChildren [i].propagateFileEditionState (keySet)
       }
     }else{
       self.mScheduledSaveDictionary [inID] = inString
@@ -226,8 +226,8 @@ import SwiftUI
     }
     self.mScheduledSaveDictionary [inID] = nil
     let keySet = Set (self.mScheduledSaveDictionary.keys)
-    for child in self.mChildren {
-      child.propagateFileEditionState (keySet)
+    for i in 0 ..< self.mChildren.count {
+      self.mChildren [i].propagateFileEditionState (keySet)
     }
   }
 
@@ -251,8 +251,8 @@ import SwiftUI
       }
     }
     self.mScheduledSaveDictionary.removeAll ()
-    for child in self.mChildren {
-      child.propagateFileEditionState (Set ())
+    for i in 0 ..< self.mChildren.count {
+      self.mChildren [i].propagateFileEditionState (Set ())
     }
   }
 

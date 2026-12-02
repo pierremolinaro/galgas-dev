@@ -7,13 +7,13 @@ import AppKit
 
 //--------------------------------------------------------------------------------------------------
 
-@Observable final class SourceFileNode : Identifiable {
+struct SourceFileNode : Identifiable {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   let id : SourceFileNodeID
   private(set) var mURL : URL
-  private(set) var mChildren : [SourceFileNode] = []
+  var mChildren : [SourceFileNode] = []
   private(set) var mIsEdited : Bool = false
   private(set) weak var mRootNode : RootDirectoryNode?
 
@@ -32,22 +32,7 @@ import AppKit
     self.mRootNode = inRootNode
     self.id = SourceFileNodeID (url: inURL)
     self.mIsExpanded = inRootNode?.isExpanded (forDirectoryID: self.id) ?? false
-    if self.isDirectory {
-      self.loadChildren ()
-    }
-    noteObjectAllocation (self)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  deinit {
-    noteObjectDeallocation (self)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  fileprivate func loadChildren () {
-    if let contents = try? FileManager.default.contentsOfDirectory (
+    if self.isDirectory, let contents = try? FileManager.default.contentsOfDirectory (
         at: self.mURL,
         includingPropertiesForKeys: nil,
         options: [.skipsHiddenFiles]
@@ -59,7 +44,31 @@ import AppKit
     }else{
       self.mChildren = []
     }
+//    noteObjectAllocation (self)
   }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+//  deinit {
+//    noteObjectDeallocation (self)
+//  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+//  fileprivate func loadChildren () {
+//    if let contents = try? FileManager.default.contentsOfDirectory (
+//        at: self.mURL,
+//        includingPropertiesForKeys: nil,
+//        options: [.skipsHiddenFiles]
+//      ) {
+//      let sortedContents = contents.sorted {
+//        $0.lastPathComponent.localizedCompare ($1.lastPathComponent) == .orderedAscending
+//      }
+//      self.mChildren = sortedContents.map { SourceFileNode (url: $0, rootNode: self.mRootNode) }
+//    }else{
+//      self.mChildren = []
+//    }
+//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -97,14 +106,18 @@ import AppKit
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func propagateFileEditionState (_ inEditedFileIDSet : Set <SourceFileNodeID>) {
+  mutating func propagateFileEditionState (_ inEditedFileIDSet : Set <SourceFileNodeID>) {
      let edited = inEditedFileIDSet.contains (self.id)
-     if self.mIsEdited != edited {
-       DispatchQueue.main.async { self.mIsEdited = edited }
+     self.mIsEdited = edited
+//     if self.mIsEdited != edited {
+//       DispatchQueue.main.async { self.mIsEdited = edited }
+//     }
+     for i in 0 ..< self.mChildren.count {
+       self.mChildren [i].propagateFileEditionState (inEditedFileIDSet)
      }
-     for child in self.mChildren {
-       child.propagateFileEditionState (inEditedFileIDSet)
-    }
+//     for child in self.mChildren {
+//       child.propagateFileEditionState (inEditedFileIDSet)
+//    }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

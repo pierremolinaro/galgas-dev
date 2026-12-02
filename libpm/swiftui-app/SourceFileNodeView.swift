@@ -11,7 +11,7 @@ struct SourceFileNodeView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  @State var mNode : SourceFileNode
+  @Binding var mNode : SourceFileNode
   @State private var mTemporaryNameForRenaming = ""
 
   @State private var mShowFileOperationError = false
@@ -22,9 +22,9 @@ struct SourceFileNodeView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  init (node inNode : SourceFileNode,
+  init (node inNode : Binding <SourceFileNode>,
         selection inSelectionBinding : Binding <SourceFileNodeID?>) {
-    self.mNode = inNode
+    self._mNode = inNode
     self._mSelectionBinding = inSelectionBinding
   }
 
@@ -33,7 +33,7 @@ struct SourceFileNodeView : View {
   var body : some View {
     if self.mNode.isDirectory {
       DisclosureGroup (isExpanded: self.$mNode.mIsExpanded) {
-        ForEach (self.mNode.mChildren, id: \.self.id) { child in
+        ForEach (self.$mNode.mChildren, id: \.id) { child in
           SourceFileNodeView (node: child, selection: self.$mSelectionBinding)
           .padding (.leading, 4)
         }

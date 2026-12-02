@@ -101,7 +101,7 @@ struct ProjectDocumentView : View {
            if let fileNodeID = self.mRootDirectoryNode.mSelectedFileNodeID {
              Text (self.mRootDirectoryNode.fileLastPathComponent (forNodeID: fileNodeID)).font (Font (NSFont.titleBarFont(ofSize: 0)))
              if self.mRootDirectoryNode.isFileEdited (forNodeID: fileNodeID) {
-               Text ("— Edited").font (Font (NSFont.titleBarFont(ofSize: 0)))
+               Text (" — Edited").font (Font (NSFont.titleBarFont(ofSize: 0)))
             }
           }
         }
@@ -150,7 +150,7 @@ struct ProjectDocumentView : View {
           }
           ScrollViewReader { (proxy : ScrollViewProxy) in
             List (selection: self.$mRootDirectoryNode.mSelectedFileNodeID) {
-              ForEach (self.mRootDirectoryNode.mChildren, id: \.self.id) { child in
+              ForEach (self.$mRootDirectoryNode.mChildren, id: \.id) { child in
                 SourceFileNodeView (node: child, selection: self.$mRootDirectoryNode.mSelectedFileNodeID)
               }
             }
@@ -185,7 +185,7 @@ struct ProjectDocumentView : View {
         self.searchViewForSidebar ()
       }
     }
-    .toolbar (removing: .sidebarToggle)
+//    .toolbar (removing: .sidebarToggle)
     .toolbar { self.sidebarViewToolbar () }
   }
 

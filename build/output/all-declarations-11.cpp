@@ -198356,7 +198356,7 @@ const char * gWrapperFileContent_44_libpmFileWrapper =
   "           if let fileNodeID = self.mRootDirectoryNode.mSelectedFileNodeID {\n"
   "             Text (self.mRootDirectoryNode.fileLastPathComponent (forNodeID: fileNodeID)).font (Font (NSFont.titleBarFont(ofSize: 0)))\n"
   "             if self.mRootDirectoryNode.isFileEdited (forNodeID: fileNodeID) {\n"
-  "               Text (\"— Edited\").font (Font (NSFont.titleBarFont(ofSize: 0)))\n"
+  "               Text (\" — Edited\").font (Font (NSFont.titleBarFont(ofSize: 0)))\n"
   "            }\n"
   "          }\n"
   "        }\n"
@@ -198405,7 +198405,7 @@ const char * gWrapperFileContent_44_libpmFileWrapper =
   "          }\n"
   "          ScrollViewReader { (proxy : ScrollViewProxy) in\n"
   "            List (selection: self.$mRootDirectoryNode.mSelectedFileNodeID) {\n"
-  "              ForEach (self.mRootDirectoryNode.mChildren, id: \\.self.id) { child in\n"
+  "              ForEach (self.$mRootDirectoryNode.mChildren, id: \\.id) { child in\n"
   "                SourceFileNodeView (node: child, selection: self.$mRootDirectoryNode.mSelectedFileNodeID)\n"
   "              }\n"
   "            }\n"
@@ -198440,7 +198440,7 @@ const char * gWrapperFileContent_44_libpmFileWrapper =
   "        self.searchViewForSidebar ()\n"
   "      }\n"
   "    }\n"
-  "    .toolbar (removing: .sidebarToggle)\n"
+  "//    .toolbar (removing: .sidebarToggle)\n"
   "    .toolbar { self.sidebarViewToolbar () }\n"
   "  }\n"
   "\n"
@@ -198525,7 +198525,7 @@ const RegularFileWrapper gWrapperFile_44_libpmFileWrapper (
   "ProjectDocumentView.swift",
   "swift",
   true, // Text file
- 10574, // Text length
+ 10573, // Text length
   gWrapperFileContent_44_libpmFileWrapper
 ) ;
 
@@ -198648,7 +198648,7 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  var mProjectURL : URL\n"
-  "  private(set) var mChildren : [SourceFileNode]\n"
+  "  var mChildren : [SourceFileNode]\n"
   "  var mSelectedFileNodeID : SourceFileNodeID\? = nil\n"
   "  private var mStream : FSEventStreamRef\? = nil\n"
   "\n"
@@ -198845,8 +198845,8 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "      self.mSelectedFileNodeID = self.mSelectedFileNodeID\n"
   "      self.mScheduledSaveDictionary [inID] = inString\n"
   "      let keySet = Set (self.mScheduledSaveDictionary.keys)\n"
-  "      for child in self.mChildren {\n"
-  "        child.propagateFileEditionState (keySet)\n"
+  "      for i in 0 ..< self.mChildren.count {\n"
+  "        self.mChildren [i].propagateFileEditionState (keySet)\n"
   "      }\n"
   "    }else{\n"
   "      self.mScheduledSaveDictionary [inID] = inString\n"
@@ -198863,8 +198863,8 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "    }\n"
   "    self.mScheduledSaveDictionary [inID] = nil\n"
   "    let keySet = Set (self.mScheduledSaveDictionary.keys)\n"
-  "    for child in self.mChildren {\n"
-  "      child.propagateFileEditionState (keySet)\n"
+  "    for i in 0 ..< self.mChildren.count {\n"
+  "      self.mChildren [i].propagateFileEditionState (keySet)\n"
   "    }\n"
   "  }\n"
   "\n"
@@ -198888,8 +198888,8 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "      }\n"
   "    }\n"
   "    self.mScheduledSaveDictionary.removeAll ()\n"
-  "    for child in self.mChildren {\n"
-  "      child.propagateFileEditionState (Set ())\n"
+  "    for i in 0 ..< self.mChildren.count {\n"
+  "      self.mChildren [i].propagateFileEditionState (Set ())\n"
   "    }\n"
   "  }\n"
   "\n"
@@ -198918,7 +198918,7 @@ const RegularFileWrapper gWrapperFile_55_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
- 10371, // Text length
+ 10421, // Text length
   gWrapperFileContent_55_libpmFileWrapper
 ) ;
 
@@ -200377,13 +200377,13 @@ const char * gWrapperFileContent_30_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "@Observable final class SourceFileNode : Identifiable {\n"
+  "struct SourceFileNode : Identifiable {\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  let id : SourceFileNodeID\n"
   "  private(set) var mURL : URL\n"
-  "  private(set) var mChildren : [SourceFileNode] = []\n"
+  "  var mChildren : [SourceFileNode] = []\n"
   "  private(set) var mIsEdited : Bool = false\n"
   "  private(set) weak var mRootNode : RootDirectoryNode\?\n"
   "\n"
@@ -200402,22 +200402,7 @@ const char * gWrapperFileContent_30_libpmFileWrapper =
   "    self.mRootNode = inRootNode\n"
   "    self.id = SourceFileNodeID (url: inURL)\n"
   "    self.mIsExpanded = inRootNode\?.isExpanded (forDirectoryID: self.id) \?\? false\n"
-  "    if self.isDirectory {\n"
-  "      self.loadChildren ()\n"
-  "    }\n"
-  "    noteObjectAllocation (self)\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
-  "  deinit {\n"
-  "    noteObjectDeallocation (self)\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
-  "  fileprivate func loadChildren () {\n"
-  "    if let contents = try\? FileManager.default.contentsOfDirectory (\n"
+  "    if self.isDirectory, let contents = try\? FileManager.default.contentsOfDirectory (\n"
   "        at: self.mURL,\n"
   "        includingPropertiesForKeys: nil,\n"
   "        options: [.skipsHiddenFiles]\n"
@@ -200429,7 +200414,31 @@ const char * gWrapperFileContent_30_libpmFileWrapper =
   "    }else{\n"
   "      self.mChildren = []\n"
   "    }\n"
+  "//    noteObjectAllocation (self)\n"
   "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "//  deinit {\n"
+  "//    noteObjectDeallocation (self)\n"
+  "//  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "//  fileprivate func loadChildren () {\n"
+  "//    if let contents = try\? FileManager.default.contentsOfDirectory (\n"
+  "//        at: self.mURL,\n"
+  "//        includingPropertiesForKeys: nil,\n"
+  "//        options: [.skipsHiddenFiles]\n"
+  "//      ) {\n"
+  "//      let sortedContents = contents.sorted {\n"
+  "//        $0.lastPathComponent.localizedCompare ($1.lastPathComponent) == .orderedAscending\n"
+  "//      }\n"
+  "//      self.mChildren = sortedContents.map { SourceFileNode (url: $0, rootNode: self.mRootNode) }\n"
+  "//    }else{\n"
+  "//      self.mChildren = []\n"
+  "//    }\n"
+  "//  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
@@ -200467,14 +200476,18 @@ const char * gWrapperFileContent_30_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  func propagateFileEditionState (_ inEditedFileIDSet : Set <SourceFileNodeID>) {\n"
+  "  mutating func propagateFileEditionState (_ inEditedFileIDSet : Set <SourceFileNodeID>) {\n"
   "     let edited = inEditedFileIDSet.contains (self.id)\n"
-  "     if self.mIsEdited != edited {\n"
-  "       DispatchQueue.main.async { self.mIsEdited = edited }\n"
+  "     self.mIsEdited = edited\n"
+  "//     if self.mIsEdited != edited {\n"
+  "//       DispatchQueue.main.async { self.mIsEdited = edited }\n"
+  "//     }\n"
+  "     for i in 0 ..< self.mChildren.count {\n"
+  "       self.mChildren [i].propagateFileEditionState (inEditedFileIDSet)\n"
   "     }\n"
-  "     for child in self.mChildren {\n"
-  "       child.propagateFileEditionState (inEditedFileIDSet)\n"
-  "    }\n"
+  "//     for child in self.mChildren {\n"
+  "//       child.propagateFileEditionState (inEditedFileIDSet)\n"
+  "//    }\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -200488,7 +200501,7 @@ const RegularFileWrapper gWrapperFile_30_libpmFileWrapper (
   "SourceFileNode.swift",
   "swift",
   true, // Text file
- 3830, // Text length
+ 4430, // Text length
   gWrapperFileContent_30_libpmFileWrapper
 ) ;
 
@@ -200559,7 +200572,7 @@ const char * gWrapperFileContent_56_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  @State var mNode : SourceFileNode\n"
+  "  @Binding var mNode : SourceFileNode\n"
   "  @State private var mTemporaryNameForRenaming = \"\"\n"
   "\n"
   "  @State private var mShowFileOperationError = false\n"
@@ -200570,9 +200583,9 @@ const char * gWrapperFileContent_56_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  init (node inNode : SourceFileNode,\n"
+  "  init (node inNode : Binding <SourceFileNode>,\n"
   "        selection inSelectionBinding : Binding <SourceFileNodeID\?>) {\n"
-  "    self.mNode = inNode\n"
+  "    self._mNode = inNode\n"
   "    self._mSelectionBinding = inSelectionBinding\n"
   "  }\n"
   "\n"
@@ -200581,7 +200594,7 @@ const char * gWrapperFileContent_56_libpmFileWrapper =
   "  var body : some View {\n"
   "    if self.mNode.isDirectory {\n"
   "      DisclosureGroup (isExpanded: self.$mNode.mIsExpanded) {\n"
-  "        ForEach (self.mNode.mChildren, id: \\.self.id) { child in\n"
+  "        ForEach (self.$mNode.mChildren, id: \\.id) { child in\n"
   "          SourceFileNodeView (node: child, selection: self.$mSelectionBinding)\n"
   "          .padding (.leading, 4)\n"
   "        }\n"
@@ -200891,7 +200904,7 @@ const RegularFileWrapper gWrapperFile_56_libpmFileWrapper (
   "SourceFileNodeView.swift",
   "swift",
   true, // Text file
- 12951, // Text length
+ 12960, // Text length
   gWrapperFileContent_56_libpmFileWrapper
 ) ;
 
