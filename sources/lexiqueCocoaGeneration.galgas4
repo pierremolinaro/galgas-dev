@@ -22,73 +22,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//   L E X I C A L    E X P R E S S I O N    C O D E    G E N E R A T I O N (SWIFT)
-//--------------------------------------------------------------------------------------------------
-
-extension @lexicalExpressionAST {
-  abstract func generateSwiftCocoaConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalOrExpressionAST.generateSwiftCocoaConditionCode
-  (?let @lexiqueAnalysisContext inLexiqueAnalysisContext
-  ) -> @string {
-  result = self.mLeftOperand.generateSwiftCocoaConditionCode (inLexiqueAnalysisContext)
-  result += " || "
-  result += self.mRightOperand.generateSwiftCocoaConditionCode (inLexiqueAnalysisContext)
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalCharacterIntervalMatchAST.generateSwiftCocoaConditionCode
-  (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = ""
-  result = "self.testForInputFromChar ("
-  result += self.mLowerBound.char.u32.string
-  result += ", toChar:"
-  result += self.mUpperBound.char.u32.string
-  result += ")"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalStringMatchAST.generateSwiftCocoaConditionCode
-  (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = "self.testForInputString (" + self.mString.string.utf8Representation
-  result += ", advance: true)"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalStringNotMatchAST.generateSwiftCocoaConditionCode
-  (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = "self.notTestForInputString ("
-  result += self.mString.string.utf8RepresentationEscapingQuestionMark
-  result += ", error: &scanningOk)"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalCharacterMatchAST.generateSwiftCocoaConditionCode
-  (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = "self.testForInputChar ("
-  result += self.mCharacter.char.u32.string
-  result += ")"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalCharacterSetMatchAST.generateSwiftCocoaConditionCode
-            (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext ) -> @string {
-  result = "self.testForChar_" +  self.mCharacterSetName.string + " ()"
-}
-
-//--------------------------------------------------------------------------------------------------
 
 extension @lexicalRoutineOrFunctionFormalInputArgumentAST {
   abstract func generateSwiftCocoaRoutineOrFunctionArgument () -> @string
@@ -188,7 +121,7 @@ override func @lexicalExplicitRuleAST.generateSwiftCocoaCode
   ?let @lexiqueAnalysisContext inLexiqueAnalysisContext
   ) -> @string {
   result = "if scanningOk && ("
-  result += self.mLexicalRuleExpression.generateSwiftCocoaConditionCode (inLexiqueAnalysisContext)
+  result += self.mLexicalRuleExpression.generateSwiftConditionCode (inLexiqueAnalysisContext)
   result += ") {\n"
   !?result.incIndentation (2)
   for instruction in self.mInstructionList do

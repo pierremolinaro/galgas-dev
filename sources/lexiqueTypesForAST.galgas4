@@ -23,13 +23,6 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-abstract class @lexicalExpressionAST {
-
-  abstract proc checkLexicalExpression (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext)
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @templateDelimitor2AST {
   public let @lstring mStartString
   public let @bool nonAtomicSelection #initArgLabel
@@ -125,45 +118,6 @@ struct @lexicalListDeclarationAST {
   public let @lstring mSyntaxErrorMessage
   public let [@sentLexicalAttributeAST] mSentAttributeList
   public let [@lexicalListEntryAST] mEntryList
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalOrExpressionAST : @lexicalExpressionAST {
-  private let @lexicalExpressionAST mLeftOperand
-  private let @lexicalExpressionAST mRightOperand
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
-  private let @lstring mCharacterSetName
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
-  private let @lchar mCharacter
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
-  private let @lchar mLowerBound
-  private let @lchar mUpperBound
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalStringMatchAST : @lexicalExpressionAST {
-  private let @lstring mString
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
-  private let @lstring mString
-  private let @lstring mErrorMessage
 }
 
 //--------------------------------------------------------------------------------------------------

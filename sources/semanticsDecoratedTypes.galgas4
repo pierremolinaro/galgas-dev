@@ -71,14 +71,6 @@ abstract class @semanticExpressionForGeneration {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-final class @castInExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @semanticExpressionForGeneration mReceiverExpression
-  public let @string mTypeName
-  public let @unifiedTypeMapEntry mCastType
-}
-
-//--------------------------------------------------------------------------------------------------
 //
 //  F O R M A L    P A R A M E T E R    L I S T
 //

@@ -64,12 +64,9 @@ syntax galgas4GrammarComponentSyntax : galgasScanner4 {
     ${$
   //--- Imports
     var [@lstring] syntaxComponents = []
-//    var [@templateDelimitor2AST] templateDelimitorList = []
     var [@templateReplacementAST] templateReplacementList = []
     var unusedNonterminalList = [@lstring] ()
     repeat
-//    while
-//      <grammar_template_delimitor> (!? templateDelimitorList)
     while
       $#unused$
       $<non_terminal>$ (?let @lstring nonterminalSymbolName)

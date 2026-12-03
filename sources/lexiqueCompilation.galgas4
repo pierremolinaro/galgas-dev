@@ -39,53 +39,6 @@ override proc @lexicalErrorByDefaultAST.checkLexicalDefaultAction
 }
 
 //--------------------------------------------------------------------------------------------------
-//                       checkLexicalExpression
-//--------------------------------------------------------------------------------------------------
-
-override proc @lexicalOrExpressionAST.checkLexicalExpression
-  (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext ) {
-  self.mLeftOperand.checkLexicalExpression (!? ioLexiqueAnalysisContext)
-  self.mRightOperand.checkLexicalExpression (!? ioLexiqueAnalysisContext)
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @lexicalCharacterMatchAST.checkLexicalExpression
-  (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext ) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @lexicalCharacterSetMatchAST.checkLexicalExpression
-  (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext
-) {
-  if not ioLexiqueAnalysisContext.mUnicodeTestFunctions.contains (self.mCharacterSetName.string) then
-    error self.mCharacterSetName : "undefined test function" fixit #replaceBy ioLexiqueAnalysisContext.mUnicodeTestFunctions
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @lexicalCharacterIntervalMatchAST.checkLexicalExpression
-  (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext ) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @lexicalStringMatchAST.checkLexicalExpression
-  (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext ) {
-  ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= self.mString.string
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @lexicalStringNotMatchAST.checkLexicalExpression
-  (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext ) {
-  ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= self.mString.string
-  !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mErrorMessage.string)
-}
-
-//--------------------------------------------------------------------------------------------------
 //                       checkLexicalFunctionCallArgument
 //--------------------------------------------------------------------------------------------------
 

@@ -89,7 +89,7 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
     for lexicalWhileBranch in self.mLexicalWhileBranchList
     do
       result += "if scanningOk && ("
-      result += lexicalWhileBranch.mWhileExpression.generateSwiftCocoaConditionCode (inLexiqueAnalysisContext)
+      result += lexicalWhileBranch.mWhileExpression.generateSwiftConditionCode (inLexiqueAnalysisContext)
       result += ") {\n"
       !?result.incIndentation (2)
       for entry in lexicalWhileBranch.mWhileInstructionList do
@@ -127,7 +127,7 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
     for lexicalWhileBranch in self.mLexicalWhileBranchList
     do
       result += "if ("
-      result += lexicalWhileBranch.mWhileExpression.generateConditionCode (!context:inLexiqueAnalysisContext)
+      result += lexicalWhileBranch.mWhileExpression.generateCppConditionCode (!context:inLexiqueAnalysisContext)
       result += ") {\n"
       !?result.incIndentation (2)
       for entry in lexicalWhileBranch.mWhileInstructionList do

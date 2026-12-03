@@ -22,77 +22,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//   L E X I C A L    E X P R E S S I O N    C O D E    G E N E R A T I O N
-//--------------------------------------------------------------------------------------------------
-
-extension @lexicalExpressionAST {
-  abstract func generateConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalOrExpressionAST.generateConditionCode
-  (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext
-  ) -> @string {
-  result = self.mLeftOperand.generateConditionCode (!context:inLexiqueAnalysisContext)
-  result += " || "
-  result += self.mRightOperand.generateConditionCode (!context:inLexiqueAnalysisContext)
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalCharacterIntervalMatchAST.generateConditionCode
-  (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = ""
-  result = "testForInputUTF32CharRange ("
-  result += self.mLowerBound.char.utf32CharConstantRepresentation
-  result += ", "
-  result += self.mUpperBound.char.utf32CharConstantRepresentation
-  result += ")"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalStringMatchAST.generateConditionCode
-  (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext
-  ) -> @string {
-  result = "testForInputUTF32String (kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_" + self.mString.string.identifierRepresentation
-  result += ", true)"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalStringNotMatchAST.generateConditionCode
-  (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext
-  ) -> @string {
-  result = "notTestForInputUTF32String (kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
-  result += self.mString.string.identifierRepresentation
-  result += ", gLexicalMessage_"
-  result += inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
-  result += self.mErrorMessage.string
-  result += " COMMA_LINE_AND_SOURCE_FILE)"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalCharacterMatchAST.generateConditionCode
-  (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = "testForInputUTF32Char ("
-  result += self.mCharacter.char.utf32CharConstantRepresentation
-  result += ")"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalCharacterSetMatchAST.generateConditionCode
-  (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext
-  ) -> @string {
-  result = "testForChar_" + self.mCharacterSetName.string + " ()"
-}
-
-//--------------------------------------------------------------------------------------------------
 //     R O U T I N E    O R    F U N C T I O N    A R G U M E N T
 //--------------------------------------------------------------------------------------------------
 
@@ -211,7 +140,7 @@ override func @lexicalExplicitRuleAST.generateLexicalRuleCode
                                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext
                                               ) -> @string {
   result = "if ("
-  result += self.mLexicalRuleExpression.generateConditionCode (!context:inLexiqueAnalysisContext)
+  result += self.mLexicalRuleExpression.generateCppConditionCode (!context:inLexiqueAnalysisContext)
   result += ") {\n"
   !?result.incIndentation (2)
   for instr in self.mInstructionList do

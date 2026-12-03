@@ -88,7 +88,7 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
     for lexicalSelectBranch in self.mLexicalSelectBranchList
     do
       result += "if scanningOk && ("
-      result += lexicalSelectBranch.mSelectExpression.generateSwiftCocoaConditionCode (inLexiqueAnalysisContext)
+      result += lexicalSelectBranch.mSelectExpression.generateSwiftConditionCode (inLexiqueAnalysisContext)
       result += ") {\n"
       !?result.incIndentation (2)
       for entry in lexicalSelectBranch.mSelectInstructionList do
@@ -133,7 +133,7 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
     for lexicalSelectBranch in self.mLexicalSelectBranchList
     do
       result += "if ("
-      result += lexicalSelectBranch.mSelectExpression.generateConditionCode (!context:inLexiqueAnalysisContext)
+      result += lexicalSelectBranch.mSelectExpression.generateCppConditionCode (!context:inLexiqueAnalysisContext)
       result += ") {\n"
       !?result.incIndentation (2)
       for instr in lexicalSelectBranch.mSelectInstructionList do

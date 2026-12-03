@@ -113,8 +113,9 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  final func testForInputFromChar (_ inFirstUnicodeCharacter : UInt32, toChar inLastUnicodeCharacter : UInt32) -> Bool {
-    let ok =  (inFirstUnicodeCharacter <= self.mCurrentChar) && (self.mCurrentChar <= inLastUnicodeCharacter)
+  final func testForInput (fromChar inFirstUnicodeCharacter : UInt32,
+                           toChar inLastUnicodeCharacter : UInt32) -> Bool {
+    let ok = (inFirstUnicodeCharacter <= self.mCurrentChar) && (self.mCurrentChar <= inLastUnicodeCharacter)
     if ok {
       self.advance ()
     }
@@ -123,7 +124,8 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  final func testForInputString (_ inTestedString : String, advance inFlag : Bool) -> Bool {
+  final func testForInputString (_ inTestedString : String,
+                                 advance inFlag : Bool) -> Bool {
     let testedString = inTestedString as NSString
     let testedStringLength = testedString.length
     var result = false
@@ -145,7 +147,8 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  final func notTestForInputString (_ inTestedString : String, error ioScanningOk : inout Bool) -> Bool {
+  final func notTestForInputString (_ inTestedString : String,
+                                    error ioScanningOk : inout Bool) -> Bool {
     var loop = false
     let testedString = inTestedString as NSString
     if (self.mCurrentLocation + testedString.length) <= self.mSourceString.length {

@@ -1,23 +1,6 @@
 #include "all-declarations-9.h"
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension func '@lexicalExpressionAST generateSwiftCocoaConditionCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string callExtensionGetter_generateSwiftCocoaConditionCode (const cPtr_lexicalExpressionAST * inObject,
-                                                                const GGS_lexiqueAnalysisContext in__5F_inLexiqueAnalysisContext,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) {
-  GGS_string result ;
-  if (nullptr != inObject) {
-    result = inObject->getter_generateSwiftCocoaConditionCode (in__5F_inLexiqueAnalysisContext, inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//
 //Abstract extension func '@lexicalRoutineOrFunctionFormalInputArgumentAST generateSwiftCocoaRoutineOrFunctionArgument'
 //
 //--------------------------------------------------------------------------------------------------
@@ -184,7 +167,6 @@ String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTermina
         "the 'before' keyword",
         "the 'between' keyword",
         "the 'block' keyword",
-        "the 'optionset' keyword",
         "the 'case' keyword",
         "the 'class' keyword",
         "the 'default' keyword",
@@ -223,6 +205,7 @@ String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTermina
         "the 'nil' keyword",
         "the 'not' keyword",
         "the 'on' keyword",
+        "the 'optionset' keyword",
         "the 'or' keyword",
         "the 'override' keyword",
         "the 'package' keyword",
@@ -2154,11 +2137,6 @@ String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenP
       s.appendCString ("block") ;
       s.appendChar (utf32 ('$')) ;
       break ;
-    case kToken_optionset:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("optionset") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
     case kToken_case:
       s.appendChar (utf32 ('$')) ;
       s.appendCString ("case") ;
@@ -2347,6 +2325,11 @@ String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenP
     case kToken_on:
       s.appendChar (utf32 ('$')) ;
       s.appendCString ("on") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_optionset:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("optionset") ;
       s.appendChar (utf32 ('$')) ;
       break ;
     case kToken_or:
@@ -3808,7 +3791,6 @@ GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value
   result.plusPlusAssignOperation (GGS_string ("before") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("between") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("block") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("optionset") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("case") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("class") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("default") COMMA_HERE) ;
@@ -3847,6 +3829,7 @@ GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value
   result.plusPlusAssignOperation (GGS_string ("nil") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("not") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("on") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("optionset") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("or") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("override") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("package") COMMA_HERE) ;
@@ -4173,7 +4156,6 @@ uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTermi
     1 /* galgasScanner4_1_before */,
     1 /* galgasScanner4_1_between */,
     1 /* galgasScanner4_1_block */,
-    1 /* galgasScanner4_1_optionset */,
     1 /* galgasScanner4_1_case */,
     1 /* galgasScanner4_1_class */,
     1 /* galgasScanner4_1_default */,
@@ -4212,6 +4194,7 @@ uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTermi
     1 /* galgasScanner4_1_nil */,
     1 /* galgasScanner4_1_not */,
     1 /* galgasScanner4_1_on */,
+    1 /* galgasScanner4_1_optionset */,
     1 /* galgasScanner4_1_or */,
     1 /* galgasScanner4_1_override */,
     1 /* galgasScanner4_1_package */,
@@ -6619,7 +6602,6 @@ static const bool galgasTemplateScanner_kEndOfScriptInTemplateArray [172] = {
   false /* before */,
   false /* between */,
   false /* block */,
-  false /* optionset */,
   false /* case */,
   false /* class */,
   false /* default */,
@@ -6658,6 +6640,7 @@ static const bool galgasTemplateScanner_kEndOfScriptInTemplateArray [172] = {
   false /* nil */,
   false /* not */,
   false /* on */,
+  false /* optionset */,
   false /* or */,
   false /* override */,
   false /* package */,
@@ -6854,7 +6837,6 @@ GGS__5B_string_5D_ Lexique_galgasTemplateScanner::symbols (LOCATION_ARGS) {
   result.plusPlusAssignOperation (GGS_string ("before") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("between") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("block") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("optionset") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("case") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("class") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("default") COMMA_HERE) ;
@@ -6893,6 +6875,7 @@ GGS__5B_string_5D_ Lexique_galgasTemplateScanner::symbols (LOCATION_ARGS) {
   result.plusPlusAssignOperation (GGS_string ("nil") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("not") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("on") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("optionset") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("or") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("override") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("package") COMMA_HERE) ;

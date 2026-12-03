@@ -10,17 +10,6 @@
 
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension func '@lexicalExpressionAST generateSwiftCocoaConditionCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string callExtensionGetter_generateSwiftCocoaConditionCode (const class cPtr_lexicalExpressionAST * inObject,
-                                                                      const class GGS_lexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
 //Abstract extension func '@lexicalRoutineOrFunctionFormalInputArgumentAST generateSwiftCocoaRoutineOrFunctionArgument'
 //
 //--------------------------------------------------------------------------------------------------
@@ -120,45 +109,45 @@ class Lexique_galgasScanner_34_ : public Lexique {
   public: static const int32_t kToken_before = 25 ;
   public: static const int32_t kToken_between = 26 ;
   public: static const int32_t kToken_block = 27 ;
-  public: static const int32_t kToken_optionset = 28 ;
-  public: static const int32_t kToken_case = 29 ;
-  public: static const int32_t kToken_class = 30 ;
-  public: static const int32_t kToken_default = 31 ;
-  public: static const int32_t kToken_do = 32 ;
-  public: static const int32_t kToken_drop = 33 ;
-  public: static const int32_t kToken_else = 34 ;
-  public: static const int32_t kToken_elsif = 35 ;
-  public: static const int32_t kToken_end = 36 ;
-  public: static const int32_t kToken_enum = 37 ;
-  public: static const int32_t kToken_error = 38 ;
-  public: static const int32_t kToken_extension = 39 ;
-  public: static const int32_t kToken_extern = 40 ;
-  public: static const int32_t kToken_false = 41 ;
-  public: static const int32_t kToken_fileprivate = 42 ;
-  public: static const int32_t kToken_filewrapper = 43 ;
-  public: static const int32_t kToken_final = 44 ;
-  public: static const int32_t kToken_for = 45 ;
-  public: static const int32_t kToken_fixit = 46 ;
-  public: static const int32_t kToken_func = 47 ;
-  public: static const int32_t kToken_grammar = 48 ;
-  public: static const int32_t kToken_graph = 49 ;
-  public: static const int32_t kToken_guard = 50 ;
-  public: static const int32_t kToken_gui = 51 ;
-  public: static const int32_t kToken_if = 52 ;
-  public: static const int32_t kToken_in = 53 ;
-  public: static const int32_t kToken_indexing = 54 ;
-  public: static const int32_t kToken_init = 55 ;
-  public: static const int32_t kToken_is = 56 ;
-  public: static const int32_t kToken_label = 57 ;
-  public: static const int32_t kToken_let = 58 ;
-  public: static const int32_t kToken_lexique = 59 ;
-  public: static const int32_t kToken_list = 60 ;
-  public: static const int32_t kToken_loop = 61 ;
-  public: static const int32_t kToken_map = 62 ;
-  public: static const int32_t kToken_mutating = 63 ;
-  public: static const int32_t kToken_nil = 64 ;
-  public: static const int32_t kToken_not = 65 ;
-  public: static const int32_t kToken_on = 66 ;
+  public: static const int32_t kToken_case = 28 ;
+  public: static const int32_t kToken_class = 29 ;
+  public: static const int32_t kToken_default = 30 ;
+  public: static const int32_t kToken_do = 31 ;
+  public: static const int32_t kToken_drop = 32 ;
+  public: static const int32_t kToken_else = 33 ;
+  public: static const int32_t kToken_elsif = 34 ;
+  public: static const int32_t kToken_end = 35 ;
+  public: static const int32_t kToken_enum = 36 ;
+  public: static const int32_t kToken_error = 37 ;
+  public: static const int32_t kToken_extension = 38 ;
+  public: static const int32_t kToken_extern = 39 ;
+  public: static const int32_t kToken_false = 40 ;
+  public: static const int32_t kToken_fileprivate = 41 ;
+  public: static const int32_t kToken_filewrapper = 42 ;
+  public: static const int32_t kToken_final = 43 ;
+  public: static const int32_t kToken_for = 44 ;
+  public: static const int32_t kToken_fixit = 45 ;
+  public: static const int32_t kToken_func = 46 ;
+  public: static const int32_t kToken_grammar = 47 ;
+  public: static const int32_t kToken_graph = 48 ;
+  public: static const int32_t kToken_guard = 49 ;
+  public: static const int32_t kToken_gui = 50 ;
+  public: static const int32_t kToken_if = 51 ;
+  public: static const int32_t kToken_in = 52 ;
+  public: static const int32_t kToken_indexing = 53 ;
+  public: static const int32_t kToken_init = 54 ;
+  public: static const int32_t kToken_is = 55 ;
+  public: static const int32_t kToken_label = 56 ;
+  public: static const int32_t kToken_let = 57 ;
+  public: static const int32_t kToken_lexique = 58 ;
+  public: static const int32_t kToken_list = 59 ;
+  public: static const int32_t kToken_loop = 60 ;
+  public: static const int32_t kToken_map = 61 ;
+  public: static const int32_t kToken_mutating = 62 ;
+  public: static const int32_t kToken_nil = 63 ;
+  public: static const int32_t kToken_not = 64 ;
+  public: static const int32_t kToken_on = 65 ;
+  public: static const int32_t kToken_optionset = 66 ;
   public: static const int32_t kToken_or = 67 ;
   public: static const int32_t kToken_override = 68 ;
   public: static const int32_t kToken_package = 69 ;

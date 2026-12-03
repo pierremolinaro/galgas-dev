@@ -7,7 +7,7 @@ import Combine
 
 //--------------------------------------------------------------------------------------------------
 
-extension KeyEquivalent {
+private extension KeyEquivalent {
   static let shiftTabKey = KeyEquivalent ("\u{19}")
 }
 
@@ -232,7 +232,7 @@ struct TextSyntaxColoringView : View {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func hTabKeyAction (selectedRangeBinding inSelectedRangeBinding : Binding <NSRange>) -> KeyPress.Result {
-    DispatchQueue.main.async {
+    Task { @MainActor in
       self.mSharedTextModel.performHTabKeyAction (selectedRange: self.$mSharedTextModel.mTopViewSelection)
     }
     return .handled
@@ -241,7 +241,7 @@ struct TextSyntaxColoringView : View {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func shiftHTabKeyAction (selectedRangeBinding inSelectedRangeBinding : Binding <NSRange>) -> KeyPress.Result {
-    DispatchQueue.main.async {
+    Task { @MainActor in
       self.mSharedTextModel.performShiftHTabKeyAction (selectedRange: self.$mSharedTextModel.mTopViewSelection)
     }
     return .handled
@@ -273,7 +273,7 @@ struct TextSyntaxColoringView : View {
         Spacer ()
         Button ("Ok") {
           self.mIsPresentingGotoLineSheetForTopView = false
-          let range = self.mSharedTextModel.mDocumentString.lineRange (forLineNumber: self.mCurrentLine)
+          let range = self.mSharedTextModel.documentString.lineRange (forLineNumber: self.mCurrentLine)
           self.mSharedTextModel.mTopViewSelection = NSRange (location: range.location, length: 0)
         }
         .keyboardShortcut (.defaultAction)
@@ -281,7 +281,7 @@ struct TextSyntaxColoringView : View {
       }
     }.padding (12).frame (width: 250)
     .onAppear {
-      let lc = self.mSharedTextModel.mDocumentString.lineAndColumn (forLocation: self.mSharedTextModel.mTopViewSelection.location)
+      let lc = self.mSharedTextModel.documentString.lineAndColumn (forLocation: self.mSharedTextModel.mTopViewSelection.location)
       self.mCurrentLine = lc.line
     }
   }
@@ -311,7 +311,7 @@ struct TextSyntaxColoringView : View {
         Spacer ()
         Button ("Ok") {
           self.mIsPresentingGotoLineSheetForBottomView = false
-          let range = self.mSharedTextModel.mDocumentString.lineRange (forLineNumber: self.mCurrentLine)
+          let range = self.mSharedTextModel.documentString.lineRange (forLineNumber: self.mCurrentLine)
           self.mSharedTextModel.mBottomViewSelection = NSRange (location: range.location, length: 0)
         }
         .keyboardShortcut (.defaultAction)
@@ -319,7 +319,7 @@ struct TextSyntaxColoringView : View {
       }
     }.padding (12).frame (width: 250)
     .onAppear {
-      let lc = self.mSharedTextModel.mDocumentString.lineAndColumn (forLocation: self.mSharedTextModel.mBottomViewSelection.location)
+      let lc = self.mSharedTextModel.documentString.lineAndColumn (forLocation: self.mSharedTextModel.mBottomViewSelection.location)
       self.mCurrentLine = lc.line
     }
   }

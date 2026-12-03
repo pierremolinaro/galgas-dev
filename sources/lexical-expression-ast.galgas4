@@ -1,0 +1,244 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  'lexique' component
+//
+//  Copyright (C) 2007, ..., 2026 Pierre Molinaro.
+//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+//--------------------------------------------------------------------------------------------------
+//   @lexicalExpressionAST
+//--------------------------------------------------------------------------------------------------
+
+abstract class @lexicalExpressionAST {
+
+  abstract proc checkLexicalExpression (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext)
+
+  abstract func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
+
+  abstract func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalOrExpressionAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalOrExpressionAST : @lexicalExpressionAST {
+  private let @lexicalExpressionAST mLeftOperand
+  private let @lexicalExpressionAST mRightOperand
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalExpression (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+    self.mLeftOperand.checkLexicalExpression (!?ioLexiqueAnalysisContext)
+    self.mRightOperand.checkLexicalExpression (!?ioLexiqueAnalysisContext)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+    result = self.mLeftOperand.generateSwiftConditionCode (inLexiqueAnalysisContext)
+    result += " || "
+    result += self.mRightOperand.generateSwiftConditionCode (inLexiqueAnalysisContext)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+    result = self.mLeftOperand.generateCppConditionCode (!context: inLexiqueAnalysisContext)
+    result += " || "
+    result += self.mRightOperand.generateCppConditionCode (!context: inLexiqueAnalysisContext)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalCharacterSetMatchAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
+  private let @lstring mCharacterSetName
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalExpression (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+    if not ioLexiqueAnalysisContext.mUnicodeTestFunctions.contains (self.mCharacterSetName.string) then
+      error self.mCharacterSetName : "undefined test function" fixit #replaceBy ioLexiqueAnalysisContext.mUnicodeTestFunctions
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext ) -> @string {
+    result = "self.testForChar_" +  self.mCharacterSetName.string + " ()"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = "testForChar_" + self.mCharacterSetName.string + " ()"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalCharacterMatchAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
+  private let @lchar mCharacter
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalExpression (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext ) {
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = "self.testForInputChar ("
+    result += self.mCharacter.char.u32.string
+    result += ")"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = "testForInputUTF32Char ("
+    result += self.mCharacter.char.utf32CharConstantRepresentation
+    result += ")"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalCharacterIntervalMatchAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
+  private let @lchar mLowerBound
+  private let @lchar mUpperBound
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalExpression (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext) {
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = ""
+    result = "self.testForInput (fromChar: "
+    result += self.mLowerBound.char.u32.string
+    result += ", toChar:"
+    result += self.mUpperBound.char.u32.string
+    result += ")"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = ""
+    result = "testForInputUTF32CharRange ("
+    result += self.mLowerBound.char.utf32CharConstantRepresentation
+    result += ", "
+    result += self.mUpperBound.char.utf32CharConstantRepresentation
+    result += ")"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalStringMatchAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalStringMatchAST : @lexicalExpressionAST {
+  private let @lstring mString
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalExpression (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+    ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= self.mString.string
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = "self.testForInputString (" + self.mString.string.utf8Representation
+    result += ", advance: true)"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+    result = "testForInputUTF32String (kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_" + self.mString.string.identifierRepresentation
+    result += ", true)"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalStringNotMatchAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
+  private let @lstring mString
+  private let @lstring mErrorMessage
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalExpression (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+    ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= self.mString.string
+    !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mErrorMessage.string)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+    result = "self.notTestForInputString ("
+    result += self.mString.string.utf8RepresentationEscapingQuestionMark
+    result += ", error: &scanningOk)"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+    result = "notTestForInputUTF32String (kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
+    result += self.mString.string.identifierRepresentation
+    result += ", gLexicalMessage_"
+    result += inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
+    result += self.mErrorMessage.string
+    result += " COMMA_LINE_AND_SOURCE_FILE)"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------

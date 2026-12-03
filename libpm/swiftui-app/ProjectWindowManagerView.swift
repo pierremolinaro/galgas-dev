@@ -29,13 +29,11 @@ struct ProjectWindowManagerView : View {
     ProjectDocumentView (
       document: self.$mDocument,
       projectFileURL: self.mProjectFileURL,
-      issuesBinding: self.mIssues
+      issues: self.mIssues
     )
     .focusedSceneValue (
       \.activeDocument,
-      ActiveDocumentFocusedValue (
-        projectURL: self.mProjectFileURL,
-      )
+      ActiveDocumentFocusedValue (projectURL: self.mProjectFileURL)
     )
     .onAppear { self.resizeOnceAndInstallFrameObservers () }
   }

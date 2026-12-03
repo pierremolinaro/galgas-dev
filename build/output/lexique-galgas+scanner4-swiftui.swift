@@ -131,45 +131,45 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       1, // 25 : galgasScanner4_1_before
       1, // 26 : galgasScanner4_1_between
       1, // 27 : galgasScanner4_1_block
-      1, // 28 : galgasScanner4_1_optionset
-      1, // 29 : galgasScanner4_1_case
-      1, // 30 : galgasScanner4_1_class
-      1, // 31 : galgasScanner4_1_default
-      1, // 32 : galgasScanner4_1_do
-      1, // 33 : galgasScanner4_1_drop
-      1, // 34 : galgasScanner4_1_else
-      1, // 35 : galgasScanner4_1_elsif
-      1, // 36 : galgasScanner4_1_end
-      1, // 37 : galgasScanner4_1_enum
-      1, // 38 : galgasScanner4_1_error
-      1, // 39 : galgasScanner4_1_extension
-      1, // 40 : galgasScanner4_1_extern
-      1, // 41 : galgasScanner4_1_false
-      1, // 42 : galgasScanner4_1_fileprivate
-      1, // 43 : galgasScanner4_1_filewrapper
-      1, // 44 : galgasScanner4_1_final
-      1, // 45 : galgasScanner4_1_for
-      1, // 46 : galgasScanner4_1_fixit
-      1, // 47 : galgasScanner4_1_func
-      1, // 48 : galgasScanner4_1_grammar
-      1, // 49 : galgasScanner4_1_graph
-      1, // 50 : galgasScanner4_1_guard
-      1, // 51 : galgasScanner4_1_gui
-      1, // 52 : galgasScanner4_1_if
-      1, // 53 : galgasScanner4_1_in
-      1, // 54 : galgasScanner4_1_indexing
-      1, // 55 : galgasScanner4_1_init
-      1, // 56 : galgasScanner4_1_is
-      1, // 57 : galgasScanner4_1_label
-      1, // 58 : galgasScanner4_1_let
-      1, // 59 : galgasScanner4_1_lexique
-      1, // 60 : galgasScanner4_1_list
-      1, // 61 : galgasScanner4_1_loop
-      1, // 62 : galgasScanner4_1_map
-      1, // 63 : galgasScanner4_1_mutating
-      1, // 64 : galgasScanner4_1_nil
-      1, // 65 : galgasScanner4_1_not
-      1, // 66 : galgasScanner4_1_on
+      1, // 28 : galgasScanner4_1_case
+      1, // 29 : galgasScanner4_1_class
+      1, // 30 : galgasScanner4_1_default
+      1, // 31 : galgasScanner4_1_do
+      1, // 32 : galgasScanner4_1_drop
+      1, // 33 : galgasScanner4_1_else
+      1, // 34 : galgasScanner4_1_elsif
+      1, // 35 : galgasScanner4_1_end
+      1, // 36 : galgasScanner4_1_enum
+      1, // 37 : galgasScanner4_1_error
+      1, // 38 : galgasScanner4_1_extension
+      1, // 39 : galgasScanner4_1_extern
+      1, // 40 : galgasScanner4_1_false
+      1, // 41 : galgasScanner4_1_fileprivate
+      1, // 42 : galgasScanner4_1_filewrapper
+      1, // 43 : galgasScanner4_1_final
+      1, // 44 : galgasScanner4_1_for
+      1, // 45 : galgasScanner4_1_fixit
+      1, // 46 : galgasScanner4_1_func
+      1, // 47 : galgasScanner4_1_grammar
+      1, // 48 : galgasScanner4_1_graph
+      1, // 49 : galgasScanner4_1_guard
+      1, // 50 : galgasScanner4_1_gui
+      1, // 51 : galgasScanner4_1_if
+      1, // 52 : galgasScanner4_1_in
+      1, // 53 : galgasScanner4_1_indexing
+      1, // 54 : galgasScanner4_1_init
+      1, // 55 : galgasScanner4_1_is
+      1, // 56 : galgasScanner4_1_label
+      1, // 57 : galgasScanner4_1_let
+      1, // 58 : galgasScanner4_1_lexique
+      1, // 59 : galgasScanner4_1_list
+      1, // 60 : galgasScanner4_1_loop
+      1, // 61 : galgasScanner4_1_map
+      1, // 62 : galgasScanner4_1_mutating
+      1, // 63 : galgasScanner4_1_nil
+      1, // 64 : galgasScanner4_1_not
+      1, // 65 : galgasScanner4_1_on
+      1, // 66 : galgasScanner4_1_optionset
       1, // 67 : galgasScanner4_1_or
       1, // 68 : galgasScanner4_1_override
       1, // 69 : galgasScanner4_1_package
@@ -314,45 +314,45 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       true, // 25 : galgasScanner4_1_before
       true, // 26 : galgasScanner4_1_between
       true, // 27 : galgasScanner4_1_block
-      true, // 28 : galgasScanner4_1_optionset
-      true, // 29 : galgasScanner4_1_case
-      true, // 30 : galgasScanner4_1_class
-      true, // 31 : galgasScanner4_1_default
-      true, // 32 : galgasScanner4_1_do
-      true, // 33 : galgasScanner4_1_drop
-      true, // 34 : galgasScanner4_1_else
-      true, // 35 : galgasScanner4_1_elsif
-      true, // 36 : galgasScanner4_1_end
-      true, // 37 : galgasScanner4_1_enum
-      true, // 38 : galgasScanner4_1_error
-      true, // 39 : galgasScanner4_1_extension
-      true, // 40 : galgasScanner4_1_extern
-      true, // 41 : galgasScanner4_1_false
-      true, // 42 : galgasScanner4_1_fileprivate
-      true, // 43 : galgasScanner4_1_filewrapper
-      true, // 44 : galgasScanner4_1_final
-      true, // 45 : galgasScanner4_1_for
-      true, // 46 : galgasScanner4_1_fixit
-      true, // 47 : galgasScanner4_1_func
-      true, // 48 : galgasScanner4_1_grammar
-      true, // 49 : galgasScanner4_1_graph
-      true, // 50 : galgasScanner4_1_guard
-      true, // 51 : galgasScanner4_1_gui
-      true, // 52 : galgasScanner4_1_if
-      true, // 53 : galgasScanner4_1_in
-      true, // 54 : galgasScanner4_1_indexing
-      true, // 55 : galgasScanner4_1_init
-      true, // 56 : galgasScanner4_1_is
-      true, // 57 : galgasScanner4_1_label
-      true, // 58 : galgasScanner4_1_let
-      true, // 59 : galgasScanner4_1_lexique
-      true, // 60 : galgasScanner4_1_list
-      true, // 61 : galgasScanner4_1_loop
-      true, // 62 : galgasScanner4_1_map
-      true, // 63 : galgasScanner4_1_mutating
-      true, // 64 : galgasScanner4_1_nil
-      true, // 65 : galgasScanner4_1_not
-      true, // 66 : galgasScanner4_1_on
+      true, // 28 : galgasScanner4_1_case
+      true, // 29 : galgasScanner4_1_class
+      true, // 30 : galgasScanner4_1_default
+      true, // 31 : galgasScanner4_1_do
+      true, // 32 : galgasScanner4_1_drop
+      true, // 33 : galgasScanner4_1_else
+      true, // 34 : galgasScanner4_1_elsif
+      true, // 35 : galgasScanner4_1_end
+      true, // 36 : galgasScanner4_1_enum
+      true, // 37 : galgasScanner4_1_error
+      true, // 38 : galgasScanner4_1_extension
+      true, // 39 : galgasScanner4_1_extern
+      true, // 40 : galgasScanner4_1_false
+      true, // 41 : galgasScanner4_1_fileprivate
+      true, // 42 : galgasScanner4_1_filewrapper
+      true, // 43 : galgasScanner4_1_final
+      true, // 44 : galgasScanner4_1_for
+      true, // 45 : galgasScanner4_1_fixit
+      true, // 46 : galgasScanner4_1_func
+      true, // 47 : galgasScanner4_1_grammar
+      true, // 48 : galgasScanner4_1_graph
+      true, // 49 : galgasScanner4_1_guard
+      true, // 50 : galgasScanner4_1_gui
+      true, // 51 : galgasScanner4_1_if
+      true, // 52 : galgasScanner4_1_in
+      true, // 53 : galgasScanner4_1_indexing
+      true, // 54 : galgasScanner4_1_init
+      true, // 55 : galgasScanner4_1_is
+      true, // 56 : galgasScanner4_1_label
+      true, // 57 : galgasScanner4_1_let
+      true, // 58 : galgasScanner4_1_lexique
+      true, // 59 : galgasScanner4_1_list
+      true, // 60 : galgasScanner4_1_loop
+      true, // 61 : galgasScanner4_1_map
+      true, // 62 : galgasScanner4_1_mutating
+      true, // 63 : galgasScanner4_1_nil
+      true, // 64 : galgasScanner4_1_not
+      true, // 65 : galgasScanner4_1_on
+      true, // 66 : galgasScanner4_1_optionset
       true, // 67 : galgasScanner4_1_or
       true, // 68 : galgasScanner4_1_override
       true, // 69 : galgasScanner4_1_package
@@ -713,7 +713,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
     if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (95)) {
       while (loop && scanningOk) {
         scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-        if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (95) || self.testForInputFromChar (48, toChar:57)) {
+        if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
         }else{
           loop = false
         }
@@ -733,10 +733,10 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         }
       }
       loop = true
-      if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+      if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
         scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
           }else if scanningOk && (self.testForInputChar (95)) {
           }else{
@@ -749,10 +749,10 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       }else{
         scanningOk = false
       }
-    }else if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
+    }else if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
       scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
       while (loop && scanningOk) {
-        if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
+        if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         }else if scanningOk && (self.testForInputChar (95)) {
         }else{
@@ -763,7 +763,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       if scanningOk && (self.testForInputChar (46)) {
         scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 46)
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
+          if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
           }else if scanningOk && (self.testForInputChar (95)) {
           }else{
@@ -781,7 +781,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       if scanningOk && (self.testForChar_isUnicodeLetter ()) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (45) || self.testForInputFromChar (48, toChar:57)) {
+          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputChar (45) || self.testForInput (fromChar: 48, toChar:57)) {
           }else{
             loop = false
           }
@@ -815,13 +815,13 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         }else if scanningOk && (self.testForInputChar (39)) {
           scanner_cocoa_routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 39)
         }else if scanningOk && (self.testForInputChar (117)) {
-          if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
             scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-            if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
               scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                 scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                   scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                   scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                 }else{
@@ -837,21 +837,21 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
             scanningOk = false
           }
         }else if scanningOk && (self.testForInputChar (85)) {
-          if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
             scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-            if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
               scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                 scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                   scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                  if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                     scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                    if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                    if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                       scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                      if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                      if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                         scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                        if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                        if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                           scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                           scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                         }else{
@@ -881,7 +881,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         }else{
           scanningOk = false
         }
-      }else if scanningOk && (self.testForInputFromChar (32, toChar:65533)) {
+      }else if scanningOk && (self.testForInput (fromChar: 32, toChar:65533)) {
         scanner_cocoa_routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, self.previousChar)
       }else{
         scanningOk = false
@@ -899,7 +899,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 92)
           }else if scanningOk && (self.testForInputString ("\\$", advance: true)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 36)
-          }else if scanningOk && (self.testForInputFromChar (33, toChar:35) || self.testForInputFromChar (37, toChar:65533)) {
+          }else if scanningOk && (self.testForInput (fromChar: 33, toChar:35) || self.testForInput (fromChar: 37, toChar:65533)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
           }else{
             loop = false
@@ -913,21 +913,21 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 92)
           }else if scanningOk && (self.testForInputString ("\\$", advance: true)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 36)
-          }else if scanningOk && (self.testForInputFromChar (33, toChar:35) || self.testForInputFromChar (37, toChar:65533)) {
+          }else if scanningOk && (self.testForInput (fromChar: 33, toChar:35) || self.testForInput (fromChar: 37, toChar:65533)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
           }else{
             loop = false
           }
         }
         loop = true
-      }else if scanningOk && (self.testForInputFromChar (33, toChar:35) || self.testForInputFromChar (37, toChar:65533)) {
+      }else if scanningOk && (self.testForInput (fromChar: 33, toChar:35) || self.testForInput (fromChar: 37, toChar:65533)) {
         scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         while (loop && scanningOk) {
           if scanningOk && (self.testForInputString ("\\\\", advance: true)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 92)
           }else if scanningOk && (self.testForInputString ("\\$", advance: true)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 36)
-          }else if scanningOk && (self.testForInputFromChar (33, toChar:35) || self.testForInputFromChar (37, toChar:65533)) {
+          }else if scanningOk && (self.testForInput (fromChar: 33, toChar:35) || self.testForInput (fromChar: 37, toChar:65533)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
           }else{
             loop = false
@@ -945,7 +945,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
     }else if scanningOk && (self.testForInputString ("//", advance: true)) {
       if scanningOk && (self.testForInputChar (33)) {
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInputFromChar (1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInputFromChar (14, toChar:65533)) {
+          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:65533)) {
           }else{
             loop = false
           }
@@ -954,7 +954,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         tokenCode = galgasScanner4_1_commentMark
       }else{
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInputFromChar (1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInputFromChar (14, toChar:1114111)) {
+          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:1114111)) {
           }else{
             loop = false
           }
@@ -1070,10 +1070,10 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
     }else if scanningOk && self.testForInputString ("%", advance: true) {
       tokenCode = galgasScanner4_1__25_
     }else if scanningOk && (self.testForInputChar (64)) {
-      if scanningOk && (self.testForInputFromChar (97, toChar:122) || self.testForInputFromChar (65, toChar:90) || self.testForInputChar (95) || self.testForInputFromChar (48, toChar:57)) {
+      if scanningOk && (self.testForInput (fromChar: 97, toChar:122) || self.testForInput (fromChar: 65, toChar:90) || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForInputFromChar (97, toChar:122) || self.testForInputFromChar (65, toChar:90) || self.testForInputChar (95) || self.testForInputFromChar (48, toChar:57)) {
+          if scanningOk && (self.testForInput (fromChar: 97, toChar:122) || self.testForInput (fromChar: 65, toChar:90) || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
           }else{
             loop = false
           }
@@ -1088,7 +1088,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       if scanningOk && (self.testForChar_isUnicodeLetter ()) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputFromChar (48, toChar:57) || self.testForInputChar (95)) {
+          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInput (fromChar: 48, toChar:57) || self.testForInputChar (95)) {
           }else{
             loop = false
           }
@@ -1109,7 +1109,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       if scanningOk && (self.testForChar_isUnicodeLetter ()) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputFromChar (48, toChar:57) || self.testForInputChar (95)) {
+          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInput (fromChar: 48, toChar:57) || self.testForInputChar (95)) {
           }else{
             loop = false
           }
@@ -1130,7 +1130,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       if scanningOk && (self.testForChar_isUnicodeLetter ()) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputFromChar (48, toChar:57) || self.testForInputChar (95)) {
+          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInput (fromChar: 48, toChar:57) || self.testForInputChar (95)) {
           }else{
             loop = false
           }
@@ -1151,7 +1151,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       if scanningOk && (self.testForChar_isUnicodeLetter ()) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputFromChar (48, toChar:57) || self.testForInputChar (95)) {
+          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInput (fromChar: 48, toChar:57) || self.testForInputChar (95)) {
           }else{
             loop = false
           }
@@ -1176,7 +1176,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       }else if scanningOk && (self.testForChar_isUnicodeLetter ()) {
         while (loop && scanningOk) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInputFromChar (48, toChar:57) || self.testForInputChar (95)) {
+          if scanningOk && (self.testForChar_isUnicodeLetter () || self.testForInput (fromChar: 48, toChar:57) || self.testForInputChar (95)) {
           }else{
             loop = false
           }
@@ -1213,13 +1213,13 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
           }else if scanningOk && (self.testForInputChar (63)) {
             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 63)
           }else if scanningOk && (self.testForInputChar (117)) {
-            if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
               scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                 scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                   scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                  if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                     scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                     scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                     scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
@@ -1236,21 +1236,21 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
               scanningOk = false
             }
           }else if scanningOk && (self.testForInputChar (85)) {
-            if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
               scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                 scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                   scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                  if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                     scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                    if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                    if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                       scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                      if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                      if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                         scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                        if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                        if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                           scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                          if scanningOk && (self.testForInputFromChar (48, toChar:57) || self.testForInputFromChar (97, toChar:102) || self.testForInputFromChar (65, toChar:70)) {
+                          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
                             scanner_cocoa_routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
                             scanner_cocoa_routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
                             scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
@@ -1281,7 +1281,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
           }else{
             scanningOk = false
           }
-        }else if scanningOk && (self.testForInputChar (32) || self.testForInputChar (33) || self.testForInputFromChar (35, toChar:65533)) {
+        }else if scanningOk && (self.testForInputChar (32) || self.testForInputChar (33) || self.testForInput (fromChar: 35, toChar:65533)) {
           scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         }else{
           loop = false
@@ -1293,7 +1293,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       }else{
         scanningOk = false
       }
-    }else if scanningOk && (self.testForInputFromChar (1, toChar:32)) {
+    }else if scanningOk && (self.testForInput (fromChar: 1, toChar:32)) {
     }else if self.testForInputChar (0) { // End of source text ?
       tokenCode = galgasScanner4_1_ ; // Empty string code
     }else{ // Unknown input character
@@ -1504,45 +1504,45 @@ let galgasScanner4_1_as : UInt16 = 24
 let galgasScanner4_1_before : UInt16 = 25
 let galgasScanner4_1_between : UInt16 = 26
 let galgasScanner4_1_block : UInt16 = 27
-let galgasScanner4_1_optionset : UInt16 = 28
-let galgasScanner4_1_case : UInt16 = 29
-let galgasScanner4_1_class : UInt16 = 30
-let galgasScanner4_1_default : UInt16 = 31
-let galgasScanner4_1_do : UInt16 = 32
-let galgasScanner4_1_drop : UInt16 = 33
-let galgasScanner4_1_else : UInt16 = 34
-let galgasScanner4_1_elsif : UInt16 = 35
-let galgasScanner4_1_end : UInt16 = 36
-let galgasScanner4_1_enum : UInt16 = 37
-let galgasScanner4_1_error : UInt16 = 38
-let galgasScanner4_1_extension : UInt16 = 39
-let galgasScanner4_1_extern : UInt16 = 40
-let galgasScanner4_1_false : UInt16 = 41
-let galgasScanner4_1_fileprivate : UInt16 = 42
-let galgasScanner4_1_filewrapper : UInt16 = 43
-let galgasScanner4_1_final : UInt16 = 44
-let galgasScanner4_1_for : UInt16 = 45
-let galgasScanner4_1_fixit : UInt16 = 46
-let galgasScanner4_1_func : UInt16 = 47
-let galgasScanner4_1_grammar : UInt16 = 48
-let galgasScanner4_1_graph : UInt16 = 49
-let galgasScanner4_1_guard : UInt16 = 50
-let galgasScanner4_1_gui : UInt16 = 51
-let galgasScanner4_1_if : UInt16 = 52
-let galgasScanner4_1_in : UInt16 = 53
-let galgasScanner4_1_indexing : UInt16 = 54
-let galgasScanner4_1_init : UInt16 = 55
-let galgasScanner4_1_is : UInt16 = 56
-let galgasScanner4_1_label : UInt16 = 57
-let galgasScanner4_1_let : UInt16 = 58
-let galgasScanner4_1_lexique : UInt16 = 59
-let galgasScanner4_1_list : UInt16 = 60
-let galgasScanner4_1_loop : UInt16 = 61
-let galgasScanner4_1_map : UInt16 = 62
-let galgasScanner4_1_mutating : UInt16 = 63
-let galgasScanner4_1_nil : UInt16 = 64
-let galgasScanner4_1_not : UInt16 = 65
-let galgasScanner4_1_on : UInt16 = 66
+let galgasScanner4_1_case : UInt16 = 28
+let galgasScanner4_1_class : UInt16 = 29
+let galgasScanner4_1_default : UInt16 = 30
+let galgasScanner4_1_do : UInt16 = 31
+let galgasScanner4_1_drop : UInt16 = 32
+let galgasScanner4_1_else : UInt16 = 33
+let galgasScanner4_1_elsif : UInt16 = 34
+let galgasScanner4_1_end : UInt16 = 35
+let galgasScanner4_1_enum : UInt16 = 36
+let galgasScanner4_1_error : UInt16 = 37
+let galgasScanner4_1_extension : UInt16 = 38
+let galgasScanner4_1_extern : UInt16 = 39
+let galgasScanner4_1_false : UInt16 = 40
+let galgasScanner4_1_fileprivate : UInt16 = 41
+let galgasScanner4_1_filewrapper : UInt16 = 42
+let galgasScanner4_1_final : UInt16 = 43
+let galgasScanner4_1_for : UInt16 = 44
+let galgasScanner4_1_fixit : UInt16 = 45
+let galgasScanner4_1_func : UInt16 = 46
+let galgasScanner4_1_grammar : UInt16 = 47
+let galgasScanner4_1_graph : UInt16 = 48
+let galgasScanner4_1_guard : UInt16 = 49
+let galgasScanner4_1_gui : UInt16 = 50
+let galgasScanner4_1_if : UInt16 = 51
+let galgasScanner4_1_in : UInt16 = 52
+let galgasScanner4_1_indexing : UInt16 = 53
+let galgasScanner4_1_init : UInt16 = 54
+let galgasScanner4_1_is : UInt16 = 55
+let galgasScanner4_1_label : UInt16 = 56
+let galgasScanner4_1_let : UInt16 = 57
+let galgasScanner4_1_lexique : UInt16 = 58
+let galgasScanner4_1_list : UInt16 = 59
+let galgasScanner4_1_loop : UInt16 = 60
+let galgasScanner4_1_map : UInt16 = 61
+let galgasScanner4_1_mutating : UInt16 = 62
+let galgasScanner4_1_nil : UInt16 = 63
+let galgasScanner4_1_not : UInt16 = 64
+let galgasScanner4_1_on : UInt16 = 65
+let galgasScanner4_1_optionset : UInt16 = 66
 let galgasScanner4_1_or : UInt16 = 67
 let galgasScanner4_1_override : UInt16 = 68
 let galgasScanner4_1_package : UInt16 = 69

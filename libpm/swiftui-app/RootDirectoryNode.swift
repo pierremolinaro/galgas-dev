@@ -15,15 +15,15 @@ import SwiftUI
   var mSelectedFileNodeID : SourceFileNodeID? = nil
   private var mStream : FSEventStreamRef? = nil
 
-  private var mIssuesBinding : [CompilationIssue]
+  private var mIssues : [CompilationIssue]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   init (url inURL : URL,
-        issuesBinding inIssuesBinding : [CompilationIssue]) {
+        issues inIssues : [CompilationIssue]) {
     self.mProjectURL = inURL
     self.mChildren = []
-    self._mIssuesBinding = inIssuesBinding
+    self.mIssues = inIssues
     noteObjectAllocation (self)
     self.loadChildren ()
     self.startMonitoring ()
@@ -173,7 +173,7 @@ import SwiftUI
         scanner: scannerFor (extension: fileURL.pathExtension),
         initialString: str,
         fileURL: fileURL,
-        issuesBinding: self.mIssuesBinding
+        issues: self.mIssues
       )
       stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
       self.mSourceTextDictionary [inID] = stm

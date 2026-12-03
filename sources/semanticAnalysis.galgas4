@@ -19,9 +19,7 @@
 // DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
-//
 //    C H E C K    M E T H O D    S I G N A T U R E
-//
 //--------------------------------------------------------------------------------------------------
 
 proc checkMethodSignatures (let [@formalParameterForGeneration] inTestedSignature,
@@ -65,9 +63,7 @@ proc checkMethodSignatures (let [@formalParameterForGeneration] inTestedSignatur
 }
 
 //--------------------------------------------------------------------------------------------------
-//
 //    C H E C K    G E T T E R    S I G N A T U R E
-//
 //--------------------------------------------------------------------------------------------------
 
 proc checkGetterSignatures (let [@formalInputParameterForGeneration] inTestedSignature,
@@ -119,7 +115,7 @@ proc buildLocalVariableMapAndSignature (let @semanticContext _inSemanticContext,
                                         let [@formalParameterAST] inRoutineSignatureAST,
                                         ?!@localVarManager ioVariableMap,
                                         ![@formalParameterForGeneration] outRoutineSignature ) {
-  outRoutineSignature = [@formalParameterForGeneration] ()
+  outRoutineSignature = []
   for formalArgument in inRoutineSignatureAST do
     let type = ioTypeMap.typeMapEntryForLKey (formalArgument.mFormalArgumentTypeName)
     let @string formalArgumentCppName
@@ -145,8 +141,8 @@ proc buildLocalVariableMapAndSignature (let @semanticContext _inSemanticContext,
     case argumentOut :
       formalArgumentCppName = "outArgument_"
         + formalArgument.mFormalArgumentName.string.identifierRepresentation
-      !?ioVariableMap.insertOutputFormalArgument
-        (formalArgument.mFormalArgumentName,
+      !?ioVariableMap.insertOutputFormalArgument (
+        formalArgument.mFormalArgumentName,
         type,
         formalArgumentCppName,
         formalArgumentCppName
@@ -155,8 +151,8 @@ proc buildLocalVariableMapAndSignature (let @semanticContext _inSemanticContext,
       formalArgumentCppName = "ioArgument_"
          + formalArgument.mFormalArgumentName.string.identifierRepresentation
       if formalArgument.mIsUnused then
-        !?ioVariableMap.insertInputOutputFormalArgumentDeclaredAsUnused
-          (formalArgument.mFormalArgumentName,
+        !?ioVariableMap.insertInputOutputFormalArgumentDeclaredAsUnused (
+          formalArgument.mFormalArgumentName,
           type,
           formalArgumentCppName,
           formalArgumentCppName

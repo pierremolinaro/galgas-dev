@@ -18,11 +18,7 @@ let ISSUE_MARK_WIDTH = 5.0
   let mFileURL : URL
   private let mTextStorage = NSTextStorage ()
 
-  var mDocumentString : String {
-    didSet {
-      self.mWriteFileCallback? (self.mTextStorage.string)
-    }
-  }
+  var documentString : String { self.mTextStorage.string }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -50,10 +46,9 @@ let ISSUE_MARK_WIDTH = 5.0
   init (scanner inScanner : AbstractScanner?,
         initialString inString : String,
         fileURL inFileURL : URL,
-        issuesBinding inIssuesBinding : [CompilationIssue]) {
+        issues inIssues : [CompilationIssue]) {
     self.mScanner = inScanner
-    self.mDocumentString = inString
-    self.mIssues = inIssuesBinding
+    self.mIssues = inIssues
     self.mFileURL = inFileURL
     super.init ()
     noteObjectAllocation (self)
@@ -86,7 +81,7 @@ let ISSUE_MARK_WIDTH = 5.0
   //---
     self.mTextStorage.delegate = self // NSTextStorageDelegate
     self.mScanner?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)
-    let attributedStr = NSMutableAttributedString (string: self.mDocumentString)
+    let attributedStr = NSMutableAttributedString (string: inString)
     attributedStr.addAttribute (
       .font,
       value: NSFont (name: "Menlo", size: 16.0)!,
@@ -146,7 +141,7 @@ let ISSUE_MARK_WIDTH = 5.0
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var lineCount : Int {
-    let str = self.mDocumentString as NSString
+    let str = self.mTextStorage.string as NSString
     var n = 0
     str.enumerateSubstrings (in: NSRange (location: 0, length: str.length), options: .byLines) { (_, range, _, stopPtr) in
       n += 1
@@ -404,7 +399,7 @@ let ISSUE_MARK_WIDTH = 5.0
   fileprivate func
   createAndConfigureTextView (installScrollToLineNotificationObserver inFlag : Bool,
                               popupMenuItemsBinding inPopUpMenuItemsBinding : Binding <[IdentifiableAttributedString]>) -> InternalNSTextView {
-    DispatchQueue.main.async {
+    Task { @MainActor in
       inPopUpMenuItemsBinding.wrappedValue = self.mPopUpMenuItems
     }
   //--- Création du layout manager
@@ -470,7 +465,7 @@ let ISSUE_MARK_WIDTH = 5.0
   func selectionRange (forProposedRange inProposedSelectionRange : NSRange,
                        granularity inGranularity : NSSelectionGranularity,
                        nsTextViewComputedRange inTextViewComputedRange : NSRange) -> NSRange {
-    if let scanner = self.mScanner{
+    if let scanner = self.mScanner {
       return scanner.selectionRange (
         forProposedRange: inProposedSelectionRange,
         granularity: inGranularity,
@@ -492,15 +487,17 @@ let ISSUE_MARK_WIDTH = 5.0
                     range inEditedRange : NSRange,
                     changeInLength inDelta : Int) { // NSTextStorageDelegate
     if inEditedMask.contains (.editedCharacters) {
+      self.mWriteFileCallback? (self.mTextStorage.string)
       self.mScanner?.performLexicalAnalysisAndColoring (
         textStorage: self.mTextStorage,
         editedRange: inEditedRange,
         changeInLength: inDelta,
         popMenuItems: &self.mPopUpMenuItems
       )
-      if self.mDocumentString != self.mTextStorage.string {
-        self.mDocumentString = self.mTextStorage.string
-      }
+
+//      if self.mDocumentString != self.mTextStorage.string {
+//        self.mDocumentString = self.mTextStorage.string
+//      }
     //--- Update pop up menu items
       for layoutManager in self.mTextStorage.layoutManagers {
         for textContainer in layoutManager.textContainers {
@@ -510,14 +507,14 @@ let ISSUE_MARK_WIDTH = 5.0
         }
       }
     //--- Update issues
-      DispatchQueue.main.async {
+      Task { @MainActor in
         for idx in 0 ..< self.mIssues.count {
           let issue = self.mIssues [idx]
           if issue.mIsValid, issue.fileURL == self.mFileURL {
             self.mIssues [idx].updateLocationForPreviousRange (
               editedRange: inEditedRange,
               changeInLength: inDelta,
-              updatedString: self.mDocumentString
+              updatedString: self.mTextStorage.string
             )
           }
         }
@@ -610,8 +607,10 @@ struct LexicalHilitingTextEditor : NSViewRepresentable {
     scrollView.rulersVisible = true
   //--- Restore selection
     textView.setSelectedRange (self.mSelection)
-    DispatchQueue.main.async {
-      textView.scrollRangeToVisible (textView.selectedRange)
+    Task { @MainActor in
+      if textView.selectedRange != self.mSelection {
+        textView.scrollRangeToVisible (textView.selectedRange)
+      }
     }
   //---
     return scrollView
@@ -627,7 +626,7 @@ struct LexicalHilitingTextEditor : NSViewRepresentable {
     if self.mSelection != inContext.coordinator.mLastSelection,
        let textView = inScrollView.documentView as? InternalNSTextView {
       inContext.coordinator.mLastSelection = self.mSelection
-      DispatchQueue.main.async {
+      Task { @MainActor in
         textView.setSelectedRange (self.mSelection)
         textView.scrollRangeToVisible (textView.selectedRange)
       }
@@ -637,7 +636,7 @@ struct LexicalHilitingTextEditor : NSViewRepresentable {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   fileprivate func selectionRangeDidChange (_ inSelectedRange : NSRange) {
-    DispatchQueue.main.async {
+    Task { @MainActor in
       if self.mSelection != inSelectedRange {
         self.mSelection = inSelectedRange
       }
@@ -1010,9 +1009,9 @@ fileprivate final class InternalTextViewRulerView : NSRulerView {
       let drawPoint = NSPoint (x: x, y: y - (labelSize.height / 2.0))
       label.draw (at: drawPoint, withAttributes: attrs)
     }
-  //---
+  //--- Display warning issues
     for issue in self.mIssueArray {
-      if issue.mIsValid, let p = self.pointForCharacter (atIndex: issue.mStartLocation) {
+      if issue.mIsValid, issue.kind == .warning, let p = self.pointForCharacter (atIndex: issue.mStartLocation) {
         let rect = NSRect (
           x: ISSUE_MARK_WIDTH,
           y: p.y + ISSUE_MARK_WIDTH,
@@ -1020,10 +1019,21 @@ fileprivate final class InternalTextViewRulerView : NSRulerView {
           height: ISSUE_MARK_WIDTH * 2.0
         )
         let bp = NSBezierPath (ovalIn: rect)
-        switch issue.kind {
-        case .error : NSColor.systemRed.setFill ()
-        case .warning : NSColor.systemOrange.setFill ()
-        }
+        NSColor.systemOrange.setFill ()
+        bp.fill()
+      }
+    }
+  //--- Display error issues
+    for issue in self.mIssueArray {
+      if issue.mIsValid, issue.kind == .error, let p = self.pointForCharacter (atIndex: issue.mStartLocation) {
+        let rect = NSRect (
+          x: ISSUE_MARK_WIDTH,
+          y: p.y + ISSUE_MARK_WIDTH,
+          width: ISSUE_MARK_WIDTH * 2.0,
+          height: ISSUE_MARK_WIDTH * 2.0
+        )
+        let bp = NSBezierPath (ovalIn: rect)
+        NSColor.systemRed.setFill ()
         bp.fill()
       }
     }

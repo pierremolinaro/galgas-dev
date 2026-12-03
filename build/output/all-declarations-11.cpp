@@ -1,5 +1,281 @@
 #include "all-declarations-11.h"
 //--------------------------------------------------------------------------------------------------
+//  Enum binaryOperator
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator::GGS_binaryOperator (void) :
+mEnum (Enumeration::invalid) {
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_rightShift (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_rightShift ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_leftShift (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_leftShift ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_add (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_add ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_wrappingAdd (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_wrappingAdd ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_sub (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_sub ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_wrappingSub (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_wrappingSub ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_operator_5F_and (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_operator_5F_and ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_operator_5F_or (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_operator_5F_or ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_operator_5F_xor (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_operator_5F_xor ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_wrappingMul (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_wrappingMul ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_multiply_5F_operation (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_multiply_5F_operation ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_divide_5F_operation (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_divide_5F_operation ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_wrappingDiv (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_wrappingDiv ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_binaryOperator GGS_binaryOperator::class_func_modulo_5F_operation (UNUSED_LOCATION_ARGS) {
+  GGS_binaryOperator result ;
+  result.mEnum = Enumeration::enum_modulo_5F_operation ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+static const char * gEnumNameArrayFor_binaryOperator [15] = {
+  "(not built)",
+  "rightShift",
+  "leftShift",
+  "add",
+  "wrappingAdd",
+  "sub",
+  "wrappingSub",
+  "operator_and",
+  "operator_or",
+  "operator_xor",
+  "wrappingMul",
+  "multiply_operation",
+  "divide_operation",
+  "wrappingDiv",
+  "modulo_operation"
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isRightShift (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_rightShift == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isLeftShift (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_leftShift == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isAdd (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_add == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isWrappingAdd (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_wrappingAdd == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isSub (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_sub == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isWrappingSub (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_wrappingSub == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isOperator_5F_and (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_operator_5F_and == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isOperator_5F_or (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_operator_5F_or == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isOperator_5F_xor (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_operator_5F_xor == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isWrappingMul (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_wrappingMul == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isMultiply_5F_operation (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_multiply_5F_operation == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isDivide_5F_operation (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_divide_5F_operation == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isWrappingDiv (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_wrappingDiv == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_binaryOperator::getter_isModulo_5F_operation (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_modulo_5F_operation == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_binaryOperator::description (String & ioString,
+                                      const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<enum @binaryOperator: ") ;
+  ioString.appendCString (gEnumNameArrayFor_binaryOperator [size_t (mEnum)]) ;
+  ioString.appendCString (">") ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//     @binaryOperator generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryOperator ("binaryOperator",
+                                                                   nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_binaryOperator::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_binaryOperator ;
+}
+
+//--------------------------------------------------------------------------------------------------
 // @binaryOperatorExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -196454,8 +196730,9 @@ const char * gWrapperFileContent_67_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  final func testForInputFromChar (_ inFirstUnicodeCharacter : UInt32, toChar inLastUnicodeCharacter : UInt32) -> Bool {\n"
-  "    let ok =  (inFirstUnicodeCharacter <= self.mCurrentChar) && (self.mCurrentChar <= inLastUnicodeCharacter)\n"
+  "  final func testForInput (fromChar inFirstUnicodeCharacter : UInt32,\n"
+  "                           toChar inLastUnicodeCharacter : UInt32) -> Bool {\n"
+  "    let ok = (inFirstUnicodeCharacter <= self.mCurrentChar) && (self.mCurrentChar <= inLastUnicodeCharacter)\n"
   "    if ok {\n"
   "      self.advance ()\n"
   "    }\n"
@@ -196464,7 +196741,8 @@ const char * gWrapperFileContent_67_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  final func testForInputString (_ inTestedString : String, advance inFlag : Bool) -> Bool {\n"
+  "  final func testForInputString (_ inTestedString : String,\n"
+  "                                 advance inFlag : Bool) -> Bool {\n"
   "    let testedString = inTestedString as NSString\n"
   "    let testedStringLength = testedString.length\n"
   "    var result = false\n"
@@ -196486,7 +196764,8 @@ const char * gWrapperFileContent_67_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  final func notTestForInputString (_ inTestedString : String, error ioScanningOk : inout Bool) -> Bool {\n"
+  "  final func notTestForInputString (_ inTestedString : String,\n"
+  "                                    error ioScanningOk : inout Bool) -> Bool {\n"
   "    var loop = false\n"
   "    let testedString = inTestedString as NSString\n"
   "    if (self.mCurrentLocation + testedString.length) <= self.mSourceString.length {\n"
@@ -196673,7 +196952,7 @@ const RegularFileWrapper gWrapperFile_67_libpmFileWrapper (
   "AbstractScanner.swift",
   "swift",
   true, // Text file
- 12827, // Text length
+ 12921, // Text length
   gWrapperFileContent_67_libpmFileWrapper
 ) ;
 
@@ -197481,7 +197760,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  private let mAttributedString : AttributedString\n"
   "  private let mAutoScroll : Bool\n"
-  "  @State private var mScrollToBottomID = UUID ()  // unique pour chaque mise à jour\n"
+  "  @State private var mScrollToBottomID = UUID ()  // Unique pour chaque mise à jour\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
@@ -197510,7 +197789,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "      }\n"
   "      .onChange (of: self.mAttributedString) {\n"
   "        if self.mAutoScroll {\n"
-  "          DispatchQueue.main.async {\n"
+  "          Task { @MainActor in\n"
   "            proxy.scrollTo (self.mScrollToBottomID, anchor: .bottom)\n"
   "          }\n"
   "        }\n"
@@ -197529,7 +197808,7 @@ const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "CompileLogView.swift",
   "swift",
   true, // Text file
- 1899, // Text length
+ 1893, // Text length
   gWrapperFileContent_61_libpmFileWrapper
 ) ;
 
@@ -198791,20 +199070,20 @@ const char * gWrapperFileContent_44_libpmFileWrapper =
   "\n"
   "  init (document inDocumentBinding : Binding <ProjectDocument>,\n"
   "        projectFileURL inProjectFileURL : URL,\n"
-  "        issuesBinding inIssuesBinding : [CompilationIssue]) {\n"
+  "        issues inIssues : [CompilationIssue]) {\n"
   "    self._mDocument = inDocumentBinding\n"
   "    self.mProjectFileURL = inProjectFileURL\n"
-  "    self.mIssues = inIssuesBinding\n"
+  "    self.mIssues = inIssues\n"
   "    let projectSharedTextModel = SharedTextModel (\n"
   "      scanner: scannerFor (extension: inProjectFileURL.pathExtension),\n"
   "      initialString: inDocumentBinding.mString.wrappedValue,\n"
   "      fileURL: inProjectFileURL,\n"
-  "      issuesBinding: inIssuesBinding\n"
+  "      issues: inIssues\n"
   "    )\n"
   "    self.mSharedTextModel = projectSharedTextModel\n"
   "    let rootDirectoryNode = RootDirectoryNode (\n"
   "      url: inProjectFileURL.deletingLastPathComponent ().appendingPathComponent (\"sources\"),\n"
-  "      issuesBinding: inIssuesBinding\n"
+  "      issues: inIssues\n"
   "    )\n"
   "    self.mRootDirectoryNode = rootDirectoryNode\n"
   "    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)\n"
@@ -198882,6 +199161,7 @@ const char * gWrapperFileContent_44_libpmFileWrapper =
   "                SourceFileNodeView (node: child, selection: self.$mRootDirectoryNode.mSelectedFileNodeID)\n"
   "              }\n"
   "            }\n"
+  "            .onAppear { proxy.scrollTo (self.mRootDirectoryNode.mSelectedFileNodeID)  }\n"
   "            .onChange (of: self.mRootDirectoryNode.mSelectedFileNodeID) { self.fileSelectionDidChange (proxy) }\n"
   "            .listStyle (.sidebar)\n"
   "            .frame (minWidth: 400, minHeight: 500)\n"
@@ -198998,7 +199278,7 @@ const RegularFileWrapper gWrapperFile_44_libpmFileWrapper (
   "ProjectDocumentView.swift",
   "swift",
   true, // Text file
- 10573, // Text length
+ 10612, // Text length
   gWrapperFileContent_44_libpmFileWrapper
 ) ;
 
@@ -199036,13 +199316,11 @@ const char * gWrapperFileContent_66_libpmFileWrapper =
   "    ProjectDocumentView (\n"
   "      document: self.$mDocument,\n"
   "      projectFileURL: self.mProjectFileURL,\n"
-  "      issuesBinding: self.mIssues\n"
+  "      issues: self.mIssues\n"
   "    )\n"
   "    .focusedSceneValue (\n"
   "      \\.activeDocument,\n"
-  "      ActiveDocumentFocusedValue (\n"
-  "        projectURL: self.mProjectFileURL,\n"
-  "      )\n"
+  "      ActiveDocumentFocusedValue (projectURL: self.mProjectFileURL)\n"
   "    )\n"
   "    .onAppear { self.resizeOnceAndInstallFrameObservers () }\n"
   "  }\n"
@@ -199101,7 +199379,7 @@ const RegularFileWrapper gWrapperFile_66_libpmFileWrapper (
   "ProjectWindowManagerView.swift",
   "swift",
   true, // Text file
- 3423, // Text length
+ 3399, // Text length
   gWrapperFileContent_66_libpmFileWrapper
 ) ;
 
@@ -199125,15 +199403,15 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "  var mSelectedFileNodeID : SourceFileNodeID\? = nil\n"
   "  private var mStream : FSEventStreamRef\? = nil\n"
   "\n"
-  "  private var mIssuesBinding : [CompilationIssue]\n"
+  "  private var mIssues : [CompilationIssue]\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  init (url inURL : URL,\n"
-  "        issuesBinding inIssuesBinding : [CompilationIssue]) {\n"
+  "        issues inIssues : [CompilationIssue]) {\n"
   "    self.mProjectURL = inURL\n"
   "    self.mChildren = []\n"
-  "    self._mIssuesBinding = inIssuesBinding\n"
+  "    self.mIssues = inIssues\n"
   "    noteObjectAllocation (self)\n"
   "    self.loadChildren ()\n"
   "    self.startMonitoring ()\n"
@@ -199283,7 +199561,7 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "        scanner: scannerFor (extension: fileURL.pathExtension),\n"
   "        initialString: str,\n"
   "        fileURL: fileURL,\n"
-  "        issuesBinding: self.mIssuesBinding\n"
+  "        issues: self.mIssues\n"
   "      )\n"
   "      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }\n"
   "      self.mSourceTextDictionary [inID] = stm\n"
@@ -199391,7 +199669,7 @@ const RegularFileWrapper gWrapperFile_55_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
- 10421, // Text length
+ 10371, // Text length
   gWrapperFileContent_55_libpmFileWrapper
 ) ;
 
@@ -199715,11 +199993,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  let mFileURL : URL\n"
   "  private let mTextStorage = NSTextStorage ()\n"
   "\n"
-  "  var mDocumentString : String {\n"
-  "    didSet {\n"
-  "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
-  "    }\n"
-  "  }\n"
+  "  var documentString : String { self.mTextStorage.string }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
@@ -199747,10 +200021,9 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  init (scanner inScanner : AbstractScanner\?,\n"
   "        initialString inString : String,\n"
   "        fileURL inFileURL : URL,\n"
-  "        issuesBinding inIssuesBinding : [CompilationIssue]) {\n"
+  "        issues inIssues : [CompilationIssue]) {\n"
   "    self.mScanner = inScanner\n"
-  "    self.mDocumentString = inString\n"
-  "    self.mIssues = inIssuesBinding\n"
+  "    self.mIssues = inIssues\n"
   "    self.mFileURL = inFileURL\n"
   "    super.init ()\n"
   "    noteObjectAllocation (self)\n"
@@ -199783,7 +200056,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  //---\n"
   "    self.mTextStorage.delegate = self // NSTextStorageDelegate\n"
   "    self.mScanner\?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)\n"
-  "    let attributedStr = NSMutableAttributedString (string: self.mDocumentString)\n"
+  "    let attributedStr = NSMutableAttributedString (string: inString)\n"
   "    attributedStr.addAttribute (\n"
   "      .font,\n"
   "      value: NSFont (name: \"Menlo\", size: 16.0)!,\n"
@@ -199843,7 +200116,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  var lineCount : Int {\n"
-  "    let str = self.mDocumentString as NSString\n"
+  "    let str = self.mTextStorage.string as NSString\n"
   "    var n = 0\n"
   "    str.enumerateSubstrings (in: NSRange (location: 0, length: str.length), options: .byLines) { (_, range, _, stopPtr) in\n"
   "      n += 1\n"
@@ -200101,7 +200374,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  fileprivate func\n"
   "  createAndConfigureTextView (installScrollToLineNotificationObserver inFlag : Bool,\n"
   "                              popupMenuItemsBinding inPopUpMenuItemsBinding : Binding <[IdentifiableAttributedString]>) -> InternalNSTextView {\n"
-  "    DispatchQueue.main.async {\n"
+  "    Task { @MainActor in\n"
   "      inPopUpMenuItemsBinding.wrappedValue = self.mPopUpMenuItems\n"
   "    }\n"
   "  //--- Création du layout manager\n"
@@ -200167,7 +200440,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  func selectionRange (forProposedRange inProposedSelectionRange : NSRange,\n"
   "                       granularity inGranularity : NSSelectionGranularity,\n"
   "                       nsTextViewComputedRange inTextViewComputedRange : NSRange) -> NSRange {\n"
-  "    if let scanner = self.mScanner{\n"
+  "    if let scanner = self.mScanner {\n"
   "      return scanner.selectionRange (\n"
   "        forProposedRange: inProposedSelectionRange,\n"
   "        granularity: inGranularity,\n"
@@ -200189,15 +200462,17 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "                    range inEditedRange : NSRange,\n"
   "                    changeInLength inDelta : Int) { // NSTextStorageDelegate\n"
   "    if inEditedMask.contains (.editedCharacters) {\n"
+  "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
   "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
   "        textStorage: self.mTextStorage,\n"
   "        editedRange: inEditedRange,\n"
   "        changeInLength: inDelta,\n"
   "        popMenuItems: &self.mPopUpMenuItems\n"
   "      )\n"
-  "      if self.mDocumentString != self.mTextStorage.string {\n"
-  "        self.mDocumentString = self.mTextStorage.string\n"
-  "      }\n"
+  "\n"
+  "//      if self.mDocumentString != self.mTextStorage.string {\n"
+  "//        self.mDocumentString = self.mTextStorage.string\n"
+  "//      }\n"
   "    //--- Update pop up menu items\n"
   "      for layoutManager in self.mTextStorage.layoutManagers {\n"
   "        for textContainer in layoutManager.textContainers {\n"
@@ -200207,14 +200482,14 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "        }\n"
   "      }\n"
   "    //--- Update issues\n"
-  "      DispatchQueue.main.async {\n"
+  "      Task { @MainActor in\n"
   "        for idx in 0 ..< self.mIssues.count {\n"
   "          let issue = self.mIssues [idx]\n"
   "          if issue.mIsValid, issue.fileURL == self.mFileURL {\n"
   "            self.mIssues [idx].updateLocationForPreviousRange (\n"
   "              editedRange: inEditedRange,\n"
   "              changeInLength: inDelta,\n"
-  "              updatedString: self.mDocumentString\n"
+  "              updatedString: self.mTextStorage.string\n"
   "            )\n"
   "          }\n"
   "        }\n"
@@ -200307,8 +200582,10 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "    scrollView.rulersVisible = true\n"
   "  //--- Restore selection\n"
   "    textView.setSelectedRange (self.mSelection)\n"
-  "    DispatchQueue.main.async {\n"
-  "      textView.scrollRangeToVisible (textView.selectedRange)\n"
+  "    Task { @MainActor in\n"
+  "      if textView.selectedRange != self.mSelection {\n"
+  "        textView.scrollRangeToVisible (textView.selectedRange)\n"
+  "      }\n"
   "    }\n"
   "  //---\n"
   "    return scrollView\n"
@@ -200324,7 +200601,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "    if self.mSelection != inContext.coordinator.mLastSelection,\n"
   "       let textView = inScrollView.documentView as\? InternalNSTextView {\n"
   "      inContext.coordinator.mLastSelection = self.mSelection\n"
-  "      DispatchQueue.main.async {\n"
+  "      Task { @MainActor in\n"
   "        textView.setSelectedRange (self.mSelection)\n"
   "        textView.scrollRangeToVisible (textView.selectedRange)\n"
   "      }\n"
@@ -200334,7 +200611,7 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  fileprivate func selectionRangeDidChange (_ inSelectedRange : NSRange) {\n"
-  "    DispatchQueue.main.async {\n"
+  "    Task { @MainActor in\n"
   "      if self.mSelection != inSelectedRange {\n"
   "        self.mSelection = inSelectedRange\n"
   "      }\n"
@@ -200707,9 +200984,9 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "      let drawPoint = NSPoint (x: x, y: y - (labelSize.height / 2.0))\n"
   "      label.draw (at: drawPoint, withAttributes: attrs)\n"
   "    }\n"
-  "  //---\n"
+  "  //--- Display warning issues\n"
   "    for issue in self.mIssueArray {\n"
-  "      if issue.mIsValid, let p = self.pointForCharacter (atIndex: issue.mStartLocation) {\n"
+  "      if issue.mIsValid, issue.kind == .warning, let p = self.pointForCharacter (atIndex: issue.mStartLocation) {\n"
   "        let rect = NSRect (\n"
   "          x: ISSUE_MARK_WIDTH,\n"
   "          y: p.y + ISSUE_MARK_WIDTH,\n"
@@ -200717,10 +200994,21 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "          height: ISSUE_MARK_WIDTH * 2.0\n"
   "        )\n"
   "        let bp = NSBezierPath (ovalIn: rect)\n"
-  "        switch issue.kind {\n"
-  "        case .error : NSColor.systemRed.setFill ()\n"
-  "        case .warning : NSColor.systemOrange.setFill ()\n"
-  "        }\n"
+  "        NSColor.systemOrange.setFill ()\n"
+  "        bp.fill()\n"
+  "      }\n"
+  "    }\n"
+  "  //--- Display error issues\n"
+  "    for issue in self.mIssueArray {\n"
+  "      if issue.mIsValid, issue.kind == .error, let p = self.pointForCharacter (atIndex: issue.mStartLocation) {\n"
+  "        let rect = NSRect (\n"
+  "          x: ISSUE_MARK_WIDTH,\n"
+  "          y: p.y + ISSUE_MARK_WIDTH,\n"
+  "          width: ISSUE_MARK_WIDTH * 2.0,\n"
+  "          height: ISSUE_MARK_WIDTH * 2.0\n"
+  "        )\n"
+  "        let bp = NSBezierPath (ovalIn: rect)\n"
+  "        NSColor.systemRed.setFill ()\n"
   "        bp.fill()\n"
   "      }\n"
   "    }\n"
@@ -200834,7 +201122,7 @@ const RegularFileWrapper gWrapperFile_63_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
- 46211, // Text length
+ 46615, // Text length
   gWrapperFileContent_63_libpmFileWrapper
 ) ;
 
@@ -201572,7 +201860,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "extension KeyEquivalent {\n"
+  "private extension KeyEquivalent {\n"
   "  static let shiftTabKey = KeyEquivalent (\"\\u{19}\")\n"
   "}\n"
   "\n"
@@ -201797,7 +202085,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  private func hTabKeyAction (selectedRangeBinding inSelectedRangeBinding : Binding <NSRange>) -> KeyPress.Result {\n"
-  "    DispatchQueue.main.async {\n"
+  "    Task { @MainActor in\n"
   "      self.mSharedTextModel.performHTabKeyAction (selectedRange: self.$mSharedTextModel.mTopViewSelection)\n"
   "    }\n"
   "    return .handled\n"
@@ -201806,7 +202094,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  private func shiftHTabKeyAction (selectedRangeBinding inSelectedRangeBinding : Binding <NSRange>) -> KeyPress.Result {\n"
-  "    DispatchQueue.main.async {\n"
+  "    Task { @MainActor in\n"
   "      self.mSharedTextModel.performShiftHTabKeyAction (selectedRange: self.$mSharedTextModel.mTopViewSelection)\n"
   "    }\n"
   "    return .handled\n"
@@ -201838,7 +202126,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "        Spacer ()\n"
   "        Button (\"Ok\") {\n"
   "          self.mIsPresentingGotoLineSheetForTopView = false\n"
-  "          let range = self.mSharedTextModel.mDocumentString.lineRange (forLineNumber: self.mCurrentLine)\n"
+  "          let range = self.mSharedTextModel.documentString.lineRange (forLineNumber: self.mCurrentLine)\n"
   "          self.mSharedTextModel.mTopViewSelection = NSRange (location: range.location, length: 0)\n"
   "        }\n"
   "        .keyboardShortcut (.defaultAction)\n"
@@ -201846,7 +202134,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "      }\n"
   "    }.padding (12).frame (width: 250)\n"
   "    .onAppear {\n"
-  "      let lc = self.mSharedTextModel.mDocumentString.lineAndColumn (forLocation: self.mSharedTextModel.mTopViewSelection.location)\n"
+  "      let lc = self.mSharedTextModel.documentString.lineAndColumn (forLocation: self.mSharedTextModel.mTopViewSelection.location)\n"
   "      self.mCurrentLine = lc.line\n"
   "    }\n"
   "  }\n"
@@ -201876,7 +202164,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "        Spacer ()\n"
   "        Button (\"Ok\") {\n"
   "          self.mIsPresentingGotoLineSheetForBottomView = false\n"
-  "          let range = self.mSharedTextModel.mDocumentString.lineRange (forLineNumber: self.mCurrentLine)\n"
+  "          let range = self.mSharedTextModel.documentString.lineRange (forLineNumber: self.mCurrentLine)\n"
   "          self.mSharedTextModel.mBottomViewSelection = NSRange (location: range.location, length: 0)\n"
   "        }\n"
   "        .keyboardShortcut (.defaultAction)\n"
@@ -201884,7 +202172,7 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "      }\n"
   "    }.padding (12).frame (width: 250)\n"
   "    .onAppear {\n"
-  "      let lc = self.mSharedTextModel.mDocumentString.lineAndColumn (forLocation: self.mSharedTextModel.mBottomViewSelection.location)\n"
+  "      let lc = self.mSharedTextModel.documentString.lineAndColumn (forLocation: self.mSharedTextModel.mBottomViewSelection.location)\n"
   "      self.mCurrentLine = lc.line\n"
   "    }\n"
   "  }\n"
@@ -201900,7 +202188,7 @@ const RegularFileWrapper gWrapperFile_65_libpmFileWrapper (
   "TextSyntaxColoringView.swift",
   "swift",
   true, // Text file
- 14419, // Text length
+ 14411, // Text length
   gWrapperFileContent_65_libpmFileWrapper
 ) ;
 

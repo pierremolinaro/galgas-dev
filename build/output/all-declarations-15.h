@@ -947,17 +947,6 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension func '@lexicalExpressionAST generateConditionCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string callExtensionGetter_generateConditionCode (const class cPtr_lexicalExpressionAST * inObject,
-                                                            const class GGS_lexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
 //Extension func '@selfMutability propertiesAreMutable' (as function)
 //
 //--------------------------------------------------------------------------------------------------
@@ -965,6 +954,17 @@ class GGS_string callExtensionGetter_generateConditionCode (const class cPtr_lex
 class GGS_bool extensionGetter_propertiesAreMutable (const class GGS_selfMutability & inObject,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@lexicalExpressionAST checkLexicalExpression'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_checkLexicalExpression (class cPtr_lexicalExpressionAST * inObject,
+                                                 class GGS_lexiqueAnalysisContext & io__5F_ioLexiqueAnalysisContext,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //

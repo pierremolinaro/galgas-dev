@@ -16,24 +16,6 @@
 // DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
-//!   AST
-//--------------------------------------------------------------------------------------------------
-
-final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mReceiverExpression
-  private let @location mEndOfReceiverExpression
-  private let @lstring mTypeName
-}
-
-//································································································
-
-final class @castInExpressionAST : @semanticExpressionAST {
-  private let @semanticExpressionAST mReceiverExpression
-  private let @location mEndOfReceiverExpression
-  private let @lstring mTypeName
-}
-
-//--------------------------------------------------------------------------------------------------
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
@@ -42,7 +24,7 @@ syntax extension galgas4ExpressionSyntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <expression> (?!@galgasDeclarationAST ioDeclarations,
-                    !@semanticExpressionAST outExpression ) {
+                     !@semanticExpressionAST outExpression) {
     <expression_or> (!?ioDeclarations, ?outExpression)
     select
     or
@@ -58,7 +40,7 @@ syntax extension galgas4ExpressionSyntax {
       let endOfReceiverExpression = @location.here
       $as$
       $@type$ (?let typeName)
-      outExpression = @castInExpressionAST (
+      outExpression = @asCastingInExpressionAST (
         outExpression,
         endOfReceiverExpression,
         typeName
@@ -66,237 +48,145 @@ syntax extension galgas4ExpressionSyntax {
     end
   }
 
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  rule <comma_separated_expression> (?!@galgasDeclarationAST ioDeclarations,
-//                                     ![@CommaSeparatedExpressionElement] outExpressionList) {
-//    outExpressionList = @()
-//    repeat
-//      select
-//        let @lstring varName
-//        let @bool isConstant
-//        select
-//          $var$
-//          $identifier$ (?varName)
-//          isConstant = false
-//        or
-//          $let$
-//          isConstant = true
-//          select
-//            $identifier$ (?varName)
-//           or
-//             $*$
-//             varName = "".here
-//          end
-//        end
-//        $=$
-//        <expression_or> (!?ioDeclarations, ?let expression)
-//        let endOfReceiverExpression = @location.here
-//        select
-//          outExpressionList ++= @(.letVarExp (
-//            !varName: varName,
-//            !isConstant: isConstant,
-//            !exp: expression,
-//            !endOfExp: endOfReceiverExpression,
-//            !typeName: "".here
-//          ))
-//        or
-//          $as$
-//          <type_definition> (!?ioDeclarations, ?let typeName)
-//          outExpressionList ++= @(.letVarExp (
-//            !varName: varName,
-//            !isConstant: isConstant,
-//            !exp: expression,
-//            !endOfExp: endOfReceiverExpression,
-//            !typeName: typeName
-//          ))
-//        end
-//      or
-//        <expression> (!?ioDeclarations, ?let expression)
-//        outExpressionList ++= @(.regularExp (!exp: expression, !endOfExp: .here))
-//      end
-//    while
-//      $,$
-//    end
-//  }
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  rule <comma_separated_expression> (?!@galgasDeclarationAST ioDeclarations,
-//                                     ![@CommaSeparatedExpressionElement] outExpressionList) {
-//    outExpressionList = @()
-//    repeat
-//      select
-//        let @lstring varName
-//        let @bool isConstant
-//        select
-//          $var$
-//          $identifier$ (?varName)
-//          isConstant = false
-//        or
-//          $let$
-//          isConstant = true
-//          select
-//            $identifier$ (?varName)
-//           or
-//             $*$
-//             varName = "".here
-//          end
-//        end
-//        $=$
-//        <expression_or> (!?ioDeclarations, ?let expression)
-//        let endOfReceiverExpression = @location.here
-//        select
-//          outExpressionList ++= @(.letVarExp (
-//            !varName: varName,
-//            !isConstant: isConstant,
-//            !exp: expression,
-//            !endOfExp: endOfReceiverExpression,
-//            !typeName: "".here
-//          ))
-//        or
-//          $as$
-//          <type_definition> (!?ioDeclarations, ?let typeName)
-//          outExpressionList ++= @(.letVarExp (
-//            !varName: varName,
-//            !isConstant: isConstant,
-//            !exp: expression,
-//            !endOfExp: endOfReceiverExpression,
-//            !typeName: typeName
-//          ))
-//        end
-//      or
-//        <expression> (!?ioDeclarations, ?let expression)
-//        outExpressionList ++= @(.regularExp (!exp: expression, !endOfExp: .here))
-//      end
-//    while
-//      $,$
-//    end
-//  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//!   @asCastingInExpressionAST
+//--------------------------------------------------------------------------------------------------
+
+final class @asCastingInExpressionAST : @semanticExpressionAST {
+  private let @semanticExpressionAST mReceiverExpression
+  private let @location mEndOfReceiverExpression
+  private let @lstring mTypeName
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+    self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap ioTypeMap,
+                                           ?!@localVarManager ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
+  //--- Receiver expression analysis
+    self.mReceiverExpression.analyzeSemanticExpression
+      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      !?ioUsefulEntitiesGraph,
+      !inferenceType: @unifiedTypeMapEntry.null,
+      inAnalysisContext,
+      !?ioTypeMap,
+      !?ioVariableMap,
+      ?let @semanticExpressionForGeneration expression
+     )
+  //--- Get type information
+     let type = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
+  //--- This type is a class type
+    if expression.mResultType.definition.typeKind.isClassType then
+    //--- Check expression type is a descendant of named type
+      var @unifiedTypeMapEntry t = type
+      var @bool found = t == expression.mResultType
+      loop (ioTypeMap.count + 1)
+      while (not found) & not t.definition.superType.isNull do
+        t = t.definition.superType
+        found = t == expression.mResultType
+      end
+      if not found then
+        error self.mTypeName
+        :"the '@" + self.mTypeName + "' is not a descendant of the '@"
+        + expression.mResultType.definition.typeName.string + "' type of the cast expression"
+      end
+    else
+      error expression.mLocation:
+        "cast expression should be a class instance: it is an @"
+       + expression.mResultType.definition.typeName.string + " instance"
+    end
+  //--- Generate expression
+    outExpression = @asCastingInExpressionForGeneration (
+      type,
+      self.mTypeName.location,
+      expression,
+      self.mTypeName.string,
+      type
+    )
+  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
 
 //--------------------------------------------------------------------------------------------------
-//! SEMANTICS
+//!   @testDynamicClassInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-override proc @testDynamicClassInExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap ioTypeMap
-) {
-  self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
-}
+final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
+  private let @semanticExpressionAST mReceiverExpression
+  private let @location mEndOfReceiverExpression
+  private let @lstring mTypeName
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @testDynamicClassInExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  ?!@localVarManager ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
-) {
-//--- Receiver expression analysis
-  self.mReceiverExpression.analyzeSemanticExpression
-    (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
-    !?ioUsefulEntitiesGraph,
-    !inferenceType: @unifiedTypeMapEntry.null,
-    inAnalysisContext,
-    !?ioTypeMap,
-    !?ioVariableMap,
-    ?let expression
-  )
-//--- Get type information
-   let castType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
-//--- This type is either a class
-  if expression.mResultType.definition.typeKind.isClassType then
-  //--- Check expression type is a descendant of named type
-    var @unifiedTypeMapEntry t = castType
-    var @bool found = t == expression.mResultType
-    loop (ioTypeMap.count + 1)
-    while (not found) & not t.definition.superType.isNull do
-      t = t.definition.superType
-      found = t == expression.mResultType
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+    self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap ioTypeMap,
+                                           ?!@localVarManager ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
+  //--- Receiver expression analysis
+    self.mReceiverExpression.analyzeSemanticExpression
+      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      !?ioUsefulEntitiesGraph,
+      !inferenceType: @unifiedTypeMapEntry.null,
+      inAnalysisContext,
+      !?ioTypeMap,
+      !?ioVariableMap,
+      ?let expression
+    )
+  //--- Get type information
+     let castType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
+  //--- This type is either a class
+    if expression.mResultType.definition.typeKind.isClassType then
+    //--- Check expression type is a descendant of named type
+      var @unifiedTypeMapEntry t = castType
+      var @bool found = t == expression.mResultType
+      loop (ioTypeMap.count + 1)
+      while (not found) & not t.definition.superType.isNull do
+        t = t.definition.superType
+        found = t == expression.mResultType
+      end
+      if not found then
+        error self.mTypeName
+        :"the '@" + self.mTypeName + "' is not a descendant of the '@" + expression.mResultType.definition.typeName.string + "' type of the cast expression"
+      end
+    else
+      error expression.mLocation: "expression should be a class instance: it is an @"
+       + expression.mResultType.definition.typeName.string + " instance"
     end
-    if not found then
-      error self.mTypeName
-      :"the '@" + self.mTypeName + "' is not a descendant of the '@" + expression.mResultType.definition.typeName.string + "' type of the cast expression"
-    end
-  else
-    error expression.mLocation: "expression should be a class instance: it is an @"
-     + expression.mResultType.definition.typeName.string + " instance"
-  end
-//--- Generate expression
-  outExpression = @testDynamicClassInExpressionForGeneration (
-    inAnalysisContext.predefinedTypes.mBoolType,
-    self.mTypeName.location,
-    expression,
-    castType
-  )
-}
+  //--- Generate expression
+    outExpression = @testDynamicClassInExpressionForGeneration (
+      inAnalysisContext.predefinedTypes.mBoolType,
+      self.mTypeName.location,
+      expression,
+      castType
+    )
+  }
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @castInExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap ioTypeMap
-) {
-  self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @castInExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  ?!@localVarManager ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
-) {
-//--- Receiver expression analysis
-  self.mReceiverExpression.analyzeSemanticExpression
-    (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
-    !?ioUsefulEntitiesGraph,
-    !inferenceType: @unifiedTypeMapEntry.null,
-    inAnalysisContext,
-    !?ioTypeMap,
-    !?ioVariableMap,
-    ?let @semanticExpressionForGeneration expression
-   )
-//--- Get type information
-   let type = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
-//--- This type is a class type
-  if expression.mResultType.definition.typeKind.isClassType then
-  //--- Check expression type is a descendant of named type
-    var @unifiedTypeMapEntry t = type
-    var @bool found = t == expression.mResultType
-    loop (ioTypeMap.count + 1)
-    while (not found) & not t.definition.superType.isNull do
-      t = t.definition.superType
-      found = t == expression.mResultType
-    end
-    if not found then
-      error self.mTypeName
-      :"the '@" + self.mTypeName + "' is not a descendant of the '@"
-      + expression.mResultType.definition.typeName.string + "' type of the cast expression"
-    end
-  else
-    error expression.mLocation:
-      "cast expression should be a class instance: it is an @"
-     + expression.mResultType.definition.typeName.string + " instance"
-  end
-//--- Generate expression
-  outExpression = @castInExpressionForGeneration (
-    type,
-    self.mTypeName.location,
-    expression,
-    self.mTypeName.string,
-    type
-  )
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -306,76 +196,85 @@ override proc @castInExpressionAST.analyzeSemanticExpression
 final class @testDynamicClassInExpressionForGeneration : @semanticExpressionForGeneration {
   private let @semanticExpressionForGeneration mReceiverExpression
   private let @unifiedTypeMapEntry mCastType
-}
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @testDynamicClassInExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
-  ?!@stringset ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
-  let typeNameRepresentation = self.mCastType.definition.typeName.string.identifierRepresentation
-//--- Receiver expression
-  self.mReceiverExpression.generateExpression
-    (!?ioGeneratedCode,
-    !?ioInclusionSet,
-    !?ioTemporaryVariableIndex,
-    !?ioUnusedVariableCppNameSet,
-    ?let @string receiverExpression
-  )
-//--- Generated test
-  self.mCastType.addHeaderFileName (!?ioInclusionSet)
-  outCppExpression = "GGS_bool (nullptr != dynamic_cast <const cPtr_"
-  + typeNameRepresentation
-  + " *> (" + receiverExpression + ".ptr ()))"
+  override proc generateExpression (?!@string ioGeneratedCode,
+                                    ?!@stringset ioInclusionSet,
+                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    let typeNameRepresentation = self.mCastType.definition.typeName.string.identifierRepresentation
+  //--- Receiver expression
+    self.mReceiverExpression.generateExpression
+      (!?ioGeneratedCode,
+      !?ioInclusionSet,
+      !?ioTemporaryVariableIndex,
+      !?ioUnusedVariableCppNameSet,
+      ?let @string receiverExpression
+    )
+  //--- Generated test
+    self.mCastType.addHeaderFileName (!?ioInclusionSet)
+    outCppExpression = "GGS_bool (nullptr != dynamic_cast <const cPtr_"
+    + typeNameRepresentation
+    + " *> (" + receiverExpression + ".ptr ()))"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @castInExpressionForGeneration.generateExpression
-  (?!@string ioGeneratedCode,
-  ?!@stringset ioInclusionSet,
-  ?!@u32 ioTemporaryVariableIndex,
-  ?!@stringset ioUnusedVariableCppNameSet,
-  !@string outCppExpression
-) {
-  self.mCastType.addHeaderFileName (!?ioInclusionSet)
-  outCppExpression = "temp_" + ioTemporaryVariableIndex.string
-  ioTemporaryVariableIndex += 1
-//--- Receiver expression
-  self.mReceiverExpression.generateExpression
-    (!?ioGeneratedCode,
-    !?ioInclusionSet,
-    !?ioTemporaryVariableIndex,
-    !?ioUnusedVariableCppNameSet,
-    ?let @string receiverExpression
-  )
-//---
-  ioGeneratedCode += "GGS_" + self.mTypeName.identifierRepresentation
-  + " " + outCppExpression + " ;\n"
-  + "if (" + receiverExpression + ".isValid ()) {\n"
-  !?ioGeneratedCode.incIndentation (2)
-//---
-  ioGeneratedCode +=
-    "if (nullptr != dynamic_cast <const cPtr_"
-  + self.mTypeName.identifierRepresentation
-  + " *> (" + receiverExpression + ".ptr ())) {\n"
-  + "  " + outCppExpression + " = (cPtr_" + self.mTypeName.identifierRepresentation + " *) "
-  + receiverExpression + ".ptr () ;\n"
-  + "}else{\n"
-  !?ioGeneratedCode.incIndentation (2)
-  ioGeneratedCode +=
-    gCompilerCppName + "->castError (\""
-  + self.mTypeName.identifierRepresentation
-  + "\", " + receiverExpression + ".ptr ()->classDescriptor ()"
-  + self.mLocation.commaSourceFile + ") ;\n"
-  !?ioGeneratedCode.decIndentation (2)
-  !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
-  ioGeneratedCode += "}\n"
-  !?ioGeneratedCode.decIndentation (2)
-  ioGeneratedCode += "}\n"
+final class @asCastingInExpressionForGeneration : @semanticExpressionForGeneration {
+  public let @semanticExpressionForGeneration mReceiverExpression
+  public let @string mTypeName
+  public let @unifiedTypeMapEntry mCastType
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc generateExpression (?!@string ioGeneratedCode,
+                                    ?!@stringset ioInclusionSet,
+                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    self.mCastType.addHeaderFileName (!?ioInclusionSet)
+    outCppExpression = "temp_" + ioTemporaryVariableIndex.string
+    ioTemporaryVariableIndex += 1
+  //--- Receiver expression
+    self.mReceiverExpression.generateExpression (
+      !?ioGeneratedCode,
+      !?ioInclusionSet,
+      !?ioTemporaryVariableIndex,
+      !?ioUnusedVariableCppNameSet,
+      ?let @string receiverExpression
+    )
+  //---
+    ioGeneratedCode += "GGS_" + self.mTypeName.identifierRepresentation
+      + " " + outCppExpression + " ;\n"
+      + "if (" + receiverExpression + ".isValid ()) {\n"
+    !?ioGeneratedCode.incIndentation (2)
+  //---
+    ioGeneratedCode += "if (nullptr != dynamic_cast <const cPtr_"
+      + self.mTypeName.identifierRepresentation
+      + " *> (" + receiverExpression + ".ptr ())) {\n"
+      + "  " + outCppExpression + " = (cPtr_" + self.mTypeName.identifierRepresentation + " *) "
+      + receiverExpression + ".ptr () ;\n"
+      + "}else{\n"
+    !?ioGeneratedCode.incIndentation (2)
+    ioGeneratedCode += gCompilerCppName + "->castError (\""
+      + self.mTypeName.identifierRepresentation
+      + "\", " + receiverExpression + ".ptr ()->classDescriptor ()"
+      + self.mLocation.commaSourceFile + ") ;\n"
+    !?ioGeneratedCode.decIndentation (2)
+    !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
+    ioGeneratedCode += "}\n"
+    !?ioGeneratedCode.decIndentation (2)
+    ioGeneratedCode += "}\n"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
