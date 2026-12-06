@@ -48,7 +48,7 @@ Note that the first character of the \emph{inBitString} argument value correspon
 \textbf{Exemple :}
 \begin{galgas4}
 @u64 v [uint64BaseValueWithCompressedBitString !"01XX10"]
-log v # Displays <@u64:18>
+log v // Displays <@u64:18>
 \end{galgas4}
 
 
@@ -73,7 +73,7 @@ Note that the first '0' or '1' character of the \emph{inBitString} argument valu
 \textbf{Exemple :}
 \begin{galgas4}
 @u64 v [uint64MaskWithCompressedBitString !"01XX10"] ;
-log v ; # Displays <@u64:51> ;
+log v ; // Displays <@u64:51> ;
 \end{galgas4}
 
 
@@ -96,7 +96,7 @@ Note that the first '1' character of the \emph{inBitString} argument value corre
 \textbf{Exemple :}
 \begin{galgas4}
 @u64 v [uint64WithBitString !"0101"]] ;
-log v ; # Displays <@u64:5> ;
+log v ; // Displays <@u64:5> ;
 \end{galgas4}
 
 
@@ -111,9 +111,9 @@ La chaîne obtenue comporte exactement 14 lettres minuscules. C'est en fait une 
 
 
 \begin{galgas4}
-  message [0L alphaString] + "\n"          # aaaaaaaaaaaaaa
-  message [12_345L alphaString] + "\n"     # aaaaaaaaaaasgv
-  message [@u64.max alphaString] + "\n" # hlhxczmxsyumqp
+  message [0L alphaString] + "\n"          // aaaaaaaaaaaaaa
+  message [12_345L alphaString] + "\n"     // aaaaaaaaaaasgv
+  message [@u64.max alphaString] + "\n" // hlhxczmxsyumqp
 \end{galgas4}
 
 \subsectionGetter{bigint}{uint64}
@@ -121,7 +121,7 @@ La chaîne obtenue comporte exactement 14 lettres minuscules. C'est en fait une 
 Ce \emph{getter} permet de convertir un \ggsq!@u64! en \ggsq!@bigint!. Comme la plage des valeurs des \ggsq!bigint! n'est limitée que par la mémoire disponible, il n'échoue jamais.
 
 \begin{galgas4}
-  message [[1234L bigint] string] + "\n" # 1234
+  message [[1234L bigint] string] + "\n" // 1234
 \end{galgas4}
 
 
@@ -161,7 +161,7 @@ If \ggsq=inGroup= is equal to zero, a run-time error is raised.
 
 For example:
 \begin{galgas4}
-let s = [0x123456789ABCDEF0L hexStringSeparatedBy !'_' !4] # 0x1234_5678_9ABC_DEF0
+let s = [0x123456789ABCDEF0L hexStringSeparatedBy !'_' !4] // 0x1234_5678_9ABC_DEF0
 \end{galgas4}
 
 
@@ -220,7 +220,7 @@ Returns an \refTypePredefini{uint} value, extracted from a bit slice of the rece
 \textbf{Exemple :}
 \begin{galgas4}
 @u64 v = 0x1234_5678_9ABC_DEF0L
-@u32 result = [v uintSlice !4 !5] # The result value is 0x8_9ABC
+@u32 result = [v uintSlice !4 !5] // The result value is 0x8_9ABC
 \end{galgas4}
 
 
@@ -294,11 +294,11 @@ La variable cible \ggsq!x!, comme l'expression source \ggsq!y! doivent être du 
 
 Incrémentation et décrémentation sont des instructions, et ne peuvent pas apparaître des expressions.
 \begin{galgas4}
-@u64 n = ... ; n ++ # Incrémentation
+@u64 n = ... ; n ++ // Incrémentation
 \end{galgas4}
 
 \begin{galgas4}
-@u64 n = ... ; n -- # Décrémentation
+@u64 n = ... ; n -- // Décrémentation
 \end{galgas4}
 
 

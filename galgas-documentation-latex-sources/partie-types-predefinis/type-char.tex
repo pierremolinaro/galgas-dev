@@ -67,7 +67,7 @@ Character Constant & Meaning \\
 Where \emph{ABCD} is a four digit hexadecimal number that represents an assigned Unicode point code. For example:
 
 \begin{galgas4}
-var myChar = '\u03A0' # The 'SIGMA' character
+var myChar = '\u03A0' // The 'SIGMA' character
 \end{galgas4}
 
 Note: an unassigned point code (as \texttt{\textquotesingle\textbackslash FFFF\textquotesingle}) raises a compile-time error.
@@ -84,7 +84,7 @@ Character Constant & Meaning \\
 Where \emph{abcdxyzt} is a eight digit hexadecimal number that represents an assigned Unicode point code. For example:
 
 \begin{galgas4}
-var myChar = '\U00010170' # 'GREEK ACROPHONIC NAXIAN FIVE HUNDRED' character
+var myChar = '\U00010170' // 'GREEK ACROPHONIC NAXIAN FIVE HUNDRED' character
 \end{galgas4}
 
 Note: an unassigned point code (as \texttt{\textquotesingle\textbackslash U0000FFFF\textquotesingle}) raises a compile-time error.
@@ -323,7 +323,7 @@ Returns the unicode name of the receiver's value: for an decimal string represen
 
 \textbf{Exemple :}
 \begin{galgas4}
-['Æ' unicodeName] # returns "LATIN CAPITAL LETTER AE"
+['Æ' unicodeName] // returns "LATIN CAPITAL LETTER AE"
 \end{galgas4}
 
 
@@ -339,8 +339,8 @@ Returns the lowercase character corresponding to the receiver's value: if the re
 
 \textbf{Exemple :}
 \begin{galgas4}
-['Æ' unicodeToLower] # returns 'æ'
-['æ' unicodeToLower] # returns 'æ'
+['Æ' unicodeToLower] // returns 'æ'
+['æ' unicodeToLower] // returns 'æ'
 \end{galgas4}
 
 
@@ -356,8 +356,8 @@ Returns the uppercase character corresponding to the receiver's value: if the re
 
 \textbf{Exemple :}
 \begin{galgas4}
-['Æ' unicodeToUpper] # returns 'Æ'
-['æ' unicodeToUpper] # returns 'Æ'
+['Æ' unicodeToUpper] // returns 'Æ'
+['æ' unicodeToUpper] // returns 'Æ'
 \end{galgas4}
 
 

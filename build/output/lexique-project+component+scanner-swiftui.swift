@@ -229,7 +229,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
                                                    editedRange inEditedRange : NSRange,
                                                    changeInLength inDelta : Int,
                                                    popMenuItems ioPopupMenuItems : inout [IdentifiableAttributedString]) {
-    if self.mDebug { Swift.print ("performLexicalAnalysisAndColoring \(inEditedRange), delta \(inDelta)") }
+    if self.mDebug { Swift.print ("performLexicalAnalysisAndColoring \(inEditedRange), delta \(inDelta), \(self.mTokenArray.count) tokens") }
     let nsString = inTextStorage.string as NSString
   //---
     var savedTokenCount = 0

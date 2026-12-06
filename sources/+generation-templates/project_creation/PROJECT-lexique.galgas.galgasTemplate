@@ -4,9 +4,9 @@ lexique %!PROJECT_NAME%_lexique {
 //   Identifiers and keywords
 //-----------------------------------------------------------------------------------------------------------------------
 
-@string tokenString
+var @string tokenString
 
-$identifier$ ! tokenString #errorMessage "an identifier"
+case $identifier$ ! tokenString #errorMessage "an identifier"
 
 //--- This is the keyword list
 list keyWordList style keywordsStyle #errorMessage "the '\%K' keyword" {
@@ -26,8 +26,8 @@ rule 'a'->'z' |  'A'->'Z' {
 //   Literal decimal integers
 //-----------------------------------------------------------------------------------------------------------------------
 
-@u32 uint32value
-$integer$ !uint32value style integerStyle #errorMessage "a 32-bit unsigned decimal number"
+var @u32 uint32value
+case $integer$ !uint32value style integerStyle #errorMessage "a 32-bit unsigned decimal number"
 
 #errorMessage decimalNumberTooLarge : "decimal number too large"
 #errorMessage internalError : "internal error"
@@ -39,7 +39,7 @@ rule '0'->'9' {
     enterCharacterIntoString (!?tokenString !*)
   while '_' :
   end
-  convertDecimalStringIntoUInt (!tokenString !?uint32value error decimalNumberTooLarge, internalError)
+  convertDecimalStringToU32 (!tokenString !?uint32value error decimalNumberTooLarge, internalError)
   send $integer$
 }
 
@@ -47,8 +47,7 @@ rule '0'->'9' {
 //   Literal character strings
 //-----------------------------------------------------------------------------------------------------------------------
 
-$"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
-
+case $"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
 
 #errorMessage incorrectStringEnd : "string does not end with '\"'"
 
@@ -79,7 +78,7 @@ rule list delimitorsList
 //   Comments
 //-----------------------------------------------------------------------------------------------------------------------
 
-$comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
+case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
 rule "//" {
   repeat
   while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :

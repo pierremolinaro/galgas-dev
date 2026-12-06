@@ -16,4 +16,4 @@ cd $DIR &&
 #--- Reconstruire la table des mots réservés et celle des délimiteurs (galgas 4)
 ../makefile-unix/galgas4 --output-keyword-list-file=galgasScanner4:galgasKeyWordList:5:\\ggsq!:!:partie-utilisation/included-keyword-list-4.tex &&
 ../makefile-unix/galgas4 --output-keyword-list-file=galgasScanner4:galgasDelimitorsList:10:\\ggsq0:0:partie-utilisation/included-delimiter-list-4.tex &&
-../makefile-unix/galgas4 --output-keyword-list-file=galgasScanner4:attributeKeyWordList:2:\\ggsq!%:!:partie-utilisation/included-attribute-list-4.tex
+../makefile-unix/galgas4 --output-keyword-list-file=galgasScanner4:attributeKeyWordList:2:\\ggsq!#:!:partie-utilisation/included-attribute-list-4.tex

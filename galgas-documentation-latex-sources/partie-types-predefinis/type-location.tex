@@ -86,7 +86,7 @@ The returned object responds \ggsq+true+ to the \refGetterPage{location}{isNowhe
 \subsectionGetter{column}{location}
 
 \begin{galgas4}
-getter column -> @u32 # Obsolete, use endColumn
+getter column -> @u32 // Obsolete, use endColumn
 \end{galgas4}
 
 Returns an \ggsq+@u32+ value containing the column of the receiver's value ; this getter raises a run-time error if the receiver's value responds \ggsq+true+ to the \refGetterPage{location}{isNowhere}.
@@ -140,7 +140,7 @@ Returns an \ggsq+@bool+ value indicating whether the receiver'value points out a
 \subsectionGetter{line}{location}
 
 \begin{galgas4}
-getter line -> @u32  # Obsolete, use endLine
+getter line -> @u32  // Obsolete, use endLine
 \end{galgas4}
 
 Returns an \ggsq+@u32+ value containing the end line of the receiver's value. This getter raises a run-time error if the receiver's value responds \ggsq+true+ to the \refGetterPage{location}{isNowhere}.
@@ -150,7 +150,7 @@ Returns an \ggsq+@u32+ value containing the end line of the receiver's value. Th
 \subsectionGetter{locationIndex}{location}
 
 \begin{galgas4}
-getter locationIndex -> @u32 # Obsolete, use endLocationIndex
+getter locationIndex -> @u32 // Obsolete, use endLocationIndex
 \end{galgas4}
 
 Returns an \ggsq+@u32+ value containing the the offset from the the beginning of the source of the location defined by receiver's value. This getter raises a run-time error if the receiver's value responds \ggsq+true+ to the \refGetterPage{location}{isNowhere}.
@@ -160,7 +160,7 @@ Returns an \ggsq+@u32+ value containing the the offset from the the beginning of
 \subsectionGetter{locationString}{location}
 
 \begin{galgas4}
-getter locationString -> @string # Obsolete use endLocationString
+getter locationString -> @string // Obsolete use endLocationString
 \end{galgas4}
 
 Returns an \ggsq+@string+ object that contains a string representation of the end location defined by receiver's value. This getter raises a run-time error if the receiver's value responds \ggsq+true+ to the \refGetterPage{location}{isNowhere}.

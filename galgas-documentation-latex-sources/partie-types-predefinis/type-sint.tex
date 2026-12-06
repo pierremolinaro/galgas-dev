@@ -52,7 +52,7 @@ getter bigint -> @bigint
 Ce \emph{getter} permet de convertir un \ggsq!@s32! en \ggsq!@bigint!. Comme la plage des valeurs des \ggsq!bigint! n'est limitée que par la mémoire disponible, il n'échoue jamais.
 
 \begin{galgas4}
-  message [[-1234S bigint] string] + "\n" # -1234
+  message [[-1234S bigint] string] + "\n" // -1234
 \end{galgas4}
 
 
@@ -77,7 +77,7 @@ If \ggsq=inGroup= is equal to zero, a run-time error is raised.
 
 For example:
 \begin{galgas4}
-let s = [0x12345678S hexStringSeparatedBy !'_' !2] # 0x12_34_56_78
+let s = [0x12345678S hexStringSeparatedBy !'_' !2] // 0x12_34_56_78
 \end{galgas4}
 
 
@@ -188,11 +188,11 @@ La variable cible \ggsq!x!, comme l'expression source \ggsq!y! doivent être du 
 
 Incrémentation et décrémentation sont des instructions, et ne peuvent pas apparaître des expressions.
 \begin{galgas4}
-@s32 n = ... ; n ++ # Incrémentation
+@s32 n = ... ; n ++ // Incrémentation
 \end{galgas4}
 
 \begin{galgas4}
-@s32 n = ... ; n -- # Décrémentation
+@s32 n = ... ; n -- // Décrémentation
 \end{galgas4}
 
 

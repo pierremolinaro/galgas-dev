@@ -2,7 +2,7 @@
 %!TEX root = ../galgas-book.tex
 
 %--------------------------------------------------------------
-\chapter{Élements lexicaux (GALGAS 4)}
+\chapter{Élements lexicaux}
 %-------------------------------------------------------------
 
 \tableDesMatieresLocaleDeProfondeurRelative{1}
@@ -257,13 +257,12 @@ Plusieurs séquences d'échappements sont définies et listées dans le \refTabl
 Un nom de type~:
 \begin{itemize}
   \item commence par un caractère « \texttt{@}~»~;
-  \item est suivi par un ou plusieurs chiffres ou lettres~;
-  \item est suivi éventuellement par un tiret « \texttt{-} », lui-même suivi par un ou plusieurs chiffres ou lettres.
+  \item est suivi par un ou plusieurs chiffres ou lettres.
 \end{itemize}
 
 Par exemple~:
 \begin{galgas4}
- @string, @stringlist-element, @2stringlist
+ @string, @stringlist, @2stringlist
 \end{galgas4}
 
 
@@ -274,7 +273,7 @@ Par exemple~:
 
 Un attribut~:
 \begin{itemize}
-  \item commence par un caractère «~\texttt{\%}~»~;
+  \item commence par un caractère «~\texttt{\#}~»~;
   \item est suivi par une lettre Unicode~;
   \item est suivi par une ou plusieurs lettres Unicode, chiffres décimaux, «~\texttt{-}~» ou «~\texttt{\_}~».
 \end{itemize}

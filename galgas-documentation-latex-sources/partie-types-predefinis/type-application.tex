@@ -20,7 +20,7 @@ constructor @application galgasVersionString -> @string
 Ce constructeur renvoie la version du compilateur GALGAS qui a engendré cet exécutable. Pour le compilateur correspondant à cette documentation, la chaîne renvoyée est \ggsq+"GALGASBETAVERSION"+ :
 
 \begin{galgas4}
-let s = @application.galgasVersionString # "GALGASBETAVERSION"
+let s = @application.galgasVersionString // "GALGASBETAVERSION"
 \end{galgas4}
 
 
@@ -46,7 +46,7 @@ project (1:2:3) -> "logo" {
 
 La chaîne renvoyée est \ggsq+"1.2.3"+:
 \begin{galgas4}
-let s = @application.projectVersionString # "1.2.3"
+let s = @application.projectVersionString // "1.2.3"
 \end{galgas4}
 
 
@@ -508,7 +508,7 @@ Les deux options de la ligne de commande \emph{quiet} et \emph{verbose} s'exclue
 Par exemple :
 \begin{galgas4}
 if @application.verboseOutput then
-  # impressions de la sortie verbeuse
+  // impressions de la sortie verbeuse
 end
 \end{galgas4}
 
@@ -552,7 +552,7 @@ lexique monLexique {
 Alors :
 \begin{galgas4}
 let theList = @application.keywordIdentifierSet
-log theList # "monLexique:mots1", "monLexique:mots2"
+log theList // "monLexique:mots1", "monLexique:mots2"
 \end{galgas4}
 
 
@@ -584,7 +584,7 @@ lexique monLexique {
 Alors :
 \begin{galgas4}
 let theList = @application.keywordListForIdentifier {!"monLexique:mots"}
-log theList # "a", "b", "c"
+log theList // "a", "b", "c"
 \end{galgas4}
 
 

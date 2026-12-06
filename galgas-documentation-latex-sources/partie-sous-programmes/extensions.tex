@@ -67,7 +67,7 @@ getter @u64 square -> @u64 {
 This getter is called like a predefined getter:
 \begin{galgas4}
 @u64 v = 7L
-log "Square of 7": [v square] # LOGGING Square of 7 : <@u64:49>
+log "Square of 7": [v square] // LOGGING Square of 7 : <@u64:49>
 \end{galgas4}
 
 You can add a category getter to a list :
@@ -123,7 +123,7 @@ This getter is called like a predefined method:
 \begin{galgas4}
 @u64 v
 [7L square ?v]
-log "Square of 7": v # LOGGING Square of 7 : <@u64:49>
+log "Square of 7": v // LOGGING Square of 7 : <@u64:49>
 \end{galgas4}
 
 You can add a category method to a list :

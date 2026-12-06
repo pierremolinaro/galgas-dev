@@ -32,7 +32,7 @@ Retourne la chaîne de caractéres obtenue en concaténant tous les éléments d
 
 \begin{galgas4}
 let aList = @stringlist {!"A", !"B", !"C"}
-let s = @string.componentsJoinedByString {!aList !"-"} # "A-B-C"
+let s = @string.componentsJoinedByString {!aList !"-"} // "A-B-C"
 \end{galgas4}
 
 
@@ -47,7 +47,7 @@ constructor CppChar ?@char inChar -> @string
 Retourne la chaîne de caractéres constitué du caractère \ggsq!inChar! précédé et suivi par un caractère « " ».
 
 \begin{galgas4}
-let s = @string.CppChar {!'A'} # "A"
+let s = @string.CppChar {!'A'} // "A"
 \end{galgas4}
 
 
@@ -220,7 +220,7 @@ Ce constructeur retourne une chaîne de caractères contenant la date et l'heure
 
 Par exemple :
 \begin{galgas4}
-let s = @string.stringWithCurrentDateTime # "Wed Jan  6 20:08:33 2016"
+let s = @string.stringWithCurrentDateTime // "Wed Jan  6 20:08:33 2016"
 \end{galgas4}
 
 
@@ -356,9 +356,9 @@ La chaîne obtenue est un identificateur C ou C++ valide si le récepteur commen
 
 Par exemple :
 \begin{galgas4}
-let x = ["$Z2.3" assemblerRepresentation] # "$Z2.3"
-let y = [":?" assemblerRepresentation] # "_3A__3F_"
-let y = ["_é" assemblerRepresentation] # "_5F__E8_"
+let x = ["$Z2.3" assemblerRepresentation] // "$Z2.3"
+let y = [":?" assemblerRepresentation] // "_3A__3F_"
+let y = ["_é" assemblerRepresentation] // "_5F__E8_"
 \end{galgas4}
 
 Voir aussi le \refGetterPage{string}{identifierRepresentation} qui retourne toujours un identificateur C ou C++ valide et le \refGetterPage{string}{nameRepresentation}.
@@ -445,9 +445,9 @@ Contrairement au \refGetterPage{string}{system}, des espaces sont acceptés dans
 \begin{galgas4}
 let r = ["cp" commandWithArguments !{!"fichierA.txt", !"fichierB.txt"}]
 if r == 0S then
-  # Ok, pas d'erreur
+  // Ok, pas d'erreur
 else
-  # Erreur
+  // Erreur
 end
 \end{galgas4}
 
@@ -474,7 +474,7 @@ Retourne une liste des sous-chaînes de la valeur du récepteur qui a été divi
 
 \begin{galgas4}
 let b = ["a--b--c--" componentsSeparatedByString !"--"]
-# "a", "b", "c", ""
+// "a", "b", "c", ""
 \end{galgas4}
 
 
@@ -496,7 +496,7 @@ getter @string containsCharacter ?@char inCharacter -> @bool
 Retourne \ggsq!true! si le récepteur contient le caractère \ggsq!inCharacter!, et \ggsq!false! dans le cas contraire.
 
 \begin{galgas4}
-let b = ["abcdef" containsCharacter !'c'] # true
+let b = ["abcdef" containsCharacter !'c'] // true
 \end{galgas4}
 
 
@@ -515,8 +515,8 @@ getter @string containsCharacterInRange
 Retourne \ggsq!true! si le récepteur contient un ou plusieurs caractère dont le point de code est supérieur ou égal à celui de \ggsq!inLastCharacter! et inférieur ou égal à celui de \ggsq!inFirstCharacter!, et \ggsq!false! dans le cas contraire. En conséquence, si le point de code Unicode de \ggsq!inFirstCharacter! doit être strictement supérieur au point de de code de \ggsq!inLastCharacter!, la valeur renvoyée est toujours \ggsq!false!.
 
 \begin{galgas4}
-let b = ["abcdef" containsCharacterInRange !'c' !'d'] # true
-let c = ["abcdef" containsCharacterInRange !'x' !'z'] # false
+let b = ["abcdef" containsCharacterInRange !'c' !'d'] // true
+let c = ["abcdef" containsCharacterInRange !'x' !'z'] // false
 \end{galgas4}
 
 
@@ -666,9 +666,9 @@ Ce getter suppose que le récepteur est une chaîne de caractères résultat de 
 Par exemple :
 \begin{galgas4}
 let s = ["chaîne accentuée" identifierRepresentation]
-log s # LOGGING s: <@string:"cha_EE_ne_20_accentu_E9_e">
+log s // LOGGING s: <@string:"cha_EE_ne_20_accentu_E9_e">
 let y = [s decodedStringFromRepresentation]
-log y #LOGGING y: <@string:"chaîne accentuée">
+log y //LOGGING y: <@string:"chaîne accentuée">
 \end{galgas4}
 
 Une erreur est déclenchée à l'exécution si le réception n'est pas une chaîne valide, et la valeur retournée n'est pas construite.
@@ -860,15 +860,15 @@ Retourne la valeur du récepteur sous la forme d'une chaîne de caractères qui 
 
 Par exemple :
 \begin{galgas4}
-let x = ["Z23" fileNameRepresentation] # "+z23"
-let y = [":?" fileNameRepresentation] # "-3A-3F"
+let x = ["Z23" fileNameRepresentation] // "+z23"
+let y = [":?" fileNameRepresentation] // "-3A-3F"
 \end{galgas4}
 
 En particulier, les lettres majuscules sont remplacées ; c'est indispensable pour les systèmes de fichiers qui sont insensibles à la casse, cela permet d'obtenir des noms de fichiers différents à partir de noms ne différant que par la casse :
 
 \begin{galgas4}
-let x = ["exemple" fileNameRepresentation] # "exemple"
-let y = ["Exemple" fileNameRepresentation] # "+exemple"
+let x = ["exemple" fileNameRepresentation] // "exemple"
+let y = ["Exemple" fileNameRepresentation] // "+exemple"
 \end{galgas4}
 
 
@@ -1012,8 +1012,8 @@ Retourne la valeur du récepteur sous la forme d'une chaîne de caractères qui 
 
 Par exemple :
 \begin{galgas4}
-let x = ["Z23" identifierRepresentation] # "Z_32__33_"
-let y = [":?" identifierRepresentation] # "_3A__3F_"
+let x = ["Z23" identifierRepresentation] // "Z_32__33_"
+let y = [":?" identifierRepresentation] // "_3A__3F_"
 \end{galgas4}
 
 Voir aussi le \refGetterPage{string}{nameRepresentation} qui laisse inchangé un chiffre décimal, et le \refGetterPage{string}{assemblerRepresentation}.
@@ -1168,7 +1168,7 @@ Retourne la sous-chaîne constituée des \ggsq!inLength! derniers caractères du
 \subsectionGetter{length}{string}
 
 \begin{galgas4box}
-getter @string length -> @u32 # Obsolete, utiliser count
+getter @string length -> @u32 // Obsolete, utiliser count
 \end{galgas4box}
 
 Retourne le nombre de caractères UTF-32 du récepteur. Si le récepteur n'est pas une chaîne ASCII, ce getter ne donne pas le nombre d'octets de sa représentation en UTF-8~: pour cela utiliser le \refGetterPage{string}{utf8Length}.
@@ -1190,8 +1190,8 @@ Retourne la valeur du récepteur, dans laquelle toutes les lettres majuscules so
 
 Par exemple :
 \begin{galgas4}
-let x = ["AbcD" lowercaseString] # "abcd"
-let y = ["ÊÆ" lowercaseString] # "êæ"
+let x = ["AbcD" lowercaseString] // "abcd"
+let y = ["ÊÆ" lowercaseString] // "êæ"
 \end{galgas4}
 
 
@@ -1210,7 +1210,7 @@ Retourne la somme de contrôle MD5 du récepteur sous la forme d'une chaîne de 
 
 Par exemple :
 \begin{galgas4}
-let x = ["Hello" md5] # "8B1A9953C4611296A827ABF8C47804D7"
+let x = ["Hello" md5] // "8B1A9953C4611296A827ABF8C47804D7"
 \end{galgas4}
 
 
@@ -1237,9 +1237,9 @@ La chaîne obtenue est un identificateur C ou C++ valide si le récepteur commen
 
 Par exemple :
 \begin{galgas4}
-let x = ["Z23" nameRepresentation] # "Z23"
-let y = [":?" nameRepresentation] # "_3A__3F_"
-let y = ["_é" nameRepresentation] # "_5F__E8_"
+let x = ["Z23" nameRepresentation] // "Z23"
+let y = [":?" nameRepresentation] // "_3A__3F_"
+let y = ["_é" nameRepresentation] // "_5F__E8_"
 \end{galgas4}
 
 Voir aussi le \refGetterPage{string}{identifierRepresentation} qui retourne toujours un identificateur C ou C++ valide, et le \refGetterPage{string}{assemblerRepresentation}.
@@ -1262,7 +1262,7 @@ Sous Unix, ce \emph{getter} retourne la valeur du récepteur. Sous Windows, il r
 
 Par exemple, sous Windows :
 \begin{galgas4}
-let x = ["/C/Program Files/f" nativePathWithUnixPath] # "C:\Program Files\f"
+let x = ["/C/Program Files/f" nativePathWithUnixPath] // "C:\Program Files\f"
 \end{galgas4}
 
 
@@ -1405,7 +1405,7 @@ getter @string reversedString -> @string
 Retourne la valeur renversée du récepteur.
 
 \begin{galgas4}
-let x = ["abcde" reversedString] # "edcba"
+let x = ["abcde" reversedString] // "edcba"
 \end{galgas4}
 
 
@@ -1440,9 +1440,9 @@ Retourne la somme de contrôle SHA256 du récepteur sous la forme d'une chaîne 
 Par exemple :
 \begin{galgas4}
   let x = ["string"  sha256]
-    # x = "473287F8298DBA7163A897908958F7C0EAE733E25D2E027992EA2EDC9BED2FA8"
+    // x = "473287F8298DBA7163A897908958F7C0EAE733E25D2E027992EA2EDC9BED2FA8"
   let y = ["string2" sha256]
-    # y = "B993212A26658C9077096B804CDFB92AD21CF1E199E272C44EB028E45D07B6E0"
+    // y = "B993212A26658C9077096B804CDFB92AD21CF1E199E272C44EB028E45D07B6E0"
 \end{galgas4}
 
 \begin{galgas4}
@@ -1647,8 +1647,8 @@ Retourne la valeur du récepteur, dans laquelle toutes les lettres minuscules so
 
 Par exemple :
 \begin{galgas4}
-let x = ["AbcD" uppercaseString] # "ABCD"
-let y = ["êæ" uppercaseString] # "ÊÆ"
+let x = ["AbcD" uppercaseString] // "ABCD"
+let y = ["êæ" uppercaseString] // "ÊÆ"
 \end{galgas4}
 
 
@@ -1694,11 +1694,11 @@ Retourne le nombre d'octets de la représentation UTF-8 de la valeur du récepte
 
 \begin{galgas4}
  var s1 = "Toto"
- var nUTF32 = [s length] # 4
- var nUTF8  = [s utf8Length] # 4
+ var nUTF32 = [s length] // 4
+ var nUTF8  = [s utf8Length] // 4
  s1 = "Tâche"
- nUTF32 = [s length] # 5
- nUTF8  = [s utf8Length] # 6
+ nUTF32 = [s length] // 5
+ nUTF8  = [s utf8Length] // 6
 \end{galgas4}
 
 

@@ -71,10 +71,10 @@ Et l'exécution devient :
 
 \begin{galgas4}
 @classeSemantiqueDeReference a = .new {!10}
-@classeSemantiqueDeReference b = a # Partage
+@classeSemantiqueDeReference b = a // Partage
 [!?a setPropriété !5]
-message "Propriété de a " + [a propriété] + "\n" # Propriété de a 5
-message "Propriété de b " + [b propriété] + "\n" # Propriété de b 5
+message "Propriété de a " + [a propriété] + "\n" // Propriété de a 5
+message "Propriété de b " + [b propriété] + "\n" // Propriété de b 5
 \end{galgas4}
 
 L'affectation \ggsq+b=a+ provoque un partage de données, \ggsq=a= et \ggsq=b= désigne le même objet~: l'affectation de sa \ggsq=propriété= via \ggsq=a= est visible via \ggsq=b=.
@@ -92,13 +92,13 @@ Le constructeur \ggsq+new+ est implicitement défini pour toute classe non abstr
 
 \begin{galgas4}
 @B b = @B.new {
-  !0 # Propriété mA de @A
-  !"Hello" # Propriété mB de @B
+  !0 // Propriété mA de @A
+  !"Hello" // Propriété mB de @B
 }
 @C c = @C.new {
-  !0 # Propriété mA de @A
-  !"Hello" # Propriété mB de @B
-  !@data.emptyData # Propriété mC de @C
+  !0 // Propriété mA de @A
+  !"Hello" // Propriété mB de @B
+  !@data.emptyData // Propriété mC de @C
 }
 \end{galgas4}
 
@@ -106,16 +106,16 @@ Dans les exemples ci-dessus, les annotations de type apparaissent deux fois, à 
 
 \begin{galgas4}
 @B b = .new {
-  !0 # Propriété mA de @A
-  !"Hello" # Propriété mB de @B
+  !0 // Propriété mA de @A
+  !"Hello" // Propriété mB de @B
 }
 \end{galgas4}
 
 Ou bien :
 \begin{galgas4}
 var b = @B.new {
-  !0 # Propriété mA de @A
-  !"Hello" # Propriété mB de @B
+  !0 // Propriété mA de @A
+  !"Hello" // Propriété mB de @B
 }
 \end{galgas4}
 
@@ -123,8 +123,8 @@ Aucune des deux annotations ne peut être omise si elles nomment des types diff�
 
 \begin{galgas4}
 @A b = @B.new {
-  !0 # Propriété mA de @A
-  !"Hello" # Propriété mB de @B
+  !0 // Propriété mA de @A
+  !"Hello" // Propriété mB de @B
 }
 \end{galgas4}
 
@@ -336,7 +336,7 @@ Trois formes d'affection conditionnelle sont possibles.
   let b = @B.new
   @A-weak weakA = b
   if let b = weakA as @B then
-    log b # Affiche : LOGGING b: <@B: [@B]>
+    log b // Affiche : LOGGING b: <@B: [@B]>
   else
     message "weakA is nil\n"
   end
@@ -349,7 +349,7 @@ Trois formes d'affection conditionnelle sont possibles.
   let b = @B.new
   @A-weak weakA = b
   if let a = weakA then
-    log a # Affiche : LOGGING a: <@A: [@B]>
+    log a // Affiche : LOGGING a: <@A: [@B]>
   else
     message "weakA is nil\n"
   end
@@ -362,7 +362,7 @@ Trois formes d'affection conditionnelle sont possibles.
   let b = @B.new
   @A-weak weakA = b
   if let b = weakA as @B-weak then
-    log b # Affiche : LOGGING b: <@B-weak:instance of @B>
+    log b // Affiche : LOGGING b: <@B-weak:instance of @B>
   else
     message "weakA is nil\n"
   end

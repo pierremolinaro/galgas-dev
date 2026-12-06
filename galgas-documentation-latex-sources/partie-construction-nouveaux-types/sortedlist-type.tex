@@ -76,8 +76,8 @@ Le constructeur \ggsq+sortedListWithValue+ construit et retourne une liste compr
 
 \begin{galgas4}
 @MaListeOrdonnee uneListe = @MaListeOrdonnee.sortedListWithValue {
-  !'a' # Affecte au champ mCaractere
-  !10  # Affecte au champ mEntier
+  !'a' // Affecte au champ mCaractere
+  !10  // Affecte au champ mEntier
 }
 \end{galgas4}
 
@@ -151,13 +151,13 @@ Exemple :
 
 \begin{galgas4}
 @MaListeOrdonnee uneListe = {}
-uneListe += !'b' ! 1 # b1
-uneListe += !'b' ! 2 # b2
-uneListe += !'d' ! 1 # d1
-uneListe += !'f' ! 1 # f1
-uneListe += !'a' ! 1 # a1
-uneListe += !'c' ! 1 # c1
-uneListe += !'f' ! 2 # f2
+uneListe += !'b' ! 1 // b1
+uneListe += !'b' ! 2 // b2
+uneListe += !'d' ! 1 // d1
+uneListe += !'f' ! 1 // f1
+uneListe += !'a' ! 1 // a1
+uneListe += !'c' ! 1 // c1
+uneListe += !'f' ! 2 // f2
 \end{galgas4}
 
 \subsectionLabel{L'opérateur \texttt{+=}}{operateurSortedListPointEgal}
@@ -310,21 +310,21 @@ Par exemple :
 
 \begin{galgas4}
 @MaListeOrdonnee uneListe = {}
-uneListe += !'b' ! 1 # b1
-uneListe += !'b' ! 2 # b2
-uneListe += !'d' ! 1 # d1
-uneListe += !'f' ! 1 # f1
-uneListe += !'a' ! 1 # a1
-uneListe += !'c' ! 1 # c1
-uneListe += !'f' ! 2 # f2
+uneListe += !'b' ! 1 // b1
+uneListe += !'b' ! 2 // b2
+uneListe += !'d' ! 1 // d1
+uneListe += !'f' ! 1 // f1
+uneListe += !'a' ! 1 // a1
+uneListe += !'c' ! 1 // c1
+uneListe += !'f' ! 2 // f2
 var s = "" ;
 for () in uneListe do
   s += [mCaractere string] + [mEntier string] + " "
 end
-message s + "\n" ; # Affiche "a1 b2 b1 c1 d1 f2 f1"
+message s + "\n" ; // Affiche "a1 b2 b1 c1 d1 f2 f1"
 s = ""
 for > () in uneListe do
   s += [mCaractere string] + [mEntier string] + " "
 end
-message s + "\n" # Affiche "f1 f2 d1 c1 b1 b2 a1"
+message s + "\n" // Affiche "f1 f2 d1 c1 b1 b2 a1"
 \end{galgas4}

@@ -44,7 +44,7 @@ Returns an \ggsq+@s64+ object that the maximum value of the 64-bit signed range 
 Ce \emph{getter} permet de convertir un \ggsq!@s64! en \ggsq!@bigint!. Comme la plage des valeurs des \ggsq!bigint! n'est limitée que par la mémoire disponible, il n'échoue jamais.
 
 \begin{galgas4}
-  message [[-1234LS bigint] string] + "\n" # -1234
+  message [[-1234LS bigint] string] + "\n" // -1234
 \end{galgas4}
 
 
@@ -71,7 +71,7 @@ If \ggsq=inGroup= is equal to zero, a run-time error is raised.
 
 For example:
 \begin{galgas4}
-let s = [0x123456789ABCDEF0LS hexStringSeparatedBy !'_' !3] # 0x1_234_567_89A_BCD_EF0
+let s = [0x123456789ABCDEF0LS hexStringSeparatedBy !'_' !3] // 0x1_234_567_89A_BCD_EF0
 \end{galgas4}
 
 
@@ -186,11 +186,11 @@ La variable cible \ggsq!x!, comme l'expression source \ggsq!y! doivent être du 
 
 Incrémentation et décrémentation sont des instructions, et ne peuvent pas apparaître des expressions.
 \begin{galgas4}
-@s64 n = ... ; n ++ # Incrémentation
+@s64 n = ... ; n ++ // Incrémentation
 \end{galgas4}
 
 \begin{galgas4}
-@s64 n = ... ; n -- # Décrémentation
+@s64 n = ... ; n -- // Décrémentation
 \end{galgas4}
 
 

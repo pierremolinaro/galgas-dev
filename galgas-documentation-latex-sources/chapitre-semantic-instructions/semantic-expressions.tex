@@ -311,9 +311,9 @@ On peut tester l'absence de débordement grâce aux \emph{getters} \ggsq+canAdd+
 @u32 a = ...
 @u32 b = ...
 if [a canAdd !b] then
-  @u32 r = a + b # Pas de débordement
+  @u32 r = a + b // Pas de débordement
 else
-  # L'addition provoquerait un débordement
+  // L'addition provoquerait un débordement
 end
 \end{galgas4}
 

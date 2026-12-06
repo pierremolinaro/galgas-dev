@@ -64,7 +64,7 @@ var @type variable = expression
 
 On peut omettre le type, à la condition que l'expression puisse fournir l'information de type. Par exemple, dans l'écriture suivante~:
 \begin{galgas4}
-var s = "Hello" # Type implicite @string
+var s = "Hello" // Type implicite @string
 \end{galgas4}
 
 
@@ -85,7 +85,7 @@ var @stringlist sl = {}
 
 Par contre, omettre les deux annotations ne permet pas de déduire le type de la variable~; c'est donc une erreur détectée par le compilateur~:
 \begin{galgas4}
-var sl = {} # Erreur : le type est indéterminé
+var sl = {} // Erreur : le type est indéterminé
 \end{galgas4}
 
 Un dernier exemple, avec un constructeur~:
@@ -105,7 +105,7 @@ var @location sl = .here
 
 Mais en aucun cas~:
 \begin{galgas4}
-var sl = .here # Erreur : le type est indéterminé
+var sl = .here // Erreur : le type est indéterminé
 \end{galgas4}
 
 
@@ -153,7 +153,7 @@ let @stringlist sl = {}
 
 Par contre, omettre les deux annotations ne permet pas de déduire le type de la constante, c'est donc une erreur détectée par le compilateur~:
 \begin{galgas4}
-let sl = {} # Erreur : le type est indéterminé
+let sl = {} // Erreur : le type est indéterminé
 \end{galgas4}
 
 Un dernier exemple, avec un constructeur~:
@@ -173,7 +173,7 @@ let @location sl = .here
 
 Mais en aucun cas~:
 \begin{galgas4}
-let sl = .here # Erreur : le type est indéterminé
+let sl = .here // Erreur : le type est indéterminé
 \end{galgas4}
 
 
@@ -186,7 +186,7 @@ let @string s
 ...
 s = "Hello"
 ...
-s = "World" # Erreur sémantique, une constante ne peut pas être modifiée
+s = "World" // Erreur sémantique, une constante ne peut pas être modifiée
 \end{galgas4}
 
 L'intérêt est de pouvoir initialiser la constante dans chaque branche d'une instruction sélective~:
@@ -250,7 +250,7 @@ Sous la forme \ggsq*cible += expression*, l'instruction effectue une concaténat
 \begin{galgas4}
 var liste1 = @stringlist {!"a", !"b"}
 var liste2 = @stringlist {!"c", !"d"}
-liste1 += liste2 # liste1 vaut "a" "b" "c" "d"
+liste1 += liste2 // liste1 vaut "a" "b" "c" "d"
 \end{galgas4}
 
 
@@ -269,7 +269,7 @@ On a~:
 
 \begin{galgas4}
 var liste = @maListe {}
-liste += !2 !"a" # liste vaut contient un élément 2, "a"
+liste += !2 !"a" // liste vaut contient un élément 2, "a"
 \end{galgas4}
 
 
@@ -292,9 +292,9 @@ sortedlist @maListeTriee {
 \end{galgas4}
 
 \begin{galgas4}
-var liste1 = @maListeTriee {!3 !"a", !1 !"c"} # Valeur : (1, "c"), (3, "a")
-var liste2 = @maListeTriee {!4 !"d", !2 !"b"} # Valeur : (2, "b"), (4, "d")
-liste1 += liste2 # liste1 vaut (1, "c"), (2, "b"), (3, "a"), (4, "d")
+var liste1 = @maListeTriee {!3 !"a", !1 !"c"} // Valeur : (1, "c"), (3, "a")
+var liste2 = @maListeTriee {!4 !"d", !2 !"b"} // Valeur : (2, "b"), (4, "d")
+liste1 += liste2 // liste1 vaut (1, "c"), (2, "b"), (3, "a"), (4, "d")
 \end{galgas4}
 
 
@@ -306,9 +306,9 @@ On a~:
 
 \begin{galgas4}
 var liste = @maListeTriee {}
-liste += !2 !"a" # Valeur : (2, "a")
-liste += !1 !"b" # Valeur : (1, "b"), (2, "a")
-liste += !3 !"c" # Valeur : (1, "b"), (2, "a"), (3, "c")
+liste += !2 !"a" // Valeur : (2, "a")
+liste += !1 !"b" // Valeur : (1, "b"), (2, "a")
+liste += !3 !"c" // Valeur : (1, "b"), (2, "a"), (3, "c")
 \end{galgas4}
 
 
@@ -373,7 +373,7 @@ D'une manière générale, \texttt{x $op$= y} est équivalent à {x = x $op$ y}.
 Sous la forme \ggsq*cible += expression*, l'instruction permet de concaténer des chaînes de caractères~:
 \begin{galgas4}
 var s = "abc"
-s += "def" # s vaut "abcdef"
+s += "def" // s vaut "abcdef"
 \end{galgas4}
 
 
@@ -461,7 +461,7 @@ if ok then
   résultat = ...
 else
   error nom : message_erreur
-end # Erreur : 'résultat' est valué par une branche
+end // Erreur : 'résultat' est valué par une branche
 \end{galgas4}
 
 En effet, une des branches du \ggsq+if+ donne une valeur à \ggsq+résultat+, et l'autre pas. Or, en cas d'erreur, on veut que \ggsq+résultat+ ne soit pas valué à l'exécution. On écrit alors le texte suivant (qui compile)~:
@@ -513,10 +513,10 @@ Quatre types sont acceptés pour l'\ggsq=expression=~:
 
 Ainsi, on peut écrire (et de même avec \ggsq=after= et \ggsq=before=)~:
 \begin{galgas4}
-fixit { replace "toto" } # Suggère de remplacer le token par toto
-fixit { replace "toto" replace "tata" } # Deux suggestions
-fixit { replace @stringlist {!"toto" !"tata"} } # Identique au précédent
-fixit { replace {!"toto" !"tata"} } # Le type @stringlist est inféré
+fixit { replace "toto" } // Suggère de remplacer le token par toto
+fixit { replace "toto" replace "tata" } // Deux suggestions
+fixit { replace @stringlist {!"toto" !"tata"} } // Identique au précédent
+fixit { replace {!"toto" !"tata"} } // Le type @stringlist est inféré
 \end{galgas4}
 
 
@@ -733,13 +733,13 @@ Pour énumérer une collection, la syntaxe est la suivante~:
 
 \begin{galgas4box}
 for enumeration_collection
-while condition # Optionnel
-before instructions_before  # Optionnel
+while condition // Optionnel
+before instructions_before  // Optionnel
 do
-  (nom_index) # Optionnel
+  (nom_index) // Optionnel
   instructions_do
-between instructions_between  # Optionnel
-after instructions_after  # Optionnel
+between instructions_between  // Optionnel
+after instructions_after  // Optionnel
 end
 \end{galgas4box}
 
@@ -747,13 +747,13 @@ end
 Énumérer plusieurs collections s'exprime en séparant les différentes énumérations par une virgule~:
 \begin{galgas4box}
 for enumeration_collection1, enumeration_collection2, ...
-while condition # Optionnel
-before instructions_before  # Optionnel
+while condition // Optionnel
+before instructions_before  // Optionnel
 do
-  (nom_index) # Optionnel
+  (nom_index) // Optionnel
   instructions_do
-between instructions_between  # Optionnel
-after instructions_after  # Optionnel
+between instructions_between  // Optionnel
+after instructions_after  // Optionnel
 end
 \end{galgas4box}
 
@@ -845,7 +845,7 @@ end
 \begin{galgas4}
 @stringset v = ...
 for () in v do
-  log key # Affichage des clés dans l'ordre alphabétique
+  log key // Affichage des clés dans l'ordre alphabétique
 end
 \end{galgas4}
 
@@ -901,7 +901,7 @@ end
 \begin{galgas4}
 @stringset v = ...
 for () pre in v do
-  log prekey # Affichage des clés dans l'ordre alphabétique
+  log prekey // Affichage des clés dans l'ordre alphabétique
 end
 \end{galgas4}
 
@@ -926,7 +926,7 @@ Utiliser un préfixe permet de lever les collisions des noms des constantes impl
 \begin{galgas4}
 @maListe v1 = ...
 @maListe v2 = ...
-for () in v1, () in v2 do # Erreur !
+for () in v1, () in v2 do // Erreur !
  ...
 end
 \end{galgas4}
@@ -938,8 +938,8 @@ Pour lever l'ambiguïté, on complète l'instruction en précisant un préfixe p
 @maListe v1 = ...
 @maListe v2 = ...
 for () in v1, () l2_ in v2 do
-  log mProperty1 # Désigne sans ambiguïté le champ de la première liste
-  log l2_mProperty1 # Désigne sans ambiguïté le champ de la seconde liste
+  log mProperty1 // Désigne sans ambiguïté le champ de la première liste
+  log l2_mProperty1 // Désigne sans ambiguïté le champ de la seconde liste
 end
 \end{galgas4}
 
@@ -1223,11 +1223,11 @@ Plusieurs champs de l'instruction \ggsq+for+ sont optionnels.
 Au début de l'exécution de l'instruction \ggsq+for+, les valeurs des collections enumérées sont capturées et mémorisées. L'énumération s'effectue sur ces valeurs mémorisées. Aussi, il est possible de modifier la collection en cours d'énumération sans que cela affecte l'exécution~:
 \begin{galgas4}
 @stringlist v = {!"A", !"B", !"C"}
-log v # "A", "B", "C"
+log v // "A", "B", "C"
 for s in v do
   v += !s
 end for
-log v # "A", "B", "C", "A", "B", "C"
+log v // "A", "B", "C", "A", "B", "C"
 \end{galgas4}
 
 
@@ -1365,9 +1365,9 @@ end
 L'affectation conditionnelle a la syntaxe suivante~:
 \begin{galgas4}
 if let cible = expression as @T then
-  then_instructions # cible est défini, du type @T
+  then_instructions // cible est défini, du type @T
 else
-  else_instructions # cible n'est pas défini
+  else_instructions // cible n'est pas défini
 end
 \end{galgas4}
 
@@ -1389,9 +1389,9 @@ La condition d'une instruction \ggsq=if= peut être une liste simples expression
 Le résultat d'une affectation conditionnelle peut être utilisé dans les éléments suivants~:
 \begin{galgas4}
 if let cible = exp as @T, let cible2 = [cible unGetter] as @U then
-  then_instructions # cible et cible2 sont définis
+  then_instructions // cible et cible2 sont définis
 else
-  else_instructions # Ni cible ni cible2 ne sont définis
+  else_instructions // Ni cible ni cible2 ne sont définis
 end
 \end{galgas4}
 
@@ -1423,10 +1423,10 @@ L'instruction \ggsq+grammar+ permet d'exécuter l'analyse d'un texte par une gra
 \begin{galgas4box}
 grammar
   nom_grammaire
-  label_grammaire # Optionnel
+  label_grammaire // Optionnel
   (liste_parametres)
-  in expression # Chemin du fichier source
-  traduction_dirigee_par_la_syntaxe # Optionnel
+  in expression // Chemin du fichier source
+  traduction_dirigee_par_la_syntaxe // Optionnel
 \end{galgas4box}
 
 Le mot réservé \ggsq!in! caractérise la localisation de la chaîne source dans un fichier.
@@ -1471,10 +1471,10 @@ grammar maGrammaire
 \begin{galgas4box}
 grammar
   nom_grammaire
-  label_grammaire # Optionnel
+  label_grammaire // Optionnel
   (liste_parametres)
   on chaine_source : nom_associe
-  traduction_dirigee_par_la_syntaxe # Optionnel
+  traduction_dirigee_par_la_syntaxe // Optionnel
 \end{galgas4box}
 
 Le mot réservé \ggsq!on! caractérise la localisation de la chaîne source dans une chaîne de caractères.
@@ -1842,7 +1842,7 @@ setter @b aSetter { }
 Si on écrit~:
 \begin{galgas4}
 @a unObjet = ...
-[!?unObjet aSetter] # Erreur sémantique
+[!?unObjet aSetter] // Erreur sémantique
 \end{galgas4}
 
 L'instruction \ggsq+[!?unObjet aSetter]+ donne lieu à une erreur sémantique, puisque la classe \ggsq+@a+ ne définit pas le setter \ggsq+aSetter+.
@@ -1850,20 +1850,20 @@ L'instruction \ggsq+[!?unObjet aSetter]+ donne lieu à une erreur sémantique, p
 L'écriture suivante est acceptée par le compilateur car la classe \ggsq+@b+ définit le setter \ggsq+aSetter+~:
 \begin{galgas4}
 @a unObjet = ...
-[!?unObjet as @b aSetter] # Compilation ok
+[!?unObjet as @b aSetter] // Compilation ok
 \end{galgas4}
 
 À l'exécution, le comportement dépend du type dynamique de \ggsq+unObjet+. Si celui-ci est une instance de \ggsq+@a+, une erreur d'exécution est déclenchée~:
 \begin{galgas4}
 @a unObjet = @a.new
-[!?unObjet as @b aSetter] # Compilation ok, erreur d'exécution
+[!?unObjet as @b aSetter] // Compilation ok, erreur d'exécution
 \end{galgas4}
 
 
 Par contre, si \ggsq+unObject+ est une instance de \ggsq+@b+, l'appel du setter d'effectue~:
 \begin{galgas4}
 @a unObjet = @b.new
-[!?unObjet as @b aSetter] # Compilation ok, appel du setter
+[!?unObjet as @b aSetter] // Compilation ok, appel du setter
 \end{galgas4}
 
 
