@@ -22,10 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-func transformLabelMap
-  (?let [@nonTerminalLabelAST] inLabels
-  ) -> @nonterminalSymbolLabelMapForGrammarAnalysis
-{
+func transformLabelMap (?let [@nonTerminalLabelAST] inLabels) -> @nonterminalSymbolLabelMapForGrammarAnalysis {
   result = @()
   for aLabel in inLabels do
     var [@signatureElementForGrammarAnalysis] formalParametersList = @()

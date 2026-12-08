@@ -840,6 +840,51 @@ void extensionMethod_generateAtPath (const class GGS_XcodeProjectDescriptor inOb
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@lexicalRoutineAST checkLexicalRule'
+//
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_checkLexicalRule (const class GGS_lexicalRoutineAST inObject,
+                                       class GGS_lexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
+                                       Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@lexicalRoutineAST generateSwiftCocoaCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_generateSwiftCocoaCode (const class GGS_lexicalRoutineAST & inObject,
+                                                         const class GGS_string & constinArgument0,
+                                                         const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@lexicalRoutineAST generateLexicalRuleCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_generateLexicalRuleCode (const class GGS_lexicalRoutineAST & inObject,
+                                                          const class GGS_string & constinArgument0,
+                                                          const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@lexicalRoutineAST lexicalRuleUsesLoopLocalVar' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_lexicalRoutineAST & inObject,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: @u_38_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
 

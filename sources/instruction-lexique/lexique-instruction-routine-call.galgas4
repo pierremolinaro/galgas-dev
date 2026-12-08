@@ -154,7 +154,7 @@ final class @lexicalFormalInputArgumentAST : @abstractLexicalRoutineActualArgume
                                              @lexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
                                              @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Check attribute definition
-    self.mRoutineOrFunctionFormalInputArgument.checkLexicalRoutineCallArgument
+    self.mRoutineOrFunctionFormalInputArgument.checkLexicalRoutineFormalArgument
       (!?ioLexiqueAnalysisContext,
       inLexicalRoutineFormalArgumentType
     )
@@ -185,7 +185,7 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
 
   override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
                                          ?!@lexicalTagMap _ioTagMap) {
-    ioLexiqueAnalysisContext.mLexicalRoutineMessageMap.searchKey
+    ioLexiqueAnalysisContext.mLexicalRoutineMap.searchKey
       (self.mRoutineName,
       ?let lexicalRoutineFormalArgumentList,
       ?let routineErrorMessageList

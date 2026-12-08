@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Lexical Unicode Test Functions
-//
-//  Copyright (C) 2017, ..., 2017 Pierre Molinaro.
+//  Copyright (C) 2007, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -22,22 +20,51 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//   SEMANTIC ANALYSIS
+//   @lexicalArgumentModeAST
 //--------------------------------------------------------------------------------------------------
 
-proc lexicalUnicodeTestFunctionAnalysis (!@stringset outUnicodeTestFunctions) {
-//--- Check for no recursive call
-  outUnicodeTestFunctions = [
-   "isUnicodeLetter"
-//   "isUnicodeMark",
-//   "isUnicodeNumber",
-//   "isUnicodeDecimalDigit",
-//   "isUnicodeASCIIHexDigit",
-//   "isUnicodeSeparator",
-//   "isUnicodeCommand",
-//   "isUnicodePunctuation",
-//   "isUnicodeSymbol"
-  ]
+enum @lexicalArgumentModeAST #equatable {
+  case lexicalInputMode
+  case lexicalInputOutputMode
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func lexicalFormalModeName () -> @string {
+    switch self
+    case lexicalInputMode       : result = "!"
+    case lexicalInputOutputMode : result = "?!"
+    end
+  }
+  
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func cppConstInFormalArgument () -> @string {
+    switch self
+    case lexicalInputMode       : result = "const "
+    case lexicalInputOutputMode : result = ""
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  func cppReferenceInFormalArgument () -> @string {
+    switch self
+    case lexicalInputMode       : result = ""
+    case lexicalInputOutputMode : result = " &"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func cocoaPointerInFormalArgument () -> @string {
+    switch self
+    case lexicalInputMode       : result = ""
+    case lexicalInputOutputMode : result = " *"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

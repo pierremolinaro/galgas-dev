@@ -295,6 +295,109 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   BACK SLASH ESCAPE ROUTINE
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+   proc baskSlashEscape {
+    select
+    case 'f' :
+      enterCharacterIntoCharacter (!?charValue !'\f')
+    case 'n' :
+      enterCharacterIntoCharacter (!?charValue !'\n')
+    case 'r' :
+      enterCharacterIntoCharacter (!?charValue !'\r')
+    case 't' :
+      enterCharacterIntoCharacter (!?charValue !'\t')
+    case 'v' :
+      enterCharacterIntoCharacter (!?charValue !'\v')
+    case '\\' :
+      enterCharacterIntoCharacter (!?charValue !'\\')
+    case '0' :
+      enterCharacterIntoCharacter (!?charValue !'\0')
+    case '\'' :
+      enterCharacterIntoCharacter (!?charValue !'\'')
+    case 'u' :
+      select
+      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+        select
+        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+          select
+          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+           enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+            select
+            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+              convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+            default
+              error invalideUnicodeDefinition4
+            end
+          default
+            error invalideUnicodeDefinition4
+          end
+        default
+          error invalideUnicodeDefinition4
+        end
+      default
+        error invalideUnicodeDefinition4
+      end
+    case 'U' :
+      select
+      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+        select
+        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+          select
+          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+            select
+            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+              select
+              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                select
+                case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                  enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                  select
+                  case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                   enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                    select
+                    case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
+                      enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
+                      convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
+                    default
+                      error invalideUnicodeDefinition8
+                    end
+                  default
+                    error invalideUnicodeDefinition8
+                  end
+                default
+                  error invalideUnicodeDefinition8
+                end
+              default
+                error invalideUnicodeDefinition8
+              end
+            default
+              error invalideUnicodeDefinition8
+            end
+          default
+            error invalideUnicodeDefinition8
+          end
+        default
+          error invalideUnicodeDefinition8
+        end
+      default
+        error invalideUnicodeDefinition8
+      end
+    default
+      error incorrectCharConstant
+    end
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   LITERAL CHARACTER
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

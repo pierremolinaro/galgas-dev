@@ -5044,6 +5044,403 @@ const GALGAS_TypeDescriptor * GGS_indexingAST::staticTypeDescriptor (void) const
 }
 
 //--------------------------------------------------------------------------------------------------
+//Class for element of '@_5B_lexicalRoutineAST_5D_' array
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_::GGS__5B_lexicalRoutineAST_5D_ (void) :
+AC_GALGAS_root (),
+mSharedArray (),
+mIsValid (false) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_::GGS__5B_lexicalRoutineAST_5D_ (const GGS__5B_lexicalRoutineAST_5D_ & inSource) :
+AC_GALGAS_root (),
+mSharedArray (inSource.mSharedArray),
+mIsValid (inSource.mIsValid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_ & GGS__5B_lexicalRoutineAST_5D_::operator = (const GGS__5B_lexicalRoutineAST_5D_ & inSource)  {
+  mSharedArray = inSource.mSharedArray ;
+  mIsValid = inSource.mIsValid ;
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_ GGS__5B_lexicalRoutineAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_lexicalRoutineAST_5D_ result ;
+  result.mIsValid = true ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::drop (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = false ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::removeAll (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = true ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::plusPlusAssignOperation (const GGS_lexicalRoutineAST & inValue
+                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS__5B_lexicalRoutineAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_ GGS__5B_lexicalRoutineAST_5D_::add_operation (const GGS__5B_lexicalRoutineAST_5D_ & inOperand,
+                                                                            Compiler * /* inCompiler */
+                                                                            COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_lexicalRoutineAST_5D_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    result.mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::description (String & ioString,
+                                                 const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@lexicalRoutineAST], ") ;
+  ioString.appendSigned (mSharedArray.count ()) ;
+  ioString.appendCString (" object") ;
+  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::plusAssignOperation (const GGS__5B_lexicalRoutineAST_5D_ inOperand,
+                                                         Compiler * /* inCompiler */
+                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::setter_append (const GGS_lexicalRoutineAST inValue,
+                                                   Compiler * /* inCompiler */
+                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::setter_removeAll (Compiler * /* inCompiler */
+                                                      COMMA_UNUSED_LOCATION_ARGS) {
+  removeAll () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::setter_insert (const GGS_lexicalRoutineAST inValue,
+                                                   const GGS_u_33__32_ inInsertionIndex,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) {
+  if (isValid () && inInsertionIndex.isValid ()) {
+    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::setter_remove (GGS_lexicalRoutineAST & outValue,
+                                                   const GGS_u_33__32_ inRemoveIndex,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
+  if (isValid () && inRemoveIndex.isValid ()) {
+    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::setter_removeFirst (GGS_lexicalRoutineAST & outValue,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeFirst' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (0 COMMA_THERE) ;
+    mSharedArray.removeObjectAtIndex (0 COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::setter_removeLast (GGS_lexicalRoutineAST & outValue,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeLast' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (mSharedArray.count () - 1 COMMA_THERE) ;
+    mSharedArray.removeLastObject (THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_ GGS__5B_lexicalRoutineAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inIndex,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) const {
+  GGS__5B_lexicalRoutineAST_5D_ result ;
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
+    if (startIndex < int32_t (count ())) {
+      const int32_t lastIndex = int32_t (count ()) - 1 ;
+      result = GGS__5B_lexicalRoutineAST_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+    }else if (startIndex == int32_t (count ())) {
+      result = GGS__5B_lexicalRoutineAST_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineAST_5D_ GGS__5B_lexicalRoutineAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                                             const GGS_u_33__32_ & inLength,
+                                                                             Compiler * inCompiler
+                                                                             COMMA_LOCATION_ARGS) const {
+  GGS__5B_lexicalRoutineAST_5D_ result ;
+  if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
+    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
+    const int32_t length = int32_t (inLength.uintValue ()) ;
+    if ((startIndex == 0) && (length == 0) && (count () == 0)) {
+      result = GGS__5B_lexicalRoutineAST_5D_::init (inCompiler COMMA_THERE) ;
+    }else if (startIndex >= int32_t (count ())) {
+      String errorMessage ;
+      errorMessage.appendCString ("'sublist' getter call with start index ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      const int32_t lastIndex = startIndex + length - 1 ;
+      if (lastIndex >= int32_t (count ())) {
+        String errorMessage ;
+        errorMessage.appendCString ("'sublist' getter call with last index ") ;
+        errorMessage.appendSigned (lastIndex) ;
+        errorMessage.appendCString (" too large (array size is") ;
+        errorMessage.appendSigned (mSharedArray.count ()) ;
+        errorMessage.appendCString (")") ;
+        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+      }else{
+        result = GGS__5B_lexicalRoutineAST_5D_::init (inCompiler COMMA_THERE) ;
+        result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST GGS__5B_lexicalRoutineAST_5D_::getter_first (Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const {
+  GGS_lexicalRoutineAST result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'first' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray (0 COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST GGS__5B_lexicalRoutineAST_5D_::getter_last (Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const {
+  GGS_lexicalRoutineAST result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'last' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray.lastObject (THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST GGS__5B_lexicalRoutineAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const {
+  GGS_lexicalRoutineAST result ;
+  if (isValid () && inIndex.isValid ()) {
+    const uint32_t idx = inIndex.uintValue () ;
+    if (idx < uint32_t (mSharedArray.count ())) {
+      result = mSharedArray (int32_t (idx) COMMA_HERE) ;
+    }else{
+      String errorMessage = "read subscript call with index " ;
+      errorMessage.appendUnsigned (idx) ;
+      errorMessage.appendCString (") too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_lexicalRoutineAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                         const GGS_lexicalRoutineAST inValue,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_lexicalRoutineAST_5D_
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator__5B_lexicalRoutineAST_5D_::DownEnumerator__5B_lexicalRoutineAST_5D_ (const GGS__5B_lexicalRoutineAST_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (inOperand.mSharedArray.count () - 1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST DownEnumerator__5B_lexicalRoutineAST_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST DownEnumerator__5B_lexicalRoutineAST_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Up Enumerator for @_5B_lexicalRoutineAST_5D_
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator__5B_lexicalRoutineAST_5D_::UpEnumerator__5B_lexicalRoutineAST_5D_ (const GGS__5B_lexicalRoutineAST_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST UpEnumerator__5B_lexicalRoutineAST_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST UpEnumerator__5B_lexicalRoutineAST_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @[lexicalRoutineAST] generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalRoutineAST_5D_ ("[lexicalRoutineAST]",
+                                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS__5B_lexicalRoutineAST_5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_lexicalRoutineAST_5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalInstructionAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
@@ -9796,22 +10193,23 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_lexiqueComponentAST GGS_lexiqueComponentAST::
-init_21_isPredefined_21__21__21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                              const GGS_lstring & in_mLexiqueComponentName,
-                                                              const GGS_bool & in_mIsTemplate,
-                                                              const GGS__5B_templateDelimitor_32_AST_5D_ & in_mTemplateDelimitorListAST,
-                                                              const GGS__5B_templateReplacementAST_5D_ & in_mTemplateReplacementListAST,
-                                                              const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalAttributeListAST,
-                                                              const GGS__5B_terminalDeclarationAST_5D_ & in_mTerminalDeclarationListAST,
-                                                              const GGS__5B_lexicalMessageDeclarationAST_5D_ & in_mLexicalMessageDeclarationListAST,
-                                                              const GGS__5B_lexicalListDeclarationAST_5D_ & in_mLexicalListDeclarationListAST,
-                                                              const GGS__5B_abstractLexicalRuleAST_5D_ & in_mLexicalRuleListAST,
-                                                              const GGS__5B_indexingAST_5D_ & in_mIndexingListAST,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) {
+init_21_isPredefined_21__21__21__21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+                                                                  const GGS_lstring & in_mLexiqueComponentName,
+                                                                  const GGS_bool & in_mIsTemplate,
+                                                                  const GGS__5B_templateDelimitor_32_AST_5D_ & in_mTemplateDelimitorListAST,
+                                                                  const GGS__5B_templateReplacementAST_5D_ & in_mTemplateReplacementListAST,
+                                                                  const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalPropertyListAST,
+                                                                  const GGS__5B_terminalDeclarationAST_5D_ & in_mTerminalDeclarationListAST,
+                                                                  const GGS__5B_lexicalMessageDeclarationAST_5D_ & in_mLexicalMessageDeclarationListAST,
+                                                                  const GGS__5B_lexicalListDeclarationAST_5D_ & in_mLexicalListDeclarationListAST,
+                                                                  const GGS__5B_abstractLexicalRuleAST_5D_ & in_mLexicalRuleListAST,
+                                                                  const GGS__5B_lexicalRoutineAST_5D_ & in_mLexicalRoutineListAST,
+                                                                  const GGS__5B_indexingAST_5D_ & in_mIndexingListAST,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) {
   cPtr_lexiqueComponentAST * object = nullptr ;
   macroMyNew (object, cPtr_lexiqueComponentAST (inCompiler COMMA_THERE)) ;
-  object->lexiqueComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21__21_ (in_isPredefined, in_mLexiqueComponentName, in_mIsTemplate, in_mTemplateDelimitorListAST, in_mTemplateReplacementListAST, in_mLexicalAttributeListAST, in_mTerminalDeclarationListAST, in_mLexicalMessageDeclarationListAST, in_mLexicalListDeclarationListAST, in_mLexicalRuleListAST, in_mIndexingListAST, inCompiler) ;
+  object->lexiqueComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21__21__21_ (in_isPredefined, in_mLexiqueComponentName, in_mIsTemplate, in_mTemplateDelimitorListAST, in_mTemplateReplacementListAST, in_mLexicalPropertyListAST, in_mTerminalDeclarationListAST, in_mLexicalMessageDeclarationListAST, in_mLexicalListDeclarationListAST, in_mLexicalRuleListAST, in_mLexicalRoutineListAST, in_mIndexingListAST, inCompiler) ;
   const GGS_lexiqueComponentAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -9820,28 +10218,30 @@ init_21_isPredefined_21__21__21__21__21__21__21__21__21__21_ (const GGS_bool & i
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexiqueComponentAST::
-lexiqueComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                                                  const GGS_lstring & in_mLexiqueComponentName,
-                                                                                  const GGS_bool & in_mIsTemplate,
-                                                                                  const GGS__5B_templateDelimitor_32_AST_5D_ & in_mTemplateDelimitorListAST,
-                                                                                  const GGS__5B_templateReplacementAST_5D_ & in_mTemplateReplacementListAST,
-                                                                                  const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalAttributeListAST,
-                                                                                  const GGS__5B_terminalDeclarationAST_5D_ & in_mTerminalDeclarationListAST,
-                                                                                  const GGS__5B_lexicalMessageDeclarationAST_5D_ & in_mLexicalMessageDeclarationListAST,
-                                                                                  const GGS__5B_lexicalListDeclarationAST_5D_ & in_mLexicalListDeclarationListAST,
-                                                                                  const GGS__5B_abstractLexicalRuleAST_5D_ & in_mLexicalRuleListAST,
-                                                                                  const GGS__5B_indexingAST_5D_ & in_mIndexingListAST,
-                                                                                  Compiler * /* inCompiler */) {
+lexiqueComponentAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
+                                                                                      const GGS_lstring & in_mLexiqueComponentName,
+                                                                                      const GGS_bool & in_mIsTemplate,
+                                                                                      const GGS__5B_templateDelimitor_32_AST_5D_ & in_mTemplateDelimitorListAST,
+                                                                                      const GGS__5B_templateReplacementAST_5D_ & in_mTemplateReplacementListAST,
+                                                                                      const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalPropertyListAST,
+                                                                                      const GGS__5B_terminalDeclarationAST_5D_ & in_mTerminalDeclarationListAST,
+                                                                                      const GGS__5B_lexicalMessageDeclarationAST_5D_ & in_mLexicalMessageDeclarationListAST,
+                                                                                      const GGS__5B_lexicalListDeclarationAST_5D_ & in_mLexicalListDeclarationListAST,
+                                                                                      const GGS__5B_abstractLexicalRuleAST_5D_ & in_mLexicalRuleListAST,
+                                                                                      const GGS__5B_lexicalRoutineAST_5D_ & in_mLexicalRoutineListAST,
+                                                                                      const GGS__5B_indexingAST_5D_ & in_mIndexingListAST,
+                                                                                      Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mLexiqueComponentName = in_mLexiqueComponentName ;
   mProperty_mIsTemplate = in_mIsTemplate ;
   mProperty_mTemplateDelimitorListAST = in_mTemplateDelimitorListAST ;
   mProperty_mTemplateReplacementListAST = in_mTemplateReplacementListAST ;
-  mProperty_mLexicalAttributeListAST = in_mLexicalAttributeListAST ;
+  mProperty_mLexicalPropertyListAST = in_mLexicalPropertyListAST ;
   mProperty_mTerminalDeclarationListAST = in_mTerminalDeclarationListAST ;
   mProperty_mLexicalMessageDeclarationListAST = in_mLexicalMessageDeclarationListAST ;
   mProperty_mLexicalListDeclarationListAST = in_mLexicalListDeclarationListAST ;
   mProperty_mLexicalRuleListAST = in_mLexicalRuleListAST ;
+  mProperty_mLexicalRoutineListAST = in_mLexicalRoutineListAST ;
   mProperty_mIndexingListAST = in_mIndexingListAST ;
 }
 
@@ -9901,13 +10301,13 @@ GGS__5B_templateReplacementAST_5D_ GGS_lexiqueComponentAST::readProperty_mTempla
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lexicalAttributeAST_5D_ GGS_lexiqueComponentAST::readProperty_mLexicalAttributeListAST (void) const {
+GGS__5B_lexicalAttributeAST_5D_ GGS_lexiqueComponentAST::readProperty_mLexicalPropertyListAST (void) const {
   if (nullptr == mObjectPtr) {
     return GGS__5B_lexicalAttributeAST_5D_ () ;
   }else{
     cPtr_lexiqueComponentAST * p = (cPtr_lexiqueComponentAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexiqueComponentAST) ;
-    return p->mProperty_mLexicalAttributeListAST ;
+    return p->mProperty_mLexicalPropertyListAST ;
   }
 }
 
@@ -9961,6 +10361,18 @@ GGS__5B_abstractLexicalRuleAST_5D_ GGS_lexiqueComponentAST::readProperty_mLexica
 
 //--------------------------------------------------------------------------------------------------
 
+GGS__5B_lexicalRoutineAST_5D_ GGS_lexiqueComponentAST::readProperty_mLexicalRoutineListAST (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_lexicalRoutineAST_5D_ () ;
+  }else{
+    cPtr_lexiqueComponentAST * p = (cPtr_lexiqueComponentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexiqueComponentAST) ;
+    return p->mProperty_mLexicalRoutineListAST ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS__5B_indexingAST_5D_ GGS_lexiqueComponentAST::readProperty_mIndexingListAST (void) const {
   if (nullptr == mObjectPtr) {
     return GGS__5B_indexingAST_5D_ () ;
@@ -9981,11 +10393,12 @@ mProperty_mLexiqueComponentName (),
 mProperty_mIsTemplate (),
 mProperty_mTemplateDelimitorListAST (),
 mProperty_mTemplateReplacementListAST (),
-mProperty_mLexicalAttributeListAST (),
+mProperty_mLexicalPropertyListAST (),
 mProperty_mTerminalDeclarationListAST (),
 mProperty_mLexicalMessageDeclarationListAST (),
 mProperty_mLexicalListDeclarationListAST (),
 mProperty_mLexicalRuleListAST (),
+mProperty_mLexicalRoutineListAST (),
 mProperty_mIndexingListAST () {
 }
 
@@ -9996,11 +10409,12 @@ cPtr_lexiqueComponentAST::cPtr_lexiqueComponentAST (const GGS_bool & in_isPredef
                                                     const GGS_bool & in_mIsTemplate,
                                                     const GGS__5B_templateDelimitor_32_AST_5D_ & in_mTemplateDelimitorListAST,
                                                     const GGS__5B_templateReplacementAST_5D_ & in_mTemplateReplacementListAST,
-                                                    const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalAttributeListAST,
+                                                    const GGS__5B_lexicalAttributeAST_5D_ & in_mLexicalPropertyListAST,
                                                     const GGS__5B_terminalDeclarationAST_5D_ & in_mTerminalDeclarationListAST,
                                                     const GGS__5B_lexicalMessageDeclarationAST_5D_ & in_mLexicalMessageDeclarationListAST,
                                                     const GGS__5B_lexicalListDeclarationAST_5D_ & in_mLexicalListDeclarationListAST,
                                                     const GGS__5B_abstractLexicalRuleAST_5D_ & in_mLexicalRuleListAST,
+                                                    const GGS__5B_lexicalRoutineAST_5D_ & in_mLexicalRoutineListAST,
                                                     const GGS__5B_indexingAST_5D_ & in_mIndexingListAST,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) :
@@ -10009,22 +10423,24 @@ mProperty_mLexiqueComponentName (),
 mProperty_mIsTemplate (),
 mProperty_mTemplateDelimitorListAST (),
 mProperty_mTemplateReplacementListAST (),
-mProperty_mLexicalAttributeListAST (),
+mProperty_mLexicalPropertyListAST (),
 mProperty_mTerminalDeclarationListAST (),
 mProperty_mLexicalMessageDeclarationListAST (),
 mProperty_mLexicalListDeclarationListAST (),
 mProperty_mLexicalRuleListAST (),
+mProperty_mLexicalRoutineListAST (),
 mProperty_mIndexingListAST () {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mLexiqueComponentName = in_mLexiqueComponentName ;
   mProperty_mIsTemplate = in_mIsTemplate ;
   mProperty_mTemplateDelimitorListAST = in_mTemplateDelimitorListAST ;
   mProperty_mTemplateReplacementListAST = in_mTemplateReplacementListAST ;
-  mProperty_mLexicalAttributeListAST = in_mLexicalAttributeListAST ;
+  mProperty_mLexicalPropertyListAST = in_mLexicalPropertyListAST ;
   mProperty_mTerminalDeclarationListAST = in_mTerminalDeclarationListAST ;
   mProperty_mLexicalMessageDeclarationListAST = in_mLexicalMessageDeclarationListAST ;
   mProperty_mLexicalListDeclarationListAST = in_mLexicalListDeclarationListAST ;
   mProperty_mLexicalRuleListAST = in_mLexicalRuleListAST ;
+  mProperty_mLexicalRoutineListAST = in_mLexicalRoutineListAST ;
   mProperty_mIndexingListAST = in_mIndexingListAST ;
 }
 
@@ -10047,7 +10463,7 @@ void cPtr_lexiqueComponentAST::description (String & ioString,
   ioString.appendCString (", ") ;
   mProperty_mTemplateReplacementListAST.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
-  mProperty_mLexicalAttributeListAST.description (ioString, inIndentation+1) ;
+  mProperty_mLexicalPropertyListAST.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mTerminalDeclarationListAST.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
@@ -10057,6 +10473,8 @@ void cPtr_lexiqueComponentAST::description (String & ioString,
   ioString.appendCString (", ") ;
   mProperty_mLexicalRuleListAST.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
+  mProperty_mLexicalRoutineListAST.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
   mProperty_mIndexingListAST.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
 }
@@ -10065,7 +10483,7 @@ void cPtr_lexiqueComponentAST::description (String & ioString,
 
 AbstractPtrClass * cPtr_lexiqueComponentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_lexiqueComponentAST (mProperty_isPredefined, mProperty_mLexiqueComponentName, mProperty_mIsTemplate, mProperty_mTemplateDelimitorListAST, mProperty_mTemplateReplacementListAST, mProperty_mLexicalAttributeListAST, mProperty_mTerminalDeclarationListAST, mProperty_mLexicalMessageDeclarationListAST, mProperty_mLexicalListDeclarationListAST, mProperty_mLexicalRuleListAST, mProperty_mIndexingListAST, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_lexiqueComponentAST (mProperty_isPredefined, mProperty_mLexiqueComponentName, mProperty_mIsTemplate, mProperty_mTemplateDelimitorListAST, mProperty_mTemplateReplacementListAST, mProperty_mLexicalPropertyListAST, mProperty_mTerminalDeclarationListAST, mProperty_mLexicalMessageDeclarationListAST, mProperty_mLexicalListDeclarationListAST, mProperty_mLexicalRuleListAST, mProperty_mLexicalRoutineListAST, mProperty_mIndexingListAST, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -10079,11 +10497,12 @@ AbstractPtrClass * cPtr_lexiqueComponentAST::duplicate (Compiler * inCompiler CO
     mProperty_mIsTemplate.printNonNullClassInstanceProperties ("mIsTemplate") ;
     mProperty_mTemplateDelimitorListAST.printNonNullClassInstanceProperties ("mTemplateDelimitorListAST") ;
     mProperty_mTemplateReplacementListAST.printNonNullClassInstanceProperties ("mTemplateReplacementListAST") ;
-    mProperty_mLexicalAttributeListAST.printNonNullClassInstanceProperties ("mLexicalAttributeListAST") ;
+    mProperty_mLexicalPropertyListAST.printNonNullClassInstanceProperties ("mLexicalPropertyListAST") ;
     mProperty_mTerminalDeclarationListAST.printNonNullClassInstanceProperties ("mTerminalDeclarationListAST") ;
     mProperty_mLexicalMessageDeclarationListAST.printNonNullClassInstanceProperties ("mLexicalMessageDeclarationListAST") ;
     mProperty_mLexicalListDeclarationListAST.printNonNullClassInstanceProperties ("mLexicalListDeclarationListAST") ;
     mProperty_mLexicalRuleListAST.printNonNullClassInstanceProperties ("mLexicalRuleListAST") ;
+    mProperty_mLexicalRoutineListAST.printNonNullClassInstanceProperties ("mLexicalRoutineListAST") ;
     mProperty_mIndexingListAST.printNonNullClassInstanceProperties ("mIndexingListAST") ;
   }
 #endif

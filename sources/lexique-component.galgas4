@@ -39,6 +39,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
     var [@lexicalListDeclarationAST] lexicalListDeclarationList = @()
     var [@abstractLexicalRuleAST] lexicalRuleList = @()
     var [@indexingAST] indexingListAST = @()
+    var [@lexicalRoutineAST] lexicalRoutineAST = []
     repeat
     while
       <template_delimitor> (!? templateDelimitorList)
@@ -58,6 +59,8 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
       <lexical_message_declaration> (!?lexicalMessageDeclarationList)
     while
       <lexical_indexing_declaration> (!?indexingListAST)
+    while
+      <lexical_routine> (!?lexicalRoutineAST)
     end
     $}$
     ioDeclarations.mDeclarationList ++= @lexiqueComponentAST (
@@ -71,6 +74,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
       lexicalMessageDeclarationList,
       lexicalListDeclarationList,
       lexicalRuleList,
+      lexicalRoutineAST,
       indexingListAST
     )
   }
@@ -102,6 +106,21 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
     $list$
     $identifier$ (?let @lstring listName)
     ioLexicalImplicitRuleList ++= @lexicalImplicitRuleAST (listName)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <lexical_routine> (?![@lexicalRoutineAST] ioLexicalRoutineListAST) {
+    $proc$
+    $identifier$ (?let @lstring routineName)
+    ${$
+    var [@lexicalInstructionAST] instructionList = @()
+    repeat
+    while
+      <lexical_instruction> (!?instructionList)
+    end
+    $}$
+    ioLexicalRoutineListAST ++= @(routineName, instructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -363,16 +382,33 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
 //--------------------------------------------------------------------------------------------------
 
+proc lexicalUnicodeTestFunctionAnalysis (!@stringset outUnicodeTestFunctions) {
+  outUnicodeTestFunctions = [
+   "isUnicodeLetter"
+//   "isUnicodeMark",
+//   "isUnicodeNumber",
+//   "isUnicodeDecimalDigit",
+//   "isUnicodeASCIIHexDigit",
+//   "isUnicodeSeparator",
+//   "isUnicodeCommand",
+//   "isUnicodePunctuation",
+//   "isUnicodeSymbol"
+  ]
+}
+
+//--------------------------------------------------------------------------------------------------
+
 final class @lexiqueComponentAST : @semanticDeclarationAST {
   private let @lstring mLexiqueComponentName
   private let @bool mIsTemplate
   private let [@templateDelimitor2AST] mTemplateDelimitorListAST
   private let [@templateReplacementAST] mTemplateReplacementListAST
-  private let [@lexicalAttributeAST] mLexicalAttributeListAST
+  private let [@lexicalAttributeAST] mLexicalPropertyListAST
   private let [@terminalDeclarationAST] mTerminalDeclarationListAST
   private let [@lexicalMessageDeclarationAST] mLexicalMessageDeclarationListAST
   private let [@lexicalListDeclarationAST] mLexicalListDeclarationListAST
   private let [@abstractLexicalRuleAST] mLexicalRuleListAST
+  private let [@lexicalRoutineAST] mLexicalRoutineListAST
   private let [@indexingAST] mIndexingListAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -407,9 +443,9 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
   //-------------------------------------- Build lexical attribute map
     let @lexicalTypeMap lexicalTypeMap = gLexicalTypeMap
     var @lexicalAttributeMap lexicalAttributeMap = @()
-    buildLexicalAttributeMap (
+    buildLexicalPropertyMap (
      lexicalTypeMap,
-     self.mLexicalAttributeListAST,
+     self.mLexicalPropertyListAST,
      !?lexicalAttributeMap
     )
   //--------------------------------------
@@ -440,8 +476,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
        terminalMap,
        self.mIndexingListAST,
        self.mTerminalDeclarationListAST,
-       self.mLexicalAttributeListAST,
-//       self.mLexicalStyleListAST,
+       self.mLexicalPropertyListAST,
        self.mLexicalListDeclarationListAST
     )
   }
@@ -478,14 +513,13 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       @lexicalExplicitTokenListMapMap (),
       @(),
       [@templateDelimitorAST] (),
-
       unicodeTestFunctions
     )
-  //-------------------------------------- Build lexical attribute map
-    buildLexicalAttributeMap (
-     lexicalTypeMap,
-     self.mLexicalAttributeListAST,
-     !?lexiqueAnalysisContext.mLexicalAttributeMap
+  //-------------------------------------- Build lexical property map
+    buildLexicalPropertyMap (
+      lexicalTypeMap,
+      self.mLexicalPropertyListAST,
+      !?lexiqueAnalysisContext.mLexicalAttributeMap
     )
   //-------------------------------------- Build terminal map
     for terminal in self.mTerminalDeclarationListAST do
@@ -546,6 +580,10 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
     for lexicalMessage in self.mLexicalMessageDeclarationListAST do
       !?lexiqueAnalysisContext.mLexicalMessageMap.insertKey (lexicalMessage.mMessageName, lexicalMessage.mMessageValue, false)
     end
+  //-------------------------------------- Check routines
+    for routine in self.mLexicalRoutineListAST do
+      routine.checkLexicalRule (!?lexiqueAnalysisContext)
+    end
   //-------------------------------------- Check rules
     for entry in self.mLexicalRuleListAST do
       entry.checkLexicalRule (!?lexiqueAnalysisContext)
@@ -553,7 +591,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
   //-------------------------------------- Warn for unused messages
     for entry in lexiqueAnalysisContext.mLexicalMessageMap do
       if not entry.mMessageIsUsed then
-        warning entry.lkey:"unused message"
+        warning entry.lkey: "unused message"
       end
     end
   //-------------------------------------- Template delimiters

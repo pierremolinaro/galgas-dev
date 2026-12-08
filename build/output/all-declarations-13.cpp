@@ -13887,6 +13887,95 @@ const GALGAS_TypeDescriptor * GGS_lexicalListDeclarationAST::staticTypeDescripto
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_lexicalRoutineAST::GGS_lexicalRoutineAST (void) :
+mProperty_mLexicalRoutineName (),
+mProperty_mInstructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST::GGS_lexicalRoutineAST (const GGS_lexicalRoutineAST & inSource) :
+mProperty_mLexicalRoutineName (inSource.mProperty_mLexicalRoutineName),
+mProperty_mInstructionList (inSource.mProperty_mInstructionList) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST & GGS_lexicalRoutineAST::operator = (const GGS_lexicalRoutineAST & inSource) {
+  mProperty_mLexicalRoutineName = inSource.mProperty_mLexicalRoutineName ;
+  mProperty_mInstructionList = inSource.mProperty_mInstructionList ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_lexicalRoutineAST GGS_lexicalRoutineAST::init_21__21_ (const GGS_lstring & in_mLexicalRoutineName,
+                                                           const GGS__5B_lexicalInstructionAST_5D_ & in_mInstructionList,
+                                                           Compiler * inCompiler
+                                                           COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lexicalRoutineAST result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_mLexicalRoutineName = in_mLexicalRoutineName ;
+  result.mProperty_mInstructionList = in_mInstructionList ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalRoutineAST::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalRoutineAST::GGS_lexicalRoutineAST (const GGS_lstring & inOperand0,
+                                              const GGS__5B_lexicalInstructionAST_5D_ & inOperand1) :
+mProperty_mLexicalRoutineName (inOperand0),
+mProperty_mInstructionList (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_lexicalRoutineAST::isValid (void) const {
+  return mProperty_mLexicalRoutineName.isValid () && mProperty_mInstructionList.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalRoutineAST::drop (void) {
+  mProperty_mLexicalRoutineName.drop () ;
+  mProperty_mInstructionList.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalRoutineAST::description (String & ioString,
+                                         const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @lexicalRoutineAST:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_mLexicalRoutineName.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalRoutineAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineAST ("lexicalRoutineAST",
+                                                                      nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalRoutineAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalRoutineAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_lexicalWhileBranchAST::GGS_lexicalWhileBranchAST (void) :
 mProperty_mWhileExpression (),
 mProperty_mWhileInstructionList () {
@@ -14077,7 +14166,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalSentValue::staticTypeDescriptor (void) 
 
 GGS_lexiqueAnalysisContext::GGS_lexiqueAnalysisContext (void) :
 mProperty_mLexiqueName (),
-mProperty_mLexicalRoutineMessageMap (),
+mProperty_mLexicalRoutineMap (),
 mProperty_mLexicalFunctionMap (),
 mProperty_mLexicalMessageMap (),
 mProperty_mTerminalMap (),
@@ -14093,7 +14182,7 @@ mProperty_mUnicodeTestFunctions () {
 
 GGS_lexiqueAnalysisContext::GGS_lexiqueAnalysisContext (const GGS_lexiqueAnalysisContext & inSource) :
 mProperty_mLexiqueName (inSource.mProperty_mLexiqueName),
-mProperty_mLexicalRoutineMessageMap (inSource.mProperty_mLexicalRoutineMessageMap),
+mProperty_mLexicalRoutineMap (inSource.mProperty_mLexicalRoutineMap),
 mProperty_mLexicalFunctionMap (inSource.mProperty_mLexicalFunctionMap),
 mProperty_mLexicalMessageMap (inSource.mProperty_mLexicalMessageMap),
 mProperty_mTerminalMap (inSource.mProperty_mTerminalMap),
@@ -14109,7 +14198,7 @@ mProperty_mUnicodeTestFunctions (inSource.mProperty_mUnicodeTestFunctions) {
 
 GGS_lexiqueAnalysisContext & GGS_lexiqueAnalysisContext::operator = (const GGS_lexiqueAnalysisContext & inSource) {
   mProperty_mLexiqueName = inSource.mProperty_mLexiqueName ;
-  mProperty_mLexicalRoutineMessageMap = inSource.mProperty_mLexicalRoutineMessageMap ;
+  mProperty_mLexicalRoutineMap = inSource.mProperty_mLexicalRoutineMap ;
   mProperty_mLexicalFunctionMap = inSource.mProperty_mLexicalFunctionMap ;
   mProperty_mLexicalMessageMap = inSource.mProperty_mLexicalMessageMap ;
   mProperty_mTerminalMap = inSource.mProperty_mTerminalMap ;
@@ -14125,7 +14214,7 @@ GGS_lexiqueAnalysisContext & GGS_lexiqueAnalysisContext::operator = (const GGS_l
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_lexiqueAnalysisContext GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21__21_ (const GGS_string & in_mLexiqueName,
-                                                                                                         const GGS_lexicalRoutineMap & in_mLexicalRoutineMessageMap,
+                                                                                                         const GGS_lexicalRoutineMap & in_mLexicalRoutineMap,
                                                                                                          const GGS_lexicalFunctionMap & in_mLexicalFunctionMap,
                                                                                                          const GGS_lexicalMessageMap & in_mLexicalMessageMap,
                                                                                                          const GGS_terminalMap & in_mTerminalMap,
@@ -14140,7 +14229,7 @@ GGS_lexiqueAnalysisContext GGS_lexiqueAnalysisContext::init_21__21__21__21__21__
   GGS_lexiqueAnalysisContext result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mLexiqueName = in_mLexiqueName ;
-  result.mProperty_mLexicalRoutineMessageMap = in_mLexicalRoutineMessageMap ;
+  result.mProperty_mLexicalRoutineMap = in_mLexicalRoutineMap ;
   result.mProperty_mLexicalFunctionMap = in_mLexicalFunctionMap ;
   result.mProperty_mLexicalMessageMap = in_mLexicalMessageMap ;
   result.mProperty_mTerminalMap = in_mTerminalMap ;
@@ -14172,7 +14261,7 @@ GGS_lexiqueAnalysisContext::GGS_lexiqueAnalysisContext (const GGS_string & inOpe
                                                         const GGS__5B_templateDelimitorAST_5D_ & inOperand9,
                                                         const GGS_stringset & inOperand10) :
 mProperty_mLexiqueName (inOperand0),
-mProperty_mLexicalRoutineMessageMap (inOperand1),
+mProperty_mLexicalRoutineMap (inOperand1),
 mProperty_mLexicalFunctionMap (inOperand2),
 mProperty_mLexicalMessageMap (inOperand3),
 mProperty_mTerminalMap (inOperand4),
@@ -14187,14 +14276,14 @@ mProperty_mUnicodeTestFunctions (inOperand10) {
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_lexiqueAnalysisContext::isValid (void) const {
-  return mProperty_mLexiqueName.isValid () && mProperty_mLexicalRoutineMessageMap.isValid () && mProperty_mLexicalFunctionMap.isValid () && mProperty_mLexicalMessageMap.isValid () && mProperty_mTerminalMap.isValid () && mProperty_mTerminalList.isValid () && mProperty_mLexicalAttributeMap.isValid () && mProperty_mLexicalTokenListMap.isValid () && mProperty_mUnicodeStringToGenerate.isValid () && mProperty_mTemplateDelimitorList.isValid () && mProperty_mUnicodeTestFunctions.isValid () ;
+  return mProperty_mLexiqueName.isValid () && mProperty_mLexicalRoutineMap.isValid () && mProperty_mLexicalFunctionMap.isValid () && mProperty_mLexicalMessageMap.isValid () && mProperty_mTerminalMap.isValid () && mProperty_mTerminalList.isValid () && mProperty_mLexicalAttributeMap.isValid () && mProperty_mLexicalTokenListMap.isValid () && mProperty_mUnicodeStringToGenerate.isValid () && mProperty_mTemplateDelimitorList.isValid () && mProperty_mUnicodeTestFunctions.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_lexiqueAnalysisContext::drop (void) {
   mProperty_mLexiqueName.drop () ;
-  mProperty_mLexicalRoutineMessageMap.drop () ;
+  mProperty_mLexicalRoutineMap.drop () ;
   mProperty_mLexicalFunctionMap.drop () ;
   mProperty_mLexicalMessageMap.drop () ;
   mProperty_mTerminalMap.drop () ;
@@ -14216,7 +14305,7 @@ void GGS_lexiqueAnalysisContext::description (String & ioString,
   }else{
     mProperty_mLexiqueName.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
-    mProperty_mLexicalRoutineMessageMap.description (ioString, inIndentation+1) ;
+    mProperty_mLexicalRoutineMap.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mLexicalFunctionMap.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;

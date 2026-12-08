@@ -89,47 +89,4 @@ override func @lexicalErrorByDefaultAST.generateSwiftCocoaDefaultSendCode
 }
 
 //--------------------------------------------------------------------------------------------------
-//        L E X I C A L    R U L E    C O D E    G E N E R A T I O N (SWIFT)
-//--------------------------------------------------------------------------------------------------
-
-extension @abstractLexicalRuleAST {
-  abstract func generateSwiftCocoaCode (?let @string inScannerClassName,
-                                        ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalImplicitRuleAST.generateSwiftCocoaCode
-  (?let @string inScannerClassName,
-  ?let @lexiqueAnalysisContext inLexiqueAnalysisContext
-  ) -> @string {
-  inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
-  result = ""
-  for > token in tokenSortedList do
-    result += "if scanningOk && self.testForInputString ("
-    result += token.mName.utf8Representation
-    result += ", advance: true) {\n"
-    result += "  tokenCode = " + inScannerClassName + "_1_" + token.mTerminalName.identifierRepresentation + "\n"
-    result += "}else "
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override func @lexicalExplicitRuleAST.generateSwiftCocoaCode
-  (?let @string inScannerClassName,
-  ?let @lexiqueAnalysisContext inLexiqueAnalysisContext
-  ) -> @string {
-  result = "if scanningOk && ("
-  result += self.mLexicalRuleExpression.generateSwiftConditionCode (inLexiqueAnalysisContext)
-  result += ") {\n"
-  !?result.incIndentation (2)
-  for instruction in self.mInstructionList do
-    result += instruction.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
-  end
-  !?result.decIndentation (2)
-  result += "}else "
-}
-
-//--------------------------------------------------------------------------------------------------
 

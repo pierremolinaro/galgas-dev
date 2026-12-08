@@ -1,4311 +1,5 @@
 #include "all-declarations-9.h"
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension func '@lexicalRoutineOrFunctionFormalInputArgumentAST generateSwiftCocoaRoutineOrFunctionArgument'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string callExtensionGetter_generateSwiftCocoaRoutineOrFunctionArgument (const cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST * inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) {
-  GGS_string result ;
-  if (nullptr != inObject) {
-    result = inObject->getter_generateSwiftCocoaRoutineOrFunctionArgument (inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension func '@lexicalSendDefaultActionAST generateSwiftCocoaDefaultSendCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string callExtensionGetter_generateSwiftCocoaDefaultSendCode (const cPtr_lexicalSendDefaultActionAST * inObject,
-                                                                  const GGS_string in_inScannerClassName,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) {
-  GGS_string result ;
-  if (nullptr != inObject) {
-    result = inObject->getter_generateSwiftCocoaDefaultSendCode (in_inScannerClassName, inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension func '@abstractLexicalRuleAST generateSwiftCocoaCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string callExtensionGetter_generateSwiftCocoaCode (const cPtr_abstractLexicalRuleAST * inObject,
-                                                       const GGS_string in_inScannerClassName,
-                                                       const GGS_lexiqueAnalysisContext in__5F_inLexiqueAnalysisContext,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) {
-  GGS_string result ;
-  if (nullptr != inObject) {
-    result = inObject->getter_generateSwiftCocoaCode (in_inScannerClassName, in__5F_inLexiqueAnalysisContext, inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Lexique
-//--------------------------------------------------------------------------------------------------
-
-#include "utf32.h"
-#include "LexiqueIntrospection.h"
-
-//--------------------------------------------------------------------------------------------------
-
-cTokenFor_galgasScanner_34_::cTokenFor_galgasScanner_34_ (void) :
-mLexicalAttribute_bigintValue (),
-mLexicalAttribute_charValue (),
-mLexicalAttribute_floatValue (),
-mLexicalAttribute_tokenString (),
-mLexicalAttribute_uint_33__32_value () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-Lexique_galgasScanner_34_::Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
-                                                      const String & inSourceFileName,
-                                                      const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                                      const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                                      const TemplateDelimiter inTemplateReplacementArray [],
-                                                      const int32_t inTemplateReplacementArrayCount
-                                                      COMMA_LOCATION_ARGS) :
-Lexique (
-  inCallerCompiler, inSourceFileName,
-  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
-  inTemplateReplacementArray, inTemplateReplacementArrayCount
-  COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-Lexique_galgasScanner_34_::Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
-                                                      const String & inSourceString,
-                                                      const String & inStringForError,
-                                                      const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                                      const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                                      const TemplateDelimiter inTemplateReplacementArray [],
-                                                      const int32_t inTemplateReplacementArrayCount
-                                                      COMMA_LOCATION_ARGS) :
-Lexique (
-  inCallerCompiler, inSourceString, inStringForError,
-  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
-  inTemplateReplacementArray, inTemplateReplacementArrayCount
-  COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//                        Lexical error message list
-//--------------------------------------------------------------------------------------------------
-
-static const char * gLexicalMessage_galgasScanner_34__attributeError = "in an attribute name, a letter or a digit should follow the '#' character" ;
-
-static const char * gLexicalMessage_galgasScanner_34__floatNumberConversionError = "invalid float number" ;
-
-static const char * gLexicalMessage_galgasScanner_34__hexDigitError = "0x should be followed by a hexadecimal digit" ;
-
-static const char * gLexicalMessage_galgasScanner_34__incorrectCharConstant = "incorrect literal character" ;
-
-static const char * gLexicalMessage_galgasScanner_34__incorrectStringEnd = "string does not end with '\"'" ;
-
-static const char * gLexicalMessage_galgasScanner_34__incorrectTypeNameError = "in a type name, a letter, a digit or the underscore character should follow the '@' character" ;
-
-static const char * gLexicalMessage_galgasScanner_34__incorrect_block_comment = "incorrect block comment" ;
-
-static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_end = "terminal does not end with '$'" ;
-
-static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_start = "incorrect terminal start" ;
-
-static const char * gLexicalMessage_galgasScanner_34__internalError = "internal error" ;
-
-static const char * gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 = "\\u should be followed by exactly four hexadecimal digits" ;
-
-static const char * gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 = "\\U should be followed by exactly eight hexadecimal digits" ;
-
-static const char * gLexicalMessage_galgasScanner_34__unassignedUnicodeValue = "this value does not correspond to an assigned Unicode point" ;
-
-static const char * gLexicalMessage_galgasScanner_34__undefinedAttribute = "undefined attribute" ;
-
-//--------------------------------------------------------------------------------------------------
-//                getMessageForTerminal
-//--------------------------------------------------------------------------------------------------
-
-String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTerminalIndex) const {
-  String result = "<unknown>" ;
-  if ((inTerminalIndex >= 0) && (inTerminalIndex < 173)) {
-    static const char * syntaxErrorMessageArray [173] = {kEndOfSourceLexicalErrorMessage,
-        "an identifier",
-        "a float number",
-        "a literal integer",
-        "a character constant",
-        "a terminal symbol ($...$)",
-        "a comment",
-        "a comment",
-        "a type name (@...)",
-        "the '\?selector:' delimitor",
-        "the '\?' delimitor",
-        "the '\?!selector:' delimitor",
-        "the '\?!' delimitor",
-        "the '!selector:' delimitor",
-        "the '!' delimitor",
-        "the '!\?selector:' delimitor",
-        "the '!\?' delimitor",
-        "the '<' delimitor",
-        "the '<=' delimitor",
-        "the '<<' delimitor",
-        "a non terminal symbol <...>",
-        "a character string constant \"...\"",
-        "the 'abstract' keyword",
-        "the 'after' keyword",
-        "the 'as' keyword",
-        "the 'before' keyword",
-        "the 'between' keyword",
-        "the 'block' keyword",
-        "the 'case' keyword",
-        "the 'class' keyword",
-        "the 'default' keyword",
-        "the 'do' keyword",
-        "the 'drop' keyword",
-        "the 'else' keyword",
-        "the 'elsif' keyword",
-        "the 'end' keyword",
-        "the 'enum' keyword",
-        "the 'error' keyword",
-        "the 'extension' keyword",
-        "the 'extern' keyword",
-        "the 'false' keyword",
-        "the 'fileprivate' keyword",
-        "the 'filewrapper' keyword",
-        "the 'final' keyword",
-        "the 'for' keyword",
-        "the 'fixit' keyword",
-        "the 'func' keyword",
-        "the 'grammar' keyword",
-        "the 'graph' keyword",
-        "the 'guard' keyword",
-        "the 'gui' keyword",
-        "the 'if' keyword",
-        "the 'in' keyword",
-        "the 'indexing' keyword",
-        "the 'init' keyword",
-        "the 'is' keyword",
-        "the 'label' keyword",
-        "the 'let' keyword",
-        "the 'lexique' keyword",
-        "the 'list' keyword",
-        "the 'loop' keyword",
-        "the 'map' keyword",
-        "the 'mutating' keyword",
-        "the 'nil' keyword",
-        "the 'not' keyword",
-        "the 'on' keyword",
-        "the 'optionset' keyword",
-        "the 'or' keyword",
-        "the 'override' keyword",
-        "the 'package' keyword",
-        "the 'public' keyword",
-        "the 'protected' keyword",
-        "the 'private' keyword",
-        "the 'proc' keyword",
-        "the 'project' keyword",
-        "the 'repeat' keyword",
-        "the 'rewind' keyword",
-        "the 'rule' keyword",
-        "the 'select' keyword",
-        "the 'self' keyword",
-        "the 'send' keyword",
-        "the 'sortedarray' keyword",
-        "the 'spoil' keyword",
-        "the 'super' keyword",
-        "the 'struct' keyword",
-        "the 'style' keyword",
-        "the 'switch' keyword",
-        "the 'syntax' keyword",
-        "the 'tag' keyword",
-        "the 'template' keyword",
-        "the 'then' keyword",
-        "the 'true' keyword",
-        "the 'var' keyword",
-        "the 'warning' keyword",
-        "the 'while' keyword",
-        "the 'with' keyword",
-        "the '#binaryFileExtension' keyword",
-        "the '#clonable' keyword",
-        "the '#comparable' keyword",
-        "the '#equatable' keyword",
-        "the '#errorMessage' keyword",
-        "the '#from' keyword",
-        "the '#generatedInSeparateFile' keyword",
-        "the '#initArgLabel' keyword",
-        "the '#insertAfter' keyword",
-        "the '#insertBefore' keyword",
-        "the '#insertOrReplaceSetter' keyword",
-        "the '#insertSetter' keyword",
-        "the '#nonAtomicSelection' keyword",
-        "the '#preserved' keyword",
-        "the '#replaceBy' keyword",
-        "the '#remove' keyword",
-        "the '#removeSetter' keyword",
-        "the '#replaceSetter' keyword",
-        "the '#searchMethod' keyword",
-        "the '#searchSubscript' keyword",
-        "the '#searchString' keyword",
-        "the '#template' keyword",
-        "the '#templateEndMark' keyword",
-        "the '#templateReplacement' keyword",
-        "the '#textFileExtension' keyword",
-        "the '#translatable' keyword",
-        "the '#unused' keyword",
-        "the '#usefull' keyword",
-        "the '*' delimitor",
-        "the ',' delimitor",
-        "the '+' delimitor",
-        "the '&+' delimitor",
-        "the '&-' delimitor",
-        "the '&*' delimitor",
-        "the '&/' delimitor",
-        "the '>' delimitor",
-        "the ';' delimitor",
-        "the ':' delimitor",
-        "the ':>' delimitor",
-        "the '-' delimitor",
-        "the '(' delimitor",
-        "the ')' delimitor",
-        "the '->' delimitor",
-        "the '==' delimitor",
-        "the '=' delimitor",
-        "the '&&' delimitor",
-        "the '%' delimitor",
-        "the '[' delimitor",
-        "the ']' delimitor",
-        "the '++=' delimitor",
-        "the '.' delimitor",
-        "the '@(' delimitor",
-        "the '...' delimitor",
-        "the '..<' delimitor",
-        "the '+=' delimitor",
-        "the '-=' delimitor",
-        "the '*=' delimitor",
-        "the '/=' delimitor",
-        "the '&=' delimitor",
-        "the '|=' delimitor",
-        "the '^=' delimitor",
-        "the '/' delimitor",
-        "the '!=' delimitor",
-        "the '>=' delimitor",
-        "the '&' delimitor",
-        "the '{' delimitor",
-        "the '}' delimitor",
-        "the '||' delimitor",
-        "the '|' delimitor",
-        "the '^' delimitor",
-        "the '>>' delimitor",
-        "the '~' delimitor",
-        "the '===' delimitor",
-        "the '!==' delimitor",
-        "the '\?^' delimitor",
-        "the '!^' delimitor",
-        "the '-^' delimitor"
-    } ;
-    result = syntaxErrorMessageArray [inTerminalIndex] ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//                      U N I C O D E    S T R I N G S
-//--------------------------------------------------------------------------------------------------
-
-//--- Unicode string for '$!=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3D_ = {
-  utf32 ('!'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$!==$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3D__3D_ = {
-  utf32 ('!'),
-  utf32 ('='),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$!?$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3F_ = {
-  utf32 ('!'),
-  utf32 ('\?'),
-} ;
-
-//--- Unicode string for '$!^$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__5E_ = {
-  utf32 ('!'),
-  utf32 ('^'),
-} ;
-
-//--- Unicode string for '$%$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___25_ = {
-  utf32 ('%'),
-} ;
-
-//--- Unicode string for '$&$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26_ = {
-  utf32 ('&'),
-} ;
-
-//--- Unicode string for '$&&$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__26_ = {
-  utf32 ('&'),
-  utf32 ('&'),
-} ;
-
-//--- Unicode string for '$&*$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2A_ = {
-  utf32 ('&'),
-  utf32 ('*'),
-} ;
-
-//--- Unicode string for '$&+$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2B_ = {
-  utf32 ('&'),
-  utf32 ('+'),
-} ;
-
-//--- Unicode string for '$&-$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2D_ = {
-  utf32 ('&'),
-  utf32 ('-'),
-} ;
-
-//--- Unicode string for '$&/$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2F_ = {
-  utf32 ('&'),
-  utf32 ('/'),
-} ;
-
-//--- Unicode string for '$&=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__3D_ = {
-  utf32 ('&'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$($'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___28_ = {
-  utf32 ('('),
-} ;
-
-//--- Unicode string for '$)$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___29_ = {
-  utf32 (')'),
-} ;
-
-//--- Unicode string for '$*$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A_ = {
-  utf32 ('*'),
-} ;
-
-//--- Unicode string for '$*/$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A__2F_ = {
-  utf32 ('*'),
-  utf32 ('/'),
-} ;
-
-//--- Unicode string for '$*=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A__3D_ = {
-  utf32 ('*'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$+$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2B_ = {
-  utf32 ('+'),
-} ;
-
-//--- Unicode string for '$++=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2B__2B__3D_ = {
-  utf32 ('+'),
-  utf32 ('+'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$+=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2B__3D_ = {
-  utf32 ('+'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$,$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2C_ = {
-  utf32 (','),
-} ;
-
-//--- Unicode string for '$-$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D_ = {
-  utf32 ('-'),
-} ;
-
-//--- Unicode string for '$-=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D__3D_ = {
-  utf32 ('-'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$->$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D__3E_ = {
-  utf32 ('-'),
-  utf32 ('>'),
-} ;
-
-//--- Unicode string for '$-^$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D__5E_ = {
-  utf32 ('-'),
-  utf32 ('^'),
-} ;
-
-//--- Unicode string for '$.$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E_ = {
-  utf32 ('.'),
-} ;
-
-//--- Unicode string for '$...$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E__2E__2E_ = {
-  utf32 ('.'),
-  utf32 ('.'),
-  utf32 ('.'),
-} ;
-
-//--- Unicode string for '$..<$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E__2E__3C_ = {
-  utf32 ('.'),
-  utf32 ('.'),
-  utf32 ('<'),
-} ;
-
-//--- Unicode string for '$/$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F_ = {
-  utf32 ('/'),
-} ;
-
-//--- Unicode string for '$/*$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__2A_ = {
-  utf32 ('/'),
-  utf32 ('*'),
-} ;
-
-//--- Unicode string for '$//$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__2F_ = {
-  utf32 ('/'),
-  utf32 ('/'),
-} ;
-
-//--- Unicode string for '$/=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__3D_ = {
-  utf32 ('/'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$0x$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___30_x = {
-  utf32 ('0'),
-  utf32 ('x'),
-} ;
-
-//--- Unicode string for '$:$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3A_ = {
-  utf32 (':'),
-} ;
-
-//--- Unicode string for '$:>$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3A__3E_ = {
-  utf32 (':'),
-  utf32 ('>'),
-} ;
-
-//--- Unicode string for '$;$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3B_ = {
-  utf32 (';'),
-} ;
-
-//--- Unicode string for '$=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3D_ = {
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$==$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3D__3D_ = {
-  utf32 ('='),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$===$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3D__3D__3D_ = {
-  utf32 ('='),
-  utf32 ('='),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$>$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3E_ = {
-  utf32 ('>'),
-} ;
-
-//--- Unicode string for '$>=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3E__3D_ = {
-  utf32 ('>'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$>>$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3E__3E_ = {
-  utf32 ('>'),
-  utf32 ('>'),
-} ;
-
-//--- Unicode string for '$?!$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3F__21_ = {
-  utf32 ('\?'),
-  utf32 ('!'),
-} ;
-
-//--- Unicode string for '$?^$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3F__5E_ = {
-  utf32 ('\?'),
-  utf32 ('^'),
-} ;
-
-//--- Unicode string for '$@($'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___40__28_ = {
-  utf32 ('@'),
-  utf32 ('('),
-} ;
-
-//--- Unicode string for '$[$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5B_ = {
-  utf32 ('['),
-} ;
-
-//--- Unicode string for '$\\$$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5C__24_ = {
-  utf32 ('\\'),
-  utf32 ('$'),
-} ;
-
-//--- Unicode string for '$\\\\$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5C__5C_ = {
-  utf32 ('\\'),
-  utf32 ('\\'),
-} ;
-
-//--- Unicode string for '$]$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5D_ = {
-  utf32 (']'),
-} ;
-
-//--- Unicode string for '$^$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5E_ = {
-  utf32 ('^'),
-} ;
-
-//--- Unicode string for '$^=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5E__3D_ = {
-  utf32 ('^'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$abstract$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__abstract = {
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('s'),
-  utf32 ('t'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$after$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__after = {
-  utf32 ('a'),
-  utf32 ('f'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$as$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__as = {
-  utf32 ('a'),
-  utf32 ('s'),
-} ;
-
-//--- Unicode string for '$before$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__before = {
-  utf32 ('b'),
-  utf32 ('e'),
-  utf32 ('f'),
-  utf32 ('o'),
-  utf32 ('r'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$between$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__between = {
-  utf32 ('b'),
-  utf32 ('e'),
-  utf32 ('t'),
-  utf32 ('w'),
-  utf32 ('e'),
-  utf32 ('e'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$binaryFileExtension$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__binaryFileExtension = {
-  utf32 ('b'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('y'),
-  utf32 ('F'),
-  utf32 ('i'),
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('E'),
-  utf32 ('x'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('i'),
-  utf32 ('o'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$block$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__block = {
-  utf32 ('b'),
-  utf32 ('l'),
-  utf32 ('o'),
-  utf32 ('c'),
-  utf32 ('k'),
-} ;
-
-//--- Unicode string for '$case$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__case = {
-  utf32 ('c'),
-  utf32 ('a'),
-  utf32 ('s'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$class$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__class = {
-  utf32 ('c'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('s'),
-  utf32 ('s'),
-} ;
-
-//--- Unicode string for '$clonable$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__clonable = {
-  utf32 ('c'),
-  utf32 ('l'),
-  utf32 ('o'),
-  utf32 ('n'),
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$comparable$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__comparable = {
-  utf32 ('c'),
-  utf32 ('o'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$default$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__default = {
-  utf32 ('d'),
-  utf32 ('e'),
-  utf32 ('f'),
-  utf32 ('a'),
-  utf32 ('u'),
-  utf32 ('l'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$do$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__do = {
-  utf32 ('d'),
-  utf32 ('o'),
-} ;
-
-//--- Unicode string for '$drop$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__drop = {
-  utf32 ('d'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('p'),
-} ;
-
-//--- Unicode string for '$else$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__else = {
-  utf32 ('e'),
-  utf32 ('l'),
-  utf32 ('s'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$elsif$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__elsif = {
-  utf32 ('e'),
-  utf32 ('l'),
-  utf32 ('s'),
-  utf32 ('i'),
-  utf32 ('f'),
-} ;
-
-//--- Unicode string for '$end$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__end = {
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$enum$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__enum = {
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('u'),
-  utf32 ('m'),
-} ;
-
-//--- Unicode string for '$equatable$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__equatable = {
-  utf32 ('e'),
-  utf32 ('q'),
-  utf32 ('u'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$error$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__error = {
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$errorMessage$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__errorMessage = {
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('r'),
-  utf32 ('M'),
-  utf32 ('e'),
-  utf32 ('s'),
-  utf32 ('s'),
-  utf32 ('a'),
-  utf32 ('g'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$extension$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__extension = {
-  utf32 ('e'),
-  utf32 ('x'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('i'),
-  utf32 ('o'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$extern$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__extern = {
-  utf32 ('e'),
-  utf32 ('x'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$false$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__false = {
-  utf32 ('f'),
-  utf32 ('a'),
-  utf32 ('l'),
-  utf32 ('s'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$fileprivate$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__fileprivate = {
-  utf32 ('f'),
-  utf32 ('i'),
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('r'),
-  utf32 ('i'),
-  utf32 ('v'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$filewrapper$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__filewrapper = {
-  utf32 ('f'),
-  utf32 ('i'),
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('w'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('p'),
-  utf32 ('p'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$final$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__final = {
-  utf32 ('f'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('a'),
-  utf32 ('l'),
-} ;
-
-//--- Unicode string for '$fixit$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__fixit = {
-  utf32 ('f'),
-  utf32 ('i'),
-  utf32 ('x'),
-  utf32 ('i'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$for$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__for = {
-  utf32 ('f'),
-  utf32 ('o'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$from$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__from = {
-  utf32 ('f'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('m'),
-} ;
-
-//--- Unicode string for '$func$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__func = {
-  utf32 ('f'),
-  utf32 ('u'),
-  utf32 ('n'),
-  utf32 ('c'),
-} ;
-
-//--- Unicode string for '$generatedInSeparateFile$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__generatedInSeparateFile = {
-  utf32 ('g'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('d'),
-  utf32 ('I'),
-  utf32 ('n'),
-  utf32 ('S'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('F'),
-  utf32 ('i'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$grammar$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__grammar = {
-  utf32 ('g'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('m'),
-  utf32 ('m'),
-  utf32 ('a'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$graph$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__graph = {
-  utf32 ('g'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('p'),
-  utf32 ('h'),
-} ;
-
-//--- Unicode string for '$guard$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__guard = {
-  utf32 ('g'),
-  utf32 ('u'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$gui$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__gui = {
-  utf32 ('g'),
-  utf32 ('u'),
-  utf32 ('i'),
-} ;
-
-//--- Unicode string for '$if$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__if = {
-  utf32 ('i'),
-  utf32 ('f'),
-} ;
-
-//--- Unicode string for '$in$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__in = {
-  utf32 ('i'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$indexing$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__indexing = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('d'),
-  utf32 ('e'),
-  utf32 ('x'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('g'),
-} ;
-
-//--- Unicode string for '$init$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__init = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('i'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$initArgLabel$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__initArgLabel = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('i'),
-  utf32 ('t'),
-  utf32 ('A'),
-  utf32 ('r'),
-  utf32 ('g'),
-  utf32 ('L'),
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('e'),
-  utf32 ('l'),
-} ;
-
-//--- Unicode string for '$insertAfter$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertAfter = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('t'),
-  utf32 ('A'),
-  utf32 ('f'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$insertBefore$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertBefore = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('t'),
-  utf32 ('B'),
-  utf32 ('e'),
-  utf32 ('f'),
-  utf32 ('o'),
-  utf32 ('r'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$insertOrReplaceSetter$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertOrReplaceSetter = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('t'),
-  utf32 ('O'),
-  utf32 ('r'),
-  utf32 ('R'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('e'),
-  utf32 ('S'),
-  utf32 ('e'),
-  utf32 ('t'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$insertSetter$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertSetter = {
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('t'),
-  utf32 ('S'),
-  utf32 ('e'),
-  utf32 ('t'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$is$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__is = {
-  utf32 ('i'),
-  utf32 ('s'),
-} ;
-
-//--- Unicode string for '$label$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__label = {
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('e'),
-  utf32 ('l'),
-} ;
-
-//--- Unicode string for '$let$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__let = {
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$lexique$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__lexique = {
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('x'),
-  utf32 ('i'),
-  utf32 ('q'),
-  utf32 ('u'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$list$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__list = {
-  utf32 ('l'),
-  utf32 ('i'),
-  utf32 ('s'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$loop$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__loop = {
-  utf32 ('l'),
-  utf32 ('o'),
-  utf32 ('o'),
-  utf32 ('p'),
-} ;
-
-//--- Unicode string for '$map$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__map = {
-  utf32 ('m'),
-  utf32 ('a'),
-  utf32 ('p'),
-} ;
-
-//--- Unicode string for '$mutating$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__mutating = {
-  utf32 ('m'),
-  utf32 ('u'),
-  utf32 ('t'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('g'),
-} ;
-
-//--- Unicode string for '$nil$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__nil = {
-  utf32 ('n'),
-  utf32 ('i'),
-  utf32 ('l'),
-} ;
-
-//--- Unicode string for '$nonAtomicSelection$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__nonAtomicSelection = {
-  utf32 ('n'),
-  utf32 ('o'),
-  utf32 ('n'),
-  utf32 ('A'),
-  utf32 ('t'),
-  utf32 ('o'),
-  utf32 ('m'),
-  utf32 ('i'),
-  utf32 ('c'),
-  utf32 ('S'),
-  utf32 ('e'),
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('c'),
-  utf32 ('t'),
-  utf32 ('i'),
-  utf32 ('o'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$not$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__not = {
-  utf32 ('n'),
-  utf32 ('o'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$on$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__on = {
-  utf32 ('o'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$optionset$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__optionset = {
-  utf32 ('o'),
-  utf32 ('p'),
-  utf32 ('t'),
-  utf32 ('i'),
-  utf32 ('o'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$or$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__or = {
-  utf32 ('o'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$override$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__override = {
-  utf32 ('o'),
-  utf32 ('v'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('r'),
-  utf32 ('i'),
-  utf32 ('d'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$package$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__package = {
-  utf32 ('p'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('k'),
-  utf32 ('a'),
-  utf32 ('g'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$preserved$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__preserved = {
-  utf32 ('p'),
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('r'),
-  utf32 ('v'),
-  utf32 ('e'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$private$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__private = {
-  utf32 ('p'),
-  utf32 ('r'),
-  utf32 ('i'),
-  utf32 ('v'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$proc$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__proc = {
-  utf32 ('p'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('c'),
-} ;
-
-//--- Unicode string for '$project$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__project = {
-  utf32 ('p'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('j'),
-  utf32 ('e'),
-  utf32 ('c'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$protected$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__protected = {
-  utf32 ('p'),
-  utf32 ('r'),
-  utf32 ('o'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('c'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$public$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__public = {
-  utf32 ('p'),
-  utf32 ('u'),
-  utf32 ('b'),
-  utf32 ('l'),
-  utf32 ('i'),
-  utf32 ('c'),
-} ;
-
-//--- Unicode string for '$remove$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__remove = {
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('o'),
-  utf32 ('v'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$removeSetter$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__removeSetter = {
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('o'),
-  utf32 ('v'),
-  utf32 ('e'),
-  utf32 ('S'),
-  utf32 ('e'),
-  utf32 ('t'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$repeat$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__repeat = {
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('e'),
-  utf32 ('a'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$replaceBy$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__replaceBy = {
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('e'),
-  utf32 ('B'),
-  utf32 ('y'),
-} ;
-
-//--- Unicode string for '$replaceSetter$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__replaceSetter = {
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('e'),
-  utf32 ('S'),
-  utf32 ('e'),
-  utf32 ('t'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$rewind$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__rewind = {
-  utf32 ('r'),
-  utf32 ('e'),
-  utf32 ('w'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$rule$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__rule = {
-  utf32 ('r'),
-  utf32 ('u'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$searchMethod$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__searchMethod = {
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('c'),
-  utf32 ('h'),
-  utf32 ('M'),
-  utf32 ('e'),
-  utf32 ('t'),
-  utf32 ('h'),
-  utf32 ('o'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$searchString$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__searchString = {
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('c'),
-  utf32 ('h'),
-  utf32 ('S'),
-  utf32 ('t'),
-  utf32 ('r'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('g'),
-} ;
-
-//--- Unicode string for '$searchSubscript$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__searchSubscript = {
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('c'),
-  utf32 ('h'),
-  utf32 ('S'),
-  utf32 ('u'),
-  utf32 ('b'),
-  utf32 ('s'),
-  utf32 ('c'),
-  utf32 ('r'),
-  utf32 ('i'),
-  utf32 ('p'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$select$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__select = {
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('c'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$self$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__self = {
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('l'),
-  utf32 ('f'),
-} ;
-
-//--- Unicode string for '$send$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__send = {
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$sortedarray$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__sortedarray = {
-  utf32 ('s'),
-  utf32 ('o'),
-  utf32 ('r'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('d'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('y'),
-} ;
-
-//--- Unicode string for '$spoil$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__spoil = {
-  utf32 ('s'),
-  utf32 ('p'),
-  utf32 ('o'),
-  utf32 ('i'),
-  utf32 ('l'),
-} ;
-
-//--- Unicode string for '$struct$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__struct = {
-  utf32 ('s'),
-  utf32 ('t'),
-  utf32 ('r'),
-  utf32 ('u'),
-  utf32 ('c'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$style$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__style = {
-  utf32 ('s'),
-  utf32 ('t'),
-  utf32 ('y'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$super$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__super = {
-  utf32 ('s'),
-  utf32 ('u'),
-  utf32 ('p'),
-  utf32 ('e'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$switch$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__switch = {
-  utf32 ('s'),
-  utf32 ('w'),
-  utf32 ('i'),
-  utf32 ('t'),
-  utf32 ('c'),
-  utf32 ('h'),
-} ;
-
-//--- Unicode string for '$syntax$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__syntax = {
-  utf32 ('s'),
-  utf32 ('y'),
-  utf32 ('n'),
-  utf32 ('t'),
-  utf32 ('a'),
-  utf32 ('x'),
-} ;
-
-//--- Unicode string for '$tag$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__tag = {
-  utf32 ('t'),
-  utf32 ('a'),
-  utf32 ('g'),
-} ;
-
-//--- Unicode string for '$template$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__template = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$templateEndMark$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__templateEndMark = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('E'),
-  utf32 ('n'),
-  utf32 ('d'),
-  utf32 ('M'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('k'),
-} ;
-
-//--- Unicode string for '$templateReplacement$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__templateReplacement = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('R'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('t'),
-} ;
-
-//--- Unicode string for '$textFileExtension$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__textFileExtension = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('x'),
-  utf32 ('t'),
-  utf32 ('F'),
-  utf32 ('i'),
-  utf32 ('l'),
-  utf32 ('e'),
-  utf32 ('E'),
-  utf32 ('x'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('i'),
-  utf32 ('o'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$then$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__then = {
-  utf32 ('t'),
-  utf32 ('h'),
-  utf32 ('e'),
-  utf32 ('n'),
-} ;
-
-//--- Unicode string for '$translatable$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__translatable = {
-  utf32 ('t'),
-  utf32 ('r'),
-  utf32 ('a'),
-  utf32 ('n'),
-  utf32 ('s'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('a'),
-  utf32 ('b'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$true$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__true = {
-  utf32 ('t'),
-  utf32 ('r'),
-  utf32 ('u'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$unused$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__unused = {
-  utf32 ('u'),
-  utf32 ('n'),
-  utf32 ('u'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('d'),
-} ;
-
-//--- Unicode string for '$usefull$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__usefull = {
-  utf32 ('u'),
-  utf32 ('s'),
-  utf32 ('e'),
-  utf32 ('f'),
-  utf32 ('u'),
-  utf32 ('l'),
-  utf32 ('l'),
-} ;
-
-//--- Unicode string for '$var$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__var = {
-  utf32 ('v'),
-  utf32 ('a'),
-  utf32 ('r'),
-} ;
-
-//--- Unicode string for '$warning$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__warning = {
-  utf32 ('w'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('n'),
-  utf32 ('i'),
-  utf32 ('n'),
-  utf32 ('g'),
-} ;
-
-//--- Unicode string for '$while$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__while = {
-  utf32 ('w'),
-  utf32 ('h'),
-  utf32 ('i'),
-  utf32 ('l'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$with$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__with = {
-  utf32 ('w'),
-  utf32 ('i'),
-  utf32 ('t'),
-  utf32 ('h'),
-} ;
-
-//--- Unicode string for '${$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7B_ = {
-  utf32 ('{'),
-} ;
-
-//--- Unicode string for '$|$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7C_ = {
-  utf32 ('|'),
-} ;
-
-//--- Unicode string for '$|=$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7C__3D_ = {
-  utf32 ('|'),
-  utf32 ('='),
-} ;
-
-//--- Unicode string for '$||$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7C__7C_ = {
-  utf32 ('|'),
-  utf32 ('|'),
-} ;
-
-//--- Unicode string for '$}$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7D_ = {
-  utf32 ('}'),
-} ;
-
-//--- Unicode string for '$~$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7E_ = {
-  utf32 ('~'),
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//             Key words table 'attributeKeyWordList'
-//--------------------------------------------------------------------------------------------------
-
-static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 28 ;
-
-static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attributeKeyWordList [ktable_size_galgasScanner_34__attributeKeyWordList] = {
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__from, Lexique_galgasScanner_34_::kToken__23_from),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__remove, Lexique_galgasScanner_34_::kToken__23_remove),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__unused, Lexique_galgasScanner_34_::kToken__23_unused),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__usefull, Lexique_galgasScanner_34_::kToken__23_usefull),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__clonable, Lexique_galgasScanner_34_::kToken__23_clonable),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__template, Lexique_galgasScanner_34_::kToken__23_template),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__equatable, Lexique_galgasScanner_34_::kToken__23_equatable),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__preserved, Lexique_galgasScanner_34_::kToken__23_preserved),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceBy, Lexique_galgasScanner_34_::kToken__23_replaceBy),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__comparable, Lexique_galgasScanner_34_::kToken__23_comparable),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertAfter, Lexique_galgasScanner_34_::kToken__23_insertAfter),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__errorMessage, Lexique_galgasScanner_34_::kToken__23_errorMessage),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__initArgLabel, Lexique_galgasScanner_34_::kToken__23_initArgLabel),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertBefore, Lexique_galgasScanner_34_::kToken__23_insertBefore),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertSetter, Lexique_galgasScanner_34_::kToken__23_insertSetter),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__removeSetter, Lexique_galgasScanner_34_::kToken__23_removeSetter),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchMethod, Lexique_galgasScanner_34_::kToken__23_searchMethod),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchString, Lexique_galgasScanner_34_::kToken__23_searchString),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__translatable, Lexique_galgasScanner_34_::kToken__23_translatable),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceSetter, Lexique_galgasScanner_34_::kToken__23_replaceSetter),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchSubscript, Lexique_galgasScanner_34_::kToken__23_searchSubscript),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__templateEndMark, Lexique_galgasScanner_34_::kToken__23_templateEndMark),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__textFileExtension, Lexique_galgasScanner_34_::kToken__23_textFileExtension),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__nonAtomicSelection, Lexique_galgasScanner_34_::kToken__23_nonAtomicSelection),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__binaryFileExtension, Lexique_galgasScanner_34_::kToken__23_binaryFileExtension),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__templateReplacement, Lexique_galgasScanner_34_::kToken__23_templateReplacement),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertOrReplaceSetter, Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__generatedInSeparateFile, Lexique_galgasScanner_34_::kToken__23_generatedInSeparateFile)
-} ;
-
-int32_t Lexique_galgasScanner_34_::search_into_attributeKeyWordList (const String & inSearchedString) {
-  return searchInList (inSearchedString, ktable_for_galgasScanner_34__attributeKeyWordList, ktable_size_galgasScanner_34__attributeKeyWordList) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//             Key words table 'galgasDelimitorsList'
-//--------------------------------------------------------------------------------------------------
-
-static const int32_t ktable_size_galgasScanner_34__galgasDelimitorsList = 49 ;
-
-static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__galgasDelimitorsList [ktable_size_galgasScanner_34__galgasDelimitorsList] = {
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___25_, Lexique_galgasScanner_34_::kToken__25_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26_, Lexique_galgasScanner_34_::kToken__26_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___28_, Lexique_galgasScanner_34_::kToken__28_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___29_, Lexique_galgasScanner_34_::kToken__29_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2A_, Lexique_galgasScanner_34_::kToken__2A_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2B_, Lexique_galgasScanner_34_::kToken__2B_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2C_, Lexique_galgasScanner_34_::kToken__2C_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D_, Lexique_galgasScanner_34_::kToken__2D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2E_, Lexique_galgasScanner_34_::kToken__2E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2F_, Lexique_galgasScanner_34_::kToken__2F_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3A_, Lexique_galgasScanner_34_::kToken__3A_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3B_, Lexique_galgasScanner_34_::kToken__3B_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3D_, Lexique_galgasScanner_34_::kToken__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3E_, Lexique_galgasScanner_34_::kToken__3E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5B_, Lexique_galgasScanner_34_::kToken__5B_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5D_, Lexique_galgasScanner_34_::kToken__5D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5E_, Lexique_galgasScanner_34_::kToken__5E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7B_, Lexique_galgasScanner_34_::kToken__7B_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7C_, Lexique_galgasScanner_34_::kToken__7C_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7D_, Lexique_galgasScanner_34_::kToken__7D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7E_, Lexique_galgasScanner_34_::kToken__7E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___21__3D_, Lexique_galgasScanner_34_::kToken__21__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___21__5E_, Lexique_galgasScanner_34_::kToken__21__5E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__26_, Lexique_galgasScanner_34_::kToken__26__26_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2A_, Lexique_galgasScanner_34_::kToken__26__2A_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2B_, Lexique_galgasScanner_34_::kToken__26__2B_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2D_, Lexique_galgasScanner_34_::kToken__26__2D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2F_, Lexique_galgasScanner_34_::kToken__26__2F_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__3D_, Lexique_galgasScanner_34_::kToken__26__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2A__3D_, Lexique_galgasScanner_34_::kToken__2A__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2B__3D_, Lexique_galgasScanner_34_::kToken__2B__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D__3D_, Lexique_galgasScanner_34_::kToken__2D__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D__3E_, Lexique_galgasScanner_34_::kToken__2D__3E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D__5E_, Lexique_galgasScanner_34_::kToken__2D__5E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2F__3D_, Lexique_galgasScanner_34_::kToken__2F__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3A__3E_, Lexique_galgasScanner_34_::kToken__3A__3E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3D__3D_, Lexique_galgasScanner_34_::kToken__3D__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3E__3D_, Lexique_galgasScanner_34_::kToken__3E__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3E__3E_, Lexique_galgasScanner_34_::kToken__3E__3E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3F__5E_, Lexique_galgasScanner_34_::kToken__3F__5E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___40__28_, Lexique_galgasScanner_34_::kToken__40__28_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5E__3D_, Lexique_galgasScanner_34_::kToken__5E__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7C__3D_, Lexique_galgasScanner_34_::kToken__7C__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7C__7C_, Lexique_galgasScanner_34_::kToken__7C__7C_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___21__3D__3D_, Lexique_galgasScanner_34_::kToken__21__3D__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2B__2B__3D_, Lexique_galgasScanner_34_::kToken__2B__2B__3D_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2E__2E__2E_, Lexique_galgasScanner_34_::kToken__2E__2E__2E_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2E__2E__3C_, Lexique_galgasScanner_34_::kToken__2E__2E__3C_),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3D__3D__3D_, Lexique_galgasScanner_34_::kToken__3D__3D__3D_)
-} ;
-
-int32_t Lexique_galgasScanner_34_::search_into_galgasDelimitorsList (const String & inSearchedString) {
-  return searchInList (inSearchedString, ktable_for_galgasScanner_34__galgasDelimitorsList, ktable_size_galgasScanner_34__galgasDelimitorsList) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//             Key words table 'galgasKeyWordList'
-//--------------------------------------------------------------------------------------------------
-
-static const int32_t ktable_size_galgasScanner_34__galgasKeyWordList = 74 ;
-
-static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__galgasKeyWordList [ktable_size_galgasScanner_34__galgasKeyWordList] = {
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__as, Lexique_galgasScanner_34_::kToken_as),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__do, Lexique_galgasScanner_34_::kToken_do),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__if, Lexique_galgasScanner_34_::kToken_if),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__in, Lexique_galgasScanner_34_::kToken_in),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__is, Lexique_galgasScanner_34_::kToken_is),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__on, Lexique_galgasScanner_34_::kToken_on),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__or, Lexique_galgasScanner_34_::kToken_or),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__end, Lexique_galgasScanner_34_::kToken_end),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__for, Lexique_galgasScanner_34_::kToken_for),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__gui, Lexique_galgasScanner_34_::kToken_gui),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__let, Lexique_galgasScanner_34_::kToken_let),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__map, Lexique_galgasScanner_34_::kToken_map),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__nil, Lexique_galgasScanner_34_::kToken_nil),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__not, Lexique_galgasScanner_34_::kToken_not),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__tag, Lexique_galgasScanner_34_::kToken_tag),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__var, Lexique_galgasScanner_34_::kToken_var),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__case, Lexique_galgasScanner_34_::kToken_case),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__drop, Lexique_galgasScanner_34_::kToken_drop),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__else, Lexique_galgasScanner_34_::kToken_else),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__enum, Lexique_galgasScanner_34_::kToken_enum),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__func, Lexique_galgasScanner_34_::kToken_func),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__init, Lexique_galgasScanner_34_::kToken_init),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__list, Lexique_galgasScanner_34_::kToken_list),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__loop, Lexique_galgasScanner_34_::kToken_loop),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__proc, Lexique_galgasScanner_34_::kToken_proc),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__rule, Lexique_galgasScanner_34_::kToken_rule),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__self, Lexique_galgasScanner_34_::kToken_self),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__send, Lexique_galgasScanner_34_::kToken_send),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__then, Lexique_galgasScanner_34_::kToken_then),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__true, Lexique_galgasScanner_34_::kToken_true),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__with, Lexique_galgasScanner_34_::kToken_with),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__after, Lexique_galgasScanner_34_::kToken_after),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__block, Lexique_galgasScanner_34_::kToken_block),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__class, Lexique_galgasScanner_34_::kToken_class),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__elsif, Lexique_galgasScanner_34_::kToken_elsif),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__error, Lexique_galgasScanner_34_::kToken_error),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__false, Lexique_galgasScanner_34_::kToken_false),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__final, Lexique_galgasScanner_34_::kToken_final),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__fixit, Lexique_galgasScanner_34_::kToken_fixit),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__graph, Lexique_galgasScanner_34_::kToken_graph),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__guard, Lexique_galgasScanner_34_::kToken_guard),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__label, Lexique_galgasScanner_34_::kToken_label),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__spoil, Lexique_galgasScanner_34_::kToken_spoil),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__style, Lexique_galgasScanner_34_::kToken_style),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__super, Lexique_galgasScanner_34_::kToken_super),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__while, Lexique_galgasScanner_34_::kToken_while),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__before, Lexique_galgasScanner_34_::kToken_before),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__extern, Lexique_galgasScanner_34_::kToken_extern),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__public, Lexique_galgasScanner_34_::kToken_public),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__repeat, Lexique_galgasScanner_34_::kToken_repeat),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__rewind, Lexique_galgasScanner_34_::kToken_rewind),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__select, Lexique_galgasScanner_34_::kToken_select),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__struct, Lexique_galgasScanner_34_::kToken_struct),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__switch, Lexique_galgasScanner_34_::kToken_switch),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__syntax, Lexique_galgasScanner_34_::kToken_syntax),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__between, Lexique_galgasScanner_34_::kToken_between),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__default, Lexique_galgasScanner_34_::kToken_default),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__grammar, Lexique_galgasScanner_34_::kToken_grammar),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__lexique, Lexique_galgasScanner_34_::kToken_lexique),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__package, Lexique_galgasScanner_34_::kToken_package),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__private, Lexique_galgasScanner_34_::kToken_private),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__project, Lexique_galgasScanner_34_::kToken_project),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__warning, Lexique_galgasScanner_34_::kToken_warning),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__abstract, Lexique_galgasScanner_34_::kToken_abstract),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__indexing, Lexique_galgasScanner_34_::kToken_indexing),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__mutating, Lexique_galgasScanner_34_::kToken_mutating),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__override, Lexique_galgasScanner_34_::kToken_override),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__template, Lexique_galgasScanner_34_::kToken_template),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__extension, Lexique_galgasScanner_34_::kToken_extension),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__optionset, Lexique_galgasScanner_34_::kToken_optionset),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__protected, Lexique_galgasScanner_34_::kToken_protected),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__fileprivate, Lexique_galgasScanner_34_::kToken_fileprivate),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__filewrapper, Lexique_galgasScanner_34_::kToken_filewrapper),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__sortedarray, Lexique_galgasScanner_34_::kToken_sortedarray)
-} ;
-
-int32_t Lexique_galgasScanner_34_::search_into_galgasKeyWordList (const String & inSearchedString) {
-  return searchInList (inSearchedString, ktable_for_galgasScanner_34__galgasKeyWordList, ktable_size_galgasScanner_34__galgasKeyWordList) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//                          getCurrentTokenString
-//--------------------------------------------------------------------------------------------------
-
-String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenPtr) const {
-  const cTokenFor_galgasScanner_34_ * ptr = (const cTokenFor_galgasScanner_34_ *) inTokenPtr ;
-  String s ;
-  if (ptr == nullptr) {
-    s.appendCString ("$$") ;
-  }else{
-    switch (ptr->mTokenCode) {
-    case kToken_:
-      s.appendCString ("$$") ;
-      break ;
-    case kToken_identifier:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("identifier") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken_literalDouble:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("literalDouble") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendDouble (ptr->mLexicalAttribute_floatValue) ;
-      break ;
-    case kToken_literalInt:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("literalInt") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_bigintValue.decimalString ()) ;
-      break ;
-    case kToken__27_char_27_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("'char'") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendChar (ptr->mLexicalAttribute_charValue) ;
-      break ;
-    case kToken__24_terminal_24_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("$terminal$") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken_comment:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("comment") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_commentMark:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("commentMark") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__40_type:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("@type") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken__3F_selector_3A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("\?selector:") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken__3F_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("\?") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3F__21_selector_3A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("\?!selector:") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken__3F__21_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("\?!") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__21_selector_3A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!selector:") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken__21_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__21__3F_selector_3A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!\?selector:") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken__21__3F_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!\?") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3C_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("<") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3C__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("<=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3C__3C_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("<<") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3C_non_5F_terminal_3E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("<non_terminal>") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken__22_string_22_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("\"string\"") ;
-      s.appendChar (utf32 ('$')) ;
-      s.appendChar (utf32 (' ')) ;
-      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
-      break ;
-    case kToken_abstract:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("abstract") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_after:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("after") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_as:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("as") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_before:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("before") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_between:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("between") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_block:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("block") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_case:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("case") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_class:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("class") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_default:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("default") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_do:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("do") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_drop:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("drop") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_else:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("else") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_elsif:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("elsif") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_end:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("end") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_enum:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("enum") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_error:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("error") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_extension:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("extension") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_extern:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("extern") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_false:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("false") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_fileprivate:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("fileprivate") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_filewrapper:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("filewrapper") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_final:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("final") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_for:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("for") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_fixit:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("fixit") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_func:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("func") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_grammar:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("grammar") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_graph:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("graph") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_guard:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("guard") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_gui:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("gui") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_if:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("if") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_in:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("in") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_indexing:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("indexing") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_init:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("init") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_is:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("is") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_label:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("label") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_let:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("let") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_lexique:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("lexique") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_list:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("list") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_loop:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("loop") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_map:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("map") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_mutating:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("mutating") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_nil:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("nil") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_not:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("not") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_on:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("on") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_optionset:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("optionset") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_or:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("or") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_override:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("override") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_package:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("package") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_public:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("public") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_protected:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("protected") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_private:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("private") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_proc:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("proc") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_project:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("project") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_repeat:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("repeat") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_rewind:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("rewind") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_rule:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("rule") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_select:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("select") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_self:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("self") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_send:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("send") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_sortedarray:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("sortedarray") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_spoil:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("spoil") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_super:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("super") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_struct:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("struct") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_style:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("style") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_switch:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("switch") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_syntax:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("syntax") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_tag:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("tag") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_template:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("template") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_then:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("then") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_true:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("true") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_var:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("var") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_warning:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("warning") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_while:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("while") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken_with:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("with") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_binaryFileExtension:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#binaryFileExtension") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_clonable:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#clonable") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_comparable:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#comparable") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_equatable:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#equatable") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_errorMessage:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#errorMessage") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_from:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#from") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_generatedInSeparateFile:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#generatedInSeparateFile") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_initArgLabel:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#initArgLabel") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_insertAfter:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#insertAfter") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_insertBefore:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#insertBefore") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_insertOrReplaceSetter:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#insertOrReplaceSetter") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_insertSetter:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#insertSetter") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_nonAtomicSelection:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#nonAtomicSelection") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_preserved:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#preserved") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_replaceBy:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#replaceBy") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_remove:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#remove") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_removeSetter:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#removeSetter") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_replaceSetter:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#replaceSetter") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_searchMethod:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#searchMethod") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_searchSubscript:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#searchSubscript") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_searchString:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#searchString") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_template:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#template") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_templateEndMark:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#templateEndMark") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_templateReplacement:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#templateReplacement") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_textFileExtension:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#textFileExtension") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_translatable:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#translatable") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_unused:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#unused") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_usefull:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#usefull") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("*") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2C_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (",") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2B_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("+") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26__2B_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&+") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26__2D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&-") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26__2A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&*") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26__2F_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&/") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (">") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3B_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (";") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3A_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (":") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3A__3E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (":>") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("-") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__28_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("(") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__29_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (")") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2D__3E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("->") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3D__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("==") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26__26_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&&") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__25_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("%") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__5B_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("[") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__5D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("]") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2B__2B__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("++=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (".") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__40__28_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("@(") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2E__2E__2E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("...") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2E__2E__3C_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("..<") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2B__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("+=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2D__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("-=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2A__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("*=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2F__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("/=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__7C__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("|=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__5E__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("^=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2F_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("/") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__21__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3E__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (">=") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__26_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("&") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__7B_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("{") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__7D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("}") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__7C__7C_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("||") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__7C_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("|") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__5E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("^") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3E__3E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString (">>") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__7E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("~") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3D__3D__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("===") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__21__3D__3D_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!==") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__3F__5E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("\?^") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__21__5E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("!^") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__2D__5E_:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("-^") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    default:
-      break ;
-    }
-  }
-  return s ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Delimiters
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Replacements
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-//               INTERNAL PARSE LEXICAL TOKEN
-//--------------------------------------------------------------------------------------------------
-
-void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScanner_34_ & token) {
-  bool loop = true ;
-  token.mLexicalAttribute_bigintValue = BigSigned () ;
-  token.mLexicalAttribute_charValue = utf32 (0) ;
-  token.mLexicalAttribute_floatValue = 0.0 ;
-  token.mLexicalAttribute_tokenString.removeAllKeepingCapacity () ;
-  token.mLexicalAttribute_uint_33__32_value = 0 ;
-  mTokenStartLocation = mCurrentLocation ;
-  try{
-    if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_'))) {
-      do {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-        if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-        }else{
-          loop = false ;
-        }
-      }while (loop) ;
-      loop = true ;
-      if (token.mTokenCode == -1) {
-        token.mTokenCode = search_into_galgasKeyWordList (token.mLexicalAttribute_tokenString) ;
-      }
-      if (token.mTokenCode == -1) {
-        token.mTokenCode = kToken_identifier ;
-      }
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___30_x, true)) {
-      do {
-        if (testForInputUTF32Char (utf32 ('_'))) {
-        }else{
-          loop = false ;
-        }
-      }while (loop) ;
-      loop = true ;
-      if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-        do {
-          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          }else if (testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        proc_convertHexStringIntoBigInt (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_bigintValue, gLexicalMessage_galgasScanner_34__internalError) ;
-        token.mTokenCode = kToken_literalInt ;
-        enterToken (token) ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__hexDigitError COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-    }else if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-      proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-      do {
-        if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-        }else if (testForInputUTF32Char (utf32 ('_'))) {
-        }else{
-          loop = false ;
-        }
-      }while (loop) ;
-      loop = true ;
-      if (testForInputUTF32Char (utf32 ('.'))) {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('.')) ;
-        do {
-          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          }else if (testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        proc_convertStringToF64 (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_floatValue, gLexicalMessage_galgasScanner_34__floatNumberConversionError) ;
-        token.mTokenCode = kToken_literalDouble ;
-        enterToken (token) ;
-      }else{
-        proc_convertDecimalStringIntoBigInt (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_bigintValue, gLexicalMessage_galgasScanner_34__internalError) ;
-        token.mTokenCode = kToken_literalInt ;
-        enterToken (token) ;
-      }
-    }else if (testForInputUTF32Char (utf32 ('#'))) {
-      if (testForChar_isUnicodeLetter ()) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('-')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__attributeError COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-      if (token.mTokenCode == -1) {
-        token.mTokenCode = search_into_attributeKeyWordList (token.mLexicalAttribute_tokenString) ;
-      }
-      if (token.mTokenCode == -1) {
-        lexicalError (gLexicalMessage_galgasScanner_34__undefinedAttribute COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-      enterToken (token) ;
-    }else if (testForInputUTF32Char (utf32 ('\''))) {
-      if (testForInputUTF32Char (utf32 ('\\'))) {
-        if (testForInputUTF32Char (utf32 ('f'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\f')) ;
-        }else if (testForInputUTF32Char (utf32 ('n'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\n')) ;
-        }else if (testForInputUTF32Char (utf32 ('r'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\r')) ;
-        }else if (testForInputUTF32Char (utf32 ('t'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\t')) ;
-        }else if (testForInputUTF32Char (utf32 ('v'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\v')) ;
-        }else if (testForInputUTF32Char (utf32 ('\\'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\\')) ;
-        }else if (testForInputUTF32Char (utf32 ('0'))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\0')) ;
-        }else if (testForInputUTF32Char (utf32 ('\''))) {
-          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\'')) ;
-        }else if (testForInputUTF32Char (utf32 ('u'))) {
-          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-            proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                  proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
-                }else{
-                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-                }
-              }else{
-                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-              }
-            }else{
-              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-            }
-          }else{
-            lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-          }
-        }else if (testForInputUTF32Char (utf32 ('U'))) {
-          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-            proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                  if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                    proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                    if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                      proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                      if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                        proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                        if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                          proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                          proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
-                        }else{
-                          lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                        }
-                      }else{
-                        lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                      }
-                    }else{
-                      lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                    }
-                  }else{
-                    lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                  }
-                }else{
-                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                }
-              }else{
-                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-              }
-            }else{
-              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-            }
-          }else{
-            lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-          }
-        }else{
-          lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
-        }
-      }else if (testForInputUTF32CharRange (utf32 (' '), utf32 (65533))) {
-        proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, previousChar ()) ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-      if (testForInputUTF32Char (utf32 ('\''))) {
-        token.mTokenCode = kToken__27_char_27_ ;
-        enterToken (token) ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-    }else if (testForInputUTF32Char (utf32 ('$'))) {
-      if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
-        do {
-          if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
-          }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
-          }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-      }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
-        do {
-          if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
-          }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
-          }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-      }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
-        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-        do {
-          if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
-          }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
-          }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__incorrect_terminal_start COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-      if (testForInputUTF32Char (utf32 ('$'))) {
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__incorrect_terminal_end COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-      token.mTokenCode = kToken__24_terminal_24_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__2F_, true)) {
-      if (testForInputUTF32Char (utf32 ('!'))) {
-        do {
-          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (65533))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        enterDroppedTerminal (kToken_commentMark) ;
-      }else{
-        do {
-          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (1114111))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        enterDroppedTerminal (kToken_comment) ;
-      }
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__2A_, true)) {
-      do {
-        if (notTestForInputUTF32String (kUnicodeString_galgasScanner_34___2A__2F_, gLexicalMessage_galgasScanner_34__incorrect_block_comment COMMA_LINE_AND_SOURCE_FILE)) {
-        }else{
-          loop = false ;
-        }
-      }while (loop) ;
-      loop = true ;
-      enterDroppedTerminal (kToken_comment) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D__3D__3D_, true)) {
-      token.mTokenCode = kToken__3D__3D__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2E__2E__3C_, true)) {
-      token.mTokenCode = kToken__2E__2E__3C_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2E__2E__2E_, true)) {
-      token.mTokenCode = kToken__2E__2E__2E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2B__2B__3D_, true)) {
-      token.mTokenCode = kToken__2B__2B__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__3D__3D_, true)) {
-      token.mTokenCode = kToken__21__3D__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7C__7C_, true)) {
-      token.mTokenCode = kToken__7C__7C_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7C__3D_, true)) {
-      token.mTokenCode = kToken__7C__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5E__3D_, true)) {
-      token.mTokenCode = kToken__5E__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___40__28_, true)) {
-      token.mTokenCode = kToken__40__28_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3F__5E_, true)) {
-      token.mTokenCode = kToken__3F__5E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3E__3E_, true)) {
-      token.mTokenCode = kToken__3E__3E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3E__3D_, true)) {
-      token.mTokenCode = kToken__3E__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D__3D_, true)) {
-      token.mTokenCode = kToken__3D__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3A__3E_, true)) {
-      token.mTokenCode = kToken__3A__3E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__3D_, true)) {
-      token.mTokenCode = kToken__2F__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D__5E_, true)) {
-      token.mTokenCode = kToken__2D__5E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D__3E_, true)) {
-      token.mTokenCode = kToken__2D__3E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D__3D_, true)) {
-      token.mTokenCode = kToken__2D__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2B__3D_, true)) {
-      token.mTokenCode = kToken__2B__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2A__3D_, true)) {
-      token.mTokenCode = kToken__2A__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__3D_, true)) {
-      token.mTokenCode = kToken__26__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2F_, true)) {
-      token.mTokenCode = kToken__26__2F_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2D_, true)) {
-      token.mTokenCode = kToken__26__2D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2B_, true)) {
-      token.mTokenCode = kToken__26__2B_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2A_, true)) {
-      token.mTokenCode = kToken__26__2A_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__26_, true)) {
-      token.mTokenCode = kToken__26__26_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__5E_, true)) {
-      token.mTokenCode = kToken__21__5E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__3D_, true)) {
-      token.mTokenCode = kToken__21__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7E_, true)) {
-      token.mTokenCode = kToken__7E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7D_, true)) {
-      token.mTokenCode = kToken__7D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7C_, true)) {
-      token.mTokenCode = kToken__7C_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7B_, true)) {
-      token.mTokenCode = kToken__7B_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5E_, true)) {
-      token.mTokenCode = kToken__5E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5D_, true)) {
-      token.mTokenCode = kToken__5D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5B_, true)) {
-      token.mTokenCode = kToken__5B_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3E_, true)) {
-      token.mTokenCode = kToken__3E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D_, true)) {
-      token.mTokenCode = kToken__3D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3B_, true)) {
-      token.mTokenCode = kToken__3B_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3A_, true)) {
-      token.mTokenCode = kToken__3A_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F_, true)) {
-      token.mTokenCode = kToken__2F_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2E_, true)) {
-      token.mTokenCode = kToken__2E_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D_, true)) {
-      token.mTokenCode = kToken__2D_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2C_, true)) {
-      token.mTokenCode = kToken__2C_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2B_, true)) {
-      token.mTokenCode = kToken__2B_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2A_, true)) {
-      token.mTokenCode = kToken__2A_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___29_, true)) {
-      token.mTokenCode = kToken__29_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___28_, true)) {
-      token.mTokenCode = kToken__28_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26_, true)) {
-      token.mTokenCode = kToken__26_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___25_, true)) {
-      token.mTokenCode = kToken__25_ ;
-      enterToken (token) ;
-    }else if (testForInputUTF32Char (utf32 ('@'))) {
-      if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('Z')) || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('Z')) || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__incorrectTypeNameError COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-      token.mTokenCode = kToken__40_type ;
-      enterToken (token) ;
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3F__21_, true)) {
-      const LocationInSource currentLocationForTag_onlyInterrogationExclamationMark = mCurrentLocation ;
-      const LocationInSource endLocationForTag_onlyInterrogationExclamationMark = mTokenEndLocation ;
-      const utf32 currentCharForTag_onlyInterrogationExclamationMark = mCurrentChar ;
-      if (testForChar_isUnicodeLetter ()) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        if (testForInputUTF32Char (utf32 (':'))) {
-          token.mTokenCode = kToken__3F__21_selector_3A_ ;
-          enterToken (token) ;
-        }else{
-          proc_resetString (token.mLexicalAttribute_tokenString) ;
-          mCurrentLocation = currentLocationForTag_onlyInterrogationExclamationMark ;
-          mTokenEndLocation = endLocationForTag_onlyInterrogationExclamationMark ;
-          mCurrentChar = currentCharForTag_onlyInterrogationExclamationMark ;
-          token.mTokenCode = kToken__3F__21_ ;
-          enterToken (token) ;
-        }
-      }else{
-        token.mTokenCode = kToken__3F__21_ ;
-        enterToken (token) ;
-      }
-    }else if (testForInputUTF32Char (utf32 ('\?'))) {
-      const LocationInSource currentLocationForTag_onlyInterrogationMark = mCurrentLocation ;
-      const LocationInSource endLocationForTag_onlyInterrogationMark = mTokenEndLocation ;
-      const utf32 currentCharForTag_onlyInterrogationMark = mCurrentChar ;
-      if (testForChar_isUnicodeLetter ()) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        if (testForInputUTF32Char (utf32 (':'))) {
-          token.mTokenCode = kToken__3F_selector_3A_ ;
-          enterToken (token) ;
-        }else{
-          proc_resetString (token.mLexicalAttribute_tokenString) ;
-          mCurrentLocation = currentLocationForTag_onlyInterrogationMark ;
-          mTokenEndLocation = endLocationForTag_onlyInterrogationMark ;
-          mCurrentChar = currentCharForTag_onlyInterrogationMark ;
-          token.mTokenCode = kToken__3F_ ;
-          enterToken (token) ;
-        }
-      }else{
-        token.mTokenCode = kToken__3F_ ;
-        enterToken (token) ;
-      }
-    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__3F_, true)) {
-      const LocationInSource currentLocationForTag_onlyExclamationInterrogationMark = mCurrentLocation ;
-      const LocationInSource endLocationForTag_onlyExclamationInterrogationMark = mTokenEndLocation ;
-      const utf32 currentCharForTag_onlyExclamationInterrogationMark = mCurrentChar ;
-      if (testForChar_isUnicodeLetter ()) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        if (testForInputUTF32Char (utf32 (':'))) {
-          token.mTokenCode = kToken__21__3F_selector_3A_ ;
-          enterToken (token) ;
-        }else{
-          proc_resetString (token.mLexicalAttribute_tokenString) ;
-          mCurrentLocation = currentLocationForTag_onlyExclamationInterrogationMark ;
-          mTokenEndLocation = endLocationForTag_onlyExclamationInterrogationMark ;
-          mCurrentChar = currentCharForTag_onlyExclamationInterrogationMark ;
-          token.mTokenCode = kToken__21__3F_ ;
-          enterToken (token) ;
-        }
-      }else{
-        token.mTokenCode = kToken__21__3F_ ;
-        enterToken (token) ;
-      }
-    }else if (testForInputUTF32Char (utf32 ('!'))) {
-      const LocationInSource currentLocationForTag_onlyExclamationMark = mCurrentLocation ;
-      const LocationInSource endLocationForTag_onlyExclamationMark = mTokenEndLocation ;
-      const utf32 currentCharForTag_onlyExclamationMark = mCurrentChar ;
-      if (testForChar_isUnicodeLetter ()) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        if (testForInputUTF32Char (utf32 (':'))) {
-          token.mTokenCode = kToken__21_selector_3A_ ;
-          enterToken (token) ;
-        }else{
-          proc_resetString (token.mLexicalAttribute_tokenString) ;
-          mCurrentLocation = currentLocationForTag_onlyExclamationMark ;
-          mTokenEndLocation = endLocationForTag_onlyExclamationMark ;
-          mCurrentChar = currentCharForTag_onlyExclamationMark ;
-          token.mTokenCode = kToken__21_ ;
-          enterToken (token) ;
-        }
-      }else{
-        token.mTokenCode = kToken__21_ ;
-        enterToken (token) ;
-      }
-    }else if (testForInputUTF32Char (utf32 ('<'))) {
-      const LocationInSource currentLocationForTag_onlyInfDelimiter = mCurrentLocation ;
-      const LocationInSource endLocationForTag_onlyInfDelimiter = mTokenEndLocation ;
-      const utf32 currentCharForTag_onlyInfDelimiter = mCurrentChar ;
-      if (testForInputUTF32Char (utf32 ('='))) {
-        token.mTokenCode = kToken__3C__3D_ ;
-        enterToken (token) ;
-      }else if (testForInputUTF32Char (utf32 ('<'))) {
-        token.mTokenCode = kToken__3C__3C_ ;
-        enterToken (token) ;
-      }else if (testForChar_isUnicodeLetter ()) {
-        do {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
-          }else{
-            loop = false ;
-          }
-        }while (loop) ;
-        loop = true ;
-        if (testForInputUTF32Char (utf32 ('>'))) {
-          token.mTokenCode = kToken__3C_non_5F_terminal_3E_ ;
-          enterToken (token) ;
-        }else{
-          mCurrentLocation = currentLocationForTag_onlyInfDelimiter ;
-          mTokenEndLocation = endLocationForTag_onlyInfDelimiter ;
-          mCurrentChar = currentCharForTag_onlyInfDelimiter ;
-          token.mTokenCode = kToken__3C_ ;
-          enterToken (token) ;
-        }
-      }else{
-        token.mTokenCode = kToken__3C_ ;
-        enterToken (token) ;
-      }
-    }else if (testForInputUTF32Char (utf32 ('\"'))) {
-      do {
-        if (testForInputUTF32Char (utf32 ('\\'))) {
-          if (testForInputUTF32Char (utf32 ('f'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\f')) ;
-          }else if (testForInputUTF32Char (utf32 ('n'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\n')) ;
-          }else if (testForInputUTF32Char (utf32 ('r'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\r')) ;
-          }else if (testForInputUTF32Char (utf32 ('t'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\t')) ;
-          }else if (testForInputUTF32Char (utf32 ('v'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\v')) ;
-          }else if (testForInputUTF32Char (utf32 ('\\'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
-          }else if (testForInputUTF32Char (utf32 ('\"'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\"')) ;
-          }else if (testForInputUTF32Char (utf32 ('\''))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\'')) ;
-          }else if (testForInputUTF32Char (utf32 ('\?'))) {
-            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\?')) ;
-          }else if (testForInputUTF32Char (utf32 ('u'))) {
-            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                  if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                    proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                    proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
-                    proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_charValue) ;
-                  }else{
-                    lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-                  }
-                }else{
-                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-                }
-              }else{
-                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-              }
-            }else{
-              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
-            }
-          }else if (testForInputUTF32Char (utf32 ('U'))) {
-            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                  if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                    proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                    if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                      proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                      if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                        proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                        if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                          proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
-                            proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
-                            proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
-                            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_charValue) ;
-                          }else{
-                            lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                          }
-                        }else{
-                          lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                        }
-                      }else{
-                        lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                      }
-                    }else{
-                      lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                    }
-                  }else{
-                    lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                  }
-                }else{
-                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-                }
-              }else{
-                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-              }
-            }else{
-              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
-            }
-          }else{
-            lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
-          }
-        }else if (testForInputUTF32Char (utf32 (' ')) || testForInputUTF32Char (utf32 ('!')) || testForInputUTF32CharRange (utf32 ('#'), utf32 (65533))) {
-          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
-        }else{
-          loop = false ;
-        }
-      }while (loop) ;
-      loop = true ;
-      if (testForInputUTF32Char (utf32 ('\"'))) {
-        token.mTokenCode = kToken__22_string_22_ ;
-        enterToken (token) ;
-      }else{
-        lexicalError (gLexicalMessage_galgasScanner_34__incorrectStringEnd COMMA_LINE_AND_SOURCE_FILE) ;
-      }
-    }else if (testForInputUTF32CharRange (utf32 (1), utf32 (' '))) {
-    }else if (testForInputUTF32Char (utf32 ('\0'))) { // End of source text ?
-      token.mTokenCode = kToken_ ; // Empty string code
-    }else{ // Unknown input character
-      unknownCharacterLexicalError (LINE_AND_SOURCE_FILE) ;
-      token.mTokenCode = -1 ; // No token
-      advance () ; // ... go throught unknown character
-    }
-  }catch (const C_lexicalErrorException &) {
-    token.mTokenCode = -1 ; // No token
-    advance () ; // ... go throught unknown character
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
-  cTokenFor_galgasScanner_34_ token ;
-  token.mTokenCode = -1 ;
-//--- Loop until found token or reached end of text
-  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
-  //--- Reached open delimiter in text mode ?
-    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      const bool foundEnterCodeModeString = testForInputUTF32String (mEnterCodeModeString, true) ;
-      if (foundEnterCodeModeString) {
-        mTemplateTextMode = false ; // Go to code mode
-      }
-    }
-  //--- In text mode perform replacement if needed
-    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      bool found = false ;
-      for (int32_t i=0 ; (i<mTemplateReplacementArrayCount) && !found ; i++) {
-        found = testForInputUTF32String (mTemplateReplacementArray [i].mStartString, true) ;
-        if (found) {
-          token.mTemplateStringBeforeToken.appendString (mTemplateReplacementArray [i].mEndString) ;
-        }
-      }
-      if (!found) {
-        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;
-        advance () ;
-      }
-    }
-  //--- In code mode, parse token
-    if (!mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      const bool foundExitCodeModeString = (mExitCodeModeString.size () > 0) && testForInputUTF32String (mExitCodeModeString, true) ;
-      if (foundExitCodeModeString) {
-        token.mTokenCode = -1 ; // No token found
-        mTemplateTextMode = true ; // Go to text mode
-      }else{
-        internalParseLexicalToken (token) ;
-      }
-    }
-  }
-//--- If reached end of text, return token code 0
-  if (mCurrentChar.u32 () == '\0') {
-    token.mTokenCode = kToken_ ; // Reached end of text
-    enterToken (token) ;
-  }
-  return token.mTokenCode > 0 ;
-}
-
-/* bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
-  cTokenFor_galgasScanner_34_ token ;
-  token.mTokenCode = -1 ;
-  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
-    internalParseLexicalToken (token) ;
-  }
-  if (mCurrentChar.u32 () == '\0') {
-    token.mTokenCode = 0 ;
-    enterToken (token) ;
-  }
-  return token.mTokenCode > 0 ;
-} */
-
-//--------------------------------------------------------------------------------------------------
-//                         E N T E R    T O K E N
-//--------------------------------------------------------------------------------------------------
-
-void Lexique_galgasScanner_34_::enterToken (cTokenFor_galgasScanner_34_ & ioToken) {
-  cTokenFor_galgasScanner_34_ * ptr = nullptr ;
-  macroMyNew (ptr, cTokenFor_galgasScanner_34_ ()) ;
-  ptr->mTokenCode = ioToken.mTokenCode ;
-  ptr->mStartLocation = mTokenStartLocation ;
-  ptr->mEndLocation = mTokenEndLocation ;
-  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;
-  ioToken.mTemplateStringBeforeToken = "" ;
-  ptr->mLexicalAttribute_bigintValue = ioToken.mLexicalAttribute_bigintValue ;
-  ptr->mLexicalAttribute_charValue = ioToken.mLexicalAttribute_charValue ;
-  ptr->mLexicalAttribute_floatValue = ioToken.mLexicalAttribute_floatValue ;
-  ptr->mLexicalAttribute_tokenString = ioToken.mLexicalAttribute_tokenString ;
-  ptr->mLexicalAttribute_uint_33__32_value = ioToken.mLexicalAttribute_uint_33__32_value ;
-  enterTokenFromPointer (ptr) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//               A T T R I B U T E   A C C E S S
-//--------------------------------------------------------------------------------------------------
-
-BigSigned Lexique_galgasScanner_34_::attributeValue_bigintValue (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  return ptr->mLexicalAttribute_bigintValue ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-utf32 Lexique_galgasScanner_34_::attributeValue_charValue (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  return ptr->mLexicalAttribute_charValue ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-double Lexique_galgasScanner_34_::attributeValue_floatValue (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  return ptr->mLexicalAttribute_floatValue ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-String Lexique_galgasScanner_34_::attributeValue_tokenString (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  return ptr->mLexicalAttribute_tokenString ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-uint32_t Lexique_galgasScanner_34_::attributeValue_uint_33__32_value (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  return ptr->mLexicalAttribute_uint_33__32_value ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//         A S S I G N    F R O M    A T T R I B U T E
-//--------------------------------------------------------------------------------------------------
-
-GGS_lbigint Lexique_galgasScanner_34_::synthetizedAttribute_bigintValue (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_bigint value (ptr->mLexicalAttribute_bigintValue) ;
-  GGS_lbigint result (value, currentLocation) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lchar Lexique_galgasScanner_34_::synthetizedAttribute_charValue (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_char value (ptr->mLexicalAttribute_charValue) ;
-  GGS_lchar result (value, currentLocation) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lf_36__34_ Lexique_galgasScanner_34_::synthetizedAttribute_floatValue (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_f_36__34_ value (ptr->mLexicalAttribute_floatValue) ;
-  GGS_lf_36__34_ result (value, currentLocation) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring Lexique_galgasScanner_34_::synthetizedAttribute_tokenString (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_string value (ptr->mLexicalAttribute_tokenString) ;
-  GGS_lstring result (value, currentLocation) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value (void) const {
-  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
-  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_u_33__32_ value (ptr->mLexicalAttribute_uint_33__32_value) ;
-  GGS_lu_33__32_ result (value, currentLocation) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//                         I N T R O S P E C T I O N
-//--------------------------------------------------------------------------------------------------
-
- GGS__5B_string_5D_ Lexique_galgasScanner_34_::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
-  result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("literalDouble") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("literalInt") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("'char'") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("$terminal$") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("comment") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("commentMark") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("@type") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\?selector:") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\?") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\?!selector:") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\?!") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!selector:") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!\?selector:") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!\?") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<<") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<non_terminal>") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\"string\"") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("abstract") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("after") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("as") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("before") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("between") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("block") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("case") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("class") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("default") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("do") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("drop") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("else") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("elsif") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("end") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("enum") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("error") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("extension") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("extern") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("false") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("fileprivate") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("filewrapper") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("final") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("for") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("fixit") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("func") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("grammar") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("graph") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("guard") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("gui") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("if") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("in") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("indexing") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("init") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("is") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("label") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("let") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("lexique") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("list") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("loop") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("map") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("mutating") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("nil") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("not") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("on") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("optionset") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("or") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("override") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("package") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("public") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("protected") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("private") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("proc") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("project") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("repeat") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rewind") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rule") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("select") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("self") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("send") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("sortedarray") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("spoil") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("super") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("struct") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("style") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("switch") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("syntax") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("tag") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("template") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("then") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("true") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("var") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("warning") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("while") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("with") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#binaryFileExtension") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#clonable") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#comparable") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#equatable") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#errorMessage") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#from") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#generatedInSeparateFile") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#initArgLabel") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#insertAfter") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#insertBefore") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#insertOrReplaceSetter") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#insertSetter") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#nonAtomicSelection") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#preserved") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#replaceBy") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#remove") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#removeSetter") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#replaceSetter") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#searchMethod") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#searchSubscript") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#searchString") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#template") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#templateEndMark") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#templateReplacement") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#textFileExtension") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#translatable") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#unused") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#usefull") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("*") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (",") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("+") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&+") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&-") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&*") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&/") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (">") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (";") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (":") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (":>") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("-") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("(") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (")") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("->") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("==") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&&") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("%") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("[") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("]") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("++=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (".") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("@(") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("...") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("..<") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("+=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("-=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("*=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("/=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("|=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("^=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("/") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (">=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("{") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("}") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("||") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("|") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("^") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (">>") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("~") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("===") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!==") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\?^") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!^") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("-^") COMMA_HERE) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-static void getKeywordLists_galgasScanner_34_ (GenericUniqueArray <String> & ioList) {
-  ioList.appendObject ("galgasScanner4:attributeKeyWordList") ;
-  ioList.appendObject ("galgasScanner4:galgasDelimitorsList") ;
-  ioList.appendObject ("galgasScanner4:galgasKeyWordList") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-static void getKeywordsForIdentifier_galgasScanner_34_ (const String & inIdentifier,
-                                                        bool & ioFound,
-                                                        GenericUniqueArray <String> & ioList) {
-  if (inIdentifier == "galgasScanner4:attributeKeyWordList") {
-    ioFound = true ;
-    ioList.appendObject ("from") ;
-    ioList.appendObject ("remove") ;
-    ioList.appendObject ("unused") ;
-    ioList.appendObject ("usefull") ;
-    ioList.appendObject ("clonable") ;
-    ioList.appendObject ("template") ;
-    ioList.appendObject ("equatable") ;
-    ioList.appendObject ("preserved") ;
-    ioList.appendObject ("replaceBy") ;
-    ioList.appendObject ("comparable") ;
-    ioList.appendObject ("insertAfter") ;
-    ioList.appendObject ("errorMessage") ;
-    ioList.appendObject ("initArgLabel") ;
-    ioList.appendObject ("insertBefore") ;
-    ioList.appendObject ("insertSetter") ;
-    ioList.appendObject ("removeSetter") ;
-    ioList.appendObject ("searchMethod") ;
-    ioList.appendObject ("searchString") ;
-    ioList.appendObject ("translatable") ;
-    ioList.appendObject ("replaceSetter") ;
-    ioList.appendObject ("searchSubscript") ;
-    ioList.appendObject ("templateEndMark") ;
-    ioList.appendObject ("textFileExtension") ;
-    ioList.appendObject ("nonAtomicSelection") ;
-    ioList.appendObject ("binaryFileExtension") ;
-    ioList.appendObject ("templateReplacement") ;
-    ioList.appendObject ("insertOrReplaceSetter") ;
-    ioList.appendObject ("generatedInSeparateFile") ;
-    ioList.sortArrayUsingCompareMethod() ;
-  }
-  if (inIdentifier == "galgasScanner4:galgasDelimitorsList") {
-    ioFound = true ;
-    ioList.appendObject ("%") ;
-    ioList.appendObject ("&") ;
-    ioList.appendObject ("(") ;
-    ioList.appendObject (")") ;
-    ioList.appendObject ("*") ;
-    ioList.appendObject ("+") ;
-    ioList.appendObject (",") ;
-    ioList.appendObject ("-") ;
-    ioList.appendObject (".") ;
-    ioList.appendObject ("/") ;
-    ioList.appendObject (":") ;
-    ioList.appendObject (";") ;
-    ioList.appendObject ("=") ;
-    ioList.appendObject (">") ;
-    ioList.appendObject ("[") ;
-    ioList.appendObject ("]") ;
-    ioList.appendObject ("^") ;
-    ioList.appendObject ("{") ;
-    ioList.appendObject ("|") ;
-    ioList.appendObject ("}") ;
-    ioList.appendObject ("~") ;
-    ioList.appendObject ("!=") ;
-    ioList.appendObject ("!^") ;
-    ioList.appendObject ("&&") ;
-    ioList.appendObject ("&*") ;
-    ioList.appendObject ("&+") ;
-    ioList.appendObject ("&-") ;
-    ioList.appendObject ("&/") ;
-    ioList.appendObject ("&=") ;
-    ioList.appendObject ("*=") ;
-    ioList.appendObject ("+=") ;
-    ioList.appendObject ("-=") ;
-    ioList.appendObject ("->") ;
-    ioList.appendObject ("-^") ;
-    ioList.appendObject ("/=") ;
-    ioList.appendObject (":>") ;
-    ioList.appendObject ("==") ;
-    ioList.appendObject (">=") ;
-    ioList.appendObject (">>") ;
-    ioList.appendObject ("\?^") ;
-    ioList.appendObject ("@(") ;
-    ioList.appendObject ("^=") ;
-    ioList.appendObject ("|=") ;
-    ioList.appendObject ("||") ;
-    ioList.appendObject ("!==") ;
-    ioList.appendObject ("++=") ;
-    ioList.appendObject ("...") ;
-    ioList.appendObject ("..<") ;
-    ioList.appendObject ("===") ;
-    ioList.sortArrayUsingCompareMethod() ;
-  }
-  if (inIdentifier == "galgasScanner4:galgasKeyWordList") {
-    ioFound = true ;
-    ioList.appendObject ("as") ;
-    ioList.appendObject ("do") ;
-    ioList.appendObject ("if") ;
-    ioList.appendObject ("in") ;
-    ioList.appendObject ("is") ;
-    ioList.appendObject ("on") ;
-    ioList.appendObject ("or") ;
-    ioList.appendObject ("end") ;
-    ioList.appendObject ("for") ;
-    ioList.appendObject ("gui") ;
-    ioList.appendObject ("let") ;
-    ioList.appendObject ("map") ;
-    ioList.appendObject ("nil") ;
-    ioList.appendObject ("not") ;
-    ioList.appendObject ("tag") ;
-    ioList.appendObject ("var") ;
-    ioList.appendObject ("case") ;
-    ioList.appendObject ("drop") ;
-    ioList.appendObject ("else") ;
-    ioList.appendObject ("enum") ;
-    ioList.appendObject ("func") ;
-    ioList.appendObject ("init") ;
-    ioList.appendObject ("list") ;
-    ioList.appendObject ("loop") ;
-    ioList.appendObject ("proc") ;
-    ioList.appendObject ("rule") ;
-    ioList.appendObject ("self") ;
-    ioList.appendObject ("send") ;
-    ioList.appendObject ("then") ;
-    ioList.appendObject ("true") ;
-    ioList.appendObject ("with") ;
-    ioList.appendObject ("after") ;
-    ioList.appendObject ("block") ;
-    ioList.appendObject ("class") ;
-    ioList.appendObject ("elsif") ;
-    ioList.appendObject ("error") ;
-    ioList.appendObject ("false") ;
-    ioList.appendObject ("final") ;
-    ioList.appendObject ("fixit") ;
-    ioList.appendObject ("graph") ;
-    ioList.appendObject ("guard") ;
-    ioList.appendObject ("label") ;
-    ioList.appendObject ("spoil") ;
-    ioList.appendObject ("style") ;
-    ioList.appendObject ("super") ;
-    ioList.appendObject ("while") ;
-    ioList.appendObject ("before") ;
-    ioList.appendObject ("extern") ;
-    ioList.appendObject ("public") ;
-    ioList.appendObject ("repeat") ;
-    ioList.appendObject ("rewind") ;
-    ioList.appendObject ("select") ;
-    ioList.appendObject ("struct") ;
-    ioList.appendObject ("switch") ;
-    ioList.appendObject ("syntax") ;
-    ioList.appendObject ("between") ;
-    ioList.appendObject ("default") ;
-    ioList.appendObject ("grammar") ;
-    ioList.appendObject ("lexique") ;
-    ioList.appendObject ("package") ;
-    ioList.appendObject ("private") ;
-    ioList.appendObject ("project") ;
-    ioList.appendObject ("warning") ;
-    ioList.appendObject ("abstract") ;
-    ioList.appendObject ("indexing") ;
-    ioList.appendObject ("mutating") ;
-    ioList.appendObject ("override") ;
-    ioList.appendObject ("template") ;
-    ioList.appendObject ("extension") ;
-    ioList.appendObject ("optionset") ;
-    ioList.appendObject ("protected") ;
-    ioList.appendObject ("fileprivate") ;
-    ioList.appendObject ("filewrapper") ;
-    ioList.appendObject ("sortedarray") ;
-    ioList.sortArrayUsingCompareMethod() ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-static LexiqueIntrospection lexiqueIntrospection_galgasScanner_34_
-__attribute__ ((used))
-__attribute__ ((unused)) (getKeywordLists_galgasScanner_34_, getKeywordsForIdentifier_galgasScanner_34_) ;
-
-//--------------------------------------------------------------------------------------------------
-//   S T Y L E   I N D E X    F O R    T E R M I N A L
-//--------------------------------------------------------------------------------------------------
-
-uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§
-  static const uint32_t kTerminalSymbolStyles [173] = {0,
-    0 /* galgasScanner4_1_identifier */,
-    7 /* galgasScanner4_1_literalDouble */,
-    6 /* galgasScanner4_1_literalInt */,
-    8 /* galgasScanner4_1__27_char_27_ */,
-    4 /* galgasScanner4_1__24_terminal_24_ */,
-    12 /* galgasScanner4_1_comment */,
-    12 /* galgasScanner4_1_commentMark */,
-    10 /* galgasScanner4_1__40_type */,
-    3 /* galgasScanner4_1__3F_selector_3A_ */,
-    2 /* galgasScanner4_1__3F_ */,
-    3 /* galgasScanner4_1__3F__21_selector_3A_ */,
-    2 /* galgasScanner4_1__3F__21_ */,
-    3 /* galgasScanner4_1__21_selector_3A_ */,
-    2 /* galgasScanner4_1__21_ */,
-    3 /* galgasScanner4_1__21__3F_selector_3A_ */,
-    2 /* galgasScanner4_1__21__3F_ */,
-    2 /* galgasScanner4_1__3C_ */,
-    2 /* galgasScanner4_1__3C__3D_ */,
-    2 /* galgasScanner4_1__3C__3C_ */,
-    5 /* galgasScanner4_1__3C_non_5F_terminal_3E_ */,
-    9 /* galgasScanner4_1__22_string_22_ */,
-    1 /* galgasScanner4_1_abstract */,
-    1 /* galgasScanner4_1_after */,
-    1 /* galgasScanner4_1_as */,
-    1 /* galgasScanner4_1_before */,
-    1 /* galgasScanner4_1_between */,
-    1 /* galgasScanner4_1_block */,
-    1 /* galgasScanner4_1_case */,
-    1 /* galgasScanner4_1_class */,
-    1 /* galgasScanner4_1_default */,
-    1 /* galgasScanner4_1_do */,
-    1 /* galgasScanner4_1_drop */,
-    1 /* galgasScanner4_1_else */,
-    1 /* galgasScanner4_1_elsif */,
-    1 /* galgasScanner4_1_end */,
-    1 /* galgasScanner4_1_enum */,
-    1 /* galgasScanner4_1_error */,
-    1 /* galgasScanner4_1_extension */,
-    1 /* galgasScanner4_1_extern */,
-    1 /* galgasScanner4_1_false */,
-    1 /* galgasScanner4_1_fileprivate */,
-    1 /* galgasScanner4_1_filewrapper */,
-    1 /* galgasScanner4_1_final */,
-    1 /* galgasScanner4_1_for */,
-    1 /* galgasScanner4_1_fixit */,
-    1 /* galgasScanner4_1_func */,
-    1 /* galgasScanner4_1_grammar */,
-    1 /* galgasScanner4_1_graph */,
-    1 /* galgasScanner4_1_guard */,
-    1 /* galgasScanner4_1_gui */,
-    1 /* galgasScanner4_1_if */,
-    1 /* galgasScanner4_1_in */,
-    1 /* galgasScanner4_1_indexing */,
-    1 /* galgasScanner4_1_init */,
-    1 /* galgasScanner4_1_is */,
-    1 /* galgasScanner4_1_label */,
-    1 /* galgasScanner4_1_let */,
-    1 /* galgasScanner4_1_lexique */,
-    1 /* galgasScanner4_1_list */,
-    1 /* galgasScanner4_1_loop */,
-    1 /* galgasScanner4_1_map */,
-    1 /* galgasScanner4_1_mutating */,
-    1 /* galgasScanner4_1_nil */,
-    1 /* galgasScanner4_1_not */,
-    1 /* galgasScanner4_1_on */,
-    1 /* galgasScanner4_1_optionset */,
-    1 /* galgasScanner4_1_or */,
-    1 /* galgasScanner4_1_override */,
-    1 /* galgasScanner4_1_package */,
-    1 /* galgasScanner4_1_public */,
-    1 /* galgasScanner4_1_protected */,
-    1 /* galgasScanner4_1_private */,
-    1 /* galgasScanner4_1_proc */,
-    1 /* galgasScanner4_1_project */,
-    1 /* galgasScanner4_1_repeat */,
-    1 /* galgasScanner4_1_rewind */,
-    1 /* galgasScanner4_1_rule */,
-    1 /* galgasScanner4_1_select */,
-    1 /* galgasScanner4_1_self */,
-    1 /* galgasScanner4_1_send */,
-    1 /* galgasScanner4_1_sortedarray */,
-    1 /* galgasScanner4_1_spoil */,
-    1 /* galgasScanner4_1_super */,
-    1 /* galgasScanner4_1_struct */,
-    1 /* galgasScanner4_1_style */,
-    1 /* galgasScanner4_1_switch */,
-    1 /* galgasScanner4_1_syntax */,
-    1 /* galgasScanner4_1_tag */,
-    1 /* galgasScanner4_1_template */,
-    1 /* galgasScanner4_1_then */,
-    1 /* galgasScanner4_1_true */,
-    1 /* galgasScanner4_1_var */,
-    1 /* galgasScanner4_1_warning */,
-    1 /* galgasScanner4_1_while */,
-    1 /* galgasScanner4_1_with */,
-    11 /* galgasScanner4_1__23_binaryFileExtension */,
-    11 /* galgasScanner4_1__23_clonable */,
-    11 /* galgasScanner4_1__23_comparable */,
-    11 /* galgasScanner4_1__23_equatable */,
-    11 /* galgasScanner4_1__23_errorMessage */,
-    11 /* galgasScanner4_1__23_from */,
-    11 /* galgasScanner4_1__23_generatedInSeparateFile */,
-    11 /* galgasScanner4_1__23_initArgLabel */,
-    11 /* galgasScanner4_1__23_insertAfter */,
-    11 /* galgasScanner4_1__23_insertBefore */,
-    11 /* galgasScanner4_1__23_insertOrReplaceSetter */,
-    11 /* galgasScanner4_1__23_insertSetter */,
-    11 /* galgasScanner4_1__23_nonAtomicSelection */,
-    11 /* galgasScanner4_1__23_preserved */,
-    11 /* galgasScanner4_1__23_replaceBy */,
-    11 /* galgasScanner4_1__23_remove */,
-    11 /* galgasScanner4_1__23_removeSetter */,
-    11 /* galgasScanner4_1__23_replaceSetter */,
-    11 /* galgasScanner4_1__23_searchMethod */,
-    11 /* galgasScanner4_1__23_searchSubscript */,
-    11 /* galgasScanner4_1__23_searchString */,
-    11 /* galgasScanner4_1__23_template */,
-    11 /* galgasScanner4_1__23_templateEndMark */,
-    11 /* galgasScanner4_1__23_templateReplacement */,
-    11 /* galgasScanner4_1__23_textFileExtension */,
-    11 /* galgasScanner4_1__23_translatable */,
-    11 /* galgasScanner4_1__23_unused */,
-    11 /* galgasScanner4_1__23_usefull */,
-    2 /* galgasScanner4_1__2A_ */,
-    2 /* galgasScanner4_1__2C_ */,
-    2 /* galgasScanner4_1__2B_ */,
-    2 /* galgasScanner4_1__26__2B_ */,
-    2 /* galgasScanner4_1__26__2D_ */,
-    2 /* galgasScanner4_1__26__2A_ */,
-    2 /* galgasScanner4_1__26__2F_ */,
-    2 /* galgasScanner4_1__3E_ */,
-    2 /* galgasScanner4_1__3B_ */,
-    2 /* galgasScanner4_1__3A_ */,
-    2 /* galgasScanner4_1__3A__3E_ */,
-    2 /* galgasScanner4_1__2D_ */,
-    2 /* galgasScanner4_1__28_ */,
-    2 /* galgasScanner4_1__29_ */,
-    2 /* galgasScanner4_1__2D__3E_ */,
-    2 /* galgasScanner4_1__3D__3D_ */,
-    2 /* galgasScanner4_1__3D_ */,
-    2 /* galgasScanner4_1__26__26_ */,
-    2 /* galgasScanner4_1__25_ */,
-    2 /* galgasScanner4_1__5B_ */,
-    2 /* galgasScanner4_1__5D_ */,
-    2 /* galgasScanner4_1__2B__2B__3D_ */,
-    2 /* galgasScanner4_1__2E_ */,
-    2 /* galgasScanner4_1__40__28_ */,
-    2 /* galgasScanner4_1__2E__2E__2E_ */,
-    2 /* galgasScanner4_1__2E__2E__3C_ */,
-    2 /* galgasScanner4_1__2B__3D_ */,
-    2 /* galgasScanner4_1__2D__3D_ */,
-    2 /* galgasScanner4_1__2A__3D_ */,
-    2 /* galgasScanner4_1__2F__3D_ */,
-    2 /* galgasScanner4_1__26__3D_ */,
-    2 /* galgasScanner4_1__7C__3D_ */,
-    2 /* galgasScanner4_1__5E__3D_ */,
-    2 /* galgasScanner4_1__2F_ */,
-    2 /* galgasScanner4_1__21__3D_ */,
-    2 /* galgasScanner4_1__3E__3D_ */,
-    2 /* galgasScanner4_1__26_ */,
-    2 /* galgasScanner4_1__7B_ */,
-    2 /* galgasScanner4_1__7D_ */,
-    2 /* galgasScanner4_1__7C__7C_ */,
-    2 /* galgasScanner4_1__7C_ */,
-    2 /* galgasScanner4_1__5E_ */,
-    2 /* galgasScanner4_1__3E__3E_ */,
-    2 /* galgasScanner4_1__7E_ */,
-    2 /* galgasScanner4_1__3D__3D__3D_ */,
-    2 /* galgasScanner4_1__21__3D__3D_ */,
-    2 /* galgasScanner4_1__3F__5E_ */,
-    2 /* galgasScanner4_1__21__5E_ */,
-    2 /* galgasScanner4_1__2D__5E_ */
-  } ;
-  return (inTerminalIndex >= 0) ? kTerminalSymbolStyles [inTerminalIndex] : 0 ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @templateInstructionGetColumnLocationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -16436,5 +12130,3284 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionGetColumnL
 
 const GALGAS_TypeDescriptor * GGS_templateInstructionGetColumnLocationAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateInstructionGetColumnLocationAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionGotoColumnLocationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionGotoColumnLocationAST::objectCompare (const GGS_templateInstructionGotoColumnLocationAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionGotoColumnLocationAST::GGS_templateInstructionGotoColumnLocationAST (void) :
+GGS_templateInstructionAST_5F_EX () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionGotoColumnLocationAST GGS_templateInstructionGotoColumnLocationAST::
+init (Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionGotoColumnLocationAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionGotoColumnLocationAST (inCompiler COMMA_THERE)) ;
+  object->templateInstructionGotoColumnLocationAST_init (inCompiler) ;
+  const GGS_templateInstructionGotoColumnLocationAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionGotoColumnLocationAST::
+templateInstructionGotoColumnLocationAST_init (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionGotoColumnLocationAST::GGS_templateInstructionGotoColumnLocationAST (const cPtr_templateInstructionGotoColumnLocationAST * inSourcePtr) :
+GGS_templateInstructionAST_5F_EX (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionGotoColumnLocationAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionGotoColumnLocationAST class
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionGotoColumnLocationAST::cPtr_templateInstructionGotoColumnLocationAST (Compiler * inCompiler
+                                                                                              COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionAST_5F_EX (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionGotoColumnLocationAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionGotoColumnLocationAST ;
+}
+
+void cPtr_templateInstructionGotoColumnLocationAST::description (String & ioString,
+                                                                 const int32_t /* inIndentation */) const {
+  ioString.appendCString ("[@templateInstructionGotoColumnLocationAST]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionGotoColumnLocationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionGotoColumnLocationAST (inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionGotoColumnLocationAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionAST_5F_EX::printNonNullClassInstanceProperties () ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionGotoColumnLocationAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionGotoColumnLocationAST ("templateInstructionGotoColumnLocationAST",
+                                                                                             & kTypeDescriptor_GALGAS_templateInstructionAST_5F_EX) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionGotoColumnLocationAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionGotoColumnLocationAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST::GGS_templateInstructionIfBranchAST (void) :
+mProperty_mExpression (),
+mProperty_mInstructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST::GGS_templateInstructionIfBranchAST (const GGS_templateInstructionIfBranchAST & inSource) :
+mProperty_mExpression (inSource.mProperty_mExpression),
+mProperty_mInstructionList (inSource.mProperty_mInstructionList) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST & GGS_templateInstructionIfBranchAST::operator = (const GGS_templateInstructionIfBranchAST & inSource) {
+  mProperty_mExpression = inSource.mProperty_mExpression ;
+  mProperty_mInstructionList = inSource.mProperty_mInstructionList ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST GGS_templateInstructionIfBranchAST::init_21__21_ (const GGS_templateExpressionAST & in_mExpression,
+                                                                                     const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_mInstructionList,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_templateInstructionIfBranchAST result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_mExpression = in_mExpression ;
+  result.mProperty_mInstructionList = in_mInstructionList ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionIfBranchAST::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST::GGS_templateInstructionIfBranchAST (const GGS_templateExpressionAST & inOperand0,
+                                                                        const GGS__5B_templateInstructionAST_5F_EX_5D_ & inOperand1) :
+mProperty_mExpression (inOperand0),
+mProperty_mInstructionList (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_templateInstructionIfBranchAST::isValid (void) const {
+  return mProperty_mExpression.isValid () && mProperty_mInstructionList.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionIfBranchAST::drop (void) {
+  mProperty_mExpression.drop () ;
+  mProperty_mInstructionList.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionIfBranchAST::description (String & ioString,
+                                                      const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @templateInstructionIfBranchAST:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_mExpression.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionIfBranchAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionIfBranchAST ("templateInstructionIfBranchAST",
+                                                                                   nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionIfBranchAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionIfBranchAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Class for element of '@_5B_templateInstructionIfBranchAST_5D_' array
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_::GGS__5B_templateInstructionIfBranchAST_5D_ (void) :
+AC_GALGAS_root (),
+mSharedArray (),
+mIsValid (false) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_::GGS__5B_templateInstructionIfBranchAST_5D_ (const GGS__5B_templateInstructionIfBranchAST_5D_ & inSource) :
+AC_GALGAS_root (),
+mSharedArray (inSource.mSharedArray),
+mIsValid (inSource.mIsValid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_ & GGS__5B_templateInstructionIfBranchAST_5D_::operator = (const GGS__5B_templateInstructionIfBranchAST_5D_ & inSource)  {
+  mSharedArray = inSource.mSharedArray ;
+  mIsValid = inSource.mIsValid ;
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_ GGS__5B_templateInstructionIfBranchAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_templateInstructionIfBranchAST_5D_ result ;
+  result.mIsValid = true ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::drop (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = false ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::removeAll (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = true ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::plusPlusAssignOperation (const GGS_templateInstructionIfBranchAST & inValue
+                                                                          COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS__5B_templateInstructionIfBranchAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_ GGS__5B_templateInstructionIfBranchAST_5D_::add_operation (const GGS__5B_templateInstructionIfBranchAST_5D_ & inOperand,
+                                                                                                      Compiler * /* inCompiler */
+                                                                                                      COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionIfBranchAST_5D_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    result.mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::description (String & ioString,
+                                                              const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@templateInstructionIfBranchAST], ") ;
+  ioString.appendSigned (mSharedArray.count ()) ;
+  ioString.appendCString (" object") ;
+  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::plusAssignOperation (const GGS__5B_templateInstructionIfBranchAST_5D_ inOperand,
+                                                                      Compiler * /* inCompiler */
+                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::setter_append (const GGS_templateInstructionIfBranchAST inValue,
+                                                                Compiler * /* inCompiler */
+                                                                COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::setter_removeAll (Compiler * /* inCompiler */
+                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  removeAll () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::setter_insert (const GGS_templateInstructionIfBranchAST inValue,
+                                                                const GGS_u_33__32_ inInsertionIndex,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) {
+  if (isValid () && inInsertionIndex.isValid ()) {
+    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::setter_remove (GGS_templateInstructionIfBranchAST & outValue,
+                                                                const GGS_u_33__32_ inRemoveIndex,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
+  if (isValid () && inRemoveIndex.isValid ()) {
+    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::setter_removeFirst (GGS_templateInstructionIfBranchAST & outValue,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeFirst' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (0 COMMA_THERE) ;
+    mSharedArray.removeObjectAtIndex (0 COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::setter_removeLast (GGS_templateInstructionIfBranchAST & outValue,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeLast' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (mSharedArray.count () - 1 COMMA_THERE) ;
+    mSharedArray.removeLastObject (THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_ GGS__5B_templateInstructionIfBranchAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inIndex,
+                                                                                                             Compiler * inCompiler
+                                                                                                             COMMA_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionIfBranchAST_5D_ result ;
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
+    if (startIndex < int32_t (count ())) {
+      const int32_t lastIndex = int32_t (count ()) - 1 ;
+      result = GGS__5B_templateInstructionIfBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+    }else if (startIndex == int32_t (count ())) {
+      result = GGS__5B_templateInstructionIfBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_ GGS__5B_templateInstructionIfBranchAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                                                                       const GGS_u_33__32_ & inLength,
+                                                                                                       Compiler * inCompiler
+                                                                                                       COMMA_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionIfBranchAST_5D_ result ;
+  if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
+    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
+    const int32_t length = int32_t (inLength.uintValue ()) ;
+    if ((startIndex == 0) && (length == 0) && (count () == 0)) {
+      result = GGS__5B_templateInstructionIfBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+    }else if (startIndex >= int32_t (count ())) {
+      String errorMessage ;
+      errorMessage.appendCString ("'sublist' getter call with start index ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      const int32_t lastIndex = startIndex + length - 1 ;
+      if (lastIndex >= int32_t (count ())) {
+        String errorMessage ;
+        errorMessage.appendCString ("'sublist' getter call with last index ") ;
+        errorMessage.appendSigned (lastIndex) ;
+        errorMessage.appendCString (" too large (array size is") ;
+        errorMessage.appendSigned (mSharedArray.count ()) ;
+        errorMessage.appendCString (")") ;
+        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+      }else{
+        result = GGS__5B_templateInstructionIfBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+        result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST GGS__5B_templateInstructionIfBranchAST_5D_::getter_first (Compiler * inCompiler
+                                                                                             COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionIfBranchAST result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'first' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray (0 COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST GGS__5B_templateInstructionIfBranchAST_5D_::getter_last (Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionIfBranchAST result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'last' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray.lastObject (THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST GGS__5B_templateInstructionIfBranchAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionIfBranchAST result ;
+  if (isValid () && inIndex.isValid ()) {
+    const uint32_t idx = inIndex.uintValue () ;
+    if (idx < uint32_t (mSharedArray.count ())) {
+      result = mSharedArray (int32_t (idx) COMMA_HERE) ;
+    }else{
+      String errorMessage = "read subscript call with index " ;
+      errorMessage.appendUnsigned (idx) ;
+      errorMessage.appendCString (") too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionIfBranchAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                                      const GGS_templateInstructionIfBranchAST inValue,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_templateInstructionIfBranchAST_5D_
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator__5B_templateInstructionIfBranchAST_5D_::DownEnumerator__5B_templateInstructionIfBranchAST_5D_ (const GGS__5B_templateInstructionIfBranchAST_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (inOperand.mSharedArray.count () - 1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST DownEnumerator__5B_templateInstructionIfBranchAST_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST DownEnumerator__5B_templateInstructionIfBranchAST_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Up Enumerator for @_5B_templateInstructionIfBranchAST_5D_
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator__5B_templateInstructionIfBranchAST_5D_::UpEnumerator__5B_templateInstructionIfBranchAST_5D_ (const GGS__5B_templateInstructionIfBranchAST_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST UpEnumerator__5B_templateInstructionIfBranchAST_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfBranchAST UpEnumerator__5B_templateInstructionIfBranchAST_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @[templateInstructionIfBranchAST] generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateInstructionIfBranchAST_5D_ ("[templateInstructionIfBranchAST]",
+                                                                                           nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS__5B_templateInstructionIfBranchAST_5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_templateInstructionIfBranchAST_5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionIfAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionIfAST::objectCompare (const GGS_templateInstructionIfAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfAST::GGS_templateInstructionIfAST (void) :
+GGS_templateInstructionAST_5F_EX () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionIfAST GGS_templateInstructionIfAST::
+init_21__21_ (const GGS__5B_templateInstructionIfBranchAST_5D_ & in_mTemplateInstructionIfBranchList,
+              const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_mElseInstructionList,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionIfAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionIfAST (inCompiler COMMA_THERE)) ;
+  object->templateInstructionIfAST_init_21__21_ (in_mTemplateInstructionIfBranchList, in_mElseInstructionList, inCompiler) ;
+  const GGS_templateInstructionIfAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionIfAST::
+templateInstructionIfAST_init_21__21_ (const GGS__5B_templateInstructionIfBranchAST_5D_ & in_mTemplateInstructionIfBranchList,
+                                       const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_mElseInstructionList,
+                                       Compiler * /* inCompiler */) {
+  mProperty_mTemplateInstructionIfBranchList = in_mTemplateInstructionIfBranchList ;
+  mProperty_mElseInstructionList = in_mElseInstructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionIfAST::GGS_templateInstructionIfAST (const cPtr_templateInstructionIfAST * inSourcePtr) :
+GGS_templateInstructionAST_5F_EX (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionIfAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionIfBranchAST_5D_ GGS_templateInstructionIfAST::readProperty_mTemplateInstructionIfBranchList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateInstructionIfBranchAST_5D_ () ;
+  }else{
+    cPtr_templateInstructionIfAST * p = (cPtr_templateInstructionIfAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionIfAST) ;
+    return p->mProperty_mTemplateInstructionIfBranchList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionAST_5F_EX_5D_ GGS_templateInstructionIfAST::readProperty_mElseInstructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateInstructionAST_5F_EX_5D_ () ;
+  }else{
+    cPtr_templateInstructionIfAST * p = (cPtr_templateInstructionIfAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionIfAST) ;
+    return p->mProperty_mElseInstructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionIfAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionIfAST::cPtr_templateInstructionIfAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionAST_5F_EX (inCompiler COMMA_THERE),
+mProperty_mTemplateInstructionIfBranchList (),
+mProperty_mElseInstructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionIfAST::cPtr_templateInstructionIfAST (const GGS__5B_templateInstructionIfBranchAST_5D_ & in_mTemplateInstructionIfBranchList,
+                                                              const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_mElseInstructionList,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionAST_5F_EX (inCompiler COMMA_THERE),
+mProperty_mTemplateInstructionIfBranchList (),
+mProperty_mElseInstructionList () {
+  mProperty_mTemplateInstructionIfBranchList = in_mTemplateInstructionIfBranchList ;
+  mProperty_mElseInstructionList = in_mElseInstructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionIfAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionIfAST ;
+}
+
+void cPtr_templateInstructionIfAST::description (String & ioString,
+                                                 const int32_t inIndentation) const {
+  ioString.appendCString ("[@templateInstructionIfAST:") ;
+  mProperty_mTemplateInstructionIfBranchList.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mElseInstructionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionIfAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionIfAST (mProperty_mTemplateInstructionIfBranchList, mProperty_mElseInstructionList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionIfAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionAST_5F_EX::printNonNullClassInstanceProperties () ;
+    mProperty_mTemplateInstructionIfBranchList.printNonNullClassInstanceProperties ("mTemplateInstructionIfBranchList") ;
+    mProperty_mElseInstructionList.printNonNullClassInstanceProperties ("mElseInstructionList") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionIfAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionIfAST ("templateInstructionIfAST",
+                                                                             & kTypeDescriptor_GALGAS_templateInstructionAST_5F_EX) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionIfAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionIfAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST::GGS_templateInstructionSwitchBranchAST (void) :
+mProperty_constantList (),
+mProperty_associatedValuesExtraction (),
+mProperty_instructionList (),
+mProperty_endOfBranch () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST::GGS_templateInstructionSwitchBranchAST (const GGS_templateInstructionSwitchBranchAST & inSource) :
+mProperty_constantList (inSource.mProperty_constantList),
+mProperty_associatedValuesExtraction (inSource.mProperty_associatedValuesExtraction),
+mProperty_instructionList (inSource.mProperty_instructionList),
+mProperty_endOfBranch (inSource.mProperty_endOfBranch) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST & GGS_templateInstructionSwitchBranchAST::operator = (const GGS_templateInstructionSwitchBranchAST & inSource) {
+  mProperty_constantList = inSource.mProperty_constantList ;
+  mProperty_associatedValuesExtraction = inSource.mProperty_associatedValuesExtraction ;
+  mProperty_instructionList = inSource.mProperty_instructionList ;
+  mProperty_endOfBranch = inSource.mProperty_endOfBranch ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST GGS_templateInstructionSwitchBranchAST::init_21__21__21__21_ (const GGS__5B_lstring_5D_ & in_constantList,
+                                                                                                     const GGS__5B_switchExtractedValuesAST_5D_ & in_associatedValuesExtraction,
+                                                                                                     const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_instructionList,
+                                                                                                     const GGS_location & in_endOfBranch,
+                                                                                                     Compiler * inCompiler
+                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_templateInstructionSwitchBranchAST result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_constantList = in_constantList ;
+  result.mProperty_associatedValuesExtraction = in_associatedValuesExtraction ;
+  result.mProperty_instructionList = in_instructionList ;
+  result.mProperty_endOfBranch = in_endOfBranch ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionSwitchBranchAST::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST::GGS_templateInstructionSwitchBranchAST (const GGS__5B_lstring_5D_ & inOperand0,
+                                                                                const GGS__5B_switchExtractedValuesAST_5D_ & inOperand1,
+                                                                                const GGS__5B_templateInstructionAST_5F_EX_5D_ & inOperand2,
+                                                                                const GGS_location & inOperand3) :
+mProperty_constantList (inOperand0),
+mProperty_associatedValuesExtraction (inOperand1),
+mProperty_instructionList (inOperand2),
+mProperty_endOfBranch (inOperand3) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_templateInstructionSwitchBranchAST::isValid (void) const {
+  return mProperty_constantList.isValid () && mProperty_associatedValuesExtraction.isValid () && mProperty_instructionList.isValid () && mProperty_endOfBranch.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionSwitchBranchAST::drop (void) {
+  mProperty_constantList.drop () ;
+  mProperty_associatedValuesExtraction.drop () ;
+  mProperty_instructionList.drop () ;
+  mProperty_endOfBranch.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionSwitchBranchAST::description (String & ioString,
+                                                          const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @templateInstructionSwitchBranchAST:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_constantList.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_associatedValuesExtraction.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_instructionList.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_endOfBranch.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionSwitchBranchAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionSwitchBranchAST ("templateInstructionSwitchBranchAST",
+                                                                                       nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionSwitchBranchAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionSwitchBranchAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Class for element of '@_5B_templateInstructionSwitchBranchAST_5D_' array
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_::GGS__5B_templateInstructionSwitchBranchAST_5D_ (void) :
+AC_GALGAS_root (),
+mSharedArray (),
+mIsValid (false) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_::GGS__5B_templateInstructionSwitchBranchAST_5D_ (const GGS__5B_templateInstructionSwitchBranchAST_5D_ & inSource) :
+AC_GALGAS_root (),
+mSharedArray (inSource.mSharedArray),
+mIsValid (inSource.mIsValid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_ & GGS__5B_templateInstructionSwitchBranchAST_5D_::operator = (const GGS__5B_templateInstructionSwitchBranchAST_5D_ & inSource)  {
+  mSharedArray = inSource.mSharedArray ;
+  mIsValid = inSource.mIsValid ;
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_ GGS__5B_templateInstructionSwitchBranchAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_templateInstructionSwitchBranchAST_5D_ result ;
+  result.mIsValid = true ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::drop (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = false ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::removeAll (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = true ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::plusPlusAssignOperation (const GGS_templateInstructionSwitchBranchAST & inValue
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS__5B_templateInstructionSwitchBranchAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_ GGS__5B_templateInstructionSwitchBranchAST_5D_::add_operation (const GGS__5B_templateInstructionSwitchBranchAST_5D_ & inOperand,
+                                                                                                              Compiler * /* inCompiler */
+                                                                                                              COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionSwitchBranchAST_5D_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    result.mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::description (String & ioString,
+                                                                  const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@templateInstructionSwitchBranchAST], ") ;
+  ioString.appendSigned (mSharedArray.count ()) ;
+  ioString.appendCString (" object") ;
+  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::plusAssignOperation (const GGS__5B_templateInstructionSwitchBranchAST_5D_ inOperand,
+                                                                          Compiler * /* inCompiler */
+                                                                          COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::setter_append (const GGS_templateInstructionSwitchBranchAST inValue,
+                                                                    Compiler * /* inCompiler */
+                                                                    COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::setter_removeAll (Compiler * /* inCompiler */
+                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+  removeAll () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::setter_insert (const GGS_templateInstructionSwitchBranchAST inValue,
+                                                                    const GGS_u_33__32_ inInsertionIndex,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inInsertionIndex.isValid ()) {
+    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::setter_remove (GGS_templateInstructionSwitchBranchAST & outValue,
+                                                                    const GGS_u_33__32_ inRemoveIndex,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
+  if (isValid () && inRemoveIndex.isValid ()) {
+    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::setter_removeFirst (GGS_templateInstructionSwitchBranchAST & outValue,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeFirst' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (0 COMMA_THERE) ;
+    mSharedArray.removeObjectAtIndex (0 COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::setter_removeLast (GGS_templateInstructionSwitchBranchAST & outValue,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeLast' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (mSharedArray.count () - 1 COMMA_THERE) ;
+    mSharedArray.removeLastObject (THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_ GGS__5B_templateInstructionSwitchBranchAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inIndex,
+                                                                                                                     Compiler * inCompiler
+                                                                                                                     COMMA_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionSwitchBranchAST_5D_ result ;
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
+    if (startIndex < int32_t (count ())) {
+      const int32_t lastIndex = int32_t (count ()) - 1 ;
+      result = GGS__5B_templateInstructionSwitchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+    }else if (startIndex == int32_t (count ())) {
+      result = GGS__5B_templateInstructionSwitchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_ GGS__5B_templateInstructionSwitchBranchAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                                                                               const GGS_u_33__32_ & inLength,
+                                                                                                               Compiler * inCompiler
+                                                                                                               COMMA_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionSwitchBranchAST_5D_ result ;
+  if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
+    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
+    const int32_t length = int32_t (inLength.uintValue ()) ;
+    if ((startIndex == 0) && (length == 0) && (count () == 0)) {
+      result = GGS__5B_templateInstructionSwitchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+    }else if (startIndex >= int32_t (count ())) {
+      String errorMessage ;
+      errorMessage.appendCString ("'sublist' getter call with start index ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      const int32_t lastIndex = startIndex + length - 1 ;
+      if (lastIndex >= int32_t (count ())) {
+        String errorMessage ;
+        errorMessage.appendCString ("'sublist' getter call with last index ") ;
+        errorMessage.appendSigned (lastIndex) ;
+        errorMessage.appendCString (" too large (array size is") ;
+        errorMessage.appendSigned (mSharedArray.count ()) ;
+        errorMessage.appendCString (")") ;
+        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+      }else{
+        result = GGS__5B_templateInstructionSwitchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+        result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST GGS__5B_templateInstructionSwitchBranchAST_5D_::getter_first (Compiler * inCompiler
+                                                                                                     COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionSwitchBranchAST result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'first' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray (0 COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST GGS__5B_templateInstructionSwitchBranchAST_5D_::getter_last (Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionSwitchBranchAST result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'last' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray.lastObject (THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST GGS__5B_templateInstructionSwitchBranchAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                                                                           Compiler * inCompiler
+                                                                                                           COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionSwitchBranchAST result ;
+  if (isValid () && inIndex.isValid ()) {
+    const uint32_t idx = inIndex.uintValue () ;
+    if (idx < uint32_t (mSharedArray.count ())) {
+      result = mSharedArray (int32_t (idx) COMMA_HERE) ;
+    }else{
+      String errorMessage = "read subscript call with index " ;
+      errorMessage.appendUnsigned (idx) ;
+      errorMessage.appendCString (") too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                                          const GGS_templateInstructionSwitchBranchAST inValue,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_templateInstructionSwitchBranchAST_5D_
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator__5B_templateInstructionSwitchBranchAST_5D_::DownEnumerator__5B_templateInstructionSwitchBranchAST_5D_ (const GGS__5B_templateInstructionSwitchBranchAST_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (inOperand.mSharedArray.count () - 1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST DownEnumerator__5B_templateInstructionSwitchBranchAST_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST DownEnumerator__5B_templateInstructionSwitchBranchAST_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Up Enumerator for @_5B_templateInstructionSwitchBranchAST_5D_
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator__5B_templateInstructionSwitchBranchAST_5D_::UpEnumerator__5B_templateInstructionSwitchBranchAST_5D_ (const GGS__5B_templateInstructionSwitchBranchAST_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST UpEnumerator__5B_templateInstructionSwitchBranchAST_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchAST UpEnumerator__5B_templateInstructionSwitchBranchAST_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @[templateInstructionSwitchBranchAST] generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateInstructionSwitchBranchAST_5D_ ("[templateInstructionSwitchBranchAST]",
+                                                                                               nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS__5B_templateInstructionSwitchBranchAST_5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_templateInstructionSwitchBranchAST_5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionSwitchAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionSwitchAST::objectCompare (const GGS_templateInstructionSwitchAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchAST::GGS_templateInstructionSwitchAST (void) :
+GGS_templateInstructionAST_5F_EX () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionSwitchAST GGS_templateInstructionSwitchAST::
+init_21__21__21_ (const GGS_templateExpressionAST & in_mSwitchExpression,
+                  const GGS_location & in_switchExpressionEndLocation,
+                  const GGS__5B_templateInstructionSwitchBranchAST_5D_ & in_templateInstructionSwitchBranchList,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionSwitchAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionSwitchAST (inCompiler COMMA_THERE)) ;
+  object->templateInstructionSwitchAST_init_21__21__21_ (in_mSwitchExpression, in_switchExpressionEndLocation, in_templateInstructionSwitchBranchList, inCompiler) ;
+  const GGS_templateInstructionSwitchAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionSwitchAST::
+templateInstructionSwitchAST_init_21__21__21_ (const GGS_templateExpressionAST & in_mSwitchExpression,
+                                               const GGS_location & in_switchExpressionEndLocation,
+                                               const GGS__5B_templateInstructionSwitchBranchAST_5D_ & in_templateInstructionSwitchBranchList,
+                                               Compiler * /* inCompiler */) {
+  mProperty_mSwitchExpression = in_mSwitchExpression ;
+  mProperty_switchExpressionEndLocation = in_switchExpressionEndLocation ;
+  mProperty_templateInstructionSwitchBranchList = in_templateInstructionSwitchBranchList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchAST::GGS_templateInstructionSwitchAST (const cPtr_templateInstructionSwitchAST * inSourcePtr) :
+GGS_templateInstructionAST_5F_EX (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionSwitchAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateExpressionAST GGS_templateInstructionSwitchAST::readProperty_mSwitchExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_templateExpressionAST () ;
+  }else{
+    cPtr_templateInstructionSwitchAST * p = (cPtr_templateInstructionSwitchAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionSwitchAST) ;
+    return p->mProperty_mSwitchExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_templateInstructionSwitchAST::readProperty_switchExpressionEndLocation (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_templateInstructionSwitchAST * p = (cPtr_templateInstructionSwitchAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionSwitchAST) ;
+    return p->mProperty_switchExpressionEndLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchAST_5D_ GGS_templateInstructionSwitchAST::readProperty_templateInstructionSwitchBranchList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateInstructionSwitchBranchAST_5D_ () ;
+  }else{
+    cPtr_templateInstructionSwitchAST * p = (cPtr_templateInstructionSwitchAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionSwitchAST) ;
+    return p->mProperty_templateInstructionSwitchBranchList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionSwitchAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionSwitchAST::cPtr_templateInstructionSwitchAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionAST_5F_EX (inCompiler COMMA_THERE),
+mProperty_mSwitchExpression (),
+mProperty_switchExpressionEndLocation (),
+mProperty_templateInstructionSwitchBranchList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionSwitchAST::cPtr_templateInstructionSwitchAST (const GGS_templateExpressionAST & in_mSwitchExpression,
+                                                                      const GGS_location & in_switchExpressionEndLocation,
+                                                                      const GGS__5B_templateInstructionSwitchBranchAST_5D_ & in_templateInstructionSwitchBranchList,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionAST_5F_EX (inCompiler COMMA_THERE),
+mProperty_mSwitchExpression (),
+mProperty_switchExpressionEndLocation (),
+mProperty_templateInstructionSwitchBranchList () {
+  mProperty_mSwitchExpression = in_mSwitchExpression ;
+  mProperty_switchExpressionEndLocation = in_switchExpressionEndLocation ;
+  mProperty_templateInstructionSwitchBranchList = in_templateInstructionSwitchBranchList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionSwitchAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionSwitchAST ;
+}
+
+void cPtr_templateInstructionSwitchAST::description (String & ioString,
+                                                     const int32_t inIndentation) const {
+  ioString.appendCString ("[@templateInstructionSwitchAST:") ;
+  mProperty_mSwitchExpression.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_switchExpressionEndLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_templateInstructionSwitchBranchList.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionSwitchAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionSwitchAST (mProperty_mSwitchExpression, mProperty_switchExpressionEndLocation, mProperty_templateInstructionSwitchBranchList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionSwitchAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionAST_5F_EX::printNonNullClassInstanceProperties () ;
+    mProperty_mSwitchExpression.printNonNullClassInstanceProperties ("mSwitchExpression") ;
+    mProperty_switchExpressionEndLocation.printNonNullClassInstanceProperties ("switchExpressionEndLocation") ;
+    mProperty_templateInstructionSwitchBranchList.printNonNullClassInstanceProperties ("templateInstructionSwitchBranchList") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionSwitchAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionSwitchAST ("templateInstructionSwitchAST",
+                                                                                 & kTypeDescriptor_GALGAS_templateInstructionAST_5F_EX) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionSwitchAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionSwitchAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Class for element of '@_5B_templateInstructionSwitchBranchForGeneration_5D_' array
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ (void) :
+AC_GALGAS_root (),
+mSharedArray (),
+mIsValid (false) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ (const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & inSource) :
+AC_GALGAS_root (),
+mSharedArray (inSource.mSharedArray),
+mIsValid (inSource.mIsValid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::operator = (const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & inSource)  {
+  mSharedArray = inSource.mSharedArray ;
+  mIsValid = inSource.mIsValid ;
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ result ;
+  result.mIsValid = true ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::drop (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = false ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::removeAll (void) {
+  mSharedArray.removeAll () ;
+  mIsValid = true ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::plusPlusAssignOperation (const GGS_templateInstructionSwitchBranchForGeneration & inValue
+                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::add_operation (const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & inOperand,
+                                                                                                                                  Compiler * /* inCompiler */
+                                                                                                                                  COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = *this ;
+    result.mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::description (String & ioString,
+                                                                            const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@templateInstructionSwitchBranchForGeneration], ") ;
+  ioString.appendSigned (mSharedArray.count ()) ;
+  ioString.appendCString (" object") ;
+  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::plusAssignOperation (const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ inOperand,
+                                                                                    Compiler * /* inCompiler */
+                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mSharedArray.appendDataFromPointer (
+      inOperand.mSharedArray.unsafeArrayPointer (),
+      inOperand.mSharedArray.count ()
+    ) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::setter_append (const GGS_templateInstructionSwitchBranchForGeneration inValue,
+                                                                              Compiler * /* inCompiler */
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid ()) {
+    mSharedArray.appendObject (inValue) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::setter_removeAll (Compiler * /* inCompiler */
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  removeAll () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::setter_insert (const GGS_templateInstructionSwitchBranchForGeneration inValue,
+                                                                              const GGS_u_33__32_ inInsertionIndex,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) {
+  if (isValid () && inInsertionIndex.isValid ()) {
+    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    if (idx > mSharedArray.count ()) {
+      String errorMessage = "'insert' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray.insertObjectAtIndex (inValue, idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::setter_remove (GGS_templateInstructionSwitchBranchForGeneration & outValue,
+                                                                              const GGS_u_33__32_ inRemoveIndex,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) {
+  outValue.drop () ;
+  if (isValid () && inRemoveIndex.isValid ()) {
+    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "'remove' setter call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      outValue = mSharedArray (idx COMMA_THERE) ;
+      mSharedArray.removeObjectAtIndex (idx COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::setter_removeFirst (GGS_templateInstructionSwitchBranchForGeneration & outValue,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeFirst' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (0 COMMA_THERE) ;
+    mSharedArray.removeObjectAtIndex (0 COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::setter_removeLast (GGS_templateInstructionSwitchBranchForGeneration & outValue,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) {
+  if (!isValid ()) {
+    outValue.drop () ;
+  }else if (count () == 0) {
+    const String errorMessage = "'removeLast' setter call on an empty array" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    outValue.drop () ;
+  }else{
+    outValue = mSharedArray (mSharedArray.count () - 1 COMMA_THERE) ;
+    mSharedArray.removeLastObject (THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::getter_removingFirst (const GGS_u_33__32_ & inIndex,
+                                                                                                                                         Compiler * inCompiler
+                                                                                                                                         COMMA_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ result ;
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
+    if (startIndex < int32_t (count ())) {
+      const int32_t lastIndex = int32_t (count ()) - 1 ;
+      result = GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+    }else if (startIndex == int32_t (count ())) {
+      result = GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                                                                                                   const GGS_u_33__32_ & inLength,
+                                                                                                                                   Compiler * inCompiler
+                                                                                                                                   COMMA_LOCATION_ARGS) const {
+  GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ result ;
+  if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
+    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
+    const int32_t length = int32_t (inLength.uintValue ()) ;
+    if ((startIndex == 0) && (length == 0) && (count () == 0)) {
+      result = GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+    }else if (startIndex >= int32_t (count ())) {
+      String errorMessage ;
+      errorMessage.appendCString ("'sublist' getter call with start index ") ;
+      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      const int32_t lastIndex = startIndex + length - 1 ;
+      if (lastIndex >= int32_t (count ())) {
+        String errorMessage ;
+        errorMessage.appendCString ("'sublist' getter call with last index ") ;
+        errorMessage.appendSigned (lastIndex) ;
+        errorMessage.appendCString (" too large (array size is") ;
+        errorMessage.appendSigned (mSharedArray.count ()) ;
+        errorMessage.appendCString (")") ;
+        inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+      }else{
+        result = GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::getter_first (Compiler * inCompiler
+                                                                                                                         COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionSwitchBranchForGeneration result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'first' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray (0 COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::getter_last (Compiler * inCompiler
+                                                                                                                        COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionSwitchBranchForGeneration result ;
+  if (!isValid ()) {
+  }else if (mSharedArray.count () == 0) {
+    const String errorMessage = "'last' getter call on an empty array'" ;
+    inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+  }else{
+    result = mSharedArray.lastObject (THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                                                                                               Compiler * inCompiler
+                                                                                                                               COMMA_LOCATION_ARGS) const {
+  GGS_templateInstructionSwitchBranchForGeneration result ;
+  if (isValid () && inIndex.isValid ()) {
+    const uint32_t idx = inIndex.uintValue () ;
+    if (idx < uint32_t (mSharedArray.count ())) {
+      result = mSharedArray (int32_t (idx) COMMA_HERE) ;
+    }else{
+      String errorMessage = "read subscript call with index " ;
+      errorMessage.appendUnsigned (idx) ;
+      errorMessage.appendCString (") too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                                                    const GGS_templateInstructionSwitchBranchForGeneration inValue,
+                                                                                    Compiler * inCompiler
+                                                                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inIndex.isValid ()) {
+    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    if (idx >= mSharedArray.count ()) {
+      String errorMessage = "write subscript call with index " ;
+      errorMessage.appendSigned (idx) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (mSharedArray.count ()) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }else{
+      mSharedArray (idx COMMA_THERE) = inValue ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// Down Enumerator for @_5B_templateInstructionSwitchBranchForGeneration_5D_
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_::DownEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_ (const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (inOperand.mSharedArray.count () - 1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration DownEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration DownEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Up Enumerator for @_5B_templateInstructionSwitchBranchForGeneration_5D_
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_::UpEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_ (const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & inOperand) :
+mSharedArray (inOperand.mSharedArray),
+mCurrent (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration UpEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_::current (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration UpEnumerator__5B_templateInstructionSwitchBranchForGeneration_5D_::current_entry (LOCATION_ARGS) const {
+  return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @[templateInstructionSwitchBranchForGeneration] generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateInstructionSwitchBranchForGeneration_5D_ ("[templateInstructionSwitchBranchForGeneration]",
+                                                                                                         nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS__5B_templateInstructionSwitchBranchForGeneration_5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_templateInstructionSwitchBranchForGeneration_5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration::GGS_templateInstructionSwitchBranchForGeneration (void) :
+mProperty_mConstantList (),
+mProperty_mExtractedAssociatedValuesForGeneration (),
+mProperty_mEndOfBranchLocationIndex (),
+mProperty_mInstructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration::GGS_templateInstructionSwitchBranchForGeneration (const GGS_templateInstructionSwitchBranchForGeneration & inSource) :
+mProperty_mConstantList (inSource.mProperty_mConstantList),
+mProperty_mExtractedAssociatedValuesForGeneration (inSource.mProperty_mExtractedAssociatedValuesForGeneration),
+mProperty_mEndOfBranchLocationIndex (inSource.mProperty_mEndOfBranchLocationIndex),
+mProperty_mInstructionList (inSource.mProperty_mInstructionList) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration & GGS_templateInstructionSwitchBranchForGeneration::operator = (const GGS_templateInstructionSwitchBranchForGeneration & inSource) {
+  mProperty_mConstantList = inSource.mProperty_mConstantList ;
+  mProperty_mExtractedAssociatedValuesForGeneration = inSource.mProperty_mExtractedAssociatedValuesForGeneration ;
+  mProperty_mEndOfBranchLocationIndex = inSource.mProperty_mEndOfBranchLocationIndex ;
+  mProperty_mInstructionList = inSource.mProperty_mInstructionList ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration GGS_templateInstructionSwitchBranchForGeneration::init_21__21__21__21_ (const GGS__5B_lstring_5D_ & in_mConstantList,
+                                                                                                                         const GGS__5B_extractedAssociatedValueForGeneration_5D_ & in_mExtractedAssociatedValuesForGeneration,
+                                                                                                                         const GGS_u_33__32_ & in_mEndOfBranchLocationIndex,
+                                                                                                                         const GGS__5B_templateInstructionForGeneration_5D_ & in_mInstructionList,
+                                                                                                                         Compiler * inCompiler
+                                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_templateInstructionSwitchBranchForGeneration result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_mConstantList = in_mConstantList ;
+  result.mProperty_mExtractedAssociatedValuesForGeneration = in_mExtractedAssociatedValuesForGeneration ;
+  result.mProperty_mEndOfBranchLocationIndex = in_mEndOfBranchLocationIndex ;
+  result.mProperty_mInstructionList = in_mInstructionList ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionSwitchBranchForGeneration::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchBranchForGeneration::GGS_templateInstructionSwitchBranchForGeneration (const GGS__5B_lstring_5D_ & inOperand0,
+                                                                                                    const GGS__5B_extractedAssociatedValueForGeneration_5D_ & inOperand1,
+                                                                                                    const GGS_u_33__32_ & inOperand2,
+                                                                                                    const GGS__5B_templateInstructionForGeneration_5D_ & inOperand3) :
+mProperty_mConstantList (inOperand0),
+mProperty_mExtractedAssociatedValuesForGeneration (inOperand1),
+mProperty_mEndOfBranchLocationIndex (inOperand2),
+mProperty_mInstructionList (inOperand3) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_templateInstructionSwitchBranchForGeneration::isValid (void) const {
+  return mProperty_mConstantList.isValid () && mProperty_mExtractedAssociatedValuesForGeneration.isValid () && mProperty_mEndOfBranchLocationIndex.isValid () && mProperty_mInstructionList.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionSwitchBranchForGeneration::drop (void) {
+  mProperty_mConstantList.drop () ;
+  mProperty_mExtractedAssociatedValuesForGeneration.drop () ;
+  mProperty_mEndOfBranchLocationIndex.drop () ;
+  mProperty_mInstructionList.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_templateInstructionSwitchBranchForGeneration::description (String & ioString,
+                                                                    const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @templateInstructionSwitchBranchForGeneration:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_mConstantList.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mExtractedAssociatedValuesForGeneration.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mEndOfBranchLocationIndex.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionSwitchBranchForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionSwitchBranchForGeneration ("templateInstructionSwitchBranchForGeneration",
+                                                                                                 nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionSwitchBranchForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionSwitchBranchForGeneration ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionSwitchForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionSwitchForGeneration::objectCompare (const GGS_templateInstructionSwitchForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchForGeneration::GGS_templateInstructionSwitchForGeneration (void) :
+GGS_templateInstructionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionSwitchForGeneration GGS_templateInstructionSwitchForGeneration::
+init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_enumType,
+                  const GGS_semanticExpressionForGeneration & in_switchExpression,
+                  const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & in_templateInstructionSwitchBranchList,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionSwitchForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionSwitchForGeneration (inCompiler COMMA_THERE)) ;
+  object->templateInstructionSwitchForGeneration_init_21__21__21_ (in_enumType, in_switchExpression, in_templateInstructionSwitchBranchList, inCompiler) ;
+  const GGS_templateInstructionSwitchForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionSwitchForGeneration::
+templateInstructionSwitchForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_enumType,
+                                                         const GGS_semanticExpressionForGeneration & in_switchExpression,
+                                                         const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & in_templateInstructionSwitchBranchList,
+                                                         Compiler * /* inCompiler */) {
+  mProperty_enumType = in_enumType ;
+  mProperty_switchExpression = in_switchExpression ;
+  mProperty_templateInstructionSwitchBranchList = in_templateInstructionSwitchBranchList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionSwitchForGeneration::GGS_templateInstructionSwitchForGeneration (const cPtr_templateInstructionSwitchForGeneration * inSourcePtr) :
+GGS_templateInstructionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionSwitchForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_unifiedTypeMapEntry GGS_templateInstructionSwitchForGeneration::readProperty_enumType (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_unifiedTypeMapEntry () ;
+  }else{
+    cPtr_templateInstructionSwitchForGeneration * p = (cPtr_templateInstructionSwitchForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionSwitchForGeneration) ;
+    return p->mProperty_enumType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_semanticExpressionForGeneration GGS_templateInstructionSwitchForGeneration::readProperty_switchExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_semanticExpressionForGeneration () ;
+  }else{
+    cPtr_templateInstructionSwitchForGeneration * p = (cPtr_templateInstructionSwitchForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionSwitchForGeneration) ;
+    return p->mProperty_switchExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ GGS_templateInstructionSwitchForGeneration::readProperty_templateInstructionSwitchBranchList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ () ;
+  }else{
+    cPtr_templateInstructionSwitchForGeneration * p = (cPtr_templateInstructionSwitchForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateInstructionSwitchForGeneration) ;
+    return p->mProperty_templateInstructionSwitchBranchList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionSwitchForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionSwitchForGeneration::cPtr_templateInstructionSwitchForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_enumType (),
+mProperty_switchExpression (),
+mProperty_templateInstructionSwitchBranchList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionSwitchForGeneration::cPtr_templateInstructionSwitchForGeneration (const GGS_unifiedTypeMapEntry & in_enumType,
+                                                                                          const GGS_semanticExpressionForGeneration & in_switchExpression,
+                                                                                          const GGS__5B_templateInstructionSwitchBranchForGeneration_5D_ & in_templateInstructionSwitchBranchList,
+                                                                                          Compiler * inCompiler
+                                                                                          COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_enumType (),
+mProperty_switchExpression (),
+mProperty_templateInstructionSwitchBranchList () {
+  mProperty_enumType = in_enumType ;
+  mProperty_switchExpression = in_switchExpression ;
+  mProperty_templateInstructionSwitchBranchList = in_templateInstructionSwitchBranchList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionSwitchForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionSwitchForGeneration ;
+}
+
+void cPtr_templateInstructionSwitchForGeneration::description (String & ioString,
+                                                               const int32_t inIndentation) const {
+  ioString.appendCString ("[@templateInstructionSwitchForGeneration:") ;
+  mProperty_enumType.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_switchExpression.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_templateInstructionSwitchBranchList.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionSwitchForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionSwitchForGeneration (mProperty_enumType, mProperty_switchExpression, mProperty_templateInstructionSwitchBranchList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionSwitchForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionForGeneration::printNonNullClassInstanceProperties () ;
+    mProperty_enumType.printNonNullClassInstanceProperties ("enumType") ;
+    mProperty_switchExpression.printNonNullClassInstanceProperties ("switchExpression") ;
+    mProperty_templateInstructionSwitchBranchList.printNonNullClassInstanceProperties ("templateInstructionSwitchBranchList") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionSwitchForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionSwitchForGeneration ("templateInstructionSwitchForGeneration",
+                                                                                           & kTypeDescriptor_GALGAS_templateInstructionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionSwitchForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionSwitchForGeneration ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionApplyColumnAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionApplyColumnAST::objectCompare (const GGS_templateInstructionApplyColumnAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnAST::GGS_templateInstructionApplyColumnAST (void) :
+GGS_templateAbstractInstructionAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnAST GGS_templateInstructionApplyColumnAST::
+init (Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionApplyColumnAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionApplyColumnAST (inCompiler COMMA_THERE)) ;
+  object->templateInstructionApplyColumnAST_init (inCompiler) ;
+  const GGS_templateInstructionApplyColumnAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionApplyColumnAST::
+templateInstructionApplyColumnAST_init (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnAST::GGS_templateInstructionApplyColumnAST (const cPtr_templateInstructionApplyColumnAST * inSourcePtr) :
+GGS_templateAbstractInstructionAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionApplyColumnAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionApplyColumnAST class
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionApplyColumnAST::cPtr_templateInstructionApplyColumnAST (Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) :
+cPtr_templateAbstractInstructionAST (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionApplyColumnAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnAST ;
+}
+
+void cPtr_templateInstructionApplyColumnAST::description (String & ioString,
+                                                          const int32_t /* inIndentation */) const {
+  ioString.appendCString ("[@templateInstructionApplyColumnAST]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionApplyColumnAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionApplyColumnAST (inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionApplyColumnAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateAbstractInstructionAST::printNonNullClassInstanceProperties () ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionApplyColumnAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionApplyColumnAST ("templateInstructionApplyColumnAST",
+                                                                                      & kTypeDescriptor_GALGAS_templateAbstractInstructionAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionApplyColumnAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateInstructionApplyColumnForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateInstructionApplyColumnForGeneration::objectCompare (const GGS_templateInstructionApplyColumnForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnForGeneration::GGS_templateInstructionApplyColumnForGeneration (void) :
+GGS_templateInstructionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnForGeneration GGS_templateInstructionApplyColumnForGeneration::
+init (Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_templateInstructionApplyColumnForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_templateInstructionApplyColumnForGeneration (inCompiler COMMA_THERE)) ;
+  object->templateInstructionApplyColumnForGeneration_init (inCompiler) ;
+  const GGS_templateInstructionApplyColumnForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateInstructionApplyColumnForGeneration::
+templateInstructionApplyColumnForGeneration_init (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateInstructionApplyColumnForGeneration::GGS_templateInstructionApplyColumnForGeneration (const cPtr_templateInstructionApplyColumnForGeneration * inSourcePtr) :
+GGS_templateInstructionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateInstructionApplyColumnForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateInstructionApplyColumnForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateInstructionApplyColumnForGeneration::cPtr_templateInstructionApplyColumnForGeneration (Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionForGeneration (inCompiler COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateInstructionApplyColumnForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnForGeneration ;
+}
+
+void cPtr_templateInstructionApplyColumnForGeneration::description (String & ioString,
+                                                                    const int32_t /* inIndentation */) const {
+  ioString.appendCString ("[@templateInstructionApplyColumnForGeneration]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateInstructionApplyColumnForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateInstructionApplyColumnForGeneration (inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateInstructionApplyColumnForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionForGeneration::printNonNullClassInstanceProperties () ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateInstructionApplyColumnForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionApplyColumnForGeneration ("templateInstructionApplyColumnForGeneration",
+                                                                                                & kTypeDescriptor_GALGAS_templateInstructionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateInstructionApplyColumnForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateInstructionApplyColumnForGeneration ;
+}
+
+
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_5F_list_i0_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                        GGS__5B_templateAbstractInstructionAST_5D_ & outArgument_outInstructionList,
+                                                                                                                        Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstructionList.drop () ; // Release 'out' argument
+  GGS__5B_templateAbstractInstructionAST_5D_ temp_0 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 37)) ;
+  outArgument_outInstructionList = temp_0 ;
+  bool repeatFlag_1 = true ;
+  while (repeatFlag_1) {
+    {
+    routine_enterTemplateString_26_ (outArgument_outInstructionList, inCompiler  COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 39)) ;
+    }
+    if (select_galgasTemplateInstructionSyntax_0 (inCompiler) == 2) {
+      GGS_templateAbstractInstructionAST var_instruction_2112 ;
+      nt_template_5F_instruction_ (ioArgument_ioDeclarations, var_instruction_2112, inCompiler) ;
+      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_2112  COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 42)) ;
+    }else{
+      repeatFlag_1 = false ;
+    }
+  }
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_5F_list_i0_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    if (select_galgasTemplateInstructionSyntax_0 (inCompiler) == 2) {
+      nt_template_5F_instruction_indexing (inCompiler) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i1_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_block COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 34)) ;
+  GGS_semanticExpressionAST var_expression_1892 ;
+  nt_expression_ (ioArgument_ioDeclarations, var_expression_1892, inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 36)) ;
+  GGS__5B_templateAbstractInstructionAST_5D_ var_blockInstructionList_1945 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_HERE) ;
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    {
+    routine_enterTemplateString_26_ (var_blockInstructionList_1945, inCompiler  COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 40)) ;
+    }
+    if (select_galgasTemplateInstructionSyntax_1 (inCompiler) == 2) {
+      GGS_templateAbstractInstructionAST var_instruction_2130 ;
+      nt_template_5F_instruction_ (ioArgument_ioDeclarations, var_instruction_2130, inCompiler) ;
+      var_blockInstructionList_1945.plusPlusAssignOperation (var_instruction_2130  COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 43)) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 46)) ;
+  outArgument_outInstruction = GGS_templateBlockInstructionAST::init_21__21__21_ (var_expression_1892, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 47)), var_blockInstructionList_1945, inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i1_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_block COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 34)) ;
+  nt_expression_indexing (inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 36)) ;
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    if (select_galgasTemplateInstructionSyntax_1 (inCompiler) == 2) {
+      nt_template_5F_instruction_indexing (inCompiler) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-block.galgas4", 46)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i2_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_for COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 33)) ;
+  GGS_location var_instructionLocation_1842 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 34)) ;
+  GGS__5B_templateForInstructionEnumeratedObjectAST_5D_ var_enumeratedObjectList_1887 = GGS__5B_templateForInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_HERE) ;
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    GGS_bool var_ascending_1985 ;
+    switch (select_galgasTemplateInstructionSyntax_3 (inCompiler)) {
+    case 1: {
+      var_ascending_1985 = GGS_bool (true) ;
+    } break ;
+    case 2: {
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3E_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 41)) ;
+      var_ascending_1985 = GGS_bool (false) ;
+    } break ;
+    default:
+      break ;
+    }
+    GGS_abstractTemplateEnumeratedCollectionAST var_enumeratedObject_2197 ;
+    nt_for_5F_instruction_5F_enumerated_5F_object_ (ioArgument_ioDeclarations, var_enumeratedObject_2197, inCompiler) ;
+    var_enumeratedObjectList_1887.plusPlusAssignOperation (GGS_templateForInstructionEnumeratedObjectAST::init_21__21_ (var_ascending_1985, var_enumeratedObject_2197, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 45)) ;
+    if (select_galgasTemplateInstructionSyntax_2 (inCompiler) == 2) {
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 47)) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+  GGS_semanticExpressionAST var_whileExpression_2336 ;
+  switch (select_galgasTemplateInstructionSyntax_4 (inCompiler)) {
+  case 1: {
+    var_whileExpression_2336 = GGS_trueExpressionAST::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 51)), inCompiler COMMA_HERE) ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 53)) ;
+    nt_expression_ (ioArgument_ioDeclarations, var_whileExpression_2336, inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  GGS_location var_endof_5F_while_5F_expression_2517 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 56)) ;
+  GGS__5B_templateAbstractInstructionAST_5D_ var_beforeInstructionList_2599 ;
+  switch (select_galgasTemplateInstructionSyntax_5 (inCompiler)) {
+  case 1: {
+    GGS__5B_templateAbstractInstructionAST_5D_ temp_1 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 59)) ;
+    var_beforeInstructionList_2599 = temp_1 ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_before COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 61)) ;
+    nt_template_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_beforeInstructionList_2599, inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  GGS_location var_endof_5F_before_5F_branch_2781 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 64)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 65)) ;
+  GGS_lstring var_indexVariableName_2844 ;
+  switch (select_galgasTemplateInstructionSyntax_6 (inCompiler)) {
+  case 1: {
+    var_indexVariableName_2844 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 68)), inCompiler COMMA_HERE) ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 70)) ;
+    var_indexVariableName_2844 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 71)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 72)) ;
+  } break ;
+  default:
+    break ;
+  }
+  GGS__5B_templateAbstractInstructionAST_5D_ var_doInstructionList_3060 ;
+  nt_template_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_doInstructionList_3060, inCompiler) ;
+  GGS_location var_endof_5F_do_5F_branch_3087 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 75)) ;
+  GGS__5B_templateAbstractInstructionAST_5D_ var_betweenInstructionList_3162 ;
+  switch (select_galgasTemplateInstructionSyntax_7 (inCompiler)) {
+  case 1: {
+    GGS__5B_templateAbstractInstructionAST_5D_ temp_2 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 78)) ;
+    var_betweenInstructionList_3162 = temp_2 ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_between COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 80)) ;
+    nt_template_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_betweenInstructionList_3162, inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  GGS_location var_endof_5F_between_5F_branch_3348 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 83)) ;
+  GGS__5B_templateAbstractInstructionAST_5D_ var_afterInstructionList_3428 ;
+  switch (select_galgasTemplateInstructionSyntax_8 (inCompiler)) {
+  case 1: {
+    GGS__5B_templateAbstractInstructionAST_5D_ temp_3 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 86)) ;
+    var_afterInstructionList_3428 = temp_3 ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_after COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 88)) ;
+    nt_template_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_afterInstructionList_3428, inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  GGS_location var_endof_5F_after_5F_branch_3606 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 91)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 92)) ;
+  GGS_location var_endof_5F_foreach_5F_instruction_3660 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 93)) ;
+  outArgument_outInstruction = GGS_templateForInstructionAST::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_instructionLocation_1842, var_enumeratedObjectList_1887, var_indexVariableName_2844, var_whileExpression_2336, var_endof_5F_while_5F_expression_2517, var_beforeInstructionList_2599, var_endof_5F_before_5F_branch_2781, var_betweenInstructionList_3162, var_endof_5F_between_5F_branch_3348, var_doInstructionList_3060, var_endof_5F_do_5F_branch_3087, var_afterInstructionList_3428, var_endof_5F_after_5F_branch_3606, var_endof_5F_foreach_5F_instruction_3660, inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i2_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_for COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 33)) ;
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    switch (select_galgasTemplateInstructionSyntax_3 (inCompiler)) {
+    case 1: {
+    } break ;
+    case 2: {
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3E_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 41)) ;
+    } break ;
+    default:
+      break ;
+    }
+    nt_for_5F_instruction_5F_enumerated_5F_object_indexing (inCompiler) ;
+    if (select_galgasTemplateInstructionSyntax_2 (inCompiler) == 2) {
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 47)) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+  switch (select_galgasTemplateInstructionSyntax_4 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_while COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 53)) ;
+    nt_expression_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  switch (select_galgasTemplateInstructionSyntax_5 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_before COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 61)) ;
+    nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_do COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 65)) ;
+  switch (select_galgasTemplateInstructionSyntax_6 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 70)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 71)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 72)) ;
+  } break ;
+  default:
+    break ;
+  }
+  nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
+  switch (select_galgasTemplateInstructionSyntax_7 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_between COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 80)) ;
+    nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  switch (select_galgasTemplateInstructionSyntax_8 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_after COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 88)) ;
+    nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 92)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_element_i3_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                      GGS__5B_templateForInstructionEnumeratedElementAST_5D_ & ioArgument_ioElementList,
+                                                                                                                      Lexique_galgasScanner_34_ * inCompiler) {
+  GGS_lstring var_typeName_4437 ;
+  switch (select_galgasTemplateInstructionSyntax_9 (inCompiler)) {
+  case 1: {
+    var_typeName_4437 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("template-instruction-for.galgas4", 118)) ;
+  } break ;
+  case 2: {
+    nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_4437, inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  switch (select_galgasTemplateInstructionSyntax_10 (inCompiler)) {
+  case 1: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 123)) ;
+    ioArgument_ioElementList.plusPlusAssignOperation (GGS_templateForInstructionEnumeratedElementAST::init_21__21__21_ (var_typeName_4437, GGS_bool (true), GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 124)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 124)) ;
+  } break ;
+  case 2: {
+    GGS_lstring var_constantName_4667 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 126)) ;
+    GGS_bool var_isUnused_4691 = var_constantName_4667.readProperty_string ().getter_hasPrefix (GGS_string ("_") COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 127)) ;
+    ioArgument_ioElementList.plusPlusAssignOperation (GGS_templateForInstructionEnumeratedElementAST::init_21__21__21_ (var_typeName_4437, var_isUnused_4691, var_constantName_4667, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 128)) ;
+  } break ;
+  default:
+    break ;
+  }
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_element_i3_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  switch (select_galgasTemplateInstructionSyntax_9 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    nt_type_5F_definition_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  switch (select_galgasTemplateInstructionSyntax_10 (inCompiler)) {
+  case 1: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 123)) ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 126)) ;
+  } break ;
+  default:
+    break ;
+  }
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i4_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                                   GGS_abstractTemplateEnumeratedCollectionAST & outArgument_outEnumeratedObject,
+                                                                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outEnumeratedObject.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 136)) ;
+  GGS__5B_templateForInstructionEnumeratedElementAST_5D_ var_elementList_5115 = GGS__5B_templateForInstructionEnumeratedElementAST_5D_::init (inCompiler COMMA_HERE) ;
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    nt_for_5F_instruction_5F_element_ (ioArgument_ioDeclarations, var_elementList_5115, inCompiler) ;
+    if (select_galgasTemplateInstructionSyntax_11 (inCompiler) == 2) {
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 141)) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+  GGS_location var_location_5291 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 143)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 144)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_in COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 145)) ;
+  GGS_semanticExpressionAST var_enumeratedExpression_5398 ;
+  nt_expression_ (ioArgument_ioDeclarations, var_enumeratedExpression_5398, inCompiler) ;
+  outArgument_outEnumeratedObject = GGS_templateEnumeratedCollectionCstListInExpAST::init_21__21__21_ (var_elementList_5115, var_enumeratedExpression_5398, var_location_5291, inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i4_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__28_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 136)) ;
+  bool repeatFlag_0 = true ;
+  while (repeatFlag_0) {
+    nt_for_5F_instruction_5F_element_indexing (inCompiler) ;
+    if (select_galgasTemplateInstructionSyntax_11 (inCompiler) == 2) {
+      inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2C_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 141)) ;
+    }else{
+      repeatFlag_0 = false ;
+    }
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 144)) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_in COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 145)) ;
+  nt_expression_indexing (inCompiler) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i5_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                                   GGS_abstractTemplateEnumeratedCollectionAST & outArgument_outEnumeratedObject,
+                                                                                                                                   Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outEnumeratedObject.drop () ; // Release 'out' argument
+  GGS_lstring var_typeName_5878 ;
+  switch (select_galgasTemplateInstructionSyntax_12 (inCompiler)) {
+  case 1: {
+    var_typeName_5878 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("template-instruction-for.galgas4", 160)) ;
+  } break ;
+  case 2: {
+    nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_5878, inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  GGS_lstring var_enumerationVariable_6012 ;
+  switch (select_galgasTemplateInstructionSyntax_13 (inCompiler)) {
+  case 1: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 166)) ;
+    var_enumerationVariable_6012 = GGS_string::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 167)) ;
+  } break ;
+  case 2: {
+    var_enumerationVariable_6012 = inCompiler->synthetizedAttribute_tokenString () ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 169)) ;
+  } break ;
+  default:
+    break ;
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_in COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 171)) ;
+  GGS_semanticExpressionAST var_enumeratedExpression_6219 ;
+  nt_expression_ (ioArgument_ioDeclarations, var_enumeratedExpression_6219, inCompiler) ;
+  outArgument_outEnumeratedObject = GGS_templateEnumeratedCollectionVarInExpAST::init_21__21__21__21_ (var_typeName_5878, var_enumerationVariable_6012, var_enumeratedExpression_6219, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 177)), inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_for_5F_instruction_5F_enumerated_5F_object_i5_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  switch (select_galgasTemplateInstructionSyntax_12 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    nt_type_5F_definition_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+  switch (select_galgasTemplateInstructionSyntax_13 (inCompiler)) {
+  case 1: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 166)) ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 169)) ;
+  } break ;
+  default:
+    break ;
+  }
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_in COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 171)) ;
+  nt_expression_indexing (inCompiler) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i6_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_ COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 34)) ;
+  GGS_location var_loc_1832 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 35)) ;
+  GGS_semanticExpressionAST var_expression_1894 ;
+  nt_expression_ (ioArgument_ioDeclarations, var_expression_1894, inCompiler) ;
+  outArgument_outInstruction = GGS_templateSendInstructionAST::init_21__21_ (var_expression_1894, var_loc_1832, inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i6_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21_ COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 34)) ;
+  nt_expression_indexing (inCompiler) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i7_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__5E_ COMMA_SOURCE_FILE ("template-instruction-acquire-column.galgas4", 34)) ;
+  outArgument_outInstruction = GGS_templateInstructionAcquireColumnAST::init (inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i7_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F__5E_ COMMA_SOURCE_FILE ("template-instruction-acquire-column.galgas4", 34)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i8_ (GGS_galgasDeclarationAST & /* ioArgument__5F_ioDeclarations */,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-apply-column.galgas4", 34)) ;
+  outArgument_outInstruction = GGS_templateInstructionApplyColumnAST::init (inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i8_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__21__5E_ COMMA_SOURCE_FILE ("template-instruction-apply-column.galgas4", 34)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i9_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_if COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 33)) ;
+  nt_template_5F_if_5F_instruction_5F_core_ (ioArgument_ioDeclarations, outArgument_outInstruction, inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 35)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_instruction_i9_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_if COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 33)) ;
+  nt_template_5F_if_5F_instruction_5F_core_indexing (inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_end COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 35)) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_if_5F_instruction_5F_core_i10_ (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
+                                                                                                                               GGS_templateAbstractInstructionAST & outArgument_outInstruction,
+                                                                                                                               Lexique_galgasScanner_34_ * inCompiler) {
+  outArgument_outInstruction.drop () ; // Release 'out' argument
+  GGS__5B_CommaSeparatedExpressionElement_5D_ var_testExpression_2301 ;
+  nt_comma_5F_separated_5F_expression_ (ioArgument_ioDeclarations, var_testExpression_2301, inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_then COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 43)) ;
+  GGS__5B_templateAbstractInstructionAST_5D_ var_then_5F_instructionList_2384 ;
+  nt_template_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_then_5F_instructionList_2384, inCompiler) ;
+  GGS_location var_endOf_5F_then_5F_branchLocation_2414 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 45)) ;
+  GGS__5B_templateAbstractInstructionAST_5D_ var_else_5F_instructionList_2499 ;
+  switch (select_galgasTemplateInstructionSyntax_14 (inCompiler)) {
+  case 1: {
+    var_else_5F_instructionList_2499 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_HERE) ;
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_else COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 50)) ;
+    nt_template_5F_instruction_5F_list_ (ioArgument_ioDeclarations, var_else_5F_instructionList_2499, inCompiler) ;
+  } break ;
+  case 3: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_elsif COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 53)) ;
+    GGS_templateAbstractInstructionAST var_instruction_2742 ;
+    nt_template_5F_if_5F_instruction_5F_core_ (ioArgument_ioDeclarations, var_instruction_2742, inCompiler) ;
+    GGS__5B_templateAbstractInstructionAST_5D_ temp_0 = GGS__5B_templateAbstractInstructionAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 55)) ;
+    temp_0.plusPlusAssignOperation (var_instruction_2742  COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 55)) ;
+    var_else_5F_instructionList_2499 = temp_0 ;
+  } break ;
+  default:
+    break ;
+  }
+  outArgument_outInstruction = GGS_templateIfInstructionAST::init_21__21__21__21__21_ (var_testExpression_2301, var_then_5F_instructionList_2384, var_endOf_5F_then_5F_branchLocation_2414, var_else_5F_instructionList_2499, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 63)), inCompiler COMMA_HERE) ;
+}
+
+//------------------------------------------------------------------------------------------------
+
+void cParser_galgasTemplateInstructionSyntax::rule_galgasTemplateInstructionSyntax_template_5F_if_5F_instruction_5F_core_i10_indexing (Lexique_galgasScanner_34_ * inCompiler) {
+  nt_comma_5F_separated_5F_expression_indexing (inCompiler) ;
+  inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_then COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 43)) ;
+  nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
+  switch (select_galgasTemplateInstructionSyntax_14 (inCompiler)) {
+  case 1: {
+  } break ;
+  case 2: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_else COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 50)) ;
+    nt_template_5F_instruction_5F_list_indexing (inCompiler) ;
+  } break ;
+  case 3: {
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_elsif COMMA_SOURCE_FILE ("template-instruction-if.galgas4", 53)) ;
+    nt_template_5F_if_5F_instruction_5F_core_indexing (inCompiler) ;
+  } break ;
+  default:
+    break ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateIfInstructionAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateIfInstructionAST::objectCompare (const GGS_templateIfInstructionAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateIfInstructionAST::GGS_templateIfInstructionAST (void) :
+GGS_templateAbstractInstructionAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateIfInstructionAST GGS_templateIfInstructionAST::
+init_21__21__21__21__21_ (const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mExpressions,
+                          const GGS__5B_templateAbstractInstructionAST_5D_ & in_m_5F_then_5F_instructionList,
+                          const GGS_location & in_mEndOf_5F_then_5F_branch,
+                          const GGS__5B_templateAbstractInstructionAST_5D_ & in_m_5F_else_5F_instructionList,
+                          const GGS_location & in_mEndOf_5F_if_5F_instruction,
+                          Compiler * inCompiler
+                          COMMA_LOCATION_ARGS) {
+  cPtr_templateIfInstructionAST * object = nullptr ;
+  macroMyNew (object, cPtr_templateIfInstructionAST (inCompiler COMMA_THERE)) ;
+  object->templateIfInstructionAST_init_21__21__21__21__21_ (in_mExpressions, in_m_5F_then_5F_instructionList, in_mEndOf_5F_then_5F_branch, in_m_5F_else_5F_instructionList, in_mEndOf_5F_if_5F_instruction, inCompiler) ;
+  const GGS_templateIfInstructionAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateIfInstructionAST::
+templateIfInstructionAST_init_21__21__21__21__21_ (const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mExpressions,
+                                                   const GGS__5B_templateAbstractInstructionAST_5D_ & in_m_5F_then_5F_instructionList,
+                                                   const GGS_location & in_mEndOf_5F_then_5F_branch,
+                                                   const GGS__5B_templateAbstractInstructionAST_5D_ & in_m_5F_else_5F_instructionList,
+                                                   const GGS_location & in_mEndOf_5F_if_5F_instruction,
+                                                   Compiler * /* inCompiler */) {
+  mProperty_mExpressions = in_mExpressions ;
+  mProperty_m_5F_then_5F_instructionList = in_m_5F_then_5F_instructionList ;
+  mProperty_mEndOf_5F_then_5F_branch = in_mEndOf_5F_then_5F_branch ;
+  mProperty_m_5F_else_5F_instructionList = in_m_5F_else_5F_instructionList ;
+  mProperty_mEndOf_5F_if_5F_instruction = in_mEndOf_5F_if_5F_instruction ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateIfInstructionAST::GGS_templateIfInstructionAST (const cPtr_templateIfInstructionAST * inSourcePtr) :
+GGS_templateAbstractInstructionAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateIfInstructionAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_CommaSeparatedExpressionElement_5D_ GGS_templateIfInstructionAST::readProperty_mExpressions (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_CommaSeparatedExpressionElement_5D_ () ;
+  }else{
+    cPtr_templateIfInstructionAST * p = (cPtr_templateIfInstructionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionAST) ;
+    return p->mProperty_mExpressions ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateAbstractInstructionAST_5D_ GGS_templateIfInstructionAST::readProperty_m_5F_then_5F_instructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateAbstractInstructionAST_5D_ () ;
+  }else{
+    cPtr_templateIfInstructionAST * p = (cPtr_templateIfInstructionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionAST) ;
+    return p->mProperty_m_5F_then_5F_instructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_templateIfInstructionAST::readProperty_mEndOf_5F_then_5F_branch (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_templateIfInstructionAST * p = (cPtr_templateIfInstructionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionAST) ;
+    return p->mProperty_mEndOf_5F_then_5F_branch ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateAbstractInstructionAST_5D_ GGS_templateIfInstructionAST::readProperty_m_5F_else_5F_instructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateAbstractInstructionAST_5D_ () ;
+  }else{
+    cPtr_templateIfInstructionAST * p = (cPtr_templateIfInstructionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionAST) ;
+    return p->mProperty_m_5F_else_5F_instructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_templateIfInstructionAST::readProperty_mEndOf_5F_if_5F_instruction (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_templateIfInstructionAST * p = (cPtr_templateIfInstructionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionAST) ;
+    return p->mProperty_mEndOf_5F_if_5F_instruction ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateIfInstructionAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateIfInstructionAST::cPtr_templateIfInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_templateAbstractInstructionAST (inCompiler COMMA_THERE),
+mProperty_mExpressions (),
+mProperty_m_5F_then_5F_instructionList (),
+mProperty_mEndOf_5F_then_5F_branch (),
+mProperty_m_5F_else_5F_instructionList (),
+mProperty_mEndOf_5F_if_5F_instruction () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateIfInstructionAST::cPtr_templateIfInstructionAST (const GGS__5B_CommaSeparatedExpressionElement_5D_ & in_mExpressions,
+                                                              const GGS__5B_templateAbstractInstructionAST_5D_ & in_m_5F_then_5F_instructionList,
+                                                              const GGS_location & in_mEndOf_5F_then_5F_branch,
+                                                              const GGS__5B_templateAbstractInstructionAST_5D_ & in_m_5F_else_5F_instructionList,
+                                                              const GGS_location & in_mEndOf_5F_if_5F_instruction,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) :
+cPtr_templateAbstractInstructionAST (inCompiler COMMA_THERE),
+mProperty_mExpressions (),
+mProperty_m_5F_then_5F_instructionList (),
+mProperty_mEndOf_5F_then_5F_branch (),
+mProperty_m_5F_else_5F_instructionList (),
+mProperty_mEndOf_5F_if_5F_instruction () {
+  mProperty_mExpressions = in_mExpressions ;
+  mProperty_m_5F_then_5F_instructionList = in_m_5F_then_5F_instructionList ;
+  mProperty_mEndOf_5F_then_5F_branch = in_mEndOf_5F_then_5F_branch ;
+  mProperty_m_5F_else_5F_instructionList = in_m_5F_else_5F_instructionList ;
+  mProperty_mEndOf_5F_if_5F_instruction = in_mEndOf_5F_if_5F_instruction ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateIfInstructionAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateIfInstructionAST ;
+}
+
+void cPtr_templateIfInstructionAST::description (String & ioString,
+                                                 const int32_t inIndentation) const {
+  ioString.appendCString ("[@templateIfInstructionAST:") ;
+  mProperty_mExpressions.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_m_5F_then_5F_instructionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mEndOf_5F_then_5F_branch.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_m_5F_else_5F_instructionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mEndOf_5F_if_5F_instruction.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateIfInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateIfInstructionAST (mProperty_mExpressions, mProperty_m_5F_then_5F_instructionList, mProperty_mEndOf_5F_then_5F_branch, mProperty_m_5F_else_5F_instructionList, mProperty_mEndOf_5F_if_5F_instruction, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateIfInstructionAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateAbstractInstructionAST::printNonNullClassInstanceProperties () ;
+    mProperty_mExpressions.printNonNullClassInstanceProperties ("mExpressions") ;
+    mProperty_m_5F_then_5F_instructionList.printNonNullClassInstanceProperties ("m_then_instructionList") ;
+    mProperty_mEndOf_5F_then_5F_branch.printNonNullClassInstanceProperties ("mEndOf_then_branch") ;
+    mProperty_m_5F_else_5F_instructionList.printNonNullClassInstanceProperties ("m_else_instructionList") ;
+    mProperty_mEndOf_5F_if_5F_instruction.printNonNullClassInstanceProperties ("mEndOf_if_instruction") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateIfInstructionAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateIfInstructionAST ("templateIfInstructionAST",
+                                                                             & kTypeDescriptor_GALGAS_templateAbstractInstructionAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateIfInstructionAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateIfInstructionAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @templateIfInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_templateIfInstructionForGeneration::objectCompare (const GGS_templateIfInstructionForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateIfInstructionForGeneration::GGS_templateIfInstructionForGeneration (void) :
+GGS_templateInstructionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_templateIfInstructionForGeneration GGS_templateIfInstructionForGeneration::
+init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                      const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                      const GGS__5B_templateInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
+                      const GGS__5B_templateInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) {
+  cPtr_templateIfInstructionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_templateIfInstructionForGeneration (inCompiler COMMA_THERE)) ;
+  object->templateIfInstructionForGeneration_init_21__21__21__21_ (in_mInstructionLocation, in_mExpressions, in_m_5F_then_5F_instructionList, in_m_5F_else_5F_instructionList, inCompiler) ;
+  const GGS_templateIfInstructionForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateIfInstructionForGeneration::
+templateIfInstructionForGeneration_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                         const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                                                         const GGS__5B_templateInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
+                                                         const GGS__5B_templateInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
+                                                         Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mExpressions = in_mExpressions ;
+  mProperty_m_5F_then_5F_instructionList = in_m_5F_then_5F_instructionList ;
+  mProperty_m_5F_else_5F_instructionList = in_m_5F_else_5F_instructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_templateIfInstructionForGeneration::GGS_templateIfInstructionForGeneration (const cPtr_templateIfInstructionForGeneration * inSourcePtr) :
+GGS_templateInstructionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_templateIfInstructionForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_templateIfInstructionForGeneration::readProperty_mInstructionLocation (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_templateIfInstructionForGeneration * p = (cPtr_templateIfInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionForGeneration) ;
+    return p->mProperty_mInstructionLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_ifTestForGeneration_5D_ GGS_templateIfInstructionForGeneration::readProperty_mExpressions (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_ifTestForGeneration_5D_ () ;
+  }else{
+    cPtr_templateIfInstructionForGeneration * p = (cPtr_templateIfInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionForGeneration) ;
+    return p->mProperty_mExpressions ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionForGeneration_5D_ GGS_templateIfInstructionForGeneration::readProperty_m_5F_then_5F_instructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateInstructionForGeneration_5D_ () ;
+  }else{
+    cPtr_templateIfInstructionForGeneration * p = (cPtr_templateIfInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionForGeneration) ;
+    return p->mProperty_m_5F_then_5F_instructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_templateInstructionForGeneration_5D_ GGS_templateIfInstructionForGeneration::readProperty_m_5F_else_5F_instructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_templateInstructionForGeneration_5D_ () ;
+  }else{
+    cPtr_templateIfInstructionForGeneration * p = (cPtr_templateIfInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_templateIfInstructionForGeneration) ;
+    return p->mProperty_m_5F_else_5F_instructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @templateIfInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateIfInstructionForGeneration::cPtr_templateIfInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_mInstructionLocation (),
+mProperty_mExpressions (),
+mProperty_m_5F_then_5F_instructionList (),
+mProperty_m_5F_else_5F_instructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_templateIfInstructionForGeneration::cPtr_templateIfInstructionForGeneration (const GGS_location & in_mInstructionLocation,
+                                                                                  const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                                                                                  const GGS__5B_templateInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
+                                                                                  const GGS__5B_templateInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_templateInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_mInstructionLocation (),
+mProperty_mExpressions (),
+mProperty_m_5F_then_5F_instructionList (),
+mProperty_m_5F_else_5F_instructionList () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mExpressions = in_mExpressions ;
+  mProperty_m_5F_then_5F_instructionList = in_m_5F_then_5F_instructionList ;
+  mProperty_m_5F_else_5F_instructionList = in_m_5F_else_5F_instructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_templateIfInstructionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateIfInstructionForGeneration ;
+}
+
+void cPtr_templateIfInstructionForGeneration::description (String & ioString,
+                                                           const int32_t inIndentation) const {
+  ioString.appendCString ("[@templateIfInstructionForGeneration:") ;
+  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mExpressions.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_m_5F_then_5F_instructionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_m_5F_else_5F_instructionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_templateIfInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_templateIfInstructionForGeneration (mProperty_mInstructionLocation, mProperty_mExpressions, mProperty_m_5F_then_5F_instructionList, mProperty_m_5F_else_5F_instructionList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_templateIfInstructionForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_templateInstructionForGeneration::printNonNullClassInstanceProperties () ;
+    mProperty_mInstructionLocation.printNonNullClassInstanceProperties ("mInstructionLocation") ;
+    mProperty_mExpressions.printNonNullClassInstanceProperties ("mExpressions") ;
+    mProperty_m_5F_then_5F_instructionList.printNonNullClassInstanceProperties ("m_then_instructionList") ;
+    mProperty_m_5F_else_5F_instructionList.printNonNullClassInstanceProperties ("m_else_instructionList") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @templateIfInstructionForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateIfInstructionForGeneration ("templateIfInstructionForGeneration",
+                                                                                       & kTypeDescriptor_GALGAS_templateInstructionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_templateIfInstructionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_templateIfInstructionForGeneration ;
 }
 

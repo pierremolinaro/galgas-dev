@@ -10,6 +10,16 @@
 
 //--------------------------------------------------------------------------------------------------
 //
+//Routine 'lexicalUnicodeTestFunctionAnalysis!'
+//
+//--------------------------------------------------------------------------------------------------
+
+void routine_lexicalUnicodeTestFunctionAnalysis_21_ (class GGS_stringset & outArgument0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Function 'gLexicalTypeMap'
 //
 //--------------------------------------------------------------------------------------------------
@@ -19,15 +29,15 @@ class GGS_lexicalTypeMap function_gLexicalTypeMap (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'buildLexicalAttributeMap??&'
+//Routine 'buildLexicalPropertyMap??&'
 //
 //--------------------------------------------------------------------------------------------------
 
-void routine_buildLexicalAttributeMap_3F__3F__26_ (const class GGS_lexicalTypeMap constinArgument0,
-                                                   const class GGS__5B_lexicalAttributeAST_5D_ constinArgument1,
-                                                   class GGS_lexicalAttributeMap & ioArgument2,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
+void routine_buildLexicalPropertyMap_3F__3F__26_ (const class GGS_lexicalTypeMap constinArgument0,
+                                                  const class GGS__5B_lexicalAttributeAST_5D_ constinArgument1,
+                                                  class GGS_lexicalAttributeMap & ioArgument2,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -58,16 +68,6 @@ void routine_buildLexicalFunctionMap_21_ (class GGS_lexicalFunctionMap & outArgu
 void routine_buildLexicalRoutineMap_21_ (class GGS_lexicalRoutineMap & outArgument0,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'lexicalUnicodeTestFunctionAnalysis!'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_lexicalUnicodeTestFunctionAnalysis_21_ (class GGS_stringset & outArgument0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //

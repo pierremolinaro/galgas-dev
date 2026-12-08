@@ -1,1405 +1,5 @@
 #include "all-declarations-8.h"
 //--------------------------------------------------------------------------------------------------
-//  Map type @lexiqueComponentMapForSemanticAnalysis
-//--------------------------------------------------------------------------------------------------
-
-#include "GenericMapRoot.h"
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis::GGS_lexiqueComponentMapForSemanticAnalysis (void) :
-mSharedRoot () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis::~ GGS_lexiqueComponentMapForSemanticAnalysis (void) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis::GGS_lexiqueComponentMapForSemanticAnalysis (const GGS_lexiqueComponentMapForSemanticAnalysis & inSource) :
-mSharedRoot (inSource.mSharedRoot) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis & GGS_lexiqueComponentMapForSemanticAnalysis::operator = (const GGS_lexiqueComponentMapForSemanticAnalysis & inSource) {
-  mSharedRoot = inSource.mSharedRoot ;
-  return * this ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis GGS_lexiqueComponentMapForSemanticAnalysis::init (Compiler * COMMA_LOCATION_ARGS) {
-  GGS_lexiqueComponentMapForSemanticAnalysis result ;
-  result.build (THERE) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_lexiqueComponentMapForSemanticAnalysis::getter_contains (const GGS_string & inKey
-                                                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_lexiqueComponentMapForSemanticAnalysis::getter_hasKeyAtLevel (const GGS_string & inKey,
-                                                                           const GGS_u_33__32_ & inLevel
-                                                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_lexiqueComponentMapForSemanticAnalysis::getter_locationForKey (const GGS_string & inKey,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
-  if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (inKey.stringValue ()) ;
-    if (info.isNil ()) {
-      String message = "'locationForKey' map reader run-time error: the '" ;
-      message.appendString (inKey.stringValue ()) ;
-      message.appendCString ("' does not exist in map") ;
-      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_lkey.mProperty_location ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lstring_5D_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_keyList (Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
-  if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
-    mSharedRoot->populateKeyList (result) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_lexiqueComponentMapForSemanticAnalysis::isValid (void) const {
-  return mSharedRoot.isNotNil () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::drop (void)  {
-  mSharedRoot.setToNil () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>>::make (THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::performInsert (const GGS_lexiqueComponentMapForSemanticAnalysis_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) {
-  if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> existingNode ;
-    const bool allowReplacing = false ;
-    mSharedRoot.insulate (THERE) ;
-    mSharedRoot->insertOrReplaceInfo (
-      inElement,
-      allowReplacing,
-      existingNode
-      COMMA_THERE
-    ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
-    if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
-      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
-    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
-      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
-      if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
-        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
-      }
-    }
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>
-GGS_lexiqueComponentMapForSemanticAnalysis::infoForKey (const String & inKey) const {
-  if (mSharedRoot.isNotNil ()) {
-    return mSharedRoot->infoForKey (inKey) ;
-  }else{
-    return SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-int32_t GGS_lexiqueComponentMapForSemanticAnalysis::count (void) const  {
-  if (mSharedRoot.isNotNil ()) {
-    return mSharedRoot->count () ;
-  }else{
-    return 0 ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>>
-GGS_lexiqueComponentMapForSemanticAnalysis::sortedInfoArray (void) const {
-  if (mSharedRoot.isNotNil ()) {
-    return mSharedRoot->sortedInfoArray () ;
-  }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset GGS_lexiqueComponentMapForSemanticAnalysis::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
-  if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
-    mSharedRoot->populateKeySet (result, inCompiler) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const {
-  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ GGS_lexiqueComponentMapForSemanticAnalysis::readSubscript__3F_ (const class GGS_string & inKey,
-                      Compiler * /* inCompiler */
-                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (inKey.stringValue ()) ;
-    if (info.isNil ()) {
-      result = GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::init_nil () ;
-    }else{
-      GGS_lexiqueComponentMapForSemanticAnalysis_2E_element element ;
-      element.mProperty_lkey = info->mProperty_lkey ;
-      element.mProperty_mIsTemplate = info->mProperty_mIsTemplate ;
-      element.mProperty_mTerminalMap = info->mProperty_mTerminalMap ;
-      element.mProperty_mIndexingListAST = info->mProperty_mIndexingListAST ;
-      element.mProperty_mTerminalListAST = info->mProperty_mTerminalListAST ;
-      element.mProperty_mLexicalAttributeListAST = info->mProperty_mLexicalAttributeListAST ;
-      element.mProperty_mLexicalListDeclarationListAST = info->mProperty_mLexicalListDeclarationListAST ;
-      result = element ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis GGS_lexiqueComponentMapForSemanticAnalysis::class_func_mapWithMapToOverride (const GGS_lexiqueComponentMapForSemanticAnalysis & inMapToOverride
-                                                                                                                        COMMA_LOCATION_ARGS) {
-  GGS_lexiqueComponentMapForSemanticAnalysis result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis GGS_lexiqueComponentMapForSemanticAnalysis::getter_overriddenMap (Compiler * inCompiler
-                                                                                                             COMMA_LOCATION_ARGS) const {
-  GGS_lexiqueComponentMapForSemanticAnalysis result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_insertKey (GGS_lstring inLKey,
-                                                                   GGS_bool inArgument0,
-                                                                   GGS_terminalMap inArgument1,
-                                                                   GGS__5B_indexingAST_5D_ inArgument2,
-                                                                   GGS__5B_terminalDeclarationAST_5D_ inArgument3,
-                                                                   GGS__5B_lexicalAttributeAST_5D_ inArgument4,
-                                                                   GGS__5B_lexicalListDeclarationAST_5D_ inArgument5,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) {
-  const GGS_lexiqueComponentMapForSemanticAnalysis_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
-  const char * kInsertErrorMessage = "redefinition of the '%K' lexique component: it has been already declared in %L" ;
-  const char * kShadowErrorMessage = nullptr ;
-  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::method_searchKey (GGS_lstring inLKey,
-                                                                   GGS_bool & outArgument0,
-                                                                   GGS_terminalMap & outArgument1,
-                                                                   GGS__5B_indexingAST_5D_ & outArgument2,
-                                                                   GGS__5B_terminalDeclarationAST_5D_ & outArgument3,
-                                                                   GGS__5B_lexicalAttributeAST_5D_ & outArgument4,
-                                                                   GGS__5B_lexicalListDeclarationAST_5D_ & outArgument5,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info ;
-  if (isValid () && inLKey.isValid ()) {
-    const String key = inLKey.mProperty_string.stringValue () ;
-    info = infoForKey (key) ;
-    if (info.isNil ()) {
-      GenericUniqueArray <String> nearestKeyArray ;
-      findNearestKey (key, nearestKeyArray) ;
-      const char * kSearchErrorMessage = "the '%K' lexique component is not imported" ;
-      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kSearchErrorMessage COMMA_THERE) ;
-    }
-  }
-  if (info.isNil ()) {
-    outArgument0.drop () ;
-    outArgument1.drop () ;
-    outArgument2.drop () ;
-    outArgument3.drop () ;
-    outArgument4.drop () ;
-    outArgument5.drop () ;
-  }else{
-    outArgument0 = info->mProperty_mIsTemplate ;
-    outArgument1 = info->mProperty_mTerminalMap ;
-    outArgument2 = info->mProperty_mIndexingListAST ;
-    outArgument3 = info->mProperty_mTerminalListAST ;
-    outArgument4 = info->mProperty_mLexicalAttributeListAST ;
-    outArgument5 = info->mProperty_mLexicalListDeclarationListAST ;
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_lexiqueComponentMapForSemanticAnalysis::getter_mIsTemplateForKey (const GGS_string & inKey,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mIsTemplate ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalMap GGS_lexiqueComponentMapForSemanticAnalysis::getter_mTerminalMapForKey (const GGS_string & inKey,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) const {
-  GGS_terminalMap result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mTerminalMap ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_indexingAST_5D_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_mIndexingListASTForKey (const GGS_string & inKey,
-                                                                                                   Compiler * inCompiler
-                                                                                                   COMMA_LOCATION_ARGS) const {
-  GGS__5B_indexingAST_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mIndexingListAST ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_terminalDeclarationAST_5D_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_mTerminalListASTForKey (const GGS_string & inKey,
-                                                                                                              Compiler * inCompiler
-                                                                                                              COMMA_LOCATION_ARGS) const {
-  GGS__5B_terminalDeclarationAST_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mTerminalListAST ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lexicalAttributeAST_5D_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_mLexicalAttributeListASTForKey (const GGS_string & inKey,
-                                                                                                                   Compiler * inCompiler
-                                                                                                                   COMMA_LOCATION_ARGS) const {
-  GGS__5B_lexicalAttributeAST_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mLexicalAttributeListAST ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lexicalListDeclarationAST_5D_ GGS_lexiqueComponentMapForSemanticAnalysis::getter_mLexicalListDeclarationListASTForKey (const GGS_string & inKey,
-                                                                                                                               Compiler * inCompiler
-                                                                                                                               COMMA_LOCATION_ARGS) const {
-  GGS__5B_lexicalListDeclarationAST_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mLexicalListDeclarationListAST ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_setMIsTemplateForKey (GGS_bool inValue,
-                                                                              GGS_string inKey,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mIsTemplate = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_setMTerminalMapForKey (GGS_terminalMap inValue,
-                                                                               GGS_string inKey,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mTerminalMap = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_setMIndexingListASTForKey (GGS__5B_indexingAST_5D_ inValue,
-                                                                                   GGS_string inKey,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mIndexingListAST = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_setMTerminalListASTForKey (GGS__5B_terminalDeclarationAST_5D_ inValue,
-                                                                                   GGS_string inKey,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mTerminalListAST = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_setMLexicalAttributeListASTForKey (GGS__5B_lexicalAttributeAST_5D_ inValue,
-                                                                                           GGS_string inKey,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mLexicalAttributeListAST = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::setter_setMLexicalListDeclarationListASTForKey (GGS__5B_lexicalListDeclarationAST_5D_ inValue,
-                                                                                                 GGS_string inKey,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mLexicalListDeclarationListAST = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-static void GGS_lexiqueComponentMapForSemanticAnalysis_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mIsTemplate:") ;
-    inArray (i COMMA_HERE)->mProperty_mIsTemplate.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mTerminalMap:") ;
-    inArray (i COMMA_HERE)->mProperty_mTerminalMap.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mIndexingListAST:") ;
-    inArray (i COMMA_HERE)->mProperty_mIndexingListAST.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mTerminalListAST:") ;
-    inArray (i COMMA_HERE)->mProperty_mTerminalListAST.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mLexicalAttributeListAST:") ;
-    inArray (i COMMA_HERE)->mProperty_mLexicalAttributeListAST.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mLexicalListDeclarationListAST:") ;
-    inArray (i COMMA_HERE)->mProperty_mLexicalListDeclarationListAST.description (ioString, inIndentation + 1) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueComponentMapForSemanticAnalysis::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @lexiqueComponentMapForSemanticAnalysis") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> array = sortedInfoArray () ;
-    GGS_lexiqueComponentMapForSemanticAnalysis_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_lexiqueComponentMapForSemanticAnalysis_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @lexiqueComponentMapForSemanticAnalysis
-//--------------------------------------------------------------------------------------------------
-
-DownEnumerator_lexiqueComponentMapForSemanticAnalysis::DownEnumerator_lexiqueComponentMapForSemanticAnalysis (const GGS_lexiqueComponentMapForSemanticAnalysis & inMap) :
-mInfoArray (inMap.sortedInfoArray ()),
-mIndex (0) {
-  mIndex = mInfoArray.count () - 1 ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis_2E_element DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE).value () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_lkey (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mIsTemplate (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsTemplate ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalMap DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mTerminalMap (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mTerminalMap ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_indexingAST_5D_ DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mIndexingListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndexingListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_terminalDeclarationAST_5D_ DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mTerminalListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mTerminalListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lexicalAttributeAST_5D_ DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mLexicalAttributeListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexicalAttributeListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lexicalListDeclarationAST_5D_ DownEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mLexicalListDeclarationListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexicalListDeclarationListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @lexiqueComponentMapForSemanticAnalysis
-//--------------------------------------------------------------------------------------------------
-
-UpEnumerator_lexiqueComponentMapForSemanticAnalysis::UpEnumerator_lexiqueComponentMapForSemanticAnalysis (const GGS_lexiqueComponentMapForSemanticAnalysis & inMap) :
-mInfoArray (inMap.sortedInfoArray ()),
-mIndex (0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexiqueComponentMapForSemanticAnalysis_2E_element UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE).value () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_lkey (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mIsTemplate (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsTemplate ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalMap UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mTerminalMap (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mTerminalMap ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_indexingAST_5D_ UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mIndexingListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndexingListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_terminalDeclarationAST_5D_ UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mTerminalListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mTerminalListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lexicalAttributeAST_5D_ UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mLexicalAttributeListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexicalAttributeListAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lexicalListDeclarationAST_5D_ UpEnumerator_lexiqueComponentMapForSemanticAnalysis::current_mLexicalListDeclarationListAST (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexicalListDeclarationListAST ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//     @lexiqueComponentMapForSemanticAnalysis generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentMapForSemanticAnalysis ("lexiqueComponentMapForSemanticAnalysis",
-                                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_lexiqueComponentMapForSemanticAnalysis::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lexiqueComponentMapForSemanticAnalysis ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//  Map type @syntaxComponentMap
-//--------------------------------------------------------------------------------------------------
-
-#include "GenericMapRoot.h"
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap::GGS_syntaxComponentMap (void) :
-mSharedRoot () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap::~ GGS_syntaxComponentMap (void) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap::GGS_syntaxComponentMap (const GGS_syntaxComponentMap & inSource) :
-mSharedRoot (inSource.mSharedRoot) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap & GGS_syntaxComponentMap::operator = (const GGS_syntaxComponentMap & inSource) {
-  mSharedRoot = inSource.mSharedRoot ;
-  return * this ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap GGS_syntaxComponentMap::init (Compiler * COMMA_LOCATION_ARGS) {
-  GGS_syntaxComponentMap result ;
-  result.build (THERE) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_syntaxComponentMap::getter_contains (const GGS_string & inKey
-                                                  COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_syntaxComponentMap::getter_hasKeyAtLevel (const GGS_string & inKey,
-                                                       const GGS_u_33__32_ & inLevel
-                                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_syntaxComponentMap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_syntaxComponentMap::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_syntaxComponentMap::getter_locationForKey (const GGS_string & inKey,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
-  if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
-    if (info.isNil ()) {
-      String message = "'locationForKey' map reader run-time error: the '" ;
-      message.appendString (inKey.stringValue ()) ;
-      message.appendCString ("' does not exist in map") ;
-      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_lkey.mProperty_location ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lstring_5D_ GGS_syntaxComponentMap::getter_keyList (Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
-  if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
-    mSharedRoot->populateKeyList (result) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_syntaxComponentMap::isValid (void) const {
-  return mSharedRoot.isNotNil () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::drop (void)  {
-  mSharedRoot.setToNil () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_syntaxComponentMap_2E_element>>::make (THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::performInsert (const GGS_syntaxComponentMap_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) {
-  if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_syntaxComponentMap_2E_element>> existingNode ;
-    const bool allowReplacing = false ;
-    mSharedRoot.insulate (THERE) ;
-    mSharedRoot->insertOrReplaceInfo (
-      inElement,
-      allowReplacing,
-      existingNode
-      COMMA_THERE
-    ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
-    if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
-      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
-    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
-      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
-      if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
-        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
-      }
-    }
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element>
-GGS_syntaxComponentMap::infoForKey (const String & inKey) const {
-  if (mSharedRoot.isNotNil ()) {
-    return mSharedRoot->infoForKey (inKey) ;
-  }else{
-    return SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-int32_t GGS_syntaxComponentMap::count (void) const  {
-  if (mSharedRoot.isNotNil ()) {
-    return mSharedRoot->count () ;
-  }else{
-    return 0 ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element>>
-GGS_syntaxComponentMap::sortedInfoArray (void) const {
-  if (mSharedRoot.isNotNil ()) {
-    return mSharedRoot->sortedInfoArray () ;
-  }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element>> () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset GGS_syntaxComponentMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
-  if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
-    mSharedRoot->populateKeySet (result, inCompiler) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const {
-  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap_2E_element_3F_ GGS_syntaxComponentMap::readSubscript__3F_ (const class GGS_string & inKey,
-                      Compiler * /* inCompiler */
-                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_syntaxComponentMap_2E_element_3F_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
-    if (info.isNil ()) {
-      result = GGS_syntaxComponentMap_2E_element_3F_::init_nil () ;
-    }else{
-      GGS_syntaxComponentMap_2E_element element ;
-      element.mProperty_lkey = info->mProperty_lkey ;
-      element.mProperty_mLexiqueName = info->mProperty_mLexiqueName ;
-      element.mProperty_mNonterminalDeclarationList = info->mProperty_mNonterminalDeclarationList ;
-      element.mProperty_mRuleList = info->mProperty_mRuleList ;
-      element.mProperty_mHasTranslateFeature = info->mProperty_mHasTranslateFeature ;
-      result = element ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap GGS_syntaxComponentMap::class_func_mapWithMapToOverride (const GGS_syntaxComponentMap & inMapToOverride
-                                                                                COMMA_LOCATION_ARGS) {
-  GGS_syntaxComponentMap result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_syntaxComponentMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap GGS_syntaxComponentMap::getter_overriddenMap (Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) const {
-  GGS_syntaxComponentMap result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::setter_insertKey (GGS_lstring inLKey,
-                                               GGS_lstring inArgument0,
-                                               GGS__5B_nonterminalDeclarationAST_5D_ inArgument1,
-                                               GGS__5B_syntaxRuleAST_5D_ inArgument2,
-                                               GGS_bool inArgument3,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) {
-  const GGS_syntaxComponentMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
-  const char * kInsertErrorMessage = "the '%K' syntax component has already been parsed" ;
-  const char * kShadowErrorMessage = nullptr ;
-  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::method_searchKey (GGS_lstring inLKey,
-                                               GGS_lstring & outArgument0,
-                                               GGS__5B_nonterminalDeclarationAST_5D_ & outArgument1,
-                                               GGS__5B_syntaxRuleAST_5D_ & outArgument2,
-                                               GGS_bool & outArgument3,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info ;
-  if (isValid () && inLKey.isValid ()) {
-    const String key = inLKey.mProperty_string.stringValue () ;
-    info = infoForKey (key) ;
-    if (info.isNil ()) {
-      GenericUniqueArray <String> nearestKeyArray ;
-      findNearestKey (key, nearestKeyArray) ;
-      const char * kSearchErrorMessage = "the '%K' syntax component is not parsed" ;
-      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kSearchErrorMessage COMMA_THERE) ;
-    }
-  }
-  if (info.isNil ()) {
-    outArgument0.drop () ;
-    outArgument1.drop () ;
-    outArgument2.drop () ;
-    outArgument3.drop () ;
-  }else{
-    outArgument0 = info->mProperty_mLexiqueName ;
-    outArgument1 = info->mProperty_mNonterminalDeclarationList ;
-    outArgument2 = info->mProperty_mRuleList ;
-    outArgument3 = info->mProperty_mHasTranslateFeature ;
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_syntaxComponentMap::getter_mLexiqueNameForKey (const GGS_string & inKey,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const {
-  GGS_lstring result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mLexiqueName ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_nonterminalDeclarationAST_5D_ GGS_syntaxComponentMap::getter_mNonterminalDeclarationListForKey (const GGS_string & inKey,
-                                                                                                        Compiler * inCompiler
-                                                                                                        COMMA_LOCATION_ARGS) const {
-  GGS__5B_nonterminalDeclarationAST_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mNonterminalDeclarationList ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_syntaxRuleAST_5D_ GGS_syntaxComponentMap::getter_mRuleListForKey (const GGS_string & inKey,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) const {
-  GGS__5B_syntaxRuleAST_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mRuleList ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_syntaxComponentMap::getter_mHasTranslateFeatureForKey (const GGS_string & inKey,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mHasTranslateFeature ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::setter_setMLexiqueNameForKey (GGS_lstring inValue,
-                                                           GGS_string inKey,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_syntaxComponentMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mLexiqueName = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::setter_setMNonterminalDeclarationListForKey (GGS__5B_nonterminalDeclarationAST_5D_ inValue,
-                                                                          GGS_string inKey,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_syntaxComponentMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mNonterminalDeclarationList = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::setter_setMRuleListForKey (GGS__5B_syntaxRuleAST_5D_ inValue,
-                                                        GGS_string inKey,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_syntaxComponentMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mRuleList = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::setter_setMHasTranslateFeatureForKey (GGS_bool inValue,
-                                                                   GGS_string inKey,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_syntaxComponentMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mHasTranslateFeature = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
-static void GGS_syntaxComponentMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mLexiqueName:") ;
-    inArray (i COMMA_HERE)->mProperty_mLexiqueName.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mNonterminalDeclarationList:") ;
-    inArray (i COMMA_HERE)->mProperty_mNonterminalDeclarationList.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mRuleList:") ;
-    inArray (i COMMA_HERE)->mProperty_mRuleList.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mHasTranslateFeature:") ;
-    inArray (i COMMA_HERE)->mProperty_mHasTranslateFeature.description (ioString, inIndentation + 1) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentMap::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @syntaxComponentMap") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_syntaxComponentMap_2E_element>> array = sortedInfoArray () ;
-    GGS_syntaxComponentMap_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_syntaxComponentMap_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_syntaxComponentMap_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @syntaxComponentMap
-//--------------------------------------------------------------------------------------------------
-
-DownEnumerator_syntaxComponentMap::DownEnumerator_syntaxComponentMap (const GGS_syntaxComponentMap & inMap) :
-mInfoArray (inMap.sortedInfoArray ()),
-mIndex (0) {
-  mIndex = mInfoArray.count () - 1 ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap_2E_element DownEnumerator_syntaxComponentMap::current (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE).value () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring DownEnumerator_syntaxComponentMap::current_lkey (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring DownEnumerator_syntaxComponentMap::current_mLexiqueName (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexiqueName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_nonterminalDeclarationAST_5D_ DownEnumerator_syntaxComponentMap::current_mNonterminalDeclarationList (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mNonterminalDeclarationList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_syntaxRuleAST_5D_ DownEnumerator_syntaxComponentMap::current_mRuleList (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mRuleList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool DownEnumerator_syntaxComponentMap::current_mHasTranslateFeature (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mHasTranslateFeature ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @syntaxComponentMap
-//--------------------------------------------------------------------------------------------------
-
-UpEnumerator_syntaxComponentMap::UpEnumerator_syntaxComponentMap (const GGS_syntaxComponentMap & inMap) :
-mInfoArray (inMap.sortedInfoArray ()),
-mIndex (0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxComponentMap_2E_element UpEnumerator_syntaxComponentMap::current (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE).value () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring UpEnumerator_syntaxComponentMap::current_lkey (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring UpEnumerator_syntaxComponentMap::current_mLexiqueName (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexiqueName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_nonterminalDeclarationAST_5D_ UpEnumerator_syntaxComponentMap::current_mNonterminalDeclarationList (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mNonterminalDeclarationList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_syntaxRuleAST_5D_ UpEnumerator_syntaxComponentMap::current_mRuleList (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mRuleList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool UpEnumerator_syntaxComponentMap::current_mHasTranslateFeature (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mHasTranslateFeature ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//     @syntaxComponentMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentMap ("syntaxComponentMap",
-                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_syntaxComponentMap::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_syntaxComponentMap ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @globalConstantMap
 //--------------------------------------------------------------------------------------------------
 
@@ -10214,6 +8814,157 @@ void extensionSetter_combineMapWith (GGS_scopeLocalVarMap & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
+// @lexicalExplicitRuleAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_lexicalExplicitRuleAST::objectCompare (const GGS_lexicalExplicitRuleAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalExplicitRuleAST::GGS_lexicalExplicitRuleAST (void) :
+GGS_abstractLexicalRuleAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_lexicalExplicitRuleAST GGS_lexicalExplicitRuleAST::
+init_21__21_ (const GGS_lexicalExpressionAST & in_mLexicalRuleExpression,
+              const GGS__5B_lexicalInstructionAST_5D_ & in_mInstructionList,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_lexicalExplicitRuleAST * object = nullptr ;
+  macroMyNew (object, cPtr_lexicalExplicitRuleAST (inCompiler COMMA_THERE)) ;
+  object->lexicalExplicitRuleAST_init_21__21_ (in_mLexicalRuleExpression, in_mInstructionList, inCompiler) ;
+  const GGS_lexicalExplicitRuleAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_lexicalExplicitRuleAST::
+lexicalExplicitRuleAST_init_21__21_ (const GGS_lexicalExpressionAST & in_mLexicalRuleExpression,
+                                     const GGS__5B_lexicalInstructionAST_5D_ & in_mInstructionList,
+                                     Compiler * /* inCompiler */) {
+  mProperty_mLexicalRuleExpression = in_mLexicalRuleExpression ;
+  mProperty_mInstructionList = in_mInstructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalExplicitRuleAST::GGS_lexicalExplicitRuleAST (const cPtr_lexicalExplicitRuleAST * inSourcePtr) :
+GGS_abstractLexicalRuleAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_lexicalExplicitRuleAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalExpressionAST GGS_lexicalExplicitRuleAST::readProperty_mLexicalRuleExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lexicalExpressionAST () ;
+  }else{
+    cPtr_lexicalExplicitRuleAST * p = (cPtr_lexicalExplicitRuleAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalExplicitRuleAST) ;
+    return p->mProperty_mLexicalRuleExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalInstructionAST_5D_ GGS_lexicalExplicitRuleAST::readProperty_mInstructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_lexicalInstructionAST_5D_ () ;
+  }else{
+    cPtr_lexicalExplicitRuleAST * p = (cPtr_lexicalExplicitRuleAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalExplicitRuleAST) ;
+    return p->mProperty_mInstructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @lexicalExplicitRuleAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalExplicitRuleAST::cPtr_lexicalExplicitRuleAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_abstractLexicalRuleAST (inCompiler COMMA_THERE),
+mProperty_mLexicalRuleExpression (),
+mProperty_mInstructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalExplicitRuleAST::cPtr_lexicalExplicitRuleAST (const GGS_lexicalExpressionAST & in_mLexicalRuleExpression,
+                                                          const GGS__5B_lexicalInstructionAST_5D_ & in_mInstructionList,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) :
+cPtr_abstractLexicalRuleAST (inCompiler COMMA_THERE),
+mProperty_mLexicalRuleExpression (),
+mProperty_mInstructionList () {
+  mProperty_mLexicalRuleExpression = in_mLexicalRuleExpression ;
+  mProperty_mInstructionList = in_mInstructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_lexicalExplicitRuleAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalExplicitRuleAST ;
+}
+
+void cPtr_lexicalExplicitRuleAST::description (String & ioString,
+                                               const int32_t inIndentation) const {
+  ioString.appendCString ("[@lexicalExplicitRuleAST:") ;
+  mProperty_mLexicalRuleExpression.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mInstructionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_lexicalExplicitRuleAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_lexicalExplicitRuleAST (mProperty_mLexicalRuleExpression, mProperty_mInstructionList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_lexicalExplicitRuleAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_abstractLexicalRuleAST::printNonNullClassInstanceProperties () ;
+    mProperty_mLexicalRuleExpression.printNonNullClassInstanceProperties ("mLexicalRuleExpression") ;
+    mProperty_mInstructionList.printNonNullClassInstanceProperties ("mInstructionList") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalExplicitRuleAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitRuleAST ("lexicalExplicitRuleAST",
+                                                                           & kTypeDescriptor_GALGAS_abstractLexicalRuleAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalExplicitRuleAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalExplicitRuleAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
 //  Extension Getter '@unifiedTypeMap unsolvedEntryList'
 //--------------------------------------------------------------------------------------------------
 
@@ -16205,3 +14956,4994 @@ GGS_string GGS_grammarGenerationTemplate::class_func_grammarImplementation (cons
   result.appendString ("\n") ;
   return GGS_string (result) ;
 }
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@lexicalRoutineOrFunctionFormalInputArgumentAST checkLexicalRoutineFormalArgument'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_checkLexicalRoutineFormalArgument (cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST * inObject,
+                                                            GGS_lexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
+                                                            const GGS_lexicalTypeEnum constin_inLexicalRoutineFormalArgumentType,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) {
+//--- Drop output arguments
+//--- Find proc
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+    inObject->method_checkLexicalRoutineFormalArgument (io_ioLexiqueAnalysisContext, constin_inLexicalRoutineFormalArgumentType, inCompiler COMMA_THERE) ;
+  }
+}
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@lexicalRoutineOrFunctionFormalInputArgumentAST checkLexicalFunctionFormalArgument'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_checkLexicalFunctionFormalArgument (cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST * inObject,
+                                                             GGS_lexiqueAnalysisContext & io_ioLexiqueAnalysisContext,
+                                                             const GGS_lexicalTypeEnum constin_inLexicalRoutineFormalArgumentType,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) {
+//--- Drop output arguments
+//--- Find proc
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+    inObject->method_checkLexicalFunctionFormalArgument (io_ioLexiqueAnalysisContext, constin_inLexicalRoutineFormalArgumentType, inCompiler COMMA_THERE) ;
+  }
+}
+//--------------------------------------------------------------------------------------------------
+// @lexicalAttributeInputArgumentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_lexicalAttributeInputArgumentAST::objectCompare (const GGS_lexicalAttributeInputArgumentAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalAttributeInputArgumentAST::GGS_lexicalAttributeInputArgumentAST (void) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_lexicalAttributeInputArgumentAST GGS_lexicalAttributeInputArgumentAST::
+init_21_ (const GGS_lstring & in_mAttributeName,
+          Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_lexicalAttributeInputArgumentAST * object = nullptr ;
+  macroMyNew (object, cPtr_lexicalAttributeInputArgumentAST (inCompiler COMMA_THERE)) ;
+  object->lexicalAttributeInputArgumentAST_init_21_ (in_mAttributeName, inCompiler) ;
+  const GGS_lexicalAttributeInputArgumentAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_lexicalAttributeInputArgumentAST::
+lexicalAttributeInputArgumentAST_init_21_ (const GGS_lstring & in_mAttributeName,
+                                           Compiler * /* inCompiler */) {
+  mProperty_mAttributeName = in_mAttributeName ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalAttributeInputArgumentAST::GGS_lexicalAttributeInputArgumentAST (const cPtr_lexicalAttributeInputArgumentAST * inSourcePtr) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_lexicalAttributeInputArgumentAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_lexicalAttributeInputArgumentAST::readProperty_mAttributeName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_lexicalAttributeInputArgumentAST * p = (cPtr_lexicalAttributeInputArgumentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalAttributeInputArgumentAST) ;
+    return p->mProperty_mAttributeName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @lexicalAttributeInputArgumentAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalAttributeInputArgumentAST::cPtr_lexicalAttributeInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mAttributeName () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalAttributeInputArgumentAST::cPtr_lexicalAttributeInputArgumentAST (const GGS_lstring & in_mAttributeName,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mAttributeName () {
+  mProperty_mAttributeName = in_mAttributeName ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_lexicalAttributeInputArgumentAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalAttributeInputArgumentAST ;
+}
+
+void cPtr_lexicalAttributeInputArgumentAST::description (String & ioString,
+                                                         const int32_t inIndentation) const {
+  ioString.appendCString ("[@lexicalAttributeInputArgumentAST:") ;
+  mProperty_mAttributeName.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_lexicalAttributeInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_lexicalAttributeInputArgumentAST (mProperty_mAttributeName, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_lexicalAttributeInputArgumentAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST::printNonNullClassInstanceProperties () ;
+    mProperty_mAttributeName.printNonNullClassInstanceProperties ("mAttributeName") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalAttributeInputArgumentAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalAttributeInputArgumentAST ("lexicalAttributeInputArgumentAST",
+                                                                                     & kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalAttributeInputArgumentAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalAttributeInputArgumentAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @lexicalCharacterInputArgumentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_lexicalCharacterInputArgumentAST::objectCompare (const GGS_lexicalCharacterInputArgumentAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalCharacterInputArgumentAST::GGS_lexicalCharacterInputArgumentAST (void) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_lexicalCharacterInputArgumentAST GGS_lexicalCharacterInputArgumentAST::
+init_21_ (const GGS_lchar & in_mCharacter,
+          Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_lexicalCharacterInputArgumentAST * object = nullptr ;
+  macroMyNew (object, cPtr_lexicalCharacterInputArgumentAST (inCompiler COMMA_THERE)) ;
+  object->lexicalCharacterInputArgumentAST_init_21_ (in_mCharacter, inCompiler) ;
+  const GGS_lexicalCharacterInputArgumentAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_lexicalCharacterInputArgumentAST::
+lexicalCharacterInputArgumentAST_init_21_ (const GGS_lchar & in_mCharacter,
+                                           Compiler * /* inCompiler */) {
+  mProperty_mCharacter = in_mCharacter ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalCharacterInputArgumentAST::GGS_lexicalCharacterInputArgumentAST (const cPtr_lexicalCharacterInputArgumentAST * inSourcePtr) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_lexicalCharacterInputArgumentAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lchar GGS_lexicalCharacterInputArgumentAST::readProperty_mCharacter (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lchar () ;
+  }else{
+    cPtr_lexicalCharacterInputArgumentAST * p = (cPtr_lexicalCharacterInputArgumentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalCharacterInputArgumentAST) ;
+    return p->mProperty_mCharacter ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @lexicalCharacterInputArgumentAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalCharacterInputArgumentAST::cPtr_lexicalCharacterInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mCharacter () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalCharacterInputArgumentAST::cPtr_lexicalCharacterInputArgumentAST (const GGS_lchar & in_mCharacter,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mCharacter () {
+  mProperty_mCharacter = in_mCharacter ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_lexicalCharacterInputArgumentAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalCharacterInputArgumentAST ;
+}
+
+void cPtr_lexicalCharacterInputArgumentAST::description (String & ioString,
+                                                         const int32_t inIndentation) const {
+  ioString.appendCString ("[@lexicalCharacterInputArgumentAST:") ;
+  mProperty_mCharacter.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_lexicalCharacterInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_lexicalCharacterInputArgumentAST (mProperty_mCharacter, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_lexicalCharacterInputArgumentAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST::printNonNullClassInstanceProperties () ;
+    mProperty_mCharacter.printNonNullClassInstanceProperties ("mCharacter") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalCharacterInputArgumentAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalCharacterInputArgumentAST ("lexicalCharacterInputArgumentAST",
+                                                                                     & kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalCharacterInputArgumentAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalCharacterInputArgumentAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @lexicalUnsignedInputArgumentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_lexicalUnsignedInputArgumentAST::objectCompare (const GGS_lexicalUnsignedInputArgumentAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalUnsignedInputArgumentAST::GGS_lexicalUnsignedInputArgumentAST (void) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_lexicalUnsignedInputArgumentAST GGS_lexicalUnsignedInputArgumentAST::
+init_21_ (const GGS_lbigint & in_mUnsigned,
+          Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_lexicalUnsignedInputArgumentAST * object = nullptr ;
+  macroMyNew (object, cPtr_lexicalUnsignedInputArgumentAST (inCompiler COMMA_THERE)) ;
+  object->lexicalUnsignedInputArgumentAST_init_21_ (in_mUnsigned, inCompiler) ;
+  const GGS_lexicalUnsignedInputArgumentAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_lexicalUnsignedInputArgumentAST::
+lexicalUnsignedInputArgumentAST_init_21_ (const GGS_lbigint & in_mUnsigned,
+                                          Compiler * /* inCompiler */) {
+  mProperty_mUnsigned = in_mUnsigned ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalUnsignedInputArgumentAST::GGS_lexicalUnsignedInputArgumentAST (const cPtr_lexicalUnsignedInputArgumentAST * inSourcePtr) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_lexicalUnsignedInputArgumentAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lbigint GGS_lexicalUnsignedInputArgumentAST::readProperty_mUnsigned (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lbigint () ;
+  }else{
+    cPtr_lexicalUnsignedInputArgumentAST * p = (cPtr_lexicalUnsignedInputArgumentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalUnsignedInputArgumentAST) ;
+    return p->mProperty_mUnsigned ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @lexicalUnsignedInputArgumentAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalUnsignedInputArgumentAST::cPtr_lexicalUnsignedInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mUnsigned () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalUnsignedInputArgumentAST::cPtr_lexicalUnsignedInputArgumentAST (const GGS_lbigint & in_mUnsigned,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mUnsigned () {
+  mProperty_mUnsigned = in_mUnsigned ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_lexicalUnsignedInputArgumentAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalUnsignedInputArgumentAST ;
+}
+
+void cPtr_lexicalUnsignedInputArgumentAST::description (String & ioString,
+                                                        const int32_t inIndentation) const {
+  ioString.appendCString ("[@lexicalUnsignedInputArgumentAST:") ;
+  mProperty_mUnsigned.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_lexicalUnsignedInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_lexicalUnsignedInputArgumentAST (mProperty_mUnsigned, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_lexicalUnsignedInputArgumentAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST::printNonNullClassInstanceProperties () ;
+    mProperty_mUnsigned.printNonNullClassInstanceProperties ("mUnsigned") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalUnsignedInputArgumentAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalUnsignedInputArgumentAST ("lexicalUnsignedInputArgumentAST",
+                                                                                    & kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalUnsignedInputArgumentAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalUnsignedInputArgumentAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @lexicalCurrentCharacterInputArgumentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_lexicalCurrentCharacterInputArgumentAST::objectCompare (const GGS_lexicalCurrentCharacterInputArgumentAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalCurrentCharacterInputArgumentAST::GGS_lexicalCurrentCharacterInputArgumentAST (void) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_lexicalCurrentCharacterInputArgumentAST GGS_lexicalCurrentCharacterInputArgumentAST::
+init_21_ (const GGS_location & in_mLocation,
+          Compiler * inCompiler
+          COMMA_LOCATION_ARGS) {
+  cPtr_lexicalCurrentCharacterInputArgumentAST * object = nullptr ;
+  macroMyNew (object, cPtr_lexicalCurrentCharacterInputArgumentAST (inCompiler COMMA_THERE)) ;
+  object->lexicalCurrentCharacterInputArgumentAST_init_21_ (in_mLocation, inCompiler) ;
+  const GGS_lexicalCurrentCharacterInputArgumentAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_lexicalCurrentCharacterInputArgumentAST::
+lexicalCurrentCharacterInputArgumentAST_init_21_ (const GGS_location & in_mLocation,
+                                                  Compiler * /* inCompiler */) {
+  mProperty_mLocation = in_mLocation ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalCurrentCharacterInputArgumentAST::GGS_lexicalCurrentCharacterInputArgumentAST (const cPtr_lexicalCurrentCharacterInputArgumentAST * inSourcePtr) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_lexicalCurrentCharacterInputArgumentAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_lexicalCurrentCharacterInputArgumentAST::readProperty_mLocation (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_lexicalCurrentCharacterInputArgumentAST * p = (cPtr_lexicalCurrentCharacterInputArgumentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalCurrentCharacterInputArgumentAST) ;
+    return p->mProperty_mLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @lexicalCurrentCharacterInputArgumentAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalCurrentCharacterInputArgumentAST::cPtr_lexicalCurrentCharacterInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mLocation () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalCurrentCharacterInputArgumentAST::cPtr_lexicalCurrentCharacterInputArgumentAST (const GGS_location & in_mLocation,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mLocation () {
+  mProperty_mLocation = in_mLocation ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_lexicalCurrentCharacterInputArgumentAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalCurrentCharacterInputArgumentAST ;
+}
+
+void cPtr_lexicalCurrentCharacterInputArgumentAST::description (String & ioString,
+                                                                const int32_t inIndentation) const {
+  ioString.appendCString ("[@lexicalCurrentCharacterInputArgumentAST:") ;
+  mProperty_mLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_lexicalCurrentCharacterInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_lexicalCurrentCharacterInputArgumentAST (mProperty_mLocation, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_lexicalCurrentCharacterInputArgumentAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST::printNonNullClassInstanceProperties () ;
+    mProperty_mLocation.printNonNullClassInstanceProperties ("mLocation") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalCurrentCharacterInputArgumentAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalCurrentCharacterInputArgumentAST ("lexicalCurrentCharacterInputArgumentAST",
+                                                                                            & kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalCurrentCharacterInputArgumentAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalCurrentCharacterInputArgumentAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @lexicalFunctionInputArgumentAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_lexicalFunctionInputArgumentAST::objectCompare (const GGS_lexicalFunctionInputArgumentAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalFunctionInputArgumentAST::GGS_lexicalFunctionInputArgumentAST (void) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_lexicalFunctionInputArgumentAST GGS_lexicalFunctionInputArgumentAST::
+init_21__21_ (const GGS_lstring & in_mFunctionName,
+              const GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ & in_mFunctionActualArgumentList,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_lexicalFunctionInputArgumentAST * object = nullptr ;
+  macroMyNew (object, cPtr_lexicalFunctionInputArgumentAST (inCompiler COMMA_THERE)) ;
+  object->lexicalFunctionInputArgumentAST_init_21__21_ (in_mFunctionName, in_mFunctionActualArgumentList, inCompiler) ;
+  const GGS_lexicalFunctionInputArgumentAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_lexicalFunctionInputArgumentAST::
+lexicalFunctionInputArgumentAST_init_21__21_ (const GGS_lstring & in_mFunctionName,
+                                              const GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ & in_mFunctionActualArgumentList,
+                                              Compiler * /* inCompiler */) {
+  mProperty_mFunctionName = in_mFunctionName ;
+  mProperty_mFunctionActualArgumentList = in_mFunctionActualArgumentList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalFunctionInputArgumentAST::GGS_lexicalFunctionInputArgumentAST (const cPtr_lexicalFunctionInputArgumentAST * inSourcePtr) :
+GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_lexicalFunctionInputArgumentAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_lexicalFunctionInputArgumentAST::readProperty_mFunctionName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_lexicalFunctionInputArgumentAST * p = (cPtr_lexicalFunctionInputArgumentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalFunctionInputArgumentAST) ;
+    return p->mProperty_mFunctionName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ GGS_lexicalFunctionInputArgumentAST::readProperty_mFunctionActualArgumentList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ () ;
+  }else{
+    cPtr_lexicalFunctionInputArgumentAST * p = (cPtr_lexicalFunctionInputArgumentAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalFunctionInputArgumentAST) ;
+    return p->mProperty_mFunctionActualArgumentList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @lexicalFunctionInputArgumentAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalFunctionInputArgumentAST::cPtr_lexicalFunctionInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mFunctionName (),
+mProperty_mFunctionActualArgumentList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_lexicalFunctionInputArgumentAST::cPtr_lexicalFunctionInputArgumentAST (const GGS_lstring & in_mFunctionName,
+                                                                            const GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ & in_mFunctionActualArgumentList,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) :
+cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
+mProperty_mFunctionName (),
+mProperty_mFunctionActualArgumentList () {
+  mProperty_mFunctionName = in_mFunctionName ;
+  mProperty_mFunctionActualArgumentList = in_mFunctionActualArgumentList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_lexicalFunctionInputArgumentAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalFunctionInputArgumentAST ;
+}
+
+void cPtr_lexicalFunctionInputArgumentAST::description (String & ioString,
+                                                        const int32_t inIndentation) const {
+  ioString.appendCString ("[@lexicalFunctionInputArgumentAST:") ;
+  mProperty_mFunctionName.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mFunctionActualArgumentList.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_lexicalFunctionInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_lexicalFunctionInputArgumentAST (mProperty_mFunctionName, mProperty_mFunctionActualArgumentList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_lexicalFunctionInputArgumentAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST::printNonNullClassInstanceProperties () ;
+    mProperty_mFunctionName.printNonNullClassInstanceProperties ("mFunctionName") ;
+    mProperty_mFunctionActualArgumentList.printNonNullClassInstanceProperties ("mFunctionActualArgumentList") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalFunctionInputArgumentAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionInputArgumentAST ("lexicalFunctionInputArgumentAST",
+                                                                                    & kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalFunctionInputArgumentAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalFunctionInputArgumentAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension func '@lexicalRoutineOrFunctionFormalInputArgumentAST generateSwiftCocoaRoutineOrFunctionArgument'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_string callExtensionGetter_generateSwiftCocoaRoutineOrFunctionArgument (const cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST * inObject,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) {
+  GGS_string result ;
+  if (nullptr != inObject) {
+    result = inObject->getter_generateSwiftCocoaRoutineOrFunctionArgument (inCompiler COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension func '@lexicalSendDefaultActionAST generateSwiftCocoaDefaultSendCode'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_string callExtensionGetter_generateSwiftCocoaDefaultSendCode (const cPtr_lexicalSendDefaultActionAST * inObject,
+                                                                  const GGS_string in_inScannerClassName,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) {
+  GGS_string result ;
+  if (nullptr != inObject) {
+    result = inObject->getter_generateSwiftCocoaDefaultSendCode (in_inScannerClassName, inCompiler COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Lexique
+//--------------------------------------------------------------------------------------------------
+
+#include "utf32.h"
+#include "LexiqueIntrospection.h"
+
+//--------------------------------------------------------------------------------------------------
+
+cTokenFor_galgasScanner_34_::cTokenFor_galgasScanner_34_ (void) :
+mLexicalAttribute_bigintValue (),
+mLexicalAttribute_charValue (),
+mLexicalAttribute_floatValue (),
+mLexicalAttribute_tokenString (),
+mLexicalAttribute_uint_33__32_value () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+Lexique_galgasScanner_34_::Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
+                                                      const String & inSourceFileName,
+                                                      const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+                                                      const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+                                                      const TemplateDelimiter inTemplateReplacementArray [],
+                                                      const int32_t inTemplateReplacementArrayCount
+                                                      COMMA_LOCATION_ARGS) :
+Lexique (
+  inCallerCompiler, inSourceFileName,
+  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
+  inTemplateReplacementArray, inTemplateReplacementArrayCount
+  COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+Lexique_galgasScanner_34_::Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
+                                                      const String & inSourceString,
+                                                      const String & inStringForError,
+                                                      const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+                                                      const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+                                                      const TemplateDelimiter inTemplateReplacementArray [],
+                                                      const int32_t inTemplateReplacementArrayCount
+                                                      COMMA_LOCATION_ARGS) :
+Lexique (
+  inCallerCompiler, inSourceString, inStringForError,
+  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
+  inTemplateReplacementArray, inTemplateReplacementArrayCount
+  COMMA_THERE) {
+}
+
+//--------------------------------------------------------------------------------------------------
+//                        Lexical error message list
+//--------------------------------------------------------------------------------------------------
+
+static const char * gLexicalMessage_galgasScanner_34__attributeError = "in an attribute name, a letter or a digit should follow the '#' character" ;
+
+static const char * gLexicalMessage_galgasScanner_34__floatNumberConversionError = "invalid float number" ;
+
+static const char * gLexicalMessage_galgasScanner_34__hexDigitError = "0x should be followed by a hexadecimal digit" ;
+
+static const char * gLexicalMessage_galgasScanner_34__incorrectCharConstant = "incorrect literal character" ;
+
+static const char * gLexicalMessage_galgasScanner_34__incorrectStringEnd = "string does not end with '\"'" ;
+
+static const char * gLexicalMessage_galgasScanner_34__incorrectTypeNameError = "in a type name, a letter, a digit or the underscore character should follow the '@' character" ;
+
+static const char * gLexicalMessage_galgasScanner_34__incorrect_block_comment = "incorrect block comment" ;
+
+static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_end = "terminal does not end with '$'" ;
+
+static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_start = "incorrect terminal start" ;
+
+static const char * gLexicalMessage_galgasScanner_34__internalError = "internal error" ;
+
+static const char * gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 = "\\u should be followed by exactly four hexadecimal digits" ;
+
+static const char * gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 = "\\U should be followed by exactly eight hexadecimal digits" ;
+
+static const char * gLexicalMessage_galgasScanner_34__unassignedUnicodeValue = "this value does not correspond to an assigned Unicode point" ;
+
+static const char * gLexicalMessage_galgasScanner_34__undefinedAttribute = "undefined attribute" ;
+
+//--------------------------------------------------------------------------------------------------
+//                getMessageForTerminal
+//--------------------------------------------------------------------------------------------------
+
+String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTerminalIndex) const {
+  String result = "<unknown>" ;
+  if ((inTerminalIndex >= 0) && (inTerminalIndex < 173)) {
+    static const char * syntaxErrorMessageArray [173] = {kEndOfSourceLexicalErrorMessage,
+        "an identifier",
+        "a float number",
+        "a literal integer",
+        "a character constant",
+        "a terminal symbol ($...$)",
+        "a comment",
+        "a comment",
+        "a type name (@...)",
+        "the '\?selector:' delimitor",
+        "the '\?' delimitor",
+        "the '\?!selector:' delimitor",
+        "the '\?!' delimitor",
+        "the '!selector:' delimitor",
+        "the '!' delimitor",
+        "the '!\?selector:' delimitor",
+        "the '!\?' delimitor",
+        "the '<' delimitor",
+        "the '<=' delimitor",
+        "the '<<' delimitor",
+        "a non terminal symbol <...>",
+        "a character string constant \"...\"",
+        "the 'abstract' keyword",
+        "the 'after' keyword",
+        "the 'as' keyword",
+        "the 'before' keyword",
+        "the 'between' keyword",
+        "the 'block' keyword",
+        "the 'case' keyword",
+        "the 'class' keyword",
+        "the 'default' keyword",
+        "the 'do' keyword",
+        "the 'drop' keyword",
+        "the 'else' keyword",
+        "the 'elsif' keyword",
+        "the 'end' keyword",
+        "the 'enum' keyword",
+        "the 'error' keyword",
+        "the 'extension' keyword",
+        "the 'extern' keyword",
+        "the 'false' keyword",
+        "the 'fileprivate' keyword",
+        "the 'filewrapper' keyword",
+        "the 'final' keyword",
+        "the 'for' keyword",
+        "the 'fixit' keyword",
+        "the 'func' keyword",
+        "the 'grammar' keyword",
+        "the 'graph' keyword",
+        "the 'guard' keyword",
+        "the 'gui' keyword",
+        "the 'if' keyword",
+        "the 'in' keyword",
+        "the 'indexing' keyword",
+        "the 'init' keyword",
+        "the 'is' keyword",
+        "the 'label' keyword",
+        "the 'let' keyword",
+        "the 'lexique' keyword",
+        "the 'list' keyword",
+        "the 'loop' keyword",
+        "the 'map' keyword",
+        "the 'mutating' keyword",
+        "the 'nil' keyword",
+        "the 'not' keyword",
+        "the 'on' keyword",
+        "the 'optionset' keyword",
+        "the 'or' keyword",
+        "the 'override' keyword",
+        "the 'package' keyword",
+        "the 'public' keyword",
+        "the 'protected' keyword",
+        "the 'private' keyword",
+        "the 'proc' keyword",
+        "the 'project' keyword",
+        "the 'repeat' keyword",
+        "the 'rewind' keyword",
+        "the 'rule' keyword",
+        "the 'select' keyword",
+        "the 'self' keyword",
+        "the 'send' keyword",
+        "the 'sortedarray' keyword",
+        "the 'spoil' keyword",
+        "the 'super' keyword",
+        "the 'struct' keyword",
+        "the 'style' keyword",
+        "the 'switch' keyword",
+        "the 'syntax' keyword",
+        "the 'tag' keyword",
+        "the 'template' keyword",
+        "the 'then' keyword",
+        "the 'true' keyword",
+        "the 'var' keyword",
+        "the 'warning' keyword",
+        "the 'while' keyword",
+        "the 'with' keyword",
+        "the '#binaryFileExtension' keyword",
+        "the '#clonable' keyword",
+        "the '#comparable' keyword",
+        "the '#equatable' keyword",
+        "the '#errorMessage' keyword",
+        "the '#from' keyword",
+        "the '#generatedInSeparateFile' keyword",
+        "the '#initArgLabel' keyword",
+        "the '#insertAfter' keyword",
+        "the '#insertBefore' keyword",
+        "the '#insertOrReplaceSetter' keyword",
+        "the '#insertSetter' keyword",
+        "the '#nonAtomicSelection' keyword",
+        "the '#preserved' keyword",
+        "the '#replaceBy' keyword",
+        "the '#remove' keyword",
+        "the '#removeSetter' keyword",
+        "the '#replaceSetter' keyword",
+        "the '#searchMethod' keyword",
+        "the '#searchSubscript' keyword",
+        "the '#searchString' keyword",
+        "the '#template' keyword",
+        "the '#templateEndMark' keyword",
+        "the '#templateReplacement' keyword",
+        "the '#textFileExtension' keyword",
+        "the '#translatable' keyword",
+        "the '#unused' keyword",
+        "the '#usefull' keyword",
+        "the '*' delimitor",
+        "the ',' delimitor",
+        "the '+' delimitor",
+        "the '&+' delimitor",
+        "the '&-' delimitor",
+        "the '&*' delimitor",
+        "the '&/' delimitor",
+        "the '>' delimitor",
+        "the ';' delimitor",
+        "the ':' delimitor",
+        "the ':>' delimitor",
+        "the '-' delimitor",
+        "the '(' delimitor",
+        "the ')' delimitor",
+        "the '->' delimitor",
+        "the '==' delimitor",
+        "the '=' delimitor",
+        "the '&&' delimitor",
+        "the '%' delimitor",
+        "the '[' delimitor",
+        "the ']' delimitor",
+        "the '++=' delimitor",
+        "the '.' delimitor",
+        "the '@(' delimitor",
+        "the '...' delimitor",
+        "the '..<' delimitor",
+        "the '+=' delimitor",
+        "the '-=' delimitor",
+        "the '*=' delimitor",
+        "the '/=' delimitor",
+        "the '&=' delimitor",
+        "the '|=' delimitor",
+        "the '^=' delimitor",
+        "the '/' delimitor",
+        "the '!=' delimitor",
+        "the '>=' delimitor",
+        "the '&' delimitor",
+        "the '{' delimitor",
+        "the '}' delimitor",
+        "the '||' delimitor",
+        "the '|' delimitor",
+        "the '^' delimitor",
+        "the '>>' delimitor",
+        "the '~' delimitor",
+        "the '===' delimitor",
+        "the '!==' delimitor",
+        "the '\?^' delimitor",
+        "the '!^' delimitor",
+        "the '-^' delimitor"
+    } ;
+    result = syntaxErrorMessageArray [inTerminalIndex] ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                      U N I C O D E    S T R I N G S
+//--------------------------------------------------------------------------------------------------
+
+//--- Unicode string for '$!=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3D_ = {
+  utf32 ('!'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$!==$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3D__3D_ = {
+  utf32 ('!'),
+  utf32 ('='),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$!?$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3F_ = {
+  utf32 ('!'),
+  utf32 ('\?'),
+} ;
+
+//--- Unicode string for '$!^$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__5E_ = {
+  utf32 ('!'),
+  utf32 ('^'),
+} ;
+
+//--- Unicode string for '$%$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___25_ = {
+  utf32 ('%'),
+} ;
+
+//--- Unicode string for '$&$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26_ = {
+  utf32 ('&'),
+} ;
+
+//--- Unicode string for '$&&$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__26_ = {
+  utf32 ('&'),
+  utf32 ('&'),
+} ;
+
+//--- Unicode string for '$&*$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2A_ = {
+  utf32 ('&'),
+  utf32 ('*'),
+} ;
+
+//--- Unicode string for '$&+$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2B_ = {
+  utf32 ('&'),
+  utf32 ('+'),
+} ;
+
+//--- Unicode string for '$&-$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2D_ = {
+  utf32 ('&'),
+  utf32 ('-'),
+} ;
+
+//--- Unicode string for '$&/$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__2F_ = {
+  utf32 ('&'),
+  utf32 ('/'),
+} ;
+
+//--- Unicode string for '$&=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___26__3D_ = {
+  utf32 ('&'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$($'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___28_ = {
+  utf32 ('('),
+} ;
+
+//--- Unicode string for '$)$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___29_ = {
+  utf32 (')'),
+} ;
+
+//--- Unicode string for '$*$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A_ = {
+  utf32 ('*'),
+} ;
+
+//--- Unicode string for '$*/$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A__2F_ = {
+  utf32 ('*'),
+  utf32 ('/'),
+} ;
+
+//--- Unicode string for '$*=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2A__3D_ = {
+  utf32 ('*'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$+$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2B_ = {
+  utf32 ('+'),
+} ;
+
+//--- Unicode string for '$++=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2B__2B__3D_ = {
+  utf32 ('+'),
+  utf32 ('+'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$+=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2B__3D_ = {
+  utf32 ('+'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$,$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2C_ = {
+  utf32 (','),
+} ;
+
+//--- Unicode string for '$-$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D_ = {
+  utf32 ('-'),
+} ;
+
+//--- Unicode string for '$-=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D__3D_ = {
+  utf32 ('-'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$->$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D__3E_ = {
+  utf32 ('-'),
+  utf32 ('>'),
+} ;
+
+//--- Unicode string for '$-^$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2D__5E_ = {
+  utf32 ('-'),
+  utf32 ('^'),
+} ;
+
+//--- Unicode string for '$.$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E_ = {
+  utf32 ('.'),
+} ;
+
+//--- Unicode string for '$...$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E__2E__2E_ = {
+  utf32 ('.'),
+  utf32 ('.'),
+  utf32 ('.'),
+} ;
+
+//--- Unicode string for '$..<$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2E__2E__3C_ = {
+  utf32 ('.'),
+  utf32 ('.'),
+  utf32 ('<'),
+} ;
+
+//--- Unicode string for '$/$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F_ = {
+  utf32 ('/'),
+} ;
+
+//--- Unicode string for '$/*$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__2A_ = {
+  utf32 ('/'),
+  utf32 ('*'),
+} ;
+
+//--- Unicode string for '$//$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__2F_ = {
+  utf32 ('/'),
+  utf32 ('/'),
+} ;
+
+//--- Unicode string for '$/=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___2F__3D_ = {
+  utf32 ('/'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$0x$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___30_x = {
+  utf32 ('0'),
+  utf32 ('x'),
+} ;
+
+//--- Unicode string for '$:$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3A_ = {
+  utf32 (':'),
+} ;
+
+//--- Unicode string for '$:>$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3A__3E_ = {
+  utf32 (':'),
+  utf32 ('>'),
+} ;
+
+//--- Unicode string for '$;$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3B_ = {
+  utf32 (';'),
+} ;
+
+//--- Unicode string for '$=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3D_ = {
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$==$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3D__3D_ = {
+  utf32 ('='),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$===$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3D__3D__3D_ = {
+  utf32 ('='),
+  utf32 ('='),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$>$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3E_ = {
+  utf32 ('>'),
+} ;
+
+//--- Unicode string for '$>=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3E__3D_ = {
+  utf32 ('>'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$>>$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3E__3E_ = {
+  utf32 ('>'),
+  utf32 ('>'),
+} ;
+
+//--- Unicode string for '$?!$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3F__21_ = {
+  utf32 ('\?'),
+  utf32 ('!'),
+} ;
+
+//--- Unicode string for '$?^$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___3F__5E_ = {
+  utf32 ('\?'),
+  utf32 ('^'),
+} ;
+
+//--- Unicode string for '$@($'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___40__28_ = {
+  utf32 ('@'),
+  utf32 ('('),
+} ;
+
+//--- Unicode string for '$[$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5B_ = {
+  utf32 ('['),
+} ;
+
+//--- Unicode string for '$\\$$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5C__24_ = {
+  utf32 ('\\'),
+  utf32 ('$'),
+} ;
+
+//--- Unicode string for '$\\\\$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5C__5C_ = {
+  utf32 ('\\'),
+  utf32 ('\\'),
+} ;
+
+//--- Unicode string for '$]$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5D_ = {
+  utf32 (']'),
+} ;
+
+//--- Unicode string for '$^$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5E_ = {
+  utf32 ('^'),
+} ;
+
+//--- Unicode string for '$^=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___5E__3D_ = {
+  utf32 ('^'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$abstract$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__abstract = {
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('s'),
+  utf32 ('t'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('c'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$after$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__after = {
+  utf32 ('a'),
+  utf32 ('f'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$as$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__as = {
+  utf32 ('a'),
+  utf32 ('s'),
+} ;
+
+//--- Unicode string for '$before$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__before = {
+  utf32 ('b'),
+  utf32 ('e'),
+  utf32 ('f'),
+  utf32 ('o'),
+  utf32 ('r'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$between$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__between = {
+  utf32 ('b'),
+  utf32 ('e'),
+  utf32 ('t'),
+  utf32 ('w'),
+  utf32 ('e'),
+  utf32 ('e'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$binaryFileExtension$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__binaryFileExtension = {
+  utf32 ('b'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('y'),
+  utf32 ('F'),
+  utf32 ('i'),
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('E'),
+  utf32 ('x'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('i'),
+  utf32 ('o'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$block$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__block = {
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('o'),
+  utf32 ('c'),
+  utf32 ('k'),
+} ;
+
+//--- Unicode string for '$case$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__case = {
+  utf32 ('c'),
+  utf32 ('a'),
+  utf32 ('s'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$class$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__class = {
+  utf32 ('c'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('s'),
+  utf32 ('s'),
+} ;
+
+//--- Unicode string for '$clonable$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__clonable = {
+  utf32 ('c'),
+  utf32 ('l'),
+  utf32 ('o'),
+  utf32 ('n'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$comparable$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__comparable = {
+  utf32 ('c'),
+  utf32 ('o'),
+  utf32 ('m'),
+  utf32 ('p'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$default$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__default = {
+  utf32 ('d'),
+  utf32 ('e'),
+  utf32 ('f'),
+  utf32 ('a'),
+  utf32 ('u'),
+  utf32 ('l'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$do$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__do = {
+  utf32 ('d'),
+  utf32 ('o'),
+} ;
+
+//--- Unicode string for '$drop$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__drop = {
+  utf32 ('d'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('p'),
+} ;
+
+//--- Unicode string for '$else$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__else = {
+  utf32 ('e'),
+  utf32 ('l'),
+  utf32 ('s'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$elsif$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__elsif = {
+  utf32 ('e'),
+  utf32 ('l'),
+  utf32 ('s'),
+  utf32 ('i'),
+  utf32 ('f'),
+} ;
+
+//--- Unicode string for '$end$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__end = {
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$enum$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__enum = {
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('u'),
+  utf32 ('m'),
+} ;
+
+//--- Unicode string for '$equatable$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__equatable = {
+  utf32 ('e'),
+  utf32 ('q'),
+  utf32 ('u'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$error$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__error = {
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$errorMessage$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__errorMessage = {
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('r'),
+  utf32 ('M'),
+  utf32 ('e'),
+  utf32 ('s'),
+  utf32 ('s'),
+  utf32 ('a'),
+  utf32 ('g'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$extension$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__extension = {
+  utf32 ('e'),
+  utf32 ('x'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('i'),
+  utf32 ('o'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$extern$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__extern = {
+  utf32 ('e'),
+  utf32 ('x'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$false$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__false = {
+  utf32 ('f'),
+  utf32 ('a'),
+  utf32 ('l'),
+  utf32 ('s'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$fileprivate$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__fileprivate = {
+  utf32 ('f'),
+  utf32 ('i'),
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('r'),
+  utf32 ('i'),
+  utf32 ('v'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$filewrapper$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__filewrapper = {
+  utf32 ('f'),
+  utf32 ('i'),
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('w'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('p'),
+  utf32 ('p'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$final$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__final = {
+  utf32 ('f'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('a'),
+  utf32 ('l'),
+} ;
+
+//--- Unicode string for '$fixit$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__fixit = {
+  utf32 ('f'),
+  utf32 ('i'),
+  utf32 ('x'),
+  utf32 ('i'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$for$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__for = {
+  utf32 ('f'),
+  utf32 ('o'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$from$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__from = {
+  utf32 ('f'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('m'),
+} ;
+
+//--- Unicode string for '$func$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__func = {
+  utf32 ('f'),
+  utf32 ('u'),
+  utf32 ('n'),
+  utf32 ('c'),
+} ;
+
+//--- Unicode string for '$generatedInSeparateFile$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__generatedInSeparateFile = {
+  utf32 ('g'),
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('d'),
+  utf32 ('I'),
+  utf32 ('n'),
+  utf32 ('S'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('F'),
+  utf32 ('i'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$grammar$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__grammar = {
+  utf32 ('g'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('m'),
+  utf32 ('m'),
+  utf32 ('a'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$graph$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__graph = {
+  utf32 ('g'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('p'),
+  utf32 ('h'),
+} ;
+
+//--- Unicode string for '$guard$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__guard = {
+  utf32 ('g'),
+  utf32 ('u'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$gui$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__gui = {
+  utf32 ('g'),
+  utf32 ('u'),
+  utf32 ('i'),
+} ;
+
+//--- Unicode string for '$if$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__if = {
+  utf32 ('i'),
+  utf32 ('f'),
+} ;
+
+//--- Unicode string for '$in$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__in = {
+  utf32 ('i'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$indexing$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__indexing = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('d'),
+  utf32 ('e'),
+  utf32 ('x'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('g'),
+} ;
+
+//--- Unicode string for '$init$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__init = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('i'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$initArgLabel$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__initArgLabel = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('i'),
+  utf32 ('t'),
+  utf32 ('A'),
+  utf32 ('r'),
+  utf32 ('g'),
+  utf32 ('L'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('e'),
+  utf32 ('l'),
+} ;
+
+//--- Unicode string for '$insertAfter$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertAfter = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('t'),
+  utf32 ('A'),
+  utf32 ('f'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$insertBefore$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertBefore = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('t'),
+  utf32 ('B'),
+  utf32 ('e'),
+  utf32 ('f'),
+  utf32 ('o'),
+  utf32 ('r'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$insertOrReplaceSetter$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertOrReplaceSetter = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('t'),
+  utf32 ('O'),
+  utf32 ('r'),
+  utf32 ('R'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('c'),
+  utf32 ('e'),
+  utf32 ('S'),
+  utf32 ('e'),
+  utf32 ('t'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$insertSetter$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__insertSetter = {
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('t'),
+  utf32 ('S'),
+  utf32 ('e'),
+  utf32 ('t'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$is$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__is = {
+  utf32 ('i'),
+  utf32 ('s'),
+} ;
+
+//--- Unicode string for '$label$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__label = {
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('e'),
+  utf32 ('l'),
+} ;
+
+//--- Unicode string for '$let$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__let = {
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$lexique$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__lexique = {
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('x'),
+  utf32 ('i'),
+  utf32 ('q'),
+  utf32 ('u'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$list$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__list = {
+  utf32 ('l'),
+  utf32 ('i'),
+  utf32 ('s'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$loop$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__loop = {
+  utf32 ('l'),
+  utf32 ('o'),
+  utf32 ('o'),
+  utf32 ('p'),
+} ;
+
+//--- Unicode string for '$map$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__map = {
+  utf32 ('m'),
+  utf32 ('a'),
+  utf32 ('p'),
+} ;
+
+//--- Unicode string for '$mutating$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__mutating = {
+  utf32 ('m'),
+  utf32 ('u'),
+  utf32 ('t'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('g'),
+} ;
+
+//--- Unicode string for '$nil$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__nil = {
+  utf32 ('n'),
+  utf32 ('i'),
+  utf32 ('l'),
+} ;
+
+//--- Unicode string for '$nonAtomicSelection$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__nonAtomicSelection = {
+  utf32 ('n'),
+  utf32 ('o'),
+  utf32 ('n'),
+  utf32 ('A'),
+  utf32 ('t'),
+  utf32 ('o'),
+  utf32 ('m'),
+  utf32 ('i'),
+  utf32 ('c'),
+  utf32 ('S'),
+  utf32 ('e'),
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('c'),
+  utf32 ('t'),
+  utf32 ('i'),
+  utf32 ('o'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$not$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__not = {
+  utf32 ('n'),
+  utf32 ('o'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$on$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__on = {
+  utf32 ('o'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$optionset$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__optionset = {
+  utf32 ('o'),
+  utf32 ('p'),
+  utf32 ('t'),
+  utf32 ('i'),
+  utf32 ('o'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$or$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__or = {
+  utf32 ('o'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$override$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__override = {
+  utf32 ('o'),
+  utf32 ('v'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('r'),
+  utf32 ('i'),
+  utf32 ('d'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$package$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__package = {
+  utf32 ('p'),
+  utf32 ('a'),
+  utf32 ('c'),
+  utf32 ('k'),
+  utf32 ('a'),
+  utf32 ('g'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$preserved$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__preserved = {
+  utf32 ('p'),
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('v'),
+  utf32 ('e'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$private$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__private = {
+  utf32 ('p'),
+  utf32 ('r'),
+  utf32 ('i'),
+  utf32 ('v'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$proc$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__proc = {
+  utf32 ('p'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('c'),
+} ;
+
+//--- Unicode string for '$project$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__project = {
+  utf32 ('p'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('j'),
+  utf32 ('e'),
+  utf32 ('c'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$protected$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__protected = {
+  utf32 ('p'),
+  utf32 ('r'),
+  utf32 ('o'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('c'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$public$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__public = {
+  utf32 ('p'),
+  utf32 ('u'),
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('i'),
+  utf32 ('c'),
+} ;
+
+//--- Unicode string for '$remove$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__remove = {
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('m'),
+  utf32 ('o'),
+  utf32 ('v'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$removeSetter$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__removeSetter = {
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('m'),
+  utf32 ('o'),
+  utf32 ('v'),
+  utf32 ('e'),
+  utf32 ('S'),
+  utf32 ('e'),
+  utf32 ('t'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$repeat$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__repeat = {
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('e'),
+  utf32 ('a'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$replaceBy$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__replaceBy = {
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('c'),
+  utf32 ('e'),
+  utf32 ('B'),
+  utf32 ('y'),
+} ;
+
+//--- Unicode string for '$replaceSetter$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__replaceSetter = {
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('c'),
+  utf32 ('e'),
+  utf32 ('S'),
+  utf32 ('e'),
+  utf32 ('t'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$rewind$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__rewind = {
+  utf32 ('r'),
+  utf32 ('e'),
+  utf32 ('w'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$rule$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__rule = {
+  utf32 ('r'),
+  utf32 ('u'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$searchMethod$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__searchMethod = {
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('c'),
+  utf32 ('h'),
+  utf32 ('M'),
+  utf32 ('e'),
+  utf32 ('t'),
+  utf32 ('h'),
+  utf32 ('o'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$searchString$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__searchString = {
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('c'),
+  utf32 ('h'),
+  utf32 ('S'),
+  utf32 ('t'),
+  utf32 ('r'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('g'),
+} ;
+
+//--- Unicode string for '$searchSubscript$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__searchSubscript = {
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('c'),
+  utf32 ('h'),
+  utf32 ('S'),
+  utf32 ('u'),
+  utf32 ('b'),
+  utf32 ('s'),
+  utf32 ('c'),
+  utf32 ('r'),
+  utf32 ('i'),
+  utf32 ('p'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$select$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__select = {
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('c'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$self$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__self = {
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('l'),
+  utf32 ('f'),
+} ;
+
+//--- Unicode string for '$send$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__send = {
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$sortedarray$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__sortedarray = {
+  utf32 ('s'),
+  utf32 ('o'),
+  utf32 ('r'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('d'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('y'),
+} ;
+
+//--- Unicode string for '$spoil$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__spoil = {
+  utf32 ('s'),
+  utf32 ('p'),
+  utf32 ('o'),
+  utf32 ('i'),
+  utf32 ('l'),
+} ;
+
+//--- Unicode string for '$struct$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__struct = {
+  utf32 ('s'),
+  utf32 ('t'),
+  utf32 ('r'),
+  utf32 ('u'),
+  utf32 ('c'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$style$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__style = {
+  utf32 ('s'),
+  utf32 ('t'),
+  utf32 ('y'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$super$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__super = {
+  utf32 ('s'),
+  utf32 ('u'),
+  utf32 ('p'),
+  utf32 ('e'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$switch$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__switch = {
+  utf32 ('s'),
+  utf32 ('w'),
+  utf32 ('i'),
+  utf32 ('t'),
+  utf32 ('c'),
+  utf32 ('h'),
+} ;
+
+//--- Unicode string for '$syntax$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__syntax = {
+  utf32 ('s'),
+  utf32 ('y'),
+  utf32 ('n'),
+  utf32 ('t'),
+  utf32 ('a'),
+  utf32 ('x'),
+} ;
+
+//--- Unicode string for '$tag$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__tag = {
+  utf32 ('t'),
+  utf32 ('a'),
+  utf32 ('g'),
+} ;
+
+//--- Unicode string for '$template$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__template = {
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('m'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$templateEndMark$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__templateEndMark = {
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('m'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('E'),
+  utf32 ('n'),
+  utf32 ('d'),
+  utf32 ('M'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('k'),
+} ;
+
+//--- Unicode string for '$templateReplacement$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__templateReplacement = {
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('m'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('R'),
+  utf32 ('e'),
+  utf32 ('p'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('c'),
+  utf32 ('e'),
+  utf32 ('m'),
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('t'),
+} ;
+
+//--- Unicode string for '$textFileExtension$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__textFileExtension = {
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('x'),
+  utf32 ('t'),
+  utf32 ('F'),
+  utf32 ('i'),
+  utf32 ('l'),
+  utf32 ('e'),
+  utf32 ('E'),
+  utf32 ('x'),
+  utf32 ('t'),
+  utf32 ('e'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('i'),
+  utf32 ('o'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$then$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__then = {
+  utf32 ('t'),
+  utf32 ('h'),
+  utf32 ('e'),
+  utf32 ('n'),
+} ;
+
+//--- Unicode string for '$translatable$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__translatable = {
+  utf32 ('t'),
+  utf32 ('r'),
+  utf32 ('a'),
+  utf32 ('n'),
+  utf32 ('s'),
+  utf32 ('l'),
+  utf32 ('a'),
+  utf32 ('t'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$true$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__true = {
+  utf32 ('t'),
+  utf32 ('r'),
+  utf32 ('u'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$unused$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__unused = {
+  utf32 ('u'),
+  utf32 ('n'),
+  utf32 ('u'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('d'),
+} ;
+
+//--- Unicode string for '$usefull$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__usefull = {
+  utf32 ('u'),
+  utf32 ('s'),
+  utf32 ('e'),
+  utf32 ('f'),
+  utf32 ('u'),
+  utf32 ('l'),
+  utf32 ('l'),
+} ;
+
+//--- Unicode string for '$var$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__var = {
+  utf32 ('v'),
+  utf32 ('a'),
+  utf32 ('r'),
+} ;
+
+//--- Unicode string for '$warning$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__warning = {
+  utf32 ('w'),
+  utf32 ('a'),
+  utf32 ('r'),
+  utf32 ('n'),
+  utf32 ('i'),
+  utf32 ('n'),
+  utf32 ('g'),
+} ;
+
+//--- Unicode string for '$while$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__while = {
+  utf32 ('w'),
+  utf32 ('h'),
+  utf32 ('i'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
+//--- Unicode string for '$with$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__with = {
+  utf32 ('w'),
+  utf32 ('i'),
+  utf32 ('t'),
+  utf32 ('h'),
+} ;
+
+//--- Unicode string for '${$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7B_ = {
+  utf32 ('{'),
+} ;
+
+//--- Unicode string for '$|$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7C_ = {
+  utf32 ('|'),
+} ;
+
+//--- Unicode string for '$|=$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7C__3D_ = {
+  utf32 ('|'),
+  utf32 ('='),
+} ;
+
+//--- Unicode string for '$||$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7C__7C_ = {
+  utf32 ('|'),
+  utf32 ('|'),
+} ;
+
+//--- Unicode string for '$}$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7D_ = {
+  utf32 ('}'),
+} ;
+
+//--- Unicode string for '$~$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7E_ = {
+  utf32 ('~'),
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//             Key words table 'attributeKeyWordList'
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 28 ;
+
+static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attributeKeyWordList [ktable_size_galgasScanner_34__attributeKeyWordList] = {
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__from, Lexique_galgasScanner_34_::kToken__23_from),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__remove, Lexique_galgasScanner_34_::kToken__23_remove),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__unused, Lexique_galgasScanner_34_::kToken__23_unused),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__usefull, Lexique_galgasScanner_34_::kToken__23_usefull),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__clonable, Lexique_galgasScanner_34_::kToken__23_clonable),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__template, Lexique_galgasScanner_34_::kToken__23_template),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__equatable, Lexique_galgasScanner_34_::kToken__23_equatable),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__preserved, Lexique_galgasScanner_34_::kToken__23_preserved),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceBy, Lexique_galgasScanner_34_::kToken__23_replaceBy),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__comparable, Lexique_galgasScanner_34_::kToken__23_comparable),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertAfter, Lexique_galgasScanner_34_::kToken__23_insertAfter),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__errorMessage, Lexique_galgasScanner_34_::kToken__23_errorMessage),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__initArgLabel, Lexique_galgasScanner_34_::kToken__23_initArgLabel),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertBefore, Lexique_galgasScanner_34_::kToken__23_insertBefore),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertSetter, Lexique_galgasScanner_34_::kToken__23_insertSetter),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__removeSetter, Lexique_galgasScanner_34_::kToken__23_removeSetter),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchMethod, Lexique_galgasScanner_34_::kToken__23_searchMethod),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchString, Lexique_galgasScanner_34_::kToken__23_searchString),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__translatable, Lexique_galgasScanner_34_::kToken__23_translatable),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceSetter, Lexique_galgasScanner_34_::kToken__23_replaceSetter),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchSubscript, Lexique_galgasScanner_34_::kToken__23_searchSubscript),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__templateEndMark, Lexique_galgasScanner_34_::kToken__23_templateEndMark),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__textFileExtension, Lexique_galgasScanner_34_::kToken__23_textFileExtension),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__nonAtomicSelection, Lexique_galgasScanner_34_::kToken__23_nonAtomicSelection),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__binaryFileExtension, Lexique_galgasScanner_34_::kToken__23_binaryFileExtension),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__templateReplacement, Lexique_galgasScanner_34_::kToken__23_templateReplacement),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertOrReplaceSetter, Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__generatedInSeparateFile, Lexique_galgasScanner_34_::kToken__23_generatedInSeparateFile)
+} ;
+
+int32_t Lexique_galgasScanner_34_::search_into_attributeKeyWordList (const String & inSearchedString) {
+  return searchInList (inSearchedString, ktable_for_galgasScanner_34__attributeKeyWordList, ktable_size_galgasScanner_34__attributeKeyWordList) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//             Key words table 'galgasDelimitorsList'
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t ktable_size_galgasScanner_34__galgasDelimitorsList = 49 ;
+
+static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__galgasDelimitorsList [ktable_size_galgasScanner_34__galgasDelimitorsList] = {
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___25_, Lexique_galgasScanner_34_::kToken__25_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26_, Lexique_galgasScanner_34_::kToken__26_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___28_, Lexique_galgasScanner_34_::kToken__28_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___29_, Lexique_galgasScanner_34_::kToken__29_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2A_, Lexique_galgasScanner_34_::kToken__2A_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2B_, Lexique_galgasScanner_34_::kToken__2B_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2C_, Lexique_galgasScanner_34_::kToken__2C_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D_, Lexique_galgasScanner_34_::kToken__2D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2E_, Lexique_galgasScanner_34_::kToken__2E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2F_, Lexique_galgasScanner_34_::kToken__2F_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3A_, Lexique_galgasScanner_34_::kToken__3A_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3B_, Lexique_galgasScanner_34_::kToken__3B_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3D_, Lexique_galgasScanner_34_::kToken__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3E_, Lexique_galgasScanner_34_::kToken__3E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5B_, Lexique_galgasScanner_34_::kToken__5B_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5D_, Lexique_galgasScanner_34_::kToken__5D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5E_, Lexique_galgasScanner_34_::kToken__5E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7B_, Lexique_galgasScanner_34_::kToken__7B_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7C_, Lexique_galgasScanner_34_::kToken__7C_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7D_, Lexique_galgasScanner_34_::kToken__7D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7E_, Lexique_galgasScanner_34_::kToken__7E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___21__3D_, Lexique_galgasScanner_34_::kToken__21__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___21__5E_, Lexique_galgasScanner_34_::kToken__21__5E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__26_, Lexique_galgasScanner_34_::kToken__26__26_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2A_, Lexique_galgasScanner_34_::kToken__26__2A_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2B_, Lexique_galgasScanner_34_::kToken__26__2B_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2D_, Lexique_galgasScanner_34_::kToken__26__2D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__2F_, Lexique_galgasScanner_34_::kToken__26__2F_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___26__3D_, Lexique_galgasScanner_34_::kToken__26__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2A__3D_, Lexique_galgasScanner_34_::kToken__2A__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2B__3D_, Lexique_galgasScanner_34_::kToken__2B__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D__3D_, Lexique_galgasScanner_34_::kToken__2D__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D__3E_, Lexique_galgasScanner_34_::kToken__2D__3E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2D__5E_, Lexique_galgasScanner_34_::kToken__2D__5E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2F__3D_, Lexique_galgasScanner_34_::kToken__2F__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3A__3E_, Lexique_galgasScanner_34_::kToken__3A__3E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3D__3D_, Lexique_galgasScanner_34_::kToken__3D__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3E__3D_, Lexique_galgasScanner_34_::kToken__3E__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3E__3E_, Lexique_galgasScanner_34_::kToken__3E__3E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3F__5E_, Lexique_galgasScanner_34_::kToken__3F__5E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___40__28_, Lexique_galgasScanner_34_::kToken__40__28_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___5E__3D_, Lexique_galgasScanner_34_::kToken__5E__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7C__3D_, Lexique_galgasScanner_34_::kToken__7C__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___7C__7C_, Lexique_galgasScanner_34_::kToken__7C__7C_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___21__3D__3D_, Lexique_galgasScanner_34_::kToken__21__3D__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2B__2B__3D_, Lexique_galgasScanner_34_::kToken__2B__2B__3D_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2E__2E__2E_, Lexique_galgasScanner_34_::kToken__2E__2E__2E_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___2E__2E__3C_, Lexique_galgasScanner_34_::kToken__2E__2E__3C_),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34___3D__3D__3D_, Lexique_galgasScanner_34_::kToken__3D__3D__3D_)
+} ;
+
+int32_t Lexique_galgasScanner_34_::search_into_galgasDelimitorsList (const String & inSearchedString) {
+  return searchInList (inSearchedString, ktable_for_galgasScanner_34__galgasDelimitorsList, ktable_size_galgasScanner_34__galgasDelimitorsList) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//             Key words table 'galgasKeyWordList'
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t ktable_size_galgasScanner_34__galgasKeyWordList = 74 ;
+
+static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__galgasKeyWordList [ktable_size_galgasScanner_34__galgasKeyWordList] = {
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__as, Lexique_galgasScanner_34_::kToken_as),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__do, Lexique_galgasScanner_34_::kToken_do),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__if, Lexique_galgasScanner_34_::kToken_if),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__in, Lexique_galgasScanner_34_::kToken_in),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__is, Lexique_galgasScanner_34_::kToken_is),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__on, Lexique_galgasScanner_34_::kToken_on),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__or, Lexique_galgasScanner_34_::kToken_or),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__end, Lexique_galgasScanner_34_::kToken_end),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__for, Lexique_galgasScanner_34_::kToken_for),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__gui, Lexique_galgasScanner_34_::kToken_gui),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__let, Lexique_galgasScanner_34_::kToken_let),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__map, Lexique_galgasScanner_34_::kToken_map),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__nil, Lexique_galgasScanner_34_::kToken_nil),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__not, Lexique_galgasScanner_34_::kToken_not),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__tag, Lexique_galgasScanner_34_::kToken_tag),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__var, Lexique_galgasScanner_34_::kToken_var),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__case, Lexique_galgasScanner_34_::kToken_case),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__drop, Lexique_galgasScanner_34_::kToken_drop),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__else, Lexique_galgasScanner_34_::kToken_else),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__enum, Lexique_galgasScanner_34_::kToken_enum),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__func, Lexique_galgasScanner_34_::kToken_func),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__init, Lexique_galgasScanner_34_::kToken_init),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__list, Lexique_galgasScanner_34_::kToken_list),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__loop, Lexique_galgasScanner_34_::kToken_loop),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__proc, Lexique_galgasScanner_34_::kToken_proc),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__rule, Lexique_galgasScanner_34_::kToken_rule),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__self, Lexique_galgasScanner_34_::kToken_self),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__send, Lexique_galgasScanner_34_::kToken_send),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__then, Lexique_galgasScanner_34_::kToken_then),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__true, Lexique_galgasScanner_34_::kToken_true),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__with, Lexique_galgasScanner_34_::kToken_with),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__after, Lexique_galgasScanner_34_::kToken_after),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__block, Lexique_galgasScanner_34_::kToken_block),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__class, Lexique_galgasScanner_34_::kToken_class),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__elsif, Lexique_galgasScanner_34_::kToken_elsif),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__error, Lexique_galgasScanner_34_::kToken_error),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__false, Lexique_galgasScanner_34_::kToken_false),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__final, Lexique_galgasScanner_34_::kToken_final),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__fixit, Lexique_galgasScanner_34_::kToken_fixit),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__graph, Lexique_galgasScanner_34_::kToken_graph),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__guard, Lexique_galgasScanner_34_::kToken_guard),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__label, Lexique_galgasScanner_34_::kToken_label),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__spoil, Lexique_galgasScanner_34_::kToken_spoil),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__style, Lexique_galgasScanner_34_::kToken_style),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__super, Lexique_galgasScanner_34_::kToken_super),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__while, Lexique_galgasScanner_34_::kToken_while),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__before, Lexique_galgasScanner_34_::kToken_before),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__extern, Lexique_galgasScanner_34_::kToken_extern),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__public, Lexique_galgasScanner_34_::kToken_public),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__repeat, Lexique_galgasScanner_34_::kToken_repeat),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__rewind, Lexique_galgasScanner_34_::kToken_rewind),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__select, Lexique_galgasScanner_34_::kToken_select),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__struct, Lexique_galgasScanner_34_::kToken_struct),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__switch, Lexique_galgasScanner_34_::kToken_switch),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__syntax, Lexique_galgasScanner_34_::kToken_syntax),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__between, Lexique_galgasScanner_34_::kToken_between),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__default, Lexique_galgasScanner_34_::kToken_default),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__grammar, Lexique_galgasScanner_34_::kToken_grammar),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__lexique, Lexique_galgasScanner_34_::kToken_lexique),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__package, Lexique_galgasScanner_34_::kToken_package),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__private, Lexique_galgasScanner_34_::kToken_private),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__project, Lexique_galgasScanner_34_::kToken_project),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__warning, Lexique_galgasScanner_34_::kToken_warning),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__abstract, Lexique_galgasScanner_34_::kToken_abstract),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__indexing, Lexique_galgasScanner_34_::kToken_indexing),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__mutating, Lexique_galgasScanner_34_::kToken_mutating),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__override, Lexique_galgasScanner_34_::kToken_override),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__template, Lexique_galgasScanner_34_::kToken_template),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__extension, Lexique_galgasScanner_34_::kToken_extension),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__optionset, Lexique_galgasScanner_34_::kToken_optionset),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__protected, Lexique_galgasScanner_34_::kToken_protected),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__fileprivate, Lexique_galgasScanner_34_::kToken_fileprivate),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__filewrapper, Lexique_galgasScanner_34_::kToken_filewrapper),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__sortedarray, Lexique_galgasScanner_34_::kToken_sortedarray)
+} ;
+
+int32_t Lexique_galgasScanner_34_::search_into_galgasKeyWordList (const String & inSearchedString) {
+  return searchInList (inSearchedString, ktable_for_galgasScanner_34__galgasKeyWordList, ktable_size_galgasScanner_34__galgasKeyWordList) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//                          getCurrentTokenString
+//--------------------------------------------------------------------------------------------------
+
+String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenPtr) const {
+  const cTokenFor_galgasScanner_34_ * ptr = (const cTokenFor_galgasScanner_34_ *) inTokenPtr ;
+  String s ;
+  if (ptr == nullptr) {
+    s.appendCString ("$$") ;
+  }else{
+    switch (ptr->mTokenCode) {
+    case kToken_:
+      s.appendCString ("$$") ;
+      break ;
+    case kToken_identifier:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("identifier") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken_literalDouble:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("literalDouble") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendDouble (ptr->mLexicalAttribute_floatValue) ;
+      break ;
+    case kToken_literalInt:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("literalInt") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_bigintValue.decimalString ()) ;
+      break ;
+    case kToken__27_char_27_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("'char'") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendChar (ptr->mLexicalAttribute_charValue) ;
+      break ;
+    case kToken__24_terminal_24_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("$terminal$") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken_comment:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("comment") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_commentMark:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("commentMark") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__40_type:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("@type") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken__3F_selector_3A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("\?selector:") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken__3F_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("\?") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3F__21_selector_3A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("\?!selector:") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken__3F__21_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("\?!") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__21_selector_3A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!selector:") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken__21_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__21__3F_selector_3A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!\?selector:") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken__21__3F_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!\?") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3C_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("<") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3C__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("<=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3C__3C_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("<<") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3C_non_5F_terminal_3E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("<non_terminal>") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken__22_string_22_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("\"string\"") ;
+      s.appendChar (utf32 ('$')) ;
+      s.appendChar (utf32 (' ')) ;
+      s.appendStringAsCLiteralStringConstant (ptr->mLexicalAttribute_tokenString) ;
+      break ;
+    case kToken_abstract:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("abstract") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_after:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("after") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_as:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("as") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_before:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("before") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_between:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("between") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_block:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("block") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_case:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("case") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_class:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("class") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_default:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("default") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_do:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("do") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_drop:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("drop") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_else:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("else") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_elsif:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("elsif") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_end:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("end") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_enum:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("enum") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_error:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("error") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_extension:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("extension") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_extern:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("extern") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_false:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("false") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_fileprivate:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("fileprivate") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_filewrapper:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("filewrapper") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_final:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("final") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_for:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("for") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_fixit:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("fixit") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_func:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("func") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_grammar:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("grammar") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_graph:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("graph") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_guard:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("guard") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_gui:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("gui") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_if:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("if") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_in:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("in") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_indexing:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("indexing") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_init:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("init") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_is:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("is") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_label:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("label") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_let:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("let") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_lexique:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("lexique") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_list:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("list") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_loop:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("loop") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_map:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("map") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_mutating:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("mutating") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_nil:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("nil") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_not:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("not") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_on:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("on") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_optionset:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("optionset") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_or:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("or") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_override:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("override") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_package:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("package") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_public:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("public") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_protected:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("protected") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_private:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("private") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_proc:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("proc") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_project:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("project") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_repeat:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("repeat") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_rewind:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("rewind") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_rule:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("rule") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_select:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("select") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_self:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("self") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_send:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("send") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_sortedarray:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("sortedarray") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_spoil:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("spoil") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_super:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("super") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_struct:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("struct") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_style:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("style") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_switch:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("switch") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_syntax:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("syntax") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_tag:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("tag") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_template:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("template") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_then:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("then") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_true:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("true") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_var:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("var") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_warning:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("warning") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_while:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("while") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken_with:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("with") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_binaryFileExtension:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#binaryFileExtension") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_clonable:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#clonable") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_comparable:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#comparable") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_equatable:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#equatable") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_errorMessage:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#errorMessage") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_from:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#from") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_generatedInSeparateFile:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#generatedInSeparateFile") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_initArgLabel:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#initArgLabel") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_insertAfter:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#insertAfter") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_insertBefore:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#insertBefore") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_insertOrReplaceSetter:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#insertOrReplaceSetter") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_insertSetter:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#insertSetter") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_nonAtomicSelection:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#nonAtomicSelection") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_preserved:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#preserved") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_replaceBy:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#replaceBy") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_remove:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#remove") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_removeSetter:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#removeSetter") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_replaceSetter:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#replaceSetter") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_searchMethod:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#searchMethod") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_searchSubscript:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#searchSubscript") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_searchString:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#searchString") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_template:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#template") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_templateEndMark:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#templateEndMark") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_templateReplacement:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#templateReplacement") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_textFileExtension:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#textFileExtension") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_translatable:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#translatable") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_unused:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#unused") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_usefull:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#usefull") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("*") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2C_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (",") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2B_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("+") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26__2B_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&+") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26__2D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&-") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26__2A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&*") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26__2F_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&/") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (">") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3B_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (";") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3A_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (":") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3A__3E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (":>") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("-") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__28_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("(") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__29_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (")") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2D__3E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("->") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3D__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("==") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26__26_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&&") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__25_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("%") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__5B_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("[") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__5D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("]") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2B__2B__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("++=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (".") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__40__28_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("@(") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2E__2E__2E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("...") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2E__2E__3C_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("..<") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2B__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("+=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2D__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("-=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2A__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("*=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2F__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("/=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__7C__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("|=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__5E__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("^=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2F_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("/") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__21__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3E__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (">=") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__26_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("&") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__7B_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("{") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__7D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("}") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__7C__7C_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("||") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__7C_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("|") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__5E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("^") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3E__3E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString (">>") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__7E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("~") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3D__3D__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("===") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__21__3D__3D_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!==") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__3F__5E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("\?^") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__21__5E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("!^") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__2D__5E_:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("-^") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    default:
+      break ;
+    }
+  }
+  return s ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                           Template Delimiters
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+//                           Template Replacements
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+//               INTERNAL PARSE LEXICAL TOKEN
+//--------------------------------------------------------------------------------------------------
+
+void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScanner_34_ & token) {
+  bool loop = true ;
+  token.mLexicalAttribute_bigintValue = BigSigned () ;
+  token.mLexicalAttribute_charValue = utf32 (0) ;
+  token.mLexicalAttribute_floatValue = 0.0 ;
+  token.mLexicalAttribute_tokenString.removeAllKeepingCapacity () ;
+  token.mLexicalAttribute_uint_33__32_value = 0 ;
+  mTokenStartLocation = mCurrentLocation ;
+  try{
+    if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_'))) {
+      do {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+        if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      if (token.mTokenCode == -1) {
+        token.mTokenCode = search_into_galgasKeyWordList (token.mLexicalAttribute_tokenString) ;
+      }
+      if (token.mTokenCode == -1) {
+        token.mTokenCode = kToken_identifier ;
+      }
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___30_x, true)) {
+      do {
+        if (testForInputUTF32Char (utf32 ('_'))) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+        do {
+          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          }else if (testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        proc_convertHexStringIntoBigInt (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_bigintValue, gLexicalMessage_galgasScanner_34__internalError) ;
+        token.mTokenCode = kToken_literalInt ;
+        enterToken (token) ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__hexDigitError COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+    }else if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+      proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+      do {
+        if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+        }else if (testForInputUTF32Char (utf32 ('_'))) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      if (testForInputUTF32Char (utf32 ('.'))) {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('.')) ;
+        do {
+          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          }else if (testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        proc_convertStringToF64 (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_floatValue, gLexicalMessage_galgasScanner_34__floatNumberConversionError) ;
+        token.mTokenCode = kToken_literalDouble ;
+        enterToken (token) ;
+      }else{
+        proc_convertDecimalStringIntoBigInt (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_bigintValue, gLexicalMessage_galgasScanner_34__internalError) ;
+        token.mTokenCode = kToken_literalInt ;
+        enterToken (token) ;
+      }
+    }else if (testForInputUTF32Char (utf32 ('#'))) {
+      if (testForChar_isUnicodeLetter ()) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForChar_isUnicodeLetter () || testForInputUTF32Char (utf32 ('-')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__attributeError COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+      if (token.mTokenCode == -1) {
+        token.mTokenCode = search_into_attributeKeyWordList (token.mLexicalAttribute_tokenString) ;
+      }
+      if (token.mTokenCode == -1) {
+        lexicalError (gLexicalMessage_galgasScanner_34__undefinedAttribute COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+      enterToken (token) ;
+    }else if (testForInputUTF32Char (utf32 ('\''))) {
+      if (testForInputUTF32Char (utf32 ('\\'))) {
+        if (testForInputUTF32Char (utf32 ('f'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\f')) ;
+        }else if (testForInputUTF32Char (utf32 ('n'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\n')) ;
+        }else if (testForInputUTF32Char (utf32 ('r'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\r')) ;
+        }else if (testForInputUTF32Char (utf32 ('t'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\t')) ;
+        }else if (testForInputUTF32Char (utf32 ('v'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\v')) ;
+        }else if (testForInputUTF32Char (utf32 ('\\'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\\')) ;
+        }else if (testForInputUTF32Char (utf32 ('0'))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\0')) ;
+        }else if (testForInputUTF32Char (utf32 ('\''))) {
+          proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, utf32 ('\'')) ;
+        }else if (testForInputUTF32Char (utf32 ('u'))) {
+          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+            proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                  proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
+                }else{
+                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+                }
+              }else{
+                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+              }
+            }else{
+              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+            }
+          }else{
+            lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+          }
+        }else if (testForInputUTF32Char (utf32 ('U'))) {
+          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+            proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                  if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                    proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                    if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                      proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                      if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                        proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                        if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                          proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                          proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
+                        }else{
+                          lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                        }
+                      }else{
+                        lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                      }
+                    }else{
+                      lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                    }
+                  }else{
+                    lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                  }
+                }else{
+                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                }
+              }else{
+                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+              }
+            }else{
+              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+            }
+          }else{
+            lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+          }
+        }else{
+          lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
+        }
+      }else if (testForInputUTF32CharRange (utf32 (' '), utf32 (65533))) {
+        proc_enterCharacterIntoCharacter (token.mLexicalAttribute_charValue, previousChar ()) ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+      if (testForInputUTF32Char (utf32 ('\''))) {
+        token.mTokenCode = kToken__27_char_27_ ;
+        enterToken (token) ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+    }else if (testForInputUTF32Char (utf32 ('$'))) {
+      if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
+        do {
+          if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
+          }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
+          }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+      }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
+        do {
+          if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
+          }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
+          }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+      }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
+        proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+        do {
+          if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__5C_, true)) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
+          }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5C__24_, true)) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('$')) ;
+          }else if (testForInputUTF32CharRange (utf32 ('!'), utf32 ('#')) || testForInputUTF32CharRange (utf32 ('%'), utf32 (65533))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__incorrect_terminal_start COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+      if (testForInputUTF32Char (utf32 ('$'))) {
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__incorrect_terminal_end COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+      token.mTokenCode = kToken__24_terminal_24_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__2F_, true)) {
+      if (testForInputUTF32Char (utf32 ('!'))) {
+        do {
+          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (65533))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        enterDroppedTerminal (kToken_commentMark) ;
+      }else{
+        do {
+          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (1114111))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        enterDroppedTerminal (kToken_comment) ;
+      }
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__2A_, true)) {
+      do {
+        if (notTestForInputUTF32String (kUnicodeString_galgasScanner_34___2A__2F_, gLexicalMessage_galgasScanner_34__incorrect_block_comment COMMA_LINE_AND_SOURCE_FILE)) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      enterDroppedTerminal (kToken_comment) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D__3D__3D_, true)) {
+      token.mTokenCode = kToken__3D__3D__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2E__2E__3C_, true)) {
+      token.mTokenCode = kToken__2E__2E__3C_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2E__2E__2E_, true)) {
+      token.mTokenCode = kToken__2E__2E__2E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2B__2B__3D_, true)) {
+      token.mTokenCode = kToken__2B__2B__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__3D__3D_, true)) {
+      token.mTokenCode = kToken__21__3D__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7C__7C_, true)) {
+      token.mTokenCode = kToken__7C__7C_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7C__3D_, true)) {
+      token.mTokenCode = kToken__7C__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5E__3D_, true)) {
+      token.mTokenCode = kToken__5E__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___40__28_, true)) {
+      token.mTokenCode = kToken__40__28_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3F__5E_, true)) {
+      token.mTokenCode = kToken__3F__5E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3E__3E_, true)) {
+      token.mTokenCode = kToken__3E__3E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3E__3D_, true)) {
+      token.mTokenCode = kToken__3E__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D__3D_, true)) {
+      token.mTokenCode = kToken__3D__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3A__3E_, true)) {
+      token.mTokenCode = kToken__3A__3E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__3D_, true)) {
+      token.mTokenCode = kToken__2F__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D__5E_, true)) {
+      token.mTokenCode = kToken__2D__5E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D__3E_, true)) {
+      token.mTokenCode = kToken__2D__3E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D__3D_, true)) {
+      token.mTokenCode = kToken__2D__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2B__3D_, true)) {
+      token.mTokenCode = kToken__2B__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2A__3D_, true)) {
+      token.mTokenCode = kToken__2A__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__3D_, true)) {
+      token.mTokenCode = kToken__26__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2F_, true)) {
+      token.mTokenCode = kToken__26__2F_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2D_, true)) {
+      token.mTokenCode = kToken__26__2D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2B_, true)) {
+      token.mTokenCode = kToken__26__2B_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__2A_, true)) {
+      token.mTokenCode = kToken__26__2A_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26__26_, true)) {
+      token.mTokenCode = kToken__26__26_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__5E_, true)) {
+      token.mTokenCode = kToken__21__5E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__3D_, true)) {
+      token.mTokenCode = kToken__21__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7E_, true)) {
+      token.mTokenCode = kToken__7E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7D_, true)) {
+      token.mTokenCode = kToken__7D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7C_, true)) {
+      token.mTokenCode = kToken__7C_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___7B_, true)) {
+      token.mTokenCode = kToken__7B_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5E_, true)) {
+      token.mTokenCode = kToken__5E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5D_, true)) {
+      token.mTokenCode = kToken__5D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___5B_, true)) {
+      token.mTokenCode = kToken__5B_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3E_, true)) {
+      token.mTokenCode = kToken__3E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3D_, true)) {
+      token.mTokenCode = kToken__3D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3B_, true)) {
+      token.mTokenCode = kToken__3B_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3A_, true)) {
+      token.mTokenCode = kToken__3A_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F_, true)) {
+      token.mTokenCode = kToken__2F_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2E_, true)) {
+      token.mTokenCode = kToken__2E_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2D_, true)) {
+      token.mTokenCode = kToken__2D_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2C_, true)) {
+      token.mTokenCode = kToken__2C_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2B_, true)) {
+      token.mTokenCode = kToken__2B_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2A_, true)) {
+      token.mTokenCode = kToken__2A_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___29_, true)) {
+      token.mTokenCode = kToken__29_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___28_, true)) {
+      token.mTokenCode = kToken__28_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___26_, true)) {
+      token.mTokenCode = kToken__26_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___25_, true)) {
+      token.mTokenCode = kToken__25_ ;
+      enterToken (token) ;
+    }else if (testForInputUTF32Char (utf32 ('@'))) {
+      if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('Z')) || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForInputUTF32CharRange (utf32 ('a'), utf32 ('z')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('Z')) || testForInputUTF32Char (utf32 ('_')) || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__incorrectTypeNameError COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+      token.mTokenCode = kToken__40_type ;
+      enterToken (token) ;
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___3F__21_, true)) {
+      const LocationInSource currentLocationForTag_onlyInterrogationExclamationMark = mCurrentLocation ;
+      const LocationInSource endLocationForTag_onlyInterrogationExclamationMark = mTokenEndLocation ;
+      const utf32 currentCharForTag_onlyInterrogationExclamationMark = mCurrentChar ;
+      if (testForChar_isUnicodeLetter ()) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        if (testForInputUTF32Char (utf32 (':'))) {
+          token.mTokenCode = kToken__3F__21_selector_3A_ ;
+          enterToken (token) ;
+        }else{
+          proc_resetString (token.mLexicalAttribute_tokenString) ;
+          mCurrentLocation = currentLocationForTag_onlyInterrogationExclamationMark ;
+          mTokenEndLocation = endLocationForTag_onlyInterrogationExclamationMark ;
+          mCurrentChar = currentCharForTag_onlyInterrogationExclamationMark ;
+          token.mTokenCode = kToken__3F__21_ ;
+          enterToken (token) ;
+        }
+      }else{
+        token.mTokenCode = kToken__3F__21_ ;
+        enterToken (token) ;
+      }
+    }else if (testForInputUTF32Char (utf32 ('\?'))) {
+      const LocationInSource currentLocationForTag_onlyInterrogationMark = mCurrentLocation ;
+      const LocationInSource endLocationForTag_onlyInterrogationMark = mTokenEndLocation ;
+      const utf32 currentCharForTag_onlyInterrogationMark = mCurrentChar ;
+      if (testForChar_isUnicodeLetter ()) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        if (testForInputUTF32Char (utf32 (':'))) {
+          token.mTokenCode = kToken__3F_selector_3A_ ;
+          enterToken (token) ;
+        }else{
+          proc_resetString (token.mLexicalAttribute_tokenString) ;
+          mCurrentLocation = currentLocationForTag_onlyInterrogationMark ;
+          mTokenEndLocation = endLocationForTag_onlyInterrogationMark ;
+          mCurrentChar = currentCharForTag_onlyInterrogationMark ;
+          token.mTokenCode = kToken__3F_ ;
+          enterToken (token) ;
+        }
+      }else{
+        token.mTokenCode = kToken__3F_ ;
+        enterToken (token) ;
+      }
+    }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___21__3F_, true)) {
+      const LocationInSource currentLocationForTag_onlyExclamationInterrogationMark = mCurrentLocation ;
+      const LocationInSource endLocationForTag_onlyExclamationInterrogationMark = mTokenEndLocation ;
+      const utf32 currentCharForTag_onlyExclamationInterrogationMark = mCurrentChar ;
+      if (testForChar_isUnicodeLetter ()) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        if (testForInputUTF32Char (utf32 (':'))) {
+          token.mTokenCode = kToken__21__3F_selector_3A_ ;
+          enterToken (token) ;
+        }else{
+          proc_resetString (token.mLexicalAttribute_tokenString) ;
+          mCurrentLocation = currentLocationForTag_onlyExclamationInterrogationMark ;
+          mTokenEndLocation = endLocationForTag_onlyExclamationInterrogationMark ;
+          mCurrentChar = currentCharForTag_onlyExclamationInterrogationMark ;
+          token.mTokenCode = kToken__21__3F_ ;
+          enterToken (token) ;
+        }
+      }else{
+        token.mTokenCode = kToken__21__3F_ ;
+        enterToken (token) ;
+      }
+    }else if (testForInputUTF32Char (utf32 ('!'))) {
+      const LocationInSource currentLocationForTag_onlyExclamationMark = mCurrentLocation ;
+      const LocationInSource endLocationForTag_onlyExclamationMark = mTokenEndLocation ;
+      const utf32 currentCharForTag_onlyExclamationMark = mCurrentChar ;
+      if (testForChar_isUnicodeLetter ()) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        if (testForInputUTF32Char (utf32 (':'))) {
+          token.mTokenCode = kToken__21_selector_3A_ ;
+          enterToken (token) ;
+        }else{
+          proc_resetString (token.mLexicalAttribute_tokenString) ;
+          mCurrentLocation = currentLocationForTag_onlyExclamationMark ;
+          mTokenEndLocation = endLocationForTag_onlyExclamationMark ;
+          mCurrentChar = currentCharForTag_onlyExclamationMark ;
+          token.mTokenCode = kToken__21_ ;
+          enterToken (token) ;
+        }
+      }else{
+        token.mTokenCode = kToken__21_ ;
+        enterToken (token) ;
+      }
+    }else if (testForInputUTF32Char (utf32 ('<'))) {
+      const LocationInSource currentLocationForTag_onlyInfDelimiter = mCurrentLocation ;
+      const LocationInSource endLocationForTag_onlyInfDelimiter = mTokenEndLocation ;
+      const utf32 currentCharForTag_onlyInfDelimiter = mCurrentChar ;
+      if (testForInputUTF32Char (utf32 ('='))) {
+        token.mTokenCode = kToken__3C__3D_ ;
+        enterToken (token) ;
+      }else if (testForInputUTF32Char (utf32 ('<'))) {
+        token.mTokenCode = kToken__3C__3C_ ;
+        enterToken (token) ;
+      }else if (testForChar_isUnicodeLetter ()) {
+        do {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+          if (testForChar_isUnicodeLetter () || testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32Char (utf32 ('_'))) {
+          }else{
+            loop = false ;
+          }
+        }while (loop) ;
+        loop = true ;
+        if (testForInputUTF32Char (utf32 ('>'))) {
+          token.mTokenCode = kToken__3C_non_5F_terminal_3E_ ;
+          enterToken (token) ;
+        }else{
+          mCurrentLocation = currentLocationForTag_onlyInfDelimiter ;
+          mTokenEndLocation = endLocationForTag_onlyInfDelimiter ;
+          mCurrentChar = currentCharForTag_onlyInfDelimiter ;
+          token.mTokenCode = kToken__3C_ ;
+          enterToken (token) ;
+        }
+      }else{
+        token.mTokenCode = kToken__3C_ ;
+        enterToken (token) ;
+      }
+    }else if (testForInputUTF32Char (utf32 ('\"'))) {
+      do {
+        if (testForInputUTF32Char (utf32 ('\\'))) {
+          if (testForInputUTF32Char (utf32 ('f'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\f')) ;
+          }else if (testForInputUTF32Char (utf32 ('n'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\n')) ;
+          }else if (testForInputUTF32Char (utf32 ('r'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\r')) ;
+          }else if (testForInputUTF32Char (utf32 ('t'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\t')) ;
+          }else if (testForInputUTF32Char (utf32 ('v'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\v')) ;
+          }else if (testForInputUTF32Char (utf32 ('\\'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\\')) ;
+          }else if (testForInputUTF32Char (utf32 ('\"'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\"')) ;
+          }else if (testForInputUTF32Char (utf32 ('\''))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\'')) ;
+          }else if (testForInputUTF32Char (utf32 ('\?'))) {
+            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, utf32 ('\?')) ;
+          }else if (testForInputUTF32Char (utf32 ('u'))) {
+            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                  if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                    proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                    proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
+                    proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_charValue) ;
+                  }else{
+                    lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+                  }
+                }else{
+                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+                }
+              }else{
+                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+              }
+            }else{
+              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition4 COMMA_LINE_AND_SOURCE_FILE) ;
+            }
+          }else if (testForInputUTF32Char (utf32 ('U'))) {
+            if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+              proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+              if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                  proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                  if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                    proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                    if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                      proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                      if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                        proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                        if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                          proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                          if (testForInputUTF32CharRange (utf32 ('0'), utf32 ('9')) || testForInputUTF32CharRange (utf32 ('a'), utf32 ('f')) || testForInputUTF32CharRange (utf32 ('A'), utf32 ('F'))) {
+                            proc_enterHexDigitIntoU32 (previousChar (), token.mLexicalAttribute_uint_33__32_value, gLexicalMessage_galgasScanner_34__internalError, gLexicalMessage_galgasScanner_34__internalError) ;
+                            proc_convertU32ToUnicodeChar (token.mLexicalAttribute_uint_33__32_value, token.mLexicalAttribute_charValue, gLexicalMessage_galgasScanner_34__unassignedUnicodeValue) ;
+                            proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, token.mLexicalAttribute_charValue) ;
+                          }else{
+                            lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                          }
+                        }else{
+                          lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                        }
+                      }else{
+                        lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                      }
+                    }else{
+                      lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                    }
+                  }else{
+                    lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                  }
+                }else{
+                  lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+                }
+              }else{
+                lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+              }
+            }else{
+              lexicalError (gLexicalMessage_galgasScanner_34__invalideUnicodeDefinition8 COMMA_LINE_AND_SOURCE_FILE) ;
+            }
+          }else{
+            lexicalError (gLexicalMessage_galgasScanner_34__incorrectCharConstant COMMA_LINE_AND_SOURCE_FILE) ;
+          }
+        }else if (testForInputUTF32Char (utf32 (' ')) || testForInputUTF32Char (utf32 ('!')) || testForInputUTF32CharRange (utf32 ('#'), utf32 (65533))) {
+          proc_enterCharacterIntoString (token.mLexicalAttribute_tokenString, previousChar ()) ;
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      if (testForInputUTF32Char (utf32 ('\"'))) {
+        token.mTokenCode = kToken__22_string_22_ ;
+        enterToken (token) ;
+      }else{
+        lexicalError (gLexicalMessage_galgasScanner_34__incorrectStringEnd COMMA_LINE_AND_SOURCE_FILE) ;
+      }
+    }else if (testForInputUTF32CharRange (utf32 (1), utf32 (' '))) {
+    }else if (testForInputUTF32Char (utf32 ('\0'))) { // End of source text ?
+      token.mTokenCode = kToken_ ; // Empty string code
+    }else{ // Unknown input character
+      unknownCharacterLexicalError (LINE_AND_SOURCE_FILE) ;
+      token.mTokenCode = -1 ; // No token
+      advance () ; // ... go throught unknown character
+    }
+  }catch (const C_lexicalErrorException &) {
+    token.mTokenCode = -1 ; // No token
+    advance () ; // ... go throught unknown character
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
+  cTokenFor_galgasScanner_34_ token ;
+  token.mTokenCode = -1 ;
+//--- Loop until found token or reached end of text
+  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
+  //--- Reached open delimiter in text mode ?
+    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
+      const bool foundEnterCodeModeString = testForInputUTF32String (mEnterCodeModeString, true) ;
+      if (foundEnterCodeModeString) {
+        mTemplateTextMode = false ; // Go to code mode
+      }
+    }
+  //--- In text mode perform replacement if needed
+    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
+      bool found = false ;
+      for (int32_t i=0 ; (i<mTemplateReplacementArrayCount) && !found ; i++) {
+        found = testForInputUTF32String (mTemplateReplacementArray [i].mStartString, true) ;
+        if (found) {
+          token.mTemplateStringBeforeToken.appendString (mTemplateReplacementArray [i].mEndString) ;
+        }
+      }
+      if (!found) {
+        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;
+        advance () ;
+      }
+    }
+  //--- In code mode, parse token
+    if (!mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
+      const bool foundExitCodeModeString = (mExitCodeModeString.size () > 0) && testForInputUTF32String (mExitCodeModeString, true) ;
+      if (foundExitCodeModeString) {
+        token.mTokenCode = -1 ; // No token found
+        mTemplateTextMode = true ; // Go to text mode
+      }else{
+        internalParseLexicalToken (token) ;
+      }
+    }
+  }
+//--- If reached end of text, return token code 0
+  if (mCurrentChar.u32 () == '\0') {
+    token.mTokenCode = kToken_ ; // Reached end of text
+    enterToken (token) ;
+  }
+  return token.mTokenCode > 0 ;
+}
+
+/* bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
+  cTokenFor_galgasScanner_34_ token ;
+  token.mTokenCode = -1 ;
+  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
+    internalParseLexicalToken (token) ;
+  }
+  if (mCurrentChar.u32 () == '\0') {
+    token.mTokenCode = 0 ;
+    enterToken (token) ;
+  }
+  return token.mTokenCode > 0 ;
+} */
+
+//--------------------------------------------------------------------------------------------------
+//                         E N T E R    T O K E N
+//--------------------------------------------------------------------------------------------------
+
+void Lexique_galgasScanner_34_::enterToken (cTokenFor_galgasScanner_34_ & ioToken) {
+  cTokenFor_galgasScanner_34_ * ptr = nullptr ;
+  macroMyNew (ptr, cTokenFor_galgasScanner_34_ ()) ;
+  ptr->mTokenCode = ioToken.mTokenCode ;
+  ptr->mStartLocation = mTokenStartLocation ;
+  ptr->mEndLocation = mTokenEndLocation ;
+  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;
+  ioToken.mTemplateStringBeforeToken = "" ;
+  ptr->mLexicalAttribute_bigintValue = ioToken.mLexicalAttribute_bigintValue ;
+  ptr->mLexicalAttribute_charValue = ioToken.mLexicalAttribute_charValue ;
+  ptr->mLexicalAttribute_floatValue = ioToken.mLexicalAttribute_floatValue ;
+  ptr->mLexicalAttribute_tokenString = ioToken.mLexicalAttribute_tokenString ;
+  ptr->mLexicalAttribute_uint_33__32_value = ioToken.mLexicalAttribute_uint_33__32_value ;
+  enterTokenFromPointer (ptr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//               A T T R I B U T E   A C C E S S
+//--------------------------------------------------------------------------------------------------
+
+BigSigned Lexique_galgasScanner_34_::attributeValue_bigintValue (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  return ptr->mLexicalAttribute_bigintValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+utf32 Lexique_galgasScanner_34_::attributeValue_charValue (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  return ptr->mLexicalAttribute_charValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+double Lexique_galgasScanner_34_::attributeValue_floatValue (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  return ptr->mLexicalAttribute_floatValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+String Lexique_galgasScanner_34_::attributeValue_tokenString (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  return ptr->mLexicalAttribute_tokenString ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+uint32_t Lexique_galgasScanner_34_::attributeValue_uint_33__32_value (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  return ptr->mLexicalAttribute_uint_33__32_value ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//         A S S I G N    F R O M    A T T R I B U T E
+//--------------------------------------------------------------------------------------------------
+
+GGS_lbigint Lexique_galgasScanner_34_::synthetizedAttribute_bigintValue (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
+  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_bigint value (ptr->mLexicalAttribute_bigintValue) ;
+  GGS_lbigint result (value, currentLocation) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lchar Lexique_galgasScanner_34_::synthetizedAttribute_charValue (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
+  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_char value (ptr->mLexicalAttribute_charValue) ;
+  GGS_lchar result (value, currentLocation) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lf_36__34_ Lexique_galgasScanner_34_::synthetizedAttribute_floatValue (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
+  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_f_36__34_ value (ptr->mLexicalAttribute_floatValue) ;
+  GGS_lf_36__34_ result (value, currentLocation) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring Lexique_galgasScanner_34_::synthetizedAttribute_tokenString (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
+  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_string value (ptr->mLexicalAttribute_tokenString) ;
+  GGS_lstring result (value, currentLocation) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value (void) const {
+  cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
+  macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
+  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_u_33__32_ value (ptr->mLexicalAttribute_uint_33__32_value) ;
+  GGS_lu_33__32_ result (value, currentLocation) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                         I N T R O S P E C T I O N
+//--------------------------------------------------------------------------------------------------
+
+ GGS__5B_string_5D_ Lexique_galgasScanner_34_::symbols (LOCATION_ARGS) {
+  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+  result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("literalDouble") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("literalInt") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("'char'") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("$terminal$") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("comment") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("commentMark") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("@type") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("\?selector:") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("\?") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("\?!selector:") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("\?!") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!selector:") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!\?selector:") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!\?") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("<") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("<=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("<<") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("<non_terminal>") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("\"string\"") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("abstract") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("after") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("as") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("before") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("between") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("block") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("case") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("class") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("default") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("do") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("drop") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("else") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("elsif") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("end") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("enum") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("error") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("extension") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("extern") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("false") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("fileprivate") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("filewrapper") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("final") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("for") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("fixit") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("func") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("grammar") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("graph") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("guard") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("gui") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("if") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("in") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("indexing") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("init") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("is") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("label") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("let") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("lexique") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("list") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("loop") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("map") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("mutating") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("nil") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("not") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("on") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("optionset") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("or") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("override") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("package") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("public") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("protected") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("private") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("proc") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("project") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("repeat") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("rewind") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("rule") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("select") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("self") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("send") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("sortedarray") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("spoil") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("super") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("struct") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("style") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("switch") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("syntax") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("tag") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("template") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("then") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("true") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("var") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("warning") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("while") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("with") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#binaryFileExtension") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#clonable") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#comparable") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#equatable") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#errorMessage") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#from") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#generatedInSeparateFile") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#initArgLabel") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#insertAfter") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#insertBefore") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#insertOrReplaceSetter") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#insertSetter") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#nonAtomicSelection") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#preserved") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#replaceBy") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#remove") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#removeSetter") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#replaceSetter") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#searchMethod") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#searchSubscript") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#searchString") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#template") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#templateEndMark") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#templateReplacement") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#textFileExtension") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#translatable") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#unused") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#usefull") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("*") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (",") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("+") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&+") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&-") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&*") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&/") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (">") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (";") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (":") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (":>") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("-") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("(") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (")") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("->") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("==") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&&") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("%") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("[") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("]") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("++=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (".") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("@(") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("...") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("..<") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("+=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("-=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("*=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("/=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("|=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("^=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("/") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (">=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("&") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("{") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("}") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("||") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("|") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("^") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string (">>") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("~") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("===") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!==") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("\?^") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("!^") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("-^") COMMA_HERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void getKeywordLists_galgasScanner_34_ (GenericUniqueArray <String> & ioList) {
+  ioList.appendObject ("galgasScanner4:attributeKeyWordList") ;
+  ioList.appendObject ("galgasScanner4:galgasDelimitorsList") ;
+  ioList.appendObject ("galgasScanner4:galgasKeyWordList") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void getKeywordsForIdentifier_galgasScanner_34_ (const String & inIdentifier,
+                                                        bool & ioFound,
+                                                        GenericUniqueArray <String> & ioList) {
+  if (inIdentifier == "galgasScanner4:attributeKeyWordList") {
+    ioFound = true ;
+    ioList.appendObject ("from") ;
+    ioList.appendObject ("remove") ;
+    ioList.appendObject ("unused") ;
+    ioList.appendObject ("usefull") ;
+    ioList.appendObject ("clonable") ;
+    ioList.appendObject ("template") ;
+    ioList.appendObject ("equatable") ;
+    ioList.appendObject ("preserved") ;
+    ioList.appendObject ("replaceBy") ;
+    ioList.appendObject ("comparable") ;
+    ioList.appendObject ("insertAfter") ;
+    ioList.appendObject ("errorMessage") ;
+    ioList.appendObject ("initArgLabel") ;
+    ioList.appendObject ("insertBefore") ;
+    ioList.appendObject ("insertSetter") ;
+    ioList.appendObject ("removeSetter") ;
+    ioList.appendObject ("searchMethod") ;
+    ioList.appendObject ("searchString") ;
+    ioList.appendObject ("translatable") ;
+    ioList.appendObject ("replaceSetter") ;
+    ioList.appendObject ("searchSubscript") ;
+    ioList.appendObject ("templateEndMark") ;
+    ioList.appendObject ("textFileExtension") ;
+    ioList.appendObject ("nonAtomicSelection") ;
+    ioList.appendObject ("binaryFileExtension") ;
+    ioList.appendObject ("templateReplacement") ;
+    ioList.appendObject ("insertOrReplaceSetter") ;
+    ioList.appendObject ("generatedInSeparateFile") ;
+    ioList.sortArrayUsingCompareMethod() ;
+  }
+  if (inIdentifier == "galgasScanner4:galgasDelimitorsList") {
+    ioFound = true ;
+    ioList.appendObject ("%") ;
+    ioList.appendObject ("&") ;
+    ioList.appendObject ("(") ;
+    ioList.appendObject (")") ;
+    ioList.appendObject ("*") ;
+    ioList.appendObject ("+") ;
+    ioList.appendObject (",") ;
+    ioList.appendObject ("-") ;
+    ioList.appendObject (".") ;
+    ioList.appendObject ("/") ;
+    ioList.appendObject (":") ;
+    ioList.appendObject (";") ;
+    ioList.appendObject ("=") ;
+    ioList.appendObject (">") ;
+    ioList.appendObject ("[") ;
+    ioList.appendObject ("]") ;
+    ioList.appendObject ("^") ;
+    ioList.appendObject ("{") ;
+    ioList.appendObject ("|") ;
+    ioList.appendObject ("}") ;
+    ioList.appendObject ("~") ;
+    ioList.appendObject ("!=") ;
+    ioList.appendObject ("!^") ;
+    ioList.appendObject ("&&") ;
+    ioList.appendObject ("&*") ;
+    ioList.appendObject ("&+") ;
+    ioList.appendObject ("&-") ;
+    ioList.appendObject ("&/") ;
+    ioList.appendObject ("&=") ;
+    ioList.appendObject ("*=") ;
+    ioList.appendObject ("+=") ;
+    ioList.appendObject ("-=") ;
+    ioList.appendObject ("->") ;
+    ioList.appendObject ("-^") ;
+    ioList.appendObject ("/=") ;
+    ioList.appendObject (":>") ;
+    ioList.appendObject ("==") ;
+    ioList.appendObject (">=") ;
+    ioList.appendObject (">>") ;
+    ioList.appendObject ("\?^") ;
+    ioList.appendObject ("@(") ;
+    ioList.appendObject ("^=") ;
+    ioList.appendObject ("|=") ;
+    ioList.appendObject ("||") ;
+    ioList.appendObject ("!==") ;
+    ioList.appendObject ("++=") ;
+    ioList.appendObject ("...") ;
+    ioList.appendObject ("..<") ;
+    ioList.appendObject ("===") ;
+    ioList.sortArrayUsingCompareMethod() ;
+  }
+  if (inIdentifier == "galgasScanner4:galgasKeyWordList") {
+    ioFound = true ;
+    ioList.appendObject ("as") ;
+    ioList.appendObject ("do") ;
+    ioList.appendObject ("if") ;
+    ioList.appendObject ("in") ;
+    ioList.appendObject ("is") ;
+    ioList.appendObject ("on") ;
+    ioList.appendObject ("or") ;
+    ioList.appendObject ("end") ;
+    ioList.appendObject ("for") ;
+    ioList.appendObject ("gui") ;
+    ioList.appendObject ("let") ;
+    ioList.appendObject ("map") ;
+    ioList.appendObject ("nil") ;
+    ioList.appendObject ("not") ;
+    ioList.appendObject ("tag") ;
+    ioList.appendObject ("var") ;
+    ioList.appendObject ("case") ;
+    ioList.appendObject ("drop") ;
+    ioList.appendObject ("else") ;
+    ioList.appendObject ("enum") ;
+    ioList.appendObject ("func") ;
+    ioList.appendObject ("init") ;
+    ioList.appendObject ("list") ;
+    ioList.appendObject ("loop") ;
+    ioList.appendObject ("proc") ;
+    ioList.appendObject ("rule") ;
+    ioList.appendObject ("self") ;
+    ioList.appendObject ("send") ;
+    ioList.appendObject ("then") ;
+    ioList.appendObject ("true") ;
+    ioList.appendObject ("with") ;
+    ioList.appendObject ("after") ;
+    ioList.appendObject ("block") ;
+    ioList.appendObject ("class") ;
+    ioList.appendObject ("elsif") ;
+    ioList.appendObject ("error") ;
+    ioList.appendObject ("false") ;
+    ioList.appendObject ("final") ;
+    ioList.appendObject ("fixit") ;
+    ioList.appendObject ("graph") ;
+    ioList.appendObject ("guard") ;
+    ioList.appendObject ("label") ;
+    ioList.appendObject ("spoil") ;
+    ioList.appendObject ("style") ;
+    ioList.appendObject ("super") ;
+    ioList.appendObject ("while") ;
+    ioList.appendObject ("before") ;
+    ioList.appendObject ("extern") ;
+    ioList.appendObject ("public") ;
+    ioList.appendObject ("repeat") ;
+    ioList.appendObject ("rewind") ;
+    ioList.appendObject ("select") ;
+    ioList.appendObject ("struct") ;
+    ioList.appendObject ("switch") ;
+    ioList.appendObject ("syntax") ;
+    ioList.appendObject ("between") ;
+    ioList.appendObject ("default") ;
+    ioList.appendObject ("grammar") ;
+    ioList.appendObject ("lexique") ;
+    ioList.appendObject ("package") ;
+    ioList.appendObject ("private") ;
+    ioList.appendObject ("project") ;
+    ioList.appendObject ("warning") ;
+    ioList.appendObject ("abstract") ;
+    ioList.appendObject ("indexing") ;
+    ioList.appendObject ("mutating") ;
+    ioList.appendObject ("override") ;
+    ioList.appendObject ("template") ;
+    ioList.appendObject ("extension") ;
+    ioList.appendObject ("optionset") ;
+    ioList.appendObject ("protected") ;
+    ioList.appendObject ("fileprivate") ;
+    ioList.appendObject ("filewrapper") ;
+    ioList.appendObject ("sortedarray") ;
+    ioList.sortArrayUsingCompareMethod() ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static LexiqueIntrospection lexiqueIntrospection_galgasScanner_34_
+__attribute__ ((used))
+__attribute__ ((unused)) (getKeywordLists_galgasScanner_34_, getKeywordsForIdentifier_galgasScanner_34_) ;
+
+//--------------------------------------------------------------------------------------------------
+//   S T Y L E   I N D E X    F O R    T E R M I N A L
+//--------------------------------------------------------------------------------------------------
+
+uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§
+  static const uint32_t kTerminalSymbolStyles [173] = {0,
+    0 /* galgasScanner4_1_identifier */,
+    7 /* galgasScanner4_1_literalDouble */,
+    6 /* galgasScanner4_1_literalInt */,
+    8 /* galgasScanner4_1__27_char_27_ */,
+    4 /* galgasScanner4_1__24_terminal_24_ */,
+    12 /* galgasScanner4_1_comment */,
+    12 /* galgasScanner4_1_commentMark */,
+    10 /* galgasScanner4_1__40_type */,
+    3 /* galgasScanner4_1__3F_selector_3A_ */,
+    2 /* galgasScanner4_1__3F_ */,
+    3 /* galgasScanner4_1__3F__21_selector_3A_ */,
+    2 /* galgasScanner4_1__3F__21_ */,
+    3 /* galgasScanner4_1__21_selector_3A_ */,
+    2 /* galgasScanner4_1__21_ */,
+    3 /* galgasScanner4_1__21__3F_selector_3A_ */,
+    2 /* galgasScanner4_1__21__3F_ */,
+    2 /* galgasScanner4_1__3C_ */,
+    2 /* galgasScanner4_1__3C__3D_ */,
+    2 /* galgasScanner4_1__3C__3C_ */,
+    5 /* galgasScanner4_1__3C_non_5F_terminal_3E_ */,
+    9 /* galgasScanner4_1__22_string_22_ */,
+    1 /* galgasScanner4_1_abstract */,
+    1 /* galgasScanner4_1_after */,
+    1 /* galgasScanner4_1_as */,
+    1 /* galgasScanner4_1_before */,
+    1 /* galgasScanner4_1_between */,
+    1 /* galgasScanner4_1_block */,
+    1 /* galgasScanner4_1_case */,
+    1 /* galgasScanner4_1_class */,
+    1 /* galgasScanner4_1_default */,
+    1 /* galgasScanner4_1_do */,
+    1 /* galgasScanner4_1_drop */,
+    1 /* galgasScanner4_1_else */,
+    1 /* galgasScanner4_1_elsif */,
+    1 /* galgasScanner4_1_end */,
+    1 /* galgasScanner4_1_enum */,
+    1 /* galgasScanner4_1_error */,
+    1 /* galgasScanner4_1_extension */,
+    1 /* galgasScanner4_1_extern */,
+    1 /* galgasScanner4_1_false */,
+    1 /* galgasScanner4_1_fileprivate */,
+    1 /* galgasScanner4_1_filewrapper */,
+    1 /* galgasScanner4_1_final */,
+    1 /* galgasScanner4_1_for */,
+    1 /* galgasScanner4_1_fixit */,
+    1 /* galgasScanner4_1_func */,
+    1 /* galgasScanner4_1_grammar */,
+    1 /* galgasScanner4_1_graph */,
+    1 /* galgasScanner4_1_guard */,
+    1 /* galgasScanner4_1_gui */,
+    1 /* galgasScanner4_1_if */,
+    1 /* galgasScanner4_1_in */,
+    1 /* galgasScanner4_1_indexing */,
+    1 /* galgasScanner4_1_init */,
+    1 /* galgasScanner4_1_is */,
+    1 /* galgasScanner4_1_label */,
+    1 /* galgasScanner4_1_let */,
+    1 /* galgasScanner4_1_lexique */,
+    1 /* galgasScanner4_1_list */,
+    1 /* galgasScanner4_1_loop */,
+    1 /* galgasScanner4_1_map */,
+    1 /* galgasScanner4_1_mutating */,
+    1 /* galgasScanner4_1_nil */,
+    1 /* galgasScanner4_1_not */,
+    1 /* galgasScanner4_1_on */,
+    1 /* galgasScanner4_1_optionset */,
+    1 /* galgasScanner4_1_or */,
+    1 /* galgasScanner4_1_override */,
+    1 /* galgasScanner4_1_package */,
+    1 /* galgasScanner4_1_public */,
+    1 /* galgasScanner4_1_protected */,
+    1 /* galgasScanner4_1_private */,
+    1 /* galgasScanner4_1_proc */,
+    1 /* galgasScanner4_1_project */,
+    1 /* galgasScanner4_1_repeat */,
+    1 /* galgasScanner4_1_rewind */,
+    1 /* galgasScanner4_1_rule */,
+    1 /* galgasScanner4_1_select */,
+    1 /* galgasScanner4_1_self */,
+    1 /* galgasScanner4_1_send */,
+    1 /* galgasScanner4_1_sortedarray */,
+    1 /* galgasScanner4_1_spoil */,
+    1 /* galgasScanner4_1_super */,
+    1 /* galgasScanner4_1_struct */,
+    1 /* galgasScanner4_1_style */,
+    1 /* galgasScanner4_1_switch */,
+    1 /* galgasScanner4_1_syntax */,
+    1 /* galgasScanner4_1_tag */,
+    1 /* galgasScanner4_1_template */,
+    1 /* galgasScanner4_1_then */,
+    1 /* galgasScanner4_1_true */,
+    1 /* galgasScanner4_1_var */,
+    1 /* galgasScanner4_1_warning */,
+    1 /* galgasScanner4_1_while */,
+    1 /* galgasScanner4_1_with */,
+    11 /* galgasScanner4_1__23_binaryFileExtension */,
+    11 /* galgasScanner4_1__23_clonable */,
+    11 /* galgasScanner4_1__23_comparable */,
+    11 /* galgasScanner4_1__23_equatable */,
+    11 /* galgasScanner4_1__23_errorMessage */,
+    11 /* galgasScanner4_1__23_from */,
+    11 /* galgasScanner4_1__23_generatedInSeparateFile */,
+    11 /* galgasScanner4_1__23_initArgLabel */,
+    11 /* galgasScanner4_1__23_insertAfter */,
+    11 /* galgasScanner4_1__23_insertBefore */,
+    11 /* galgasScanner4_1__23_insertOrReplaceSetter */,
+    11 /* galgasScanner4_1__23_insertSetter */,
+    11 /* galgasScanner4_1__23_nonAtomicSelection */,
+    11 /* galgasScanner4_1__23_preserved */,
+    11 /* galgasScanner4_1__23_replaceBy */,
+    11 /* galgasScanner4_1__23_remove */,
+    11 /* galgasScanner4_1__23_removeSetter */,
+    11 /* galgasScanner4_1__23_replaceSetter */,
+    11 /* galgasScanner4_1__23_searchMethod */,
+    11 /* galgasScanner4_1__23_searchSubscript */,
+    11 /* galgasScanner4_1__23_searchString */,
+    11 /* galgasScanner4_1__23_template */,
+    11 /* galgasScanner4_1__23_templateEndMark */,
+    11 /* galgasScanner4_1__23_templateReplacement */,
+    11 /* galgasScanner4_1__23_textFileExtension */,
+    11 /* galgasScanner4_1__23_translatable */,
+    11 /* galgasScanner4_1__23_unused */,
+    11 /* galgasScanner4_1__23_usefull */,
+    2 /* galgasScanner4_1__2A_ */,
+    2 /* galgasScanner4_1__2C_ */,
+    2 /* galgasScanner4_1__2B_ */,
+    2 /* galgasScanner4_1__26__2B_ */,
+    2 /* galgasScanner4_1__26__2D_ */,
+    2 /* galgasScanner4_1__26__2A_ */,
+    2 /* galgasScanner4_1__26__2F_ */,
+    2 /* galgasScanner4_1__3E_ */,
+    2 /* galgasScanner4_1__3B_ */,
+    2 /* galgasScanner4_1__3A_ */,
+    2 /* galgasScanner4_1__3A__3E_ */,
+    2 /* galgasScanner4_1__2D_ */,
+    2 /* galgasScanner4_1__28_ */,
+    2 /* galgasScanner4_1__29_ */,
+    2 /* galgasScanner4_1__2D__3E_ */,
+    2 /* galgasScanner4_1__3D__3D_ */,
+    2 /* galgasScanner4_1__3D_ */,
+    2 /* galgasScanner4_1__26__26_ */,
+    2 /* galgasScanner4_1__25_ */,
+    2 /* galgasScanner4_1__5B_ */,
+    2 /* galgasScanner4_1__5D_ */,
+    2 /* galgasScanner4_1__2B__2B__3D_ */,
+    2 /* galgasScanner4_1__2E_ */,
+    2 /* galgasScanner4_1__40__28_ */,
+    2 /* galgasScanner4_1__2E__2E__2E_ */,
+    2 /* galgasScanner4_1__2E__2E__3C_ */,
+    2 /* galgasScanner4_1__2B__3D_ */,
+    2 /* galgasScanner4_1__2D__3D_ */,
+    2 /* galgasScanner4_1__2A__3D_ */,
+    2 /* galgasScanner4_1__2F__3D_ */,
+    2 /* galgasScanner4_1__26__3D_ */,
+    2 /* galgasScanner4_1__7C__3D_ */,
+    2 /* galgasScanner4_1__5E__3D_ */,
+    2 /* galgasScanner4_1__2F_ */,
+    2 /* galgasScanner4_1__21__3D_ */,
+    2 /* galgasScanner4_1__3E__3D_ */,
+    2 /* galgasScanner4_1__26_ */,
+    2 /* galgasScanner4_1__7B_ */,
+    2 /* galgasScanner4_1__7D_ */,
+    2 /* galgasScanner4_1__7C__7C_ */,
+    2 /* galgasScanner4_1__7C_ */,
+    2 /* galgasScanner4_1__5E_ */,
+    2 /* galgasScanner4_1__3E__3E_ */,
+    2 /* galgasScanner4_1__7E_ */,
+    2 /* galgasScanner4_1__3D__3D__3D_ */,
+    2 /* galgasScanner4_1__21__3D__3D_ */,
+    2 /* galgasScanner4_1__3F__5E_ */,
+    2 /* galgasScanner4_1__21__5E_ */,
+    2 /* galgasScanner4_1__2D__5E_ */
+  } ;
+  return (inTerminalIndex >= 0) ? kTerminalSymbolStyles [inTerminalIndex] : 0 ;
+}
+

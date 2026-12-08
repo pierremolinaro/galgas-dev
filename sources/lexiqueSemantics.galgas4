@@ -128,7 +128,7 @@ map @lexicalTagMap {
 
 struct @lexiqueAnalysisContext {
   public let @string mLexiqueName
-  public let @lexicalRoutineMap mLexicalRoutineMessageMap
+  public var @lexicalRoutineMap mLexicalRoutineMap
   public let @lexicalFunctionMap mLexicalFunctionMap
   public var @lexicalMessageMap mLexicalMessageMap
   public var @terminalMap mTerminalMap

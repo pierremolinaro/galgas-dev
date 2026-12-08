@@ -1,0 +1,296 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 2007, ..., 2026 Pierre Molinaro.
+//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+//--------------------------------------------------------------------------------------------------
+//   @lexicalRoutineOrFunctionFormalInputArgumentAST
+//--------------------------------------------------------------------------------------------------
+
+abstract class @lexicalRoutineOrFunctionFormalInputArgumentAST {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  abstract proc checkLexicalRoutineFormalArgument (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                                   @lexicalTypeEnum inLexicalRoutineFormalArgumentType)
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  abstract proc checkLexicalFunctionFormalArgument (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType)
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalAttributeInputArgumentAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalAttributeInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
+  private let @lstring mAttributeName
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalRoutineFormalArgument (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                                   @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Check attribute definition
+    ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey
+      (self.mAttributeName,
+      ?let attributeLexicalType
+    )
+  //--- Type check
+    if attributeLexicalType != inLexicalRoutineFormalArgumentType then
+      error self.mAttributeName:"type error, attribute type is @"
+      + attributeLexicalType.lexicalTypeBaseName
+      + " type, but lexical routine prototype requires @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalFunctionFormalArgument (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Check attribute definition
+    ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey
+      (self.mAttributeName,
+      ?let attributeLexicalType
+    )
+  //--- Type check
+    if attributeLexicalType != inLexicalRoutineFormalArgumentType then
+      error self.mAttributeName:"type error, attribute type is @"
+      + attributeLexicalType.lexicalTypeBaseName
+      + " type, but lexical routine prototype requires @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalCharacterInputArgumentAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
+  private let @lchar mCharacter
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalRoutineFormalArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                   @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Type check
+    if @lexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
+      error self.mCharacter:"type error, a literal character has @char"
+      + " type, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type value"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalFunctionFormalArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
+  //--- Type check
+    if @lexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
+      error self.mCharacter:"type error, a literal character has @char"
+      + " type, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type value"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+// @lexicalUnsignedInputArgumentAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalUnsignedInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
+  private let @lbigint mUnsigned
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+
+  override proc checkLexicalRoutineFormalArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                   @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Type check
+    if @lexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
+      error self.mUnsigned:"type error, a literal unsigned value has @u32"
+      + " type, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type value"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalFunctionFormalArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Type check
+    if @lexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
+      error self.mUnsigned:"type error, a literal character has @u32"
+      + " type, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type value"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalCurrentCharacterInputArgumentAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalCurrentCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
+  private let @location mLocation
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalRoutineFormalArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                   @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Type check
+    if @lexicalTypeEnum. lexicalType_char != inLexicalRoutineFormalArgumentType then
+      error self.mLocation:"type error, current character value has @char"
+      + " type, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type value"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalFunctionFormalArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
+  //--- Type check
+    if @lexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
+      error self.mLocation:"type error, current character value has @char"
+      + " type, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " type value"
+      
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//   @lexicalFunctionInputArgumentAST
+//--------------------------------------------------------------------------------------------------
+
+final class @lexicalFunctionInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
+  private let @lstring mFunctionName
+  private let [@lexicalRoutineOrFunctionFormalInputArgumentAST] mFunctionActualArgumentList
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalRoutineFormalArgument (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                                   @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  //--- Check attribute definition
+    ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey (
+      self.mFunctionName,
+      ?let lexicalFormalTypeList,
+      ?let returnedLexicalFormalType
+    )
+  //--- Returned type check
+    if returnedLexicalFormalType != inLexicalRoutineFormalArgumentType then
+      error self.mFunctionName:"type error, the function returns an @"
+      + returnedLexicalFormalType.lexicalTypeBaseName
+      + " value, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " value"
+      
+    end
+  //--- Check actual argument count
+    if lexicalFormalTypeList.count != self.mFunctionActualArgumentList.count then
+      error self.mFunctionName : "this lexical function names "
+      + self.mFunctionActualArgumentList.count.string
+      + " actual argument(s), but the prototype requires "
+      + lexicalFormalTypeList.count.string + " actual argument(s)"
+      
+    end
+  //--- Check actual argument against formal parameters
+    for formal in lexicalFormalTypeList, actual in self.mFunctionActualArgumentList do
+      actual.checkLexicalFunctionFormalArgument (
+        !?ioLexiqueAnalysisContext,
+        formal.mLexicalType
+      )
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc checkLexicalFunctionFormalArgument (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
+  //--- Check attribute definition
+    ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey (
+      self.mFunctionName,
+      ?let lexicalFormalTypeList,
+      ?let returnedLexicalFormalType
+    )
+  //--- Returned type check
+    if returnedLexicalFormalType != inLexicalRoutineFormalArgumentType then
+      error self.mFunctionName:"type error, the function returns an @"
+      + returnedLexicalFormalType.lexicalTypeBaseName
+      + " value, but lexical routine prototype requires an @"
+      + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
+      + " value"
+      
+    end
+  //--- Check actual argument count
+    if lexicalFormalTypeList.count != self.mFunctionActualArgumentList.count then
+      error self.mFunctionName: "this lexical function names "
+      + self.mFunctionActualArgumentList.count.string
+      + " actual argument(s), but the prototype requires "
+      + lexicalFormalTypeList.count.string + " actual argument(s)"
+      
+    end
+  //--- Check actual argument against formal parameters
+    for formal in lexicalFormalTypeList, actual in self.mFunctionActualArgumentList do
+      actual.checkLexicalFunctionFormalArgument (
+        !?ioLexiqueAnalysisContext,
+        formal.mLexicalType
+      )
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+

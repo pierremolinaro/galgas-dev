@@ -41,36 +41,6 @@ struct @templateReplacementAST {
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @abstractLexicalRuleAST {
-
-  abstract proc checkLexicalRule (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext)
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
-func [@abstractLexicalRuleAST].useLoopLocalVar () -> @bool {
-  result = false
-  for lexicalRule in self while not result do
-    result = lexicalRule.lexicalRuleUsesLoopLocalVar
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalImplicitRuleAST : @abstractLexicalRuleAST {
-  private let @lstring mListName
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalExplicitRuleAST : @abstractLexicalRuleAST {
-  private let @lexicalExpressionAST mLexicalRuleExpression
-  private let [@lexicalInstructionAST] mInstructionList
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @lexicalMessageDeclarationAST {
   public let @lstring mMessageName
   public let @lstring mMessageValue
@@ -162,84 +132,6 @@ struct @lexicalSelectBranchAST {
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @lexicalRoutineOrFunctionFormalInputArgumentAST {
-
-  abstract proc checkLexicalRoutineCallArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                 @lexicalTypeEnum _inLexicalRoutineFormalArgumentType)
-
-  abstract proc checkLexicalFunctionCallArgument (?!@lexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                  @lexicalTypeEnum _inLexicalRoutineFormalArgumentType)
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalAttributeInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lstring mAttributeName
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lchar mCharacter
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalUnsignedInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lbigint mUnsigned
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalCurrentCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @location mLocation
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @lexicalFunctionInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lstring mFunctionName
-  private let [@lexicalRoutineOrFunctionFormalInputArgumentAST] mFunctionActualArgumentList
-}
-
-//--------------------------------------------------------------------------------------------------
-
-enum @lexicalArgumentModeAST #equatable {
-  case lexicalInputMode
-  case lexicalInputOutputMode
-}
-
-func @lexicalArgumentModeAST.lexicalFormalModeName () -> @string {
-  switch self
-  case lexicalInputMode       : result = "!"
-  case lexicalInputOutputMode : result = "?!"
-  end
-}
-
-func @lexicalArgumentModeAST.cppConstInFormalArgument () -> @string {
-  switch self
-  case lexicalInputMode       : result = "const "
-  case lexicalInputOutputMode : result = ""
-  end
-}
-
-func @lexicalArgumentModeAST.cppReferenceInFormalArgument () -> @string {
-  switch self
-  case lexicalInputMode       : result = ""
-  case lexicalInputOutputMode : result = " &"
-  end
-}
-
-func @lexicalArgumentModeAST.cocoaPointerInFormalArgument () -> @string {
-  switch self
-  case lexicalInputMode       : result = ""
-  case lexicalInputOutputMode : result = " *"
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @indexingAST {
   public let @lstring mIndexName
   public let @lstring mIndexComment
@@ -279,13 +171,13 @@ map @lexicalTypeMap {
 
 let @lexicalTypeMap gLexicalTypeMap = {
   result = @()
-  !?result.insertKey ("string".here, .lexicalType_string)
-  !?result.insertKey ("char".here, .lexicalType_char)
-  !?result.insertKey ("u32".here, .lexicalType_u32)
-  !?result.insertKey ("u64".here, .lexicalType_u64)
-  !?result.insertKey ("s32".here, .lexicalType_s32)
-  !?result.insertKey ("s64".here, .lexicalType_s64)
-  !?result.insertKey ("f64".here, .lexicalType_f64)
+  !?result.insertKey ("string".nowhere, .lexicalType_string)
+  !?result.insertKey ("char".nowhere, .lexicalType_char)
+  !?result.insertKey ("u32".nowhere, .lexicalType_u32)
+  !?result.insertKey ("u64".nowhere, .lexicalType_u64)
+  !?result.insertKey ("s32".nowhere, .lexicalType_s32)
+  !?result.insertKey ("s64".nowhere, .lexicalType_s64)
+  !?result.insertKey ("f64".nowhere, .lexicalType_f64)
   !?result.insertKey ("bigint".here, .lexicalType_bigint)
 }
 
@@ -301,23 +193,22 @@ map @lexicalAttributeMap {
 //   B U I L D    L E X I C A L    A T T R I B U T E    M A P
 //--------------------------------------------------------------------------------------------------
 
-proc buildLexicalAttributeMap
-  (let @lexicalTypeMap inLexicalTypeMap,
-  let [@lexicalAttributeAST] inLexicalAttributeList,
-  ?!@lexicalAttributeMap ioLexicalAttributeMap ) {
+proc buildLexicalPropertyMap (let @lexicalTypeMap inLexicalTypeMap,
+                              let [@lexicalAttributeAST] inLexicalAttributeList,
+                              ?!@lexicalAttributeMap ioLexicalAttributeMap) {
   for lexicalAttribute in inLexicalAttributeList do
     if inLexicalTypeMap.contains (lexicalAttribute.mTypeName.string) then
       inLexicalTypeMap.searchKey (lexicalAttribute.mTypeName, ?let @lexicalTypeEnum lexicalType)
       !?ioLexicalAttributeMap.insertKey (lexicalAttribute.mName, lexicalType)
     else
       var @string m = ""
-      m += "the @" + lexicalAttribute.mTypeName + " type is not a valid lexical attribute type; are allowed:"
+      m += "the @" + lexicalAttribute.mTypeName + " type is not a valid lexical property type; are allowed:"
       for entry in inLexicalTypeMap do
         m += " @" + entry.lkey
       between
         m += ","
       end
-      error lexicalAttribute.mTypeName: m
+      error lexicalAttribute.mTypeName : m
     end
   end
 }

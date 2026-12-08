@@ -1124,6 +1124,14 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual void nt_lexical_5F_property_5F_declaration_ (GGS__5B_lexicalAttributeAST_5D_ & ioArgument0,
                                                                Lexique_galgasScanner_34_ * inCompiler) ;
 
+//------------------------------------- 'lexical_routine' non terminal
+//--- indexing
+  public: virtual void nt_lexical_5F_routine_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_lexical_5F_routine_ (GGS__5B_lexicalRoutineAST_5D_ & ioArgument0,
+                                               Lexique_galgasScanner_34_ * inCompiler) ;
+
 //------------------------------------- 'lexical_send_instruction' non terminal
 //--- indexing
   public: virtual void nt_lexical_5F_send_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
@@ -1864,6 +1872,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_25 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_26 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_27 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_GuiComponentSyntax_0 (Lexique_galgasScanner_34_ *) ;
 
