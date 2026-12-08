@@ -2663,7 +2663,7 @@ class GGS_u_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
   public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
-  public: inline uint32_t uintValue (void) const { return mU32 ; }
+  public: inline uint32_t u32 (void) const { return mU32 ; }
   public: inline void increment (void) { mU32 += 1 ; }
 
 //--------------------------------- Default constructor

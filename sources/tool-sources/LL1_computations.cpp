@@ -466,7 +466,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
   bool first = true ;
   while (nonTerminal.hasCurrentObject ()) {
     printProductions (inPureBNFproductions, inVocabulary,  inLexiqueName,
-                      (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue (), productionIndex, first,
+                      (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 (), productionIndex, first,
                       productionRulesIndex, productionRulesTitle,
                       productionRuleDescription,
                       firstProductionRuleIndex, ioCppFileContents) ;
@@ -551,7 +551,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
   nonTerminal.rewind () ;
   while (nonTerminal.hasCurrentObject ()) {
     printDecisionTable (inPureBNFproductions, inVocabulary, inLexiqueName,
-                        (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue (), decisionTableIndex,
+                        (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 (), decisionTableIndex,
                         productionDecisionIndex, ioCppFileContents) ;
     nonTerminal.gotoNextObject () ;
   }
@@ -585,7 +585,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
   nonTerminal.rewind () ;
   while (nonTerminal.hasCurrentObject ()) {
     ioCppFileContents.appendCppTitleComment (String ("'") + nonTerminal.current (HERE).mProperty_mNonTerminalSymbol.mProperty_string.stringValue () + "' non terminal implementation") ;
-    const bool existeProduction = inPureBNFproductions.tableauIndicePremiereProduction ((int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue () COMMA_HERE) >= 0 ;
+    const bool existeProduction = inPureBNFproductions.tableauIndicePremiereProduction ((int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 () COMMA_HERE) >= 0 ;
   //--- Indexing ?
     ioCppFileContents.appendCString ("void cGrammar_") ;
     ioCppFileContents.appendString (inTargetFileName.identifierRepresentation ()) ;
@@ -596,7 +596,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
     ioCppFileContents.appendCString (" * ") ;
     ioCppFileContents.appendString (existeProduction ? "inLexique" : "");
     ioCppFileContents.appendCString (") {\n") ;
-    engendrerAiguillageNonTerminaux (inVocabulary, (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue (), 0,
+    engendrerAiguillageNonTerminaux (inVocabulary, (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 (), 0,
                                      inPureBNFproductions, ioCppFileContents,
                                      "indexing",
                                      "") ;
@@ -649,7 +649,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
       ioCppFileContents.appendCString (" * ") ;
       ioCppFileContents.appendString (existeProduction ? "inLexique" : "") ;
       ioCppFileContents.appendCString (") {\n") ;
-      engendrerAiguillageNonTerminaux (inVocabulary, (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue (), numeroParametre,
+      engendrerAiguillageNonTerminaux (inVocabulary, (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 (), numeroParametre,
                                        inPureBNFproductions, ioCppFileContents,
                                        currentAltForNonTerminal.current (HERE).mProperty_lkey.mProperty_string.stringValue (),
                                        inSyntaxDirectedTranslationVarName) ;
@@ -657,7 +657,7 @@ generate_LL1_grammar_Cpp_file (const GGS_nonTerminalSymbolSortedArrayForGrammarA
       currentAltForNonTerminal.gotoNextObject () ;
     }
   //--- Generate 'startParsing' proc ?
-    if (nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue () == inOriginalGrammarStartSymbol) {
+    if (nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 () == inOriginalGrammarStartSymbol) {
       ioCppFileContents.appendCString ("void cGrammar_") ;
       ioCppFileContents.appendString (inTargetFileName.identifierRepresentation ()) ;
       ioCppFileContents.appendCString ("::performIndexing (Compiler * inCompiler,\n"

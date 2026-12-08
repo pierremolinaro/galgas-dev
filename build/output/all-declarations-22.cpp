@@ -2246,7 +2246,7 @@ void cPtr_getterCallExpressionForGeneration::method_generateExpression (GGS_stri
       extensionMethod_addHeaderFileName (var_baseType_12870, ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 261)) ;
       GGS_bool var_searching_12985 = GGS_bool (true) ;
       if (GGS_u_33__32_::class_func_max (SOURCE_FILE ("expression-getter-call.galgas4", 263)).isValid ()) {
-        uint32_t variant_13008 = GGS_u_33__32_::class_func_max (SOURCE_FILE ("expression-getter-call.galgas4", 263)).uintValue () ;
+        uint32_t variant_13008 = GGS_u_33__32_::class_func_max (SOURCE_FILE ("expression-getter-call.galgas4", 263)).u32 () ;
         bool loop_13008 = true ;
         while (loop_13008) {
           loop_13008 = var_searching_12985.isValid () ;

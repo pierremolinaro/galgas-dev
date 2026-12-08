@@ -245,7 +245,7 @@ void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::setter_remove (GGS_sort
                                                                         COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -301,7 +301,7 @@ GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedAr
                                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis result ;
   if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
+    const int32_t startIndex = int32_t (inIndex.u32 ()) ;
     if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -327,8 +327,8 @@ GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedAr
                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -395,7 +395,7 @@ GGS_sortedNonTerminalSymbolForGrammarAnalysis GGS_nonTerminalSymbolSortedArrayFo
                                                                                                                       COMMA_LOCATION_ARGS) const {
   GGS_sortedNonTerminalSymbolForGrammarAnalysis result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{

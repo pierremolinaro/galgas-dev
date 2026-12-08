@@ -153,7 +153,7 @@ void GGS_%!TYPE_IDENTIFIER%::setter_remove (%?^%GGS_%!ELEMENT_TYPE_IDENTIFIER% &
       %!^%COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -209,7 +209,7 @@ GGS_%!TYPE_IDENTIFIER% GGS_%!TYPE_IDENTIFIER%::getter_removingFirst (%?^%const G
         %!^%COMMA_LOCATION_ARGS) const {
   GGS_%!TYPE_IDENTIFIER% result ;
   if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
+    const int32_t startIndex = int32_t (inIndex.u32 ()) ;
     if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -235,8 +235,8 @@ GGS_%!TYPE_IDENTIFIER% GGS_%!TYPE_IDENTIFIER%::getter_sublist (%?^%const GGS_u_3
         %!^%COMMA_LOCATION_ARGS) const {
   GGS_%!TYPE_IDENTIFIER% result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS_%!TYPE_IDENTIFIER%::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -303,7 +303,7 @@ GGS_%!ELEMENT_TYPE_IDENTIFIER% GGS_%!TYPE_IDENTIFIER%::readSubscript__3F_ (%?^%c
       %!^%COMMA_LOCATION_ARGS) const {
   GGS_%!ELEMENT_TYPE_IDENTIFIER% result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{

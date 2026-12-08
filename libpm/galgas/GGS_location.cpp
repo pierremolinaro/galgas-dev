@@ -372,9 +372,9 @@ GGS_location GGS_location::getter_advancing (const GGS_u_33__32_ & inAmount
   GGS_location result ;
   if (isValid () && inAmount.isValid ()) {
     LocationInSource newStartLocation = startLocation () ;
-    newStartLocation.goForward (inAmount.uintValue()) ;
+    newStartLocation.goForward (inAmount.u32()) ;
     LocationInSource newEndLocation = endLocation () ;
-    newEndLocation.goForward (inAmount.uintValue()) ;
+    newEndLocation.goForward (inAmount.u32()) ;
     macroMyNew (result.mInternalLocation, InternalLocation (sourceText (), newStartLocation, newEndLocation))
   }
   return result ;
@@ -387,7 +387,7 @@ GGS_location GGS_location::getter_setting (const GGS_u_33__32_ & inLength
   GGS_location result ;
   if (isValid () && inLength.isValid ()) {
     LocationInSource newEndLocation = startLocation () ;
-    newEndLocation.goForward (inLength.uintValue()) ;
+    newEndLocation.goForward (inLength.u32()) ;
     macroMyNew (result.mInternalLocation, InternalLocation (sourceText (), startLocation (), newEndLocation))
   }
   return result ;

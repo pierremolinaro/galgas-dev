@@ -2933,7 +2933,7 @@ GGS_bool GGS_lexicalStyleMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                     COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -3634,7 +3634,7 @@ void GGS__5B_projectBuildOption_5D_::setter_insert (const GGS_projectBuildOption
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -3656,7 +3656,7 @@ void GGS__5B_projectBuildOption_5D_::setter_remove (GGS_projectBuildOption & out
                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -3712,7 +3712,7 @@ GGS__5B_projectBuildOption_5D_ GGS__5B_projectBuildOption_5D_::getter_removingFi
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_projectBuildOption_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -3741,7 +3741,7 @@ GGS__5B_projectBuildOption_5D_ GGS__5B_projectBuildOption_5D_::getter_removingLa
                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_projectBuildOption_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -3771,8 +3771,8 @@ GGS__5B_projectBuildOption_5D_ GGS__5B_projectBuildOption_5D_::getter_sublist (c
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_projectBuildOption_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_projectBuildOption_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -3839,7 +3839,7 @@ GGS_projectBuildOption GGS__5B_projectBuildOption_5D_::readSubscript__3F_ (const
                                                                            COMMA_LOCATION_ARGS) const {
   GGS_projectBuildOption result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -3861,7 +3861,7 @@ void GGS__5B_projectBuildOption_5D_::writeSubscript__3F_ (const GGS_u_33__32_ in
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -4962,7 +4962,7 @@ void GGS__5B_formalParameterAST_5D_::setter_insert (const GGS_formalParameterAST
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -4984,7 +4984,7 @@ void GGS__5B_formalParameterAST_5D_::setter_remove (GGS_formalParameterAST & out
                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5040,7 +5040,7 @@ GGS__5B_formalParameterAST_5D_ GGS__5B_formalParameterAST_5D_::getter_removingFi
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -5069,7 +5069,7 @@ GGS__5B_formalParameterAST_5D_ GGS__5B_formalParameterAST_5D_::getter_removingLa
                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -5099,8 +5099,8 @@ GGS__5B_formalParameterAST_5D_ GGS__5B_formalParameterAST_5D_::getter_sublist (c
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterAST_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_formalParameterAST_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -5167,7 +5167,7 @@ GGS_formalParameterAST GGS__5B_formalParameterAST_5D_::readSubscript__3F_ (const
                                                                            COMMA_LOCATION_ARGS) const {
   GGS_formalParameterAST result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -5189,7 +5189,7 @@ void GGS__5B_formalParameterAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ in
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5390,7 +5390,7 @@ void GGS__5B_typedProperty_5D_::setter_insert (const GGS_typedProperty inValue,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5412,7 +5412,7 @@ void GGS__5B_typedProperty_5D_::setter_remove (GGS_typedProperty & outValue,
                                                COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5468,7 +5468,7 @@ GGS__5B_typedProperty_5D_ GGS__5B_typedProperty_5D_::getter_removingFirst (const
                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_typedProperty_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -5497,7 +5497,7 @@ GGS__5B_typedProperty_5D_ GGS__5B_typedProperty_5D_::getter_removingLast (const 
                                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_typedProperty_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -5527,8 +5527,8 @@ GGS__5B_typedProperty_5D_ GGS__5B_typedProperty_5D_::getter_sublist (const GGS_u
                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_typedProperty_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_typedProperty_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -5595,7 +5595,7 @@ GGS_typedProperty GGS__5B_typedProperty_5D_::readSubscript__3F_ (const GGS_u_33_
                                                                  COMMA_LOCATION_ARGS) const {
   GGS_typedProperty result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -5617,7 +5617,7 @@ void GGS__5B_typedProperty_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5818,7 +5818,7 @@ void GGS__5B_enumerationDescriptor_5D_::setter_insert (const GGS_enumerationDesc
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5840,7 +5840,7 @@ void GGS__5B_enumerationDescriptor_5D_::setter_remove (GGS_enumerationDescriptor
                                                        COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -5896,7 +5896,7 @@ GGS__5B_enumerationDescriptor_5D_ GGS__5B_enumerationDescriptor_5D_::getter_remo
                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_enumerationDescriptor_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -5925,7 +5925,7 @@ GGS__5B_enumerationDescriptor_5D_ GGS__5B_enumerationDescriptor_5D_::getter_remo
                                                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_enumerationDescriptor_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -5955,8 +5955,8 @@ GGS__5B_enumerationDescriptor_5D_ GGS__5B_enumerationDescriptor_5D_::getter_subl
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_enumerationDescriptor_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_enumerationDescriptor_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -6023,7 +6023,7 @@ GGS_enumerationDescriptor GGS__5B_enumerationDescriptor_5D_::readSubscript__3F_ 
                                                                                  COMMA_LOCATION_ARGS) const {
   GGS_enumerationDescriptor result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -6045,7 +6045,7 @@ void GGS__5B_enumerationDescriptor_5D_::writeSubscript__3F_ (const GGS_u_33__32_
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -6448,7 +6448,7 @@ GGS_bool GGS_propertyMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                 COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -7026,7 +7026,7 @@ GGS_bool GGS_initializerMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -7482,7 +7482,7 @@ GGS_bool GGS_classFunctionMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                      COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -8074,7 +8074,7 @@ GGS_bool GGS_getterMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -8914,7 +8914,7 @@ GGS_bool GGS_setterMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -9630,7 +9630,7 @@ GGS_bool GGS_instanceMethodMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -10429,7 +10429,7 @@ GGS_bool GGS_classMethodMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -10959,7 +10959,7 @@ GGS_bool GGS_readSubscriptMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                      COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -11476,7 +11476,7 @@ GGS_bool GGS_writeSubscriptMap::getter_hasKeyAtLevel (const GGS_string & inKey,
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.uintValue ())) ;
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -12701,7 +12701,7 @@ void GGS__5B_functionSignatureElement_5D_::setter_insert (const GGS_functionSign
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -12723,7 +12723,7 @@ void GGS__5B_functionSignatureElement_5D_::setter_remove (GGS_functionSignatureE
                                                           COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -12779,7 +12779,7 @@ GGS__5B_functionSignatureElement_5D_ GGS__5B_functionSignatureElement_5D_::gette
                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_functionSignatureElement_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -12808,7 +12808,7 @@ GGS__5B_functionSignatureElement_5D_ GGS__5B_functionSignatureElement_5D_::gette
                                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_functionSignatureElement_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -12838,8 +12838,8 @@ GGS__5B_functionSignatureElement_5D_ GGS__5B_functionSignatureElement_5D_::gette
                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_functionSignatureElement_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -12906,7 +12906,7 @@ GGS_functionSignatureElement GGS__5B_functionSignatureElement_5D_::readSubscript
                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_functionSignatureElement result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -12928,7 +12928,7 @@ void GGS__5B_functionSignatureElement_5D_::writeSubscript__3F_ (const GGS_u_33__
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -13238,7 +13238,7 @@ void GGS__5B_nonTerminalLabelAST_5D_::setter_insert (const GGS_nonTerminalLabelA
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -13260,7 +13260,7 @@ void GGS__5B_nonTerminalLabelAST_5D_::setter_remove (GGS_nonTerminalLabelAST & o
                                                      COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -13316,7 +13316,7 @@ GGS__5B_nonTerminalLabelAST_5D_ GGS__5B_nonTerminalLabelAST_5D_::getter_removing
                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_nonTerminalLabelAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -13345,7 +13345,7 @@ GGS__5B_nonTerminalLabelAST_5D_ GGS__5B_nonTerminalLabelAST_5D_::getter_removing
                                                                                       COMMA_LOCATION_ARGS) const {
   GGS__5B_nonTerminalLabelAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -13375,8 +13375,8 @@ GGS__5B_nonTerminalLabelAST_5D_ GGS__5B_nonTerminalLabelAST_5D_::getter_sublist 
                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_nonTerminalLabelAST_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_nonTerminalLabelAST_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -13443,7 +13443,7 @@ GGS_nonTerminalLabelAST GGS__5B_nonTerminalLabelAST_5D_::readSubscript__3F_ (con
                                                                              COMMA_LOCATION_ARGS) const {
   GGS_nonTerminalLabelAST result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -13465,7 +13465,7 @@ void GGS__5B_nonTerminalLabelAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ i
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -13765,7 +13765,7 @@ void GGS__5B_signatureElementForGrammarAnalysis_5D_::setter_insert (const GGS_si
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -13787,7 +13787,7 @@ void GGS__5B_signatureElementForGrammarAnalysis_5D_::setter_remove (GGS_signatur
                                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -13843,7 +13843,7 @@ GGS__5B_signatureElementForGrammarAnalysis_5D_ GGS__5B_signatureElementForGramma
                                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_signatureElementForGrammarAnalysis_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -13872,7 +13872,7 @@ GGS__5B_signatureElementForGrammarAnalysis_5D_ GGS__5B_signatureElementForGramma
                                                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_signatureElementForGrammarAnalysis_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -13902,8 +13902,8 @@ GGS__5B_signatureElementForGrammarAnalysis_5D_ GGS__5B_signatureElementForGramma
                                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_signatureElementForGrammarAnalysis_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_signatureElementForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -13970,7 +13970,7 @@ GGS_signatureElementForGrammarAnalysis GGS__5B_signatureElementForGrammarAnalysi
                                                                                                            COMMA_LOCATION_ARGS) const {
   GGS_signatureElementForGrammarAnalysis result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -13992,7 +13992,7 @@ void GGS__5B_signatureElementForGrammarAnalysis_5D_::writeSubscript__3F_ (const 
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -14193,7 +14193,7 @@ void GGS__5B_syntaxInstructionAST_5D_::setter_insert (const GGS_syntaxInstructio
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -14215,7 +14215,7 @@ void GGS__5B_syntaxInstructionAST_5D_::setter_remove (GGS_syntaxInstructionAST &
                                                       COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -14271,7 +14271,7 @@ GGS__5B_syntaxInstructionAST_5D_ GGS__5B_syntaxInstructionAST_5D_::getter_removi
                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_syntaxInstructionAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -14300,7 +14300,7 @@ GGS__5B_syntaxInstructionAST_5D_ GGS__5B_syntaxInstructionAST_5D_::getter_removi
                                                                                         COMMA_LOCATION_ARGS) const {
   GGS__5B_syntaxInstructionAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -14330,8 +14330,8 @@ GGS__5B_syntaxInstructionAST_5D_ GGS__5B_syntaxInstructionAST_5D_::getter_sublis
                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_syntaxInstructionAST_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_syntaxInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -14398,7 +14398,7 @@ GGS_syntaxInstructionAST GGS__5B_syntaxInstructionAST_5D_::readSubscript__3F_ (c
                                                                                COMMA_LOCATION_ARGS) const {
   GGS_syntaxInstructionAST result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -14420,7 +14420,7 @@ void GGS__5B_syntaxInstructionAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ 
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -14621,7 +14621,7 @@ void GGS__5B_ruleDeclarationAST_5D_::setter_insert (const GGS_ruleDeclarationAST
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -14643,7 +14643,7 @@ void GGS__5B_ruleDeclarationAST_5D_::setter_remove (GGS_ruleDeclarationAST & out
                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -14699,7 +14699,7 @@ GGS__5B_ruleDeclarationAST_5D_ GGS__5B_ruleDeclarationAST_5D_::getter_removingFi
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_ruleDeclarationAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -14728,7 +14728,7 @@ GGS__5B_ruleDeclarationAST_5D_ GGS__5B_ruleDeclarationAST_5D_::getter_removingLa
                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_ruleDeclarationAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -14758,8 +14758,8 @@ GGS__5B_ruleDeclarationAST_5D_ GGS__5B_ruleDeclarationAST_5D_::getter_sublist (c
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_ruleDeclarationAST_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_ruleDeclarationAST_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -14826,7 +14826,7 @@ GGS_ruleDeclarationAST GGS__5B_ruleDeclarationAST_5D_::readSubscript__3F_ (const
                                                                            COMMA_LOCATION_ARGS) const {
   GGS_ruleDeclarationAST result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -14848,7 +14848,7 @@ void GGS__5B_ruleDeclarationAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ in
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -15049,7 +15049,7 @@ void GGS__5B_formalParameterForGeneration_5D_::setter_insert (const GGS_formalPa
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
-    const int32_t idx = int32_t (inInsertionIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
       String errorMessage = "'insert' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -15071,7 +15071,7 @@ void GGS__5B_formalParameterForGeneration_5D_::setter_remove (GGS_formalParamete
                                                               COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
-    const int32_t idx = int32_t (inRemoveIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "'remove' setter call with index " ;
       errorMessage.appendSigned (idx) ;
@@ -15127,7 +15127,7 @@ GGS__5B_formalParameterForGeneration_5D_ GGS__5B_formalParameterForGeneration_5D
                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterForGeneration_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -15156,7 +15156,7 @@ GGS__5B_formalParameterForGeneration_5D_ GGS__5B_formalParameterForGeneration_5D
                                                                                                         COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterForGeneration_5D_ result ;
   if (isValid () && inCount.isValid ()) {
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
@@ -15186,8 +15186,8 @@ GGS__5B_formalParameterForGeneration_5D_ GGS__5B_formalParameterForGeneration_5D
                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_formalParameterForGeneration_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
-    const int32_t startIndex = int32_t (inStartIndex.uintValue ()) ;
-    const int32_t length = int32_t (inLength.uintValue ()) ;
+    const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
+    const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
       result = GGS__5B_formalParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
@@ -15254,7 +15254,7 @@ GGS_formalParameterForGeneration GGS__5B_formalParameterForGeneration_5D_::readS
                                                                                                COMMA_LOCATION_ARGS) const {
   GGS_formalParameterForGeneration result ;
   if (isValid () && inIndex.isValid ()) {
-    const uint32_t idx = inIndex.uintValue () ;
+    const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
       result = mSharedArray (int32_t (idx) COMMA_HERE) ;
     }else{
@@ -15276,7 +15276,7 @@ void GGS__5B_formalParameterForGeneration_5D_::writeSubscript__3F_ (const GGS_u_
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
       String errorMessage = "write subscript call with index " ;
       errorMessage.appendSigned (idx) ;

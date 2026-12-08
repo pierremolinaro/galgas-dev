@@ -125,7 +125,7 @@ GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
   GGS_string result ;
   if (inString.isValid () && inCount.isValid ()) {
     String s ;
-    for (uint32_t i=0 ; i<inCount.uintValue () ; i++) {
+    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
       s.appendString (inString.stringValue ()) ;
     }
     result = GGS_string (s) ;
@@ -225,7 +225,7 @@ GGS_string GGS_string::class_func_stringWithSequenceOfCharacters (const GGS_char
   if ((inCount.isValid ()) && (inCharacter.isValid ())) {
     const utf32 character = inCharacter.charValue () ;
     String s ;
-    for (uint32_t i=0 ; i<inCount.uintValue () ; i++) {
+    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {
       s.appendChar (character) ;
     }
     result = GGS_string (s) ;
@@ -644,7 +644,7 @@ void GGS_string::setter_appendSpacesUntilColumn (GGS_u_33__32_ inColumnIndex,
                                                     Compiler * /* inCompiler */
                                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inColumnIndex.isValid ()) {
-    mString.appendSpacesUntilColumn (inColumnIndex.uintValue ()) ;
+    mString.appendSpacesUntilColumn (inColumnIndex.u32 ()) ;
   }
 }
 
@@ -654,11 +654,11 @@ void GGS_string::setter_setCapacity (GGS_u_33__32_ inNewCapacity,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inNewCapacity.isValid ()) {
-    if (inNewCapacity.uintValue () <= ((uint32_t) INT32_MAX)) {
-      mString.setCapacity (int32_t (inNewCapacity.uintValue ())) ;
+    if (inNewCapacity.u32 () <= ((uint32_t) INT32_MAX)) {
+      mString.setCapacity (int32_t (inNewCapacity.u32 ())) ;
     }else{
       String message = "setCapacity argument value (" ;
-      message.appendUnsigned (inNewCapacity.uintValue ()) ;
+      message.appendUnsigned (inNewCapacity.u32 ()) ;
       message.appendCString (") too large (should be <= 2**31-1)") ;
       inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
     }
@@ -671,7 +671,7 @@ void GGS_string::setter_incIndentation (GGS_u_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
-    mString.incIndentation ((int32_t) inIndentation.uintValue ()) ;
+    mString.incIndentation ((int32_t) inIndentation.u32 ()) ;
   }
 }
 
@@ -681,7 +681,7 @@ void GGS_string::setter_decIndentation (GGS_u_33__32_ inIndentation,
                                            Compiler * /* inCompiler */
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inIndentation.isValid ()) {
-    mString.incIndentation (- ((int32_t) inIndentation.uintValue ())) ;
+    mString.incIndentation (- ((int32_t) inIndentation.u32 ())) ;
   }
 }
 
@@ -692,7 +692,7 @@ void GGS_string::setter_setCharacterAtIndex (GGS_char inCharacter,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
-    const int32_t idx = (int32_t) inIndex.uintValue () ;
+    const int32_t idx = (int32_t) inIndex.u32 () ;
     const int32_t stringLength = mString.length () ;
     if (idx >= stringLength) {
       String message = "string index (" ;
@@ -714,7 +714,7 @@ void GGS_string::setter_insertCharacterAtIndex (GGS_char inCharacter,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     const int32_t stringLength = mString.length () ;
     if (idx > stringLength) {
       String message = "string index (" ;
@@ -737,7 +737,7 @@ void GGS_string::setter_removeCharacterAtIndex (GGS_char & outChar,
                                                    COMMA_LOCATION_ARGS) {
   outChar.drop () ;
   if (isValid () && (inIndex.isValid ())) {
-    const int32_t idx = int32_t (inIndex.uintValue ()) ;
+    const int32_t idx = int32_t (inIndex.u32 ()) ;
     const int32_t stringLength = mString.length () ;
     if (idx >= stringLength) {
       String message = "string index (" ;

@@ -146,7 +146,7 @@ final class @templateBlockInstructionForGeneration : @templateInstructionForGene
   //--- Expression
     self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let indendationVarCppName)
     ioGeneratedCode += "if (" + indendationVarCppName + ".isValid ()) {\n"
-    ioGeneratedCode += "  result.incIndentation (int32_t (" + indendationVarCppName + ".uintValue ())) ;\n"
+    ioGeneratedCode += "  result.incIndentation (int32_t (" + indendationVarCppName + ".u32 ())) ;\n"
     ioGeneratedCode += "}\n"
     templateCodeGenerationForListInstruction (
       self.mBlockInstructionList,
@@ -157,7 +157,7 @@ final class @templateBlockInstructionForGeneration : @templateInstructionForGene
       !?ioUseColumnMarker
     )
     ioGeneratedCode += "if (" + indendationVarCppName + ".isValid ()) {\n"
-    ioGeneratedCode += "  result.incIndentation (- int32_t (" + indendationVarCppName + ".uintValue ())) ;\n"
+    ioGeneratedCode += "  result.incIndentation (- int32_t (" + indendationVarCppName + ".u32 ())) ;\n"
     ioGeneratedCode += "}\n"
   }
 

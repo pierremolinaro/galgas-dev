@@ -5135,7 +5135,7 @@ void cParser_templateSyntax::rule_templateSyntax_for_5F_instruction_5F_element_i
     }
   }
   if (var_n_2299.isValid ()) {
-    uint32_t variant_2397 = var_n_2299.uintValue () ;
+    uint32_t variant_2397 = var_n_2299.u32 () ;
     bool loop_2397 = true ;
     while (loop_2397) {
       loop_2397 = GGS_bool (ComparisonKind::greaterThan, var_n_2299.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;

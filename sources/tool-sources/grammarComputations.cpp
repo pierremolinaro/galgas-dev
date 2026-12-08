@@ -376,7 +376,7 @@ analyzeGrammar (Compiler * inCompiler,
   //--- Build vocabulary
     vocabulary.buildVocabulary (inTerminalSymbolMap,
                                 inNonTerminalSymbolSortedListForGrammarAnalysis,
-                                inOriginalGrammarStartSymbol.uintValue ()) ;
+                                inOriginalGrammarStartSymbol.u32 ()) ;
 
   //--- Build pure BNFproductions, add new non terminal symbols from 'repeat' and 'select' instructions
     buildPureBNFgrammar (inSyntaxComponentsList, vocabulary, pureBNFproductions) ;
@@ -533,7 +533,7 @@ analyzeGrammar (Compiler * inCompiler,
                       FIRSTsets,
                       FOLLOWsets,
                       inNonTerminalSymbolSortedListForGrammarAnalysis,
-                      inOriginalGrammarStartSymbol.uintValue (),
+                      inOriginalGrammarStartSymbol.u32 (),
                       inTargetFileName.mProperty_string.stringValue (),
                       inTemplateDescriptorString,
                       ioCppFileContents,
@@ -556,7 +556,7 @@ analyzeGrammar (Compiler * inCompiler,
                       inPopulateHTMLHelperString,
                       FOLLOWarray,
                       inNonTerminalSymbolSortedListForGrammarAnalysis,
-                      inOriginalGrammarStartSymbol.uintValue (),
+                      inOriginalGrammarStartSymbol.u32 (),
                       inTargetFileName.mProperty_string.stringValue (),
                       inTemplateDescriptorString,
                       ioCppFileContents,
@@ -583,7 +583,7 @@ analyzeGrammar (Compiler * inCompiler,
                       FIRSTarray,
                       vocabularyDerivingToEmpty_Array,
                       inNonTerminalSymbolSortedListForGrammarAnalysis,
-                      inOriginalGrammarStartSymbol.uintValue (),
+                      inOriginalGrammarStartSymbol.u32 (),
                       inTargetFileName.mProperty_string.stringValue (),
                       inTemplateDescriptorString,
                       ioCppFileContents,
@@ -735,7 +735,7 @@ routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F_
 //    swiftDescription.appendString (grammarName) ;
 //    swiftDescription.appendString ("_startSymbol : ") ;
 //    swiftDescription.appendString (grammarName) ;
-//    const GGS_lstring startSymbol = inNonTerminalSymbolSortedListForGrammarAnalysis.sortedElementArray () (int32_t (inOriginalGrammarStartSymbol.uintValue()) COMMA_HERE).mProperty_mNonTerminalSymbol ;
+//    const GGS_lstring startSymbol = inNonTerminalSymbolSortedListForGrammarAnalysis.sortedElementArray () (int32_t (inOriginalGrammarStartSymbol.u32()) COMMA_HERE).mProperty_mNonTerminalSymbol ;
 //    swiftDescription.appendString ("_terminal = .`") ;
 //    swiftDescription.appendString (startSymbol.mProperty_string.stringValue ()) ;
 //    swiftDescription.appendString ("` \n\n") ;

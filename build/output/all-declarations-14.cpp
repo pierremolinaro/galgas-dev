@@ -3397,7 +3397,7 @@ void cParser_galgas_34_ParameterArgumentSyntax::rule_galgas_34_ParameterArgument
     }
     if (GalgasBool::boolFalse == test_2) {
       if (var_n_5689.isValid ()) {
-        uint32_t variant_5924 = var_n_5689.uintValue () ;
+        uint32_t variant_5924 = var_n_5689.u32 () ;
         bool loop_5924 = true ;
         while (loop_5924) {
           loop_5924 = GGS_bool (ComparisonKind::greaterThan, var_n_5689.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;

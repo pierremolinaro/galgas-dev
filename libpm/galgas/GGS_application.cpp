@@ -201,7 +201,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {
 //    UIntCommandLineOption::setUIntOptionValue (inDomainName.stringValue (),
 //                                                 inIdentifier.stringValue (),
-//                                                 inValue.uintValue ()) ;
+//                                                 inValue.u32 ()) ;
 //  }
 //}
 
@@ -210,7 +210,7 @@ GGS_u_33__32_ GGS_application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //void GGS_application::class_method_exit (GGS_u_33__32_ inValue
 //                                         COMMA_UNUSED_LOCATION_ARGS) {
 //  if (inValue.isValid ()) {
-//    exit (int (inValue.uintValue ())) ;
+//    exit (int (inValue.u32 ())) ;
 //  }else{
 //    exit (1) ;
 //  }
@@ -325,7 +325,7 @@ GGS_string GGS_application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS
 //                                                                   COMMA_LOCATION_ARGS) {
 //  GGS_string result ;
 //  if (inIndex.isValid ()) {
-//    const uint32_t idx = inIndex.uintValue () ;
+//    const uint32_t idx = inIndex.u32 () ;
 //    if (idx < commandLineArgumentCount ()) {
 //      result = GGS_string (commandLineArgumentAtIndex (idx)) ;
 //    }else{

@@ -59,9 +59,9 @@ void GGS_u_33__32_::class_method_setRandomSeed (GGS_u_33__32_ inSeed
                                            COMMA_UNUSED_LOCATION_ARGS) {
   if (inSeed.isValid  ()) {
     #if (COMPILE_FOR_WINDOWS == 1) || defined(__CYGWIN__)
-      srand (inSeed.uintValue ()) ;
+      srand (inSeed.u32 ()) ;
     #else
-      srandom (inSeed.uintValue ()) ;
+      srandom (inSeed.u32 ()) ;
     #endif
   }
 }
@@ -271,7 +271,7 @@ GGS_string GGS_u_33__32_::getter_hexStringSeparatedBy (const GGS_char & inSepara
                                                   COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
-    const int group = (int) inGroup.uintValue () ;
+    const int group = (int) inGroup.u32 () ;
     if (group <= 0) {
       inCompiler->onTheFlyRunTimeError ("last argument should be > 0" COMMA_THERE) ;
     }else{

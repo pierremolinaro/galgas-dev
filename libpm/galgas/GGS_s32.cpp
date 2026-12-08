@@ -142,7 +142,7 @@ GGS_string GGS_s_33__32_::getter_hexStringSeparatedBy (const GGS_char & inSepara
                                                        COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
-    const int group = (int) inGroup.uintValue () ;
+    const int group = (int) inGroup.u32 () ;
     if (group <= 0) {
       inCompiler->onTheFlyRunTimeError ("last argument should be > 0" COMMA_THERE) ;
     }else{
@@ -486,7 +486,7 @@ GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOp
                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
-    result = GGS_s_33__32_ (mS32 << (inShiftOperand.uintValue () & 31)) ;
+    result = GGS_s_33__32_ (mS32 << (inShiftOperand.u32 () & 31)) ;
   }
   return result ;
 }
@@ -514,7 +514,7 @@ GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftO
                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
-    result = GGS_s_33__32_ (mS32 >> (inShiftOperand.uintValue () & 31)) ;
+    result = GGS_s_33__32_ (mS32 >> (inShiftOperand.u32 () & 31)) ;
   }
   return result ;
 }

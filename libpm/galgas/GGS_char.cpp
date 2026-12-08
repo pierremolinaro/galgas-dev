@@ -392,7 +392,7 @@ GGS_char GGS_char::class_func_unicodeCharacterWithUnsigned (const GGS_u_33__32_ 
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_char result ;
   if (inValue.isValid ()) {
-    result = GGS_char (utf32 (inValue.uintValue ())) ;
+    result = GGS_char (utf32 (inValue.u32 ())) ;
   }
   return result ;
 }

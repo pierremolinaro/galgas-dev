@@ -190,7 +190,7 @@ GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOp
                                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
-    result = GGS_u_36__34_ (mU64 << (inShiftOperand.uintValue () & 63)) ;
+    result = GGS_u_36__34_ (mU64 << (inShiftOperand.u32 () & 63)) ;
   }
   return result ;
 }
@@ -218,7 +218,7 @@ GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftO
                                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_36__34_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
-    result = GGS_u_36__34_ (mU64 >> (inShiftOperand.uintValue () & 63)) ;
+    result = GGS_u_36__34_ (mU64 >> (inShiftOperand.u32 () & 63)) ;
   }
   return result ;
 }
@@ -577,7 +577,7 @@ GGS_string GGS_u_36__34_::getter_hexStringSeparatedBy (const GGS_char & inSepara
                                                           COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
-    const int group = (int) inGroup.uintValue () ;
+    const int group = (int) inGroup.u32 () ;
     if (group <= 0) {
       inCompiler->onTheFlyRunTimeError ("last argument should be > 0" COMMA_THERE) ;
     }else{
@@ -626,13 +626,13 @@ GGS_u_33__32_ GGS_u_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,
                                              COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (inStartBit.isValid () && inBitCount.isValid ()) {
-    if (inBitCount.uintValue () > 32) {
+    if (inBitCount.u32 () > 32) {
       inCompiler->onTheFlyRunTimeError ("bit count operand > 32" COMMA_THERE) ;
-    }else if ((inStartBit.uintValue () + inBitCount.uintValue ()) > 64) {
+    }else if ((inStartBit.u32 () + inBitCount.u32 ()) > 64) {
       inCompiler->onTheFlyRunTimeError ("start bit + bit count operand > 64" COMMA_THERE) ;
     }else{
-      uint64_t v = mU64 >> inStartBit.uintValue () ;
-      v &= ((1ULL << inBitCount.uintValue ()) - 1ULL) ;
+      uint64_t v = mU64 >> inStartBit.u32 () ;
+      v &= ((1ULL << inBitCount.u32 ()) - 1ULL) ;
       result = GGS_u_33__32_ (uint32_t (v & UINT32_MAX)) ;
     }
   }

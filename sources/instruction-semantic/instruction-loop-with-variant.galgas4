@@ -201,7 +201,7 @@ override proc @loopInstructionWithVariantForGeneration.generateInstruction (?!@s
   ioGeneratedCode += "if (" + variantCppVarName + ".isValid ()) {\n"
   !?ioGeneratedCode.incIndentation (2)
   let @string variantVar = "variant_" + self.mInstructionLocation.startLocationIndex.string
-  ioGeneratedCode += "uint32_t " + variantVar + " = " + variantCppVarName + ".uintValue () ;\n"
+  ioGeneratedCode += "uint32_t " + variantVar + " = " + variantCppVarName + ".u32 () ;\n"
   let @string loopVar = "loop_" + self.mInstructionLocation.startLocationIndex.string
   ioGeneratedCode += "bool " + loopVar + " = true ;\n"
                   + "while (" + loopVar + ") {\n"

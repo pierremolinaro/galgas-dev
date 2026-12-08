@@ -325,7 +325,7 @@ GGS_string GGS_string::getter_subStringFromIndex (const GGS_u_33__32_ & inStartI
                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (inStartIndex.isValid ()) {
-    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.uintValue ())) ;
+    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.u32 ())) ;
   }
   return result ;
 }
@@ -336,7 +336,7 @@ GGS_string GGS_string::getter_rightSubString (const GGS_u_33__32_ & inLength
                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (inLength.isValid ()) {
-    result = GGS_string (mString.rightSubString ((int32_t) inLength.uintValue ())) ;
+    result = GGS_string (mString.rightSubString ((int32_t) inLength.u32 ())) ;
   }
   return result ;
 }
@@ -347,7 +347,7 @@ GGS_string GGS_string::getter_leftSubString (const GGS_u_33__32_ & inLength
                                              COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (inLength.isValid ()) {
-    result = GGS_string (mString.leftSubString ((int32_t) inLength.uintValue ())) ;
+    result = GGS_string (mString.leftSubString ((int32_t) inLength.u32 ())) ;
   }
   return result ;
 }
@@ -359,8 +359,8 @@ GGS_string GGS_string::getter_subString (const GGS_u_33__32_ & inStart,
                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inStart.isValid ()) && (inLength.isValid ())) {
-    const int32_t start = (int32_t) inStart.uintValue () ;
-    const int32_t aLength = (int32_t) inLength.uintValue () ;
+    const int32_t start = (int32_t) inStart.u32 () ;
+    const int32_t aLength = (int32_t) inLength.u32 () ;
     result = GGS_string (mString.subString (start, aLength)) ;
   }
   return result ;
@@ -424,7 +424,7 @@ GGS_string GGS_string::getter_removingFirst (const GGS_u_33__32_ & inCount,
   GGS_string result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t stringLength = mString.length () ;
-    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t n = int32_t (inCount.u32 ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < stringLength) {
@@ -520,7 +520,7 @@ GGS_string GGS_string::getter_leftPadding (const GGS_u_33__32_ & inPaddedStringL
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
     const utf32 paddingChar = inPaddingChar.charValue () ;
-    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;
+    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;
     const int32_t paddingLength = paddedStringLength - mString.length () ;
     String s ; s.setCapacity (paddedStringLength) ;
     for (int32_t i=0 ; i<paddingLength ; i++) {
@@ -540,7 +540,7 @@ GGS_string GGS_string::getter_rightPadding (const GGS_u_33__32_ & inPaddedString
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
     const utf32 paddingChar = inPaddingChar.charValue () ;
-    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;
+    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;
     const int32_t paddingLength = paddedStringLength - mString.length () ;
     String s ; s.setCapacity (paddedStringLength) ;
     s.appendString (mString) ;
@@ -560,7 +560,7 @@ GGS_string GGS_string::getter_leftAndRightPadding (const GGS_u_33__32_ & inPadde
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
     const utf32 paddingChar = inPaddingChar.charValue () ;
-    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;
+    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;
     const int32_t paddingLength = paddedStringLength - mString.length () ;
     String s ; s.setCapacity (paddedStringLength) ;
     for (int32_t i=0 ; i<(paddingLength / 2) ; i++) {
@@ -610,9 +610,9 @@ GGS_string GGS_string::getter_removingCharacterAtIndex (const GGS_u_33__32_ & in
                                                         COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (inIndex.isValid ()) {
-    if (inIndex.uintValue () < (uint32_t) mString.length ()) {
+    if (inIndex.u32 () < (uint32_t) mString.length ()) {
       String s = mString ;
-      s.removeCountFromIndex (1, int32_t (inIndex.uintValue ()) COMMA_THERE) ;
+      s.removeCountFromIndex (1, int32_t (inIndex.u32 ()) COMMA_THERE) ;
       result = GGS_string (s) ;
     }else{
       inCompiler->onTheFlyRunTimeError (
@@ -631,7 +631,7 @@ GGS_char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
                                               COMMA_LOCATION_ARGS) const {
   GGS_char result ;
   if (isValid () && inIndex.isValid ()) {
-    const int32_t idx = (int32_t) inIndex.uintValue () ;
+    const int32_t idx = (int32_t) inIndex.u32 () ;
     const int32_t stringLength = mString.length () ;
     if (idx >= stringLength) {
       String message = "string index (" ;

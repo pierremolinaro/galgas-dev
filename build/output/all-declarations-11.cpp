@@ -1,5 +1,442 @@
 #include "all-declarations-11.h"
 //--------------------------------------------------------------------------------------------------
+// @literalBigIntExpressionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_literalBigIntExpressionForGeneration::objectCompare (const GGS_literalBigIntExpressionForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalBigIntExpressionForGeneration::GGS_literalBigIntExpressionForGeneration (void) :
+GGS_semanticExpressionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_literalBigIntExpressionForGeneration GGS_literalBigIntExpressionForGeneration::
+init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                  const GGS_location & in_mLocation,
+                  const GGS_bigint & in_mValue,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_literalBigIntExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalBigIntExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalBigIntExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
+  const GGS_literalBigIntExpressionForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_literalBigIntExpressionForGeneration::
+literalBigIntExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                       const GGS_location & in_mLocation,
+                                                       const GGS_bigint & in_mValue,
+                                                       Compiler * /* inCompiler */) {
+  mProperty_mResultType = in_mResultType ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mValue = in_mValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalBigIntExpressionForGeneration::GGS_literalBigIntExpressionForGeneration (const cPtr_literalBigIntExpressionForGeneration * inSourcePtr) :
+GGS_semanticExpressionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalBigIntExpressionForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_literalBigIntExpressionForGeneration::readProperty_mValue (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bigint () ;
+  }else{
+    cPtr_literalBigIntExpressionForGeneration * p = (cPtr_literalBigIntExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalBigIntExpressionForGeneration) ;
+    return p->mProperty_mValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @literalBigIntExpressionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalBigIntExpressionForGeneration::cPtr_literalBigIntExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
+mProperty_mValue () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalBigIntExpressionForGeneration::cPtr_literalBigIntExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                      const GGS_location & in_mLocation,
+                                                                                      const GGS_bigint & in_mValue,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
+mProperty_mValue () {
+  mProperty_mResultType = in_mResultType ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mValue = in_mValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_literalBigIntExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalBigIntExpressionForGeneration ;
+}
+
+void cPtr_literalBigIntExpressionForGeneration::description (String & ioString,
+                                                             const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalBigIntExpressionForGeneration:") ;
+  mProperty_mResultType.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mValue.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_literalBigIntExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_literalBigIntExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_literalBigIntExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
+    mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @literalBigIntExpressionForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalBigIntExpressionForGeneration ("literalBigIntExpressionForGeneration",
+                                                                                         & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_literalBigIntExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalBigIntExpressionForGeneration ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @literalStringExpressionAST reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_literalStringExpressionAST::objectCompare (const GGS_literalStringExpressionAST & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalStringExpressionAST::GGS_literalStringExpressionAST (void) :
+GGS_semanticExpressionAST () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_literalStringExpressionAST GGS_literalStringExpressionAST::
+init_21__21_ (const GGS_location & in_mLocation,
+              const GGS__5B_string_5D_ & in_mStringSequence,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_literalStringExpressionAST * object = nullptr ;
+  macroMyNew (object, cPtr_literalStringExpressionAST (inCompiler COMMA_THERE)) ;
+  object->literalStringExpressionAST_init_21__21_ (in_mLocation, in_mStringSequence, inCompiler) ;
+  const GGS_literalStringExpressionAST result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_literalStringExpressionAST::
+literalStringExpressionAST_init_21__21_ (const GGS_location & in_mLocation,
+                                         const GGS__5B_string_5D_ & in_mStringSequence,
+                                         Compiler * /* inCompiler */) {
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mStringSequence = in_mStringSequence ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalStringExpressionAST::GGS_literalStringExpressionAST (const cPtr_literalStringExpressionAST * inSourcePtr) :
+GGS_semanticExpressionAST (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalStringExpressionAST) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_literalStringExpressionAST::readProperty_mLocation (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_literalStringExpressionAST * p = (cPtr_literalStringExpressionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalStringExpressionAST) ;
+    return p->mProperty_mLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_string_5D_ GGS_literalStringExpressionAST::readProperty_mStringSequence (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_string_5D_ () ;
+  }else{
+    cPtr_literalStringExpressionAST * p = (cPtr_literalStringExpressionAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalStringExpressionAST) ;
+    return p->mProperty_mStringSequence ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @literalStringExpressionAST class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalStringExpressionAST::cPtr_literalStringExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
+mProperty_mLocation (),
+mProperty_mStringSequence () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalStringExpressionAST::cPtr_literalStringExpressionAST (const GGS_location & in_mLocation,
+                                                                  const GGS__5B_string_5D_ & in_mStringSequence,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
+mProperty_mLocation (),
+mProperty_mStringSequence () {
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mStringSequence = in_mStringSequence ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_literalStringExpressionAST::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalStringExpressionAST ;
+}
+
+void cPtr_literalStringExpressionAST::description (String & ioString,
+                                                   const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalStringExpressionAST:") ;
+  mProperty_mLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mStringSequence.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_literalStringExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_literalStringExpressionAST (mProperty_mLocation, mProperty_mStringSequence, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_literalStringExpressionAST::printNonNullClassInstanceProperties (void) const {
+    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
+    mProperty_mLocation.printNonNullClassInstanceProperties ("mLocation") ;
+    mProperty_mStringSequence.printNonNullClassInstanceProperties ("mStringSequence") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @literalStringExpressionAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalStringExpressionAST ("literalStringExpressionAST",
+                                                                               & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_literalStringExpressionAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalStringExpressionAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @literalStringExpressionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_literalStringExpressionForGeneration::objectCompare (const GGS_literalStringExpressionForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalStringExpressionForGeneration::GGS_literalStringExpressionForGeneration (void) :
+GGS_semanticExpressionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_literalStringExpressionForGeneration GGS_literalStringExpressionForGeneration::
+init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                  const GGS_location & in_mLocation,
+                  const GGS_string & in_mString,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_literalStringExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalStringExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalStringExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mString, inCompiler) ;
+  const GGS_literalStringExpressionForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_literalStringExpressionForGeneration::
+literalStringExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                       const GGS_location & in_mLocation,
+                                                       const GGS_string & in_mString,
+                                                       Compiler * /* inCompiler */) {
+  mProperty_mResultType = in_mResultType ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mString = in_mString ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalStringExpressionForGeneration::GGS_literalStringExpressionForGeneration (const cPtr_literalStringExpressionForGeneration * inSourcePtr) :
+GGS_semanticExpressionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalStringExpressionForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_literalStringExpressionForGeneration::readProperty_mString (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_string () ;
+  }else{
+    cPtr_literalStringExpressionForGeneration * p = (cPtr_literalStringExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalStringExpressionForGeneration) ;
+    return p->mProperty_mString ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @literalStringExpressionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalStringExpressionForGeneration::cPtr_literalStringExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
+mProperty_mString () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalStringExpressionForGeneration::cPtr_literalStringExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                      const GGS_location & in_mLocation,
+                                                                                      const GGS_string & in_mString,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
+mProperty_mString () {
+  mProperty_mResultType = in_mResultType ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mString = in_mString ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_literalStringExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalStringExpressionForGeneration ;
+}
+
+void cPtr_literalStringExpressionForGeneration::description (String & ioString,
+                                                             const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalStringExpressionForGeneration:") ;
+  mProperty_mResultType.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mString.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_literalStringExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_literalStringExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mString, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_literalStringExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
+    mProperty_mString.printNonNullClassInstanceProperties ("mString") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//     @literalStringExpressionForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalStringExpressionForGeneration ("literalStringExpressionForGeneration",
+                                                                                         & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_literalStringExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalStringExpressionForGeneration ;
+}
+
+//--------------------------------------------------------------------------------------------------
 // @unaryMinusExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -27398,8 +27835,8 @@ const char * gWrapperFileContent_121_libpmFileWrapper =
   "\n"
   "DownEnumerator_range::DownEnumerator_range (const GGS_range & inEnumeratedRange) :\n"
   "mIsValid (inEnumeratedRange.isValid ()),\n"
-  "mStart (inEnumeratedRange.mProperty_start.uintValue ()),\n"
-  "mLength (inEnumeratedRange.mProperty_length.uintValue ()),\n"
+  "mStart (inEnumeratedRange.mProperty_start.u32 ()),\n"
+  "mLength (inEnumeratedRange.mProperty_length.u32 ()),\n"
   "mCurrent (0) {\n"
   "  mCurrent = mStart + mLength - 1 ;\n"
   "}\n"
@@ -27429,9 +27866,9 @@ const char * gWrapperFileContent_121_libpmFileWrapper =
   "\n"
   "UpEnumerator_range::UpEnumerator_range (const GGS_range & inEnumeratedRange) :\n"
   "mIsValid (inEnumeratedRange.isValid ()),\n"
-  "mStart (inEnumeratedRange.mProperty_start.uintValue ()),\n"
-  "mLength (inEnumeratedRange.mProperty_length.uintValue ()),\n"
-  "mCurrent (inEnumeratedRange.mProperty_start.uintValue ()) {\n"
+  "mStart (inEnumeratedRange.mProperty_start.u32 ()),\n"
+  "mLength (inEnumeratedRange.mProperty_length.u32 ()),\n"
+  "mCurrent (inEnumeratedRange.mProperty_start.u32 ()) {\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -27459,7 +27896,7 @@ const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
   "Enumerator_range.cpp",
   "cpp",
   true, // Text file
- 2707, // Text length
+ 2677, // Text length
   gWrapperFileContent_121_libpmFileWrapper
 ) ;
 
@@ -28061,7 +28498,7 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "//  if (inDomainName.isValid () && inIdentifier.isValid () && inValue.isValid ()) {\n"
   "//    UIntCommandLineOption::setUIntOptionValue (inDomainName.stringValue (),\n"
   "//                                                 inIdentifier.stringValue (),\n"
-  "//                                                 inValue.uintValue ()) ;\n"
+  "//                                                 inValue.u32 ()) ;\n"
   "//  }\n"
   "//}\n"
   "\n"
@@ -28070,7 +28507,7 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "//void GGS_application::class_method_exit (GGS_u_33__32_ inValue\n"
   "//                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
   "//  if (inValue.isValid ()) {\n"
-  "//    exit (int (inValue.uintValue ())) ;\n"
+  "//    exit (int (inValue.u32 ())) ;\n"
   "//  }else{\n"
   "//    exit (1) ;\n"
   "//  }\n"
@@ -28185,7 +28622,7 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "//                                                                   COMMA_LOCATION_ARGS) {\n"
   "//  GGS_string result ;\n"
   "//  if (inIndex.isValid ()) {\n"
-  "//    const uint32_t idx = inIndex.uintValue () ;\n"
+  "//    const uint32_t idx = inIndex.u32 () ;\n"
   "//    if (idx < commandLineArgumentCount ()) {\n"
   "//      result = GGS_string (commandLineArgumentAtIndex (idx)) ;\n"
   "//    }else{\n"
@@ -28236,7 +28673,7 @@ const RegularFileWrapper gWrapperFile_149_libpmFileWrapper (
   "GGS_application.cpp",
   "cpp",
   true, // Text file
- 18164, // Text length
+ 18146, // Text length
   gWrapperFileContent_149_libpmFileWrapper
 ) ;
 
@@ -28577,7 +29014,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "GGS_string GGS_bigint::getter_spacedString (const GGS_u_33__32_ & inSeparation COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparation.isValid ()) {\n"
-  "    result = GGS_string (mValue.spacedDecimalString (inSeparation.uintValue ())) ;\n"
+  "    result = GGS_string (mValue.spacedDecimalString (inSeparation.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -28600,7 +29037,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "                                                          COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.uintValue () ;\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
   "    }else{\n"
@@ -28637,7 +29074,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inBitIndex.isValid ()) {\n"
-  "    result = GGS_bool (mValue.bitAtIndex (inBitIndex.uintValue ())) ;\n"
+  "    result = GGS_bool (mValue.bitAtIndex (inBitIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -28647,7 +29084,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "void GGS_bigint::setter_complementBitAtIndex (const GGS_u_33__32_ inBitIndex\n"
   "                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && inBitIndex.isValid ()) {\n"
-  "    mValue.complementBitAtIndex (inBitIndex.uintValue ()) ;\n"
+  "    mValue.complementBitAtIndex (inBitIndex.u32 ()) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -28657,7 +29094,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "                                            const GGS_u_33__32_ inBitIndex\n"
   "                                            COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && inBitValue.isValid () && inBitIndex.isValid ()) {\n"
-  "    mValue.setBitAtIndex (inBitValue.boolValue(), inBitIndex.uintValue ()) ;\n"
+  "    mValue.setBitAtIndex (inBitValue.boolValue(), inBitIndex.u32 ()) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -28919,7 +29356,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "\n"
   "  GGS_bigint result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_bigint (mValue << inShiftOperand.uintValue ()) ;\n"
+  "    result = GGS_bigint (mValue << inShiftOperand.u32 ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -28950,7 +29387,7 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bigint result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_bigint (mValue >> inShiftOperand.uintValue ()) ;\n"
+  "    result = GGS_bigint (mValue >> inShiftOperand.u32 ()) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -29027,7 +29464,7 @@ const RegularFileWrapper gWrapperFile_101_libpmFileWrapper (
   "GGS_bigint.cpp",
   "cpp",
   true, // Text file
- 27761, // Text length
+ 27719, // Text length
   gWrapperFileContent_101_libpmFileWrapper
 ) ;
 
@@ -29085,7 +29522,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  GGS_binaryset result ;\n"
   "  if (inBitIndex.isValid ()) {\n"
-  "    const uint32_t bitIndex = inBitIndex.uintValue () ;\n"
+  "    const uint32_t bitIndex = inBitIndex.u32 () ;\n"
   "    const BinaryDecisionDiagram bdd (bitIndex, true) ;\n"
   "    result = GGS_binaryset (bdd) ;\n"
   "  }\n"
@@ -29157,17 +29594,17 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                              COMMA_LOCATION_ARGS) {\n"
   "  GGS_binaryset result ;\n"
   "  if ((inLeftFirstIndex.isValid ()) && inBitCount.isValid () && (inRightFirstIndex.isValid ())) {\n"
-  "    const uint64_t maxLeft = ((uint64_t) inLeftFirstIndex.uintValue ()) + inBitCount.uintValue () ;\n"
-  "    const uint64_t maxRight = ((uint64_t) inRightFirstIndex.uintValue ()) + inBitCount.uintValue () ;\n"
+  "    const uint64_t maxLeft = ((uint64_t) inLeftFirstIndex.u32 ()) + inBitCount.u32 () ;\n"
+  "    const uint64_t maxRight = ((uint64_t) inRightFirstIndex.u32 ()) + inBitCount.u32 () ;\n"
   "    if (maxLeft > UINT32_MAX) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"left operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
   "    }else if (maxRight > UINT32_MAX) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"right operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
   "    }else {\n"
-  "      result = GGS_binaryset (BinaryDecisionDiagram::varCompareVar (inLeftFirstIndex.uintValue (),\n"
-  "                                 inBitCount.uintValue (),\n"
+  "      result = GGS_binaryset (BinaryDecisionDiagram::varCompareVar (inLeftFirstIndex.u32 (),\n"
+  "                                 inBitCount.u32 (),\n"
   "                                 inComparison,\n"
-  "                                 inRightFirstIndex.uintValue ())) ;\n"
+  "                                 inRightFirstIndex.u32 ())) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -29273,12 +29710,12 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                          COMMA_LOCATION_ARGS) {\n"
   "  GGS_binaryset result ;\n"
   "  if ((inBitIndex.isValid ()) && inBitCount.isValid () && (inConstant.isValid ())) {\n"
-  "    const uint64_t maxLeft = ((uint64_t) inBitIndex.uintValue ()) + inBitCount.uintValue () ;\n"
+  "    const uint64_t maxLeft = ((uint64_t) inBitIndex.u32 ()) + inBitCount.u32 () ;\n"
   "    if (maxLeft > UINT32_MAX) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"left operand upper bit is greater than 2**31-1\" COMMA_THERE) ;\n"
   "    }else {\n"
-  "      result = GGS_binaryset (BinaryDecisionDiagram::varCompareConst (inBitIndex.uintValue (),\n"
-  "                                 inBitCount.uintValue (),\n"
+  "      result = GGS_binaryset (BinaryDecisionDiagram::varCompareConst (inBitIndex.u32 (),\n"
+  "                                 inBitCount.u32 (),\n"
   "                                 inComparison,\n"
   "                                 inConstant.u64 ())) ;\n"
   "    }\n"
@@ -29460,8 +29897,8 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS_bool result ;\n"
   "  if (isValid () && inValue.isValid () && inFirstBit.isValid () && inBitCount.isValid ()) {\n"
   "     const uint64_t value = inValue.u64 () ;\n"
-  "     const uint32_t firstBit = inFirstBit.uintValue () ;\n"
-  "     const uint32_t bitCount = inBitCount.uintValue () ;\n"
+  "     const uint32_t firstBit = inFirstBit.u32 () ;\n"
+  "     const uint32_t bitCount = inBitCount.u32 () ;\n"
   "     result = GGS_bool (mBDD.containsValue64 (value, firstBit, bitCount)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29593,10 +30030,10 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                   COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    if (mBDD.significantVariableCount () > inVariableCount.uintValue ()) {\n"
+  "    if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"needed variable count is greater than variable count argument\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_36__34_ (mBDD.valueCount64 (inVariableCount.uintValue ())) ;\n"
+  "      result = GGS_u_36__34_ (mBDD.valueCount64 (inVariableCount.u32 ())) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -29609,10 +30046,10 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                COMMA_LOCATION_ARGS) const {\n"
   "  GGS_bigint result ;\n"
   "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    if (mBDD.significantVariableCount () > inVariableCount.uintValue ()) {\n"
+  "    if (mBDD.significantVariableCount () > inVariableCount.u32 ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"needed variable count is greater than variable count argument\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      const UInt128 r = mBDD.valueCount128 (inVariableCount.uintValue ()) ;\n"
+  "      const UInt128 r = mBDD.valueCount128 (inVariableCount.u32 ()) ;\n"
   "      const uint64_t u64Array [2] = {r.high (), r.low ()} ;\n"
   "      result = GGS_bigint (BigSigned (true, 2, u64Array)) ;\n"
   "    }\n"
@@ -29635,7 +30072,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS__5B_u_36__34__5D_ result ;\n"
   "  if (isValid () && inVariableCount.isValid ()) {\n"
   "    GenericUniqueArray <uint64_t> valuesArray ;\n"
-  "    mBDD.buildValue64Array (valuesArray, inVariableCount.uintValue ()) ;\n"
+  "    mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;\n"
   "    result = GGS__5B_u_36__34__5D_::init (nullptr COMMA_THERE) ;\n"
   "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
   "      const uint64_t v = valuesArray (i COMMA_HERE) ;\n"
@@ -29654,7 +30091,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS__5B_string_5D_ result ;\n"
   "  if (isValid () && inVariableCount.isValid () && inStringList.isValid ()) {\n"
   "    GenericUniqueArray <uint64_t> valuesArray ;\n"
-  "    mBDD.buildValue64Array (valuesArray, inVariableCount.uintValue ()) ;\n"
+  "    mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;\n"
   "    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;\n"
   "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
   "      const uint32_t v = (uint32_t) (valuesArray (i COMMA_HERE) & UINT32_MAX) ;\n"
@@ -29672,7 +30109,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                                    COMMA_LOCATION_ARGS) const {\n"
   "  GGS__5B_string_5D_ result ;\n"
   "  if (isValid () && inVariableCount.isValid ()) {\n"
-  "    const uint32_t variableCount = inVariableCount.uintValue () ;\n"
+  "    const uint32_t variableCount = inVariableCount.u32 () ;\n"
   "    const uint32_t actualVariableCount = mBDD.significantVariableCount () ;\n"
   "    if (actualVariableCount > variableCount) {\n"
   "      String message ;\n"
@@ -29702,7 +30139,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS__5B_string_5D_ result ;\n"
   "  if (isValid () && inVariableCount.isValid ()) {\n"
   "    GenericUniqueArray <String> valuesArray ;\n"
-  "    mBDD.buildBigEndianStringValueArray (valuesArray, inVariableCount.uintValue ()) ;\n"
+  "    mBDD.buildBigEndianStringValueArray (valuesArray, inVariableCount.u32 ()) ;\n"
   "    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;\n"
   "    for (int32_t i=0 ; i<valuesArray.count () ; i++) {\n"
   "      const String v = valuesArray (i COMMA_HERE) ;\n"
@@ -29724,7 +30161,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid()) {\n"
-  "    result = GGS_binaryset (mBDD.forallOnBitNumber (inVariableIndex.uintValue ())) ;\n"
+  "    result = GGS_binaryset (mBDD.forallOnBitNumber (inVariableIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -29735,7 +30172,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_binaryset (mBDD.forallOnBitsAfterNumber (inVariableIndex.uintValue ())) ;\n"
+  "    result = GGS_binaryset (mBDD.forallOnBitsAfterNumber (inVariableIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -29746,7 +30183,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                     COMMA_UNUSED_LOCATION_ARGS)const  {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid ()) {\n"
-  "    result = GGS_binaryset (mBDD.existsOnBitNumber (inVariableIndex.uintValue ())) ;\n"
+  "    result = GGS_binaryset (mBDD.existsOnBitNumber (inVariableIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -29757,7 +30194,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inVariableIndex.isValid ()) {\n"
-  "    result = GGS_binaryset (mBDD.existsOnBitsAfterNumber (inVariableIndex.uintValue ())) ;\n"
+  "    result = GGS_binaryset (mBDD.existsOnBitsAfterNumber (inVariableIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -29776,7 +30213,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "    while (variableEnumerator.hasCurrentObject () && bddCountEnumerator.hasCurrentObject ()) {\n"
   "      const String name = variableEnumerator.current (HERE).stringValue () ;\n"
   "      variablesNames.appendObject (name) ;\n"
-  "      const uint32_t bddCount = bddCountEnumerator.current (HERE).uintValue () ;\n"
+  "      const uint32_t bddCount = bddCountEnumerator.current (HERE).u32 () ;\n"
   "      bitCounts.appendObject ((int32_t) bddCount) ;\n"
   "      variableEnumerator.gotoNextObject () ;\n"
   "      bddCountEnumerator.gotoNextObject () ;\n"
@@ -29799,7 +30236,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "    UpEnumerator__5B_u_33__32__5D_ enumerator (inTransformationArray) ;\n"
   "    uint32_t idx = 0 ;\n"
   "    while (enumerator.hasCurrentObject ()) {\n"
-  "      const uint32_t value = enumerator.current (HERE).uintValue () ;\n"
+  "      const uint32_t value = enumerator.current (HERE).u32 () ;\n"
   "      substitutionArray [idx] = value ;\n"
   "      idx += 1 ;\n"
   "      enumerator.gotoNextObject () ;\n"
@@ -29855,8 +30292,8 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.uintValue () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.uintValue () ;\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.swap10 (bitSize1, bitSize2)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29870,9 +30307,9 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.uintValue () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.uintValue () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.uintValue () ;\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.swap021  (bitSize1, bitSize2, bitSize3)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29886,9 +30323,9 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.uintValue () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.uintValue () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.uintValue () ;\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.swap102 (bitSize1, bitSize2, bitSize3)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29902,9 +30339,9 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.uintValue () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.uintValue () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.uintValue () ;\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.swap120 (bitSize1, bitSize2, bitSize3)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29918,9 +30355,9 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.uintValue () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.uintValue () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.uintValue () ;\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.swap210 (bitSize1, bitSize2, bitSize3)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29934,9 +30371,9 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                      COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount1.isValid () && inBitCount2.isValid () && inBitCount3.isValid ()) {\n"
-  "    const uint32_t bitSize1 = inBitCount1.uintValue () ;\n"
-  "    const uint32_t bitSize2 = inBitCount2.uintValue () ;\n"
-  "    const uint32_t bitSize3 = inBitCount3.uintValue () ;\n"
+  "    const uint32_t bitSize1 = inBitCount1.u32 () ;\n"
+  "    const uint32_t bitSize2 = inBitCount2.u32 () ;\n"
+  "    const uint32_t bitSize3 = inBitCount3.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.swap210 (bitSize1, bitSize2, bitSize3)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29948,7 +30385,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inBitCount.isValid ()) {\n"
-  "    const uint32_t bitCount = inBitCount.uintValue () ;\n"
+  "    const uint32_t bitCount = inBitCount.u32 () ;\n"
   "    result = GGS_binaryset (mBDD.transitiveClosure (bitCount, nullptr)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29965,7 +30402,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inInitialStateSet.isValid () && inBitCount.isValid ()) {\n"
   "    result = GGS_binaryset (mBDD.accessibleStates (inInitialStateSet.mBDD,\n"
-  "                               inBitCount.uintValue (),\n"
+  "                               inBitCount.u32 (),\n"
   "                               nullptr)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -29979,11 +30416,11 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inFirstIndexToTranslate.isValid () && (inTranslation.isValid ())) {\n"
   "    const uint32_t varCount = mBDD.significantVariableCount () ;\n"
-  "    const uint32_t translation = inTranslation.uintValue () ;\n"
+  "    const uint32_t translation = inTranslation.u32 () ;\n"
   "    if ((varCount == 0) || (translation == 0)) {\n"
   "      result = *this ;\n"
   "    }else{\n"
-  "      const uint32_t firstIndex = inFirstIndexToTranslate.uintValue () ;\n"
+  "      const uint32_t firstIndex = inFirstIndexToTranslate.u32 () ;\n"
   "      uint32_t * substitionArray = nullptr ;\n"
   "      macroMyNewArray (substitionArray, uint32_t, varCount) ;\n"
   "      for (uint32_t i=0 ; i<varCount ; i++) {\n"
@@ -30007,11 +30444,11 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inFirstIndex.isValid () && inCount.isValid ()) {\n"
   "    const uint32_t varCount = mBDD.significantVariableCount () ;\n"
-  "    const uint32_t count = inCount.uintValue () ;\n"
+  "    const uint32_t count = inCount.u32 () ;\n"
   "    if ((varCount == 0) || (count == 0)) {\n"
   "      result = *this ;\n"
   "    }else{\n"
-  "      const uint32_t firstIndex = inFirstIndex.uintValue () ;\n"
+  "      const uint32_t firstIndex = inFirstIndex.u32 () ;\n"
   "      result = GGS_binaryset (mBDD.existsOnBitRange (firstIndex, count)) ;\n"
   "    }\n"
   "  }\n"
@@ -30030,7 +30467,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "    macroMyNewArray (substitionArray, uint32_t, varCount) ;\n"
   "    for (uint32_t i=0 ; i<varCount ; i++) {\n"
   "      const GGS_u_33__32_ v = inVector.readSubscript__3F_ (GGS_u_33__32_ (i), inCompiler COMMA_THERE) ;\n"
-  "      substitionArray [i] = v.uintValue () ;\n"
+  "      substitionArray [i] = v.u32 () ;\n"
   "    }\n"
   "    result = GGS_binaryset (mBDD.substitution (substitionArray, varCount COMMA_THERE)) ;\n"
   "    macroMyDeleteArray (substitionArray) ;\n"
@@ -30045,7 +30482,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inLeftShiftCount.isValid ()) {\n"
-  "    result = GGS_binaryset (mBDD.bddByLeftShifting (inLeftShiftCount.uintValue ())) ;\n"
+  "    result = GGS_binaryset (mBDD.bddByLeftShifting (inLeftShiftCount.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30073,7 +30510,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_binaryset result ;\n"
   "  if (isValid () && inRightShiftCount.isValid ()) {\n"
-  "    result = GGS_binaryset (mBDD.bddByRightShifting (inRightShiftCount.uintValue ())) ;\n"
+  "    result = GGS_binaryset (mBDD.bddByRightShifting (inRightShiftCount.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30115,7 +30552,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "void GGS_binaryset::class_method_setNodeTableSize (class GGS_u_33__32_ inTableSize\n"
   "                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (inTableSize.isValid ()) {\n"
-  "    BinaryDecisionDiagram::setHashMapMaxSize (inTableSize.uintValue ()) ;\n"
+  "    BinaryDecisionDiagram::setHashMapMaxSize (inTableSize.u32 ()) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -30124,7 +30561,7 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "void GGS_binaryset::class_method_setAndTableSize (class GGS_u_33__32_ inTableSize\n"
   "                                                  COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (inTableSize.isValid ()) {\n"
-  "    BinaryDecisionDiagram::setANDOperationCacheMaxSize (inTableSize.uintValue ()) ;\n"
+  "    BinaryDecisionDiagram::setANDOperationCacheMaxSize (inTableSize.u32 ()) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -30135,7 +30572,7 @@ const RegularFileWrapper gWrapperFile_127_libpmFileWrapper (
   "GGS_binaryset.cpp",
   "cpp",
   true, // Text file
- 51664, // Text length
+ 51328, // Text length
   gWrapperFileContent_127_libpmFileWrapper
 ) ;
 
@@ -30765,7 +31202,7 @@ const char * gWrapperFileContent_150_libpmFileWrapper =
   "                                                                   COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  GGS_char result ;\n"
   "  if (inValue.isValid ()) {\n"
-  "    result = GGS_char (utf32 (inValue.uintValue ())) ;\n"
+  "    result = GGS_char (utf32 (inValue.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -30783,7 +31220,7 @@ const RegularFileWrapper gWrapperFile_150_libpmFileWrapper (
   "GGS_char.cpp",
   "cpp",
   true, // Text file
- 12886, // Text length
+ 12880, // Text length
   gWrapperFileContent_150_libpmFileWrapper
 ) ;
 
@@ -30951,7 +31388,7 @@ const char * gWrapperFileContent_139_libpmFileWrapper =
   "void GGS_data::setter_appendUIntBE (GGS_u_33__32_ inArgument0\n"
   "                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (inArgument0.isValid ()) {\n"
-  "    const uint32_t value = inArgument0.uintValue () ;\n"
+  "    const uint32_t value = inArgument0.u32 () ;\n"
   "    mData.appendByte (uint8_t (value >> 24)) ;\n"
   "    mData.appendByte (uint8_t ((value >> 16) & 255)) ;\n"
   "    mData.appendByte (uint8_t ((value >> 8) & 255)) ;\n"
@@ -30964,7 +31401,7 @@ const char * gWrapperFileContent_139_libpmFileWrapper =
   "void GGS_data::setter_appendUIntLE (GGS_u_33__32_ inArgument0\n"
   "                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (inArgument0.isValid ()) {\n"
-  "    const uint32_t value = inArgument0.uintValue () ;\n"
+  "    const uint32_t value = inArgument0.u32 () ;\n"
   "    mData.appendByte (uint8_t (value & 255)) ;\n"
   "    mData.appendByte (uint8_t ((value >> 8) & 255)) ;\n"
   "    mData.appendByte (uint8_t ((value >> 16) & 255)) ;\n"
@@ -31175,7 +31612,7 @@ const RegularFileWrapper gWrapperFile_139_libpmFileWrapper (
   "GGS_data.cpp",
   "cpp",
   true, // Text file
- 15109, // Text length
+ 15097, // Text length
   gWrapperFileContent_139_libpmFileWrapper
 ) ;
 
@@ -32559,9 +32996,9 @@ const char * gWrapperFileContent_118_libpmFileWrapper =
   "  GGS_location result ;\n"
   "  if (isValid () && inAmount.isValid ()) {\n"
   "    LocationInSource newStartLocation = startLocation () ;\n"
-  "    newStartLocation.goForward (inAmount.uintValue()) ;\n"
+  "    newStartLocation.goForward (inAmount.u32()) ;\n"
   "    LocationInSource newEndLocation = endLocation () ;\n"
-  "    newEndLocation.goForward (inAmount.uintValue()) ;\n"
+  "    newEndLocation.goForward (inAmount.u32()) ;\n"
   "    macroMyNew (result.mInternalLocation, InternalLocation (sourceText (), newStartLocation, newEndLocation))\n"
   "  }\n"
   "  return result ;\n"
@@ -32574,7 +33011,7 @@ const char * gWrapperFileContent_118_libpmFileWrapper =
   "  GGS_location result ;\n"
   "  if (isValid () && inLength.isValid ()) {\n"
   "    LocationInSource newEndLocation = startLocation () ;\n"
-  "    newEndLocation.goForward (inLength.uintValue()) ;\n"
+  "    newEndLocation.goForward (inLength.u32()) ;\n"
   "    macroMyNew (result.mInternalLocation, InternalLocation (sourceText (), startLocation (), newEndLocation))\n"
   "  }\n"
   "  return result ;\n"
@@ -32587,7 +33024,7 @@ const RegularFileWrapper gWrapperFile_118_libpmFileWrapper (
   "GGS_location.cpp",
   "cpp",
   true, // Text file
- 16133, // Text length
+ 16115, // Text length
   gWrapperFileContent_118_libpmFileWrapper
 ) ;
 
@@ -32738,7 +33175,7 @@ const char * gWrapperFileContent_169_libpmFileWrapper =
   "                                                       COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.uintValue () ;\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
   "    }else{\n"
@@ -33082,7 +33519,7 @@ const char * gWrapperFileContent_169_libpmFileWrapper =
   "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_s_33__32_ (mS32 << (inShiftOperand.uintValue () & 31)) ;\n"
+  "    result = GGS_s_33__32_ (mS32 << (inShiftOperand.u32 () & 31)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -33110,7 +33547,7 @@ const char * gWrapperFileContent_169_libpmFileWrapper =
   "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_s_33__32_ (mS32 >> (inShiftOperand.uintValue () & 31)) ;\n"
+  "    result = GGS_s_33__32_ (mS32 >> (inShiftOperand.u32 () & 31)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -33181,7 +33618,7 @@ const RegularFileWrapper gWrapperFile_169_libpmFileWrapper (
   "GGS_s32.cpp",
   "cpp",
   true, // Text file
- 20500, // Text length
+ 20482, // Text length
   gWrapperFileContent_169_libpmFileWrapper
 ) ;
 
@@ -33341,7 +33778,7 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "                                                       COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.uintValue () ;\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
   "    }else{\n"
@@ -33683,7 +34120,7 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_s_36__34_ (mS64 << (inShiftOperand.uintValue () & 63)) ;\n"
+  "    result = GGS_s_36__34_ (mS64 << (inShiftOperand.u32 () & 63)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -33711,7 +34148,7 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_s_36__34_ (mS64 >> (inShiftOperand.uintValue () & 63)) ;\n"
+  "    result = GGS_s_36__34_ (mS64 >> (inShiftOperand.u32 () & 63)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -33782,7 +34219,7 @@ const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
   "GGS_s64.cpp",
   "cpp",
   true, // Text file
- 21663, // Text length
+ 21645, // Text length
   gWrapperFileContent_126_libpmFileWrapper
 ) ;
 
@@ -34116,7 +34553,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "                                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (inStartIndex.isValid ()) {\n"
-  "    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.uintValue ())) ;\n"
+  "    result = GGS_string (mString.subStringFromIndex ((int32_t) inStartIndex.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34127,7 +34564,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "                                              COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (inLength.isValid ()) {\n"
-  "    result = GGS_string (mString.rightSubString ((int32_t) inLength.uintValue ())) ;\n"
+  "    result = GGS_string (mString.rightSubString ((int32_t) inLength.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34138,7 +34575,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (inLength.isValid ()) {\n"
-  "    result = GGS_string (mString.leftSubString ((int32_t) inLength.uintValue ())) ;\n"
+  "    result = GGS_string (mString.leftSubString ((int32_t) inLength.u32 ())) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -34150,8 +34587,8 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if ((inStart.isValid ()) && (inLength.isValid ())) {\n"
-  "    const int32_t start = (int32_t) inStart.uintValue () ;\n"
-  "    const int32_t aLength = (int32_t) inLength.uintValue () ;\n"
+  "    const int32_t start = (int32_t) inStart.u32 () ;\n"
+  "    const int32_t aLength = (int32_t) inLength.u32 () ;\n"
   "    result = GGS_string (mString.subString (start, aLength)) ;\n"
   "  }\n"
   "  return result ;\n"
@@ -34215,7 +34652,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "  GGS_string result ;\n"
   "  if (isValid () && inCount.isValid ()) {\n"
   "    const int32_t stringLength = mString.length () ;\n"
-  "    const int32_t n = int32_t (inCount.uintValue ()) ;\n"
+  "    const int32_t n = int32_t (inCount.u32 ()) ;\n"
   "    if (n == 0) {\n"
   "      result = *this ;\n"
   "    }else if (n < stringLength) {\n"
@@ -34311,7 +34748,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "  GGS_string result ;\n"
   "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
   "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
-  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;\n"
+  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
   "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
   "    String s ; s.setCapacity (paddedStringLength) ;\n"
   "    for (int32_t i=0 ; i<paddingLength ; i++) {\n"
@@ -34331,7 +34768,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "  GGS_string result ;\n"
   "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
   "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
-  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;\n"
+  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
   "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
   "    String s ; s.setCapacity (paddedStringLength) ;\n"
   "    s.appendString (mString) ;\n"
@@ -34351,7 +34788,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "  GGS_string result ;\n"
   "  if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {\n"
   "    const utf32 paddingChar = inPaddingChar.charValue () ;\n"
-  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.uintValue () ;\n"
+  "    const int32_t paddedStringLength = (int32_t) inPaddedStringLength.u32 () ;\n"
   "    const int32_t paddingLength = paddedStringLength - mString.length () ;\n"
   "    String s ; s.setCapacity (paddedStringLength) ;\n"
   "    for (int32_t i=0 ; i<(paddingLength / 2) ; i++) {\n"
@@ -34401,9 +34838,9 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "                                                        COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (inIndex.isValid ()) {\n"
-  "    if (inIndex.uintValue () < (uint32_t) mString.length ()) {\n"
+  "    if (inIndex.u32 () < (uint32_t) mString.length ()) {\n"
   "      String s = mString ;\n"
-  "      s.removeCountFromIndex (1, int32_t (inIndex.uintValue ()) COMMA_THERE) ;\n"
+  "      s.removeCountFromIndex (1, int32_t (inIndex.u32 ()) COMMA_THERE) ;\n"
   "      result = GGS_string (s) ;\n"
   "    }else{\n"
   "      inCompiler->onTheFlyRunTimeError (\n"
@@ -34422,7 +34859,7 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "                                              COMMA_LOCATION_ARGS) const {\n"
   "  GGS_char result ;\n"
   "  if (isValid () && inIndex.isValid ()) {\n"
-  "    const int32_t idx = (int32_t) inIndex.uintValue () ;\n"
+  "    const int32_t idx = (int32_t) inIndex.u32 () ;\n"
   "    const int32_t stringLength = mString.length () ;\n"
   "    if (idx >= stringLength) {\n"
   "      String message = \"string index (\" ;\n"
@@ -35209,7 +35646,7 @@ const RegularFileWrapper gWrapperFile_162_libpmFileWrapper (
   "GGS_string-getters.cpp",
   "cpp",
   true, // Text file
- 52263, // Text length
+ 52191, // Text length
   gWrapperFileContent_162_libpmFileWrapper
 ) ;
 
@@ -35343,7 +35780,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "  GGS_string result ;\n"
   "  if (inString.isValid () && inCount.isValid ()) {\n"
   "    String s ;\n"
-  "    for (uint32_t i=0 ; i<inCount.uintValue () ; i++) {\n"
+  "    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {\n"
   "      s.appendString (inString.stringValue ()) ;\n"
   "    }\n"
   "    result = GGS_string (s) ;\n"
@@ -35443,7 +35880,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "  if ((inCount.isValid ()) && (inCharacter.isValid ())) {\n"
   "    const utf32 character = inCharacter.charValue () ;\n"
   "    String s ;\n"
-  "    for (uint32_t i=0 ; i<inCount.uintValue () ; i++) {\n"
+  "    for (uint32_t i=0 ; i<inCount.u32 () ; i++) {\n"
   "      s.appendChar (character) ;\n"
   "    }\n"
   "    result = GGS_string (s) ;\n"
@@ -35862,7 +36299,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                                    Compiler * /* inCompiler */\n"
   "                                                    COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && inColumnIndex.isValid ()) {\n"
-  "    mString.appendSpacesUntilColumn (inColumnIndex.uintValue ()) ;\n"
+  "    mString.appendSpacesUntilColumn (inColumnIndex.u32 ()) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -35872,11 +36309,11 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                        Compiler * inCompiler\n"
   "                                        COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inNewCapacity.isValid ()) {\n"
-  "    if (inNewCapacity.uintValue () <= ((uint32_t) INT32_MAX)) {\n"
-  "      mString.setCapacity (int32_t (inNewCapacity.uintValue ())) ;\n"
+  "    if (inNewCapacity.u32 () <= ((uint32_t) INT32_MAX)) {\n"
+  "      mString.setCapacity (int32_t (inNewCapacity.u32 ())) ;\n"
   "    }else{\n"
   "      String message = \"setCapacity argument value (\" ;\n"
-  "      message.appendUnsigned (inNewCapacity.uintValue ()) ;\n"
+  "      message.appendUnsigned (inNewCapacity.u32 ()) ;\n"
   "      message.appendCString (\") too large (should be <= 2**31-1)\") ;\n"
   "      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;\n"
   "    }\n"
@@ -35889,7 +36326,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                           Compiler * /* inCompiler */\n"
   "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && inIndentation.isValid ()) {\n"
-  "    mString.incIndentation ((int32_t) inIndentation.uintValue ()) ;\n"
+  "    mString.incIndentation ((int32_t) inIndentation.u32 ()) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -35899,7 +36336,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                           Compiler * /* inCompiler */\n"
   "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (isValid () && inIndentation.isValid ()) {\n"
-  "    mString.incIndentation (- ((int32_t) inIndentation.uintValue ())) ;\n"
+  "    mString.incIndentation (- ((int32_t) inIndentation.u32 ())) ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -35910,7 +36347,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                                Compiler * inCompiler\n"
   "                                                COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {\n"
-  "    const int32_t idx = (int32_t) inIndex.uintValue () ;\n"
+  "    const int32_t idx = (int32_t) inIndex.u32 () ;\n"
   "    const int32_t stringLength = mString.length () ;\n"
   "    if (idx >= stringLength) {\n"
   "      String message = \"string index (\" ;\n"
@@ -35932,7 +36369,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                                   Compiler * inCompiler\n"
   "                                                   COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && (inCharacter.isValid ()) && (inIndex.isValid ())) {\n"
-  "    const int32_t idx = int32_t (inIndex.uintValue ()) ;\n"
+  "    const int32_t idx = int32_t (inIndex.u32 ()) ;\n"
   "    const int32_t stringLength = mString.length () ;\n"
   "    if (idx > stringLength) {\n"
   "      String message = \"string index (\" ;\n"
@@ -35955,7 +36392,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "                                                   COMMA_LOCATION_ARGS) {\n"
   "  outChar.drop () ;\n"
   "  if (isValid () && (inIndex.isValid ())) {\n"
-  "    const int32_t idx = int32_t (inIndex.uintValue ()) ;\n"
+  "    const int32_t idx = int32_t (inIndex.u32 ()) ;\n"
   "    const int32_t stringLength = mString.length () ;\n"
   "    if (idx >= stringLength) {\n"
   "      String message = \"string index (\" ;\n"
@@ -36244,7 +36681,7 @@ const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
   "GGS_string.cpp",
   "cpp",
   true, // Text file
- 42574, // Text length
+ 42508, // Text length
   gWrapperFileContent_125_libpmFileWrapper
 ) ;
 
@@ -37744,7 +38181,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_31__36_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_u_31__36_ (uint16_t (mU16 << (inOperand.uintValue () & 15))) ;\n"
+  "    result = GGS_u_31__36_ (uint16_t (mU16 << (inOperand.u32 () & 15))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -37772,7 +38209,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_31__36_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_u_31__36_ (uint16_t (mU16 >> (inOperand.uintValue () & 15))) ;\n"
+  "    result = GGS_u_31__36_ (uint16_t (mU16 >> (inOperand.u32 () & 15))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -37800,7 +38237,7 @@ const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
   "GGS_u16.cpp",
   "cpp",
   true, // Text file
- 20098, // Text length
+ 20086, // Text length
   gWrapperFileContent_110_libpmFileWrapper
 ) ;
 
@@ -37868,9 +38305,9 @@ const char * gWrapperFileContent_154_libpmFileWrapper =
   "                                           COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  if (inSeed.isValid  ()) {\n"
   "    #if (COMPILE_FOR_WINDOWS == 1) || defined(__CYGWIN__)\n"
-  "      srand (inSeed.uintValue ()) ;\n"
+  "      srand (inSeed.u32 ()) ;\n"
   "    #else\n"
-  "      srandom (inSeed.uintValue ()) ;\n"
+  "      srandom (inSeed.u32 ()) ;\n"
   "    #endif\n"
   "  }\n"
   "}\n"
@@ -38080,7 +38517,7 @@ const char * gWrapperFileContent_154_libpmFileWrapper =
   "                                                  COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.uintValue () ;\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
   "    }else{\n"
@@ -38479,7 +38916,7 @@ const RegularFileWrapper gWrapperFile_154_libpmFileWrapper (
   "GGS_u32.cpp",
   "cpp",
   true, // Text file
- 23263, // Text length
+ 23245, // Text length
   gWrapperFileContent_154_libpmFileWrapper
 ) ;
 
@@ -38678,7 +39115,7 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "                                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_u_36__34_ (mU64 << (inShiftOperand.uintValue () & 63)) ;\n"
+  "    result = GGS_u_36__34_ (mU64 << (inShiftOperand.u32 () & 63)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -38706,7 +39143,7 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "                                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
-  "    result = GGS_u_36__34_ (mU64 >> (inShiftOperand.uintValue () & 63)) ;\n"
+  "    result = GGS_u_36__34_ (mU64 >> (inShiftOperand.u32 () & 63)) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39065,7 +39502,7 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "                                                          COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
-  "    const int group = (int) inGroup.uintValue () ;\n"
+  "    const int group = (int) inGroup.u32 () ;\n"
   "    if (group <= 0) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"last argument should be > 0\" COMMA_THERE) ;\n"
   "    }else{\n"
@@ -39114,13 +39551,13 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "                                             COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_33__32_ result ;\n"
   "  if (inStartBit.isValid () && inBitCount.isValid ()) {\n"
-  "    if (inBitCount.uintValue () > 32) {\n"
+  "    if (inBitCount.u32 () > 32) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"bit count operand > 32\" COMMA_THERE) ;\n"
-  "    }else if ((inStartBit.uintValue () + inBitCount.uintValue ()) > 64) {\n"
+  "    }else if ((inStartBit.u32 () + inBitCount.u32 ()) > 64) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"start bit + bit count operand > 64\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      uint64_t v = mU64 >> inStartBit.uintValue () ;\n"
-  "      v &= ((1ULL << inBitCount.uintValue ()) - 1ULL) ;\n"
+  "      uint64_t v = mU64 >> inStartBit.u32 () ;\n"
+  "      v &= ((1ULL << inBitCount.u32 ()) - 1ULL) ;\n"
   "      result = GGS_u_33__32_ (uint32_t (v & UINT32_MAX)) ;\n"
   "    }\n"
   "  }\n"
@@ -39134,7 +39571,7 @@ const RegularFileWrapper gWrapperFile_120_libpmFileWrapper (
   "GGS_u64.cpp",
   "cpp",
   true, // Text file
- 23793, // Text length
+ 23745, // Text length
   gWrapperFileContent_120_libpmFileWrapper
 ) ;
 
@@ -39675,7 +40112,7 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_38_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_u_38_ (uint8_t (mU8 << (inOperand.uintValue () & 7))) ;\n"
+  "    result = GGS_u_38_ (uint8_t (mU8 << (inOperand.u32 () & 7))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39703,7 +40140,7 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_38_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_u_38_ (uint8_t (mU8 >> (inOperand.uintValue () & 7))) ;\n"
+  "    result = GGS_u_38_ (uint8_t (mU8 >> (inOperand.u32 () & 7))) ;\n"
   "  }\n"
   "  return result ;\n"
   "}\n"
@@ -39731,7 +40168,7 @@ const RegularFileWrapper gWrapperFile_152_libpmFileWrapper (
   "GGS_u8.cpp",
   "cpp",
   true, // Text file
- 19238, // Text length
+ 19226, // Text length
   gWrapperFileContent_152_libpmFileWrapper
 ) ;
 

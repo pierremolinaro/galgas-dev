@@ -159,7 +159,7 @@ void GGS_data::setter_appendU_31__36_LE (GGS_u_31__36_ inArgument0,
 void GGS_data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
-    const uint32_t value = inArgument0.uintValue () ;
+    const uint32_t value = inArgument0.u32 () ;
     mData.appendByte (uint8_t (value >> 24)) ;
     mData.appendByte (uint8_t ((value >> 16) & 255)) ;
     mData.appendByte (uint8_t ((value >> 8) & 255)) ;
@@ -172,7 +172,7 @@ void GGS_data::setter_appendUIntBE (GGS_u_33__32_ inArgument0
 void GGS_data::setter_appendUIntLE (GGS_u_33__32_ inArgument0
                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (inArgument0.isValid ()) {
-    const uint32_t value = inArgument0.uintValue () ;
+    const uint32_t value = inArgument0.u32 () ;
     mData.appendByte (uint8_t (value & 255)) ;
     mData.appendByte (uint8_t ((value >> 8) & 255)) ;
     mData.appendByte (uint8_t ((value >> 16) & 255)) ;

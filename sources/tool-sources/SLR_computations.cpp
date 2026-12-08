@@ -854,7 +854,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
   UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis nonTerminal (inNonTerminalSymbolSortedListForGrammarAnalysis) ;
   while (nonTerminal.hasCurrentObject ()) {
     ioCppFileContents.appendCppTitleComment (String ("'") + nonTerminal.current (HERE).mProperty_mNonTerminalSymbol.mProperty_string.stringValue () + "' non terminal implementation") ;
-    const int32_t pureBNFleftNonterminalIndex = (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue () ;
+    const int32_t pureBNFleftNonterminalIndex = (int32_t) nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 () ;
     const int32_t first = inProductionRules.tableauIndicePremiereProduction (pureBNFleftNonterminalIndex COMMA_HERE) ;
   //--- Indexing
     ioCppFileContents.appendCString ("void cGrammar_") ;
@@ -992,7 +992,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
       currentAltForNonTerminal2.gotoNextObject () ;
     }
     //--- Engendrer l'axiome ?
-    if (nonTerminal.current (HERE).mProperty_mNonTerminalIndex.uintValue () == inOriginalGrammarStartSymbol) {
+    if (nonTerminal.current (HERE).mProperty_mNonTerminalIndex.u32 () == inOriginalGrammarStartSymbol) {
       ioCppFileContents.appendCString ("void cGrammar_") ;
       ioCppFileContents.appendString (inTargetFileName.identifierRepresentation ()) ;
       ioCppFileContents.appendCString ("::performIndexing (Compiler * inCompiler,\n"

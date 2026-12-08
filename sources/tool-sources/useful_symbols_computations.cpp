@@ -97,7 +97,7 @@ static bool displayUnusefulSymbols (Compiler * inCompiler,
   UpEnumerator_unusedNonTerminalSymbolMapForGrammarAnalysis currentNT (inUnusedNonTerminalSymbolsForGrammar) ;
   GenericUniqueArray <String> usedSymbolDeclaredAsUnusedArray ;
   while (currentNT.hasCurrentObject ()) {
-    const uint32_t nt = currentNT.current_mNonTerminalIndex (HERE).uintValue () + (uint32_t) inVocabulary.getTerminalSymbolsCount () ;
+    const uint32_t nt = currentNT.current_mNonTerminalIndex (HERE).u32 () + (uint32_t) inVocabulary.getTerminalSymbolsCount () ;
     if (uselessSymbols.containsValue (0, nt COMMA_HERE)) {
       uselessSymbolsForWarning.andWith (~ BinaryDecisionDiagramRelation (uselessSymbols.configuration (), 0, BinaryDecisionDiagram::kEqual, nt COMMA_HERE) COMMA_HERE) ;
     }else{

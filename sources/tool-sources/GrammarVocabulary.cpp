@@ -62,7 +62,7 @@ buildVocabulary (const GGS_terminalSymbolsMapForGrammarAnalysis & inTerminalSymb
   }
   t.rewind () ;
   while (t.hasCurrentObject ()) {
-    const int32_t idx = (int32_t) t.current_mTerminalIndex (HERE).uintValue () ;
+    const int32_t idx = (int32_t) t.current_mTerminalIndex (HERE).u32 () ;
     mStringsArray (idx COMMA_HERE) = t.current_lkey (HERE).mProperty_string.stringValue () ;  
     t.gotoNextObject () ;
   }

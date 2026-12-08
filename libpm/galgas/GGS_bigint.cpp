@@ -332,7 +332,7 @@ GGS_string GGS_bigint::getter_string (UNUSED_LOCATION_ARGS) const {
 GGS_string GGS_bigint::getter_spacedString (const GGS_u_33__32_ & inSeparation COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inSeparation.isValid ()) {
-    result = GGS_string (mValue.spacedDecimalString (inSeparation.uintValue ())) ;
+    result = GGS_string (mValue.spacedDecimalString (inSeparation.u32 ())) ;
   }
   return result ;
 }
@@ -355,7 +355,7 @@ GGS_string GGS_bigint::getter_hexStringSeparatedBy (const GGS_char & inSeparator
                                                           COMMA_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {
-    const int group = (int) inGroup.uintValue () ;
+    const int group = (int) inGroup.u32 () ;
     if (group <= 0) {
       inCompiler->onTheFlyRunTimeError ("last argument should be > 0" COMMA_THERE) ;
     }else{
@@ -392,7 +392,7 @@ GGS_bool GGS_bigint::getter_bitAtIndex (const GGS_u_33__32_ & inBitIndex
                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inBitIndex.isValid ()) {
-    result = GGS_bool (mValue.bitAtIndex (inBitIndex.uintValue ())) ;
+    result = GGS_bool (mValue.bitAtIndex (inBitIndex.u32 ())) ;
   }
   return result ;
 }
@@ -402,7 +402,7 @@ GGS_bool GGS_bigint::getter_bitAtIndex (const GGS_u_33__32_ & inBitIndex
 void GGS_bigint::setter_complementBitAtIndex (const GGS_u_33__32_ inBitIndex
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inBitIndex.isValid ()) {
-    mValue.complementBitAtIndex (inBitIndex.uintValue ()) ;
+    mValue.complementBitAtIndex (inBitIndex.u32 ()) ;
   }
 }
 
@@ -412,7 +412,7 @@ void GGS_bigint::setter_setBitAtIndex (const GGS_bool inBitValue,
                                             const GGS_u_33__32_ inBitIndex
                                             COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inBitValue.isValid () && inBitIndex.isValid ()) {
-    mValue.setBitAtIndex (inBitValue.boolValue(), inBitIndex.uintValue ()) ;
+    mValue.setBitAtIndex (inBitValue.boolValue(), inBitIndex.u32 ()) ;
   }
 }
 
@@ -674,7 +674,7 @@ GGS_bigint GGS_bigint::left_shift_operation (const GGS_u_33__32_ inShiftOperand,
 
   GGS_bigint result ;
   if (isValid () && inShiftOperand.isValid ()) {
-    result = GGS_bigint (mValue << inShiftOperand.uintValue ()) ;
+    result = GGS_bigint (mValue << inShiftOperand.u32 ()) ;
   }
   return result ;
 }
@@ -705,7 +705,7 @@ GGS_bigint GGS_bigint::right_shift_operation (const GGS_u_33__32_ inShiftOperand
                                                     COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bigint result ;
   if (isValid () && inShiftOperand.isValid ()) {
-    result = GGS_bigint (mValue >> inShiftOperand.uintValue ()) ;
+    result = GGS_bigint (mValue >> inShiftOperand.u32 ()) ;
   }
   return result ;
 }

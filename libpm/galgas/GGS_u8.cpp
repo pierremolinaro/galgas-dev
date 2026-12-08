@@ -532,7 +532,7 @@ GGS_u_38_ GGS_u_38_::left_shift_operation (const GGS_u_33__32_ inOperand,
                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_38_ (uint8_t (mU8 << (inOperand.uintValue () & 7))) ;
+    result = GGS_u_38_ (uint8_t (mU8 << (inOperand.u32 () & 7))) ;
   }
   return result ;
 }
@@ -560,7 +560,7 @@ GGS_u_38_ GGS_u_38_::right_shift_operation (const GGS_u_33__32_ inOperand,
                                             COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_u_38_ (uint8_t (mU8 >> (inOperand.uintValue () & 7))) ;
+    result = GGS_u_38_ (uint8_t (mU8 >> (inOperand.u32 () & 7))) ;
   }
   return result ;
 }

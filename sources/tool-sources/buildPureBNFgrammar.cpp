@@ -147,7 +147,7 @@ void cPtr_terminalInstructionForGrammarAnalysis::
 buildRightDerivation (const int32_t /* inTerminalSymbolsCount */,
                       const int32_t /* inOriginalGrammarSymbolCount */,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
-  ioInstructionsList.appendObject ((int32_t) mProperty_mTerminalSymbolIndex.uintValue ()) ;
+  ioInstructionsList.appendObject ((int32_t) mProperty_mTerminalSymbolIndex.u32 ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -157,7 +157,7 @@ buildRightDerivation (const int32_t inTerminalSymbolsCount,
                       const int32_t /* inOriginalGrammarSymbolCount */,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
 
-  ioInstructionsList.appendObject ((int32_t) (mProperty_mNonterminalSymbolIndex.uintValue () + (uint32_t) inTerminalSymbolsCount)) ;
+  ioInstructionsList.appendObject ((int32_t) (mProperty_mNonterminalSymbolIndex.u32 () + (uint32_t) inTerminalSymbolsCount)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ void cPtr_selectInstructionForGrammarAnalysis::
 buildRightDerivation (const int32_t /* inTerminalSymbolsCount */,
                       const int32_t inOriginalGrammarSymbolCount,
                       GenericUniqueArray <int32_t> & ioInstructionsList) const {
-  const int32_t idx = ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.uintValue ()) + inOriginalGrammarSymbolCount ;
+  const int32_t idx = ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.u32 ()) + inOriginalGrammarSymbolCount ;
   ioInstructionsList.appendObject ((int32_t) idx) ;
 }
 
@@ -189,7 +189,7 @@ buildRightDerivation (const int32_t inTerminalSymbolsCount,
     }
     instruction.gotoNextObject () ;
   }
-  const int32_t idx = ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.uintValue ()) + inOriginalGrammarSymbolCount ;
+  const int32_t idx = ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.u32 ()) + inOriginalGrammarSymbolCount ;
   ioInstructionsList.appendObject ((int32_t) idx) ;
 }
 
@@ -232,7 +232,7 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
     GrammarProduction p (inSyntaxComponentName,
                    mProperty_mStartLocation.startLocation ().lineNumber (),
                    mProperty_mStartLocation.startLocation ().columnNumber (),
-                   ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.uintValue ()) + inOriginalGrammarSymbolCount,
+                   ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.u32 ()) + inOriginalGrammarSymbolCount,
                    derivation,
                    0) ;
     ioProductions.mProductionArray.appendObjectUsingSwap (p) ;
@@ -286,7 +286,7 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
   { GrammarProduction p (inSyntaxComponentName,
                    mProperty_mStartLocation.startLocation ().lineNumber (),
                    mProperty_mStartLocation.startLocation ().columnNumber (),
-                   ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.uintValue ()) + inOriginalGrammarSymbolCount) ;
+                   ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.u32 ()) + inOriginalGrammarSymbolCount) ;
     ioProductions.mProductionArray.appendObjectUsingSwap (p) ;
   }
 
@@ -323,7 +323,7 @@ buildSelectAndRepeatProductions (const int32_t inTerminalSymbolsCount,
       firstBranchInstruction.gotoNextObject () ;
     }
   //--- insert <T> production call
-    const int32_t idx = ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.uintValue ()) + inOriginalGrammarSymbolCount ;
+    const int32_t idx = ((int32_t) mProperty_mAddedNonTerminalSymbolIndex.u32 ()) + inOriginalGrammarSymbolCount ;
     derivation.appendObject ((int32_t) idx) ;
     GrammarProduction p (inSyntaxComponentName,
                    mProperty_mStartLocation.startLocation ().lineNumber (),
@@ -427,9 +427,9 @@ buildPureBNFgrammar (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSyn
       GrammarProduction p (currentComponent.current (HERE).mProperty_mSyntaxComponentName.mProperty_string.stringValue (),
                      currentRule.current (HERE).mProperty_mLeftNonterminalSymbol.mProperty_location.startLocation ().lineNumber (),
                      currentRule.current (HERE).mProperty_mLeftNonterminalSymbol.mProperty_location.startLocation ().columnNumber (),
-                     terminalSymbolsCount + (int32_t) currentRule.current (HERE).mProperty_mLeftNonterminalSymbolIndex.uintValue (),
+                     terminalSymbolsCount + (int32_t) currentRule.current (HERE).mProperty_mLeftNonterminalSymbolIndex.u32 (),
                      derivation,
-                     currentRule.current (HERE).mProperty_mProductionIndex.uintValue ()) ;
+                     currentRule.current (HERE).mProperty_mProductionIndex.u32 ()) ;
       ioProductions.mProductionArray.appendObjectUsingSwap (p) ;
       currentRule.gotoNextObject () ;
     }
