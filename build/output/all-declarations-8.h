@@ -7710,6 +7710,10 @@ class Lexique_galgasScanner_34_ : public Lexique {
   public: static int32_t search_into_galgasDelimitorsList (const String & inSearchedString) ;
 
 
+//--- Routines
+  protected: void proc_baskSlashEscape (cTokenFor_galgasScanner_34_ & token) ;
+
+
 //--- Assign from attribute
   public: GGS_lbigint synthetizedAttribute_bigintValue (void) const ;
   public: GGS_lchar synthetizedAttribute_charValue (void) const ;

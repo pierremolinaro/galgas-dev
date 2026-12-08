@@ -653,7 +653,6 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "FocusedValues+extension.swift",
         "IdentifiableAttributedString.swift",
         "IndexingOperation.swift",
-        "lexical-functions.swift",
         "LexicalToken.swift",
         "Notification+names.swift",
         "ProjectCompiler.swift",

@@ -225,7 +225,7 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
 
   override func generateSwiftCocoaInstructionCode (?let @string _inScannerClassName,
                                    ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
-    result = "scanner_cocoa_routine_" + self.mRoutineName + " (&scanningOk"
+    result = "self.routine_" + self.mRoutineName + " (&scanningOk"
     for actual in self.mActualArgumentList do
       result += ", " + actual.generateSwiftCocoaRoutineArgument (inLexiqueAnalysisContext)
     end

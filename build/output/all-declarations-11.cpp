@@ -1912,7 +1912,7 @@ const GALGAS_TypeDescriptor * GGS_getterCallExpressionForGeneration::staticTypeD
 
 //--- File 'bdd/BinaryDecisionDiagram-node.h'
 
-const char * gWrapperFileContent_230_libpmFileWrapper = 
+const char * gWrapperFileContent_229_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//     BDD package (implementation of ROBDD)                                                     \n"
@@ -2022,17 +2022,17 @@ const char * gWrapperFileContent_230_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_230_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_229_libpmFileWrapper (
   "BinaryDecisionDiagram-node.h",
   "h",
   true, // Text file
  4246, // Text length
-  gWrapperFileContent_230_libpmFileWrapper
+  gWrapperFileContent_229_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagram.cpp'
 
-const char * gWrapperFileContent_236_libpmFileWrapper = 
+const char * gWrapperFileContent_235_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//     BDD package (implementation of ROBDD)\n"
@@ -5771,17 +5771,17 @@ const char * gWrapperFileContent_236_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_236_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_235_libpmFileWrapper (
   "BinaryDecisionDiagram.cpp",
   "cpp",
   true, // Text file
  158133, // Text length
-  gWrapperFileContent_236_libpmFileWrapper
+  gWrapperFileContent_235_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagram.h'
 
-const char * gWrapperFileContent_232_libpmFileWrapper = 
+const char * gWrapperFileContent_231_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//     BDD package (implementation of ROBDD)                                                     \n"
@@ -6150,17 +6150,17 @@ const char * gWrapperFileContent_232_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_232_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_231_libpmFileWrapper (
   "BinaryDecisionDiagram.h",
   "h",
   true, // Text file
  17637, // Text length
-  gWrapperFileContent_232_libpmFileWrapper
+  gWrapperFileContent_231_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagramRelation.cpp'
 
-const char * gWrapperFileContent_237_libpmFileWrapper = 
+const char * gWrapperFileContent_236_libpmFileWrapper = 
   "//\n"
   "//  BinaryDecisionDiagramRelation.cpp\n"
   "//  galgas-developer\n"
@@ -6543,17 +6543,17 @@ const char * gWrapperFileContent_237_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_237_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_236_libpmFileWrapper (
   "BinaryDecisionDiagramRelation.cpp",
   "cpp",
   true, // Text file
  17960, // Text length
-  gWrapperFileContent_237_libpmFileWrapper
+  gWrapperFileContent_236_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagramRelation.h'
 
-const char * gWrapperFileContent_238_libpmFileWrapper = 
+const char * gWrapperFileContent_237_libpmFileWrapper = 
   "//\n"
   "//  BinaryDecisionDiagramRelation.h\n"
   "//  galgas-developer\n"
@@ -6680,17 +6680,17 @@ const char * gWrapperFileContent_238_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_238_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_237_libpmFileWrapper (
   "BinaryDecisionDiagramRelation.h",
   "h",
   true, // Text file
  5564, // Text length
-  gWrapperFileContent_238_libpmFileWrapper
+  gWrapperFileContent_237_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagramRelationConfiguration.cpp'
 
-const char * gWrapperFileContent_235_libpmFileWrapper = 
+const char * gWrapperFileContent_234_libpmFileWrapper = 
   "//\n"
   "//  BinaryDecisionDiagramRelation.cpp\n"
   "//  galgas-developer\n"
@@ -7218,17 +7218,17 @@ const char * gWrapperFileContent_235_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_235_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_234_libpmFileWrapper (
   "BinaryDecisionDiagramRelationConfiguration.cpp",
   "cpp",
   true, // Text file
  24258, // Text length
-  gWrapperFileContent_235_libpmFileWrapper
+  gWrapperFileContent_234_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagramRelationConfiguration.h'
 
-const char * gWrapperFileContent_234_libpmFileWrapper = 
+const char * gWrapperFileContent_233_libpmFileWrapper = 
   "//\n"
   "//  BinaryDecisionDiagramRelation.h\n"
   "//  galgas-developer\n"
@@ -7301,17 +7301,17 @@ const char * gWrapperFileContent_234_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_234_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_233_libpmFileWrapper (
   "BinaryDecisionDiagramRelationConfiguration.h",
   "h",
   true, // Text file
  3172, // Text length
-  gWrapperFileContent_234_libpmFileWrapper
+  gWrapperFileContent_233_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagramRelationSingleType.cpp'
 
-const char * gWrapperFileContent_231_libpmFileWrapper = 
+const char * gWrapperFileContent_230_libpmFileWrapper = 
   "//\n"
   "//  BinaryDecisionDiagramRelationSingleType.cpp\n"
   "//  galgas-developer\n"
@@ -7569,17 +7569,17 @@ const char * gWrapperFileContent_231_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_231_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_230_libpmFileWrapper (
   "BinaryDecisionDiagramRelationSingleType.cpp",
   "cpp",
   true, // Text file
  9785, // Text length
-  gWrapperFileContent_231_libpmFileWrapper
+  gWrapperFileContent_230_libpmFileWrapper
 ) ;
 
 //--- File 'bdd/BinaryDecisionDiagramRelationSingleType.h'
 
-const char * gWrapperFileContent_233_libpmFileWrapper = 
+const char * gWrapperFileContent_232_libpmFileWrapper = 
   "//\n"
   "//  BinaryDecisionDiagramRelationSingleType.h\n"
   "//  galgas-developer\n"
@@ -7638,26 +7638,26 @@ const char * gWrapperFileContent_233_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_233_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_232_libpmFileWrapper (
   "BinaryDecisionDiagramRelationSingleType.h",
   "h",
   true, // Text file
  2226, // Text length
-  gWrapperFileContent_233_libpmFileWrapper
+  gWrapperFileContent_232_libpmFileWrapper
 ) ;
 
 //--- All files of 'bdd' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_16 [10] = {
-  & gWrapperFile_230_libpmFileWrapper,
-  & gWrapperFile_236_libpmFileWrapper,
-  & gWrapperFile_232_libpmFileWrapper,
-  & gWrapperFile_237_libpmFileWrapper,
-  & gWrapperFile_238_libpmFileWrapper,
+  & gWrapperFile_229_libpmFileWrapper,
   & gWrapperFile_235_libpmFileWrapper,
-  & gWrapperFile_234_libpmFileWrapper,
   & gWrapperFile_231_libpmFileWrapper,
+  & gWrapperFile_236_libpmFileWrapper,
+  & gWrapperFile_237_libpmFileWrapper,
+  & gWrapperFile_234_libpmFileWrapper,
   & gWrapperFile_233_libpmFileWrapper,
+  & gWrapperFile_230_libpmFileWrapper,
+  & gWrapperFile_232_libpmFileWrapper,
   nullptr
 } ;
 
@@ -7679,7 +7679,7 @@ const DirectoryWrapper gWrapperDirectory_16_libpmFileWrapper (
 
 //--- File 'big-integers/BigSigned-add.cpp'
 
-const char * gWrapperFileContent_221_libpmFileWrapper = 
+const char * gWrapperFileContent_220_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//\n"
@@ -7733,17 +7733,17 @@ const char * gWrapperFileContent_221_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_221_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_220_libpmFileWrapper (
   "BigSigned-add.cpp",
   "cpp",
   true, // Text file
  2358, // Text length
-  gWrapperFileContent_221_libpmFileWrapper
+  gWrapperFileContent_220_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-bit.cpp'
 
-const char * gWrapperFileContent_212_libpmFileWrapper = 
+const char * gWrapperFileContent_211_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -7806,17 +7806,17 @@ const char * gWrapperFileContent_212_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_212_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_211_libpmFileWrapper (
   "BigSigned-bit.cpp",
   "cpp",
   true, // Text file
  2774, // Text length
-  gWrapperFileContent_212_libpmFileWrapper
+  gWrapperFileContent_211_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-chunk-operations.cpp'
 
-const char * gWrapperFileContent_223_libpmFileWrapper = 
+const char * gWrapperFileContent_222_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//\n"
@@ -7955,17 +7955,17 @@ const char * gWrapperFileContent_223_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_223_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_222_libpmFileWrapper (
   "BigSigned-chunk-operations.cpp",
   "cpp",
   true, // Text file
  6048, // Text length
-  gWrapperFileContent_223_libpmFileWrapper
+  gWrapperFileContent_222_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-constructors.cpp'
 
-const char * gWrapperFileContent_224_libpmFileWrapper = 
+const char * gWrapperFileContent_223_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//  BigUnsigned\n"
@@ -8104,17 +8104,17 @@ const char * gWrapperFileContent_224_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_224_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_223_libpmFileWrapper (
   "BigSigned-constructors.cpp",
   "cpp",
   true, // Text file
  4900, // Text length
-  gWrapperFileContent_224_libpmFileWrapper
+  gWrapperFileContent_223_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-conversions.cpp'
 
-const char * gWrapperFileContent_202_libpmFileWrapper = 
+const char * gWrapperFileContent_201_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//  BigUnsigned\n"
@@ -8275,17 +8275,17 @@ const char * gWrapperFileContent_202_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_202_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_201_libpmFileWrapper (
   "BigSigned-conversions.cpp",
   "cpp",
   true, // Text file
  5744, // Text length
-  gWrapperFileContent_202_libpmFileWrapper
+  gWrapperFileContent_201_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-divide.cpp'
 
-const char * gWrapperFileContent_213_libpmFileWrapper = 
+const char * gWrapperFileContent_212_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//\n"
@@ -8356,17 +8356,17 @@ const char * gWrapperFileContent_213_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_213_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_212_libpmFileWrapper (
   "BigSigned-divide.cpp",
   "cpp",
   true, // Text file
  3164, // Text length
-  gWrapperFileContent_213_libpmFileWrapper
+  gWrapperFileContent_212_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-logic-operations.cpp'
 
-const char * gWrapperFileContent_222_libpmFileWrapper = 
+const char * gWrapperFileContent_221_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//  BigUnsigned\n"
@@ -8468,17 +8468,17 @@ const char * gWrapperFileContent_222_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_222_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_221_libpmFileWrapper (
   "BigSigned-logic-operations.cpp",
   "cpp",
   true, // Text file
  4867, // Text length
-  gWrapperFileContent_222_libpmFileWrapper
+  gWrapperFileContent_221_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-multiply.cpp'
 
-const char * gWrapperFileContent_201_libpmFileWrapper = 
+const char * gWrapperFileContent_200_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -8521,17 +8521,17 @@ const char * gWrapperFileContent_201_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_201_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_200_libpmFileWrapper (
   "BigSigned-multiply.cpp",
   "cpp",
   true, // Text file
  2011, // Text length
-  gWrapperFileContent_201_libpmFileWrapper
+  gWrapperFileContent_200_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-print.cpp'
 
-const char * gWrapperFileContent_206_libpmFileWrapper = 
+const char * gWrapperFileContent_205_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//  BigUnsigned\n"
@@ -8629,17 +8629,17 @@ const char * gWrapperFileContent_206_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_206_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_205_libpmFileWrapper (
   "BigSigned-print.cpp",
   "cpp",
   true, // Text file
  3438, // Text length
-  gWrapperFileContent_206_libpmFileWrapper
+  gWrapperFileContent_205_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-shifts.cpp'
 
-const char * gWrapperFileContent_227_libpmFileWrapper = 
+const char * gWrapperFileContent_226_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -8712,17 +8712,17 @@ const char * gWrapperFileContent_227_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_227_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_226_libpmFileWrapper (
   "BigSigned-shifts.cpp",
   "cpp",
   true, // Text file
  2953, // Text length
-  gWrapperFileContent_227_libpmFileWrapper
+  gWrapperFileContent_226_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-subtract.cpp'
 
-const char * gWrapperFileContent_228_libpmFileWrapper = 
+const char * gWrapperFileContent_227_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//  BigUnsigned\n"
@@ -8795,17 +8795,17 @@ const char * gWrapperFileContent_228_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_228_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_227_libpmFileWrapper (
   "BigSigned-subtract.cpp",
   "cpp",
   true, // Text file
  2853, // Text length
-  gWrapperFileContent_228_libpmFileWrapper
+  gWrapperFileContent_227_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned-utilities.cpp'
 
-const char * gWrapperFileContent_217_libpmFileWrapper = 
+const char * gWrapperFileContent_216_libpmFileWrapper = 
   "//\n"
   "//  BigSigned-utilities.cpp\n"
   "//  BigSignedU8U64\n"
@@ -8846,17 +8846,17 @@ const char * gWrapperFileContent_217_libpmFileWrapper =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_217_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_216_libpmFileWrapper (
   "BigSigned-utilities.cpp",
   "cpp",
   true, // Text file
  1690, // Text length
-  gWrapperFileContent_217_libpmFileWrapper
+  gWrapperFileContent_216_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned.cpp'
 
-const char * gWrapperFileContent_207_libpmFileWrapper = 
+const char * gWrapperFileContent_206_libpmFileWrapper = 
   "//\n"
   "//  BigSigned.cpp\n"
   "//\n"
@@ -8907,17 +8907,17 @@ const char * gWrapperFileContent_207_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_207_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_206_libpmFileWrapper (
   "BigSigned.cpp",
   "cpp",
   true, // Text file
  2129, // Text length
-  gWrapperFileContent_207_libpmFileWrapper
+  gWrapperFileContent_206_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigSigned.h'
 
-const char * gWrapperFileContent_215_libpmFileWrapper = 
+const char * gWrapperFileContent_214_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  BigSigned.h\n"
@@ -9122,17 +9122,17 @@ const char * gWrapperFileContent_215_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_215_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_214_libpmFileWrapper (
   "BigSigned.h",
   "h",
   true, // Text file
  8787, // Text length
-  gWrapperFileContent_215_libpmFileWrapper
+  gWrapperFileContent_214_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-add.cpp'
 
-const char * gWrapperFileContent_209_libpmFileWrapper = 
+const char * gWrapperFileContent_208_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"BigUnsigned.h\"\n"
@@ -9194,17 +9194,17 @@ const char * gWrapperFileContent_209_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_209_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_208_libpmFileWrapper (
   "BigUnsigned-add.cpp",
   "cpp",
   true, // Text file
  2367, // Text length
-  gWrapperFileContent_209_libpmFileWrapper
+  gWrapperFileContent_208_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-bit.cpp'
 
-const char * gWrapperFileContent_197_libpmFileWrapper = 
+const char * gWrapperFileContent_196_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -9293,17 +9293,17 @@ const char * gWrapperFileContent_197_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_197_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_196_libpmFileWrapper (
   "BigUnsigned-bit.cpp",
   "cpp",
   true, // Text file
  4245, // Text length
-  gWrapperFileContent_197_libpmFileWrapper
+  gWrapperFileContent_196_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-chunk-operations.cpp'
 
-const char * gWrapperFileContent_226_libpmFileWrapper = 
+const char * gWrapperFileContent_225_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"BigUnsigned.h\"\n"
@@ -9483,17 +9483,17 @@ const char * gWrapperFileContent_226_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_226_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_225_libpmFileWrapper (
   "BigUnsigned-chunk-operations.cpp",
   "cpp",
   true, // Text file
  6380, // Text length
-  gWrapperFileContent_226_libpmFileWrapper
+  gWrapperFileContent_225_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-constructors.cpp'
 
-const char * gWrapperFileContent_204_libpmFileWrapper = 
+const char * gWrapperFileContent_203_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -9930,17 +9930,17 @@ const char * gWrapperFileContent_204_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_204_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_203_libpmFileWrapper (
   "BigUnsigned-constructors.cpp",
   "cpp",
   true, // Text file
  14859, // Text length
-  gWrapperFileContent_204_libpmFileWrapper
+  gWrapperFileContent_203_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-conversions.cpp'
 
-const char * gWrapperFileContent_220_libpmFileWrapper = 
+const char * gWrapperFileContent_219_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -10031,17 +10031,17 @@ const char * gWrapperFileContent_220_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_220_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_219_libpmFileWrapper (
   "BigUnsigned-conversions.cpp",
   "cpp",
   true, // Text file
  3122, // Text length
-  gWrapperFileContent_220_libpmFileWrapper
+  gWrapperFileContent_219_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-divide-naive.cpp'
 
-const char * gWrapperFileContent_210_libpmFileWrapper = 
+const char * gWrapperFileContent_209_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -10150,17 +10150,17 @@ const char * gWrapperFileContent_210_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_210_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_209_libpmFileWrapper (
   "BigUnsigned-divide-naive.cpp",
   "cpp",
   true, // Text file
  6106, // Text length
-  gWrapperFileContent_210_libpmFileWrapper
+  gWrapperFileContent_209_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-divide.cpp'
 
-const char * gWrapperFileContent_205_libpmFileWrapper = 
+const char * gWrapperFileContent_204_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"BigUnsigned.h\"\n"
@@ -10283,17 +10283,17 @@ const char * gWrapperFileContent_205_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_205_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_204_libpmFileWrapper (
   "BigUnsigned-divide.cpp",
   "cpp",
   true, // Text file
  6164, // Text length
-  gWrapperFileContent_205_libpmFileWrapper
+  gWrapperFileContent_204_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-logic-operations.cpp'
 
-const char * gWrapperFileContent_229_libpmFileWrapper = 
+const char * gWrapperFileContent_228_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -10666,17 +10666,17 @@ const char * gWrapperFileContent_229_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_229_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_228_libpmFileWrapper (
   "BigUnsigned-logic-operations.cpp",
   "cpp",
   true, // Text file
  17234, // Text length
-  gWrapperFileContent_229_libpmFileWrapper
+  gWrapperFileContent_228_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-multiply.cpp'
 
-const char * gWrapperFileContent_211_libpmFileWrapper = 
+const char * gWrapperFileContent_210_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"BigUnsigned.h\"\n"
@@ -10745,17 +10745,17 @@ const char * gWrapperFileContent_211_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_211_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_210_libpmFileWrapper (
   "BigUnsigned-multiply.cpp",
   "cpp",
   true, // Text file
  2803, // Text length
-  gWrapperFileContent_211_libpmFileWrapper
+  gWrapperFileContent_210_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-print.cpp'
 
-const char * gWrapperFileContent_200_libpmFileWrapper = 
+const char * gWrapperFileContent_199_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -10918,17 +10918,17 @@ const char * gWrapperFileContent_200_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_200_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_199_libpmFileWrapper (
   "BigUnsigned-print.cpp",
   "cpp",
   true, // Text file
  5837, // Text length
-  gWrapperFileContent_200_libpmFileWrapper
+  gWrapperFileContent_199_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-shifts.cpp'
 
-const char * gWrapperFileContent_194_libpmFileWrapper = 
+const char * gWrapperFileContent_193_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"BigUnsigned.h\"\n"
@@ -11030,17 +11030,17 @@ const char * gWrapperFileContent_194_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_194_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_193_libpmFileWrapper (
   "BigUnsigned-shifts.cpp",
   "cpp",
   true, // Text file
  3789, // Text length
-  gWrapperFileContent_194_libpmFileWrapper
+  gWrapperFileContent_193_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-subtract.cpp'
 
-const char * gWrapperFileContent_199_libpmFileWrapper = 
+const char * gWrapperFileContent_198_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"BigUnsigned.h\"\n"
@@ -11099,17 +11099,17 @@ const char * gWrapperFileContent_199_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_199_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_198_libpmFileWrapper (
   "BigUnsigned-subtract.cpp",
   "cpp",
   true, // Text file
  2241, // Text length
-  gWrapperFileContent_199_libpmFileWrapper
+  gWrapperFileContent_198_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned-utilities.cpp'
 
-const char * gWrapperFileContent_196_libpmFileWrapper = 
+const char * gWrapperFileContent_195_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -11441,17 +11441,17 @@ const char * gWrapperFileContent_196_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_196_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_195_libpmFileWrapper (
   "BigUnsigned-utilities.cpp",
   "cpp",
   true, // Text file
  11173, // Text length
-  gWrapperFileContent_196_libpmFileWrapper
+  gWrapperFileContent_195_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/BigUnsigned.h'
 
-const char * gWrapperFileContent_216_libpmFileWrapper = 
+const char * gWrapperFileContent_215_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -11686,17 +11686,17 @@ const char * gWrapperFileContent_216_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_216_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_215_libpmFileWrapper (
   "BigUnsigned.h",
   "h",
   true, // Text file
  10316, // Text length
-  gWrapperFileContent_216_libpmFileWrapper
+  gWrapperFileContent_215_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/ChunkSelectSize.h'
 
-const char * gWrapperFileContent_219_libpmFileWrapper = 
+const char * gWrapperFileContent_218_libpmFileWrapper = 
   "#pragma once\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -11778,17 +11778,17 @@ const char * gWrapperFileContent_219_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_219_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_218_libpmFileWrapper (
   "ChunkSelectSize.h",
   "h",
   true, // Text file
  3095, // Text length
-  gWrapperFileContent_219_libpmFileWrapper
+  gWrapperFileContent_218_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/ChunkSharedArray.cpp'
 
-const char * gWrapperFileContent_218_libpmFileWrapper = 
+const char * gWrapperFileContent_217_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -11819,17 +11819,17 @@ const char * gWrapperFileContent_218_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_218_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_217_libpmFileWrapper (
   "ChunkSharedArray.cpp",
   "cpp",
   true, // Text file
  1690, // Text length
-  gWrapperFileContent_218_libpmFileWrapper
+  gWrapperFileContent_217_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/ChunkSharedArray.h'
 
-const char * gWrapperFileContent_198_libpmFileWrapper = 
+const char * gWrapperFileContent_197_libpmFileWrapper = 
   "#pragma once\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -12057,17 +12057,17 @@ const char * gWrapperFileContent_198_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_198_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_197_libpmFileWrapper (
   "ChunkSharedArray.h",
   "h",
   true, // Text file
  8392, // Text length
-  gWrapperFileContent_198_libpmFileWrapper
+  gWrapperFileContent_197_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/UInt128.cpp'
 
-const char * gWrapperFileContent_193_libpmFileWrapper = 
+const char * gWrapperFileContent_192_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Handling 128-bits unsigned integer                                                   \n"
@@ -12322,17 +12322,17 @@ const char * gWrapperFileContent_193_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_193_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_192_libpmFileWrapper (
   "UInt128.cpp",
   "cpp",
   true, // Text file
  8610, // Text length
-  gWrapperFileContent_193_libpmFileWrapper
+  gWrapperFileContent_192_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/UInt128.h'
 
-const char * gWrapperFileContent_208_libpmFileWrapper = 
+const char * gWrapperFileContent_207_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Handling 128-bits unsigned integer                                                   \n"
@@ -12421,17 +12421,17 @@ const char * gWrapperFileContent_208_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_208_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_207_libpmFileWrapper (
   "UInt128.h",
   "h",
   true, // Text file
  3465, // Text length
-  gWrapperFileContent_208_libpmFileWrapper
+  gWrapperFileContent_207_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/chunk-U16.h'
 
-const char * gWrapperFileContent_214_libpmFileWrapper = 
+const char * gWrapperFileContent_213_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -12537,17 +12537,17 @@ const char * gWrapperFileContent_214_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_214_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_213_libpmFileWrapper (
   "chunk-U16.h",
   "h",
   true, // Text file
  4704, // Text length
-  gWrapperFileContent_214_libpmFileWrapper
+  gWrapperFileContent_213_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/chunk-U32.h'
 
-const char * gWrapperFileContent_203_libpmFileWrapper = 
+const char * gWrapperFileContent_202_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -12653,17 +12653,17 @@ const char * gWrapperFileContent_203_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_203_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_202_libpmFileWrapper (
   "chunk-U32.h",
   "h",
   true, // Text file
  4716, // Text length
-  gWrapperFileContent_203_libpmFileWrapper
+  gWrapperFileContent_202_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/chunk-U64.h'
 
-const char * gWrapperFileContent_225_libpmFileWrapper = 
+const char * gWrapperFileContent_224_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -12995,17 +12995,17 @@ const char * gWrapperFileContent_225_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_225_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_224_libpmFileWrapper (
   "chunk-U64.h",
   "h",
   true, // Text file
  11001, // Text length
-  gWrapperFileContent_225_libpmFileWrapper
+  gWrapperFileContent_224_libpmFileWrapper
 ) ;
 
 //--- File 'big-integers/chunk-U8.h'
 
-const char * gWrapperFileContent_195_libpmFileWrapper = 
+const char * gWrapperFileContent_194_libpmFileWrapper = 
   "//                                           \n"
   "//  MIT License\n"
   "//                                           \n"
@@ -13111,54 +13111,54 @@ const char * gWrapperFileContent_195_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_195_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_194_libpmFileWrapper (
   "chunk-U8.h",
   "h",
   true, // Text file
  4666, // Text length
-  gWrapperFileContent_195_libpmFileWrapper
+  gWrapperFileContent_194_libpmFileWrapper
 ) ;
 
 //--- All files of 'big-integers' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_15 [38] = {
-  & gWrapperFile_221_libpmFileWrapper,
-  & gWrapperFile_212_libpmFileWrapper,
-  & gWrapperFile_223_libpmFileWrapper,
-  & gWrapperFile_224_libpmFileWrapper,
-  & gWrapperFile_202_libpmFileWrapper,
-  & gWrapperFile_213_libpmFileWrapper,
-  & gWrapperFile_222_libpmFileWrapper,
-  & gWrapperFile_201_libpmFileWrapper,
-  & gWrapperFile_206_libpmFileWrapper,
-  & gWrapperFile_227_libpmFileWrapper,
-  & gWrapperFile_228_libpmFileWrapper,
-  & gWrapperFile_217_libpmFileWrapper,
-  & gWrapperFile_207_libpmFileWrapper,
-  & gWrapperFile_215_libpmFileWrapper,
-  & gWrapperFile_209_libpmFileWrapper,
-  & gWrapperFile_197_libpmFileWrapper,
-  & gWrapperFile_226_libpmFileWrapper,
-  & gWrapperFile_204_libpmFileWrapper,
   & gWrapperFile_220_libpmFileWrapper,
-  & gWrapperFile_210_libpmFileWrapper,
-  & gWrapperFile_205_libpmFileWrapper,
-  & gWrapperFile_229_libpmFileWrapper,
   & gWrapperFile_211_libpmFileWrapper,
+  & gWrapperFile_222_libpmFileWrapper,
+  & gWrapperFile_223_libpmFileWrapper,
+  & gWrapperFile_201_libpmFileWrapper,
+  & gWrapperFile_212_libpmFileWrapper,
+  & gWrapperFile_221_libpmFileWrapper,
   & gWrapperFile_200_libpmFileWrapper,
-  & gWrapperFile_194_libpmFileWrapper,
-  & gWrapperFile_199_libpmFileWrapper,
-  & gWrapperFile_196_libpmFileWrapper,
+  & gWrapperFile_205_libpmFileWrapper,
+  & gWrapperFile_226_libpmFileWrapper,
+  & gWrapperFile_227_libpmFileWrapper,
   & gWrapperFile_216_libpmFileWrapper,
-  & gWrapperFile_219_libpmFileWrapper,
-  & gWrapperFile_218_libpmFileWrapper,
-  & gWrapperFile_198_libpmFileWrapper,
-  & gWrapperFile_193_libpmFileWrapper,
-  & gWrapperFile_208_libpmFileWrapper,
+  & gWrapperFile_206_libpmFileWrapper,
   & gWrapperFile_214_libpmFileWrapper,
-  & gWrapperFile_203_libpmFileWrapper,
+  & gWrapperFile_208_libpmFileWrapper,
+  & gWrapperFile_196_libpmFileWrapper,
   & gWrapperFile_225_libpmFileWrapper,
+  & gWrapperFile_203_libpmFileWrapper,
+  & gWrapperFile_219_libpmFileWrapper,
+  & gWrapperFile_209_libpmFileWrapper,
+  & gWrapperFile_204_libpmFileWrapper,
+  & gWrapperFile_228_libpmFileWrapper,
+  & gWrapperFile_210_libpmFileWrapper,
+  & gWrapperFile_199_libpmFileWrapper,
+  & gWrapperFile_193_libpmFileWrapper,
+  & gWrapperFile_198_libpmFileWrapper,
   & gWrapperFile_195_libpmFileWrapper,
+  & gWrapperFile_215_libpmFileWrapper,
+  & gWrapperFile_218_libpmFileWrapper,
+  & gWrapperFile_217_libpmFileWrapper,
+  & gWrapperFile_197_libpmFileWrapper,
+  & gWrapperFile_192_libpmFileWrapper,
+  & gWrapperFile_207_libpmFileWrapper,
+  & gWrapperFile_213_libpmFileWrapper,
+  & gWrapperFile_202_libpmFileWrapper,
+  & gWrapperFile_224_libpmFileWrapper,
+  & gWrapperFile_194_libpmFileWrapper,
   nullptr
 } ;
 
@@ -13180,7 +13180,7 @@ const DirectoryWrapper gWrapperDirectory_15_libpmFileWrapper (
 
 //--- File 'command_line_interface/AbstractCommandLineOption.cpp'
 
-const char * gWrapperFileContent_185_libpmFileWrapper = 
+const char * gWrapperFileContent_184_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic Command Line Interface Option                                                        \n"
@@ -13225,17 +13225,17 @@ const char * gWrapperFileContent_185_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_185_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_184_libpmFileWrapper (
   "AbstractCommandLineOption.cpp",
   "cpp",
   true, // Text file
  1941, // Text length
-  gWrapperFileContent_185_libpmFileWrapper
+  gWrapperFileContent_184_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/AbstractCommandLineOption.h'
 
-const char * gWrapperFileContent_188_libpmFileWrapper = 
+const char * gWrapperFileContent_187_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic Command Line Interface Option                                                        \n"
@@ -13296,17 +13296,17 @@ const char * gWrapperFileContent_188_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_188_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_187_libpmFileWrapper (
   "AbstractCommandLineOption.h",
   "h",
   true, // Text file
  2516, // Text length
-  gWrapperFileContent_188_libpmFileWrapper
+  gWrapperFileContent_187_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/BoolCommandLineOption.cpp'
 
-const char * gWrapperFileContent_182_libpmFileWrapper = 
+const char * gWrapperFileContent_181_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic Boolean Command Line Interface Option\n"
@@ -13519,17 +13519,17 @@ const char * gWrapperFileContent_182_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_182_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_181_libpmFileWrapper (
   "BoolCommandLineOption.cpp",
   "cpp",
   true, // Text file
  7992, // Text length
-  gWrapperFileContent_182_libpmFileWrapper
+  gWrapperFileContent_181_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/BoolCommandLineOption.h'
 
-const char * gWrapperFileContent_192_libpmFileWrapper = 
+const char * gWrapperFileContent_191_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic Boolean Command Line Interface Option                                                \n"
@@ -13611,17 +13611,17 @@ const char * gWrapperFileContent_192_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_192_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_191_libpmFileWrapper (
   "BoolCommandLineOption.h",
   "h",
   true, // Text file
  3647, // Text length
-  gWrapperFileContent_192_libpmFileWrapper
+  gWrapperFileContent_191_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/F_mainForLIBPM.cpp'
 
-const char * gWrapperFileContent_187_libpmFileWrapper = 
+const char * gWrapperFileContent_186_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Routine 'main' (call user supplied 'mainForLIBPM' routine).                                  \n"
@@ -13731,17 +13731,17 @@ const char * gWrapperFileContent_187_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_187_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_186_libpmFileWrapper (
   "F_mainForLIBPM.cpp",
   "cpp",
   true, // Text file
  3955, // Text length
-  gWrapperFileContent_187_libpmFileWrapper
+  gWrapperFileContent_186_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/F_mainForLIBPM.h'
 
-const char * gWrapperFileContent_190_libpmFileWrapper = 
+const char * gWrapperFileContent_189_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Declaration of 'mainForLIBPM' routine prototype.                                             \n"
@@ -13771,17 +13771,17 @@ const char * gWrapperFileContent_190_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_190_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_189_libpmFileWrapper (
   "F_mainForLIBPM.h",
   "h",
   true, // Text file
  1274, // Text length
-  gWrapperFileContent_190_libpmFileWrapper
+  gWrapperFileContent_189_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/StringCommandLineOption.cpp'
 
-const char * gWrapperFileContent_183_libpmFileWrapper = 
+const char * gWrapperFileContent_182_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic String Command Line Interface Option\n"
@@ -14041,17 +14041,17 @@ const char * gWrapperFileContent_183_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_183_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_182_libpmFileWrapper (
   "StringCommandLineOption.cpp",
   "cpp",
   true, // Text file
  10269, // Text length
-  gWrapperFileContent_183_libpmFileWrapper
+  gWrapperFileContent_182_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/StringCommandLineOption.h'
 
-const char * gWrapperFileContent_189_libpmFileWrapper = 
+const char * gWrapperFileContent_188_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic String Command Line Interface Option                                                 \n"
@@ -14136,17 +14136,17 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_189_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_188_libpmFileWrapper (
   "StringCommandLineOption.h",
   "h",
   true, // Text file
  4003, // Text length
-  gWrapperFileContent_189_libpmFileWrapper
+  gWrapperFileContent_188_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/UIntCommandLineOption.cpp'
 
-const char * gWrapperFileContent_186_libpmFileWrapper = 
+const char * gWrapperFileContent_185_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic Unsigned Command Line Interface Option\n"
@@ -14408,17 +14408,17 @@ const char * gWrapperFileContent_186_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_186_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_185_libpmFileWrapper (
   "UIntCommandLineOption.cpp",
   "cpp",
   true, // Text file
  10128, // Text length
-  gWrapperFileContent_186_libpmFileWrapper
+  gWrapperFileContent_185_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/UIntCommandLineOption.h'
 
-const char * gWrapperFileContent_184_libpmFileWrapper = 
+const char * gWrapperFileContent_183_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Generic Unsigned Command Line Interface Option                                               \n"
@@ -14500,17 +14500,17 @@ const char * gWrapperFileContent_184_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_184_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_183_libpmFileWrapper (
   "UIntCommandLineOption.h",
   "h",
   true, // Text file
  3888, // Text length
-  gWrapperFileContent_184_libpmFileWrapper
+  gWrapperFileContent_183_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/analyzeCommandLineOptions.cpp'
 
-const char * gWrapperFileContent_191_libpmFileWrapper = 
+const char * gWrapperFileContent_190_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Routine 'analyzeCommandLineOptions' : a way for automatic command line options analysis for MacOS, Win32 and Unix.     *\n"
@@ -14931,17 +14931,17 @@ const char * gWrapperFileContent_191_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_191_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_190_libpmFileWrapper (
   "analyzeCommandLineOptions.cpp",
   "cpp",
   true, // Text file
  16204, // Text length
-  gWrapperFileContent_191_libpmFileWrapper
+  gWrapperFileContent_190_libpmFileWrapper
 ) ;
 
 //--- File 'command_line_interface/analyzeCommandLineOptions.h'
 
-const char * gWrapperFileContent_181_libpmFileWrapper = 
+const char * gWrapperFileContent_180_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Routine 'analyzeCommandLineOptions' : a way for automatic command                                \n"
@@ -15003,29 +15003,29 @@ const char * gWrapperFileContent_181_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_181_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_180_libpmFileWrapper (
   "analyzeCommandLineOptions.h",
   "h",
   true, // Text file
  2666, // Text length
-  gWrapperFileContent_181_libpmFileWrapper
+  gWrapperFileContent_180_libpmFileWrapper
 ) ;
 
 //--- All files of 'command_line_interface' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_14 [13] = {
-  & gWrapperFile_185_libpmFileWrapper,
-  & gWrapperFile_188_libpmFileWrapper,
-  & gWrapperFile_182_libpmFileWrapper,
-  & gWrapperFile_192_libpmFileWrapper,
-  & gWrapperFile_187_libpmFileWrapper,
-  & gWrapperFile_190_libpmFileWrapper,
-  & gWrapperFile_183_libpmFileWrapper,
-  & gWrapperFile_189_libpmFileWrapper,
-  & gWrapperFile_186_libpmFileWrapper,
   & gWrapperFile_184_libpmFileWrapper,
-  & gWrapperFile_191_libpmFileWrapper,
+  & gWrapperFile_187_libpmFileWrapper,
   & gWrapperFile_181_libpmFileWrapper,
+  & gWrapperFile_191_libpmFileWrapper,
+  & gWrapperFile_186_libpmFileWrapper,
+  & gWrapperFile_189_libpmFileWrapper,
+  & gWrapperFile_182_libpmFileWrapper,
+  & gWrapperFile_188_libpmFileWrapper,
+  & gWrapperFile_185_libpmFileWrapper,
+  & gWrapperFile_183_libpmFileWrapper,
+  & gWrapperFile_190_libpmFileWrapper,
+  & gWrapperFile_180_libpmFileWrapper,
   nullptr
 } ;
 
@@ -15047,7 +15047,7 @@ const DirectoryWrapper gWrapperDirectory_14_libpmFileWrapper (
 
 //--- File 'files/AbstractFileHandle.cpp'
 
-const char * gWrapperFileContent_172_libpmFileWrapper = 
+const char * gWrapperFileContent_171_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'AbstractFileHandle' : an abstract class for handling files handles                               \n"
@@ -15140,17 +15140,17 @@ const char * gWrapperFileContent_172_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_172_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_171_libpmFileWrapper (
   "AbstractFileHandle.cpp",
   "cpp",
   true, // Text file
  3613, // Text length
-  gWrapperFileContent_172_libpmFileWrapper
+  gWrapperFileContent_171_libpmFileWrapper
 ) ;
 
 //--- File 'files/AbstractFileHandle.h'
 
-const char * gWrapperFileContent_175_libpmFileWrapper = 
+const char * gWrapperFileContent_174_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'AbstractFileHandle' : an abstract class for handling files handles\n"
@@ -15211,17 +15211,17 @@ const char * gWrapperFileContent_175_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_175_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_174_libpmFileWrapper (
   "AbstractFileHandle.h",
   "h",
   true, // Text file
  2180, // Text length
-  gWrapperFileContent_175_libpmFileWrapper
+  gWrapperFileContent_174_libpmFileWrapper
 ) ;
 
 //--- File 'files/BinaryFileWrite.cpp'
 
-const char * gWrapperFileContent_177_libpmFileWrapper = 
+const char * gWrapperFileContent_176_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'BinaryFileWrite' : a class for stream writing text files\n"
@@ -15261,17 +15261,17 @@ const char * gWrapperFileContent_177_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_177_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_176_libpmFileWrapper (
   "BinaryFileWrite.cpp",
   "cpp",
   true, // Text file
  1538, // Text length
-  gWrapperFileContent_177_libpmFileWrapper
+  gWrapperFileContent_176_libpmFileWrapper
 ) ;
 
 //--- File 'files/BinaryFileWrite.h'
 
-const char * gWrapperFileContent_174_libpmFileWrapper = 
+const char * gWrapperFileContent_173_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'BinaryFileWrite' : a class for stream writing binary files                                \n"
@@ -15322,17 +15322,17 @@ const char * gWrapperFileContent_174_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_174_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_173_libpmFileWrapper (
   "BinaryFileWrite.h",
   "h",
   true, // Text file
  2025, // Text length
-  gWrapperFileContent_174_libpmFileWrapper
+  gWrapperFileContent_173_libpmFileWrapper
 ) ;
 
 //--- File 'files/FileManager.cpp'
 
-const char * gWrapperFileContent_176_libpmFileWrapper = 
+const char * gWrapperFileContent_175_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'FileManager' : a class for handling files, independantly from platform\n"
@@ -16148,17 +16148,17 @@ const char * gWrapperFileContent_176_libpmFileWrapper =
   "\n"
    ;
 
-const RegularFileWrapper gWrapperFile_176_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_175_libpmFileWrapper (
   "FileManager.cpp",
   "cpp",
   true, // Text file
  29491, // Text length
-  gWrapperFileContent_176_libpmFileWrapper
+  gWrapperFileContent_175_libpmFileWrapper
 ) ;
 
 //--- File 'files/FileManager.h'
 
-const char * gWrapperFileContent_171_libpmFileWrapper = 
+const char * gWrapperFileContent_170_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'FileManager' : a class for handling files, independantly from platform                    \n"
@@ -16283,17 +16283,17 @@ const char * gWrapperFileContent_171_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_171_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_170_libpmFileWrapper (
   "FileManager.h",
   "h",
   true, // Text file
  5802, // Text length
-  gWrapperFileContent_171_libpmFileWrapper
+  gWrapperFileContent_170_libpmFileWrapper
 ) ;
 
 //--- File 'files/HTMLFileWrite.cpp'
 
-const char * gWrapperFileContent_179_libpmFileWrapper = 
+const char * gWrapperFileContent_178_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'HTMLFileWrite' : a class for stream writing html text files                              \n"
@@ -16442,17 +16442,17 @@ const char * gWrapperFileContent_179_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_179_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_178_libpmFileWrapper (
   "HTMLFileWrite.cpp",
   "cpp",
   true, // Text file
  5844, // Text length
-  gWrapperFileContent_179_libpmFileWrapper
+  gWrapperFileContent_178_libpmFileWrapper
 ) ;
 
 //--- File 'files/HTMLFileWrite.h'
 
-const char * gWrapperFileContent_180_libpmFileWrapper = 
+const char * gWrapperFileContent_179_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'HTMLFileWrite' : a class for stream writing html text files                              \n"
@@ -16525,17 +16525,17 @@ const char * gWrapperFileContent_180_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_180_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_179_libpmFileWrapper (
   "HTMLFileWrite.h",
   "h",
   true, // Text file
  2936, // Text length
-  gWrapperFileContent_180_libpmFileWrapper
+  gWrapperFileContent_179_libpmFileWrapper
 ) ;
 
 //--- File 'files/TextFileWrite.cpp'
 
-const char * gWrapperFileContent_173_libpmFileWrapper = 
+const char * gWrapperFileContent_172_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'TextFileWrite' : a class for stream writing text files\n"
@@ -16595,17 +16595,17 @@ const char * gWrapperFileContent_173_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_173_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_172_libpmFileWrapper (
   "TextFileWrite.cpp",
   "cpp",
   true, // Text file
  2325, // Text length
-  gWrapperFileContent_173_libpmFileWrapper
+  gWrapperFileContent_172_libpmFileWrapper
 ) ;
 
 //--- File 'files/TextFileWrite.h'
 
-const char * gWrapperFileContent_178_libpmFileWrapper = 
+const char * gWrapperFileContent_177_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  'TextFileWrite' : a class for stream writing text files                                    \n"
@@ -16660,27 +16660,27 @@ const char * gWrapperFileContent_178_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_178_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_177_libpmFileWrapper (
   "TextFileWrite.h",
   "h",
   true, // Text file
  2294, // Text length
-  gWrapperFileContent_178_libpmFileWrapper
+  gWrapperFileContent_177_libpmFileWrapper
 ) ;
 
 //--- All files of 'files' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_13 [11] = {
-  & gWrapperFile_172_libpmFileWrapper,
-  & gWrapperFile_175_libpmFileWrapper,
-  & gWrapperFile_177_libpmFileWrapper,
+  & gWrapperFile_171_libpmFileWrapper,
   & gWrapperFile_174_libpmFileWrapper,
   & gWrapperFile_176_libpmFileWrapper,
-  & gWrapperFile_171_libpmFileWrapper,
-  & gWrapperFile_179_libpmFileWrapper,
-  & gWrapperFile_180_libpmFileWrapper,
   & gWrapperFile_173_libpmFileWrapper,
+  & gWrapperFile_175_libpmFileWrapper,
+  & gWrapperFile_170_libpmFileWrapper,
   & gWrapperFile_178_libpmFileWrapper,
+  & gWrapperFile_179_libpmFileWrapper,
+  & gWrapperFile_172_libpmFileWrapper,
+  & gWrapperFile_177_libpmFileWrapper,
   nullptr
 } ;
 
@@ -16702,7 +16702,7 @@ const DirectoryWrapper gWrapperDirectory_13_libpmFileWrapper (
 
 //--- File 'galgas/AC_GALGAS_enumAssociatedValues.cpp'
 
-const char * gWrapperFileContent_118_libpmFileWrapper = 
+const char * gWrapperFileContent_117_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2014, ..., 2024 Pierre Molinaro.\n"
@@ -16787,17 +16787,17 @@ const char * gWrapperFileContent_118_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_118_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_117_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.cpp",
   "cpp",
   true, // Text file
  3303, // Text length
-  gWrapperFileContent_118_libpmFileWrapper
+  gWrapperFileContent_117_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AC_GALGAS_enumAssociatedValues.h'
 
-const char * gWrapperFileContent_139_libpmFileWrapper = 
+const char * gWrapperFileContent_138_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2014, ..., 2026 Pierre Molinaro.\n"
@@ -16861,17 +16861,17 @@ const char * gWrapperFileContent_139_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_139_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_138_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.h",
   "h",
   true, // Text file
  2304, // Text length
-  gWrapperFileContent_139_libpmFileWrapper
+  gWrapperFileContent_138_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AC_GALGAS_reference_class.cpp'
 
-const char * gWrapperFileContent_117_libpmFileWrapper = 
+const char * gWrapperFileContent_116_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2021, ..., 2021 Pierre Molinaro.\n"
@@ -16957,17 +16957,17 @@ const char * gWrapperFileContent_117_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_117_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_116_libpmFileWrapper (
   "AC_GALGAS_reference_class.cpp",
   "cpp",
   true, // Text file
  3126, // Text length
-  gWrapperFileContent_117_libpmFileWrapper
+  gWrapperFileContent_116_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AC_GALGAS_reference_class.h'
 
-const char * gWrapperFileContent_101_libpmFileWrapper = 
+const char * gWrapperFileContent_100_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2021, ..., 2023 Pierre Molinaro.\n"
@@ -17023,17 +17023,17 @@ const char * gWrapperFileContent_101_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_101_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
   "AC_GALGAS_reference_class.h",
   "h",
   true, // Text file
  1950, // Text length
-  gWrapperFileContent_101_libpmFileWrapper
+  gWrapperFileContent_100_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AC_GALGAS_root.cpp'
 
-const char * gWrapperFileContent_144_libpmFileWrapper = 
+const char * gWrapperFileContent_143_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.\n"
@@ -17085,17 +17085,17 @@ const char * gWrapperFileContent_144_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_144_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_143_libpmFileWrapper (
   "AC_GALGAS_root.cpp",
   "cpp",
   true, // Text file
  1634, // Text length
-  gWrapperFileContent_144_libpmFileWrapper
+  gWrapperFileContent_143_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AC_GALGAS_root.h'
 
-const char * gWrapperFileContent_136_libpmFileWrapper = 
+const char * gWrapperFileContent_135_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2024 Pierre Molinaro.\n"
@@ -17183,17 +17183,17 @@ const char * gWrapperFileContent_136_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_136_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_135_libpmFileWrapper (
   "AC_GALGAS_root.h",
   "h",
   true, // Text file
  3106, // Text length
-  gWrapperFileContent_136_libpmFileWrapper
+  gWrapperFileContent_135_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AbstractPtrClass.cpp'
 
-const char * gWrapperFileContent_162_libpmFileWrapper = 
+const char * gWrapperFileContent_161_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2008, ..., 2026 Pierre Molinaro.\n"
@@ -17211,17 +17211,17 @@ const char * gWrapperFileContent_162_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_162_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_161_libpmFileWrapper (
   "AbstractPtrClass.cpp",
   "cpp",
   true, // Text file
  573, // Text length
-  gWrapperFileContent_162_libpmFileWrapper
+  gWrapperFileContent_161_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AbstractPtrClass.h'
 
-const char * gWrapperFileContent_147_libpmFileWrapper = 
+const char * gWrapperFileContent_146_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2008, ..., 2026 Pierre Molinaro.\n"
@@ -17260,17 +17260,17 @@ const char * gWrapperFileContent_147_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_147_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_146_libpmFileWrapper (
   "AbstractPtrClass.h",
   "h",
   true, // Text file
  1358, // Text length
-  gWrapperFileContent_147_libpmFileWrapper
+  gWrapperFileContent_146_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AbstractStrongPtrClass.cpp'
 
-const char * gWrapperFileContent_142_libpmFileWrapper = 
+const char * gWrapperFileContent_141_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2021, ..., 2026 Pierre Molinaro.\n"
@@ -17359,17 +17359,17 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_142_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_141_libpmFileWrapper (
   "AbstractStrongPtrClass.cpp",
   "cpp",
   true, // Text file
  2782, // Text length
-  gWrapperFileContent_142_libpmFileWrapper
+  gWrapperFileContent_141_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/AbstractStrongPtrClass.h'
 
-const char * gWrapperFileContent_135_libpmFileWrapper = 
+const char * gWrapperFileContent_134_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2021, ..., 2026 Pierre Molinaro.\n"
@@ -17418,17 +17418,17 @@ const char * gWrapperFileContent_135_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_135_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_134_libpmFileWrapper (
   "AbstractStrongPtrClass.h",
   "h",
   true, // Text file
  1604, // Text length
-  gWrapperFileContent_135_libpmFileWrapper
+  gWrapperFileContent_134_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/C_galgas_class_inspector.cpp'
 
-const char * gWrapperFileContent_114_libpmFileWrapper = 
+const char * gWrapperFileContent_113_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2009 Pierre Molinaro.\n"
@@ -17462,17 +17462,17 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_114_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_113_libpmFileWrapper (
   "C_galgas_class_inspector.cpp",
   "cpp",
   true, // Text file
  1269, // Text length
-  gWrapperFileContent_114_libpmFileWrapper
+  gWrapperFileContent_113_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/C_galgas_class_inspector.h'
 
-const char * gWrapperFileContent_158_libpmFileWrapper = 
+const char * gWrapperFileContent_157_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2009 Pierre Molinaro.\n"
@@ -17510,17 +17510,17 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_158_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_157_libpmFileWrapper (
   "C_galgas_class_inspector.h",
   "h",
   true, // Text file
  1352, // Text length
-  gWrapperFileContent_158_libpmFileWrapper
+  gWrapperFileContent_157_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/ComparisonKind.h'
 
-const char * gWrapperFileContent_129_libpmFileWrapper = 
+const char * gWrapperFileContent_128_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  e-mail : pierre@pcmolinaro.name\n"
@@ -17545,17 +17545,17 @@ const char * gWrapperFileContent_129_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_129_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_128_libpmFileWrapper (
   "ComparisonKind.h",
   "h",
   true, // Text file
  696, // Text length
-  gWrapperFileContent_129_libpmFileWrapper
+  gWrapperFileContent_128_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/ComparisonResult.h'
 
-const char * gWrapperFileContent_115_libpmFileWrapper = 
+const char * gWrapperFileContent_114_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2025 Pierre Molinaro.\n"
@@ -17578,17 +17578,17 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_114_libpmFileWrapper (
   "ComparisonResult.h",
   "h",
   true, // Text file
  753, // Text length
-  gWrapperFileContent_115_libpmFileWrapper
+  gWrapperFileContent_114_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Compiler.cpp'
 
-const char * gWrapperFileContent_116_libpmFileWrapper = 
+const char * gWrapperFileContent_115_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2015 Pierre Molinaro.\n"
@@ -18343,17 +18343,17 @@ const char * gWrapperFileContent_116_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_116_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
   "Compiler.cpp",
   "cpp",
   true, // Text file
  29682, // Text length
-  gWrapperFileContent_116_libpmFileWrapper
+  gWrapperFileContent_115_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Compiler.h'
 
-const char * gWrapperFileContent_113_libpmFileWrapper = 
+const char * gWrapperFileContent_112_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2016 Pierre Molinaro.\n"
@@ -18570,17 +18570,17 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_113_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_112_libpmFileWrapper (
   "Compiler.h",
   "h",
   true, // Text file
  9249, // Text length
-  gWrapperFileContent_113_libpmFileWrapper
+  gWrapperFileContent_112_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/EnumerationOrder.h'
 
-const char * gWrapperFileContent_138_libpmFileWrapper = 
+const char * gWrapperFileContent_137_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2024 Pierre Molinaro.\n"
@@ -18598,17 +18598,17 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_138_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_137_libpmFileWrapper (
   "EnumerationOrder.h",
   "h",
   true, // Text file
  716, // Text length
-  gWrapperFileContent_138_libpmFileWrapper
+  gWrapperFileContent_137_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Enumerator_range.cpp'
 
-const char * gWrapperFileContent_122_libpmFileWrapper = 
+const char * gWrapperFileContent_121_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2012, ..., 2012 Pierre Molinaro.\n"
@@ -18680,17 +18680,17 @@ const char * gWrapperFileContent_122_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_122_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
   "Enumerator_range.cpp",
   "cpp",
   true, // Text file
  2707, // Text length
-  gWrapperFileContent_122_libpmFileWrapper
+  gWrapperFileContent_121_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Enumerator_range.h'
 
-const char * gWrapperFileContent_159_libpmFileWrapper = 
+const char * gWrapperFileContent_158_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2012, ..., 2025 Pierre Molinaro.\n"
@@ -18755,17 +18755,17 @@ const char * gWrapperFileContent_159_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_159_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_158_libpmFileWrapper (
   "Enumerator_range.h",
   "h",
   true, // Text file
  1982, // Text length
-  gWrapperFileContent_159_libpmFileWrapper
+  gWrapperFileContent_158_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GALGAS_TypeDescriptor.cpp'
 
-const char * gWrapperFileContent_146_libpmFileWrapper = 
+const char * gWrapperFileContent_145_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2025 Pierre Molinaro.\n"
@@ -18918,17 +18918,17 @@ const char * gWrapperFileContent_146_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_146_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_145_libpmFileWrapper (
   "GALGAS_TypeDescriptor.cpp",
   "cpp",
   true, // Text file
  5389, // Text length
-  gWrapperFileContent_146_libpmFileWrapper
+  gWrapperFileContent_145_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GALGAS_TypeDescriptor.h'
 
-const char * gWrapperFileContent_125_libpmFileWrapper = 
+const char * gWrapperFileContent_124_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  This file is part of libpm library                                                           \n"
@@ -18983,17 +18983,17 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_124_libpmFileWrapper (
   "GALGAS_TypeDescriptor.h",
   "h",
   true, // Text file
  2275, // Text length
-  gWrapperFileContent_125_libpmFileWrapper
+  gWrapperFileContent_124_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GALGAS_print.cpp'
 
-const char * gWrapperFileContent_164_libpmFileWrapper = 
+const char * gWrapperFileContent_163_libpmFileWrapper = 
   "//\n"
   "//  print.cpp\n"
   "//  galgas-developer-v3\n"
@@ -19032,17 +19032,17 @@ const char * gWrapperFileContent_164_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_164_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_163_libpmFileWrapper (
   "GALGAS_print.cpp",
   "cpp",
   true, // Text file
  1189, // Text length
-  gWrapperFileContent_164_libpmFileWrapper
+  gWrapperFileContent_163_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GALGAS_print.h'
 
-const char * gWrapperFileContent_132_libpmFileWrapper = 
+const char * gWrapperFileContent_131_libpmFileWrapper = 
   "//\n"
   "//  print.hpp\n"
   "//  galgas-developer-v3\n"
@@ -19072,17 +19072,17 @@ const char * gWrapperFileContent_132_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_132_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_131_libpmFileWrapper (
   "GALGAS_print.h",
   "h",
   true, // Text file
  953, // Text length
-  gWrapperFileContent_132_libpmFileWrapper
+  gWrapperFileContent_131_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_application.cpp'
 
-const char * gWrapperFileContent_150_libpmFileWrapper = 
+const char * gWrapperFileContent_149_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.\n"
@@ -19457,17 +19457,17 @@ const char * gWrapperFileContent_150_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_150_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_149_libpmFileWrapper (
   "GGS_application.cpp",
   "cpp",
   true, // Text file
  18164, // Text length
-  gWrapperFileContent_150_libpmFileWrapper
+  gWrapperFileContent_149_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_bigint.cpp'
 
-const char * gWrapperFileContent_102_libpmFileWrapper = 
+const char * gWrapperFileContent_101_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2015, ..., 2023 Pierre Molinaro.\n"
@@ -20248,17 +20248,17 @@ const char * gWrapperFileContent_102_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_102_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_101_libpmFileWrapper (
   "GGS_bigint.cpp",
   "cpp",
   true, // Text file
  27761, // Text length
-  gWrapperFileContent_102_libpmFileWrapper
+  gWrapperFileContent_101_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_binaryset.cpp'
 
-const char * gWrapperFileContent_128_libpmFileWrapper = 
+const char * gWrapperFileContent_127_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Created january 22, 2007.\n"
@@ -21356,17 +21356,17 @@ const char * gWrapperFileContent_128_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_128_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_127_libpmFileWrapper (
   "GGS_binaryset.cpp",
   "cpp",
   true, // Text file
  51664, // Text length
-  gWrapperFileContent_128_libpmFileWrapper
+  gWrapperFileContent_127_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_bool.cpp'
 
-const char * gWrapperFileContent_109_libpmFileWrapper = 
+const char * gWrapperFileContent_108_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2024 Pierre Molinaro.\n"
@@ -21585,17 +21585,17 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_108_libpmFileWrapper (
   "GGS_bool.cpp",
   "cpp",
   true, // Text file
  7652, // Text length
-  gWrapperFileContent_109_libpmFileWrapper
+  gWrapperFileContent_108_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_char.cpp'
 
-const char * gWrapperFileContent_151_libpmFileWrapper = 
+const char * gWrapperFileContent_150_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2002, ..., 2016 Pierre Molinaro.\n"
@@ -22004,17 +22004,17 @@ const char * gWrapperFileContent_151_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_151_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_150_libpmFileWrapper (
   "GGS_char.cpp",
   "cpp",
   true, // Text file
  12886, // Text length
-  gWrapperFileContent_151_libpmFileWrapper
+  gWrapperFileContent_150_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_data.cpp'
 
-const char * gWrapperFileContent_140_libpmFileWrapper = 
+const char * gWrapperFileContent_139_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2026 Pierre Molinaro.\n"
@@ -22396,17 +22396,17 @@ const char * gWrapperFileContent_140_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_140_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_139_libpmFileWrapper (
   "GGS_data.cpp",
   "cpp",
   true, // Text file
  15109, // Text length
-  gWrapperFileContent_140_libpmFileWrapper
+  gWrapperFileContent_139_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_f64.cpp'
 
-const char * gWrapperFileContent_133_libpmFileWrapper = 
+const char * gWrapperFileContent_132_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2002, ..., 2016 Pierre Molinaro.\n"
@@ -22864,17 +22864,17 @@ const char * gWrapperFileContent_133_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_133_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_132_libpmFileWrapper (
   "GGS_f64.cpp",
   "cpp",
   true, // Text file
  15701, // Text length
-  gWrapperFileContent_133_libpmFileWrapper
+  gWrapperFileContent_132_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_filewrapper.cpp'
 
-const char * gWrapperFileContent_106_libpmFileWrapper = 
+const char * gWrapperFileContent_105_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Started february 23th, 2008.\n"
@@ -23399,17 +23399,17 @@ const char * gWrapperFileContent_106_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_106_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_105_libpmFileWrapper (
   "GGS_filewrapper.cpp",
   "cpp",
   true, // Text file
  21682, // Text length
-  gWrapperFileContent_106_libpmFileWrapper
+  gWrapperFileContent_105_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_location.cpp'
 
-const char * gWrapperFileContent_119_libpmFileWrapper = 
+const char * gWrapperFileContent_118_libpmFileWrapper = 
   "//----------------------------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -23780,17 +23780,17 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//----------------------------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_118_libpmFileWrapper (
   "GGS_location.cpp",
   "cpp",
   true, // Text file
  15516, // Text length
-  gWrapperFileContent_119_libpmFileWrapper
+  gWrapperFileContent_118_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_s32.cpp'
 
-const char * gWrapperFileContent_170_libpmFileWrapper = 
+const char * gWrapperFileContent_169_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2004, ..., 2019 Pierre Molinaro.\n"
@@ -24374,17 +24374,17 @@ const char * gWrapperFileContent_170_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_170_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_169_libpmFileWrapper (
   "GGS_s32.cpp",
   "cpp",
   true, // Text file
  20500, // Text length
-  gWrapperFileContent_170_libpmFileWrapper
+  gWrapperFileContent_169_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_s64.cpp'
 
-const char * gWrapperFileContent_127_libpmFileWrapper = 
+const char * gWrapperFileContent_126_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2006, ..., 2019 Pierre Molinaro.\n"
@@ -24975,17 +24975,17 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_127_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
   "GGS_s64.cpp",
   "cpp",
   true, // Text file
  21663, // Text length
-  gWrapperFileContent_127_libpmFileWrapper
+  gWrapperFileContent_126_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_string-getters.cpp'
 
-const char * gWrapperFileContent_163_libpmFileWrapper = 
+const char * gWrapperFileContent_162_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.\n"
@@ -26394,17 +26394,17 @@ const char * gWrapperFileContent_163_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_163_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_162_libpmFileWrapper (
   "GGS_string-getters.cpp",
   "cpp",
   true, // Text file
  51862, // Text length
-  gWrapperFileContent_163_libpmFileWrapper
+  gWrapperFileContent_162_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_string.cpp'
 
-const char * gWrapperFileContent_126_libpmFileWrapper = 
+const char * gWrapperFileContent_125_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.\n"
@@ -27420,17 +27420,17 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
   "GGS_string.cpp",
   "cpp",
   true, // Text file
  42244, // Text length
-  gWrapperFileContent_126_libpmFileWrapper
+  gWrapperFileContent_125_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_stringset.cpp'
 
-const char * gWrapperFileContent_112_libpmFileWrapper = 
+const char * gWrapperFileContent_111_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2005, ..., 2025 Pierre Molinaro.\n"
@@ -28274,17 +28274,17 @@ const char * gWrapperFileContent_112_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_112_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_111_libpmFileWrapper (
   "GGS_stringset.cpp",
   "cpp",
   true, // Text file
  32105, // Text length
-  gWrapperFileContent_112_libpmFileWrapper
+  gWrapperFileContent_111_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_timer.cpp'
 
-const char * gWrapperFileContent_130_libpmFileWrapper = 
+const char * gWrapperFileContent_129_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2015, ..., 2025 Pierre Molinaro.\n"
@@ -28379,17 +28379,17 @@ const char * gWrapperFileContent_130_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_130_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_129_libpmFileWrapper (
   "GGS_timer.cpp",
   "cpp",
   true, // Text file
  2763, // Text length
-  gWrapperFileContent_130_libpmFileWrapper
+  gWrapperFileContent_129_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_u16.cpp'
 
-const char * gWrapperFileContent_111_libpmFileWrapper = 
+const char * gWrapperFileContent_110_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2026, ..., 2026 Pierre Molinaro.\n"
@@ -28976,17 +28976,17 @@ const char * gWrapperFileContent_111_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_111_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
   "GGS_u16.cpp",
   "cpp",
   true, // Text file
  20098, // Text length
-  gWrapperFileContent_111_libpmFileWrapper
+  gWrapperFileContent_110_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_u32.cpp'
 
-const char * gWrapperFileContent_155_libpmFileWrapper = 
+const char * gWrapperFileContent_154_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2024 Pierre Molinaro.\n"
@@ -29655,17 +29655,17 @@ const char * gWrapperFileContent_155_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_155_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_154_libpmFileWrapper (
   "GGS_u32.cpp",
   "cpp",
   true, // Text file
  23263, // Text length
-  gWrapperFileContent_155_libpmFileWrapper
+  gWrapperFileContent_154_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_u64.cpp'
 
-const char * gWrapperFileContent_121_libpmFileWrapper = 
+const char * gWrapperFileContent_120_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2006, ..., 2026 Pierre Molinaro.\n"
@@ -30310,17 +30310,17 @@ const char * gWrapperFileContent_121_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_120_libpmFileWrapper (
   "GGS_u64.cpp",
   "cpp",
   true, // Text file
  23793, // Text length
-  gWrapperFileContent_121_libpmFileWrapper
+  gWrapperFileContent_120_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GGS_u8.cpp'
 
-const char * gWrapperFileContent_153_libpmFileWrapper = 
+const char * gWrapperFileContent_152_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2026, ..., 2026 Pierre Molinaro.\n"
@@ -30907,17 +30907,17 @@ const char * gWrapperFileContent_153_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_153_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_152_libpmFileWrapper (
   "GGS_u8.cpp",
   "cpp",
   true, // Text file
  19238, // Text length
-  gWrapperFileContent_153_libpmFileWrapper
+  gWrapperFileContent_152_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GenericDictionary.h'
 
-const char * gWrapperFileContent_165_libpmFileWrapper = 
+const char * gWrapperFileContent_164_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Created by Pierre Molinaro on 26/06/2025, ..., 2025 Pierre Molinaro.\n"
@@ -31559,17 +31559,17 @@ const char * gWrapperFileContent_165_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_165_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_164_libpmFileWrapper (
   "GenericDictionary.h",
   "h",
   true, // Text file
  25617, // Text length
-  gWrapperFileContent_165_libpmFileWrapper
+  gWrapperFileContent_164_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/GenericMapRoot.h'
 
-const char * gWrapperFileContent_137_libpmFileWrapper = 
+const char * gWrapperFileContent_136_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Created by Pierre Molinaro on 1/07/2025, ..., 2025 Pierre Molinaro.\n"
@@ -32157,17 +32157,17 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_137_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_136_libpmFileWrapper (
   "GenericMapRoot.h",
   "h",
   true, // Text file
  23646, // Text length
-  gWrapperFileContent_137_libpmFileWrapper
+  gWrapperFileContent_136_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/IndexingDictionary.cpp'
 
-const char * gWrapperFileContent_161_libpmFileWrapper = 
+const char * gWrapperFileContent_160_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.\n"
@@ -32398,17 +32398,17 @@ const char * gWrapperFileContent_161_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_161_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_160_libpmFileWrapper (
   "IndexingDictionary.cpp",
   "cpp",
   true, // Text file
  8072, // Text length
-  gWrapperFileContent_161_libpmFileWrapper
+  gWrapperFileContent_160_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/IndexingDictionary.h'
 
-const char * gWrapperFileContent_149_libpmFileWrapper = 
+const char * gWrapperFileContent_148_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2010, ..., 2023 Pierre Molinaro.\n"
@@ -32465,17 +32465,17 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_149_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_148_libpmFileWrapper (
   "IndexingDictionary.h",
   "h",
   true, // Text file
  2062, // Text length
-  gWrapperFileContent_149_libpmFileWrapper
+  gWrapperFileContent_148_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/IssueDescriptor.cpp'
 
-const char * gWrapperFileContent_167_libpmFileWrapper = 
+const char * gWrapperFileContent_166_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2017, ..., 2025 Pierre Molinaro.\n"
@@ -32616,17 +32616,17 @@ const char * gWrapperFileContent_167_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_167_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_166_libpmFileWrapper (
   "IssueDescriptor.cpp",
   "cpp",
   true, // Text file
  4989, // Text length
-  gWrapperFileContent_167_libpmFileWrapper
+  gWrapperFileContent_166_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/IssueDescriptor.h'
 
-const char * gWrapperFileContent_166_libpmFileWrapper = 
+const char * gWrapperFileContent_165_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2017, ..., 2025 Pierre Molinaro.\n"
@@ -32676,17 +32676,17 @@ const char * gWrapperFileContent_166_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_166_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_165_libpmFileWrapper (
   "IssueDescriptor.h",
   "h",
   true, // Text file
  1794, // Text length
-  gWrapperFileContent_166_libpmFileWrapper
+  gWrapperFileContent_165_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/IssueWithFixIt.cpp'
 
-const char * gWrapperFileContent_134_libpmFileWrapper = 
+const char * gWrapperFileContent_133_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2016, ..., 2026 Pierre Molinaro.\n"
@@ -32780,17 +32780,17 @@ const char * gWrapperFileContent_134_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_134_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_133_libpmFileWrapper (
   "IssueWithFixIt.cpp",
   "cpp",
   true, // Text file
  3585, // Text length
-  gWrapperFileContent_134_libpmFileWrapper
+  gWrapperFileContent_133_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/IssueWithFixIt.h'
 
-const char * gWrapperFileContent_103_libpmFileWrapper = 
+const char * gWrapperFileContent_102_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2016, ..., 2024 Pierre Molinaro.\n"
@@ -32884,17 +32884,17 @@ const char * gWrapperFileContent_103_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_103_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_102_libpmFileWrapper (
   "IssueWithFixIt.h",
   "h",
   true, // Text file
  3291, // Text length
-  gWrapperFileContent_103_libpmFileWrapper
+  gWrapperFileContent_102_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Lexique-parsing.cpp'
 
-const char * gWrapperFileContent_107_libpmFileWrapper = 
+const char * gWrapperFileContent_106_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2024 Pierre Molinaro.\n"
@@ -33831,17 +33831,17 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_106_libpmFileWrapper (
   "Lexique-parsing.cpp",
   "cpp",
   true, // Text file
  45930, // Text length
-  gWrapperFileContent_107_libpmFileWrapper
+  gWrapperFileContent_106_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Lexique.cpp'
 
-const char * gWrapperFileContent_154_libpmFileWrapper = 
+const char * gWrapperFileContent_153_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2024 Pierre Molinaro.\n"
@@ -35508,17 +35508,17 @@ const char * gWrapperFileContent_154_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_154_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_153_libpmFileWrapper (
   "Lexique.cpp",
   "cpp",
   true, // Text file
  67987, // Text length
-  gWrapperFileContent_154_libpmFileWrapper
+  gWrapperFileContent_153_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/Lexique.h'
 
-const char * gWrapperFileContent_120_libpmFileWrapper = 
+const char * gWrapperFileContent_119_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -35962,17 +35962,17 @@ const char * gWrapperFileContent_120_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_120_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
   "Lexique.h",
   "h",
   true, // Text file
  22592, // Text length
-  gWrapperFileContent_120_libpmFileWrapper
+  gWrapperFileContent_119_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/LexiqueIntrospection.cpp'
 
-const char * gWrapperFileContent_168_libpmFileWrapper = 
+const char * gWrapperFileContent_167_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2016, ..., 2016 Pierre Molinaro.\n"
@@ -36106,17 +36106,17 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "\n"
    ;
 
-const RegularFileWrapper gWrapperFile_168_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_167_libpmFileWrapper (
   "LexiqueIntrospection.cpp",
   "cpp",
   true, // Text file
  5624, // Text length
-  gWrapperFileContent_168_libpmFileWrapper
+  gWrapperFileContent_167_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/LexiqueIntrospection.h'
 
-const char * gWrapperFileContent_152_libpmFileWrapper = 
+const char * gWrapperFileContent_151_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2016, ..., 2023 Pierre Molinaro.\n"
@@ -36165,17 +36165,17 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_152_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_151_libpmFileWrapper (
   "LexiqueIntrospection.h",
   "h",
   true, // Text file
  2054, // Text length
-  gWrapperFileContent_152_libpmFileWrapper
+  gWrapperFileContent_151_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/LocationInSource.cpp'
 
-const char * gWrapperFileContent_104_libpmFileWrapper = 
+const char * gWrapperFileContent_103_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2011 Pierre Molinaro.\n"
@@ -36259,17 +36259,17 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_104_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_103_libpmFileWrapper (
   "LocationInSource.cpp",
   "cpp",
   true, // Text file
  2506, // Text length
-  gWrapperFileContent_104_libpmFileWrapper
+  gWrapperFileContent_103_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/LocationInSource.h'
 
-const char * gWrapperFileContent_143_libpmFileWrapper = 
+const char * gWrapperFileContent_142_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -36320,17 +36320,17 @@ const char * gWrapperFileContent_143_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_143_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_142_libpmFileWrapper (
   "LocationInSource.h",
   "h",
   true, // Text file
  1578, // Text length
-  gWrapperFileContent_143_libpmFileWrapper
+  gWrapperFileContent_142_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/ProductionNameDescriptor.h'
 
-const char * gWrapperFileContent_110_libpmFileWrapper = 
+const char * gWrapperFileContent_109_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -36358,17 +36358,17 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
   "ProductionNameDescriptor.h",
   "h",
   true, // Text file
  957, // Text length
-  gWrapperFileContent_110_libpmFileWrapper
+  gWrapperFileContent_109_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/SharedGenericPtrWithValueSemantics.h'
 
-const char * gWrapperFileContent_157_libpmFileWrapper = 
+const char * gWrapperFileContent_156_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Created by Pierre Molinaro on 15/03/2025, ..., 2025 Pierre Molinaro.\n"
@@ -36553,17 +36553,17 @@ const char * gWrapperFileContent_157_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_157_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_156_libpmFileWrapper (
   "SharedGenericPtrWithValueSemantics.h",
   "h",
   true, // Text file
  8240, // Text length
-  gWrapperFileContent_157_libpmFileWrapper
+  gWrapperFileContent_156_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/SharedObject.cpp'
 
-const char * gWrapperFileContent_141_libpmFileWrapper = 
+const char * gWrapperFileContent_140_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2025 Pierre Molinaro.\n"
@@ -36685,17 +36685,17 @@ const char * gWrapperFileContent_141_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_141_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_140_libpmFileWrapper (
   "SharedObject.cpp",
   "cpp",
   true, // Text file
  4051, // Text length
-  gWrapperFileContent_141_libpmFileWrapper
+  gWrapperFileContent_140_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/SharedObject.h'
 
-const char * gWrapperFileContent_131_libpmFileWrapper = 
+const char * gWrapperFileContent_130_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2009, ..., 2025 Pierre Molinaro.\n"
@@ -37635,17 +37635,17 @@ const char * gWrapperFileContent_131_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_131_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_130_libpmFileWrapper (
   "SharedObject.h",
   "h",
   true, // Text file
  40483, // Text length
-  gWrapperFileContent_131_libpmFileWrapper
+  gWrapperFileContent_130_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/SourceTextInString.cpp'
 
-const char * gWrapperFileContent_148_libpmFileWrapper = 
+const char * gWrapperFileContent_147_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2016 Pierre Molinaro.\n"
@@ -37720,17 +37720,17 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_148_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_147_libpmFileWrapper (
   "SourceTextInString.cpp",
   "cpp",
   true, // Text file
  2768, // Text length
-  gWrapperFileContent_148_libpmFileWrapper
+  gWrapperFileContent_147_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/SourceTextInString.h'
 
-const char * gWrapperFileContent_156_libpmFileWrapper = 
+const char * gWrapperFileContent_155_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2016 Pierre Molinaro.\n"
@@ -37823,17 +37823,17 @@ const char * gWrapperFileContent_156_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_156_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_155_libpmFileWrapper (
   "SourceTextInString.h",
   "h",
   true, // Text file
  3167, // Text length
-  gWrapperFileContent_156_libpmFileWrapper
+  gWrapperFileContent_155_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/TemplateDelimiter.h'
 
-const char * gWrapperFileContent_108_libpmFileWrapper = 
+const char * gWrapperFileContent_107_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2023 Pierre Molinaro.\n"
@@ -37880,17 +37880,17 @@ const char * gWrapperFileContent_108_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_108_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
   "TemplateDelimiter.h",
   "h",
   true, // Text file
  1985, // Text length
-  gWrapperFileContent_108_libpmFileWrapper
+  gWrapperFileContent_107_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/execution-mode.cpp'
 
-const char * gWrapperFileContent_105_libpmFileWrapper = 
+const char * gWrapperFileContent_104_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2006, ..., 2026 Pierre Molinaro.\n"
@@ -38006,17 +38006,17 @@ const char * gWrapperFileContent_105_libpmFileWrapper =
   "\n"
    ;
 
-const RegularFileWrapper gWrapperFile_105_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_104_libpmFileWrapper (
   "execution-mode.cpp",
   "cpp",
   true, // Text file
  4509, // Text length
-  gWrapperFileContent_105_libpmFileWrapper
+  gWrapperFileContent_104_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/execution-mode.h'
 
-const char * gWrapperFileContent_124_libpmFileWrapper = 
+const char * gWrapperFileContent_123_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 2006, ..., 2015 Pierre Molinaro.\n"
@@ -38060,17 +38060,17 @@ const char * gWrapperFileContent_124_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_124_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_123_libpmFileWrapper (
   "execution-mode.h",
   "h",
   true, // Text file
  1221, // Text length
-  gWrapperFileContent_124_libpmFileWrapper
+  gWrapperFileContent_123_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/filewrapper-utilities.cpp'
 
-const char * gWrapperFileContent_169_libpmFileWrapper = 
+const char * gWrapperFileContent_168_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  21 november 2026, ..., 2026Pierre Molinaro.\n"
@@ -38110,17 +38110,17 @@ const char * gWrapperFileContent_169_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_169_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_168_libpmFileWrapper (
   "filewrapper-utilities.cpp",
   "cpp",
   true, // Text file
  1559, // Text length
-  gWrapperFileContent_169_libpmFileWrapper
+  gWrapperFileContent_168_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/filewrapper-utilities.h'
 
-const char * gWrapperFileContent_145_libpmFileWrapper = 
+const char * gWrapperFileContent_144_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  21 november 2026, ..., 2026Pierre Molinaro.\n"
@@ -38178,17 +38178,17 @@ const char * gWrapperFileContent_145_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_145_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_144_libpmFileWrapper (
   "filewrapper-utilities.h",
   "h",
   true, // Text file
  2178, // Text length
-  gWrapperFileContent_145_libpmFileWrapper
+  gWrapperFileContent_144_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/galgas-input-output.cpp'
 
-const char * gWrapperFileContent_160_libpmFileWrapper = 
+const char * gWrapperFileContent_159_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2025 Pierre Molinaro.\n"
@@ -39001,17 +39001,17 @@ const char * gWrapperFileContent_160_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_160_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_159_libpmFileWrapper (
   "galgas-input-output.cpp",
   "cpp",
   true, // Text file
  31511, // Text length
-  gWrapperFileContent_160_libpmFileWrapper
+  gWrapperFileContent_159_libpmFileWrapper
 ) ;
 
 //--- File 'galgas/galgas-input-output.h'
 
-const char * gWrapperFileContent_123_libpmFileWrapper = 
+const char * gWrapperFileContent_122_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Copyright (C) 1996, ..., 2016 Pierre Molinaro.\n"
@@ -39249,12 +39249,12 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_123_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_122_libpmFileWrapper (
   "galgas-input-output.h",
   "h",
   true, // Text file
  9820, // Text length
-  gWrapperFileContent_123_libpmFileWrapper
+  gWrapperFileContent_122_libpmFileWrapper
 ) ;
 
 //--- All files of 'AccentColor.colorset' directory
@@ -39328,76 +39328,76 @@ const DirectoryWrapper gWrapperDirectory_10_libpmFileWrapper (
 //--- All files of 'galgas' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_9 [71] = {
-  & gWrapperFile_118_libpmFileWrapper,
-  & gWrapperFile_139_libpmFileWrapper,
   & gWrapperFile_117_libpmFileWrapper,
-  & gWrapperFile_101_libpmFileWrapper,
-  & gWrapperFile_144_libpmFileWrapper,
-  & gWrapperFile_136_libpmFileWrapper,
-  & gWrapperFile_162_libpmFileWrapper,
-  & gWrapperFile_147_libpmFileWrapper,
-  & gWrapperFile_142_libpmFileWrapper,
-  & gWrapperFile_135_libpmFileWrapper,
-  & gWrapperFile_114_libpmFileWrapper,
-  & gWrapperFile_158_libpmFileWrapper,
-  & gWrapperFile_129_libpmFileWrapper,
-  & gWrapperFile_115_libpmFileWrapper,
-  & gWrapperFile_116_libpmFileWrapper,
-  & gWrapperFile_113_libpmFileWrapper,
   & gWrapperFile_138_libpmFileWrapper,
-  & gWrapperFile_122_libpmFileWrapper,
-  & gWrapperFile_159_libpmFileWrapper,
-  & gWrapperFile_146_libpmFileWrapper,
-  & gWrapperFile_125_libpmFileWrapper,
-  & gWrapperFile_164_libpmFileWrapper,
-  & gWrapperFile_132_libpmFileWrapper,
-  & gWrapperFile_150_libpmFileWrapper,
-  & gWrapperFile_102_libpmFileWrapper,
-  & gWrapperFile_128_libpmFileWrapper,
-  & gWrapperFile_109_libpmFileWrapper,
-  & gWrapperFile_151_libpmFileWrapper,
-  & gWrapperFile_140_libpmFileWrapper,
-  & gWrapperFile_133_libpmFileWrapper,
-  & gWrapperFile_106_libpmFileWrapper,
-  & gWrapperFile_119_libpmFileWrapper,
-  & gWrapperFile_170_libpmFileWrapper,
-  & gWrapperFile_127_libpmFileWrapper,
-  & gWrapperFile_163_libpmFileWrapper,
-  & gWrapperFile_126_libpmFileWrapper,
-  & gWrapperFile_112_libpmFileWrapper,
-  & gWrapperFile_130_libpmFileWrapper,
-  & gWrapperFile_111_libpmFileWrapper,
-  & gWrapperFile_155_libpmFileWrapper,
-  & gWrapperFile_121_libpmFileWrapper,
-  & gWrapperFile_153_libpmFileWrapper,
-  & gWrapperFile_165_libpmFileWrapper,
-  & gWrapperFile_137_libpmFileWrapper,
+  & gWrapperFile_116_libpmFileWrapper,
+  & gWrapperFile_100_libpmFileWrapper,
+  & gWrapperFile_143_libpmFileWrapper,
+  & gWrapperFile_135_libpmFileWrapper,
   & gWrapperFile_161_libpmFileWrapper,
-  & gWrapperFile_149_libpmFileWrapper,
-  & gWrapperFile_167_libpmFileWrapper,
-  & gWrapperFile_166_libpmFileWrapper,
+  & gWrapperFile_146_libpmFileWrapper,
+  & gWrapperFile_141_libpmFileWrapper,
   & gWrapperFile_134_libpmFileWrapper,
-  & gWrapperFile_103_libpmFileWrapper,
-  & gWrapperFile_107_libpmFileWrapper,
+  & gWrapperFile_113_libpmFileWrapper,
+  & gWrapperFile_157_libpmFileWrapper,
+  & gWrapperFile_128_libpmFileWrapper,
+  & gWrapperFile_114_libpmFileWrapper,
+  & gWrapperFile_115_libpmFileWrapper,
+  & gWrapperFile_112_libpmFileWrapper,
+  & gWrapperFile_137_libpmFileWrapper,
+  & gWrapperFile_121_libpmFileWrapper,
+  & gWrapperFile_158_libpmFileWrapper,
+  & gWrapperFile_145_libpmFileWrapper,
+  & gWrapperFile_124_libpmFileWrapper,
+  & gWrapperFile_163_libpmFileWrapper,
+  & gWrapperFile_131_libpmFileWrapper,
+  & gWrapperFile_149_libpmFileWrapper,
+  & gWrapperFile_101_libpmFileWrapper,
+  & gWrapperFile_127_libpmFileWrapper,
+  & gWrapperFile_108_libpmFileWrapper,
+  & gWrapperFile_150_libpmFileWrapper,
+  & gWrapperFile_139_libpmFileWrapper,
+  & gWrapperFile_132_libpmFileWrapper,
+  & gWrapperFile_105_libpmFileWrapper,
+  & gWrapperFile_118_libpmFileWrapper,
+  & gWrapperFile_169_libpmFileWrapper,
+  & gWrapperFile_126_libpmFileWrapper,
+  & gWrapperFile_162_libpmFileWrapper,
+  & gWrapperFile_125_libpmFileWrapper,
+  & gWrapperFile_111_libpmFileWrapper,
+  & gWrapperFile_129_libpmFileWrapper,
+  & gWrapperFile_110_libpmFileWrapper,
   & gWrapperFile_154_libpmFileWrapper,
   & gWrapperFile_120_libpmFileWrapper,
-  & gWrapperFile_168_libpmFileWrapper,
   & gWrapperFile_152_libpmFileWrapper,
-  & gWrapperFile_104_libpmFileWrapper,
-  & gWrapperFile_143_libpmFileWrapper,
-  & gWrapperFile_110_libpmFileWrapper,
-  & gWrapperFile_157_libpmFileWrapper,
-  & gWrapperFile_141_libpmFileWrapper,
-  & gWrapperFile_131_libpmFileWrapper,
-  & gWrapperFile_148_libpmFileWrapper,
-  & gWrapperFile_156_libpmFileWrapper,
-  & gWrapperFile_108_libpmFileWrapper,
-  & gWrapperFile_105_libpmFileWrapper,
-  & gWrapperFile_124_libpmFileWrapper,
-  & gWrapperFile_169_libpmFileWrapper,
-  & gWrapperFile_145_libpmFileWrapper,
+  & gWrapperFile_164_libpmFileWrapper,
+  & gWrapperFile_136_libpmFileWrapper,
   & gWrapperFile_160_libpmFileWrapper,
+  & gWrapperFile_148_libpmFileWrapper,
+  & gWrapperFile_166_libpmFileWrapper,
+  & gWrapperFile_165_libpmFileWrapper,
+  & gWrapperFile_133_libpmFileWrapper,
+  & gWrapperFile_102_libpmFileWrapper,
+  & gWrapperFile_106_libpmFileWrapper,
+  & gWrapperFile_153_libpmFileWrapper,
+  & gWrapperFile_119_libpmFileWrapper,
+  & gWrapperFile_167_libpmFileWrapper,
+  & gWrapperFile_151_libpmFileWrapper,
+  & gWrapperFile_103_libpmFileWrapper,
+  & gWrapperFile_142_libpmFileWrapper,
+  & gWrapperFile_109_libpmFileWrapper,
+  & gWrapperFile_156_libpmFileWrapper,
+  & gWrapperFile_140_libpmFileWrapper,
+  & gWrapperFile_130_libpmFileWrapper,
+  & gWrapperFile_147_libpmFileWrapper,
+  & gWrapperFile_155_libpmFileWrapper,
+  & gWrapperFile_107_libpmFileWrapper,
+  & gWrapperFile_104_libpmFileWrapper,
   & gWrapperFile_123_libpmFileWrapper,
+  & gWrapperFile_168_libpmFileWrapper,
+  & gWrapperFile_144_libpmFileWrapper,
+  & gWrapperFile_159_libpmFileWrapper,
+  & gWrapperFile_122_libpmFileWrapper,
   nullptr
 } ;
 
@@ -192971,7 +192971,7 @@ const RegularFileWrapper gWrapperFile_28_libpmFileWrapper (
 
 //--- File 'swiftui-app/AbstractScanner.swift'
 
-const char * gWrapperFileContent_67_libpmFileWrapper = 
+const char * gWrapperFileContent_66_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 10/01/2023.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -193300,17 +193300,629 @@ const char * gWrapperFileContent_67_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
+  "  final func isUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {\n"
+  "    return ((0x61 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x7A)) ||\n"
+  "           ((0x41 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x5A)) ||\n"
+  "           (0xB5 == inUnicodeCharacter) ||\n"
+  "           ((0xC0 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0xD6)) ||\n"
+  "           ((0xD8 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0xF6)) ||\n"
+  "           ((0xF8 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x2B4)) ||\n"
+  "           ((0x38E <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x3A1)) ||\n"
+  "           ((0x3A3 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x3F5)) ||\n"
+  "           ((0x3F7 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x481)) ||\n"
+  "           ((0x48A <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x523))\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func function_toLower (_ inUnicodeCharacter : UInt32) -> UInt32 {\n"
+  "    let c = Unicode.Scalar (inUnicodeCharacter)!\n"
+  "    let chars = String (c).lowercased ().unicodeScalars\n"
+  "    return chars.first!.value\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterCharacterIntoString (_ ioScanningOk : inout Bool,\n"
+  "                                               _ ioStr : inout String,\n"
+  "                                               _ inUnicodeCharacter : UInt32) {\n"
+  "    if let char = Unicode.Scalar (inUnicodeCharacter) {\n"
+  "      ioStr += String (char)\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_prependCharacter (_ ioScanningOk : inout Bool,\n"
+  "                                       _ ioStr : inout String,\n"
+  "                                       _ inUnicodeCharacter : UInt32) {\n"
+  "    if let char = Unicode.Scalar (inUnicodeCharacter) {\n"
+  "      ioStr.insert (Character (char), at: ioStr.startIndex)\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterDecimalDigitIntoBigInt (_ ioScanningOk : inout Bool,\n"
+  "                                                  _ inUnicodeChar : UInt32,\n"
+  "                                                  _ ioBigIntegerString : inout String) {\n"
+  "    if inUnicodeChar >= UInt32 (ASCII.zero.rawValue), inUnicodeChar <= UInt32 (ASCII.nine.rawValue) {\n"
+  "      ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterHexDigitIntoBigInt (_ ioScanningOk : inout Bool,\n"
+  "                                              _ inUnicodeChar : UInt32,\n"
+  "                                              _ ioBigIntegerString : inout String) {\n"
+  "    if inUnicodeChar >= UInt32 (ASCII.zero.rawValue), inUnicodeChar <= UInt32 (ASCII.nine.rawValue) {\n"
+  "      ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
+  "    }else if inUnicodeChar >= UInt32 (ASCII.A.rawValue), inUnicodeChar <= UInt32 (ASCII.F.rawValue) {\n"
+  "      ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
+  "    }else if inUnicodeChar >= UInt32 (ASCII.a.rawValue), inUnicodeChar <= UInt32 (ASCII.f.rawValue) {\n"
+  "      ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterBinaryDigitIntoBigInt (_ ioScanningOk : inout Bool,\n"
+  "                                                 _ inUnicodeChar : UInt32,\n"
+  "                                                 _ ioBigIntegerString : inout String) {\n"
+  "    if inUnicodeChar >= UInt32 (ASCII.zero.rawValue), inUnicodeChar <= UInt32 (ASCII.one.rawValue) {\n"
+  "      ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_convertHexStringIntoBigInt (_ ioScanningOk : inout Bool,\n"
+  "                                                 _ inString : String,\n"
+  "                                                 _ outBigIntString : inout String) {\n"
+  "    let sourceString = inString as NSString\n"
+  "    for idx in 0 ..< sourceString.length {\n"
+  "      let c = sourceString.character (at: idx)\n"
+  "      if (c >= UInt16 (ASCII.zero.rawValue)) && (c <= UInt16 (ASCII.nine.rawValue)) {\n"
+  "        outBigIntString += String (Unicode.Scalar (c)!)\n"
+  "      }else if (c >= UInt16 (ASCII.A.rawValue)) && (c <= UInt16 (ASCII.F.rawValue)) {\n"
+  "        outBigIntString += String (Unicode.Scalar (c)!)\n"
+  "      }else if (c >= UInt16 (ASCII.a.rawValue)) && (c <= UInt16 (ASCII.f.rawValue)) {\n"
+  "        outBigIntString += String (Unicode.Scalar (c)!)\n"
+  "      }else{\n"
+  "        ioScanningOk = false\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_convertDecimalStringToU32 (_ ioScanningOk : inout Bool,\n"
+  "                                                _ inString : String,\n"
+  "                                                _ outValue : inout UInt32) {\n"
+  "    outValue = 0\n"
+  "    var ok = true\n"
+  "    let max = UInt32.max / 10\n"
+  "    let nsString = inString as NSString\n"
+  "    var idx = 0\n"
+  "    while idx < nsString.length, ok {\n"
+  "      let c : UInt16 = nsString.character (at: idx)\n"
+  "      idx += 1\n"
+  "      if (c < UInt16 (ASCII.zero.rawValue)) || (c > UInt16 (ASCII.nine.rawValue)) {\n"
+  "        ioScanningOk = false\n"
+  "        ok = false\n"
+  "      }else{\n"
+  "        let digit = c - UInt16 (ASCII.zero.rawValue)\n"
+  "        if outValue > max {\n"
+  "          ioScanningOk = false\n"
+  "          ok = false\n"
+  "        }else if (outValue == max) && (digit > (UInt32.max % 10)) {\n"
+  "          ioScanningOk = false\n"
+  "          ok = false\n"
+  "        }else{\n"
+  "          outValue = outValue * 10 + UInt32 (digit)\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_convertDecimalStringIntoBigInt (_ ioScanningOk : inout Bool,\n"
+  "                                                     _ inString : String,\n"
+  "                                                     _ outBigIntString : inout String) {\n"
+  "    let sourceString = inString as NSString\n"
+  "    for idx in 0 ..< sourceString.length {\n"
+  "      let c = sourceString.character (at: idx)\n"
+  "      if (c >= UInt16 (ASCII.zero.rawValue)) && (c <= UInt16 (ASCII.nine.rawValue)) {\n"
+  "        outBigIntString += String (Unicode.Scalar (c)!)\n"
+  "      }else{\n"
+  "        ioScanningOk = false\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_convertStringToF64 (_ ioScanningOk : inout Bool,\n"
+  "                                         _ inString : String,\n"
+  "                                         _ outDouble : inout Double) {\n"
+  "    if let d = Double (inString) {\n"
+  "      outDouble = d\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterCharacterIntoCharacter (_ ioScanningOk : inout Bool,\n"
+  "                                                  _ outUnicodeCharacter : inout UInt32,\n"
+  "                                                  _ inUnicodeCharacter : UInt32) {\n"
+  "    outUnicodeCharacter = inUnicodeCharacter\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
+  "                                        _ inUnicodeCharacter : UInt32,\n"
+  "                                        _ ioValue : inout UInt32) {\n"
+  "    var v = UInt64 (ioValue) * 10\n"
+  "    if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {\n"
+  "       v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "    if ioScanningOk {\n"
+  "      if v <= UInt32.max {\n"
+  "        ioValue = UInt32 (v)\n"
+  "      }else{\n"
+  "        ioScanningOk = false\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterHexDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
+  "                                           _ inUnicodeCharacter : UInt32,\n"
+  "                                           _ ioValue : inout UInt32) {\n"
+  "    var v = UInt64 (ioValue) * 16\n"
+  "    if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {\n"
+  "       v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
+  "    }else if (inUnicodeCharacter >= UInt16 (ASCII.A.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.F.rawValue)) {\n"
+  "       v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.A.rawValue))\n"
+  "    }else if (inUnicodeCharacter >= UInt16 (ASCII.a.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.f.rawValue)) {\n"
+  "       v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.a.rawValue))\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "    if ioScanningOk {\n"
+  "      if v <= UInt32.max {\n"
+  "        ioValue = UInt32 (v)\n"
+  "      }else{\n"
+  "        ioScanningOk = false\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_convertU32ToUnicodeChar (_ ioScanningOk : inout Bool,\n"
+  "                                              _ inValue : inout UInt32,\n"
+  "                                              _ outUnicodeCharacter : inout UInt32) {\n"
+  "    outUnicodeCharacter = inValue\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_resetString (_ ioScanningOk : inout Bool,\n"
+  "                                  _ outString : inout String) {\n"
+  "    outString = \"\"\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterHexDigitIntoASCIIcharacter (_ ioScanningOk : inout Bool,\n"
+  "                                                      _ ioValue : inout UInt32,\n"
+  "                                                      _ inUnicodeCharacter : UInt32) {\n"
+  "    var hexDigitValue : UInt32\? = nil\n"
+  "    if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {\n"
+  "      hexDigitValue = inUnicodeCharacter - UInt32 (ASCII.zero.rawValue)\n"
+  "    }else if (inUnicodeCharacter >= UInt16 (ASCII.A.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.F.rawValue)) {\n"
+  "      hexDigitValue = inUnicodeCharacter - UInt32 (ASCII.A.rawValue)\n"
+  "    }else if (inUnicodeCharacter >= UInt16 (ASCII.a.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.f.rawValue)) {\n"
+  "      hexDigitValue = inUnicodeCharacter - UInt32 (ASCII.a.rawValue)\n"
+  "    }\n"
+  "    if let v = hexDigitValue {\n"
+  "      var tempo : UInt32 = ioValue * 16\n"
+  "      tempo += v\n"
+  "      if tempo > 255 {\n"
+  "        ioScanningOk = false\n"
+  "      }else{\n"
+  "        ioValue = tempo\n"
+  "      }\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterBinDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
+  "                                           _ inUnicodeCharacter : UInt32,\n"
+  "                                           _ ioValue : inout UInt32) {\n"
+  "    if (inUnicodeCharacter < UInt32 (ASCII.zero.rawValue)) || (inUnicodeCharacter > UInt32 (ASCII.nine.rawValue)) {\n"
+  "      ioScanningOk = false\n"
+  "    }else{\n"
+  "      let max = UInt32.max >> 1\n"
+  "      if ioValue > max {\n"
+  "        ioScanningOk = false\n"
+  "      }else{\n"
+  "        let bit = inUnicodeCharacter - UInt32 (ASCII.zero.rawValue)\n"
+  "        ioValue = (ioValue << 1) | bit\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterHexDigitIntoU64 (_ ioScanningOk : inout Bool,\n"
+  "                                           _ inUnicodeCharacter : UInt32,\n"
+  "                                           _ ioValue : inout UInt64) {\n"
+  "    var hexDigitValue : UInt64\? = nil\n"
+  "    if (inUnicodeCharacter >= UInt32 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.nine.rawValue)) {\n"
+  "      hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
+  "    }else if (inUnicodeCharacter >= UInt32 (ASCII.A.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.F.rawValue)) {\n"
+  "      hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.A.rawValue))\n"
+  "    }else if (inUnicodeCharacter >= UInt32 (ASCII.a.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.f.rawValue)) {\n"
+  "      hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.a.rawValue))\n"
+  "    }\n"
+  "    if let digit = hexDigitValue {\n"
+  "      let max = UInt64.max >> 4\n"
+  "      if ioValue > max {\n"
+  "        ioScanningOk = false\n"
+  "      }else{\n"
+  "        ioValue = (ioValue << 4) | digit\n"
+  "      }\n"
+  "    }else{\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_enterDigitIntoU64 (_ ioScanningOk : inout Bool,\n"
+  "                                        _ inUnicodeCharacter : UInt32,\n"
+  "                                        _ ioValue : inout UInt64) {\n"
+  "    if (inUnicodeCharacter < UInt32 (ASCII.zero.rawValue)) || (inUnicodeCharacter > UInt32 (ASCII.nine.rawValue)) {\n"
+  "      ioScanningOk = false\n"
+  "    }else{\n"
+  "      let digit = UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
+  "      let max = UInt64.max / 10\n"
+  "      if ioValue > max {\n"
+  "        ioScanningOk = false\n"
+  "      }else if (ioValue == max) && (digit > 5) {\n"
+  "        ioScanningOk = false\n"
+  "      }else{\n"
+  "        ioValue = ioValue * 10 + digit\n"
+  "      }\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  final func routine_convertHTMLSequenceToUnicodeCharacter (_ ioScanningOk : inout Bool,\n"
+  "                                                            _ ioStringValue : inout String,\n"
+  "                                                            _ outUnicodeCharacter : inout UInt32) {\n"
+  "    outUnicodeCharacter = unicodeCharacterFromHTMLSequence (ioStringValue) ;\n"
+  "    if outUnicodeCharacter == 0 {\n"
+  "      ioScanningOk = false\n"
+  "    }\n"
+  "    ioStringValue = \"\"\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "fileprivate let kHTMLtoUnicodeConversionArray : [(String, Int)] = [\n"
+  "  (\"AElig\", 0xC6),\n"
+  "  (\"Aacute\", 0xC1),\n"
+  "  (\"Abreve\", 0x102),\n"
+  "  (\"Acirc\", 0xC2),\n"
+  "  (\"Agrave\", 0xC0),\n"
+  "  (\"Amacr\", 0x100),\n"
+  "  (\"Aogon\", 0x104),\n"
+  "  (\"Aring\", 0xC5),\n"
+  "  (\"Atilde\", 0xC3),\n"
+  "  (\"Auml\", 0xC4),\n"
+  "  (\"Cacute\", 0x106),\n"
+  "  (\"Ccaron\", 0x10C),\n"
+  "  (\"Ccedil\", 0xC7),\n"
+  "  (\"Ccirc\", 0x108),\n"
+  "  (\"Cdot\", 0x10A),\n"
+  "  (\"Dcaron\", 0x10E),\n"
+  "  (\"Dstrok\", 0x110),\n"
+  "  (\"ENG\", 0x14A),\n"
+  "  (\"ETH\", 0xD0),\n"
+  "  (\"Eacute\", 0xC9),\n"
+  "  (\"Ecaron\", 0x11A),\n"
+  "  (\"Ecirc\", 0xCA),\n"
+  "  (\"Edot\", 0x116),\n"
+  "  (\"Egrave\", 0xC8),\n"
+  "  (\"Emacr\", 0x112),\n"
+  "  (\"Eogon\", 0x118),\n"
+  "  (\"Euml\", 0xCB),\n"
+  "  (\"Gbreve\", 0x11E),\n"
+  "  (\"Gcedil\", 0x122),\n"
+  "  (\"Gcirc\", 0x11C),\n"
+  "  (\"Gdot\", 0x120),\n"
+  "  (\"Hcirc\", 0x124),\n"
+  "  (\"Hstrok\", 0x126),\n"
+  "  (\"IJlig\", 0x132),\n"
+  "  (\"Iacute\", 0xCD),\n"
+  "  (\"Icirc\", 0xCE),\n"
+  "  (\"Idot\", 0x130),\n"
+  "  (\"Igrave\", 0xCC),\n"
+  "  (\"Imacr\", 0x12A),\n"
+  "  (\"Iogon\", 0x12E),\n"
+  "  (\"Itilde\", 0x128),\n"
+  "  (\"Iuml\", 0xCF),\n"
+  "  (\"Jcirc\", 0x134),\n"
+  "  (\"Kcedil\", 0x136),\n"
+  "  (\"Lacute\", 0x139),\n"
+  "  (\"Lcaron\", 0x13D),\n"
+  "  (\"Lcedil\", 0x13B),\n"
+  "  (\"Lmidot\", 0x13F),\n"
+  "  (\"Lstrok\", 0x141),\n"
+  "  (\"Nacute\", 0x143),\n"
+  "  (\"Ncaron\", 0x147),\n"
+  "  (\"Ncedil\", 0x145),\n"
+  "  (\"Ntilde\", 0xD1),\n"
+  "  (\"OElig\", 0x152),\n"
+  "  (\"Oacute\", 0xD3),\n"
+  "  (\"Ocirc\", 0xD4),\n"
+  "  (\"Odblac\", 0x150),\n"
+  "  (\"Ograve\", 0xD2),\n"
+  "  (\"Omacr\", 0x14C),\n"
+  "  (\"Oslash\", 0xD8),\n"
+  "  (\"Otilde\", 0xD5),\n"
+  "  (\"Ouml\", 0xD6),\n"
+  "  (\"Racute\", 0x154),\n"
+  "  (\"Rcaron\", 0x158),\n"
+  "  (\"Rcedil\", 0x156),\n"
+  "  (\"Sacute\", 0x15A),\n"
+  "  (\"Scaron\", 0x160),\n"
+  "  (\"Scedil\", 0x15E),\n"
+  "  (\"Scirc\", 0x15C),\n"
+  "  (\"THORN\", 0xDE),\n"
+  "  (\"Tcaron\", 0x164),\n"
+  "  (\"Tcedil\", 0x162),\n"
+  "  (\"Tstrok\", 0x166),\n"
+  "  (\"Uacute\", 0xDA),\n"
+  "  (\"Ubreve\", 0x16C),\n"
+  "  (\"Ucirc\", 0xDB),\n"
+  "  (\"Udblac\", 0x170),\n"
+  "  (\"Ugrave\", 0xD9),\n"
+  "  (\"Umacr\", 0x16A),\n"
+  "  (\"Uogon\", 0x172),\n"
+  "  (\"Uring\", 0x16E),\n"
+  "  (\"Utilde\", 0x168),\n"
+  "  (\"Uuml\", 0xDC),\n"
+  "  (\"Wcirc\", 0x174),\n"
+  "  (\"Yacute\", 0xDD),\n"
+  "  (\"Ycirc\", 0x176),\n"
+  "  (\"Yuml\", 0x178),\n"
+  "  (\"Zacute\", 0x179),\n"
+  "  (\"Zcaron\", 0x17D),\n"
+  "  (\"Zdot\", 0x17B),\n"
+  "  (\"aacute\", 0xE1),\n"
+  "  (\"abreve\", 0x103),\n"
+  "  (\"acirc\", 0xE2),\n"
+  "  (\"aelig\", 0xE6),\n"
+  "  (\"agrave\", 0xE0),\n"
+  "  (\"amacr\", 0x101),\n"
+  "  (\"amp\", 0x26),\n"
+  "  (\"aogon\", 0x105),\n"
+  "  (\"apos\", 0x2BC),\n"
+  "  (\"aring\", 0xE5),\n"
+  "  (\"ast\", 0x2A),\n"
+  "  (\"atilde\", 0xE3),\n"
+  "  (\"auml\", 0xE4),\n"
+  "  (\"brvbar\", 0xA6),\n"
+  "  (\"bsol\", 0x5C),\n"
+  "  (\"cacute\", 0x107),\n"
+  "  (\"ccaron\", 0x10D),\n"
+  "  (\"ccedil\", 0xE7),\n"
+  "  (\"ccirc\", 0x109),\n"
+  "  (\"cdot\", 0x10B),\n"
+  "  (\"cent\", 0xA2),\n"
+  "  (\"colon\", 0x3A),\n"
+  "  (\"comma\", 0x2C),\n"
+  "  (\"commat\", 0x40),\n"
+  "  (\"copy\", 0xA9),\n"
+  "  (\"curren\", 0xA4),\n"
+  "  (\"darr\", 0x2193),\n"
+  "  (\"dcaron\", 0x10F),\n"
+  "  (\"deg\", 0xB0),\n"
+  "  (\"divide\", 0xF7),\n"
+  "  (\"dollar\", 0x24),\n"
+  "  (\"dstrok\", 0x111),\n"
+  "  (\"eacute\", 0xE9),\n"
+  "  (\"ecaron\", 0x11B),\n"
+  "  (\"ecirc\", 0xEA),\n"
+  "  (\"edot\", 0x117),\n"
+  "  (\"egrave\", 0xE8),\n"
+  "  (\"emacr\", 0x113),\n"
+  "  (\"eng\", 0x14B),\n"
+  "  (\"eogon\", 0x119),\n"
+  "  (\"equals\", 0x3D),\n"
+  "  (\"eth\", 0xF0),\n"
+  "  (\"euml\", 0xEB),\n"
+  "  (\"excl\", 0x21),\n"
+  "  (\"frac12\", 0xBD),\n"
+  "  (\"frac14\", 0xBC),\n"
+  "  (\"frac18\", 0x215B),\n"
+  "  (\"frac34\", 0xBE),\n"
+  "  (\"frac38\", 0x215C),\n"
+  "  (\"frac58\", 0x215D),\n"
+  "  (\"frac78\", 0x215E),\n"
+  "  (\"gacute\", 0x1F5),\n"
+  "  (\"gbreve\", 0x11F),\n"
+  "  (\"gcedil\", 0x123),\n"
+  "  (\"gcirc\", 0x11D),\n"
+  "  (\"gdot\", 0x121),\n"
+  "  (\"gt\", 0x3E),\n"
+  "  (\"half\", 0xBD),\n"
+  "  (\"hcirc\", 0x125),\n"
+  "  (\"horbar\", 0x2015),\n"
+  "  (\"hstrok\", 0x127),\n"
+  "  (\"hyphen\", 0x2D),\n"
+  "  (\"iacute\", 0xED),\n"
+  "  (\"icirc\", 0xEE),\n"
+  "  (\"iexcl\", 0xA1),\n"
+  "  (\"igrave\", 0xEC),\n"
+  "  (\"ijlig\", 0x133),\n"
+  "  (\"imacr\", 0x12B),\n"
+  "  (\"inodot\", 0x131),\n"
+  "  (\"iogon\", 0x12F),\n"
+  "  (\"iquest\", 0xBF),\n"
+  "  (\"itilde\", 0x129),\n"
+  "  (\"iuml\", 0xEF),\n"
+  "  (\"jcirc\", 0x135),\n"
+  "  (\"kcedil\", 0x137),\n"
+  "  (\"kgreen\", 0x138),\n"
+  "  (\"lacute\", 0x13A),\n"
+  "  (\"laquo\", 0xAB),\n"
+  "  (\"larr\", 0x2190),\n"
+  "  (\"lcaron\", 0x13E),\n"
+  "  (\"lcedil\", 0x13C),\n"
+  "  (\"lcub\", 0x7B),\n"
+  "  (\"ldquo\", 0x201C),\n"
+  "  (\"lmidot\", 0x140),\n"
+  "  (\"lowbar\", 0x5F),\n"
+  "  (\"lpar\", 0x28),\n"
+  "  (\"lsqb\", 0x5B),\n"
+  "  (\"lsquo\", 0x2018),\n"
+  "  (\"lstrok\", 0x142),\n"
+  "  (\"lt\", 0x3C),\n"
+  "  (\"micro\", 0xB5),\n"
+  "  (\"middot\", 0xB7),\n"
+  "  (\"nacute\", 0x144),\n"
+  "  (\"napos\", 0x149),\n"
+  "  (\"nbsp\", 0xA0),\n"
+  "  (\"ncaron\", 0x148),\n"
+  "  (\"ncedil\", 0x146),\n"
+  "  (\"not\", 0xAC),\n"
+  "  (\"ntilde\", 0xF1),\n"
+  "  (\"num\", 0x23),\n"
+  "  (\"oacute\", 0xF3),\n"
+  "  (\"ocirc\", 0xF4),\n"
+  "  (\"odblac\", 0x151),\n"
+  "  (\"oelig\", 0x153),\n"
+  "  (\"ograve\", 0xF2),\n"
+  "  (\"ohm\", 0x2126),\n"
+  "  (\"omacr\", 0x14D),\n"
+  "  (\"ordf\", 0xAA),\n"
+  "  (\"ordm\", 0xBA),\n"
+  "  (\"oslash\", 0xF8),\n"
+  "  (\"otilde\", 0xF5),\n"
+  "  (\"ouml\", 0xF6),\n"
+  "  (\"para\", 0xB6),\n"
+  "  (\"percnt\", 0x25),\n"
+  "  (\"period\", 0x2E),\n"
+  "  (\"plus\", 0x2B),\n"
+  "  (\"plusmn\", 0xB1),\n"
+  "  (\"pound\", 0xA3),\n"
+  "  (\"quest\", 0x3F),\n"
+  "  (\"quot\", 0x22),\n"
+  "  (\"racute\", 0x155),\n"
+  "  (\"raquo\", 0xBB),\n"
+  "  (\"rarr\", 0x2192),\n"
+  "  (\"rcaron\", 0x159),\n"
+  "  (\"rcedil\", 0x157),\n"
+  "  (\"rcub\", 0x7D),\n"
+  "  (\"rdquo\", 0x201D),\n"
+  "  (\"reg\", 0xAE),\n"
+  "  (\"rpar\", 0x29),\n"
+  "  (\"rsqb\", 0x5D),\n"
+  "  (\"rsquo\", 0x2019),\n"
+  "  (\"sacute\", 0x15B),\n"
+  "  (\"scaron\", 0x161),\n"
+  "  (\"scedil\", 0x15F),\n"
+  "  (\"scirc\", 0x15D),\n"
+  "  (\"sect\", 0xA7),\n"
+  "  (\"semi\", 0x3B),\n"
+  "  (\"shy\", 0xAD),\n"
+  "  (\"sol\", 0x2F),\n"
+  "  (\"sung\", 0x266A),\n"
+  "  (\"sup1\", 0xB9),\n"
+  "  (\"sup2\", 0xB2),\n"
+  "  (\"sup3\", 0xB3),\n"
+  "  (\"szlig\", 0xDF),\n"
+  "  (\"tcaron\", 0x165),\n"
+  "  (\"tcedil\", 0x163),\n"
+  "  (\"thorn\", 0xFE),\n"
+  "  (\"times\", 0xD7),\n"
+  "  (\"trade\", 0x2122),\n"
+  "  (\"tstrok\", 0x167),\n"
+  "  (\"uacute\", 0xFA),\n"
+  "  (\"uarr\", 0x2191),\n"
+  "  (\"ubreve\", 0x16D),\n"
+  "  (\"ucirc\", 0xFB),\n"
+  "  (\"udblac\", 0x171),\n"
+  "  (\"ugrave\", 0xF9),\n"
+  "  (\"umacr\", 0x16B),\n"
+  "  (\"uogon\", 0x173),\n"
+  "  (\"uring\", 0x16F),\n"
+  "  (\"utilde\", 0x169),\n"
+  "  (\"uuml\", 0xFC),\n"
+  "  (\"verbar\", 0x7C),\n"
+  "  (\"wcirc\", 0x175),\n"
+  "  (\"yacute\", 0xFD),\n"
+  "  (\"ycirc\", 0x177),\n"
+  "  (\"yen\", 0xA5),\n"
+  "  (\"yuml\", 0xFF),\n"
+  "  (\"zacute\", 0x17A),\n"
+  "  (\"zcaron\", 0x17E),\n"
+  "  (\"zdot\", 0x17C)\n"
+  "]\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "fileprivate func unicodeCharacterFromHTMLSequence (_ inString : String) -> UInt32 {\n"
+  "  var idx = 0\n"
+  "  while idx < kHTMLtoUnicodeConversionArray.count {\n"
+  "    if kHTMLtoUnicodeConversionArray [idx].0 == inString {\n"
+  "      return UInt32 (kHTMLtoUnicodeConversionArray [idx].1)\n"
+  "    }\n"
+  "    idx += 1\n"
+  "  }\n"
+  "  return 0 // Means not found\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_67_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_66_libpmFileWrapper (
   "AbstractScanner.swift",
   "swift",
   true, // Text file
- 12921, // Text length
-  gWrapperFileContent_67_libpmFileWrapper
+ 33195, // Text length
+  gWrapperFileContent_66_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/AllocationDebugView.swift'
@@ -193545,7 +194157,7 @@ const RegularFileWrapper gWrapperFile_29_libpmFileWrapper (
 
 //--- File 'swiftui-app/Application.swift'
 
-const char * gWrapperFileContent_59_libpmFileWrapper = 
+const char * gWrapperFileContent_58_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 11/09/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -193742,12 +194354,12 @@ const char * gWrapperFileContent_59_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_59_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_58_libpmFileWrapper (
   "Application.swift",
   "swift",
   true, // Text file
  7217, // Text length
-  gWrapperFileContent_59_libpmFileWrapper
+  gWrapperFileContent_58_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/Color+RawRepresentable.swift'
@@ -194104,7 +194716,7 @@ const RegularFileWrapper gWrapperFile_35_libpmFileWrapper (
 
 //--- File 'swiftui-app/CompileLogView.swift'
 
-const char * gWrapperFileContent_61_libpmFileWrapper = 
+const char * gWrapperFileContent_60_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "import SwiftUI\n"
@@ -194161,17 +194773,17 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_60_libpmFileWrapper (
   "CompileLogView.swift",
   "swift",
   true, // Text file
  1893, // Text length
-  gWrapperFileContent_61_libpmFileWrapper
+  gWrapperFileContent_60_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/CustomFont.swift'
 
-const char * gWrapperFileContent_62_libpmFileWrapper = 
+const char * gWrapperFileContent_61_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 09/08/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -194246,17 +194858,17 @@ const char * gWrapperFileContent_62_libpmFileWrapper =
   "\n"
    ;
 
-const RegularFileWrapper gWrapperFile_62_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "CustomFont.swift",
   "swift",
   true, // Text file
  2415, // Text length
-  gWrapperFileContent_62_libpmFileWrapper
+  gWrapperFileContent_61_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/CustomFontPicker.swift'
 
-const char * gWrapperFileContent_50_libpmFileWrapper = 
+const char * gWrapperFileContent_49_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 09/08/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -194325,12 +194937,12 @@ const char * gWrapperFileContent_50_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_50_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_49_libpmFileWrapper (
   "CustomFontPicker.swift",
   "swift",
   true, // Text file
  2565, // Text length
-  gWrapperFileContent_50_libpmFileWrapper
+  gWrapperFileContent_49_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/FocusedValues+extension.swift'
@@ -194406,7 +195018,7 @@ const RegularFileWrapper gWrapperFile_32_libpmFileWrapper (
 
 //--- File 'swiftui-app/IdentifiableAttributedString.swift'
 
-const char * gWrapperFileContent_49_libpmFileWrapper = 
+const char * gWrapperFileContent_48_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "import Foundation\n"
@@ -194420,17 +195032,17 @@ const char * gWrapperFileContent_49_libpmFileWrapper =
   "\n"
    ;
 
-const RegularFileWrapper gWrapperFile_49_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_48_libpmFileWrapper (
   "IdentifiableAttributedString.swift",
   "swift",
   true, // Text file
  348, // Text length
-  gWrapperFileContent_49_libpmFileWrapper
+  gWrapperFileContent_48_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/IndexingOperation.swift'
 
-const char * gWrapperFileContent_53_libpmFileWrapper = 
+const char * gWrapperFileContent_52_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 18/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -194483,12 +195095,12 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_53_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_52_libpmFileWrapper (
   "IndexingOperation.swift",
   "swift",
   true, // Text file
  1789, // Text length
-  gWrapperFileContent_53_libpmFileWrapper
+  gWrapperFileContent_52_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/LexicalToken.swift'
@@ -194550,7 +195162,7 @@ const RegularFileWrapper gWrapperFile_39_libpmFileWrapper (
 
 //--- File 'swiftui-app/ProjectCompiler.swift'
 
-const char * gWrapperFileContent_54_libpmFileWrapper = 
+const char * gWrapperFileContent_53_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 08/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -194884,17 +195496,17 @@ const char * gWrapperFileContent_54_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_54_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_53_libpmFileWrapper (
   "ProjectCompiler.swift",
   "swift",
   true, // Text file
  12930, // Text length
-  gWrapperFileContent_54_libpmFileWrapper
+  gWrapperFileContent_53_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/ProjectDocument.swift'
 
-const char * gWrapperFileContent_52_libpmFileWrapper = 
+const char * gWrapperFileContent_51_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 11/09/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -194974,12 +195586,12 @@ const char * gWrapperFileContent_52_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_52_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_51_libpmFileWrapper (
   "ProjectDocument.swift",
   "swift",
   true, // Text file
  2646, // Text length
-  gWrapperFileContent_52_libpmFileWrapper
+  gWrapperFileContent_51_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/ProjectDocumentView+compile.swift'
@@ -195185,7 +195797,7 @@ const RegularFileWrapper gWrapperFile_42_libpmFileWrapper (
 
 //--- File 'swiftui-app/ProjectDocumentView+search.swift'
 
-const char * gWrapperFileContent_57_libpmFileWrapper = 
+const char * gWrapperFileContent_56_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 18/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -195351,12 +195963,12 @@ const char * gWrapperFileContent_57_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_57_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_56_libpmFileWrapper (
   "ProjectDocumentView+search.swift",
   "swift",
   true, // Text file
  6772, // Text length
-  gWrapperFileContent_57_libpmFileWrapper
+  gWrapperFileContent_56_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/ProjectDocumentView.swift'
@@ -195641,7 +196253,7 @@ const RegularFileWrapper gWrapperFile_44_libpmFileWrapper (
 
 //--- File 'swiftui-app/ProjectWindowManagerView.swift'
 
-const char * gWrapperFileContent_66_libpmFileWrapper = 
+const char * gWrapperFileContent_65_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 11/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -195732,17 +196344,17 @@ const char * gWrapperFileContent_66_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_66_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_65_libpmFileWrapper (
   "ProjectWindowManagerView.swift",
   "swift",
   true, // Text file
  3399, // Text length
-  gWrapperFileContent_66_libpmFileWrapper
+  gWrapperFileContent_65_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/RootDirectoryNode.swift'
 
-const char * gWrapperFileContent_55_libpmFileWrapper = 
+const char * gWrapperFileContent_54_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 23/10/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -196022,17 +196634,17 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_55_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_54_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
  10371, // Text length
-  gWrapperFileContent_55_libpmFileWrapper
+  gWrapperFileContent_54_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/ScrollSourceToLineNotification.swift'
 
-const char * gWrapperFileContent_60_libpmFileWrapper = 
+const char * gWrapperFileContent_59_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 17/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -196074,12 +196686,12 @@ const char * gWrapperFileContent_60_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_60_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_59_libpmFileWrapper (
   "ScrollSourceToLineNotification.swift",
   "swift",
   true, // Text file
  1502, // Text length
-  gWrapperFileContent_60_libpmFileWrapper
+  gWrapperFileContent_59_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/SearchResultItem.swift'
@@ -196200,7 +196812,7 @@ const RegularFileWrapper gWrapperFile_27_libpmFileWrapper (
 
 //--- File 'swiftui-app/SearchResultNode.swift'
 
-const char * gWrapperFileContent_51_libpmFileWrapper = 
+const char * gWrapperFileContent_50_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 18/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -196236,17 +196848,17 @@ const char * gWrapperFileContent_51_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_51_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_50_libpmFileWrapper (
   "SearchResultNode.swift",
   "swift",
   true, // Text file
  1212, // Text length
-  gWrapperFileContent_51_libpmFileWrapper
+  gWrapperFileContent_50_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/SearchResultNodeView.swift'
 
-const char * gWrapperFileContent_64_libpmFileWrapper = 
+const char * gWrapperFileContent_63_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 18/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -196319,17 +196931,17 @@ const char * gWrapperFileContent_64_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_64_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_63_libpmFileWrapper (
   "SearchResultNodeView.swift",
   "swift",
   true, // Text file
  2504, // Text length
-  gWrapperFileContent_64_libpmFileWrapper
+  gWrapperFileContent_63_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/SharedTextModel.swift'
 
-const char * gWrapperFileContent_63_libpmFileWrapper = 
+const char * gWrapperFileContent_62_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 11/09/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -197475,12 +198087,12 @@ const char * gWrapperFileContent_63_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_63_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_62_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
  46615, // Text length
-  gWrapperFileContent_63_libpmFileWrapper
+  gWrapperFileContent_62_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/SourceFileNode.swift'
@@ -197676,7 +198288,7 @@ const RegularFileWrapper gWrapperFile_31_libpmFileWrapper (
 
 //--- File 'swiftui-app/SourceFileNodeView.swift'
 
-const char * gWrapperFileContent_56_libpmFileWrapper = 
+const char * gWrapperFileContent_55_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 20/10/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -198018,12 +198630,12 @@ const char * gWrapperFileContent_56_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_56_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_55_libpmFileWrapper (
   "SourceFileNodeView.swift",
   "swift",
   true, // Text file
  12960, // Text length
-  gWrapperFileContent_56_libpmFileWrapper
+  gWrapperFileContent_55_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/String+LineAndColumn.swift'
@@ -198207,7 +198819,7 @@ const RegularFileWrapper gWrapperFile_34_libpmFileWrapper (
 
 //--- File 'swiftui-app/TextSyntaxColoringView.swift'
 
-const char * gWrapperFileContent_65_libpmFileWrapper = 
+const char * gWrapperFileContent_64_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 08/08/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -198541,17 +199153,17 @@ const char * gWrapperFileContent_65_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_65_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_64_libpmFileWrapper (
   "TextSyntaxColoringView.swift",
   "swift",
   true, // Text file
  14411, // Text length
-  gWrapperFileContent_65_libpmFileWrapper
+  gWrapperFileContent_64_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/UInt64+displayString.swift'
 
-const char * gWrapperFileContent_47_libpmFileWrapper = 
+const char * gWrapperFileContent_46_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 09/10/2025.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -198584,17 +199196,17 @@ const char * gWrapperFileContent_47_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_47_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_46_libpmFileWrapper (
   "UInt64+displayString.swift",
   "swift",
   true, // Text file
  1031, // Text length
-  gWrapperFileContent_47_libpmFileWrapper
+  gWrapperFileContent_46_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/UserInterfaceSetting.swift'
 
-const char * gWrapperFileContent_48_libpmFileWrapper = 
+const char * gWrapperFileContent_47_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//  Created by Pierre Molinaro on 24/01/2026.\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -198657,17 +199269,17 @@ const char * gWrapperFileContent_48_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_48_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_47_libpmFileWrapper (
   "UserInterfaceSetting.swift",
   "swift",
   true, // Text file
  2443, // Text length
-  gWrapperFileContent_48_libpmFileWrapper
+  gWrapperFileContent_47_libpmFileWrapper
 ) ;
 
 //--- File 'swiftui-app/common-command-line-options.swift'
 
-const char * gWrapperFileContent_58_libpmFileWrapper = 
+const char * gWrapperFileContent_57_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "import Foundation\n"
@@ -198782,692 +199394,57 @@ const char * gWrapperFileContent_58_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_58_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_57_libpmFileWrapper (
   "common-command-line-options.swift",
   "swift",
   true, // Text file
  3193, // Text length
-  gWrapperFileContent_58_libpmFileWrapper
-) ;
-
-//--- File 'swiftui-app/lexical-functions.swift'
-
-const char * gWrapperFileContent_46_libpmFileWrapper = 
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//  Created by Pierre Molinaro on 19/01/2026.\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "import Foundation\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func isUnicodeLetter (_ inUnicodeCharacter : UInt32) -> Bool {\n"
-  "  return ((0x61 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x7A)) ||\n"
-  "         ((0x41 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x5A)) ||\n"
-  "         (0xB5 == inUnicodeCharacter) ||\n"
-  "         ((0xC0 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0xD6)) ||\n"
-  "         ((0xD8 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0xF6)) ||\n"
-  "         ((0xF8 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x2B4)) ||\n"
-  "         ((0x38E <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x3A1)) ||\n"
-  "         ((0x3A3 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x3F5)) ||\n"
-  "         ((0x3F7 <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x481)) ||\n"
-  "         ((0x48A <= inUnicodeCharacter) && (inUnicodeCharacter <= 0x523))\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_function_toLower (_ inUnicodeCharacter : UInt32) -> UInt32 {\n"
-  "  let c = Unicode.Scalar (inUnicodeCharacter)!\n"
-  "  let chars = String (c).lowercased ().unicodeScalars\n"
-  "  return chars.first!.value\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterCharacterIntoString (_ ioScanningOk : inout Bool,\n"
-  "                                                     _ ioStr : inout String,\n"
-  "                                                     _ inUnicodeCharacter : UInt32) {\n"
-  "  if let char = Unicode.Scalar (inUnicodeCharacter) {\n"
-  "    ioStr += String (char)\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_prependCharacter (_ ioScanningOk : inout Bool,\n"
-  "                                             _ ioStr : inout String,\n"
-  "                                             _ inUnicodeCharacter : UInt32) {\n"
-  "  if let char = Unicode.Scalar (inUnicodeCharacter) {\n"
-  "    ioStr.insert (Character (char), at: ioStr.startIndex)\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterDecimalDigitIntoBigInt (_ ioScanningOk : inout Bool,\n"
-  "                                                        _ inUnicodeChar : UInt32,\n"
-  "                                                        _ ioBigIntegerString : inout String) {\n"
-  "  if inUnicodeChar >= UInt32 (ASCII.zero.rawValue), inUnicodeChar <= UInt32 (ASCII.nine.rawValue) {\n"
-  "    ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterHexDigitIntoBigInt (_ ioScanningOk : inout Bool,\n"
-  "                                                    _ inUnicodeChar : UInt32,\n"
-  "                                                    _ ioBigIntegerString : inout String) {\n"
-  "  if inUnicodeChar >= UInt32 (ASCII.zero.rawValue), inUnicodeChar <= UInt32 (ASCII.nine.rawValue) {\n"
-  "    ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
-  "  }else if inUnicodeChar >= UInt32 (ASCII.A.rawValue), inUnicodeChar <= UInt32 (ASCII.F.rawValue) {\n"
-  "    ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
-  "  }else if inUnicodeChar >= UInt32 (ASCII.a.rawValue), inUnicodeChar <= UInt32 (ASCII.f.rawValue) {\n"
-  "    ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterBinaryDigitIntoBigInt (_ ioScanningOk : inout Bool,\n"
-  "                                                       _ inUnicodeChar : UInt32,\n"
-  "                                                       _ ioBigIntegerString : inout String) {\n"
-  "  if inUnicodeChar >= UInt32 (ASCII.zero.rawValue), inUnicodeChar <= UInt32 (ASCII.one.rawValue) {\n"
-  "    ioBigIntegerString += String (Unicode.Scalar (inUnicodeChar)!)\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_convertHexStringIntoBigInt (_ ioScanningOk : inout Bool,\n"
-  "                                                       _ inString : String,\n"
-  "                                                       _ outBigIntString : inout String) {\n"
-  "  let sourceString = inString as NSString\n"
-  "  for idx in 0 ..< sourceString.length {\n"
-  "    let c = sourceString.character (at: idx)\n"
-  "    if (c >= UInt16 (ASCII.zero.rawValue)) && (c <= UInt16 (ASCII.nine.rawValue)) {\n"
-  "      outBigIntString += String (Unicode.Scalar (c)!)\n"
-  "    }else if (c >= UInt16 (ASCII.A.rawValue)) && (c <= UInt16 (ASCII.F.rawValue)) {\n"
-  "      outBigIntString += String (Unicode.Scalar (c)!)\n"
-  "    }else if (c >= UInt16 (ASCII.a.rawValue)) && (c <= UInt16 (ASCII.f.rawValue)) {\n"
-  "      outBigIntString += String (Unicode.Scalar (c)!)\n"
-  "    }else{\n"
-  "      ioScanningOk = false\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_convertDecimalStringToU32 (_ ioScanningOk : inout Bool,\n"
-  "                                                      _ inString : String,\n"
-  "                                                      _ outValue : inout UInt32) {\n"
-  "  outValue = 0\n"
-  "  var ok = true\n"
-  "  let max = UInt32.max / 10\n"
-  "  let nsString = inString as NSString\n"
-  "  var idx = 0\n"
-  "  while idx < nsString.length, ok {\n"
-  "    let c : UInt16 = nsString.character (at: idx)\n"
-  "    idx += 1\n"
-  "    if (c < UInt16 (ASCII.zero.rawValue)) || (c > UInt16 (ASCII.nine.rawValue)) {\n"
-  "      ioScanningOk = false\n"
-  "      ok = false\n"
-  "    }else{\n"
-  "      let digit = c - UInt16 (ASCII.zero.rawValue)\n"
-  "      if outValue > max {\n"
-  "        ioScanningOk = false\n"
-  "        ok = false\n"
-  "      }else if (outValue == max) && (digit > (UInt32.max % 10)) {\n"
-  "        ioScanningOk = false\n"
-  "        ok = false\n"
-  "      }else{\n"
-  "        outValue = outValue * 10 + UInt32 (digit)\n"
-  "      }\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_convertDecimalStringIntoBigInt (_ ioScanningOk : inout Bool,\n"
-  "                                                           _ inString : String,\n"
-  "                                                           _ outBigIntString : inout String) {\n"
-  "  let sourceString = inString as NSString\n"
-  "  for idx in 0 ..< sourceString.length {\n"
-  "    let c = sourceString.character (at: idx)\n"
-  "    if (c >= UInt16 (ASCII.zero.rawValue)) && (c <= UInt16 (ASCII.nine.rawValue)) {\n"
-  "      outBigIntString += String (Unicode.Scalar (c)!)\n"
-  "    }else{\n"
-  "      ioScanningOk = false\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_convertStringToF64 (_ ioScanningOk : inout Bool,\n"
-  "                                               _ inString : String,\n"
-  "                                               _ outDouble : inout Double) {\n"
-  "  if let d = Double (inString) {\n"
-  "    outDouble = d\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterCharacterIntoCharacter (_ ioScanningOk : inout Bool,\n"
-  "                                                        _ outUnicodeCharacter : inout UInt32,\n"
-  "                                                        _ inUnicodeCharacter : UInt32) {\n"
-  "  outUnicodeCharacter = inUnicodeCharacter\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
-  "                                              _ inUnicodeCharacter : UInt32,\n"
-  "                                              _ ioValue : inout UInt32) {\n"
-  "  var v = UInt64 (ioValue) * 10\n"
-  "  if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {\n"
-  "     v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "  if ioScanningOk {\n"
-  "    if v <= UInt32.max {\n"
-  "      ioValue = UInt32 (v)\n"
-  "    }else{\n"
-  "      ioScanningOk = false\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterHexDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
-  "                                                 _ inUnicodeCharacter : UInt32,\n"
-  "                                                 _ ioValue : inout UInt32) {\n"
-  "  var v = UInt64 (ioValue) * 16\n"
-  "  if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {\n"
-  "     v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
-  "  }else if (inUnicodeCharacter >= UInt16 (ASCII.A.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.F.rawValue)) {\n"
-  "     v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.A.rawValue))\n"
-  "  }else if (inUnicodeCharacter >= UInt16 (ASCII.a.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.f.rawValue)) {\n"
-  "     v += UInt64 (inUnicodeCharacter - UInt32 (ASCII.a.rawValue))\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "  if ioScanningOk {\n"
-  "    if v <= UInt32.max {\n"
-  "      ioValue = UInt32 (v)\n"
-  "    }else{\n"
-  "      ioScanningOk = false\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_convertU32ToUnicodeChar (_ ioScanningOk : inout Bool,\n"
-  "                                                    _ inValue : inout UInt32,\n"
-  "                                                    _ outUnicodeCharacter : inout UInt32) {\n"
-  "  outUnicodeCharacter = inValue\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_resetString (_ ioScanningOk : inout Bool,\n"
-  "                                        _ outString : inout String) {\n"
-  "  outString = \"\"\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterHexDigitIntoASCIIcharacter (_ ioScanningOk : inout Bool,\n"
-  "                                                            _ ioValue : inout UInt32,\n"
-  "                                                            _ inUnicodeCharacter : UInt32) {\n"
-  "  var hexDigitValue : UInt32\? = nil\n"
-  "  if (inUnicodeCharacter >= UInt16 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.nine.rawValue)) {\n"
-  "    hexDigitValue = inUnicodeCharacter - UInt32 (ASCII.zero.rawValue)\n"
-  "  }else if (inUnicodeCharacter >= UInt16 (ASCII.A.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.F.rawValue)) {\n"
-  "    hexDigitValue = inUnicodeCharacter - UInt32 (ASCII.A.rawValue)\n"
-  "  }else if (inUnicodeCharacter >= UInt16 (ASCII.a.rawValue)) && (inUnicodeCharacter <= UInt16 (ASCII.f.rawValue)) {\n"
-  "    hexDigitValue = inUnicodeCharacter - UInt32 (ASCII.a.rawValue)\n"
-  "  }\n"
-  "  if let v = hexDigitValue {\n"
-  "    var tempo : UInt32 = ioValue * 16\n"
-  "    tempo += v\n"
-  "    if tempo > 255 {\n"
-  "      ioScanningOk = false\n"
-  "    }else{\n"
-  "      ioValue = tempo\n"
-  "    }\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterBinDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
-  "                                                 _ inUnicodeCharacter : UInt32,\n"
-  "                                                 _ ioValue : inout UInt32) {\n"
-  "  if (inUnicodeCharacter < UInt32 (ASCII.zero.rawValue)) || (inUnicodeCharacter > UInt32 (ASCII.nine.rawValue)) {\n"
-  "    ioScanningOk = false\n"
-  "  }else{\n"
-  "    let max = UInt32.max >> 1\n"
-  "    if ioValue > max {\n"
-  "      ioScanningOk = false\n"
-  "    }else{\n"
-  "      let bit = inUnicodeCharacter - UInt32 (ASCII.zero.rawValue)\n"
-  "      ioValue = (ioValue << 1) | bit\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterHexDigitIntoU64 (_ ioScanningOk : inout Bool,\n"
-  "                                                 _ inUnicodeCharacter : UInt32,\n"
-  "                                                 _ ioValue : inout UInt64) {\n"
-  "  var hexDigitValue : UInt64\? = nil\n"
-  "  if (inUnicodeCharacter >= UInt32 (ASCII.zero.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.nine.rawValue)) {\n"
-  "    hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
-  "  }else if (inUnicodeCharacter >= UInt32 (ASCII.A.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.F.rawValue)) {\n"
-  "    hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.A.rawValue))\n"
-  "  }else if (inUnicodeCharacter >= UInt32 (ASCII.a.rawValue)) && (inUnicodeCharacter <= UInt32 (ASCII.f.rawValue)) {\n"
-  "    hexDigitValue = UInt64 (inUnicodeCharacter - UInt32 (ASCII.a.rawValue))\n"
-  "  }\n"
-  "  if let digit = hexDigitValue {\n"
-  "    let max = UInt64.max >> 4\n"
-  "    if ioValue > max {\n"
-  "      ioScanningOk = false\n"
-  "    }else{\n"
-  "      ioValue = (ioValue << 4) | digit\n"
-  "    }\n"
-  "  }else{\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_enterDigitIntoU64 (_ ioScanningOk : inout Bool,\n"
-  "                                              _ inUnicodeCharacter : UInt32,\n"
-  "                                              _ ioValue : inout UInt64) {\n"
-  "  if (inUnicodeCharacter < UInt32 (ASCII.zero.rawValue)) || (inUnicodeCharacter > UInt32 (ASCII.nine.rawValue)) {\n"
-  "    ioScanningOk = false\n"
-  "  }else{\n"
-  "    let digit = UInt64 (inUnicodeCharacter - UInt32 (ASCII.zero.rawValue))\n"
-  "    let max = UInt64.max / 10\n"
-  "    if ioValue > max {\n"
-  "      ioScanningOk = false\n"
-  "    }else if (ioValue == max) && (digit > 5) {\n"
-  "      ioScanningOk = false\n"
-  "    }else{\n"
-  "      ioValue = ioValue * 10 + digit\n"
-  "    }\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "fileprivate let kHTMLtoUnicodeConversionArray : [(String, Int)] = [\n"
-  "  (\"AElig\", 0xC6),\n"
-  "  (\"Aacute\", 0xC1),\n"
-  "  (\"Abreve\", 0x102),\n"
-  "  (\"Acirc\", 0xC2),\n"
-  "  (\"Agrave\", 0xC0),\n"
-  "  (\"Amacr\", 0x100),\n"
-  "  (\"Aogon\", 0x104),\n"
-  "  (\"Aring\", 0xC5),\n"
-  "  (\"Atilde\", 0xC3),\n"
-  "  (\"Auml\", 0xC4),\n"
-  "  (\"Cacute\", 0x106),\n"
-  "  (\"Ccaron\", 0x10C),\n"
-  "  (\"Ccedil\", 0xC7),\n"
-  "  (\"Ccirc\", 0x108),\n"
-  "  (\"Cdot\", 0x10A),\n"
-  "  (\"Dcaron\", 0x10E),\n"
-  "  (\"Dstrok\", 0x110),\n"
-  "  (\"ENG\", 0x14A),\n"
-  "  (\"ETH\", 0xD0),\n"
-  "  (\"Eacute\", 0xC9),\n"
-  "  (\"Ecaron\", 0x11A),\n"
-  "  (\"Ecirc\", 0xCA),\n"
-  "  (\"Edot\", 0x116),\n"
-  "  (\"Egrave\", 0xC8),\n"
-  "  (\"Emacr\", 0x112),\n"
-  "  (\"Eogon\", 0x118),\n"
-  "  (\"Euml\", 0xCB),\n"
-  "  (\"Gbreve\", 0x11E),\n"
-  "  (\"Gcedil\", 0x122),\n"
-  "  (\"Gcirc\", 0x11C),\n"
-  "  (\"Gdot\", 0x120),\n"
-  "  (\"Hcirc\", 0x124),\n"
-  "  (\"Hstrok\", 0x126),\n"
-  "  (\"IJlig\", 0x132),\n"
-  "  (\"Iacute\", 0xCD),\n"
-  "  (\"Icirc\", 0xCE),\n"
-  "  (\"Idot\", 0x130),\n"
-  "  (\"Igrave\", 0xCC),\n"
-  "  (\"Imacr\", 0x12A),\n"
-  "  (\"Iogon\", 0x12E),\n"
-  "  (\"Itilde\", 0x128),\n"
-  "  (\"Iuml\", 0xCF),\n"
-  "  (\"Jcirc\", 0x134),\n"
-  "  (\"Kcedil\", 0x136),\n"
-  "  (\"Lacute\", 0x139),\n"
-  "  (\"Lcaron\", 0x13D),\n"
-  "  (\"Lcedil\", 0x13B),\n"
-  "  (\"Lmidot\", 0x13F),\n"
-  "  (\"Lstrok\", 0x141),\n"
-  "  (\"Nacute\", 0x143),\n"
-  "  (\"Ncaron\", 0x147),\n"
-  "  (\"Ncedil\", 0x145),\n"
-  "  (\"Ntilde\", 0xD1),\n"
-  "  (\"OElig\", 0x152),\n"
-  "  (\"Oacute\", 0xD3),\n"
-  "  (\"Ocirc\", 0xD4),\n"
-  "  (\"Odblac\", 0x150),\n"
-  "  (\"Ograve\", 0xD2),\n"
-  "  (\"Omacr\", 0x14C),\n"
-  "  (\"Oslash\", 0xD8),\n"
-  "  (\"Otilde\", 0xD5),\n"
-  "  (\"Ouml\", 0xD6),\n"
-  "  (\"Racute\", 0x154),\n"
-  "  (\"Rcaron\", 0x158),\n"
-  "  (\"Rcedil\", 0x156),\n"
-  "  (\"Sacute\", 0x15A),\n"
-  "  (\"Scaron\", 0x160),\n"
-  "  (\"Scedil\", 0x15E),\n"
-  "  (\"Scirc\", 0x15C),\n"
-  "  (\"THORN\", 0xDE),\n"
-  "  (\"Tcaron\", 0x164),\n"
-  "  (\"Tcedil\", 0x162),\n"
-  "  (\"Tstrok\", 0x166),\n"
-  "  (\"Uacute\", 0xDA),\n"
-  "  (\"Ubreve\", 0x16C),\n"
-  "  (\"Ucirc\", 0xDB),\n"
-  "  (\"Udblac\", 0x170),\n"
-  "  (\"Ugrave\", 0xD9),\n"
-  "  (\"Umacr\", 0x16A),\n"
-  "  (\"Uogon\", 0x172),\n"
-  "  (\"Uring\", 0x16E),\n"
-  "  (\"Utilde\", 0x168),\n"
-  "  (\"Uuml\", 0xDC),\n"
-  "  (\"Wcirc\", 0x174),\n"
-  "  (\"Yacute\", 0xDD),\n"
-  "  (\"Ycirc\", 0x176),\n"
-  "  (\"Yuml\", 0x178),\n"
-  "  (\"Zacute\", 0x179),\n"
-  "  (\"Zcaron\", 0x17D),\n"
-  "  (\"Zdot\", 0x17B),\n"
-  "  (\"aacute\", 0xE1),\n"
-  "  (\"abreve\", 0x103),\n"
-  "  (\"acirc\", 0xE2),\n"
-  "  (\"aelig\", 0xE6),\n"
-  "  (\"agrave\", 0xE0),\n"
-  "  (\"amacr\", 0x101),\n"
-  "  (\"amp\", 0x26),\n"
-  "  (\"aogon\", 0x105),\n"
-  "  (\"apos\", 0x2BC),\n"
-  "  (\"aring\", 0xE5),\n"
-  "  (\"ast\", 0x2A),\n"
-  "  (\"atilde\", 0xE3),\n"
-  "  (\"auml\", 0xE4),\n"
-  "  (\"brvbar\", 0xA6),\n"
-  "  (\"bsol\", 0x5C),\n"
-  "  (\"cacute\", 0x107),\n"
-  "  (\"ccaron\", 0x10D),\n"
-  "  (\"ccedil\", 0xE7),\n"
-  "  (\"ccirc\", 0x109),\n"
-  "  (\"cdot\", 0x10B),\n"
-  "  (\"cent\", 0xA2),\n"
-  "  (\"colon\", 0x3A),\n"
-  "  (\"comma\", 0x2C),\n"
-  "  (\"commat\", 0x40),\n"
-  "  (\"copy\", 0xA9),\n"
-  "  (\"curren\", 0xA4),\n"
-  "  (\"darr\", 0x2193),\n"
-  "  (\"dcaron\", 0x10F),\n"
-  "  (\"deg\", 0xB0),\n"
-  "  (\"divide\", 0xF7),\n"
-  "  (\"dollar\", 0x24),\n"
-  "  (\"dstrok\", 0x111),\n"
-  "  (\"eacute\", 0xE9),\n"
-  "  (\"ecaron\", 0x11B),\n"
-  "  (\"ecirc\", 0xEA),\n"
-  "  (\"edot\", 0x117),\n"
-  "  (\"egrave\", 0xE8),\n"
-  "  (\"emacr\", 0x113),\n"
-  "  (\"eng\", 0x14B),\n"
-  "  (\"eogon\", 0x119),\n"
-  "  (\"equals\", 0x3D),\n"
-  "  (\"eth\", 0xF0),\n"
-  "  (\"euml\", 0xEB),\n"
-  "  (\"excl\", 0x21),\n"
-  "  (\"frac12\", 0xBD),\n"
-  "  (\"frac14\", 0xBC),\n"
-  "  (\"frac18\", 0x215B),\n"
-  "  (\"frac34\", 0xBE),\n"
-  "  (\"frac38\", 0x215C),\n"
-  "  (\"frac58\", 0x215D),\n"
-  "  (\"frac78\", 0x215E),\n"
-  "  (\"gacute\", 0x1F5),\n"
-  "  (\"gbreve\", 0x11F),\n"
-  "  (\"gcedil\", 0x123),\n"
-  "  (\"gcirc\", 0x11D),\n"
-  "  (\"gdot\", 0x121),\n"
-  "  (\"gt\", 0x3E),\n"
-  "  (\"half\", 0xBD),\n"
-  "  (\"hcirc\", 0x125),\n"
-  "  (\"horbar\", 0x2015),\n"
-  "  (\"hstrok\", 0x127),\n"
-  "  (\"hyphen\", 0x2D),\n"
-  "  (\"iacute\", 0xED),\n"
-  "  (\"icirc\", 0xEE),\n"
-  "  (\"iexcl\", 0xA1),\n"
-  "  (\"igrave\", 0xEC),\n"
-  "  (\"ijlig\", 0x133),\n"
-  "  (\"imacr\", 0x12B),\n"
-  "  (\"inodot\", 0x131),\n"
-  "  (\"iogon\", 0x12F),\n"
-  "  (\"iquest\", 0xBF),\n"
-  "  (\"itilde\", 0x129),\n"
-  "  (\"iuml\", 0xEF),\n"
-  "  (\"jcirc\", 0x135),\n"
-  "  (\"kcedil\", 0x137),\n"
-  "  (\"kgreen\", 0x138),\n"
-  "  (\"lacute\", 0x13A),\n"
-  "  (\"laquo\", 0xAB),\n"
-  "  (\"larr\", 0x2190),\n"
-  "  (\"lcaron\", 0x13E),\n"
-  "  (\"lcedil\", 0x13C),\n"
-  "  (\"lcub\", 0x7B),\n"
-  "  (\"ldquo\", 0x201C),\n"
-  "  (\"lmidot\", 0x140),\n"
-  "  (\"lowbar\", 0x5F),\n"
-  "  (\"lpar\", 0x28),\n"
-  "  (\"lsqb\", 0x5B),\n"
-  "  (\"lsquo\", 0x2018),\n"
-  "  (\"lstrok\", 0x142),\n"
-  "  (\"lt\", 0x3C),\n"
-  "  (\"micro\", 0xB5),\n"
-  "  (\"middot\", 0xB7),\n"
-  "  (\"nacute\", 0x144),\n"
-  "  (\"napos\", 0x149),\n"
-  "  (\"nbsp\", 0xA0),\n"
-  "  (\"ncaron\", 0x148),\n"
-  "  (\"ncedil\", 0x146),\n"
-  "  (\"not\", 0xAC),\n"
-  "  (\"ntilde\", 0xF1),\n"
-  "  (\"num\", 0x23),\n"
-  "  (\"oacute\", 0xF3),\n"
-  "  (\"ocirc\", 0xF4),\n"
-  "  (\"odblac\", 0x151),\n"
-  "  (\"oelig\", 0x153),\n"
-  "  (\"ograve\", 0xF2),\n"
-  "  (\"ohm\", 0x2126),\n"
-  "  (\"omacr\", 0x14D),\n"
-  "  (\"ordf\", 0xAA),\n"
-  "  (\"ordm\", 0xBA),\n"
-  "  (\"oslash\", 0xF8),\n"
-  "  (\"otilde\", 0xF5),\n"
-  "  (\"ouml\", 0xF6),\n"
-  "  (\"para\", 0xB6),\n"
-  "  (\"percnt\", 0x25),\n"
-  "  (\"period\", 0x2E),\n"
-  "  (\"plus\", 0x2B),\n"
-  "  (\"plusmn\", 0xB1),\n"
-  "  (\"pound\", 0xA3),\n"
-  "  (\"quest\", 0x3F),\n"
-  "  (\"quot\", 0x22),\n"
-  "  (\"racute\", 0x155),\n"
-  "  (\"raquo\", 0xBB),\n"
-  "  (\"rarr\", 0x2192),\n"
-  "  (\"rcaron\", 0x159),\n"
-  "  (\"rcedil\", 0x157),\n"
-  "  (\"rcub\", 0x7D),\n"
-  "  (\"rdquo\", 0x201D),\n"
-  "  (\"reg\", 0xAE),\n"
-  "  (\"rpar\", 0x29),\n"
-  "  (\"rsqb\", 0x5D),\n"
-  "  (\"rsquo\", 0x2019),\n"
-  "  (\"sacute\", 0x15B),\n"
-  "  (\"scaron\", 0x161),\n"
-  "  (\"scedil\", 0x15F),\n"
-  "  (\"scirc\", 0x15D),\n"
-  "  (\"sect\", 0xA7),\n"
-  "  (\"semi\", 0x3B),\n"
-  "  (\"shy\", 0xAD),\n"
-  "  (\"sol\", 0x2F),\n"
-  "  (\"sung\", 0x266A),\n"
-  "  (\"sup1\", 0xB9),\n"
-  "  (\"sup2\", 0xB2),\n"
-  "  (\"sup3\", 0xB3),\n"
-  "  (\"szlig\", 0xDF),\n"
-  "  (\"tcaron\", 0x165),\n"
-  "  (\"tcedil\", 0x163),\n"
-  "  (\"thorn\", 0xFE),\n"
-  "  (\"times\", 0xD7),\n"
-  "  (\"trade\", 0x2122),\n"
-  "  (\"tstrok\", 0x167),\n"
-  "  (\"uacute\", 0xFA),\n"
-  "  (\"uarr\", 0x2191),\n"
-  "  (\"ubreve\", 0x16D),\n"
-  "  (\"ucirc\", 0xFB),\n"
-  "  (\"udblac\", 0x171),\n"
-  "  (\"ugrave\", 0xF9),\n"
-  "  (\"umacr\", 0x16B),\n"
-  "  (\"uogon\", 0x173),\n"
-  "  (\"uring\", 0x16F),\n"
-  "  (\"utilde\", 0x169),\n"
-  "  (\"uuml\", 0xFC),\n"
-  "  (\"verbar\", 0x7C),\n"
-  "  (\"wcirc\", 0x175),\n"
-  "  (\"yacute\", 0xFD),\n"
-  "  (\"ycirc\", 0x177),\n"
-  "  (\"yen\", 0xA5),\n"
-  "  (\"yuml\", 0xFF),\n"
-  "  (\"zacute\", 0x17A),\n"
-  "  (\"zcaron\", 0x17E),\n"
-  "  (\"zdot\", 0x17C)\n"
-  "]\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "fileprivate func unicodeCharacterFromHTMLSequence (_ inString : String) -> UInt32 {\n"
-  "  var idx = 0\n"
-  "  while idx < kHTMLtoUnicodeConversionArray.count {\n"
-  "    if kHTMLtoUnicodeConversionArray [idx].0 == inString {\n"
-  "      return UInt32 (kHTMLtoUnicodeConversionArray [idx].1)\n"
-  "    }\n"
-  "    idx += 1\n"
-  "  }\n"
-  "  return 0 // Means not found\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "func scanner_cocoa_routine_convertHTMLSequenceToUnicodeCharacter (_ ioScanningOk : inout Bool,\n"
-  "                                                                  _ ioStringValue : inout String,\n"
-  "                                                                  _ outUnicodeCharacter : inout UInt32) {\n"
-  "  outUnicodeCharacter = unicodeCharacterFromHTMLSequence (ioStringValue) ;\n"
-  "  if outUnicodeCharacter == 0 {\n"
-  "    ioScanningOk = false\n"
-  "  }\n"
-  "  ioStringValue = \"\"\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-   ;
-
-const RegularFileWrapper gWrapperFile_46_libpmFileWrapper (
-  "lexical-functions.swift",
-  "swift",
-  true, // Text file
- 20553, // Text length
-  gWrapperFileContent_46_libpmFileWrapper
+  gWrapperFileContent_57_libpmFileWrapper
 ) ;
 
 //--- All files of 'swiftui-app' directory
 
-static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_6 [42] = {
+static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_6 [41] = {
   & gWrapperFile_28_libpmFileWrapper,
-  & gWrapperFile_67_libpmFileWrapper,
+  & gWrapperFile_66_libpmFileWrapper,
   & gWrapperFile_29_libpmFileWrapper,
-  & gWrapperFile_59_libpmFileWrapper,
+  & gWrapperFile_58_libpmFileWrapper,
   & gWrapperFile_40_libpmFileWrapper,
   & gWrapperFile_45_libpmFileWrapper,
   & gWrapperFile_35_libpmFileWrapper,
+  & gWrapperFile_60_libpmFileWrapper,
   & gWrapperFile_61_libpmFileWrapper,
-  & gWrapperFile_62_libpmFileWrapper,
-  & gWrapperFile_50_libpmFileWrapper,
-  & gWrapperFile_32_libpmFileWrapper,
   & gWrapperFile_49_libpmFileWrapper,
-  & gWrapperFile_53_libpmFileWrapper,
+  & gWrapperFile_32_libpmFileWrapper,
+  & gWrapperFile_48_libpmFileWrapper,
+  & gWrapperFile_52_libpmFileWrapper,
   & gWrapperFile_43_libpmFileWrapper,
   & gWrapperFile_39_libpmFileWrapper,
-  & gWrapperFile_54_libpmFileWrapper,
-  & gWrapperFile_52_libpmFileWrapper,
+  & gWrapperFile_53_libpmFileWrapper,
+  & gWrapperFile_51_libpmFileWrapper,
   & gWrapperFile_38_libpmFileWrapper,
   & gWrapperFile_42_libpmFileWrapper,
-  & gWrapperFile_57_libpmFileWrapper,
+  & gWrapperFile_56_libpmFileWrapper,
   & gWrapperFile_44_libpmFileWrapper,
-  & gWrapperFile_66_libpmFileWrapper,
-  & gWrapperFile_55_libpmFileWrapper,
-  & gWrapperFile_60_libpmFileWrapper,
+  & gWrapperFile_65_libpmFileWrapper,
+  & gWrapperFile_54_libpmFileWrapper,
+  & gWrapperFile_59_libpmFileWrapper,
   & gWrapperFile_33_libpmFileWrapper,
   & gWrapperFile_27_libpmFileWrapper,
-  & gWrapperFile_51_libpmFileWrapper,
-  & gWrapperFile_64_libpmFileWrapper,
+  & gWrapperFile_50_libpmFileWrapper,
   & gWrapperFile_63_libpmFileWrapper,
+  & gWrapperFile_62_libpmFileWrapper,
   & gWrapperFile_30_libpmFileWrapper,
   & gWrapperFile_31_libpmFileWrapper,
-  & gWrapperFile_56_libpmFileWrapper,
+  & gWrapperFile_55_libpmFileWrapper,
   & gWrapperFile_36_libpmFileWrapper,
   & gWrapperFile_37_libpmFileWrapper,
   & gWrapperFile_41_libpmFileWrapper,
   & gWrapperFile_34_libpmFileWrapper,
-  & gWrapperFile_65_libpmFileWrapper,
-  & gWrapperFile_47_libpmFileWrapper,
-  & gWrapperFile_48_libpmFileWrapper,
-  & gWrapperFile_58_libpmFileWrapper,
+  & gWrapperFile_64_libpmFileWrapper,
   & gWrapperFile_46_libpmFileWrapper,
+  & gWrapperFile_47_libpmFileWrapper,
+  & gWrapperFile_57_libpmFileWrapper,
   nullptr
 } ;
 
@@ -199481,7 +199458,7 @@ static const DirectoryWrapper * gWrapperAllDirectories_libpmFileWrapper_6 [1] = 
 
 const DirectoryWrapper gWrapperDirectory_6_libpmFileWrapper (
   "swiftui-app",
-  41,
+  40,
   gWrapperAllFiles_libpmFileWrapper_6,
   0,
   gWrapperAllDirectories_libpmFileWrapper_6
@@ -199489,7 +199466,7 @@ const DirectoryWrapper gWrapperDirectory_6_libpmFileWrapper (
 
 //--- File 'time/DateTime.cpp'
 
-const char * gWrapperFileContent_71_libpmFileWrapper = 
+const char * gWrapperFileContent_70_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Class for date handling.                                                                     \n"
@@ -199767,17 +199744,17 @@ const char * gWrapperFileContent_71_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_71_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_70_libpmFileWrapper (
   "DateTime.cpp",
   "cpp",
   true, // Text file
  9063, // Text length
-  gWrapperFileContent_71_libpmFileWrapper
+  gWrapperFileContent_70_libpmFileWrapper
 ) ;
 
 //--- File 'time/DateTime.h'
 
-const char * gWrapperFileContent_69_libpmFileWrapper = 
+const char * gWrapperFileContent_68_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Class for date handling.                                                                     \n"
@@ -199847,17 +199824,17 @@ const char * gWrapperFileContent_69_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_69_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_68_libpmFileWrapper (
   "DateTime.h",
   "h",
   true, // Text file
  2975, // Text length
-  gWrapperFileContent_69_libpmFileWrapper
+  gWrapperFileContent_68_libpmFileWrapper
 ) ;
 
 //--- File 'time/Timer.cpp'
 
-const char * gWrapperFileContent_68_libpmFileWrapper = 
+const char * gWrapperFileContent_67_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Timer class.\n"
@@ -199944,17 +199921,17 @@ const char * gWrapperFileContent_68_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_68_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_67_libpmFileWrapper (
   "Timer.cpp",
   "cpp",
   true, // Text file
  2604, // Text length
-  gWrapperFileContent_68_libpmFileWrapper
+  gWrapperFileContent_67_libpmFileWrapper
 ) ;
 
 //--- File 'time/Timer.h'
 
-const char * gWrapperFileContent_70_libpmFileWrapper = 
+const char * gWrapperFileContent_69_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Timer class.                                                                                 \n"
@@ -200012,21 +199989,21 @@ const char * gWrapperFileContent_70_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_70_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_69_libpmFileWrapper (
   "Timer.h",
   "h",
   true, // Text file
  1899, // Text length
-  gWrapperFileContent_70_libpmFileWrapper
+  gWrapperFileContent_69_libpmFileWrapper
 ) ;
 
 //--- All files of 'time' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_7 [5] = {
-  & gWrapperFile_71_libpmFileWrapper,
-  & gWrapperFile_69_libpmFileWrapper,
-  & gWrapperFile_68_libpmFileWrapper,
   & gWrapperFile_70_libpmFileWrapper,
+  & gWrapperFile_68_libpmFileWrapper,
+  & gWrapperFile_67_libpmFileWrapper,
+  & gWrapperFile_69_libpmFileWrapper,
   nullptr
 } ;
 
@@ -200048,7 +200025,7 @@ const DirectoryWrapper gWrapperDirectory_7_libpmFileWrapper (
 
 //--- File 'utilities/DirectedGraph.cpp'
 
-const char * gWrapperFileContent_89_libpmFileWrapper = 
+const char * gWrapperFileContent_88_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  DirectedGraph : algorithms on ordered graphs                                               \n"
@@ -200692,17 +200669,17 @@ const char * gWrapperFileContent_89_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_89_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_88_libpmFileWrapper (
   "DirectedGraph.cpp",
   "cpp",
   true, // Text file
  24933, // Text length
-  gWrapperFileContent_89_libpmFileWrapper
+  gWrapperFileContent_88_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/DirectedGraph.h'
 
-const char * gWrapperFileContent_98_libpmFileWrapper = 
+const char * gWrapperFileContent_97_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  DirectedGraph : algorithms on ordered graphs                                               \n"
@@ -200823,17 +200800,17 @@ const char * gWrapperFileContent_98_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_98_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_97_libpmFileWrapper (
   "DirectedGraph.h",
   "h",
   true, // Text file
  4258, // Text length
-  gWrapperFileContent_98_libpmFileWrapper
+  gWrapperFileContent_97_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/F_DisplayException.cpp'
 
-const char * gWrapperFileContent_90_libpmFileWrapper = 
+const char * gWrapperFileContent_89_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Routine 'F_default_display_exception'.\n"
@@ -200932,17 +200909,17 @@ const char * gWrapperFileContent_90_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_90_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_89_libpmFileWrapper (
   "F_DisplayException.cpp",
   "cpp",
   true, // Text file
  3454, // Text length
-  gWrapperFileContent_90_libpmFileWrapper
+  gWrapperFileContent_89_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/F_DisplayException.h'
 
-const char * gWrapperFileContent_85_libpmFileWrapper = 
+const char * gWrapperFileContent_84_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Routine 'F_default_display_exception'.                                                       \n"
@@ -200982,17 +200959,17 @@ const char * gWrapperFileContent_85_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_85_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_84_libpmFileWrapper (
   "F_DisplayException.h",
   "h",
   true, // Text file
  1647, // Text length
-  gWrapperFileContent_85_libpmFileWrapper
+  gWrapperFileContent_84_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/F_GetPrime.cpp'
 
-const char * gWrapperFileContent_87_libpmFileWrapper = 
+const char * gWrapperFileContent_86_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//     Get a prime integer                                                                       \n"
@@ -201076,17 +201053,17 @@ const char * gWrapperFileContent_87_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_87_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_86_libpmFileWrapper (
   "F_GetPrime.cpp",
   "cpp",
   true, // Text file
  2455, // Text length
-  gWrapperFileContent_87_libpmFileWrapper
+  gWrapperFileContent_86_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/F_GetPrime.h'
 
-const char * gWrapperFileContent_95_libpmFileWrapper = 
+const char * gWrapperFileContent_94_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//     Get a prime integer                                                                       \n"
@@ -201124,17 +201101,17 @@ const char * gWrapperFileContent_95_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_95_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_94_libpmFileWrapper (
   "F_GetPrime.h",
   "h",
   true, // Text file
  1611, // Text length
-  gWrapperFileContent_95_libpmFileWrapper
+  gWrapperFileContent_94_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/MF_MemoryControl.cpp'
 
-const char * gWrapperFileContent_80_libpmFileWrapper = 
+const char * gWrapperFileContent_79_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Implementation of routines for handling dynamic allocation checking.\n"
@@ -201852,17 +201829,17 @@ const char * gWrapperFileContent_80_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_80_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_79_libpmFileWrapper (
   "MF_MemoryControl.cpp",
   "cpp",
   true, // Text file
  26412, // Text length
-  gWrapperFileContent_80_libpmFileWrapper
+  gWrapperFileContent_79_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/MF_MemoryControl.h'
 
-const char * gWrapperFileContent_99_libpmFileWrapper = 
+const char * gWrapperFileContent_98_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Declaration of macros and routines for handling dynamic allocation checking.\n"
@@ -202123,17 +202100,17 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_99_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_98_libpmFileWrapper (
   "MF_MemoryControl.h",
   "h",
   true, // Text file
  10138, // Text length
-  gWrapperFileContent_99_libpmFileWrapper
+  gWrapperFileContent_98_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/M_SourceLocation.h'
 
-const char * gWrapperFileContent_83_libpmFileWrapper = 
+const char * gWrapperFileContent_82_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Collection of macros for determining a location in a source file.                            \n"
@@ -202185,17 +202162,17 @@ const char * gWrapperFileContent_83_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_83_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_82_libpmFileWrapper (
   "M_SourceLocation.h",
   "h",
   true, // Text file
  2036, // Text length
-  gWrapperFileContent_83_libpmFileWrapper
+  gWrapperFileContent_82_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/M_machine.h'
 
-const char * gWrapperFileContent_86_libpmFileWrapper = 
+const char * gWrapperFileContent_85_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Collection of macros for determining machine and compiler.                                   \n"
@@ -202261,17 +202238,17 @@ const char * gWrapperFileContent_86_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_86_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_85_libpmFileWrapper (
   "M_machine.h",
   "h",
   true, // Text file
  2828, // Text length
-  gWrapperFileContent_86_libpmFileWrapper
+  gWrapperFileContent_85_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/PrologueEpilogue.cpp'
 
-const char * gWrapperFileContent_91_libpmFileWrapper = 
+const char * gWrapperFileContent_90_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  GALGAS prologue / epilogue handling class\n"
@@ -202343,17 +202320,17 @@ const char * gWrapperFileContent_91_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_91_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_90_libpmFileWrapper (
   "PrologueEpilogue.cpp",
   "cpp",
   true, // Text file
  2580, // Text length
-  gWrapperFileContent_91_libpmFileWrapper
+  gWrapperFileContent_90_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/PrologueEpilogue.h'
 
-const char * gWrapperFileContent_72_libpmFileWrapper = 
+const char * gWrapperFileContent_71_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  GALGAS prologue / epilogue handling class                                                    \n"
@@ -202407,17 +202384,17 @@ const char * gWrapperFileContent_72_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_72_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_71_libpmFileWrapper (
   "PrologueEpilogue.h",
   "h",
   true, // Text file
  2168, // Text length
-  gWrapperFileContent_72_libpmFileWrapper
+  gWrapperFileContent_71_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/SHA256.cpp'
 
-const char * gWrapperFileContent_94_libpmFileWrapper = 
+const char * gWrapperFileContent_93_libpmFileWrapper = 
   "//------------------------------------------------------------------------------\n"
   "// From https://github.com/System-Glitch/SHA256\n"
   "//------------------------------------------------------------------------------\n"
@@ -202613,17 +202590,17 @@ const char * gWrapperFileContent_94_libpmFileWrapper =
   "//------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_94_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_93_libpmFileWrapper (
   "SHA256.cpp",
   "cpp",
   true, // Text file
  5381, // Text length
-  gWrapperFileContent_94_libpmFileWrapper
+  gWrapperFileContent_93_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/SHA256.h'
 
-const char * gWrapperFileContent_84_libpmFileWrapper = 
+const char * gWrapperFileContent_83_libpmFileWrapper = 
   "//------------------------------------------------------------------------------\n"
   "// From https://github.com/System-Glitch/SHA256\n"
   "//------------------------------------------------------------------------------\n"
@@ -202686,17 +202663,17 @@ const char * gWrapperFileContent_84_libpmFileWrapper =
   "//------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_84_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_83_libpmFileWrapper (
   "SHA256.h",
   "h",
   true, // Text file
  2013, // Text length
-  gWrapperFileContent_84_libpmFileWrapper
+  gWrapperFileContent_83_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/TF_Swap.h'
 
-const char * gWrapperFileContent_88_libpmFileWrapper = 
+const char * gWrapperFileContent_87_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Definition of a general purpose swap template routine                                        \n"
@@ -202730,17 +202707,17 @@ const char * gWrapperFileContent_88_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_88_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_87_libpmFileWrapper (
   "TF_Swap.h",
   "h",
   true, // Text file
  1396, // Text length
-  gWrapperFileContent_88_libpmFileWrapper
+  gWrapperFileContent_87_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/U8Data.cpp'
 
-const char * gWrapperFileContent_78_libpmFileWrapper = 
+const char * gWrapperFileContent_77_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  U8Data : a class for handling arbitrary data array                                           \n"
@@ -202906,17 +202883,17 @@ const char * gWrapperFileContent_78_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_78_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_77_libpmFileWrapper (
   "U8Data.cpp",
   "cpp",
   true, // Text file
  6235, // Text length
-  gWrapperFileContent_78_libpmFileWrapper
+  gWrapperFileContent_77_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/U8Data.h'
 
-const char * gWrapperFileContent_77_libpmFileWrapper = 
+const char * gWrapperFileContent_76_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  U8Data : a class for handling arbitrary data array                                           \n"
@@ -203004,17 +202981,17 @@ const char * gWrapperFileContent_77_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_77_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_76_libpmFileWrapper (
   "U8Data.h",
   "h",
   true, // Text file
  2910, // Text length
-  gWrapperFileContent_77_libpmFileWrapper
+  gWrapperFileContent_76_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/UInt32Set.cpp'
 
-const char * gWrapperFileContent_92_libpmFileWrapper = 
+const char * gWrapperFileContent_91_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  UInt32Set : algorithms on sets of uint32_t\n"
@@ -203228,17 +203205,17 @@ const char * gWrapperFileContent_92_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_92_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_91_libpmFileWrapper (
   "UInt32Set.cpp",
   "cpp",
   true, // Text file
  7227, // Text length
-  gWrapperFileContent_92_libpmFileWrapper
+  gWrapperFileContent_91_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/UInt32Set.h'
 
-const char * gWrapperFileContent_73_libpmFileWrapper = 
+const char * gWrapperFileContent_72_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  UInt32Set : algorithms on sets of uint32_t\n"
@@ -203315,17 +203292,17 @@ const char * gWrapperFileContent_73_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_73_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_72_libpmFileWrapper (
   "UInt32Set.h",
   "h",
   true, // Text file
  2395, // Text length
-  gWrapperFileContent_73_libpmFileWrapper
+  gWrapperFileContent_72_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/basic-allocation.cpp'
 
-const char * gWrapperFileContent_81_libpmFileWrapper = 
+const char * gWrapperFileContent_80_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Implementation of routines for handling dynamic allocation checking.                         \n"
@@ -203665,17 +203642,17 @@ const char * gWrapperFileContent_81_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_81_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_80_libpmFileWrapper (
   "basic-allocation.cpp",
   "cpp",
   true, // Text file
  11005, // Text length
-  gWrapperFileContent_81_libpmFileWrapper
+  gWrapperFileContent_80_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/basic-allocation.h'
 
-const char * gWrapperFileContent_97_libpmFileWrapper = 
+const char * gWrapperFileContent_96_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Implementation of routines for handling dynamic allocation checking.                         \n"
@@ -203711,17 +203688,17 @@ const char * gWrapperFileContent_97_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_97_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_96_libpmFileWrapper (
   "basic-allocation.h",
   "h",
   true, // Text file
  1466, // Text length
-  gWrapperFileContent_97_libpmFileWrapper
+  gWrapperFileContent_96_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/cpp-allocation.cpp'
 
-const char * gWrapperFileContent_93_libpmFileWrapper = 
+const char * gWrapperFileContent_92_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Implementation of routines for handling dynamic allocation checking.                         \n"
@@ -203927,17 +203904,17 @@ const char * gWrapperFileContent_93_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_93_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_92_libpmFileWrapper (
   "cpp-allocation.cpp",
   "cpp",
   true, // Text file
  6906, // Text length
-  gWrapperFileContent_93_libpmFileWrapper
+  gWrapperFileContent_92_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/cpp-allocation.h'
 
-const char * gWrapperFileContent_100_libpmFileWrapper = 
+const char * gWrapperFileContent_99_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Implementation of routines for handling dynamic allocation checking.                         \n"
@@ -203973,17 +203950,17 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_99_libpmFileWrapper (
   "cpp-allocation.h",
   "h",
   true, // Text file
  1436, // Text length
-  gWrapperFileContent_100_libpmFileWrapper
+  gWrapperFileContent_99_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/galgas-random.cpp'
 
-const char * gWrapperFileContent_74_libpmFileWrapper = 
+const char * gWrapperFileContent_73_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Definition of a random function\n"
@@ -204052,17 +204029,17 @@ const char * gWrapperFileContent_74_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_74_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_73_libpmFileWrapper (
   "galgas-random.cpp",
   "cpp",
   true, // Text file
  2622, // Text length
-  gWrapperFileContent_74_libpmFileWrapper
+  gWrapperFileContent_73_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/galgas-random.h'
 
-const char * gWrapperFileContent_76_libpmFileWrapper = 
+const char * gWrapperFileContent_75_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Definition of a random function\n"
@@ -204097,17 +204074,17 @@ const char * gWrapperFileContent_76_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_76_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_75_libpmFileWrapper (
   "galgas-random.h",
   "h",
   true, // Text file
  1371, // Text length
-  gWrapperFileContent_76_libpmFileWrapper
+  gWrapperFileContent_75_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/macroAssert.cpp'
 
-const char * gWrapperFileContent_96_libpmFileWrapper = 
+const char * gWrapperFileContent_95_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Definition of 'macroAssert' and related routines                                               \n"
@@ -204159,17 +204136,17 @@ const char * gWrapperFileContent_96_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_96_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_95_libpmFileWrapper (
   "macroAssert.cpp",
   "cpp",
   true, // Text file
  2166, // Text length
-  gWrapperFileContent_96_libpmFileWrapper
+  gWrapperFileContent_95_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/macroAssert.h'
 
-const char * gWrapperFileContent_79_libpmFileWrapper = 
+const char * gWrapperFileContent_78_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
   "//  Definition of 'macroAssert' and related routine prototypes                                     \n"
@@ -204229,17 +204206,17 @@ const char * gWrapperFileContent_79_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_79_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_78_libpmFileWrapper (
   "macroAssert.h",
   "h",
   true, // Text file
  2424, // Text length
-  gWrapperFileContent_79_libpmFileWrapper
+  gWrapperFileContent_78_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/md5.cpp'
 
-const char * gWrapperFileContent_75_libpmFileWrapper = 
+const char * gWrapperFileContent_74_libpmFileWrapper = 
   "/*\n"
   " * This is an OpenSSL-compatible implementation of the RSA Data Security, Inc.\n"
   " * MD5 Message-Digest Algorithm (RFC 1321).\n"
@@ -204572,17 +204549,17 @@ const char * gWrapperFileContent_75_libpmFileWrapper =
   "//-------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_75_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_74_libpmFileWrapper (
   "md5.cpp",
   "cpp",
   true, // Text file
  12908, // Text length
-  gWrapperFileContent_75_libpmFileWrapper
+  gWrapperFileContent_74_libpmFileWrapper
 ) ;
 
 //--- File 'utilities/md5.h'
 
-const char * gWrapperFileContent_82_libpmFileWrapper = 
+const char * gWrapperFileContent_81_libpmFileWrapper = 
   "/*\n"
   " * This is an OpenSSL-compatible implementation of the RSA Data Security, Inc.\n"
   " * MD5 Message-Digest Algorithm (RFC 1321).\n"
@@ -204659,46 +204636,46 @@ const char * gWrapperFileContent_82_libpmFileWrapper =
   "//-------------------------------------------------------------------------------------------------\n"
    ;
 
-const RegularFileWrapper gWrapperFile_82_libpmFileWrapper (
+const RegularFileWrapper gWrapperFile_81_libpmFileWrapper (
   "md5.h",
   "h",
   true, // Text file
  2488, // Text length
-  gWrapperFileContent_82_libpmFileWrapper
+  gWrapperFileContent_81_libpmFileWrapper
 ) ;
 
 //--- All files of 'utilities' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_libpmFileWrapper_8 [30] = {
+  & gWrapperFile_88_libpmFileWrapper,
+  & gWrapperFile_97_libpmFileWrapper,
   & gWrapperFile_89_libpmFileWrapper,
-  & gWrapperFile_98_libpmFileWrapper,
-  & gWrapperFile_90_libpmFileWrapper,
-  & gWrapperFile_85_libpmFileWrapper,
-  & gWrapperFile_87_libpmFileWrapper,
-  & gWrapperFile_95_libpmFileWrapper,
-  & gWrapperFile_80_libpmFileWrapper,
-  & gWrapperFile_99_libpmFileWrapper,
-  & gWrapperFile_83_libpmFileWrapper,
+  & gWrapperFile_84_libpmFileWrapper,
   & gWrapperFile_86_libpmFileWrapper,
+  & gWrapperFile_94_libpmFileWrapper,
+  & gWrapperFile_79_libpmFileWrapper,
+  & gWrapperFile_98_libpmFileWrapper,
+  & gWrapperFile_82_libpmFileWrapper,
+  & gWrapperFile_85_libpmFileWrapper,
+  & gWrapperFile_90_libpmFileWrapper,
+  & gWrapperFile_71_libpmFileWrapper,
+  & gWrapperFile_93_libpmFileWrapper,
+  & gWrapperFile_83_libpmFileWrapper,
+  & gWrapperFile_87_libpmFileWrapper,
+  & gWrapperFile_77_libpmFileWrapper,
+  & gWrapperFile_76_libpmFileWrapper,
   & gWrapperFile_91_libpmFileWrapper,
   & gWrapperFile_72_libpmFileWrapper,
-  & gWrapperFile_94_libpmFileWrapper,
-  & gWrapperFile_84_libpmFileWrapper,
-  & gWrapperFile_88_libpmFileWrapper,
-  & gWrapperFile_78_libpmFileWrapper,
-  & gWrapperFile_77_libpmFileWrapper,
-  & gWrapperFile_92_libpmFileWrapper,
-  & gWrapperFile_73_libpmFileWrapper,
-  & gWrapperFile_81_libpmFileWrapper,
-  & gWrapperFile_97_libpmFileWrapper,
-  & gWrapperFile_93_libpmFileWrapper,
-  & gWrapperFile_100_libpmFileWrapper,
-  & gWrapperFile_74_libpmFileWrapper,
-  & gWrapperFile_76_libpmFileWrapper,
+  & gWrapperFile_80_libpmFileWrapper,
   & gWrapperFile_96_libpmFileWrapper,
-  & gWrapperFile_79_libpmFileWrapper,
+  & gWrapperFile_92_libpmFileWrapper,
+  & gWrapperFile_99_libpmFileWrapper,
+  & gWrapperFile_73_libpmFileWrapper,
   & gWrapperFile_75_libpmFileWrapper,
-  & gWrapperFile_82_libpmFileWrapper,
+  & gWrapperFile_95_libpmFileWrapper,
+  & gWrapperFile_78_libpmFileWrapper,
+  & gWrapperFile_74_libpmFileWrapper,
+  & gWrapperFile_81_libpmFileWrapper,
   nullptr
 } ;
 

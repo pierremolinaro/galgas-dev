@@ -622,7 +622,8 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
         lexiqueAnalysisContext,
         self.mTemplateDelimitorListAST,
         self.mIndexingListAST,
-        lexiqueAnalysisContext.mUnicodeStringToGenerate
+        lexiqueAnalysisContext.mUnicodeStringToGenerate,
+        self.mLexicalRoutineListAST
       )
     //--- Cpp
       let cppContents = @lexiqueGenerationTemplates.implementationZone2Galgas3 (
@@ -634,6 +635,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
         lexiqueAnalysisContext.mLexicalTokenListMap,
         lexiqueAnalysisContext.mUnicodeStringToGenerate,
         self.mLexicalRuleListAST,
+        self.mLexicalRoutineListAST,
         lexiqueAnalysisContext,
         self.mTemplateDelimitorListAST,
         self.mLexiqueComponentName.string,
@@ -648,6 +650,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
         lexiqueAnalysisContext.mTerminalList,
         lexiqueAnalysisContext.mUnicodeStringToGenerate,
         self.mLexicalRuleListAST,
+        self.mLexicalRoutineListAST,
         lexiqueAnalysisContext,
         self.mTemplateReplacementListAST,
         self.mIndexingListAST,
@@ -683,7 +686,8 @@ filewrapper @lexiqueGenerationTemplates : "+generation-templates/lexique_generat
     ?@lexiqueAnalysisContext LEXIQUE_ANALYSIS_CONTEXT,
     ?[@templateDelimitor2AST] TEMPLATE_DELIMITOR_LIST,
     ?[@indexingAST] INDEXING_LIST,
-    ?@stringset STRINGS_IN_EXPLICIT_RULES
+    ?@stringset STRINGS_IN_EXPLICIT_RULES,
+    ?[@lexicalRoutineAST] LEXICAL_ROUTINE_LIST
   )
 
   #template implementationZone2Galgas3 : "lexique_implementation-galgas3.cpp.galgasTemplate" (
@@ -695,6 +699,7 @@ filewrapper @lexiqueGenerationTemplates : "+generation-templates/lexique_generat
     ?@lexicalExplicitTokenListMapMap LEXICAL_TOKEN_LIST_MAP,
     ?@stringset STRINGS_IN_EXPLICIT_RULES,
     ?[@abstractLexicalRuleAST] LEXICAL_RULE_LIST,
+    ?[@lexicalRoutineAST] LEXICAL_ROUTINE_LIST,
     ?@lexiqueAnalysisContext LEXIQUE_ANALYSIS_CONTEXT,
     ?[@templateDelimitor2AST] TEMPLATE_DELIMITOR_LIST,
     ?@string LEXIQUE_COMPONENT_NAME,
@@ -709,6 +714,7 @@ filewrapper @lexiqueGenerationTemplates : "+generation-templates/lexique_generat
     ?[@terminalAST] TERMINAL_LIST,
     ?@stringset STRINGS_IN_EXPLICIT_RULES,
     ?[@abstractLexicalRuleAST] LEXICAL_RULE_LIST,
+    ?[@lexicalRoutineAST] LEXICAL_ROUTINE_LIST,
     ?@lexiqueAnalysisContext LEXIQUE_ANALYSIS_CONTEXT,
     ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST,
     ?[@indexingAST] INDEXING_LIST,

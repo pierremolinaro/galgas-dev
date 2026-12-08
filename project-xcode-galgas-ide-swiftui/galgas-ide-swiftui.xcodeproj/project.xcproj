@@ -1217,7 +1217,6 @@
             { "path": "FocusedValues+extension.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "IdentifiableAttributedString.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "IndexingOperation.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
-            { "path": "lexical-functions.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "LexicalToken.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "Notification+names.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "ProjectCompiler.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },

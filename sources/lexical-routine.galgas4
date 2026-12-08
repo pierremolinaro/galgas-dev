@@ -23,8 +23,8 @@
 
 struct @lexicalRoutineAST {
 
-  private let @lstring mLexicalRoutineName
-  private let [@lexicalInstructionAST] mInstructionList
+  let @lstring mLexicalRoutineName
+  let [@lexicalInstructionAST] mInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -45,12 +45,11 @@ struct @lexicalRoutineAST {
   func generateSwiftCocoaCode (?let @string inScannerClassName,
                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
     result = ""
-    !?result.incIndentation (2)
+    !?result.incIndentation (4)
     for instruction in self.mInstructionList do
       result += instruction.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end
-    !?result.decIndentation (2)
-    result += "}else "
+    !?result.decIndentation (4)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -63,7 +62,6 @@ struct @lexicalRoutineAST {
       result += instr.generateLexicalInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end
     !?result.decIndentation (2)
-    result += "}else "
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

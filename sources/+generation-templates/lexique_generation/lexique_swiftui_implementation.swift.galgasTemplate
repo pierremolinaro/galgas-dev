@@ -348,7 +348,16 @@ end
       templateDelimiterIndex: self.mEndTemplateDelimiterIndex
     )
   }
+%for (routine) in LEXICAL_ROUTINE_LIST do
+%
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   ROUTINE %![routine.mLexicalRoutineName.string identifierRepresentation]%
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  func routine_%![routine.mLexicalRoutineName.string identifierRepresentation]% (_ scanningOk : inout Bool) {
+%![routine generateSwiftCocoaCode !LEXIQUE_CLASS_NAME !LEXIQUE_ANALYSIS_CONTEXT]%
+  }
+%end%
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }

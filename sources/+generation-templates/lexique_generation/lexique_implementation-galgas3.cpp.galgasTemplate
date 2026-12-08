@@ -266,6 +266,15 @@ bool Lexique_#(!LEXIQUE_IDENTIFIER)#::parseLexicalToken (void) {
 } */
 
 //--------------------------------------------------------------------------------------------------
+//   ROUTINES
+#(for routine in LEXICAL_ROUTINE_LIST do
+)#//--------------------------------------------------------------------------------------------------
+
+void Lexique_#(!LEXIQUE_IDENTIFIER)#::proc_#(!routine.mLexicalRoutineName.string.identifierRepresentation)# (cTokenFor_#(!LEXIQUE_IDENTIFIER)# & token) {
+#(!routine.generateLexicalRuleCode (LEXIQUE_IDENTIFIER, LEXIQUE_ANALYSIS_CONTEXT))#
+}
+#(end)#
+//--------------------------------------------------------------------------------------------------
 //                         E N T E R    T O K E N
 //--------------------------------------------------------------------------------------------------
 

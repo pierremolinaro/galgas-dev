@@ -6492,6 +6492,7 @@ class GGS_lexiqueGenerationTemplates final {
                                                              const class GGS__5B_templateDelimitor_32_AST_5D_ & inOperand3,
                                                              const class GGS__5B_indexingAST_5D_ & inOperand4,
                                                              const class GGS_stringset & inOperand5,
+                                                             const class GGS__5B_lexicalRoutineAST_5D_ & inOperand6,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
@@ -6503,10 +6504,11 @@ class GGS_lexiqueGenerationTemplates final {
                                                                                const class GGS_lexicalExplicitTokenListMapMap & inOperand5,
                                                                                const class GGS_stringset & inOperand6,
                                                                                const class GGS__5B_abstractLexicalRuleAST_5D_ & inOperand7,
-                                                                               const class GGS_lexiqueAnalysisContext & inOperand8,
-                                                                               const class GGS__5B_templateDelimitor_32_AST_5D_ & inOperand9,
-                                                                               const class GGS_string & inOperand10,
-                                                                               const class GGS__5B_templateReplacementAST_5D_ & inOperand11,
+                                                                               const class GGS__5B_lexicalRoutineAST_5D_ & inOperand8,
+                                                                               const class GGS_lexiqueAnalysisContext & inOperand9,
+                                                                               const class GGS__5B_templateDelimitor_32_AST_5D_ & inOperand10,
+                                                                               const class GGS_string & inOperand11,
+                                                                               const class GGS__5B_templateReplacementAST_5D_ & inOperand12,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
 
@@ -6517,11 +6519,12 @@ class GGS_lexiqueGenerationTemplates final {
                                                                             const class GGS__5B_terminalAST_5D_ & inOperand4,
                                                                             const class GGS_stringset & inOperand5,
                                                                             const class GGS__5B_abstractLexicalRuleAST_5D_ & inOperand6,
-                                                                            const class GGS_lexiqueAnalysisContext & inOperand7,
-                                                                            const class GGS__5B_templateReplacementAST_5D_ & inOperand8,
-                                                                            const class GGS__5B_indexingAST_5D_ & inOperand9,
-                                                                            const class GGS__5B_templateDelimitor_32_AST_5D_ & inOperand10,
-                                                                            const class GGS_u_33__32_ & inOperand11,
+                                                                            const class GGS__5B_lexicalRoutineAST_5D_ & inOperand7,
+                                                                            const class GGS_lexiqueAnalysisContext & inOperand8,
+                                                                            const class GGS__5B_templateReplacementAST_5D_ & inOperand9,
+                                                                            const class GGS__5B_indexingAST_5D_ & inOperand10,
+                                                                            const class GGS__5B_templateDelimitor_32_AST_5D_ & inOperand11,
+                                                                            const class GGS_u_33__32_ & inOperand12,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
@@ -6809,6 +6812,30 @@ class GGS_string callExtensionGetter_generateSwiftCocoaCode (const class cPtr_ab
                                                              const class GGS_lexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@lexicalRoutineAST generateLexicalRuleCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_generateLexicalRuleCode (const class GGS_lexicalRoutineAST & inObject,
+                                                          const class GGS_string & constinArgument0,
+                                                          const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@lexicalRoutineAST generateSwiftCocoaCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_generateSwiftCocoaCode (const class GGS_lexicalRoutineAST & inObject,
+                                                         const class GGS_string & constinArgument0,
+                                                         const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //

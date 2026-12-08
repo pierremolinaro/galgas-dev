@@ -59,6 +59,13 @@ class Lexique_#(!LEXIQUE_IDENTIFIER)# : public Lexique {
   end
 )#
 
+//--- Routines
+#(
+  for routine in LEXICAL_ROUTINE_LIST do
+    )#  protected: void proc_#(!routine.mLexicalRoutineName.string.identifierRepresentation)# (cTokenFor_#(!LEXIQUE_IDENTIFIER)# & token) ;\n#(
+  end
+)#
+
 //--- Assign from attribute
 #(
   for (lkey, mLexicalType) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalAttributeMap do

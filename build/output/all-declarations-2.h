@@ -96,6 +96,9 @@ class Lexique_projectComponentScanner : public Lexique {
   public: static int32_t search_into_galgasDelimitorsList (const String & inSearchedString) ;
 
 
+//--- Routines
+
+
 //--- Assign from attribute
   public: GGS_lbigint synthetizedAttribute_bigintValue (void) const ;
   public: GGS_lchar synthetizedAttribute_charValue (void) const ;

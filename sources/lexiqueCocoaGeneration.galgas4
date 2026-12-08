@@ -56,9 +56,8 @@ override func @lexicalCurrentCharacterInputArgumentAST.generateSwiftCocoaRoutine
 
 //--------------------------------------------------------------------------------------------------
 
-override func @lexicalFunctionInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
-  () -> @string {
-  result = "scanner_cocoa_function_" + self.mFunctionName + " ("
+override func @lexicalFunctionInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument () -> @string {
+  result = "self.function_" + self.mFunctionName + " ("
   for lexicalActualInputArgument in self.mFunctionActualArgumentList
   do result += lexicalActualInputArgument.generateSwiftCocoaRoutineOrFunctionArgument
   between result += ", "
