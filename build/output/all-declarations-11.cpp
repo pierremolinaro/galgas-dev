@@ -34821,6 +34821,13 @@ const char * gWrapperFileContent_153_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
+  "void Lexique::proc_setU32 (uint32_t & outValue,\n"
+  "                           const uint32_t inValue) {\n"
+  "  outValue = inValue ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
   "void Lexique::proc_enterCharacterIntoCharacter (utf32 & outCharacter,\n"
   "                                                const utf32 inCharacter) {\n"
   "  outCharacter = inCharacter ;\n"
@@ -35512,7 +35519,7 @@ const RegularFileWrapper gWrapperFile_153_libpmFileWrapper (
   "Lexique.cpp",
   "cpp",
   true, // Text file
- 67987, // Text length
+ 68216, // Text length
   gWrapperFileContent_153_libpmFileWrapper
 ) ;
 
@@ -35927,6 +35934,9 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "\n"
   "  protected: void proc_resetString (String & ioString) ;\n"
   "\n"
+  "  protected: void proc_setU32 (uint32_t & outValue,\n"
+  "                               const uint32_t inValue) ;\n"
+  "\n"
   "  protected: void proc_enterDecimalDigitIntoBigInt (const utf32 inCharacter,\n"
   "                                                    class BigSigned & ioBigInt,\n"
   "                                                    const char * inCharacterIsNotDecimalDigitError) ;\n"
@@ -35966,7 +35976,7 @@ const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
   "Lexique.h",
   "h",
   true, // Text file
- 22592, // Text length
+ 22702, // Text length
   gWrapperFileContent_119_libpmFileWrapper
 ) ;
 
@@ -193474,6 +193484,14 @@ const char * gWrapperFileContent_66_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
+  "  final func routine_setU32 (_ ioScanningOk : inout Bool,\n"
+  "                             _ outValue : inout UInt32,\n"
+  "                             _ inValue : UInt32) {\n"
+  "    outValue = inValue\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
   "  final func routine_enterDigitIntoU32 (_ ioScanningOk : inout Bool,\n"
   "                                        _ inUnicodeCharacter : UInt32,\n"
   "                                        _ ioValue : inout UInt32) {\n"
@@ -193519,7 +193537,7 @@ const char * gWrapperFileContent_66_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  final func routine_convertU32ToUnicodeChar (_ ioScanningOk : inout Bool,\n"
-  "                                              _ inValue : inout UInt32,\n"
+  "                                              _ inValue : UInt32,\n"
   "                                              _ outUnicodeCharacter : inout UInt32) {\n"
   "    outUnicodeCharacter = inValue\n"
   "  }\n"
@@ -193921,7 +193939,7 @@ const RegularFileWrapper gWrapperFile_66_libpmFileWrapper (
   "AbstractScanner.swift",
   "swift",
   true, // Text file
- 33195, // Text length
+ 33484, // Text length
   gWrapperFileContent_66_libpmFileWrapper
 ) ;
 

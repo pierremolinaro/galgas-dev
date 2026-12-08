@@ -185,10 +185,11 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
 
   override proc checkLexicalInstruction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext,
                                          ?!@lexicalTagMap _ioTagMap) {
-    ioLexiqueAnalysisContext.mLexicalRoutineMap.searchKey
-      (self.mRoutineName,
+    ioLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
+      self.mRoutineName,
       ?let lexicalRoutineFormalArgumentList,
-      ?let routineErrorMessageList
+      ?let routineErrorMessageList,
+      ?tokenArgument: *
     )
   //--- Check actual argument count
     if lexicalRoutineFormalArgumentList.count != self.mActualArgumentList.count then
@@ -199,8 +200,8 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
     end
   //--- Check actual argument against formal parameters
     for formal in lexicalRoutineFormalArgumentList, actual in self.mActualArgumentList do
-      actual.checkLexicalRoutineCallArgument
-        (!?ioLexiqueAnalysisContext,
+      actual.checkLexicalRoutineCallArgument (
+        !?ioLexiqueAnalysisContext,
         formal.mLexicalFormalArgumentMode,
         formal.mLexicalFormalArgumentType
       )
@@ -241,9 +242,19 @@ final class @lexicalRoutineCallInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateLexicalInstructionCode (?let @string inScannerClassName,
-                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+                                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+    inLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
+      self.mRoutineName,
+      ?*,
+      ?*,
+      ?tokenArgument: let hasTokenArgument
+    )
     result = "proc_" + self.mRoutineName + " ("
     var first = true
+    if hasTokenArgument then
+      result += "token"
+      first = false
+    end
     for lexicalRoutineActualArgument in self.mActualArgumentList do
       if first then
         first = false

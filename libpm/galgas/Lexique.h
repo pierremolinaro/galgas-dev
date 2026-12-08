@@ -406,6 +406,9 @@ class Lexique : public Compiler {
 
   protected: void proc_resetString (String & ioString) ;
 
+  protected: void proc_setU32 (uint32_t & outValue,
+                               const uint32_t inValue) ;
+
   protected: void proc_enterDecimalDigitIntoBigInt (const utf32 inCharacter,
                                                     class BigSigned & ioBigInt,
                                                     const char * inCharacterIsNotDecimalDigitError) ;

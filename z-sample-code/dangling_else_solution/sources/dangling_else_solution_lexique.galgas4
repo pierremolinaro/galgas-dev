@@ -23,7 +23,7 @@ list delimitorsList #errorMessage "the '%K' delimitor"{
 rule list delimitorsList
 
 // -------------------- separators -----------------------------------------
-rule '\u0001' -> ' ' {
+rule '\u{1}' -> ' ' {
 }
 
 }

@@ -414,89 +414,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       }
     }else if scanningOk && (self.testForInputChar (39)) {
       if scanningOk && (self.testForInputChar (92)) {
-        if scanningOk && (self.testForInputChar (102)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 12)
-        }else if scanningOk && (self.testForInputChar (110)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 10)
-        }else if scanningOk && (self.testForInputChar (114)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 13)
-        }else if scanningOk && (self.testForInputChar (116)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 9)
-        }else if scanningOk && (self.testForInputChar (118)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 11)
-        }else if scanningOk && (self.testForInputChar (92)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 92)
-        }else if scanningOk && (self.testForInputChar (48)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 0)
-        }else if scanningOk && (self.testForInputChar (39)) {
-          self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 39)
-        }else if scanningOk && (self.testForInputChar (117)) {
-          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-            self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-              self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                  self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  self.routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
-                }else{
-                  scanningOk = false
-                }
-              }else{
-                scanningOk = false
-              }
-            }else{
-              scanningOk = false
-            }
-          }else{
-            scanningOk = false
-          }
-        }else if scanningOk && (self.testForInputChar (85)) {
-          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-            self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-              self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                  self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                    self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                    if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                      self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                      if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                        self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                        if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                          self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                          self.routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
-                        }else{
-                          scanningOk = false
-                        }
-                      }else{
-                        scanningOk = false
-                      }
-                    }else{
-                      scanningOk = false
-                    }
-                  }else{
-                    scanningOk = false
-                  }
-                }else{
-                  scanningOk = false
-                }
-              }else{
-                scanningOk = false
-              }
-            }else{
-              scanningOk = false
-            }
-          }else{
-            scanningOk = false
-          }
-        }else{
-          scanningOk = false
-        }
+        self.routine_backSlashEscape (&scanningOk)
       }else if scanningOk && (self.testForInput (fromChar: 32, toChar:65533)) {
         self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, self.previousChar)
       }else{
@@ -510,7 +428,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     }else if scanningOk && (self.testForInputString ("//", advance: true)) {
       if scanningOk && (self.testForInputChar (33)) {
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:65533)) {
+          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:13)) {
           }else{
             loop = false
           }
@@ -536,93 +454,8 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     }else if scanningOk && (self.testForInputChar (34)) {
       while (loop && scanningOk) {
         if scanningOk && (self.testForInputChar (92)) {
-          if scanningOk && (self.testForInputChar (102)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 12)
-          }else if scanningOk && (self.testForInputChar (110)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 10)
-          }else if scanningOk && (self.testForInputChar (114)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 13)
-          }else if scanningOk && (self.testForInputChar (116)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 9)
-          }else if scanningOk && (self.testForInputChar (118)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 11)
-          }else if scanningOk && (self.testForInputChar (92)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 92)
-          }else if scanningOk && (self.testForInputChar (34)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 34)
-          }else if scanningOk && (self.testForInputChar (39)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 39)
-          }else if scanningOk && (self.testForInputChar (63)) {
-            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 63)
-          }else if scanningOk && (self.testForInputChar (117)) {
-            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-              self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                  self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                    self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                    self.routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
-                    self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
-                  }else{
-                    scanningOk = false
-                  }
-                }else{
-                  scanningOk = false
-                }
-              }else{
-                scanningOk = false
-              }
-            }else{
-              scanningOk = false
-            }
-          }else if scanningOk && (self.testForInputChar (85)) {
-            if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-              self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-              if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                  self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                  if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                    self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                    if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                      self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                      if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                        self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                        if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                          self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
-                            self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-                            self.routine_convertU32ToUnicodeChar (&scanningOk, &self.mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
-                            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
-                          }else{
-                            scanningOk = false
-                          }
-                        }else{
-                          scanningOk = false
-                        }
-                      }else{
-                        scanningOk = false
-                      }
-                    }else{
-                      scanningOk = false
-                    }
-                  }else{
-                    scanningOk = false
-                  }
-                }else{
-                  scanningOk = false
-                }
-              }else{
-                scanningOk = false
-              }
-            }else{
-              scanningOk = false
-            }
-          }else{
-            scanningOk = false
-          }
+          self.routine_backSlashEscape (&scanningOk)
+          self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
         }else if scanningOk && (self.testForInputChar (32) || self.testForInputChar (33) || self.testForInput (fromChar: 35, toChar:65533)) {
           self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         }else{
@@ -647,6 +480,57 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       tokenCode: tokenCode,
       templateDelimiterIndex: self.mEndTemplateDelimiterIndex
     )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   ROUTINE backSlashEscape
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func routine_backSlashEscape (_ scanningOk : inout Bool) {
+    var loop = true
+    if scanningOk && (self.testForInputChar (102)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 12)
+    }else if scanningOk && (self.testForInputChar (110)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 10)
+    }else if scanningOk && (self.testForInputChar (114)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 13)
+    }else if scanningOk && (self.testForInputChar (116)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 9)
+    }else if scanningOk && (self.testForInputChar (118)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 11)
+    }else if scanningOk && (self.testForInputChar (34)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 34)
+    }else if scanningOk && (self.testForInputChar (92)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 92)
+    }else if scanningOk && (self.testForInputChar (48)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 0)
+    }else if scanningOk && (self.testForInputChar (39)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 39)
+    }else if scanningOk && (self.testForInputChar (63)) {
+      self.routine_enterCharacterIntoCharacter (&scanningOk, &self.mLexicalAttribute_charValue, 63)
+    }else if scanningOk && (self.testForInputString ("u{", advance: true)) {
+      self.routine_setU32 (&scanningOk, &self.mLexicalAttribute_uint32value, 0)
+      if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
+        while (loop && scanningOk) {
+          self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+          if scanningOk && (self.testForInput (fromChar: 48, toChar:57) || self.testForInput (fromChar: 97, toChar:102) || self.testForInput (fromChar: 65, toChar:70)) {
+          }else{
+            loop = false
+          }
+        }
+        loop = true
+        if scanningOk && (self.testForInputChar (125)) {
+          self.routine_convertU32ToUnicodeChar (&scanningOk, mLexicalAttribute_uint32value, &self.mLexicalAttribute_charValue)
+        }else{
+          scanningOk = false
+        }
+      }else{
+        scanningOk = false
+      }
+    }else{
+      scanningOk = false
+    }
+
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

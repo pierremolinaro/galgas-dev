@@ -245,7 +245,6 @@ lexique galgasScanner4 {
   //   ATTRIBUTE
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-
   #errorMessage attributeError : "in an attribute name, a letter or a digit should follow the '#' character"
   
   #errorMessage undefinedAttribute : "undefined attribute"
@@ -298,7 +297,9 @@ lexique galgasScanner4 {
   //   BACK SLASH ESCAPE ROUTINE
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-   proc baskSlashEscape {
+  #errorMessage invalideUnicodeDefinition : "\\u{...} should contain hexadecimal digits"
+
+   proc backSlashEscape {
     select
     case 'f' :
       enterCharacterIntoCharacter (!?charValue !'\f')
@@ -310,87 +311,32 @@ lexique galgasScanner4 {
       enterCharacterIntoCharacter (!?charValue !'\t')
     case 'v' :
       enterCharacterIntoCharacter (!?charValue !'\v')
+    case '"' :
+      enterCharacterIntoCharacter (!?charValue !'"')
     case '\\' :
       enterCharacterIntoCharacter (!?charValue !'\\')
     case '0' :
       enterCharacterIntoCharacter (!?charValue !'\0')
-    case '\'' :
-      enterCharacterIntoCharacter (!?charValue !'\'')
-    case 'u' :
+    case ''' :
+      enterCharacterIntoCharacter (!?charValue !''')
+    case '?' :
+      enterCharacterIntoCharacter (!?charValue !'?')
+    case "u{" :
+      setU32 (!?uint32value !0)
       select
       case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-           enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-              convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-            default
-              error invalideUnicodeDefinition4
-            end
-          default
-            error invalideUnicodeDefinition4
-          end
-        default
-          error invalideUnicodeDefinition4
+        repeat
+          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError)
+        while '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
         end
-      default
-        error invalideUnicodeDefinition4
-      end
-    case 'U' :
-      select
-      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
         select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-              select
-              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                select
-                case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                  enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                  select
-                  case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                   enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                    select
-                    case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                      enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                      convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-                    default
-                      error invalideUnicodeDefinition8
-                    end
-                  default
-                    error invalideUnicodeDefinition8
-                  end
-                default
-                  error invalideUnicodeDefinition8
-                end
-              default
-                error invalideUnicodeDefinition8
-              end
-            default
-              error invalideUnicodeDefinition8
-            end
-          default
-            error invalideUnicodeDefinition8
-          end
+        case '}' :
+          convertU32ToUnicodeChar (!uint32value !?charValue error unassignedUnicodeValue)
         default
-          error invalideUnicodeDefinition8
+          error invalideUnicodeDefinition
         end
-      default
-        error invalideUnicodeDefinition8
+     default
+        error invalideUnicodeDefinition
       end
     default
       error incorrectCharConstant
@@ -404,114 +350,15 @@ lexique galgasScanner4 {
   case $'char'$ ! charValue style characterStyle #errorMessage "a character constant"
   
   #errorMessage incorrectCharConstant : "incorrect literal character"
-  
-  #errorMessage invalideUnicodeDefinition4 : "\\u should be followed by exactly four hexadecimal digits"
-  
-  #errorMessage invalideUnicodeDefinition8 : "\\U should be followed by exactly eight hexadecimal digits"
-  
+      
   #errorMessage unassignedUnicodeValue : "this value does not correspond to an assigned Unicode point"
   
   rule '\'' {
     select
     case '\\' :
-      select
-      case 'f' :
-        enterCharacterIntoCharacter (!?charValue !'\f')
-      case 'n' :
-        enterCharacterIntoCharacter (!?charValue !'\n')
-      case 'r' :
-        enterCharacterIntoCharacter (!?charValue !'\r')
-      case 't' :
-        enterCharacterIntoCharacter (!?charValue !'\t')
-      case 'v' :
-        enterCharacterIntoCharacter (!?charValue !'\v')
-      case '\\' :
-        enterCharacterIntoCharacter (!?charValue !'\\')
-      case '0' :
-        enterCharacterIntoCharacter (!?charValue !'\0')
-      case '\'' :
-        enterCharacterIntoCharacter (!?charValue !'\'')
-      case 'u' :
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-             enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-              select
-              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-              default
-                error invalideUnicodeDefinition4
-              end
-            default
-              error invalideUnicodeDefinition4
-            end
-          default
-            error invalideUnicodeDefinition4
-          end
-        default
-          error invalideUnicodeDefinition4
-        end
-      case 'U' :
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-              select
-              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                select
-                case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                  enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                  select
-                  case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                    enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                    select
-                    case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                     enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                      select
-                      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                        convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-                      default
-                        error invalideUnicodeDefinition8
-                      end
-                    default
-                      error invalideUnicodeDefinition8
-                    end
-                  default
-                    error invalideUnicodeDefinition8
-                  end
-                default
-                  error invalideUnicodeDefinition8
-                end
-              default
-                error invalideUnicodeDefinition8
-              end
-            default
-              error invalideUnicodeDefinition8
-            end
-          default
-            error invalideUnicodeDefinition8
-          end
-        default
-          error invalideUnicodeDefinition8
-        end
-      default
-        error incorrectCharConstant
-      end
-    case ' ' -> '\uFFFD' :
-       enterCharacterIntoCharacter (!?charValue !* )
+      backSlashEscape ()
+    case ' ' -> '\u{FFFD}' :
+      enterCharacterIntoCharacter (!?charValue !* )
     default
       error incorrectCharConstant
     end
@@ -542,7 +389,7 @@ lexique galgasScanner4 {
         enterCharacterIntoString (!?tokenString !'\\')
       while "\\$" :
         enterCharacterIntoString (!?tokenString !'$')
-      while '!' -> '#' | '%' -> '\uFFFD' :
+      while '!' -> '#' | '%' -> '\u{FFFD}' :
         enterCharacterIntoString (!?tokenString !* )
       end
     case "\\$" :
@@ -552,17 +399,17 @@ lexique galgasScanner4 {
         enterCharacterIntoString (!?tokenString !'\\')
       while "\\$" :
         enterCharacterIntoString (!?tokenString !'$')
-      while '!' -> '#' | '%' -> '\uFFFD' :
+      while '!' -> '#' | '%' -> '\u{FFFD}' :
         enterCharacterIntoString (!?tokenString !* )
       end
-    case '!' -> '#' | '%' -> '\uFFFD'  : // All printable characters, but '$'
+    case '!' -> '#' | '%' -> '\u{FFFD}'  : // All printable characters, but '$'
       enterCharacterIntoString (!?tokenString !* )
       repeat
       while "\\\\" :
         enterCharacterIntoString (!?tokenString !'\\')
       while "\\$" :
         enterCharacterIntoString (!?tokenString !'$')
-      while '!' -> '#' | '%' -> '\uFFFD' :
+      while '!' -> '#' | '%' -> '\u{FFFD}' :
         enterCharacterIntoString (!?tokenString !* )
       end
     default
@@ -587,12 +434,12 @@ lexique galgasScanner4 {
     select
     case '!' :
       repeat
-      while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :
+      while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{FFFD}' :
       end
       drop $commentMark$
     default
       repeat
-      while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\U0010FFFF' :
+      while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{10FFFF}' :
       end
       drop $comment$
     end
@@ -788,107 +635,9 @@ lexique galgasScanner4 {
   rule '"' {
     repeat
     while '\\' :
-      select
-      case 'f' :
-        enterCharacterIntoString (!?tokenString !'\f')
-      case 'n' :
-        enterCharacterIntoString (!?tokenString !'\n')
-      case 'r' :
-        enterCharacterIntoString (!?tokenString !'\r')
-      case 't' :
-        enterCharacterIntoString (!?tokenString !'\t')
-      case 'v' :
-        enterCharacterIntoString (!?tokenString !'\v')
-      case '\\' :
-        enterCharacterIntoString (!?tokenString !'\\')
-      case '"' :
-        enterCharacterIntoString (!?tokenString !'"')
-      case '\'' :
-        enterCharacterIntoString (!?tokenString !'\'')
-      case '?' :
-        enterCharacterIntoString (!?tokenString !'?')
-      case 'u' :
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-             enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-              select
-              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-                enterCharacterIntoString (!?tokenString !charValue )
-              default
-                error invalideUnicodeDefinition4
-              end
-            default
-              error invalideUnicodeDefinition4
-            end
-          default
-            error invalideUnicodeDefinition4
-          end
-        default
-          error invalideUnicodeDefinition4
-        end
-      case 'U' :
-        select
-        case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-          enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-          select
-          case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-            enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-            select
-            case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-              enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-              select
-              case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                select
-                case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                  enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                  select
-                  case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                    enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                    select
-                    case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                     enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                      select
-                      case '0' -> '9' | 'a' -> 'f' | 'A' -> 'F' :
-                        enterHexDigitIntoU32 (!* !?uint32value error internalError, internalError )
-                        convertU32ToUnicodeChar (!?uint32value !?charValue error unassignedUnicodeValue )
-                        enterCharacterIntoString (!?tokenString !charValue )
-                      default
-                        error invalideUnicodeDefinition8
-                      end
-                    default
-                      error invalideUnicodeDefinition8
-                    end
-                  default
-                    error invalideUnicodeDefinition8
-                  end
-                default
-                  error invalideUnicodeDefinition8
-                end
-              default
-                error invalideUnicodeDefinition8
-              end
-            default
-              error invalideUnicodeDefinition8
-            end
-          default
-            error invalideUnicodeDefinition8
-          end
-        default
-          error invalideUnicodeDefinition8
-        end
-      default
-        error incorrectCharConstant
-      end
-    while ' ' | '!' | '#'-> '\uFFFD' :
+      backSlashEscape ()
+      enterCharacterIntoString (!?tokenString !charValue)
+    while ' ' | '!' | '#'-> '\u{FFFD}' :
       enterCharacterIntoString (!?tokenString !* )
     end
     select
@@ -903,7 +652,7 @@ lexique galgasScanner4 {
   //   SEPARATORS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  rule '\u0001' -> ' ' {
+  rule '\u{1}' -> ' ' {
   }
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -1672,6 +1672,8 @@ class GGS_char final : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
+  public: static class GGS_char class_func_nul (LOCATION_ARGS) ;
+
   public: static class GGS_char class_func_replacementCharacter (LOCATION_ARGS) ;
 
   public: static class GGS_char class_func_unicodeCharacterFromRawKeyboard (Compiler * inCompiler

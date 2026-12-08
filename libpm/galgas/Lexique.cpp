@@ -977,6 +977,13 @@ void Lexique::proc_convertStringToF64 (const String & inString,
 
 //--------------------------------------------------------------------------------------------------
 
+void Lexique::proc_setU32 (uint32_t & outValue,
+                           const uint32_t inValue) {
+  outValue = inValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void Lexique::proc_enterCharacterIntoCharacter (utf32 & outCharacter,
                                                 const utf32 inCharacter) {
   outCharacter = inCharacter ;

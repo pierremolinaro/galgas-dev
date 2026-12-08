@@ -7968,6 +7968,8 @@ class DownEnumerator_lexicalRoutineMap final {
 
   public: class GGS__5B_string_5D_ current_mErrorMessageList (LOCATION_ARGS) const ;
 
+  public: class GGS_bool current_tokenArgument (LOCATION_ARGS) const ;
+
   public: class GGS_lexicalRoutineMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2E_element>> mInfoArray ;
@@ -7993,6 +7995,7 @@ class UpEnumerator_lexicalRoutineMap final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ current_mLexicalRoutineFormalArgumentList (LOCATION_ARGS) const ;
   public: class GGS__5B_string_5D_ current_mErrorMessageList (LOCATION_ARGS) const ;
+  public: class GGS_bool current_tokenArgument (LOCATION_ARGS) const ;
   public: class GGS_lexicalRoutineMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalRoutineMap_2E_element>> mInfoArray ;
@@ -8068,6 +8071,7 @@ class GGS_lexicalRoutineMap final : public AC_GALGAS_root {
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ constinArgument1,
                                  class GGS__5B_string_5D_ constinArgument2,
+                                 class GGS_bool constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -8081,11 +8085,17 @@ class GGS_lexicalRoutineMap final : public AC_GALGAS_root {
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
+  public: void setter_setTokenArgumentForKey (class GGS_bool constinArgument0,
+                                              class GGS_string constinArgument1,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & outArgument1,
                                  class GGS__5B_string_5D_ & outArgument2,
+                                 class GGS_bool & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -8123,6 +8133,10 @@ class GGS_lexicalRoutineMap final : public AC_GALGAS_root {
 
   public: class GGS_lexicalRoutineMap getter_overriddenMap (Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_tokenArgumentForKey (const class GGS_string & constinOperand0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts

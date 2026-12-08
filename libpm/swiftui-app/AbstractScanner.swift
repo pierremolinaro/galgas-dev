@@ -500,6 +500,14 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  final func routine_setU32 (_ ioScanningOk : inout Bool,
+                             _ outValue : inout UInt32,
+                             _ inValue : UInt32) {
+    outValue = inValue
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   final func routine_enterDigitIntoU32 (_ ioScanningOk : inout Bool,
                                         _ inUnicodeCharacter : UInt32,
                                         _ ioValue : inout UInt32) {
@@ -545,7 +553,7 @@ class AbstractScanner {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   final func routine_convertU32ToUnicodeChar (_ ioScanningOk : inout Bool,
-                                              _ inValue : inout UInt32,
+                                              _ inValue : UInt32,
                                               _ outUnicodeCharacter : inout UInt32) {
     outUnicodeCharacter = inValue
   }

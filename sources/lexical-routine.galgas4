@@ -32,7 +32,8 @@ struct @lexicalRoutineAST {
     !?ioLexiqueAnalysisContext.mLexicalRoutineMap.insertKey (
       self.mLexicalRoutineName,
       [],
-      []
+      [],
+      !tokenArgument: true
     )
     var @lexicalTagMap tagMap = @()
     for entry in self.mInstructionList do
@@ -46,6 +47,9 @@ struct @lexicalRoutineAST {
                                ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
     result = ""
     !?result.incIndentation (4)
+    if self.lexicalRuleUsesLoopLocalVar then
+      result += "var loop = true\n"
+    end
     for instruction in self.mInstructionList do
       result += instruction.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end
@@ -58,6 +62,9 @@ struct @lexicalRoutineAST {
                                 ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
     result = ""
     !?result.incIndentation (2)
+    if self.lexicalRuleUsesLoopLocalVar then
+      result += "bool loop = true ;\n"
+    end
     for instr in self.mInstructionList do
       result += instr.generateLexicalInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end

@@ -1937,14 +1937,14 @@ void extensionMethod_checkLexicalRule (const GGS_lexicalRoutineAST inObject,
   const GGS_lexicalRoutineAST temp_0 = inObject ;
   GGS__5B_lexicalRoutineFormalArgumentAST_5D_ temp_1 = GGS__5B_lexicalRoutineFormalArgumentAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 34)) ;
   GGS__5B_string_5D_ temp_2 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 35)) ;
-  ioArgument_ioLexiqueAnalysisContext.mProperty_mLexicalRoutineMap.setter_insertKey (temp_0.readProperty_mLexicalRoutineName (), temp_1, temp_2, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 32)) ;
+  ioArgument_ioLexiqueAnalysisContext.mProperty_mLexicalRoutineMap.setter_insertKey (temp_0.readProperty_mLexicalRoutineName (), temp_1, temp_2, GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 32)) ;
   }
-  GGS_lexicalTagMap var_tagMap_1781 = GGS_lexicalTagMap::init (inCompiler COMMA_HERE) ;
+  GGS_lexicalTagMap var_tagMap_1809 = GGS_lexicalTagMap::init (inCompiler COMMA_HERE) ;
   const GGS_lexicalRoutineAST temp_3 = inObject ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_1816 (temp_3.readProperty_mInstructionList ()) ;
-  while (enumerator_1816.hasCurrentObject ()) {
-    callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_1816.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_1781, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 39)) ;
-    enumerator_1816.gotoNextObject () ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_1844 (temp_3.readProperty_mInstructionList ()) ;
+  while (enumerator_1844.hasCurrentObject ()) {
+    callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_1844.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_1809, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 40)) ;
+    enumerator_1844.gotoNextObject () ;
   }
 }
 
@@ -1961,16 +1961,24 @@ GGS_string extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST &
   GGS_string result ; // Returned variable
   result = GGS_string::makeEmptyString () ;
   {
-  result.setter_incIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 48)) ;
+  result.setter_incIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 49)) ;
   }
-  const GGS_lexicalRoutineAST temp_0 = inObject ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_2265 (temp_0.readProperty_mInstructionList ()) ;
-  while (enumerator_2265.hasCurrentObject ()) {
-    result.plusAssignOperation(callExtensionGetter_generateSwiftCocoaInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_2265.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 50)), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 50)) ;
-    enumerator_2265.gotoNextObject () ;
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_lexicalRoutineAST temp_1 = inObject ;
+    test_0 = extensionGetter_lexicalRuleUsesLoopLocalVar (temp_1, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 50)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      result.plusAssignOperation(GGS_string ("var loop = true\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 51)) ;
+    }
+  }
+  const GGS_lexicalRoutineAST temp_2 = inObject ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_2382 (temp_2.readProperty_mInstructionList ()) ;
+  while (enumerator_2382.hasCurrentObject ()) {
+    result.plusAssignOperation(callExtensionGetter_generateSwiftCocoaInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_2382.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 54)), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 54)) ;
+    enumerator_2382.gotoNextObject () ;
   }
   {
-  result.setter_decIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 52)) ;
+  result.setter_decIndentation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 56)) ;
   }
 //---
   return result ;
@@ -1991,16 +1999,24 @@ GGS_string extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST 
   GGS_string result ; // Returned variable
   result = GGS_string::makeEmptyString () ;
   {
-  result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 60)) ;
+  result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 64)) ;
   }
-  const GGS_lexicalRoutineAST temp_0 = inObject ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_2776 (temp_0.readProperty_mInstructionList ()) ;
-  while (enumerator_2776.hasCurrentObject ()) {
-    result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_2776.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 62)), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 62)) ;
-    enumerator_2776.gotoNextObject () ;
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_lexicalRoutineAST temp_1 = inObject ;
+    test_0 = extensionGetter_lexicalRuleUsesLoopLocalVar (temp_1, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 65)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      result.plusAssignOperation(GGS_string ("bool loop = true ;\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 66)) ;
+    }
+  }
+  const GGS_lexicalRoutineAST temp_2 = inObject ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_2985 (temp_2.readProperty_mInstructionList ()) ;
+  while (enumerator_2985.hasCurrentObject ()) {
+    result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_2985.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 69)), inCompiler  COMMA_SOURCE_FILE ("lexical-routine.galgas4", 69)) ;
+    enumerator_2985.gotoNextObject () ;
   }
   {
-  result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 64)) ;
+  result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 71)) ;
   }
 //---
   return result ;
@@ -2019,14 +2035,14 @@ GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const GGS_lexicalRoutineAS
   GGS_bool result ; // Returned variable
   result = GGS_bool (false) ;
   const GGS_lexicalRoutineAST temp_0 = inObject ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3141 (temp_0.readProperty_mInstructionList ()) ;
-  bool bool_1 = result.operator_not (SOURCE_FILE ("lexical-routine.galgas4", 71)).isValidAndTrue () ;
-  if (enumerator_3141.hasCurrentObject () && bool_1) {
-    while (enumerator_3141.hasCurrentObject () && bool_1) {
-      result = callExtensionGetter_lexicalInstructionUsesLoopLocalVariable ((const cPtr_lexicalInstructionAST *) enumerator_3141.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 72)) ;
-      enumerator_3141.gotoNextObject () ;
-      if (enumerator_3141.hasCurrentObject ()) {
-        bool_1 = result.operator_not (SOURCE_FILE ("lexical-routine.galgas4", 71)).isValidAndTrue () ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3350 (temp_0.readProperty_mInstructionList ()) ;
+  bool bool_1 = result.operator_not (SOURCE_FILE ("lexical-routine.galgas4", 78)).isValidAndTrue () ;
+  if (enumerator_3350.hasCurrentObject () && bool_1) {
+    while (enumerator_3350.hasCurrentObject () && bool_1) {
+      result = callExtensionGetter_lexicalInstructionUsesLoopLocalVariable ((const cPtr_lexicalInstructionAST *) enumerator_3350.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-routine.galgas4", 79)) ;
+      enumerator_3350.gotoNextObject () ;
+      if (enumerator_3350.hasCurrentObject ()) {
+        bool_1 = result.operator_not (SOURCE_FILE ("lexical-routine.galgas4", 78)).isValidAndTrue () ;
       }
     }
   }

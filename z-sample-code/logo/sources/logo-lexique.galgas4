@@ -57,7 +57,7 @@ rule '0'->'9' {
 
 rule '"' {
   repeat
-   while ' ' | '!' | '#'-> '\uFFFD' :
+   while ' ' | '!' | '#'-> '\u{FFFD}' :
     enterCharacterIntoString (!?tokenString !*)
   end
   select
@@ -85,7 +85,7 @@ rule list delimitorsList
   case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
 rule '#' {
   repeat
-  while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :
+  while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{FFFD}' :
   end
   drop $comment$
 }
@@ -94,7 +94,7 @@ rule '#' {
 //   Separators
 //--------------------------------------------------------------------------------------------------
 
-rule '\u0001' -> ' ' {
+rule '\u{1}' -> ' ' {
 }
 
 //--------------------------------------------------------------------------------------------------

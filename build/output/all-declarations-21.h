@@ -30,6 +30,15 @@ void routine_projectCreation_3F_ (const class GGS_string constinArgument0,
 
 //--------------------------------------------------------------------------------------------------
 //
+//Routine 'printPredefinedLexicalActions'
+//
+//--------------------------------------------------------------------------------------------------
+
+void routine_printPredefinedLexicalActions (Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!'
 //
 //--------------------------------------------------------------------------------------------------

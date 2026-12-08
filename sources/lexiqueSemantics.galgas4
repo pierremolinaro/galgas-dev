@@ -80,16 +80,6 @@ struct @lexicalRoutineFormalArgumentAST {
 
 //--------------------------------------------------------------------------------------------------
 
-map @lexicalRoutineMap {
-  public let [@lexicalRoutineFormalArgumentAST] mLexicalRoutineFormalArgumentList
-  public let [@string] mErrorMessageList
-
-  #insertSetter insertKey #errorMessage "the '%K' lexical routine has been already declared"
-  #searchMethod searchKey #errorMessage "the '%K' lexical routine is not declared"
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @lexicalFunctionFormalArgumentAST {
   public let @lexicalTypeEnum mLexicalType
   public let @string mArgumentNameForComment

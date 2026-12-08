@@ -36,7 +36,7 @@ rule "<!--" {
     enterCharacterIntoString (!?tokenString !'"' )
   while "&apos;" :
     enterCharacterIntoString (!?tokenString !''' )
-  while '\u0001' -> ',' | '.' -> '\U0010FFFF' :
+  while '\u{1}' -> ',' | '.' -> '\u{10FFFF}' :
     enterCharacterIntoString (!?tokenString !* )
   while ~ "-->" error incorrectCommentError :
     enterCharacterIntoString (!?tokenString !'-' )
@@ -111,7 +111,7 @@ rule ''' {
 }
 
 // -------------------- separators -----------------------------------------
-rule '\u0001' -> ' ' {
+rule '\u{1}' -> ' ' {
 }
 
 //---------------------------------------------------------------------------*
