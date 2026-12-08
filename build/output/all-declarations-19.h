@@ -687,21 +687,23 @@ void routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (class GGS_sett
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'enterClassFunctionWith2Arguments&&?name?argTypeName1?argName1?argTypeName2?argName2?resultTypeName?hasLexiqueArg'
+//Routine 'enterClassFunctionWith2Arguments&&?name?argLabel1?argTypeName1?argName1?argLabel2?argTypeName2?argName2?resultTypeName?hasLexiqueArg'
 //
 //--------------------------------------------------------------------------------------------------
 
-void routine_enterClassFunctionWith_32_Arguments_26__26__3F_name_3F_argTypeName_31__3F_argName_31__3F_argTypeName_32__3F_argName_32__3F_resultTypeName_3F_hasLexiqueArg (class GGS_classFunctionMap & ioArgument0,
-                                                                                                                                                                         class GGS_unifiedTypeMap & ioArgument1,
-                                                                                                                                                                         const class GGS_string constinArgument2,
-                                                                                                                                                                         const class GGS_string constinArgument3,
-                                                                                                                                                                         const class GGS_string constinArgument4,
-                                                                                                                                                                         const class GGS_string constinArgument5,
-                                                                                                                                                                         const class GGS_string constinArgument6,
-                                                                                                                                                                         const class GGS_string constinArgument7,
-                                                                                                                                                                         const class GGS_bool constinArgument8,
-                                                                                                                                                                         Compiler * inCompiler
-                                                                                                                                                                         COMMA_LOCATION_ARGS) ;
+void routine_enterClassFunctionWith_32_Arguments_26__26__3F_name_3F_argLabel_31__3F_argTypeName_31__3F_argName_31__3F_argLabel_32__3F_argTypeName_32__3F_argName_32__3F_resultTypeName_3F_hasLexiqueArg (class GGS_classFunctionMap & ioArgument0,
+                                                                                                                                                                                                         class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                                                                         const class GGS_string constinArgument2,
+                                                                                                                                                                                                         const class GGS_string constinArgument3,
+                                                                                                                                                                                                         const class GGS_string constinArgument4,
+                                                                                                                                                                                                         const class GGS_string constinArgument5,
+                                                                                                                                                                                                         const class GGS_string constinArgument6,
+                                                                                                                                                                                                         const class GGS_string constinArgument7,
+                                                                                                                                                                                                         const class GGS_string constinArgument8,
+                                                                                                                                                                                                         const class GGS_string constinArgument9,
+                                                                                                                                                                                                         const class GGS_bool constinArgument10,
+                                                                                                                                                                                                         Compiler * inCompiler
+                                                                                                                                                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //

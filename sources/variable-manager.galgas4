@@ -981,21 +981,3 @@ mutating proc @currentVarManager.combineManagerWith (?otherManager: let @current
 }
 
 //--------------------------------------------------------------------------------------------------
-// EXAMPLES
-//--------------------------------------------------------------------------------------------------
-
-//proc azerty1 ?let @bool unused ssss { message [ssss cString] }
-//proc azerty2 ?let @bool ssss { message [ssss cString] }
-//proc azerty3 ?let @bool ssss {  }
-//proc azerty4 ?let @bool unused ssss {  }
-//proc azerty5 ? @bool unused ssss { message [ssss cString] }
-//proc azerty6 ? @bool ssss { message [ssss cString] }
-//proc azerty7 ? @bool ssss {  }
-//proc azerty8 ? @bool unused ssss {  }
-
-//proc azerty9 ?!@bool unused ssss {  }
-//proc azertyA ?!@bool ssss {  }
-//proc azertyB ?!@bool unused ssss { ssss = true }
-//proc azertyC ?!@bool ssss { ssss = true }
-
-//--------------------------------------------------------------------------------------------------

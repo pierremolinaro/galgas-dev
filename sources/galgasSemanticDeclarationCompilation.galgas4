@@ -290,12 +290,12 @@ private proc generateManyHeaders
     //--- Header 1
       if declaration.headerKind != @headerKind.noHeader then
         var headerString = "#pragma once\n"
-        headerString += "//" + @string.stringByRepeatingString ("-", 118) + "\n\n"
+        headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         headerString += "#include \"all-predefined-types.h\"\n\n"
-        headerString += "//" + @string.stringByRepeatingString ("-", 118) + "\n\n"
+        headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         headerString += headerIncludes1
         headerString += "\n"
-        headerString += "//" + @string.stringByRepeatingString ("-", 118) + "\n\n"
+        headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         let headerFileName = declaration.getImplementationCppFileName
            + if declaration.headerKind == @headerKind.twoHeaders then "-1" else "" end
         headerInclusionList1 ++= headerFileName
@@ -311,12 +311,12 @@ private proc generateManyHeaders
       if declaration.headerKind == @headerKind.twoHeaders then
         var headerString = "#ifndef " + declaration.getImplementationCppFileName.identifierRepresentation + "_DEFINED\n"
         headerString += "#define " + declaration.getImplementationCppFileName.identifierRepresentation + "_DEFINED\n\n"
-        headerString += "//" + @string.stringByRepeatingString ("-", 118) + "\n\n"
+        headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         headerString += "#include \"" + declaration.getImplementationCppFileName + "-1.h\"\n"
-        headerString += "\n//" + @string.stringByRepeatingString ("-", 118) + "\n\n"
+        headerString += "\n//" + @string (!repeating: "-", !count: 118) + "\n\n"
         headerString += headerIncludes2
         headerString += "\n"
-        headerString += "//" + @string.stringByRepeatingString ("-", 118) + "\n\n"
+        headerString += "//" + @string (!repeating: "-", !count: 118) + "\n\n"
         headerString += "#endif\n\n"
         headerInclusionList2 ++= declaration.getImplementationCppFileName
         ioAllProductFileSet ++= declaration.getImplementationCppFileName + ".h"

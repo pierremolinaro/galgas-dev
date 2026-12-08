@@ -98,7 +98,15 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "removingFirst",
-      !argSelector: "", !argType: "u32", !argName: "inIndex",
+      !argSelector: "", !argType: "u32", !argName: "inCount",
+      !returnedTypeName: self.arrayTypeName.string,
+      !hasCompilerArgument: true
+    )
+    enterBaseGetterWithArgument (
+      !?getterMap,
+      !?ioTypeMap,
+      !getterName: "removingLast",
+      !argSelector: "", !argType: "u32", !argName: "inCount",
       !returnedTypeName: self.arrayTypeName.string,
       !hasCompilerArgument: true
     )

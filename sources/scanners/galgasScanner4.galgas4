@@ -625,6 +625,25 @@ lexique galgasScanner4 {
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   MULTI-LINE CHARACTER STRING
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  case $"""string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\"...\"\"\""
+
+  #errorMessage incorrectMultiLineCharacterStringEnd : "multi-line character string does not end with '\"\"\"'"
+
+  rule "\"\"\"" {
+    repeat
+    while '\\' :
+      backSlashEscape ()
+      enterCharacterIntoString (!?tokenString !charValue)
+    while ~ "\"\"\"" error incorrectMultiLineCharacterStringEnd :
+      enterCharacterIntoString (!?tokenString !* )
+    end
+    send $"""string"""$
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   CHARACTER STRING
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

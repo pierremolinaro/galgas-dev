@@ -109,18 +109,19 @@ void GGS_string::description (String & ioString,
 }
 
 //--------------------------------------------------------------------------------------------------
-//     Constructors
+//     Initializers
 //--------------------------------------------------------------------------------------------------
 
 #ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Constructors
+  #pragma mark Initializers
 #endif
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringByRepeatingString (const GGS_string & inString,
-                                                                 const GGS_u_33__32_ & inCount
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
+                                                   const GGS_u_33__32_ & inCount,
+                                                   Compiler * /* inCompiler */
+                                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
   if (inString.isValid () && inCount.isValid ()) {
     String s ;
@@ -131,6 +132,14 @@ GGS_string GGS_string::class_func_stringByRepeatingString (const GGS_string & in
   }
   return result ;
 }
+
+//--------------------------------------------------------------------------------------------------
+//     Constructors
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Constructors
+#endif
 
 //--------------------------------------------------------------------------------------------------
 

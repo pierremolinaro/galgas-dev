@@ -9,6 +9,266 @@
 #include "all-declarations-0.h"
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: [collectionValueElementForGeneration] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_collectionValueElementForGeneration_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_collectionValueElementForGeneration_5D_ (const class GGS__5B_collectionValueElementForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_collectionValueElementForGeneration_5D_ (const DownEnumerator__5B_collectionValueElementForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_collectionValueElementForGeneration_5D_ & operator = (const DownEnumerator__5B_collectionValueElementForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_collectionValueElementForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_collectionValueElementForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
+
+//---- Properties
+  private: const GenericArray <GGS_collectionValueElementForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_collectionValueElementForGeneration_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_collectionValueElementForGeneration_5D_ (const class GGS__5B_collectionValueElementForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_collectionValueElementForGeneration_5D_ (const UpEnumerator__5B_collectionValueElementForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_collectionValueElementForGeneration_5D_ & operator = (const UpEnumerator__5B_collectionValueElementForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_collectionValueElementForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_collectionValueElementForGeneration current_entry (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_collectionValueElementForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GenericArray <GGS_collectionValueElementForGeneration> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_collectionValueElementForGeneration_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_collectionValueElementForGeneration_5D_ (const GGS__5B_collectionValueElementForGeneration_5D_ & inSource) ;
+  public: GGS__5B_collectionValueElementForGeneration_5D_ & operator = (const GGS__5B_collectionValueElementForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override { return mIsValid ; }
+
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_collectionValueElementForGeneration_5D_ init (Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_collectionValueElementForGeneration_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_collectionValueElementForGeneration & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_collectionValueElementForGeneration_5D_ add_operation (const GGS__5B_collectionValueElementForGeneration_5D_ & inOperand,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_collectionValueElementForGeneration constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_collectionValueElementForGeneration constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_collectionValueElementForGeneration & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_collectionValueElementForGeneration & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_collectionValueElementForGeneration & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_collectionValueElementForGeneration getter_first (Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_collectionValueElementForGeneration getter_last (Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_collectionValueElementForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_collectionValueElementForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_collectionValueElementForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                                const class GGS_u_33__32_ & constinOperand1,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_collectionValueElementForGeneration readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_collectionValueElementForGeneration inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator__5B_collectionValueElementForGeneration_5D_ ;
+  friend class DownEnumerator__5B_collectionValueElementForGeneration_5D_ ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_collectionValueElementForGeneration_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @collectionValueElementForGeneration struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_collectionValueElementForGeneration final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_semanticExpressionForGeneration mProperty_expression ;
+  public: inline GGS_semanticExpressionForGeneration readProperty_expression (void) const {
+    return mProperty_expression ;
+  }
+
+  public: GGS_location mProperty_location ;
+  public: inline GGS_location readProperty_location (void) const {
+    return mProperty_location ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_collectionValueElementForGeneration (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setExpression (const GGS_semanticExpressionForGeneration & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_expression = inValue ;
+  }
+
+  public: inline void setter_setLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_location = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_collectionValueElementForGeneration (const GGS_semanticExpressionForGeneration & in_expression,
+                                                   const GGS_location & in_location) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_collectionValueElementForGeneration (const GGS_collectionValueElementForGeneration & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_collectionValueElementForGeneration & operator = (const GGS_collectionValueElementForGeneration & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_collectionValueElementForGeneration init_21__21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
+                                                                       const class GGS_location & inOperand1,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_collectionValueElementForGeneration ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: [semanticExpressionForGeneration] array
 //--------------------------------------------------------------------------------------------------
 
@@ -152,6 +412,10 @@ class GGS__5B_semanticExpressionForGeneration_5D_ final : public AC_GALGAS_root 
   public: class GGS__5B_semanticExpressionForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_semanticExpressionForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_semanticExpressionForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                             const class GGS_u_33__32_ & constinOperand1,
@@ -1066,6 +1330,10 @@ class GGS__5B_templateDelimitor_32_AST_5D_ final : public AC_GALGAS_root {
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_templateDelimitor_32_AST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_templateDelimitor_32_AST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                      const class GGS_u_33__32_ & constinOperand1,
                                                                      Compiler * inCompiler
@@ -1355,6 +1623,10 @@ class GGS__5B_templateReplacementAST_5D_ final : public AC_GALGAS_root {
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_templateReplacementAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_templateReplacementAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                    const class GGS_u_33__32_ & constinOperand1,
                                                                    Compiler * inCompiler
@@ -1622,6 +1894,10 @@ class GGS__5B_lexicalAttributeAST_5D_ final : public AC_GALGAS_root {
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_lexicalAttributeAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_lexicalAttributeAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                 const class GGS_u_33__32_ & constinOperand1,
                                                                 Compiler * inCompiler
@@ -1878,6 +2154,10 @@ class GGS__5B_terminalDeclarationAST_5D_ final : public AC_GALGAS_root {
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_terminalDeclarationAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_terminalDeclarationAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                    const class GGS_u_33__32_ & constinOperand1,
                                                                    Compiler * inCompiler
@@ -2055,6 +2335,10 @@ class GGS__5B_sentLexicalAttributeAST_5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_sentLexicalAttributeAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_sentLexicalAttributeAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_sentLexicalAttributeAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                     const class GGS_u_33__32_ & constinOperand1,
@@ -2356,6 +2640,10 @@ class GGS__5B_lexicalMessageDeclarationAST_5D_ final : public AC_GALGAS_root {
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_lexicalMessageDeclarationAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_lexicalMessageDeclarationAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                          const class GGS_u_33__32_ & constinOperand1,
                                                                          Compiler * inCompiler
@@ -2612,6 +2900,10 @@ class GGS__5B_lexicalListDeclarationAST_5D_ final : public AC_GALGAS_root {
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_lexicalListDeclarationAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_lexicalListDeclarationAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                       const class GGS_u_33__32_ & constinOperand1,
                                                                       Compiler * inCompiler
@@ -2789,6 +3081,10 @@ class GGS__5B_lexicalListEntryAST_5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_lexicalListEntryAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalListEntryAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lexicalListEntryAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                 const class GGS_u_33__32_ & constinOperand1,
@@ -3079,6 +3375,10 @@ class GGS__5B_abstractLexicalRuleAST_5D_ final : public AC_GALGAS_root {
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_abstractLexicalRuleAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_abstractLexicalRuleAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                    const class GGS_u_33__32_ & constinOperand1,
                                                                    Compiler * inCompiler
@@ -3348,6 +3648,10 @@ class GGS__5B_indexingAST_5D_ final : public AC_GALGAS_root {
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_indexingAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_indexingAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
@@ -3604,6 +3908,10 @@ class GGS__5B_lexicalRoutineAST_5D_ final : public AC_GALGAS_root {
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_lexicalRoutineAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_lexicalRoutineAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                               const class GGS_u_33__32_ & constinOperand1,
                                                               Compiler * inCompiler
@@ -3781,6 +4089,10 @@ class GGS__5B_lexicalInstructionAST_5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_lexicalInstructionAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalInstructionAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lexicalInstructionAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                   const class GGS_u_33__32_ & constinOperand1,
@@ -4130,6 +4442,10 @@ class GGS__5B_lexicalWhileBranchAST_5D_ final : public AC_GALGAS_root {
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_lexicalWhileBranchAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                   const class GGS_u_33__32_ & constinOperand1,
                                                                   Compiler * inCompiler
@@ -4427,6 +4743,10 @@ class GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ final : public 
   public: class GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                Compiler * inCompiler
+                                                                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                                            const class GGS_u_33__32_ & constinOperand1,
@@ -4874,6 +5194,10 @@ class GGS__5B_semanticDeclarationAST_5D_ final : public AC_GALGAS_root {
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_semanticDeclarationAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_semanticDeclarationAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                    const class GGS_u_33__32_ & constinOperand1,
                                                                    Compiler * inCompiler
@@ -5185,6 +5509,10 @@ class GGS__5B_lexicalSentValue_5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_lexicalSentValue_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalSentValue_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lexicalSentValue_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                              const class GGS_u_33__32_ & constinOperand1,
@@ -5556,6 +5884,10 @@ class GGS__5B_semanticDeclarationForGeneration_5D_ final : public AC_GALGAS_root
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_semanticDeclarationForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_semanticDeclarationForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                              const class GGS_u_33__32_ & constinOperand1,
                                                                              Compiler * inCompiler
@@ -5857,6 +6189,10 @@ class GGS__5B_terminalAST_5D_ final : public AC_GALGAS_root {
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_terminalAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_terminalAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
@@ -6156,6 +6492,10 @@ class GGS__5B_templateDelimitorAST_5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_templateDelimitorAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateDelimitorAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_templateDelimitorAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                  const class GGS_u_33__32_ & constinOperand1,
@@ -9152,6 +9492,10 @@ class GGS__5B_formalInputParameterAST_5D_ final : public AC_GALGAS_root {
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_formalInputParameterAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_formalInputParameterAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                                     const class GGS_u_33__32_ & constinOperand1,
                                                                     Compiler * inCompiler
@@ -9776,246 +10120,4 @@ class GGS_sortedLexicalStyleArray final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyleArray ;
-
-//--------------------------------------------------------------------------------------------------
-// Filewrapper lexicalTemplates
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_lexicalTemplates ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @lexicalTemplates
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lexicalTemplates final {
-
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_swiftUILexicalStyles (const class GGS_sortedLexicalStyleArray & inOperand0,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Filewrapper targetGalgas3GenerationFileWrapper
-//--------------------------------------------------------------------------------------------------
-
-extern const char * gWrapperFileContent_0_targetGalgas_33_GenerationFileWrapper ;
-extern const char * gWrapperFileContent_1_targetGalgas_33_GenerationFileWrapper ;
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const RegularFileWrapper gWrapperFile_0_targetGalgas_33_GenerationFileWrapper ;
-extern const RegularFileWrapper gWrapperFile_1_targetGalgas_33_GenerationFileWrapper ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_1_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_2_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_3_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_4_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_5_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_6_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_7_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_8_targetGalgas_33_GenerationFileWrapper ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @targetGalgas3GenerationFileWrapper
-//--------------------------------------------------------------------------------------------------
-
-class GGS_targetGalgas_33_GenerationFileWrapper final {
-
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_string class_func_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                         const class GGS_string & inOperand1,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_debug_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
-                                                                                                  COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_debug_5F_macosx (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_debug_5F_unix (Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_debug_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_debug_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_debug_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_macosx (Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_unix (Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                  COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                  COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_macosx (const class GGS_string & inOperand0,
-                                                              const class GGS_string & inOperand1,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_release_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_release_5F_macosx (Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_release_5F_unix (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_release_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_release_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_unix (const class GGS_string & inOperand0,
-                                                            const class GGS_string & inOperand1,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_macosx (Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_unix (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * inCompiler
-                                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_win_33__32__5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                const class GGS_string & inOperand1,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                           const class GGS_string & inOperand1,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_x_38__36_linux_36__34__5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                           const class GGS_string & inOperand1,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_clean_5F_arm_36__34__5F_linux_5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_clean_5F_macosx (const class GGS_string & inOperand0,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_clean_5F_unix (const class GGS_string & inOperand0,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_clean_5F_win_33__32__5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_clean_5F_x_38__36_linux_36__34__5F_on_5F_mac (const class GGS_string & inOperand0,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_codeblocks_5F_project (const class GGS_string & inOperand0,
-                                                                    const class GGS__5B_string_5D_ & inOperand1,
-                                                                    const class GGS_string & inOperand2,
-                                                                    const class GGS__5B_string_5D_ & inOperand3,
-                                                                    const class GGS_string & inOperand4,
-                                                                    const class GGS_bool & inOperand5,
-                                                                    const class GGS_string & inOperand6,
-                                                                    const class GGS_string & inOperand7,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_install_5F_unix (Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_json_5F_file_5F_list (const class GGS_stringset & inOperand0,
-                                                                   const class GGS__5B_string_5D_ & inOperand1,
-                                                                   const class GGS__5B_string_5D_ & inOperand2,
-                                                                   const class GGS__5B_string_5D_ & inOperand3,
-                                                                   const class GGS_string & inOperand4,
-                                                                   const class GGS_string & inOperand5,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_makefile_5F_build_5F_xcode (Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_makefile_5F_info_5F_plist (const class GGS_string & inOperand0,
-                                                                        const class GGS_string & inOperand1,
-                                                                        const class GGS_string & inOperand2,
-                                                                        const class GGS_stringset & inOperand3,
-                                                                        const class GGS_string & inOperand4,
-                                                                        const class GGS_string & inOperand5,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_makefile_5F_info_5F_plist_5F_strings (const class GGS_string & inOperand0,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_project_5F_header (const class GGS_string & inOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
 

@@ -48,6 +48,7 @@ fileprivate let kEndOfScriptInTemplateArray_galgasTemplateScanner : [Bool] = [
   false /* <= */,
   false /* << */,
   false /* <non_terminal> */,
+  false /* """string""" */,
   false /* "string" */,
   false /* abstract */,
   false /* after */,

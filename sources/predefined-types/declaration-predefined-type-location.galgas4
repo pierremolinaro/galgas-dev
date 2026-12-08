@@ -32,6 +32,17 @@ final class @locationPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+//  override func initializers () -> [[@formalInputParameterAST]] {
+//    let initializer = [@formalInputParameterAST] [
+//      @("file".nowhere, "string".nowhere, "inFile".nowhere, false, true),
+//      @("start".nowhere, "u32".nowhere, "inStart".nowhere, false, true),
+//      @("length".nowhere, "u32".nowhere, "inLength".nowhere, false, true)
+//    ]
+//    result = [initializer]
+//  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
                                       !@classFunctionMap outMap ) {
     outMap = @()
@@ -145,8 +156,24 @@ final class @locationPredefinedTypeAST : @predefinedTypeAST {
       !?ioUnifiedTypeMap,
       !getterName: "union",
       !argSelector: "", !argType: "location", !argName: "inOtherLocation",
-      !returnedTypeName:"location",
+      !returnedTypeName: "location",
       !hasCompilerArgument: true
+    )
+    enterBaseGetterWithArgument (
+      !?outMap,
+      !?ioUnifiedTypeMap,
+      !getterName: "advancing",
+      !argSelector: "by", !argType: "u32", !argName: "inAmount",
+      !returnedTypeName: "location",
+      !hasCompilerArgument: false
+    )
+    enterBaseGetterWithArgument (
+      !?outMap,
+      !?ioUnifiedTypeMap,
+      !getterName: "setting",
+      !argSelector: "length", !argType: "u32", !argName: "inLength",
+      !returnedTypeName: "location",
+      !hasCompilerArgument: false
     )
   }
 

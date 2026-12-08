@@ -32,6 +32,16 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override func initializers () -> [[@formalInputParameterAST]] {
+    let initializer = [@formalInputParameterAST] [
+      @("repeating".nowhere, "string".nowhere, "inString".nowhere, false, true),
+      @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
+    ]
+    result = [initializer]
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
                                       !@classFunctionMap outMap ) {
     outMap = @()
@@ -165,30 +175,36 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !?outMap,
       !?ioUnifiedTypeMap,
       !name:"componentsJoinedByString",
+      !argLabel1: "",
       !argTypeName1:"[string]",
       !argName1:"inComponents",
+      !argLabel2: "",
       !argTypeName2:"string",
       !argName2:"inSeparator",
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
-    enterClassFunctionWith2Arguments (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !name:"stringByRepeatingString",
-      !argTypeName1:"string",
-      !argName1:"inString",
-      !argTypeName2:"u32",
-      !argName2:"inCount",
-      !resultTypeName:"string",
-      !hasLexiqueArg:false
-    )
+//    enterClassFunctionWith2Arguments (
+//      !?outMap,
+//      !?ioUnifiedTypeMap,
+//      !name:"stringByRepeatingString",
+//      !argLabel1: "",
+//      !argTypeName1:"string",
+//      !argName1:"inString",
+//      !argLabel2: "",
+//      !argTypeName2:"u32",
+//      !argName2:"inCount",
+//      !resultTypeName:"string",
+//      !hasLexiqueArg:false
+//    )
     enterClassFunctionWith2Arguments (
       !?outMap,
       !?ioUnifiedTypeMap,
       !name:"stringWithSequenceOfCharacters",
+      !argLabel1: "",
       !argTypeName1:"char",
       !argName1:"inChar",
+      !argLabel2: "",
       !argTypeName2:"u32",
       !argName2:"inCount",
       !resultTypeName:"string",
@@ -407,7 +423,7 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc getGetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                               !@getterMap outMap ) {
+                              !@getterMap outMap) {
     commonGetterMapForAllTypes (!?ioUnifiedTypeMap, ?outMap)
     enterBaseGetterWithoutArgument (
       !?outMap,
@@ -416,10 +432,20 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !returnedTypeName: "char",
       !hasCompilerArgument: true
     )
-    enterBaseGetterWithoutArgument (
+//    enterBaseGetterWithoutArgument (
+//      !?outMap,
+//      !?ioUnifiedTypeMap,
+//      !getterName: "removingFirst",
+//      !returnedTypeName: "string",
+//      !hasCompilerArgument: true
+//    )
+    enterBaseGetterWithArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
       !getterName: "removingFirst",
+      !argSelector: "",
+      !argType: "u32",
+      !argName: "inCount",
       !returnedTypeName: "string",
       !hasCompilerArgument: true
     )
@@ -451,13 +477,6 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !returnedTypeName:"u32",
       !hasCompilerArgument: false
     )
-//    enterBaseGetterWithoutArgument (
-//      !?outMap,
-//      !?ioUnifiedTypeMap,
-//      !getterName: "range",
-//      !returnedTypeName:"range",
-//      !hasCompilerArgument:false
-//    )
     enterBaseGetterWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,

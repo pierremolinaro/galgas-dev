@@ -202,22 +202,53 @@ void GGS_%!TYPE_IDENTIFIER%::setter_removeLast (%?^%GGS_%!ELEMENT_TYPE_IDENTIFIE
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_%!TYPE_IDENTIFIER% GGS_%!TYPE_IDENTIFIER%::getter_removingFirst (%?^%const GGS_u_33__32_ & inIndex,
+GGS_%!TYPE_IDENTIFIER% GGS_%!TYPE_IDENTIFIER%::getter_removingFirst (%?^%const GGS_u_33__32_ & inCount,
         %!^%Compiler * inCompiler
         %!^%COMMA_LOCATION_ARGS) const {
   GGS_%!TYPE_IDENTIFIER% result ;
-  if (isValid () && inIndex.isValid ()) {
-    const int32_t startIndex = int32_t (inIndex.uintValue ()) ;
-    if (startIndex < int32_t (count ())) {
-      const int32_t lastIndex = int32_t (count ()) - 1 ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
       result = GGS_%!TYPE_IDENTIFIER%::init (inCompiler COMMA_THERE) ;
-      result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
-    }else if (startIndex == int32_t (count ())) {
+      result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
+    }else if (n == int32_t (count ())) {
       result = GGS_%!TYPE_IDENTIFIER%::init (inCompiler COMMA_THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
-      errorMessage.appendSigned (startIndex) ;
+      errorMessage.appendSigned (n) ;
+      errorMessage.appendCString (" too large (array size is") ;
+      errorMessage.appendSigned (arrayLength) ;
+      errorMessage.appendCString (")") ;
+      inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_%!TYPE_IDENTIFIER% GGS_%!TYPE_IDENTIFIER%::getter_removingLast (%?^%const GGS_u_33__32_ & inCount,
+        %!^%Compiler * inCompiler
+        %!^%COMMA_LOCATION_ARGS) const {
+  GGS_%!TYPE_IDENTIFIER% result ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t n = int32_t (inCount.uintValue ()) ;
+    const int32_t arrayLength = int32_t (count ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < arrayLength) {
+      result = GGS_%!TYPE_IDENTIFIER%::init (inCompiler COMMA_THERE) ;
+      result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
+    }else if (n == arrayLength) {
+      result = GGS_%!TYPE_IDENTIFIER%::init (inCompiler COMMA_THERE) ;
+    }else{
+      String errorMessage ;
+      errorMessage.appendCString ("'removingLast' getter call with argument ") ;
+      errorMessage.appendSigned (n) ;
       errorMessage.appendCString (" too large (array size is") ;
       errorMessage.appendSigned (mSharedArray.count ()) ;
       errorMessage.appendCString (")") ;

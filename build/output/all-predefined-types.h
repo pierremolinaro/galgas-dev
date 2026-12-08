@@ -262,6 +262,10 @@ class GGS_string final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+  public: static GGS_string init_21_repeating_21_count (const class GGS_string & inOperand0,
+                                                        const class GGS_u_33__32_ & inOperand1,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
 //--------------------------------- GALGAS class functions
   public: static class GGS_string class_func_CppChar (const class GGS_char & inOperand0
                                                       COMMA_LOCATION_ARGS) ;
@@ -289,10 +293,6 @@ class GGS_string final : public AC_GALGAS_root {
 
   public: static class GGS_string class_func_separatorString (Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_stringByRepeatingString (const class GGS_string & inOperand0,
-                                                                      const class GGS_u_33__32_ & inOperand1
-                                                                      COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_stringWithContentsOfFile (const class GGS_string & inOperand0,
                                                                        Compiler * inCompiler
@@ -596,7 +596,8 @@ class GGS_string final : public AC_GALGAS_root {
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_removingFirst (Compiler * inCompiler
+  public: class GGS_string getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                 Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_replacing (const class GGS_string & constinOperand0,
@@ -2220,6 +2221,9 @@ class GGS_location : public AC_GALGAS_root {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
+  public: class GGS_location getter_advancing (const class GGS_u_33__32_ & constinOperand0
+                                               COMMA_LOCATION_ARGS) const ;
+
   public: class GGS_u_33__32_ getter_endColumn (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;
 
@@ -2236,6 +2240,9 @@ class GGS_location : public AC_GALGAS_root {
                                         COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_isNowhere (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_setting (const class GGS_u_33__32_ & constinOperand0
+                                             COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_startColumn (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const ;
@@ -3345,6 +3352,10 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_u_36__34__5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_u_36__34__5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                       const class GGS_u_33__32_ & constinOperand1,
                                                       Compiler * inCompiler
@@ -3523,6 +3534,10 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_stringString_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_stringString_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                          const class GGS_u_33__32_ & constinOperand1,
                                                          Compiler * inCompiler
@@ -3700,6 +3715,10 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_string_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_string_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_string_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                    const class GGS_u_33__32_ & constinOperand1,
@@ -3959,6 +3978,10 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_lstring_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const ;
+
   public: class GGS__5B_lstring_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                     const class GGS_u_33__32_ & constinOperand1,
                                                     Compiler * inCompiler
@@ -4136,6 +4159,10 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
   public: class GGS__5B_u_33__32__5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_u_33__32__5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_u_33__32__5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
                                                       const class GGS_u_33__32_ & constinOperand1,

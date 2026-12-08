@@ -418,17 +418,25 @@ GGS_char GGS_string::getter_lastCharacter (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_removingFirst (Compiler * inCompiler
+GGS_string GGS_string::getter_removingFirst (const GGS_u_33__32_ & inCount,
+                                             Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
   GGS_string result ;
-  if (isValid ()) {
-    if (mString.length () == 0) {
-      inCompiler->onTheFlyRunTimeError (
-        "@string.removingFirst getter called on empty string"
-        COMMA_THERE
-      ) ;
+  if (isValid () && inCount.isValid ()) {
+    const int32_t stringLength = mString.length () ;
+    const int32_t n = int32_t (inCount.uintValue ()) ;
+    if (n == 0) {
+      result = *this ;
+    }else if (n < stringLength) {
+      result = GGS_string (mString.subString (n, stringLength - 1)) ;
+    }else if (n == stringLength) {
+      result = GGS_string ("") ;
     }else{
-      result = GGS_string (mString.subString (1, mString.length () - 1)) ;
+      String s = "@string.removingFirst (" ;
+      s.appendSigned (n) ;
+      s.appendString (") called on string of length ") ;
+      s.appendSigned (stringLength) ;
+      inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
     }
   }
   return result ;
