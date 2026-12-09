@@ -400,8 +400,8 @@ void routine_lexicalUnicodeTestFunctionAnalysis_21_ (GGS_stringset & outArgument
                                                      Compiler * inCompiler
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outUnicodeTestFunctions.drop () ; // Release 'out' argument
-  GGS_stringset temp_0 = GGS_stringset::init (inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 373)) ;
-  temp_0.plusPlusAssignOperation (GGS_string ("isUnicodeLetter")  COMMA_SOURCE_FILE ("lexique-component.galgas4", 373)) ;
+  GGS_stringset temp_0 = GGS_stringset::init (inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 388)) ;
+  temp_0.plusPlusAssignOperation (GGS_string ("isUnicodeLetter")  COMMA_SOURCE_FILE ("lexique-component.galgas4", 388)) ;
   outArgument_outUnicodeTestFunctions = temp_0 ;
 }
 
@@ -416,7 +416,7 @@ GGS_string cPtr_lexiqueComponentAST::getter_keyRepresentation (Compiler * inComp
                                                                COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
   const GGS_lexiqueComponentAST temp_0 = this ;
-  result = GGS_string ("lexique ").add_operation (temp_0.readProperty_mLexiqueComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 403)) ;
+  result = GGS_string ("lexique ").add_operation (temp_0.readProperty_mLexiqueComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 418)) ;
 //---
   return result ;
 }
@@ -437,10 +437,10 @@ void cPtr_lexiqueComponentAST::method_enterDeclarationInGraph (GGS_semanticTypeP
                                                                COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_lexiqueComponentAST temp_0 = this ;
   const GGS_lexiqueComponentAST temp_1 = this ;
-  GGS_lstring var_key_15228 = GGS_lstring::init_21__21_ (GGS_string ("lexique ").add_operation (temp_0.readProperty_mLexiqueComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 416)), temp_1.readProperty_mLexiqueComponentName ().readProperty_location (), inCompiler COMMA_HERE) ;
+  GGS_lstring var_key_15511 = GGS_lstring::init_21__21_ (GGS_string ("lexique ").add_operation (temp_0.readProperty_mLexiqueComponentName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 431)), temp_1.readProperty_mLexiqueComponentName ().readProperty_location (), inCompiler COMMA_HERE) ;
   {
   const GGS_lexiqueComponentAST temp_2 = this ;
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_15228, temp_2, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 417)) ;
+  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_15511, temp_2, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 432)) ;
   }
 }
 
@@ -457,48 +457,48 @@ void cPtr_lexiqueComponentAST::method_enterDeclarationInSemanticContext (GGS_equ
                                                                          GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lexicalTypeMap var_lexicalTypeMap_16115 = function_gLexicalTypeMap (inCompiler COMMA_HERE) ;
-  GGS_lexicalAttributeMap var_lexicalAttributeMap_16177 = GGS_lexicalAttributeMap::init (inCompiler COMMA_HERE) ;
+  GGS_lexicalTypeMap var_lexicalTypeMap_16398 = function_gLexicalTypeMap (inCompiler COMMA_HERE) ;
+  GGS_lexicalAttributeMap var_lexicalAttributeMap_16460 = GGS_lexicalAttributeMap::init (inCompiler COMMA_HERE) ;
   {
   const GGS_lexiqueComponentAST temp_0 = this ;
-  routine_buildLexicalPropertyMap_3F__3F__26_ (var_lexicalTypeMap_16115, temp_0.readProperty_mLexicalPropertyListAST (), var_lexicalAttributeMap_16177, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 432)) ;
+  routine_buildLexicalPropertyMap_3F__3F__26_ (var_lexicalTypeMap_16398, temp_0.readProperty_mLexicalPropertyListAST (), var_lexicalAttributeMap_16460, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 447)) ;
   }
-  GGS_terminalMap var_terminalMap_16386 = GGS_terminalMap::init (inCompiler COMMA_HERE) ;
+  GGS_terminalMap var_terminalMap_16669 = GGS_terminalMap::init (inCompiler COMMA_HERE) ;
   const GGS_lexiqueComponentAST temp_1 = this ;
-  UpEnumerator__5B_terminalDeclarationAST_5D_ enumerator_16429 (temp_1.readProperty_mTerminalDeclarationListAST ()) ;
-  while (enumerator_16429.hasCurrentObject ()) {
-    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_16470 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_16540 (enumerator_16429.current (HERE).readProperty_mSentAttributeList ()) ;
-    while (enumerator_16540.hasCurrentObject ()) {
-      GGS_lexicalTypeEnum var_attributeLexicalType_16628 ;
-      var_lexicalAttributeMap_16177.method_searchKey (enumerator_16540.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_16628, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 442)) ;
-      var_argumentTypeList_16470.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_16540.current (HERE).readProperty_mFormalSelector (), enumerator_16540.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_16628, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 443)) ;
-      enumerator_16540.gotoNextObject () ;
+  UpEnumerator__5B_terminalDeclarationAST_5D_ enumerator_16712 (temp_1.readProperty_mTerminalDeclarationListAST ()) ;
+  while (enumerator_16712.hasCurrentObject ()) {
+    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_16753 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_16823 (enumerator_16712.current (HERE).readProperty_mSentAttributeList ()) ;
+    while (enumerator_16823.hasCurrentObject ()) {
+      GGS_lexicalTypeEnum var_attributeLexicalType_16911 ;
+      var_lexicalAttributeMap_16460.method_searchKey (enumerator_16823.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_16911, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 457)) ;
+      var_argumentTypeList_16753.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_16823.current (HERE).readProperty_mFormalSelector (), enumerator_16823.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_16911, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 458)) ;
+      enumerator_16823.gotoNextObject () ;
     }
     {
-    var_terminalMap_16386.setter_insertKey (enumerator_16429.current (HERE).readProperty_mName (), var_argumentTypeList_16470, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 445)) ;
+    var_terminalMap_16669.setter_insertKey (enumerator_16712.current (HERE).readProperty_mName (), var_argumentTypeList_16753, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 460)) ;
     }
-    enumerator_16429.gotoNextObject () ;
+    enumerator_16712.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_2 = this ;
-  UpEnumerator__5B_lexicalListDeclarationAST_5D_ enumerator_16874 (temp_2.readProperty_mLexicalListDeclarationListAST ()) ;
-  while (enumerator_16874.hasCurrentObject ()) {
-    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_16918 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_16991 (enumerator_16874.current (HERE).readProperty_mSentAttributeList ()) ;
-    while (enumerator_16991.hasCurrentObject ()) {
-      GGS_lexicalTypeEnum var_attributeLexicalType_17079 ;
-      var_lexicalAttributeMap_16177.method_searchKey (enumerator_16991.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_17079, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 451)) ;
-      var_argumentTypeList_16918.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_16991.current (HERE).readProperty_mFormalSelector (), enumerator_16991.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_17079, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 452)) ;
-      enumerator_16991.gotoNextObject () ;
+  UpEnumerator__5B_lexicalListDeclarationAST_5D_ enumerator_17157 (temp_2.readProperty_mLexicalListDeclarationListAST ()) ;
+  while (enumerator_17157.hasCurrentObject ()) {
+    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_17201 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_17274 (enumerator_17157.current (HERE).readProperty_mSentAttributeList ()) ;
+    while (enumerator_17274.hasCurrentObject ()) {
+      GGS_lexicalTypeEnum var_attributeLexicalType_17362 ;
+      var_lexicalAttributeMap_16460.method_searchKey (enumerator_17274.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_17362, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 466)) ;
+      var_argumentTypeList_17201.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_17274.current (HERE).readProperty_mFormalSelector (), enumerator_17274.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_17362, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 467)) ;
+      enumerator_17274.gotoNextObject () ;
     }
-    UpEnumerator__5B_lexicalListEntryAST_5D_ enumerator_17247 (enumerator_16874.current (HERE).readProperty_mEntryList ()) ;
-    while (enumerator_17247.hasCurrentObject ()) {
+    UpEnumerator__5B_lexicalListEntryAST_5D_ enumerator_17530 (enumerator_17157.current (HERE).readProperty_mEntryList ()) ;
+    while (enumerator_17530.hasCurrentObject ()) {
       {
-      var_terminalMap_16386.setter_insertKey (enumerator_17247.current (HERE).readProperty_mTerminalSpelling (), var_argumentTypeList_16918, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 455)) ;
+      var_terminalMap_16669.setter_insertKey (enumerator_17530.current (HERE).readProperty_mTerminalSpelling (), var_argumentTypeList_17201, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 470)) ;
       }
-      enumerator_17247.gotoNextObject () ;
+      enumerator_17530.gotoNextObject () ;
     }
-    enumerator_16874.gotoNextObject () ;
+    enumerator_17157.gotoNextObject () ;
   }
   {
   const GGS_lexiqueComponentAST temp_3 = this ;
@@ -507,7 +507,7 @@ void cPtr_lexiqueComponentAST::method_enterDeclarationInSemanticContext (GGS_equ
   const GGS_lexiqueComponentAST temp_6 = this ;
   const GGS_lexiqueComponentAST temp_7 = this ;
   const GGS_lexiqueComponentAST temp_8 = this ;
-  ioArgument_ioSemanticContext.mProperty_mLexiqueComponentMapForSemanticAnalysis.setter_insertKey (temp_3.readProperty_mLexiqueComponentName (), temp_4.readProperty_mIsTemplate (), var_terminalMap_16386, temp_5.readProperty_mIndexingListAST (), temp_6.readProperty_mTerminalDeclarationListAST (), temp_7.readProperty_mLexicalPropertyListAST (), temp_8.readProperty_mLexicalListDeclarationListAST (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 459)) ;
+  ioArgument_ioSemanticContext.mProperty_mLexiqueComponentMapForSemanticAnalysis.setter_insertKey (temp_3.readProperty_mLexiqueComponentName (), temp_4.readProperty_mIsTemplate (), var_terminalMap_16669, temp_5.readProperty_mIndexingListAST (), temp_6.readProperty_mTerminalDeclarationListAST (), temp_7.readProperty_mLexicalPropertyListAST (), temp_8.readProperty_mLexicalListDeclarationListAST (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 474)) ;
   }
 }
 
@@ -525,168 +525,168 @@ void cPtr_lexiqueComponentAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & /*
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_lexiqueComponentAST temp_0 = this ;
-  GGS_lstring var_nameForUsefulness_18369 = function_lexiqueNameForUsefulEntitiesGraph (temp_0.readProperty_mLexiqueComponentName (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 480)) ;
+  GGS_lstring var_nameForUsefulness_18652 = function_lexiqueNameForUsefulEntitiesGraph (temp_0.readProperty_mLexiqueComponentName (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 495)) ;
   {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_18369, var_nameForUsefulness_18369, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 481)) ;
+  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_18652, var_nameForUsefulness_18652, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 496)) ;
   }
-  GGS_lexicalTypeMap var_lexicalTypeMap_18626 = function_gLexicalTypeMap (inCompiler COMMA_HERE) ;
-  GGS_lexicalRoutineMap var_lexicalRoutineMap_18761 ;
+  GGS_lexicalTypeMap var_lexicalTypeMap_18909 = function_gLexicalTypeMap (inCompiler COMMA_HERE) ;
+  GGS_lexicalRoutineMap var_lexicalRoutineMap_19044 ;
   {
-  routine_buildLexicalRoutineMap_21_ (var_lexicalRoutineMap_18761, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 485)) ;
+  routine_buildLexicalRoutineMap_21_ (var_lexicalRoutineMap_19044, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 500)) ;
   }
-  GGS_lexicalFunctionMap var_lexicalFunctionMap_18884 ;
+  GGS_lexicalFunctionMap var_lexicalFunctionMap_19167 ;
   {
-  routine_buildLexicalFunctionMap_21_ (var_lexicalFunctionMap_18884, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 487)) ;
+  routine_buildLexicalFunctionMap_21_ (var_lexicalFunctionMap_19167, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 502)) ;
   }
-  GGS_stringset var_unicodeTestFunctions_19015 ;
+  GGS_stringset var_unicodeTestFunctions_19298 ;
   {
-  routine_lexicalUnicodeTestFunctionAnalysis_21_ (var_unicodeTestFunctions_19015, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 489)) ;
+  routine_lexicalUnicodeTestFunctionAnalysis_21_ (var_unicodeTestFunctions_19298, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 504)) ;
   }
   const GGS_lexiqueComponentAST temp_1 = this ;
-  GGS_lexiqueAnalysisContext var_lexiqueAnalysisContext_19112 = GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21__21_ (temp_1.readProperty_mLexiqueComponentName ().readProperty_string (), var_lexicalRoutineMap_18761, var_lexicalFunctionMap_18884, GGS_lexicalMessageMap::init (inCompiler COMMA_HERE), GGS_terminalMap::init (inCompiler COMMA_HERE), GGS__5B_terminalAST_5D_::init (inCompiler COMMA_HERE), GGS_lexicalAttributeMap::init (inCompiler COMMA_HERE), GGS_lexicalExplicitTokenListMapMap::init (inCompiler COMMA_HERE), GGS_stringset::init (inCompiler COMMA_HERE), GGS__5B_templateDelimitorAST_5D_::init (inCompiler COMMA_HERE), var_unicodeTestFunctions_19015, inCompiler COMMA_HERE) ;
+  GGS_lexiqueAnalysisContext var_lexiqueAnalysisContext_19395 = GGS_lexiqueAnalysisContext::init_21__21__21__21__21__21__21__21__21__21__21_ (temp_1.readProperty_mLexiqueComponentName ().readProperty_string (), var_lexicalRoutineMap_19044, var_lexicalFunctionMap_19167, GGS_lexicalMessageMap::init (inCompiler COMMA_HERE), GGS_terminalMap::init (inCompiler COMMA_HERE), GGS__5B_terminalAST_5D_::init (inCompiler COMMA_HERE), GGS_lexicalAttributeMap::init (inCompiler COMMA_HERE), GGS_lexicalExplicitTokenListMapMap::init (inCompiler COMMA_HERE), GGS_stringset::init (inCompiler COMMA_HERE), GGS__5B_templateDelimitorAST_5D_::init (inCompiler COMMA_HERE), var_unicodeTestFunctions_19298, inCompiler COMMA_HERE) ;
   {
   const GGS_lexiqueComponentAST temp_2 = this ;
-  routine_buildLexicalPropertyMap_3F__3F__26_ (var_lexicalTypeMap_18626, temp_2.readProperty_mLexicalPropertyListAST (), var_lexiqueAnalysisContext_19112.mProperty_mLexicalAttributeMap, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 505)) ;
+  routine_buildLexicalPropertyMap_3F__3F__26_ (var_lexicalTypeMap_18909, temp_2.readProperty_mLexicalPropertyListAST (), var_lexiqueAnalysisContext_19395.mProperty_mLexicalAttributeMap, inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 520)) ;
   }
   const GGS_lexiqueComponentAST temp_3 = this ;
-  UpEnumerator__5B_terminalDeclarationAST_5D_ enumerator_19763 (temp_3.readProperty_mTerminalDeclarationListAST ()) ;
-  while (enumerator_19763.hasCurrentObject ()) {
-    GGS_u_33__32_ var_terminalStyleIndex_19809 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_terminalDeclarationAST_5D_ enumerator_20046 (temp_3.readProperty_mTerminalDeclarationListAST ()) ;
+  while (enumerator_20046.hasCurrentObject ()) {
+    GGS_u_33__32_ var_terminalStyleIndex_20092 = GGS_u_33__32_ (uint32_t (0U)) ;
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::greaterThan, enumerator_19763.current (HERE).readProperty_mStyle ().readProperty_string ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 513)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_4 = GGS_bool (ComparisonKind::greaterThan, enumerator_20046.current (HERE).readProperty_mStyle ().readProperty_string ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 528)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
-        GGS_lstring joker_19962 ; // Joker input parameter
-        constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_lexicalStyleMap ().method_search (enumerator_19763.current (HERE).readProperty_mStyle (), joker_19962, var_terminalStyleIndex_19809, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 514)) ;
+        GGS_lstring joker_20245 ; // Joker input parameter
+        constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_lexicalStyleMap ().method_search (enumerator_20046.current (HERE).readProperty_mStyle (), joker_20245, var_terminalStyleIndex_20092, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 529)) ;
       }
     }
-    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_20007 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_20081 (enumerator_19763.current (HERE).readProperty_mSentAttributeList ()) ;
-    while (enumerator_20081.hasCurrentObject ()) {
-      GGS_lexicalTypeEnum var_attributeLexicalType_20197 ;
-      var_lexiqueAnalysisContext_19112.readProperty_mLexicalAttributeMap ().method_searchKey (enumerator_20081.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_20197, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 518)) ;
-      var_argumentTypeList_20007.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_20081.current (HERE).readProperty_mFormalSelector (), enumerator_20081.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_20197, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 519)) ;
-      enumerator_20081.gotoNextObject () ;
+    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_20290 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_20364 (enumerator_20046.current (HERE).readProperty_mSentAttributeList ()) ;
+    while (enumerator_20364.hasCurrentObject ()) {
+      GGS_lexicalTypeEnum var_attributeLexicalType_20480 ;
+      var_lexiqueAnalysisContext_19395.readProperty_mLexicalAttributeMap ().method_searchKey (enumerator_20364.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_20480, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 533)) ;
+      var_argumentTypeList_20290.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_20364.current (HERE).readProperty_mFormalSelector (), enumerator_20364.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_20480, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 534)) ;
+      enumerator_20364.gotoNextObject () ;
     }
     {
-    var_lexiqueAnalysisContext_19112.mProperty_mTerminalMap.setter_insertKey (enumerator_19763.current (HERE).readProperty_mName (), var_argumentTypeList_20007, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 521)) ;
+    var_lexiqueAnalysisContext_19395.mProperty_mTerminalMap.setter_insertKey (enumerator_20046.current (HERE).readProperty_mName (), var_argumentTypeList_20290, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 536)) ;
     }
-    var_lexiqueAnalysisContext_19112.mProperty_mTerminalList.plusPlusAssignOperation (GGS_terminalAST::init_21__21__21__21_isEndOfTemplateMark_21_atomicSelection_21_ (enumerator_19763.current (HERE).readProperty_mName (), var_argumentTypeList_20007, enumerator_19763.current (HERE).readProperty_mSyntaxErrorMessage ().readProperty_string (), enumerator_19763.current (HERE).readProperty_isEndOfTemplateMark (), enumerator_19763.current (HERE).readProperty_nonAtomicSelection ().operator_not (SOURCE_FILE ("lexique-component.galgas4", 527)), var_terminalStyleIndex_19809, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 522)) ;
-    enumerator_19763.gotoNextObject () ;
+    var_lexiqueAnalysisContext_19395.mProperty_mTerminalList.plusPlusAssignOperation (GGS_terminalAST::init_21__21__21__21_isEndOfTemplateMark_21_atomicSelection_21_ (enumerator_20046.current (HERE).readProperty_mName (), var_argumentTypeList_20290, enumerator_20046.current (HERE).readProperty_mSyntaxErrorMessage ().readProperty_string (), enumerator_20046.current (HERE).readProperty_isEndOfTemplateMark (), enumerator_20046.current (HERE).readProperty_nonAtomicSelection ().operator_not (SOURCE_FILE ("lexique-component.galgas4", 542)), var_terminalStyleIndex_20092, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 537)) ;
+    enumerator_20046.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_5 = this ;
-  UpEnumerator__5B_lexicalListDeclarationAST_5D_ enumerator_20763 (temp_5.readProperty_mLexicalListDeclarationListAST ()) ;
-  while (enumerator_20763.hasCurrentObject ()) {
-    GGS_u_33__32_ var_terminalStyleIndex_20812 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_lexicalListDeclarationAST_5D_ enumerator_21046 (temp_5.readProperty_mLexicalListDeclarationListAST ()) ;
+  while (enumerator_21046.hasCurrentObject ()) {
+    GGS_u_33__32_ var_terminalStyleIndex_21095 = GGS_u_33__32_ (uint32_t (0U)) ;
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_bool (ComparisonKind::greaterThan, enumerator_20763.current (HERE).readProperty_mStyle ().readProperty_string ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 533)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_6 = GGS_bool (ComparisonKind::greaterThan, enumerator_21046.current (HERE).readProperty_mStyle ().readProperty_string ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 548)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
-        GGS_lstring joker_20965 ; // Joker input parameter
-        constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_lexicalStyleMap ().method_search (enumerator_20763.current (HERE).readProperty_mStyle (), joker_20965, var_terminalStyleIndex_20812, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 534)) ;
+        GGS_lstring joker_21248 ; // Joker input parameter
+        constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_lexicalStyleMap ().method_search (enumerator_21046.current (HERE).readProperty_mStyle (), joker_21248, var_terminalStyleIndex_21095, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 549)) ;
       }
     }
-    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_21010 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_21084 (enumerator_20763.current (HERE).readProperty_mSentAttributeList ()) ;
-    while (enumerator_21084.hasCurrentObject ()) {
-      GGS_lexicalTypeEnum var_attributeLexicalType_21200 ;
-      var_lexiqueAnalysisContext_19112.readProperty_mLexicalAttributeMap ().method_searchKey (enumerator_21084.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_21200, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 538)) ;
-      var_argumentTypeList_21010.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_21084.current (HERE).readProperty_mFormalSelector (), enumerator_21084.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_21200, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 539)) ;
-      enumerator_21084.gotoNextObject () ;
+    GGS__5B_lexicalSentValue_5D_ var_argumentTypeList_21293 = GGS__5B_lexicalSentValue_5D_::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_sentLexicalAttributeAST_5D_ enumerator_21367 (enumerator_21046.current (HERE).readProperty_mSentAttributeList ()) ;
+    while (enumerator_21367.hasCurrentObject ()) {
+      GGS_lexicalTypeEnum var_attributeLexicalType_21483 ;
+      var_lexiqueAnalysisContext_19395.readProperty_mLexicalAttributeMap ().method_searchKey (enumerator_21367.current (HERE).readProperty_mAttributeName (), var_attributeLexicalType_21483, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 553)) ;
+      var_argumentTypeList_21293.plusPlusAssignOperation (GGS_lexicalSentValue::init_21__21__21_ (enumerator_21367.current (HERE).readProperty_mFormalSelector (), enumerator_21367.current (HERE).readProperty_mAttributeName ().readProperty_string (), var_attributeLexicalType_21483, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 554)) ;
+      enumerator_21367.gotoNextObject () ;
     }
-    GGS_lexicalExplicitTokenListMap var_lexicalTokenListMap_21384 = GGS_lexicalExplicitTokenListMap::init (inCompiler COMMA_HERE) ;
-    GGS_sortedTokenArray var_tokenSortedlist_21420 = GGS_sortedTokenArray::init (inCompiler COMMA_HERE) ;
-    UpEnumerator__5B_lexicalListEntryAST_5D_ enumerator_21487 (enumerator_20763.current (HERE).readProperty_mEntryList ()) ;
-    while (enumerator_21487.hasCurrentObject ()) {
-      GGS_string var_syntaxErrorMessage_21513 = enumerator_20763.current (HERE).readProperty_mSyntaxErrorMessage ().readProperty_string ().getter_replacing (GGS_string ("%K"), enumerator_21487.current (HERE).readProperty_mTerminalSpelling ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 544)) ;
-      var_lexiqueAnalysisContext_19112.mProperty_mTerminalList.plusPlusAssignOperation (GGS_terminalAST::init_21__21__21__21_isEndOfTemplateMark_21_atomicSelection_21_ (enumerator_21487.current (HERE).readProperty_mTerminalSpelling (), var_argumentTypeList_21010, var_syntaxErrorMessage_21513, enumerator_21487.current (HERE).readProperty_isEndOfTemplateMark (), enumerator_21487.current (HERE).readProperty_nonAtomicSelection ().operator_not (SOURCE_FILE ("lexique-component.galgas4", 550)), var_terminalStyleIndex_20812, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 545)) ;
+    GGS_lexicalExplicitTokenListMap var_lexicalTokenListMap_21667 = GGS_lexicalExplicitTokenListMap::init (inCompiler COMMA_HERE) ;
+    GGS_sortedTokenArray var_tokenSortedlist_21703 = GGS_sortedTokenArray::init (inCompiler COMMA_HERE) ;
+    UpEnumerator__5B_lexicalListEntryAST_5D_ enumerator_21770 (enumerator_21046.current (HERE).readProperty_mEntryList ()) ;
+    while (enumerator_21770.hasCurrentObject ()) {
+      GGS_string var_syntaxErrorMessage_21796 = enumerator_21046.current (HERE).readProperty_mSyntaxErrorMessage ().readProperty_string ().getter_replacing (GGS_string ("%K"), enumerator_21770.current (HERE).readProperty_mTerminalSpelling ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 559)) ;
+      var_lexiqueAnalysisContext_19395.mProperty_mTerminalList.plusPlusAssignOperation (GGS_terminalAST::init_21__21__21__21_isEndOfTemplateMark_21_atomicSelection_21_ (enumerator_21770.current (HERE).readProperty_mTerminalSpelling (), var_argumentTypeList_21293, var_syntaxErrorMessage_21796, enumerator_21770.current (HERE).readProperty_isEndOfTemplateMark (), enumerator_21770.current (HERE).readProperty_nonAtomicSelection ().operator_not (SOURCE_FILE ("lexique-component.galgas4", 565)), var_terminalStyleIndex_21095, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 560)) ;
       {
-      var_lexiqueAnalysisContext_19112.mProperty_mTerminalMap.setter_insertKey (enumerator_21487.current (HERE).readProperty_mTerminalSpelling (), var_argumentTypeList_21010, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 553)) ;
+      var_lexiqueAnalysisContext_19395.mProperty_mTerminalMap.setter_insertKey (enumerator_21770.current (HERE).readProperty_mTerminalSpelling (), var_argumentTypeList_21293, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 568)) ;
       }
       {
-      var_lexicalTokenListMap_21384.setter_insertKey (enumerator_21487.current (HERE).readProperty_mEntrySpelling (), enumerator_21487.current (HERE).readProperty_mTerminalSpelling (), enumerator_21487.current (HERE).readProperty_nonAtomicSelection (), enumerator_21487.current (HERE).readProperty_isEndOfTemplateMark (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 554)) ;
+      var_lexicalTokenListMap_21667.setter_insertKey (enumerator_21770.current (HERE).readProperty_mEntrySpelling (), enumerator_21770.current (HERE).readProperty_mTerminalSpelling (), enumerator_21770.current (HERE).readProperty_nonAtomicSelection (), enumerator_21770.current (HERE).readProperty_isEndOfTemplateMark (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 569)) ;
       }
-      var_tokenSortedlist_21420.plusPlusAssignOperation (GGS_sortedToken::init_21__21__21_ (enumerator_21487.current (HERE).readProperty_mEntrySpelling ().readProperty_string ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 560)), enumerator_21487.current (HERE).readProperty_mEntrySpelling ().readProperty_string (), enumerator_21487.current (HERE).readProperty_mTerminalSpelling ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 560)) ;
-      var_lexiqueAnalysisContext_19112.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_21487.current (HERE).readProperty_mEntrySpelling ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 561)) ;
-      enumerator_21487.gotoNextObject () ;
+      var_tokenSortedlist_21703.plusPlusAssignOperation (GGS_sortedToken::init_21__21__21_ (enumerator_21770.current (HERE).readProperty_mEntrySpelling ().readProperty_string ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 575)), enumerator_21770.current (HERE).readProperty_mEntrySpelling ().readProperty_string (), enumerator_21770.current (HERE).readProperty_mTerminalSpelling ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 575)) ;
+      var_lexiqueAnalysisContext_19395.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_21770.current (HERE).readProperty_mEntrySpelling ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 576)) ;
+      enumerator_21770.gotoNextObject () ;
     }
     {
-    var_lexiqueAnalysisContext_19112.mProperty_mLexicalTokenListMap.setter_insertKey (enumerator_20763.current (HERE).readProperty_mName (), var_lexicalTokenListMap_21384, var_tokenSortedlist_21420, GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 563)) ;
+    var_lexiqueAnalysisContext_19395.mProperty_mLexicalTokenListMap.setter_insertKey (enumerator_21046.current (HERE).readProperty_mName (), var_lexicalTokenListMap_21667, var_tokenSortedlist_21703, GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 578)) ;
     }
-    enumerator_20763.gotoNextObject () ;
+    enumerator_21046.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_7 = this ;
-  UpEnumerator__5B_lexicalMessageDeclarationAST_5D_ enumerator_22704 (temp_7.readProperty_mLexicalMessageDeclarationListAST ()) ;
-  while (enumerator_22704.hasCurrentObject ()) {
+  UpEnumerator__5B_lexicalMessageDeclarationAST_5D_ enumerator_22987 (temp_7.readProperty_mLexicalMessageDeclarationListAST ()) ;
+  while (enumerator_22987.hasCurrentObject ()) {
     {
-    var_lexiqueAnalysisContext_19112.mProperty_mLexicalMessageMap.setter_insertKey (enumerator_22704.current (HERE).readProperty_mMessageName (), enumerator_22704.current (HERE).readProperty_mMessageValue (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 567)) ;
+    var_lexiqueAnalysisContext_19395.mProperty_mLexicalMessageMap.setter_insertKey (enumerator_22987.current (HERE).readProperty_mMessageName (), enumerator_22987.current (HERE).readProperty_mMessageValue (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 582)) ;
     }
-    enumerator_22704.gotoNextObject () ;
+    enumerator_22987.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_8 = this ;
-  UpEnumerator__5B_lexicalRoutineAST_5D_ enumerator_22958 (temp_8.readProperty_mLexicalRoutineListAST ()) ;
-  while (enumerator_22958.hasCurrentObject ()) {
-    extensionMethod_checkLexicalRule (enumerator_22958.current (HERE), var_lexiqueAnalysisContext_19112, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 571)) ;
-    enumerator_22958.gotoNextObject () ;
+  UpEnumerator__5B_lexicalRoutineAST_5D_ enumerator_23241 (temp_8.readProperty_mLexicalRoutineListAST ()) ;
+  while (enumerator_23241.hasCurrentObject ()) {
+    extensionMethod_checkLexicalRule (enumerator_23241.current (HERE), var_lexiqueAnalysisContext_19395, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 586)) ;
+    enumerator_23241.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_9 = this ;
-  UpEnumerator__5B_abstractLexicalRuleAST_5D_ enumerator_23127 (temp_9.readProperty_mLexicalRuleListAST ()) ;
-  while (enumerator_23127.hasCurrentObject ()) {
-    callExtensionMethod_checkLexicalRule ((cPtr_abstractLexicalRuleAST *) enumerator_23127.current (HERE).ptr (), var_lexiqueAnalysisContext_19112, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 575)) ;
-    enumerator_23127.gotoNextObject () ;
+  UpEnumerator__5B_abstractLexicalRuleAST_5D_ enumerator_23410 (temp_9.readProperty_mLexicalRuleListAST ()) ;
+  while (enumerator_23410.hasCurrentObject ()) {
+    callExtensionMethod_checkLexicalRule ((cPtr_abstractLexicalRuleAST *) enumerator_23410.current (HERE).ptr (), var_lexiqueAnalysisContext_19395, inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 590)) ;
+    enumerator_23410.gotoNextObject () ;
   }
-  UpEnumerator_lexicalMessageMap enumerator_23322 (var_lexiqueAnalysisContext_19112.readProperty_mLexicalMessageMap ()) ;
-  while (enumerator_23322.hasCurrentObject ()) {
+  UpEnumerator_lexicalMessageMap enumerator_23605 (var_lexiqueAnalysisContext_19395.readProperty_mLexicalMessageMap ()) ;
+  while (enumerator_23605.hasCurrentObject ()) {
     GalgasBool test_10 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_10) {
-      test_10 = enumerator_23322.current (HERE).readProperty_mMessageIsUsed ().operator_not (SOURCE_FILE ("lexique-component.galgas4", 579)).boolEnum () ;
+      test_10 = enumerator_23605.current (HERE).readProperty_mMessageIsUsed ().operator_not (SOURCE_FILE ("lexique-component.galgas4", 594)).boolEnum () ;
       if (GalgasBool::boolTrue == test_10) {
         GenericArray <FixItDescription> fixItArray11 ;
-        inCompiler->emitSemanticWarning (enumerator_23322.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("unused message"), fixItArray11  COMMA_SOURCE_FILE ("lexique-component.galgas4", 580)) ;
+        inCompiler->emitSemanticWarning (enumerator_23605.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("unused message"), fixItArray11  COMMA_SOURCE_FILE ("lexique-component.galgas4", 595)) ;
       }
     }
-    enumerator_23322.gotoNextObject () ;
+    enumerator_23605.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_12 = this ;
-  UpEnumerator__5B_templateDelimitor_32_AST_5D_ enumerator_23543 (temp_12.readProperty_mTemplateDelimitorListAST ()) ;
-  while (enumerator_23543.hasCurrentObject ()) {
-    var_lexiqueAnalysisContext_19112.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_23543.current (HERE).readProperty_mStartString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 585)) ;
-    var_lexiqueAnalysisContext_19112.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_23543.current (HERE).readProperty_mEndString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 586)) ;
-    var_lexiqueAnalysisContext_19112.mProperty_mTemplateDelimitorList.plusPlusAssignOperation (GGS_templateDelimitorAST::init_21__21__21_ (enumerator_23543.current (HERE).readProperty_mStartString (), enumerator_23543.current (HERE).readProperty_mEndString (), enumerator_23543.current (HERE).readProperty_mPreserved (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 587)) ;
-    enumerator_23543.gotoNextObject () ;
+  UpEnumerator__5B_templateDelimitor_32_AST_5D_ enumerator_23826 (temp_12.readProperty_mTemplateDelimitorListAST ()) ;
+  while (enumerator_23826.hasCurrentObject ()) {
+    var_lexiqueAnalysisContext_19395.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_23826.current (HERE).readProperty_mStartString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 600)) ;
+    var_lexiqueAnalysisContext_19395.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_23826.current (HERE).readProperty_mEndString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 601)) ;
+    var_lexiqueAnalysisContext_19395.mProperty_mTemplateDelimitorList.plusPlusAssignOperation (GGS_templateDelimitorAST::init_21__21__21_ (enumerator_23826.current (HERE).readProperty_mStartString (), enumerator_23826.current (HERE).readProperty_mEndString (), enumerator_23826.current (HERE).readProperty_mPreserved (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 602)) ;
+    enumerator_23826.gotoNextObject () ;
   }
-  GGS_stringset var_indexNameSet_23936 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_indexNameSet_24219 = GGS_stringset::init (inCompiler COMMA_HERE) ;
   const GGS_lexiqueComponentAST temp_13 = this ;
-  UpEnumerator__5B_indexingAST_5D_ enumerator_23977 (temp_13.readProperty_mIndexingListAST ()) ;
-  while (enumerator_23977.hasCurrentObject ()) {
+  UpEnumerator__5B_indexingAST_5D_ enumerator_24260 (temp_13.readProperty_mIndexingListAST ()) ;
+  while (enumerator_24260.hasCurrentObject ()) {
     GalgasBool test_14 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_14) {
-      test_14 = var_indexNameSet_23936.getter_contains (enumerator_23977.current (HERE).readProperty_mIndexName ().readProperty_string () COMMA_SOURCE_FILE ("lexique-component.galgas4", 591)).boolEnum () ;
+      test_14 = var_indexNameSet_24219.getter_contains (enumerator_24260.current (HERE).readProperty_mIndexName ().readProperty_string () COMMA_SOURCE_FILE ("lexique-component.galgas4", 606)).boolEnum () ;
       if (GalgasBool::boolTrue == test_14) {
         GenericArray <FixItDescription> fixItArray15 ;
-        inCompiler->emitSemanticError (enumerator_23977.current (HERE).readProperty_mIndexName ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_23977.current (HERE).readProperty_mIndexName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 592)).add_operation (GGS_string ("' index is already declared"), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 592)), fixItArray15  COMMA_SOURCE_FILE ("lexique-component.galgas4", 592)) ;
+        inCompiler->emitSemanticError (enumerator_24260.current (HERE).readProperty_mIndexName ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_24260.current (HERE).readProperty_mIndexName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 607)).add_operation (GGS_string ("' index is already declared"), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 607)), fixItArray15  COMMA_SOURCE_FILE ("lexique-component.galgas4", 607)) ;
       }
     }
-    var_indexNameSet_23936.plusPlusAssignOperation (enumerator_23977.current (HERE).readProperty_mIndexName ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 594)) ;
-    enumerator_23977.gotoNextObject () ;
+    var_indexNameSet_24219.plusPlusAssignOperation (enumerator_24260.current (HERE).readProperty_mIndexName ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 609)) ;
+    enumerator_24260.gotoNextObject () ;
   }
   const GGS_lexiqueComponentAST temp_16 = this ;
-  UpEnumerator__5B_templateReplacementAST_5D_ enumerator_24303 (temp_16.readProperty_mTemplateReplacementListAST ()) ;
-  while (enumerator_24303.hasCurrentObject ()) {
-    var_lexiqueAnalysisContext_19112.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_24303.current (HERE).readProperty_mMatchString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 598)) ;
-    var_lexiqueAnalysisContext_19112.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_24303.current (HERE).readProperty_mReplacementString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 599)) ;
-    enumerator_24303.gotoNextObject () ;
+  UpEnumerator__5B_templateReplacementAST_5D_ enumerator_24586 (temp_16.readProperty_mTemplateReplacementListAST ()) ;
+  while (enumerator_24586.hasCurrentObject ()) {
+    var_lexiqueAnalysisContext_19395.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_24586.current (HERE).readProperty_mMatchString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 613)) ;
+    var_lexiqueAnalysisContext_19395.mProperty_mUnicodeStringToGenerate.plusPlusAssignOperation (enumerator_24586.current (HERE).readProperty_mReplacementString ().readProperty_string ()  COMMA_SOURCE_FILE ("lexique-component.galgas4", 614)) ;
+    enumerator_24586.gotoNextObject () ;
   }
   GalgasBool test_17 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_17) {
-    test_17 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("lexique-component.galgas4", 603)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_17 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("lexique-component.galgas4", 618)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_17) {
       const GGS_lexiqueComponentAST temp_18 = this ;
       const GGS_lexiqueComponentAST temp_19 = this ;
       const GGS_lexiqueComponentAST temp_20 = this ;
       const GGS_lexiqueComponentAST temp_21 = this ;
       const GGS_lexiqueComponentAST temp_22 = this ;
-      GGS_string var_headerContents_24697 = GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (temp_18.readProperty_mLexiqueComponentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique-component.galgas4", 606)), temp_19.readProperty_mLexicalListDeclarationListAST (), var_lexiqueAnalysisContext_19112, temp_20.readProperty_mTemplateDelimitorListAST (), temp_21.readProperty_mIndexingListAST (), var_lexiqueAnalysisContext_19112.readProperty_mUnicodeStringToGenerate (), temp_22.readProperty_mLexicalRoutineListAST (), inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 605)) ;
+      GGS_string var_headerContents_24980 = GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (temp_18.readProperty_mLexiqueComponentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique-component.galgas4", 621)), temp_19.readProperty_mLexicalListDeclarationListAST (), var_lexiqueAnalysisContext_19395, temp_20.readProperty_mTemplateDelimitorListAST (), temp_21.readProperty_mIndexingListAST (), var_lexiqueAnalysisContext_19395.readProperty_mUnicodeStringToGenerate (), temp_22.readProperty_mLexicalRoutineListAST (), inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 620)) ;
       const GGS_lexiqueComponentAST temp_23 = this ;
       const GGS_lexiqueComponentAST temp_24 = this ;
       const GGS_lexiqueComponentAST temp_25 = this ;
@@ -694,7 +694,7 @@ void cPtr_lexiqueComponentAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & /*
       const GGS_lexiqueComponentAST temp_27 = this ;
       const GGS_lexiqueComponentAST temp_28 = this ;
       const GGS_lexiqueComponentAST temp_29 = this ;
-      GGS_string var_cppContents_25097 = GGS_lexiqueGenerationTemplates::class_func_implementationZone_32_Galgas_33_ (temp_23.readProperty_mLexiqueComponentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique-component.galgas4", 616)), extensionGetter_useLoopLocalVar (temp_24.readProperty_mLexicalRuleListAST (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 617)), var_lexiqueAnalysisContext_19112.readProperty_mLexicalAttributeMap (), var_lexiqueAnalysisContext_19112.readProperty_mLexicalMessageMap (), var_lexiqueAnalysisContext_19112.readProperty_mTerminalList (), var_lexiqueAnalysisContext_19112.readProperty_mLexicalTokenListMap (), var_lexiqueAnalysisContext_19112.readProperty_mUnicodeStringToGenerate (), temp_25.readProperty_mLexicalRuleListAST (), temp_26.readProperty_mLexicalRoutineListAST (), var_lexiqueAnalysisContext_19112, temp_27.readProperty_mTemplateDelimitorListAST (), temp_28.readProperty_mLexiqueComponentName ().readProperty_string (), temp_29.readProperty_mTemplateReplacementListAST (), inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 615)) ;
+      GGS_string var_cppContents_25380 = GGS_lexiqueGenerationTemplates::class_func_implementationZone_32_Galgas_33_ (temp_23.readProperty_mLexiqueComponentName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("lexique-component.galgas4", 631)), extensionGetter_useLoopLocalVar (temp_24.readProperty_mLexicalRuleListAST (), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 632)), var_lexiqueAnalysisContext_19395.readProperty_mLexicalAttributeMap (), var_lexiqueAnalysisContext_19395.readProperty_mLexicalMessageMap (), var_lexiqueAnalysisContext_19395.readProperty_mTerminalList (), var_lexiqueAnalysisContext_19395.readProperty_mLexicalTokenListMap (), var_lexiqueAnalysisContext_19395.readProperty_mUnicodeStringToGenerate (), temp_25.readProperty_mLexicalRuleListAST (), temp_26.readProperty_mLexicalRoutineListAST (), var_lexiqueAnalysisContext_19395, temp_27.readProperty_mTemplateDelimitorListAST (), temp_28.readProperty_mLexiqueComponentName ().readProperty_string (), temp_29.readProperty_mTemplateReplacementListAST (), inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 630)) ;
       const GGS_lexiqueComponentAST temp_30 = this ;
       const GGS_lexiqueComponentAST temp_31 = this ;
       const GGS_lexiqueComponentAST temp_32 = this ;
@@ -702,10 +702,10 @@ void cPtr_lexiqueComponentAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & /*
       const GGS_lexiqueComponentAST temp_34 = this ;
       const GGS_lexiqueComponentAST temp_35 = this ;
       const GGS_lexiqueComponentAST temp_36 = this ;
-      GGS_string var_swiftUIImplementation_25824 = GGS_lexiqueGenerationTemplates::class_func_swiftUIImplementationZone_32_ (GGS_string ("lexique-").add_operation (temp_30.readProperty_mLexiqueComponentName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("lexique-component.galgas4", 632)), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 632)).add_operation (GGS_string ("-swiftui"), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 632)), temp_31.readProperty_mLexiqueComponentName ().readProperty_string (), var_lexiqueAnalysisContext_19112.readProperty_mLexicalAttributeMap (), var_lexiqueAnalysisContext_19112.readProperty_mLexicalMessageMap (), var_lexiqueAnalysisContext_19112.readProperty_mTerminalList (), var_lexiqueAnalysisContext_19112.readProperty_mUnicodeStringToGenerate (), temp_32.readProperty_mLexicalRuleListAST (), temp_33.readProperty_mLexicalRoutineListAST (), var_lexiqueAnalysisContext_19112, temp_34.readProperty_mTemplateReplacementListAST (), temp_35.readProperty_mIndexingListAST (), temp_36.readProperty_mTemplateDelimitorListAST (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_lexicalStyleMap ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 644)), inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 631)) ;
+      GGS_string var_swiftUIImplementation_26107 = GGS_lexiqueGenerationTemplates::class_func_swiftUIImplementationZone_32_ (GGS_string ("lexique-").add_operation (temp_30.readProperty_mLexiqueComponentName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("lexique-component.galgas4", 647)), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 647)).add_operation (GGS_string ("-swiftui"), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 647)), temp_31.readProperty_mLexiqueComponentName ().readProperty_string (), var_lexiqueAnalysisContext_19395.readProperty_mLexicalAttributeMap (), var_lexiqueAnalysisContext_19395.readProperty_mLexicalMessageMap (), var_lexiqueAnalysisContext_19395.readProperty_mTerminalList (), var_lexiqueAnalysisContext_19395.readProperty_mUnicodeStringToGenerate (), temp_32.readProperty_mLexicalRuleListAST (), temp_33.readProperty_mLexicalRoutineListAST (), var_lexiqueAnalysisContext_19395, temp_34.readProperty_mTemplateReplacementListAST (), temp_35.readProperty_mIndexingListAST (), temp_36.readProperty_mTemplateDelimitorListAST (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_lexicalStyleMap ().getter_count (SOURCE_FILE ("lexique-component.galgas4", 659)), inCompiler  COMMA_SOURCE_FILE ("lexique-component.galgas4", 646)) ;
       const GGS_lexiqueComponentAST temp_37 = this ;
       const GGS_lexiqueComponentAST temp_38 = this ;
-      ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_lexiqueDeclarationForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (GGS_string::makeEmptyString (), GGS_bool (true), GGS_string ("lexique-").add_operation (temp_37.readProperty_mLexiqueComponentName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("lexique-component.galgas4", 650)), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 650)), temp_38.readProperty_mLexiqueComponentName ().readProperty_string (), GGS_string::makeEmptyString (), var_headerContents_24697, var_cppContents_25097, var_swiftUIImplementation_25824, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 647)) ;
+      ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_lexiqueDeclarationForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (GGS_string::makeEmptyString (), GGS_bool (true), GGS_string ("lexique-").add_operation (temp_37.readProperty_mLexiqueComponentName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("lexique-component.galgas4", 665)), inCompiler COMMA_SOURCE_FILE ("lexique-component.galgas4", 665)), temp_38.readProperty_mLexiqueComponentName ().readProperty_string (), GGS_string::makeEmptyString (), var_headerContents_24980, var_cppContents_25380, var_swiftUIImplementation_26107, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexique-component.galgas4", 662)) ;
     }
   }
 }

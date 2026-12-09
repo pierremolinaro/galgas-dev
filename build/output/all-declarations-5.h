@@ -654,12 +654,12 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgasGUIComponent
 
 extern const DirectoryWrapper gWrapperDirectory_0_guiGenerationTemplates ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @guiGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 class GGS_guiGenerationTemplates final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -5161,12 +5161,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_buildOptionGenerationTemplate 
 extern const DirectoryWrapper gWrapperDirectory_1_buildOptionGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_buildOptionGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @buildOptionGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_buildOptionGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -5562,12 +5562,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_buildOptionStringGenerationTem
 extern const DirectoryWrapper gWrapperDirectory_1_buildOptionStringGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_buildOptionStringGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @buildOptionStringGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_buildOptionStringGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -6320,12 +6320,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_predefinedTypeGenerationTempla
 extern const DirectoryWrapper gWrapperDirectory_1_predefinedTypeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_predefinedTypeGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @predefinedTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_predefinedTypeGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -8167,12 +8167,12 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ;
 
 extern const DirectoryWrapper gWrapperDirectory_0_programFileGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @programFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_programFileGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -9632,12 +9632,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_arrayTypeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_arrayTypeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_arrayTypeGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @arrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_arrayTypeGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters

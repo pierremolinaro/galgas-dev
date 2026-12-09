@@ -454,12 +454,12 @@ extern const DirectoryWrapper gWrapperDirectory_6_typeDumpGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_7_typeDumpGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_8_typeDumpGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @typeDumpGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeDumpGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -3571,12 +3571,12 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_BuildFile_5D_ ;
 extern const DirectoryWrapper gWrapperDirectory_0_xcodeProjectGenerationFilewrapper ;
 extern const DirectoryWrapper gWrapperDirectory_1_xcodeProjectGenerationFilewrapper ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @xcodeProjectGenerationFilewrapper
 //--------------------------------------------------------------------------------------------------
 
 class GGS_xcodeProjectGenerationFilewrapper final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters

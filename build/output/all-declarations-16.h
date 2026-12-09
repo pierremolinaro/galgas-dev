@@ -1557,6 +1557,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
 
   public: virtual int32_t select_galgas_34_ExpressionSyntax_28 (Lexique_galgasScanner_34_ *) ;
 
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_29 (Lexique_galgasScanner_34_ *) ;
+
   public: virtual int32_t select_galgas_34_ParameterArgumentSyntax_0 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_ParameterArgumentSyntax_1 (Lexique_galgasScanner_34_ *) ;
@@ -1874,6 +1876,10 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_26 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_27 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_28 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_LexiqueComponentSyntax_29 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_GuiComponentSyntax_0 (Lexique_galgasScanner_34_ *) ;
 

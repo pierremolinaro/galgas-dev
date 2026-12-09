@@ -147,30 +147,33 @@ class AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  final func notTestForInputString (_ inTestedString : String,
+  final func notTestForInputString (_ inTestedStringArray : [String],
+                                    advanceOnMatch inAdvanceOnMatch : Bool,
                                     error ioScanningOk : inout Bool) -> Bool {
-    var loop = false
-    let testedString = inTestedString as NSString
-    if (self.mCurrentLocation + testedString.length) <= self.mSourceString.length {
-      var same = true
-      var idx = 0
-      while same && (idx < testedString.length) {
-        same = testedString.character (at: idx) == self.mSourceString.character (at: self.mCurrentLocation + idx)
-        idx += 1
-      }
-      loop = !same
-    //--- Advance if found
-      if loop {
-        self.advance ()
+    for str in inTestedStringArray {
+      let testedString = str as NSString
+      if (self.mCurrentLocation + testedString.length) > self.mSourceString.length {
+        ioScanningOk = false
+        return false
       }else{
-        for _ in 0 ..< testedString.length {
-          self.advance ()
+        var same = true
+        var idx = 0
+        while same, idx < testedString.length, (self.mCurrentLocation + idx) < self.mSourceString.length {
+          same = testedString.character (at: idx) == self.mSourceString.character (at: self.mCurrentLocation + idx)
+          idx += 1
+        }
+        if same, (self.mCurrentLocation + idx) < self.mSourceString.length {
+          if inAdvanceOnMatch {
+            for _ in 0 ..< testedString.length {
+              self.advance ()
+            }
+          }
+          return false
         }
       }
-    }else{
-      ioScanningOk = false
     }
-    return loop
+    self.advance ()
+    return true
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

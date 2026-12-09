@@ -388,6 +388,7 @@ const GALGAS_TypeDescriptor * GGS_dictionaryTypeForGeneration::staticTypeDescrip
   return & kTypeDescriptor_GALGAS_dictionaryTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper dictionaryGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -459,6 +460,7 @@ const DirectoryWrapper gWrapperDirectory_0_dictionaryGenerationTemplate (
   1,
   gWrapperAllDirectories_dictionaryGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -1323,6 +1325,7 @@ const GALGAS_TypeDescriptor * GGS_structTypeForGeneration::staticTypeDescriptor 
   return & kTypeDescriptor_GALGAS_structTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper structureGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -1394,6 +1397,7 @@ const DirectoryWrapper gWrapperDirectory_0_structureGenerationTemplate (
   1,
   gWrapperAllDirectories_structureGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4615,6 +4619,7 @@ const GALGAS_TypeDescriptor * GGS_enumTypeForGeneration::staticTypeDescriptor (v
   return & kTypeDescriptor_GALGAS_enumTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper enumGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -4686,6 +4691,7 @@ const DirectoryWrapper gWrapperDirectory_0_enumGenerationTemplate (
   1,
   gWrapperAllDirectories_enumGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5504,6 +5510,7 @@ const GALGAS_TypeDescriptor * GGS_optionSetTypeForGeneration::staticTypeDescript
   return & kTypeDescriptor_GALGAS_optionSetTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper structGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -5575,6 +5582,7 @@ const DirectoryWrapper gWrapperDirectory_0_structGenerationTemplate (
   1,
   gWrapperAllDirectories_structGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -6757,6 +6765,7 @@ const GALGAS_TypeDescriptor * GGS_graphDeclarationForGeneration::staticTypeDescr
   return & kTypeDescriptor_GALGAS_graphDeclarationForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper graphGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -6828,6 +6837,7 @@ const DirectoryWrapper gWrapperDirectory_0_graphGenerationTemplate (
   1,
   gWrapperAllDirectories_graphGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7942,6 +7952,7 @@ const GALGAS_TypeDescriptor * GGS_optionalTypeForGeneration::staticTypeDescripto
   return & kTypeDescriptor_GALGAS_optionalTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper optionalTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -8013,6 +8024,7 @@ const DirectoryWrapper gWrapperDirectory_0_optionalTypeGenerationTemplate (
   1,
   gWrapperAllDirectories_optionalTypeGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -11559,6 +11571,7 @@ const GALGAS_TypeDescriptor * GGS_mapTypeForGeneration::staticTypeDescriptor (vo
   return & kTypeDescriptor_GALGAS_mapTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper mapGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -11630,6 +11643,7 @@ const DirectoryWrapper gWrapperDirectory_0_mapGenerationTemplate (
   1,
   gWrapperAllDirectories_mapGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

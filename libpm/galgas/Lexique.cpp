@@ -397,28 +397,33 @@ bool Lexique::testForInputUTF32String (const std::initializer_list <utf32> & inT
 
 //--------------------------------------------------------------------------------------------------
 
-bool Lexique::notTestForInputUTF32String (const std::initializer_list <utf32> & inTestCstring,
+bool Lexique::notTestForInputUTF32String (const std::initializer_list <std::initializer_list <utf32>> & inStringArray,
+                                          const bool inAdvanceOnMatch,
                                           const char * inEndOfFileErrorMessage
                                           COMMA_LOCATION_ARGS) {
-  bool ok = sourceText ().readCharOrNul (mCurrentLocation.index () COMMA_HERE).u32 () != '\0' ;
-  if (! ok) { // End of input file reached
+  bool found = sourceText ().readCharOrNul (mCurrentLocation.index () COMMA_HERE).u32 () != '\0' ;
+  if (!found) { // End of input file reached
     lexicalError (inEndOfFileErrorMessage COMMA_THERE) ;
   }else{
   //--- Test
-    ok = false ;
-    int32_t i = 0 ;
-    for (auto it = inTestCstring.begin () ; (it != inTestCstring.end ()) && ! ok ; it++) {
-      ok = sourceText ().readCharOrNul (mCurrentLocation.index () + i COMMA_HERE) != (* it) ;
-      i += 1 ;
+    found = false ;
+    for (auto str = inStringArray.begin () ; (str != inStringArray.end ()) && !found ; str++) {
+      int32_t i = 0 ;
+      found = true ;
+      for (auto it = str->begin () ; (it != str->end ()) && found ; it++) {
+        found = sourceText ().readCharOrNul (mCurrentLocation.index () + i COMMA_HERE) == (* it) ;
+        i += 1 ;
+      }
+      if (found && inAdvanceOnMatch) {
+        advance (int32_t (str->size ())) ;
+      }
     }
-    if (ok) {
+    if (!found) {
       advance () ;
-    }else{
-      advance (int32_t (inTestCstring.size ())) ;
     }
   }
 //---
-  return ok ;
+  return !found ;
 }
 
 //--------------------------------------------------------------------------------------------------

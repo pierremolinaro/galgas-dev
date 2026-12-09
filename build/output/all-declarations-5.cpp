@@ -983,6 +983,7 @@ const GALGAS_TypeDescriptor * GGS__5B_galgasGUIComponentAST_5D_::staticTypeDescr
   return & kTypeDescriptor_GALGAS__5B_galgasGUIComponentAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper guiGenerationTemplates
 //--------------------------------------------------------------------------------------------------
@@ -1008,6 +1009,7 @@ const DirectoryWrapper gWrapperDirectory_0_guiGenerationTemplates (
   0,
   gWrapperAllDirectories_guiGenerationTemplates_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -6956,6 +6958,7 @@ const GALGAS_TypeDescriptor * GGS_buildOptionTypeForGeneration::staticTypeDescri
   return & kTypeDescriptor_GALGAS_buildOptionTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper buildOptionGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -7027,6 +7030,7 @@ const DirectoryWrapper gWrapperDirectory_0_buildOptionGenerationTemplate (
   1,
   gWrapperAllDirectories_buildOptionGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7823,6 +7827,7 @@ const GALGAS_TypeDescriptor * GGS_buildOptionStringTypeForGeneration::staticType
   return & kTypeDescriptor_GALGAS_buildOptionStringTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper buildOptionStringGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -7894,6 +7899,7 @@ const DirectoryWrapper gWrapperDirectory_0_buildOptionStringGenerationTemplate (
   1,
   gWrapperAllDirectories_buildOptionStringGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -8811,6 +8817,7 @@ const GALGAS_TypeDescriptor * GGS__5B_propertyInCollectionAST_5D_::staticTypeDes
   return & kTypeDescriptor_GALGAS__5B_propertyInCollectionAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper predefinedTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -8882,6 +8889,7 @@ const DirectoryWrapper gWrapperDirectory_0_predefinedTypeGenerationTemplate (
   1,
   gWrapperAllDirectories_predefinedTypeGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -9059,7 +9067,7 @@ GGS_string GGS_predefinedTypeGenerationTemplate::class_func_f_36__34__5F_type (C
 GGS_string GGS_predefinedTypeGenerationTemplate::class_func_string_5F_type (Compiler * /* inCompiler */
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
   String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   @string type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_string final : public AC_GALGAS_root {\n//--------------------------------- Private data members\n  private: bool mIsValid ;\n  private: String mString ;\n\n//--------------------------------- Accessors\n  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }\n  public: VIRTUAL_IN_DEBUG void drop (void) override ;\n  public: inline String stringValue (void) const { return mString ; }\n\n//--------------------------------- Default constructor\n  public: GGS_string (void) ;\n\n//--------------------------------- Constructor for making an empty string\n  public: static GGS_string makeEmptyString (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_string (const String & inValue) ;\n\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;\n  #endif\n\n") ;
+  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   @string type\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_string final : public AC_GALGAS_root {\n//--------------------------------- Private data members\n  private: bool mIsValid ;\n  private: String mString ;\n\n//--------------------------------- Accessors\n  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }\n  public: VIRTUAL_IN_DEBUG void drop (void) override ;\n  public: inline String stringValue (void) const { return mString ; }\n\n//--------------------------------- Default constructor\n  public: GGS_string (void) ;\n\n//--------------------------------- Constructor for making an empty string\n  public: static GGS_string makeEmptyString (void) ;\n\n//--------------------------------- Native constructor\n  public: GGS_string (const String & inValue) ;\n\n  #ifndef DO_NOT_GENERATE_CHECKINGS\n    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;\n  #endif\n\n//--------------------------------- Append C String\n  public: void appendCString (const char * inCString) ;\n\n") ;
   return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
@@ -11697,6 +11705,7 @@ const GALGAS_TypeDescriptor * GGS__5B_productionRuleForGrammarAnalysis_5D_::stat
   return & kTypeDescriptor_GALGAS__5B_productionRuleForGrammarAnalysis_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper programFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -11722,6 +11731,7 @@ const DirectoryWrapper gWrapperDirectory_0_programFileGenerationTemplate (
   0,
   gWrapperAllDirectories_programFileGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -14285,6 +14295,7 @@ const GALGAS_TypeDescriptor * GGS_arrayTypeForGeneration::staticTypeDescriptor (
   return & kTypeDescriptor_GALGAS_arrayTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper arrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -14356,6 +14367,7 @@ const DirectoryWrapper gWrapperDirectory_0_arrayTypeGenerationTemplate (
   1,
   gWrapperAllDirectories_arrayTypeGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

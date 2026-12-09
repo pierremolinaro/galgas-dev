@@ -38,7 +38,7 @@ rule "<!--" {
     enterCharacterIntoString (!?tokenString !''' )
   while '\u{1}' -> ',' | '.' -> '\u{10FFFF}' :
     enterCharacterIntoString (!?tokenString !* )
-  while ~ "-->" error incorrectCommentError :
+  while ~ ("-->") error incorrectCommentError :
     enterCharacterIntoString (!?tokenString !'-' )
   end
   send $comment$
@@ -86,7 +86,7 @@ rule '"' {
     enterCharacterIntoString (!?tokenString !'"' )
   while "&apos;" :
     enterCharacterIntoString (!?tokenString !''' )
-  while ~ "\"" error incorrectAttributeEnd :
+  while ~ ("\"") error incorrectAttributeEnd :
     enterCharacterIntoString (!?tokenString !* )
   end
   send $value$
@@ -104,7 +104,7 @@ rule ''' {
     enterCharacterIntoString (!?tokenString !'"' )
   while "&apos;" :
     enterCharacterIntoString (!?tokenString !''' )
-  while ~ "'" error incorrectAttributeEnd :
+  while ~ ("'") error incorrectAttributeEnd :
     enterCharacterIntoString (!?tokenString !* )
   end
   send $value$

@@ -738,6 +738,7 @@ const GALGAS_TypeDescriptor * GGS_programRuleAST::staticTypeDescriptor (void) co
   return & kTypeDescriptor_GALGAS_programRuleAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper typeDumpGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -947,6 +948,7 @@ const DirectoryWrapper gWrapperDirectory_0_typeDumpGenerationTemplate (
   7,
   gWrapperAllDirectories_typeDumpGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -8393,6 +8395,7 @@ const GALGAS_TypeDescriptor * GGS__5B_BuildFile_5D_::staticTypeDescriptor (void)
   return & kTypeDescriptor_GALGAS__5B_BuildFile_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper xcodeProjectGenerationFilewrapper
 //--------------------------------------------------------------------------------------------------
@@ -8441,6 +8444,7 @@ const DirectoryWrapper gWrapperDirectory_0_xcodeProjectGenerationFilewrapper (
   1,
   gWrapperAllDirectories_xcodeProjectGenerationFilewrapper_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

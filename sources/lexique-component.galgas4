@@ -208,7 +208,7 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_factor>(!@lexicalExpressionAST outExpression) {
+  rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
     $"string"$ (?let string)
     outExpression = @lexicalStringMatchAST (string)
   }
@@ -217,10 +217,25 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
 
   rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
     $~$
-    $"string"$ (?let string)
+    $($
+    var [@lstring] stringArray = []
+    repeat
+      $"string"$ (?let string)
+      stringArray ++= string
+    while
+      $,$
+    end
+    $)$
+    let @bool advanceOnMatch
+    select
+      $#noAdvanceOnMatch$
+      advanceOnMatch = false 
+    or
+      advanceOnMatch = true
+    end
     $error$
     $identifier$ (?let errorMessage)
-    outExpression = @lexicalStringNotMatchAST (string, errorMessage)
+    outExpression = @lexicalStringNotMatchAST (stringArray, advanceOnMatch, errorMessage)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

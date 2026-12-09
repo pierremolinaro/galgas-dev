@@ -2218,6 +2218,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalErrorInstructionAST::staticTypeDescript
   return & kTypeDescriptor_GALGAS_lexicalErrorInstructionAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper projectCreationFileWrapper
 //--------------------------------------------------------------------------------------------------
@@ -2289,6 +2290,7 @@ const DirectoryWrapper gWrapperDirectory_0_projectCreationFileWrapper (
   1,
   gWrapperAllDirectories_projectCreationFileWrapper_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

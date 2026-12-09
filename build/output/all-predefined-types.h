@@ -259,6 +259,9 @@ class GGS_string final : public AC_GALGAS_root {
     public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
   #endif
 
+//--------------------------------- Append C String
+  public: void appendCString (const char * inCString) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers

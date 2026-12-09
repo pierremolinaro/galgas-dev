@@ -77,6 +77,12 @@ GGS_string GGS_string::makeEmptyString (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+void GGS_string::appendCString (const char * inCString) {
+  mString.appendCString (inCString) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {

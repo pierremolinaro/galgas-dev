@@ -262,6 +262,7 @@ lexique galgasScanner4 {
     "insertBefore" -> $#insertBefore$,
     "insertOrReplaceSetter" -> $#insertOrReplaceSetter$,
     "insertSetter" -> $#insertSetter$,
+    "noAdvanceOnMatch" -> $#noAdvanceOnMatch$,
     "nonAtomicSelection" -> $#nonAtomicSelection$,
     "preserved" -> $#preserved$,
     "replaceBy" -> $#replaceBy$,
@@ -449,9 +450,58 @@ lexique galgasScanner4 {
   
   rule "/*" {
     repeat
-    while ~ "*/" error incorrect_block_comment :
+    while ~ ("*/") error incorrect_block_comment :
     end
     drop $comment$
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   MULTI-LINE CHARACTER STRING
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  case $"""string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... \"\"\""
+  case $"""string#($ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... #("
+  case $)#string#($ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant )# ... #("
+  case $)#string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant )# ... \"\"\""
+
+  #errorMessage incorrectMultiLineCharacterStringEnd : "multi-line character string does not end with '\"\"\"' or '#('"
+
+  rule "\"\"\"" {
+    repeat
+    while '\\' :
+      backSlashEscape ()
+      enterCharacterIntoString (!?tokenString !charValue)
+    while ~ ("\"\"\"", "#(") #noAdvanceOnMatch error incorrectMultiLineCharacterStringEnd :
+      enterCharacterIntoString (!?tokenString !* )
+    end
+    select
+    case "\"\"\"" :
+      send $"""string"""$
+    case "#(" :
+      send $"""string#($
+    default
+      error incorrectMultiLineCharacterStringEnd
+    end
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule ")#" {
+    repeat
+    while '\\' :
+      backSlashEscape ()
+      enterCharacterIntoString (!?tokenString !charValue)
+    while ~ ("\"\"\"", "#(") #noAdvanceOnMatch error incorrectMultiLineCharacterStringEnd :
+      enterCharacterIntoString (!?tokenString !* )
+    end
+    select
+    case "\"\"\"" :
+      send $)#string"""$
+    case "#(" :
+      send $)#string#($
+    default
+      error incorrectMultiLineCharacterStringEnd
+    end
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -622,26 +672,6 @@ lexique galgasScanner4 {
     default
       send $<$
     end
-  }
-
-  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   MULTI-LINE CHARACTER STRING
-  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  case $"""string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... \"\"\""
-  case $"""string#($ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... #("
-
-  #errorMessage incorrectMultiLineCharacterStringEnd : "multi-line character string does not end with '\"\"\"' or '#('"
-
-  rule "\"\"\"" {
-    repeat
-    while '\\' :
-      backSlashEscape ()
-      enterCharacterIntoString (!?tokenString !charValue)
-    while ~ "\"\"\"" error incorrectMultiLineCharacterStringEnd : // | ~ "#(" error incorrectMultiLineCharacterStringEnd :
-      enterCharacterIntoString (!?tokenString !* )
-    end
-    send $"""string"""$
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -546,6 +546,7 @@ const GALGAS_TypeDescriptor * GGS_formalInputParameterForGeneration::staticTypeD
   return & kTypeDescriptor_GALGAS_formalInputParameterForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper typeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -635,6 +636,7 @@ const DirectoryWrapper gWrapperDirectory_0_typeGenerationTemplate (
   1,
   gWrapperAllDirectories_typeGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -2053,6 +2055,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_externTypeHeader_31_ (const GG
   result.appendString ("\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper semanticComponentGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -2078,6 +2081,7 @@ const DirectoryWrapper gWrapperDirectory_0_semanticComponentGenerationTemplate (
   0,
   gWrapperAllDirectories_semanticComponentGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3666,6 +3670,7 @@ const GALGAS_TypeDescriptor * GGS_semanticTypeForGeneration::staticTypeDescripto
   return & kTypeDescriptor_GALGAS_semanticTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper semanticFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -3691,6 +3696,7 @@ const DirectoryWrapper gWrapperDirectory_0_semanticFileGenerationTemplate (
   0,
   gWrapperAllDirectories_semanticFileGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -9102,6 +9108,7 @@ const GALGAS_TypeDescriptor * GGS_extensionMethodForGeneration::staticTypeDescri
   return & kTypeDescriptor_GALGAS_extensionMethodForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
@@ -9127,6 +9134,7 @@ const DirectoryWrapper gWrapperDirectory_0_grammarRulesInTexDocumentTemplate (
   0,
   gWrapperAllDirectories_grammarRulesInTexDocumentTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

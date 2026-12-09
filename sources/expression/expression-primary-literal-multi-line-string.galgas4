@@ -27,6 +27,14 @@ syntax extension galgas4ExpressionSyntax {
                  !@semanticExpressionAST outExpression ) {
     $"""string"""$ (?let literalString)
     outExpression = @multiLineLiteralStringExpressionAST (literalString)
+//    let s0 = """
+//      tddtydtyddytduyfyttydy
+//      vhghfbfbfbfhfbfbfbfb\u{30}
+//    """
+//    let s1 = """
+//      tddtydtyddytduyfyttydy
+//      vhghfbfbfbfhfbfbfbfb\u{30}
+//    #(
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -54,10 +62,6 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
                                            ?!@unifiedTypeMap _ioTypeMap,
                                            ?!@localVarManager _ioVariableMap,
                                            !@semanticExpressionForGeneration outExpression) {
-//    let s = """
-//      tddtydtyddytduyfyttydy
-//      vhghfbfbfbfhfbfbfbfb\u{30}
-//    """
     let lines = self.mString.string.componentsSeparatedByString ('\n')
     if lines.count < 2 then
       error self.mString : "a multi-line literal string should contain almost 2 lines" spoil outExpression

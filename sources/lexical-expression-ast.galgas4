@@ -206,30 +206,42 @@ final class @lexicalStringMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
-  private let @lstring mString
+  private let [@lstring] mStringArray
+  private let @bool advanceOnMatch
   private let @lstring mErrorMessage
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc checkLexicalExpression (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
-    ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= self.mString.string
+    for lstr in self.mStringArray do
+      ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= lstr.string
+    end
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mErrorMessage.string)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateSwiftConditionCode (?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
-    result = "self.notTestForInputString ("
-    result += self.mString.string.utf8RepresentationEscapingQuestionMark
-    result += ", error: &scanningOk)"
+    result = "self.notTestForInputString (["
+    for lstr in self.mStringArray
+      do result += lstr.string.utf8RepresentationEscapingQuestionMark
+      between result += ", "
+    end
+    result += "], advanceOnMatch: " + self.advanceOnMatch.cString + ", error: &scanningOk)"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateCppConditionCode (?context:let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
-    result = "notTestForInputUTF32String (kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
-    result += self.mString.string.identifierRepresentation
-    result += ", gLexicalMessage_"
+    result = "notTestForInputUTF32String ({"
+    for lstr in self.mStringArray
+    do
+      result += "kUnicodeString_" + inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
+      result += lstr.string.identifierRepresentation
+    between
+      result += ", "
+    end
+    result += "}, " + self.advanceOnMatch.cString + ", gLexicalMessage_"
     result += inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
     result += self.mErrorMessage.string
     result += " COMMA_LINE_AND_SOURCE_FILE)"

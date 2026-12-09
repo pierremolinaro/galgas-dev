@@ -11239,6 +11239,7 @@ const GALGAS_TypeDescriptor * GGS_lexiqueComponentAST::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS_lexiqueComponentAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper lexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
@@ -11264,6 +11265,7 @@ const DirectoryWrapper gWrapperDirectory_0_lexiqueGenerationTemplates (
   0,
   gWrapperAllDirectories_lexiqueGenerationTemplates_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -15203,6 +15205,7 @@ const GALGAS_TypeDescriptor * GGS_sortedLexicalStyleArray::staticTypeDescriptor 
   return & kTypeDescriptor_GALGAS_sortedLexicalStyleArray ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper lexicalTemplates
 //--------------------------------------------------------------------------------------------------
@@ -15228,6 +15231,7 @@ const DirectoryWrapper gWrapperDirectory_0_lexicalTemplates (
   0,
   gWrapperAllDirectories_lexicalTemplates_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

@@ -428,8 +428,8 @@ override proc @orShortExpressionForGeneration.generateExpression
   !@string outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
-  self.mLeftExpression.generateExpression
-    (!?ioGeneratedCode,
+  self.mLeftExpression.generateExpression (
+    !?ioGeneratedCode,
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,

@@ -1,0 +1,197 @@
+//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//--------------------------------------------------------------------------------------------------
+//! SYNTAX
+//--------------------------------------------------------------------------------------------------
+
+syntax extension galgas4ExpressionSyntax {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <primary> (?!@galgasDeclarationAST ioDeclarations,
+                 !@semanticExpressionAST outExpression) {
+    $"""string#($ (?let openingString)
+    <expression> (!?ioDeclarations, ?let firstExpression)
+    let endOfFirstExpression = @location.here 
+    var [@templateStringElementAST] elementArray = []
+    repeat
+    while
+      $)#string#($ (?let literalString)
+      <expression> (!?ioDeclarations, ?let expression)
+      elementArray ++= @(literalString, expression, .here)
+    end
+    $)#string"""$ (?let closingString)
+    outExpression = @templateStringExpressionAST (openingString, firstExpression, endOfFirstExpression, elementArray, closingString)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//!   AST
+//--------------------------------------------------------------------------------------------------
+
+struct @templateStringElementAST {
+  let @lstring mLiteralString
+  let @semanticExpressionAST mExpression
+  let @location mEndOfExpression
+}
+
+//--------------------------------------------------------------------------------------------------
+
+final class @templateStringExpressionAST : @semanticExpressionAST {
+  private let @lstring mOpeningString
+  private let @semanticExpressionAST mFirstExpression
+  let @location mEndOfFirstExpression
+  private let [@templateStringElementAST] mElementArray
+  private let @lstring mClosingString
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap ioTypeMap,
+                                           ?!@localVarManager ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
+    self.mFirstExpression.analyzeSemanticExpression (
+      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      !?ioUsefulEntitiesGraph,
+      !inferenceType: inType,
+      inAnalysisContext,
+      !?ioTypeMap,
+      !?ioVariableMap,
+      ?let firstExpressionIR
+    )
+    if firstExpressionIR.mResultType != inAnalysisContext.predefinedTypes.mStringType then
+      error self.mEndOfFirstExpression : "expression type should be @string"
+    end
+    var [@templateStringElementForGeneration] elementArray = []
+    for element in self.mElementArray do
+      element.mExpression.analyzeSemanticExpression (
+        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+        !?ioUsefulEntitiesGraph,
+        !inferenceType: inType,
+        inAnalysisContext,
+        !?ioTypeMap,
+        !?ioVariableMap,
+        ?let expressionIR
+      )
+      if expressionIR.mResultType != inAnalysisContext.predefinedTypes.mStringType then
+        error element.mEndOfExpression : "expression type should be @string"
+      end
+      elementArray ++= @(element.mLiteralString.string, expressionIR)
+    end
+//    let lines = self.mString.string.componentsSeparatedByString ('\n')
+//    if lines.count < 2 then
+//      error self.mString : "a multi-line literal string should contain almost 2 lines" spoil outExpression
+//    elsif lines [0] != "" then
+//      error self.mString : "no character allowed after the opening \"\"\"" spoil outExpression
+//    elsif lines.last.trimmingSpaces != "" then
+//      error self.mString : "last line of a multi-line literal string should contain only spaces" spoil outExpression
+//    else
+//      let lastLineCount = lines.last.count
+//      let requiredPrefix = @string (!repeating: " ", !count: lastLineCount)
+//      var lineLocation = self.mString.location.advancing (!by: lines [0].count + 1 + 4) // 4 : """ + LF
+//      var [@string] resultingLineArray = []
+//      for line in lines.removingLast (1).removingFirst (1) do
+//        resultingLineArray ++= line.removingFirst (lastLineCount)
+//        if not line.hasPrefix (requiredPrefix) then
+//          let errorLocation = lineLocation.setting (!length: line.count)
+//          error errorLocation : "this line should begin with " + lastLineCount + " spaces"
+//        end
+//        lineLocation = lineLocation.advancing (!by: line.count + 1)
+//      end
+      outExpression = @templateStringExpressionForGeneration (
+        inAnalysisContext.predefinedTypes.mStringType,
+        self.mOpeningString.location,
+        self.mOpeningString.string,
+        firstExpressionIR,
+        elementArray,
+        self.mClosingString.string
+      )
+//    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//! CODE GENERATION
+//--------------------------------------------------------------------------------------------------
+
+struct @templateStringElementForGeneration {
+  let @string mLiteralString
+  let @semanticExpressionForGeneration mExpression
+}
+
+//--------------------------------------------------------------------------------------------------
+
+final class @templateStringExpressionForGeneration : @semanticExpressionForGeneration {
+  private let @string mOpeningString
+  private let @semanticExpressionForGeneration mFirstExpression
+  private let [@templateStringElementForGeneration] mElementArray
+  private let @string mClosingString
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc generateExpression (?!@string ioGeneratedCode,
+                                    ?!@stringset ioInclusionSet,
+                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
+    let varName = "str" + ioTemporaryVariableIndex.string
+    ioTemporaryVariableIndex += 1
+    ioGeneratedCode += "GGS_string " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+    self.mFirstExpression.generateExpression (
+      !?ioGeneratedCode,
+      !?ioInclusionSet,
+      !?ioTemporaryVariableIndex,
+      !?ioUnusedVariableCppNameSet,
+      ?let firstExpression
+    )
+    ioGeneratedCode += varName + ".plusAssignOperation (" + firstExpression + ", " + gCompilerCppName + " COMMA_HERE) ;\n"
+    for element in self.mElementArray do
+      ioGeneratedCode += varName + ".appendCString (" + element.mLiteralString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+      element.mExpression.generateExpression (
+        !?ioGeneratedCode,
+        !?ioInclusionSet,
+        !?ioTemporaryVariableIndex,
+        !?ioUnusedVariableCppNameSet,
+        ?let expression
+      )
+      ioGeneratedCode += varName + ".plusAssignOperation (" + expression + ", " + gCompilerCppName + " COMMA_HERE) ;\n"
+    end
+    ioGeneratedCode += varName + ".appendCString (" + self.mClosingString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+    outCppExpression = varName
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------

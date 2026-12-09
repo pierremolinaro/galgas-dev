@@ -1,4 +1,5 @@
 #include "all-declarations-2.h"
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper targetGalgas3GenerationFileWrapper
 //--------------------------------------------------------------------------------------------------
@@ -279,6 +280,7 @@ const DirectoryWrapper gWrapperDirectory_0_targetGalgas_33_GenerationFileWrapper
   7,
   gWrapperAllDirectories_targetGalgas_33_GenerationFileWrapper_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------

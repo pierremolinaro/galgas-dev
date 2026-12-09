@@ -3593,6 +3593,7 @@ const GALGAS_TypeDescriptor * GGS_filewrapperTypeForGeneration::staticTypeDescri
   return & kTypeDescriptor_GALGAS_filewrapperTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper filewrapperGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -3666,41 +3667,11 @@ const DirectoryWrapper gWrapperDirectory_0_filewrapperGenerationTemplate (
 ) ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_filewrapper GGS_filewrapperGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_filewrapperGenerationTemplate) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @filewrapperGenerationTemplate, template filewrapperTypeHeader1
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeHeader_31_ (const GGS_string & in_TYPE_5F_NAME,
-                                                                                    const GGS_string & in_TYPE_5F_IDENTIFIER,
-                                                                                    Compiler * /* inCompiler */
-                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n// Phase 1: filewrapper @") ;
-  result.appendString (in_TYPE_5F_NAME.stringValue ()) ;
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
-  result.appendString (in_TYPE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (" final {\n\n") ;
-  return GGS_string (result) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @filewrapperGenerationTemplate, template filewrapperTypeSpecificImplementation
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperTypeSpecificImplementation (const GGS_string & in_TYPE_5F_IDENTIFIER,
-                                                                                                Compiler * /* inCompiler */
-                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n\nGGS_filewrapper GGS_") ;
-  result.appendString (in_TYPE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString ("::class_func_contents (UNUSED_LOCATION_ARGS) {\n  return GGS_filewrapper (gWrapperDirectory_0_") ;
-  result.appendString (in_TYPE_5F_IDENTIFIER.stringValue ()) ;
-  result.appendString (") ;\n}\n") ;
-  return GGS_string (result) ;
 }
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @filewrapperGenerationTemplate, template filewrapperTemplateImplementation
@@ -3834,22 +3805,6 @@ GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperDeclaration 
   result.appendString (" ;\n") ;
     enumerator_1048.gotoNextObject () ;
   }
-  result.appendString ("\n") ;
-  return GGS_string (result) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @filewrapperGenerationTemplate, template filewrapperImplementation
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_filewrapperGenerationTemplate::class_func_filewrapperImplementation (const GGS_string & in_FILEWRAPPER_5F_NAME,
-                                                                                    const GGS_string & in_FILEWRAPPER_5F_IMPLEMENTATION,
-                                                                                    Compiler * /* inCompiler */
-                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   Filewrapper ") ;
-  result.appendString (in_FILEWRAPPER_5F_NAME.stringValue ()) ;
-  result.appendString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  result.appendString (in_FILEWRAPPER_5F_IMPLEMENTATION.stringValue ()) ;
   result.appendString ("\n") ;
   return GGS_string (result) ;
 }
@@ -5741,6 +5696,7 @@ const GALGAS_TypeDescriptor * GGS_sortedArrayTypeForGeneration::staticTypeDescri
   return & kTypeDescriptor_GALGAS_sortedArrayTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper sortedArrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -5812,6 +5768,7 @@ const DirectoryWrapper gWrapperDirectory_0_sortedArrayTypeGenerationTemplate (
   1,
   gWrapperAllDirectories_sortedArrayTypeGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -6818,6 +6775,7 @@ const GALGAS_TypeDescriptor * GGS_classTypeForGeneration::staticTypeDescriptor (
   return & kTypeDescriptor_GALGAS_classTypeForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper classGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -6889,6 +6847,7 @@ const DirectoryWrapper gWrapperDirectory_0_classGenerationTemplate (
   1,
   gWrapperAllDirectories_classGenerationTemplate_0
 ) ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -11609,13 +11568,14 @@ GGS_lexicalExpressionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_lexicalStringNotMatchAST GGS_lexicalStringNotMatchAST::
-init_21__21_ (const GGS_lstring & in_mString,
-              const GGS_lstring & in_mErrorMessage,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
+init_21__21__21_ (const GGS__5B_lstring_5D_ & in_mStringArray,
+                  const GGS_bool & in_advanceOnMatch,
+                  const GGS_lstring & in_mErrorMessage,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
   cPtr_lexicalStringNotMatchAST * object = nullptr ;
   macroMyNew (object, cPtr_lexicalStringNotMatchAST (inCompiler COMMA_THERE)) ;
-  object->lexicalStringNotMatchAST_init_21__21_ (in_mString, in_mErrorMessage, inCompiler) ;
+  object->lexicalStringNotMatchAST_init_21__21__21_ (in_mStringArray, in_advanceOnMatch, in_mErrorMessage, inCompiler) ;
   const GGS_lexicalStringNotMatchAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -11624,10 +11584,12 @@ init_21__21_ (const GGS_lstring & in_mString,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalStringNotMatchAST::
-lexicalStringNotMatchAST_init_21__21_ (const GGS_lstring & in_mString,
-                                       const GGS_lstring & in_mErrorMessage,
-                                       Compiler * /* inCompiler */) {
-  mProperty_mString = in_mString ;
+lexicalStringNotMatchAST_init_21__21__21_ (const GGS__5B_lstring_5D_ & in_mStringArray,
+                                           const GGS_bool & in_advanceOnMatch,
+                                           const GGS_lstring & in_mErrorMessage,
+                                           Compiler * /* inCompiler */) {
+  mProperty_mStringArray = in_mStringArray ;
+  mProperty_advanceOnMatch = in_advanceOnMatch ;
   mProperty_mErrorMessage = in_mErrorMessage ;
 }
 
@@ -11639,13 +11601,25 @@ GGS_lexicalExpressionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_lexicalStringNotMatchAST::readProperty_mString (void) const {
+GGS__5B_lstring_5D_ GGS_lexicalStringNotMatchAST::readProperty_mStringArray (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS__5B_lstring_5D_ () ;
   }else{
     cPtr_lexicalStringNotMatchAST * p = (cPtr_lexicalStringNotMatchAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexicalStringNotMatchAST) ;
-    return p->mProperty_mString ;
+    return p->mProperty_mStringArray ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_lexicalStringNotMatchAST::readProperty_advanceOnMatch (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_lexicalStringNotMatchAST * p = (cPtr_lexicalStringNotMatchAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_lexicalStringNotMatchAST) ;
+    return p->mProperty_advanceOnMatch ;
   }
 }
 
@@ -11667,20 +11641,24 @@ GGS_lstring GGS_lexicalStringNotMatchAST::readProperty_mErrorMessage (void) cons
 
 cPtr_lexicalStringNotMatchAST::cPtr_lexicalStringNotMatchAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_lexicalExpressionAST (inCompiler COMMA_THERE),
-mProperty_mString (),
+mProperty_mStringArray (),
+mProperty_advanceOnMatch (),
 mProperty_mErrorMessage () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_lexicalStringNotMatchAST::cPtr_lexicalStringNotMatchAST (const GGS_lstring & in_mString,
+cPtr_lexicalStringNotMatchAST::cPtr_lexicalStringNotMatchAST (const GGS__5B_lstring_5D_ & in_mStringArray,
+                                                              const GGS_bool & in_advanceOnMatch,
                                                               const GGS_lstring & in_mErrorMessage,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_lexicalExpressionAST (inCompiler COMMA_THERE),
-mProperty_mString (),
+mProperty_mStringArray (),
+mProperty_advanceOnMatch (),
 mProperty_mErrorMessage () {
-  mProperty_mString = in_mString ;
+  mProperty_mStringArray = in_mStringArray ;
+  mProperty_advanceOnMatch = in_advanceOnMatch ;
   mProperty_mErrorMessage = in_mErrorMessage ;
 }
 
@@ -11693,7 +11671,9 @@ const GALGAS_TypeDescriptor * cPtr_lexicalStringNotMatchAST::classDescriptor (vo
 void cPtr_lexicalStringNotMatchAST::description (String & ioString,
                                                  const int32_t inIndentation) const {
   ioString.appendCString ("[@lexicalStringNotMatchAST:") ;
-  mProperty_mString.description (ioString, inIndentation+1) ;
+  mProperty_mStringArray.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_advanceOnMatch.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mErrorMessage.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
@@ -11703,7 +11683,7 @@ void cPtr_lexicalStringNotMatchAST::description (String & ioString,
 
 AbstractPtrClass * cPtr_lexicalStringNotMatchAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_lexicalStringNotMatchAST (mProperty_mString, mProperty_mErrorMessage, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_lexicalStringNotMatchAST (mProperty_mStringArray, mProperty_advanceOnMatch, mProperty_mErrorMessage, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -11713,7 +11693,8 @@ AbstractPtrClass * cPtr_lexicalStringNotMatchAST::duplicate (Compiler * inCompil
 #ifndef DO_NOT_GENERATE_CHECKINGS
   void cPtr_lexicalStringNotMatchAST::printNonNullClassInstanceProperties (void) const {
     cPtr_lexicalExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mString.printNonNullClassInstanceProperties ("mString") ;
+    mProperty_mStringArray.printNonNullClassInstanceProperties ("mStringArray") ;
+    mProperty_advanceOnMatch.printNonNullClassInstanceProperties ("advanceOnMatch") ;
     mProperty_mErrorMessage.printNonNullClassInstanceProperties ("mErrorMessage") ;
   }
 #endif

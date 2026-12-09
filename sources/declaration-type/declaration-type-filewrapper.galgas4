@@ -61,6 +61,7 @@ syntax extension galgas4DeclarationsSyntax {
     while
       $#template$
       $identifier$ (?let filewrapperTemplateName)
+//      warning filewrapperTemplateName : "OBSOLETE"
       $:$
       $"string"$ (?let filewrapperTemplatePath)
       var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()
@@ -581,10 +582,15 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
       regularBinaryContentIndexStringList,
       selfTypeDefinition.typeName.string
     )
-    outHeader += @filewrapperGenerationTemplate.filewrapperTypeHeader1 (
-      selfTypeDefinition.typeName.string,
-      selfTypeDefinition.typeName.string.identifierRepresentation
-    )
+    let TYPE_NAME = selfTypeDefinition.typeName.string
+    let TYPE_IDENTIFIER = selfTypeDefinition.typeName.string.identifierRepresentation
+    outHeader += """
+//--------------------------------------------------------------------------------------------------
+// Phase 1: filewrapper @#(TYPE_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(TYPE_IDENTIFIER)# final {
+"""
     outHeader += @typeGenerationTemplate.unifiedClassBodyForPackage (
       selfTypeDefinition.typeName.string,
       selfTypeDefinition.typeName.string.identifierRepresentation,
@@ -610,14 +616,24 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
       self.wrapperDirectoryMap,
       !?filewrapperImplementation
     )
-    outImplementation += @filewrapperGenerationTemplate.filewrapperImplementation (
-      self.mSelfTypeEntry.definition.typeName.string,
-      filewrapperImplementation
-    )
+    let FILEWRAPPER_NAME = self.mSelfTypeEntry.definition.typeName.string
+    let TYPE_IDENTIFIER = FILEWRAPPER_NAME.identifierRepresentation
+    outImplementation += """
+//--------------------------------------------------------------------------------------------------
+//   Filewrapper #(FILEWRAPPER_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+#(filewrapperImplementation)#
+"""
+
   //--- Type
-    outImplementation += @filewrapperGenerationTemplate.filewrapperTypeSpecificImplementation (
-      self.mSelfTypeEntry.identifierRepresentation
-    )
+    outImplementation += """
+//--------------------------------------------------------------------------------------------------
+
+GGS_filewrapper GGS_#(TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_filewrapper (gWrapperDirectory_0_#(TYPE_IDENTIFIER)#) ;
+}
+"""
   //--- template generation
     for filewrapperTemplate in self.filewrapperTemplateListForGeneration do
     //--- Build generated code for instruction list
@@ -657,15 +673,6 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
 
 filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_generation" {
 
-  #template filewrapperTypeHeader1 : "GALGAS-filewrapper.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER
-  )
-
-  #template filewrapperTypeSpecificImplementation : "GALGAS-filewrapper.cpp.galgasTemplate" (
-    ?@string TYPE_IDENTIFIER
-  )
-
   #template filewrapperTemplateImplementation : "filewrapper-type-template.cpp.galgasTemplate" (
     ?@string TYPE_NAME,
     ?@string TEMPLATE_NAME,
@@ -683,10 +690,6 @@ filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_gene
     ?@string FILEWRAPPER_NAME
   )
 
-  #template filewrapperImplementation : "filewrapper-contents-implementation.cpp.galgasTemplate" (
-    ?@string FILEWRAPPER_NAME,
-    ?@string FILEWRAPPER_IMPLEMENTATION
-  )
 }
 
 //--------------------------------------------------------------------------------------------------

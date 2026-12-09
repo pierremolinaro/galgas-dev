@@ -282,12 +282,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_dictionaryGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_dictionaryGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_dictionaryGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @dictionaryGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_dictionaryGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -678,12 +678,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_structureGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_structureGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_structureGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @structureGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_structureGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -2502,12 +2502,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_enumGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_enumGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_enumGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @enumGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_enumGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -2801,12 +2801,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_structGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_structGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_structGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @structGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_structGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -3372,12 +3372,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_graphGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_graphGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_graphGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @graphGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_graphGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -3668,12 +3668,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_optionalTypeGenerationTemplate
 extern const DirectoryWrapper gWrapperDirectory_1_optionalTypeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_optionalTypeGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @optionalTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_optionalTypeGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -5657,12 +5657,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_mapGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_mapGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_mapGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @mapGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_mapGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters

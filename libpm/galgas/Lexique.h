@@ -200,7 +200,8 @@ class Lexique : public Compiler {
   protected: bool testForInputUTF32String (const std::initializer_list <utf32> & inTestString,
                                            const bool inAdvanceOnMatch) ;
 
-  protected: bool notTestForInputUTF32String (const std::initializer_list <utf32> & inTestString,
+  protected: bool notTestForInputUTF32String (const std::initializer_list <std::initializer_list <utf32>> & inTestString,
+                                              const bool inAdvanceOnMatch,
                                               const char * inEndOfFileErrorMessage
                                               COMMA_LOCATION_ARGS) ;
 

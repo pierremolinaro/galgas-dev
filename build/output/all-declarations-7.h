@@ -1763,12 +1763,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_filewrapperGenerationTemplate 
 extern const DirectoryWrapper gWrapperDirectory_1_filewrapperGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_filewrapperGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @filewrapperGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_filewrapperGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -1782,11 +1782,6 @@ class GGS_filewrapperGenerationTemplate final {
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_filewrapperImplementation (const class GGS_string & inOperand0,
-                                                                        const class GGS_string & inOperand1,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_string class_func_filewrapperTemplateImplementation (const class GGS_string & inOperand0,
                                                                                 const class GGS_string & inOperand1,
                                                                                 const class GGS__5B_formalInputParameterForGeneration_5D_ & inOperand2,
@@ -1795,15 +1790,6 @@ class GGS_filewrapperGenerationTemplate final {
                                                                                 const class GGS_string & inOperand5,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_filewrapperTypeHeader_31_ (const class GGS_string & inOperand0,
-                                                                        const class GGS_string & inOperand1,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_filewrapperTypeSpecificImplementation (const class GGS_string & inOperand0,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Class Methods
 
@@ -2867,12 +2853,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_sortedArrayTypeGenerationTempl
 extern const DirectoryWrapper gWrapperDirectory_1_sortedArrayTypeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_sortedArrayTypeGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @sortedArrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_sortedArrayTypeGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -3238,12 +3224,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_classGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_classGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_classGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @classGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_classGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -5514,17 +5500,20 @@ class GGS_lexicalStringNotMatchAST : public GGS_lexicalExpressionAST {
   public: GGS_lexicalStringNotMatchAST (const class cPtr_lexicalStringNotMatchAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mString (void) const ;
+  public: class GGS__5B_lstring_5D_ readProperty_mStringArray (void) const ;
+
+  public: class GGS_bool readProperty_advanceOnMatch (void) const ;
 
   public: class GGS_lstring readProperty_mErrorMessage (void) const ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalStringNotMatchAST init_21__21_ (const class GGS_lstring & inOperand0,
-                                                            const class GGS_lstring & inOperand1,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
+  public: static GGS_lexicalStringNotMatchAST init_21__21__21_ (const class GGS__5B_lstring_5D_ & inOperand0,
+                                                                const class GGS_bool & inOperand1,
+                                                                const class GGS_lstring & inOperand2,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalStringNotMatchAST & inOperand) const ;
 
@@ -5561,9 +5550,10 @@ class cPtr_lexicalStringNotMatchAST : public cPtr_lexicalExpressionAST {
   #endif
 
 //--------------------------------- Initializers
-  public: void lexicalStringNotMatchAST_init_21__21_ (const class GGS_lstring & inOperand0,
-                                                      const class GGS_lstring & inOperand1,
-                                                      Compiler * inCompiler) ;
+  public: void lexicalStringNotMatchAST_init_21__21__21_ (const class GGS__5B_lstring_5D_ & inOperand0,
+                                                          const class GGS_bool & inOperand1,
+                                                          const class GGS_lstring & inOperand2,
+                                                          Compiler * inCompiler) ;
 
 
 //--- Extension func generateCppConditionCode
@@ -5579,7 +5569,8 @@ class cPtr_lexicalStringNotMatchAST : public cPtr_lexicalExpressionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
-  public: GGS_lstring mProperty_mString ;
+  public: GGS__5B_lstring_5D_ mProperty_mStringArray ;
+  public: GGS_bool mProperty_advanceOnMatch ;
   public: GGS_lstring mProperty_mErrorMessage ;
 
 
@@ -5587,7 +5578,8 @@ class cPtr_lexicalStringNotMatchAST : public cPtr_lexicalExpressionAST {
   public: cPtr_lexicalStringNotMatchAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexicalStringNotMatchAST (const GGS_lstring & in_mString,
+  public: cPtr_lexicalStringNotMatchAST (const GGS__5B_lstring_5D_ & in_mStringArray,
+                                         const GGS_bool & in_advanceOnMatch,
                                          const GGS_lstring & in_mErrorMessage,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;

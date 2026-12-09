@@ -1398,12 +1398,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_projectCreationFileWrapper ;
 extern const DirectoryWrapper gWrapperDirectory_1_projectCreationFileWrapper ;
 extern const DirectoryWrapper gWrapperDirectory_2_projectCreationFileWrapper ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @projectCreationFileWrapper
 //--------------------------------------------------------------------------------------------------
 
 class GGS_projectCreationFileWrapper final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters

@@ -320,12 +320,12 @@ extern const DirectoryWrapper gWrapperDirectory_0_typeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_1_typeGenerationTemplate ;
 extern const DirectoryWrapper gWrapperDirectory_2_typeGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @typeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -398,12 +398,12 @@ class GGS_string extensionGetter_identifierRepresentation (const class GGS_unifi
 
 extern const DirectoryWrapper gWrapperDirectory_0_semanticComponentGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @semanticComponentGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_semanticComponentGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -1129,12 +1129,12 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
 
 extern const DirectoryWrapper gWrapperDirectory_0_semanticFileGenerationTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @semanticFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_semanticFileGenerationTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -4628,12 +4628,12 @@ class cPtr_extensionMethodForGeneration : public cPtr_semanticDeclarationWithHea
 
 extern const DirectoryWrapper gWrapperDirectory_0_grammarRulesInTexDocumentTemplate ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: filewrapper @grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_grammarRulesInTexDocumentTemplate final {
-
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
