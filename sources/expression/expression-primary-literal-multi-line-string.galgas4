@@ -68,7 +68,7 @@ final class @multiLineLiteralStringExpressionAST : @semanticExpressionAST {
     else
       let lastLineCount = lines.last.count
       let requiredPrefix = @string (!repeating: " ", !count: lastLineCount)
-      var lineLocation = self.mString.location.advancing (!by: lines [0].count + 1)
+      var lineLocation = self.mString.location.advancing (!by: lines [0].count + 1 + 4) // 4 : """ + LF
       var [@string] resultingLineArray = []
       for line in lines.removingLast (1).removingFirst (1) do
         resultingLineArray ++= line.removingFirst (lastLineCount)

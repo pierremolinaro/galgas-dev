@@ -22,8 +22,8 @@ mSourceText () {
 void LocationInSource::gotoNextLocation (void) {
   if (mIndex < mSourceText.sourceString ().length ()) {
     const utf32 currentChar = mSourceText.sourceString ().charAtIndex (mIndex COMMA_HERE) ;
-    const bool previousCharWasEndOfLine = currentChar.u32 () == '\n' ;
-    if (previousCharWasEndOfLine) {
+    const bool isEndOfLine = currentChar.u32 () == '\n' ;
+    if (isEndOfLine) {
       mLineNumber += 1 ;
       mColumnNumber = 1 ;
     }else{

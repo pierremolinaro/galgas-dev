@@ -10,56 +10,6 @@
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'handleNonTerminalDeclarations&?'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_handleNonTerminalDeclarations_26__3F_ (class GGS_nonTerminalSymbolMapForGrammarAnalysis & ioArgument0,
-                                                    const class GGS__5B_nonterminalDeclarationAST_5D_ constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'checkLabelMap????'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_checkLabelMap_3F__3F__3F__3F_ (const class GGS_location constinArgument0,
-                                            const class GGS__5B_nonTerminalLabelAST_5D_ constinArgument1,
-                                            const class GGS_location constinArgument2,
-                                            const class GGS_nonterminalSymbolLabelMapForGrammarAnalysis constinArgument3,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'handleNonTerminalDeclarationsFromRuleList&?'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_handleNonTerminalDeclarationsFromRuleList_26__3F_ (class GGS_nonTerminalSymbolMapForGrammarAnalysis & ioArgument0,
-                                                                const class GGS__5B_syntaxRuleAST_5D_ constinArgument1,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'buildRuleList???&&&'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildRuleList_3F__3F__3F__26__26__26_ (const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument0,
-                                                    const class GGS_lstring constinArgument1,
-                                                    const class GGS__5B_syntaxRuleAST_5D_ constinArgument2,
-                                                    class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument3,
-                                                    class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & ioArgument4,
-                                                    class GGS_u_33__32_ & ioArgument5,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
 //Routine 'compileBeforeClauseGalgas3&&?&?&'
 //
 //--------------------------------------------------------------------------------------------------

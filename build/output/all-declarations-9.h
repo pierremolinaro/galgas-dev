@@ -9,95 +9,6 @@
 #include "all-declarations-8.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @galgas_33_SyntaxExtensionAST struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_galgas_33_SyntaxExtensionAST final : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_mSyntaxComponentName ;
-  public: inline GGS_lstring readProperty_mSyntaxComponentName (void) const {
-    return mProperty_mSyntaxComponentName ;
-  }
-
-  public: GGS__5B_nonterminalDeclarationAST_5D_ mProperty_mNonterminalDeclarationList ;
-  public: inline GGS__5B_nonterminalDeclarationAST_5D_ readProperty_mNonterminalDeclarationList (void) const {
-    return mProperty_mNonterminalDeclarationList ;
-  }
-
-  public: GGS__5B_syntaxRuleAST_5D_ mProperty_mRuleList ;
-  public: inline GGS__5B_syntaxRuleAST_5D_ readProperty_mRuleList (void) const {
-    return mProperty_mRuleList ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_galgas_33_SyntaxExtensionAST (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMSyntaxComponentName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mSyntaxComponentName = inValue ;
-  }
-
-  public: inline void setter_setMNonterminalDeclarationList (const GGS__5B_nonterminalDeclarationAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mNonterminalDeclarationList = inValue ;
-  }
-
-  public: inline void setter_setMRuleList (const GGS__5B_syntaxRuleAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRuleList = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_galgas_33_SyntaxExtensionAST (const GGS_lstring & in_mSyntaxComponentName,
-                                            const GGS__5B_nonterminalDeclarationAST_5D_ & in_mNonterminalDeclarationList,
-                                            const GGS__5B_syntaxRuleAST_5D_ & in_mRuleList) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_galgas_33_SyntaxExtensionAST (const GGS_galgas_33_SyntaxExtensionAST & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_galgas_33_SyntaxExtensionAST & operator = (const GGS_galgas_33_SyntaxExtensionAST & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_galgas_33_SyntaxExtensionAST init_21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                    const class GGS__5B_nonterminalDeclarationAST_5D_ & inOperand1,
-                                                                    const class GGS__5B_syntaxRuleAST_5D_ & inOperand2,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_galgas_33_SyntaxExtensionAST ;
-
-//--------------------------------------------------------------------------------------------------
 //
 //Extension func '@syntaxExtensions listForKey' (as function)
 //
@@ -2640,158 +2551,159 @@ class Lexique_galgasScanner_34_ : public Lexique {
   public: static const int32_t kToken__3C__3C_ = 19 ;
   public: static const int32_t kToken__3C_non_5F_terminal_3E_ = 20 ;
   public: static const int32_t kToken__22__22__22_string_22__22__22_ = 21 ;
-  public: static const int32_t kToken__22_string_22_ = 22 ;
-  public: static const int32_t kToken_abstract = 23 ;
-  public: static const int32_t kToken_after = 24 ;
-  public: static const int32_t kToken_as = 25 ;
-  public: static const int32_t kToken_before = 26 ;
-  public: static const int32_t kToken_between = 27 ;
-  public: static const int32_t kToken_block = 28 ;
-  public: static const int32_t kToken_case = 29 ;
-  public: static const int32_t kToken_class = 30 ;
-  public: static const int32_t kToken_default = 31 ;
-  public: static const int32_t kToken_do = 32 ;
-  public: static const int32_t kToken_drop = 33 ;
-  public: static const int32_t kToken_else = 34 ;
-  public: static const int32_t kToken_elsif = 35 ;
-  public: static const int32_t kToken_end = 36 ;
-  public: static const int32_t kToken_enum = 37 ;
-  public: static const int32_t kToken_error = 38 ;
-  public: static const int32_t kToken_extension = 39 ;
-  public: static const int32_t kToken_extern = 40 ;
-  public: static const int32_t kToken_false = 41 ;
-  public: static const int32_t kToken_fileprivate = 42 ;
-  public: static const int32_t kToken_filewrapper = 43 ;
-  public: static const int32_t kToken_final = 44 ;
-  public: static const int32_t kToken_for = 45 ;
-  public: static const int32_t kToken_fixit = 46 ;
-  public: static const int32_t kToken_func = 47 ;
-  public: static const int32_t kToken_grammar = 48 ;
-  public: static const int32_t kToken_graph = 49 ;
-  public: static const int32_t kToken_guard = 50 ;
-  public: static const int32_t kToken_gui = 51 ;
-  public: static const int32_t kToken_if = 52 ;
-  public: static const int32_t kToken_in = 53 ;
-  public: static const int32_t kToken_indexing = 54 ;
-  public: static const int32_t kToken_init = 55 ;
-  public: static const int32_t kToken_is = 56 ;
-  public: static const int32_t kToken_label = 57 ;
-  public: static const int32_t kToken_let = 58 ;
-  public: static const int32_t kToken_lexique = 59 ;
-  public: static const int32_t kToken_list = 60 ;
-  public: static const int32_t kToken_loop = 61 ;
-  public: static const int32_t kToken_map = 62 ;
-  public: static const int32_t kToken_mutating = 63 ;
-  public: static const int32_t kToken_nil = 64 ;
-  public: static const int32_t kToken_not = 65 ;
-  public: static const int32_t kToken_on = 66 ;
-  public: static const int32_t kToken_optionset = 67 ;
-  public: static const int32_t kToken_or = 68 ;
-  public: static const int32_t kToken_override = 69 ;
-  public: static const int32_t kToken_package = 70 ;
-  public: static const int32_t kToken_public = 71 ;
-  public: static const int32_t kToken_protected = 72 ;
-  public: static const int32_t kToken_private = 73 ;
-  public: static const int32_t kToken_proc = 74 ;
-  public: static const int32_t kToken_project = 75 ;
-  public: static const int32_t kToken_repeat = 76 ;
-  public: static const int32_t kToken_rewind = 77 ;
-  public: static const int32_t kToken_rule = 78 ;
-  public: static const int32_t kToken_select = 79 ;
-  public: static const int32_t kToken_self = 80 ;
-  public: static const int32_t kToken_send = 81 ;
-  public: static const int32_t kToken_sortedarray = 82 ;
-  public: static const int32_t kToken_spoil = 83 ;
-  public: static const int32_t kToken_super = 84 ;
-  public: static const int32_t kToken_struct = 85 ;
-  public: static const int32_t kToken_style = 86 ;
-  public: static const int32_t kToken_switch = 87 ;
-  public: static const int32_t kToken_syntax = 88 ;
-  public: static const int32_t kToken_tag = 89 ;
-  public: static const int32_t kToken_template = 90 ;
-  public: static const int32_t kToken_then = 91 ;
-  public: static const int32_t kToken_true = 92 ;
-  public: static const int32_t kToken_var = 93 ;
-  public: static const int32_t kToken_warning = 94 ;
-  public: static const int32_t kToken_while = 95 ;
-  public: static const int32_t kToken_with = 96 ;
-  public: static const int32_t kToken__23_binaryFileExtension = 97 ;
-  public: static const int32_t kToken__23_clonable = 98 ;
-  public: static const int32_t kToken__23_comparable = 99 ;
-  public: static const int32_t kToken__23_equatable = 100 ;
-  public: static const int32_t kToken__23_errorMessage = 101 ;
-  public: static const int32_t kToken__23_from = 102 ;
-  public: static const int32_t kToken__23_generatedInSeparateFile = 103 ;
-  public: static const int32_t kToken__23_initArgLabel = 104 ;
-  public: static const int32_t kToken__23_insertAfter = 105 ;
-  public: static const int32_t kToken__23_insertBefore = 106 ;
-  public: static const int32_t kToken__23_insertOrReplaceSetter = 107 ;
-  public: static const int32_t kToken__23_insertSetter = 108 ;
-  public: static const int32_t kToken__23_nonAtomicSelection = 109 ;
-  public: static const int32_t kToken__23_preserved = 110 ;
-  public: static const int32_t kToken__23_replaceBy = 111 ;
-  public: static const int32_t kToken__23_remove = 112 ;
-  public: static const int32_t kToken__23_removeSetter = 113 ;
-  public: static const int32_t kToken__23_replaceSetter = 114 ;
-  public: static const int32_t kToken__23_searchMethod = 115 ;
-  public: static const int32_t kToken__23_searchSubscript = 116 ;
-  public: static const int32_t kToken__23_searchString = 117 ;
-  public: static const int32_t kToken__23_template = 118 ;
-  public: static const int32_t kToken__23_templateEndMark = 119 ;
-  public: static const int32_t kToken__23_templateReplacement = 120 ;
-  public: static const int32_t kToken__23_textFileExtension = 121 ;
-  public: static const int32_t kToken__23_translatable = 122 ;
-  public: static const int32_t kToken__23_unused = 123 ;
-  public: static const int32_t kToken__23_usefull = 124 ;
-  public: static const int32_t kToken__2A_ = 125 ;
-  public: static const int32_t kToken__2C_ = 126 ;
-  public: static const int32_t kToken__2B_ = 127 ;
-  public: static const int32_t kToken__26__2B_ = 128 ;
-  public: static const int32_t kToken__26__2D_ = 129 ;
-  public: static const int32_t kToken__26__2A_ = 130 ;
-  public: static const int32_t kToken__26__2F_ = 131 ;
-  public: static const int32_t kToken__3E_ = 132 ;
-  public: static const int32_t kToken__3B_ = 133 ;
-  public: static const int32_t kToken__3A_ = 134 ;
-  public: static const int32_t kToken__3A__3E_ = 135 ;
-  public: static const int32_t kToken__2D_ = 136 ;
-  public: static const int32_t kToken__28_ = 137 ;
-  public: static const int32_t kToken__29_ = 138 ;
-  public: static const int32_t kToken__2D__3E_ = 139 ;
-  public: static const int32_t kToken__3D__3D_ = 140 ;
-  public: static const int32_t kToken__3D_ = 141 ;
-  public: static const int32_t kToken__26__26_ = 142 ;
-  public: static const int32_t kToken__25_ = 143 ;
-  public: static const int32_t kToken__5B_ = 144 ;
-  public: static const int32_t kToken__5D_ = 145 ;
-  public: static const int32_t kToken__2B__2B__3D_ = 146 ;
-  public: static const int32_t kToken__2E_ = 147 ;
-  public: static const int32_t kToken__40__28_ = 148 ;
-  public: static const int32_t kToken__2E__2E__2E_ = 149 ;
-  public: static const int32_t kToken__2E__2E__3C_ = 150 ;
-  public: static const int32_t kToken__2B__3D_ = 151 ;
-  public: static const int32_t kToken__2D__3D_ = 152 ;
-  public: static const int32_t kToken__2A__3D_ = 153 ;
-  public: static const int32_t kToken__2F__3D_ = 154 ;
-  public: static const int32_t kToken__26__3D_ = 155 ;
-  public: static const int32_t kToken__7C__3D_ = 156 ;
-  public: static const int32_t kToken__5E__3D_ = 157 ;
-  public: static const int32_t kToken__2F_ = 158 ;
-  public: static const int32_t kToken__21__3D_ = 159 ;
-  public: static const int32_t kToken__3E__3D_ = 160 ;
-  public: static const int32_t kToken__26_ = 161 ;
-  public: static const int32_t kToken__7B_ = 162 ;
-  public: static const int32_t kToken__7D_ = 163 ;
-  public: static const int32_t kToken__7C__7C_ = 164 ;
-  public: static const int32_t kToken__7C_ = 165 ;
-  public: static const int32_t kToken__5E_ = 166 ;
-  public: static const int32_t kToken__3E__3E_ = 167 ;
-  public: static const int32_t kToken__7E_ = 168 ;
-  public: static const int32_t kToken__3D__3D__3D_ = 169 ;
-  public: static const int32_t kToken__21__3D__3D_ = 170 ;
-  public: static const int32_t kToken__3F__5E_ = 171 ;
-  public: static const int32_t kToken__21__5E_ = 172 ;
-  public: static const int32_t kToken__2D__5E_ = 173 ;
+  public: static const int32_t kToken__22__22__22_string_23__28_ = 22 ;
+  public: static const int32_t kToken__22_string_22_ = 23 ;
+  public: static const int32_t kToken_abstract = 24 ;
+  public: static const int32_t kToken_after = 25 ;
+  public: static const int32_t kToken_as = 26 ;
+  public: static const int32_t kToken_before = 27 ;
+  public: static const int32_t kToken_between = 28 ;
+  public: static const int32_t kToken_block = 29 ;
+  public: static const int32_t kToken_case = 30 ;
+  public: static const int32_t kToken_class = 31 ;
+  public: static const int32_t kToken_default = 32 ;
+  public: static const int32_t kToken_do = 33 ;
+  public: static const int32_t kToken_drop = 34 ;
+  public: static const int32_t kToken_else = 35 ;
+  public: static const int32_t kToken_elsif = 36 ;
+  public: static const int32_t kToken_end = 37 ;
+  public: static const int32_t kToken_enum = 38 ;
+  public: static const int32_t kToken_error = 39 ;
+  public: static const int32_t kToken_extension = 40 ;
+  public: static const int32_t kToken_extern = 41 ;
+  public: static const int32_t kToken_false = 42 ;
+  public: static const int32_t kToken_fileprivate = 43 ;
+  public: static const int32_t kToken_filewrapper = 44 ;
+  public: static const int32_t kToken_final = 45 ;
+  public: static const int32_t kToken_for = 46 ;
+  public: static const int32_t kToken_fixit = 47 ;
+  public: static const int32_t kToken_func = 48 ;
+  public: static const int32_t kToken_grammar = 49 ;
+  public: static const int32_t kToken_graph = 50 ;
+  public: static const int32_t kToken_guard = 51 ;
+  public: static const int32_t kToken_gui = 52 ;
+  public: static const int32_t kToken_if = 53 ;
+  public: static const int32_t kToken_in = 54 ;
+  public: static const int32_t kToken_indexing = 55 ;
+  public: static const int32_t kToken_init = 56 ;
+  public: static const int32_t kToken_is = 57 ;
+  public: static const int32_t kToken_label = 58 ;
+  public: static const int32_t kToken_let = 59 ;
+  public: static const int32_t kToken_lexique = 60 ;
+  public: static const int32_t kToken_list = 61 ;
+  public: static const int32_t kToken_loop = 62 ;
+  public: static const int32_t kToken_map = 63 ;
+  public: static const int32_t kToken_mutating = 64 ;
+  public: static const int32_t kToken_nil = 65 ;
+  public: static const int32_t kToken_not = 66 ;
+  public: static const int32_t kToken_on = 67 ;
+  public: static const int32_t kToken_optionset = 68 ;
+  public: static const int32_t kToken_or = 69 ;
+  public: static const int32_t kToken_override = 70 ;
+  public: static const int32_t kToken_package = 71 ;
+  public: static const int32_t kToken_public = 72 ;
+  public: static const int32_t kToken_protected = 73 ;
+  public: static const int32_t kToken_private = 74 ;
+  public: static const int32_t kToken_proc = 75 ;
+  public: static const int32_t kToken_project = 76 ;
+  public: static const int32_t kToken_repeat = 77 ;
+  public: static const int32_t kToken_rewind = 78 ;
+  public: static const int32_t kToken_rule = 79 ;
+  public: static const int32_t kToken_select = 80 ;
+  public: static const int32_t kToken_self = 81 ;
+  public: static const int32_t kToken_send = 82 ;
+  public: static const int32_t kToken_sortedarray = 83 ;
+  public: static const int32_t kToken_spoil = 84 ;
+  public: static const int32_t kToken_super = 85 ;
+  public: static const int32_t kToken_struct = 86 ;
+  public: static const int32_t kToken_style = 87 ;
+  public: static const int32_t kToken_switch = 88 ;
+  public: static const int32_t kToken_syntax = 89 ;
+  public: static const int32_t kToken_tag = 90 ;
+  public: static const int32_t kToken_template = 91 ;
+  public: static const int32_t kToken_then = 92 ;
+  public: static const int32_t kToken_true = 93 ;
+  public: static const int32_t kToken_var = 94 ;
+  public: static const int32_t kToken_warning = 95 ;
+  public: static const int32_t kToken_while = 96 ;
+  public: static const int32_t kToken_with = 97 ;
+  public: static const int32_t kToken__23_binaryFileExtension = 98 ;
+  public: static const int32_t kToken__23_clonable = 99 ;
+  public: static const int32_t kToken__23_comparable = 100 ;
+  public: static const int32_t kToken__23_equatable = 101 ;
+  public: static const int32_t kToken__23_errorMessage = 102 ;
+  public: static const int32_t kToken__23_from = 103 ;
+  public: static const int32_t kToken__23_generatedInSeparateFile = 104 ;
+  public: static const int32_t kToken__23_initArgLabel = 105 ;
+  public: static const int32_t kToken__23_insertAfter = 106 ;
+  public: static const int32_t kToken__23_insertBefore = 107 ;
+  public: static const int32_t kToken__23_insertOrReplaceSetter = 108 ;
+  public: static const int32_t kToken__23_insertSetter = 109 ;
+  public: static const int32_t kToken__23_nonAtomicSelection = 110 ;
+  public: static const int32_t kToken__23_preserved = 111 ;
+  public: static const int32_t kToken__23_replaceBy = 112 ;
+  public: static const int32_t kToken__23_remove = 113 ;
+  public: static const int32_t kToken__23_removeSetter = 114 ;
+  public: static const int32_t kToken__23_replaceSetter = 115 ;
+  public: static const int32_t kToken__23_searchMethod = 116 ;
+  public: static const int32_t kToken__23_searchSubscript = 117 ;
+  public: static const int32_t kToken__23_searchString = 118 ;
+  public: static const int32_t kToken__23_template = 119 ;
+  public: static const int32_t kToken__23_templateEndMark = 120 ;
+  public: static const int32_t kToken__23_templateReplacement = 121 ;
+  public: static const int32_t kToken__23_textFileExtension = 122 ;
+  public: static const int32_t kToken__23_translatable = 123 ;
+  public: static const int32_t kToken__23_unused = 124 ;
+  public: static const int32_t kToken__23_usefull = 125 ;
+  public: static const int32_t kToken__2A_ = 126 ;
+  public: static const int32_t kToken__2C_ = 127 ;
+  public: static const int32_t kToken__2B_ = 128 ;
+  public: static const int32_t kToken__26__2B_ = 129 ;
+  public: static const int32_t kToken__26__2D_ = 130 ;
+  public: static const int32_t kToken__26__2A_ = 131 ;
+  public: static const int32_t kToken__26__2F_ = 132 ;
+  public: static const int32_t kToken__3E_ = 133 ;
+  public: static const int32_t kToken__3B_ = 134 ;
+  public: static const int32_t kToken__3A_ = 135 ;
+  public: static const int32_t kToken__3A__3E_ = 136 ;
+  public: static const int32_t kToken__2D_ = 137 ;
+  public: static const int32_t kToken__28_ = 138 ;
+  public: static const int32_t kToken__29_ = 139 ;
+  public: static const int32_t kToken__2D__3E_ = 140 ;
+  public: static const int32_t kToken__3D__3D_ = 141 ;
+  public: static const int32_t kToken__3D_ = 142 ;
+  public: static const int32_t kToken__26__26_ = 143 ;
+  public: static const int32_t kToken__25_ = 144 ;
+  public: static const int32_t kToken__5B_ = 145 ;
+  public: static const int32_t kToken__5D_ = 146 ;
+  public: static const int32_t kToken__2B__2B__3D_ = 147 ;
+  public: static const int32_t kToken__2E_ = 148 ;
+  public: static const int32_t kToken__40__28_ = 149 ;
+  public: static const int32_t kToken__2E__2E__2E_ = 150 ;
+  public: static const int32_t kToken__2E__2E__3C_ = 151 ;
+  public: static const int32_t kToken__2B__3D_ = 152 ;
+  public: static const int32_t kToken__2D__3D_ = 153 ;
+  public: static const int32_t kToken__2A__3D_ = 154 ;
+  public: static const int32_t kToken__2F__3D_ = 155 ;
+  public: static const int32_t kToken__26__3D_ = 156 ;
+  public: static const int32_t kToken__7C__3D_ = 157 ;
+  public: static const int32_t kToken__5E__3D_ = 158 ;
+  public: static const int32_t kToken__2F_ = 159 ;
+  public: static const int32_t kToken__21__3D_ = 160 ;
+  public: static const int32_t kToken__3E__3D_ = 161 ;
+  public: static const int32_t kToken__26_ = 162 ;
+  public: static const int32_t kToken__7B_ = 163 ;
+  public: static const int32_t kToken__7D_ = 164 ;
+  public: static const int32_t kToken__7C__7C_ = 165 ;
+  public: static const int32_t kToken__7C_ = 166 ;
+  public: static const int32_t kToken__5E_ = 167 ;
+  public: static const int32_t kToken__3E__3E_ = 168 ;
+  public: static const int32_t kToken__7E_ = 169 ;
+  public: static const int32_t kToken__3D__3D__3D_ = 170 ;
+  public: static const int32_t kToken__21__3D__3D_ = 171 ;
+  public: static const int32_t kToken__3F__5E_ = 172 ;
+  public: static const int32_t kToken__21__5E_ = 173 ;
+  public: static const int32_t kToken__2D__5E_ = 174 ;
 
 //--- Key words table 'galgasKeyWordList'
   public: static int32_t search_into_galgasKeyWordList (const String & inSearchedString) ;
@@ -2883,7 +2795,7 @@ class Lexique_galgasScanner_34_ : public Lexique {
   protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
 
 //--- Get terminal count
-  public: virtual int32_t terminalVocabularyCount (void) const override { return 173 ; }
+  public: virtual int32_t terminalVocabularyCount (void) const override { return 174 ; }
 
 //--- Get Token String
   public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;
@@ -6849,6 +6761,216 @@ class cPtr_templateFileWrapperTemplateCallAST : public cPtr_templateExpressionAS
                                                    const GGS__5B_templateExpressionElementAST_5D_ & in_mOutExpressionList,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateExtensionTemplateCallAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateExtensionTemplateCallAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateExtensionTemplateCallAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateExtensionTemplateCallAST (const class cPtr_templateExtensionTemplateCallAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_templateExpressionAST readProperty_mExpressionValue (void) const ;
+
+  public: class GGS_lstring readProperty_mTemplateName (void) const ;
+
+  public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mOutExpressionList (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateExtensionTemplateCallAST init_21__21__21_ (const class GGS_templateExpressionAST & inOperand0,
+                                                                        const class GGS_lstring & inOperand1,
+                                                                        const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateExtensionTemplateCallAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateExtensionTemplateCallAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateExtensionTemplateCallAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateExtensionTemplateCallAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateExtensionTemplateCallAST_init_21__21__21_ (const class GGS_templateExpressionAST & inOperand0,
+                                                                  const class GGS_lstring & inOperand1,
+                                                                  const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                  Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_templateExpressionAST mProperty_mExpressionValue ;
+  public: GGS_lstring mProperty_mTemplateName ;
+  public: GGS__5B_templateExpressionElementAST_5D_ mProperty_mOutExpressionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateExtensionTemplateCallAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateExtensionTemplateCallAST (const GGS_templateExpressionAST & in_mExpressionValue,
+                                                 const GGS_lstring & in_mTemplateName,
+                                                 const GGS__5B_templateExpressionElementAST_5D_ & in_mOutExpressionList,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateAndOperationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateAndOperationAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateAndOperationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateAndOperationAST (const class cPtr_templateAndOperationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_location readProperty_mOperatorLocation (void) const ;
+
+  public: class GGS_templateExpressionAST readProperty_mLeftExpression (void) const ;
+
+  public: class GGS_templateExpressionAST readProperty_mRightExpression (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateAndOperationAST init_21__21__21_ (const class GGS_location & inOperand0,
+                                                               const class GGS_templateExpressionAST & inOperand1,
+                                                               const class GGS_templateExpressionAST & inOperand2,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateAndOperationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateAndOperationAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateAndOperationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateAndOperationAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateAndOperationAST_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                         const class GGS_templateExpressionAST & inOperand1,
+                                                         const class GGS_templateExpressionAST & inOperand2,
+                                                         Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_location mProperty_mOperatorLocation ;
+  public: GGS_templateExpressionAST mProperty_mLeftExpression ;
+  public: GGS_templateExpressionAST mProperty_mRightExpression ;
+
+
+//--- Default constructor
+  public: cPtr_templateAndOperationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateAndOperationAST (const GGS_location & in_mOperatorLocation,
+                                        const GGS_templateExpressionAST & in_mLeftExpression,
+                                        const GGS_templateExpressionAST & in_mRightExpression,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;

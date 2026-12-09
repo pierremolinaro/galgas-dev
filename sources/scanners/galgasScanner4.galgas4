@@ -628,16 +628,17 @@ lexique galgasScanner4 {
   //   MULTI-LINE CHARACTER STRING
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $"""string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\"...\"\"\""
+  case $"""string"""$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... \"\"\""
+  case $"""string#($ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a multi-line character string constant \"\"\" ... #("
 
-  #errorMessage incorrectMultiLineCharacterStringEnd : "multi-line character string does not end with '\"\"\"'"
+  #errorMessage incorrectMultiLineCharacterStringEnd : "multi-line character string does not end with '\"\"\"' or '#('"
 
   rule "\"\"\"" {
     repeat
     while '\\' :
       backSlashEscape ()
       enterCharacterIntoString (!?tokenString !charValue)
-    while ~ "\"\"\"" error incorrectMultiLineCharacterStringEnd :
+    while ~ "\"\"\"" error incorrectMultiLineCharacterStringEnd : // | ~ "#(" error incorrectMultiLineCharacterStringEnd :
       enterCharacterIntoString (!?tokenString !* )
     end
     send $"""string"""$

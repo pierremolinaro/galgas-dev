@@ -47,6 +47,20 @@ syntax extension galgas4LexiqueComponentSyntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  rule <repeat_while_branch> (?![@lexicalWhileBranchAST] ioLexicalWhileBranchList) {
+    $while$
+    <lexical_expression> (?let @lexicalExpressionAST whileExpression)
+    $:$
+    var [@lexicalInstructionAST] whileInstructionList = @()
+    repeat
+    while
+      <lexical_instruction> (!?whileInstructionList)
+    end
+    ioLexicalWhileBranchList ++= @(whileExpression, whileInstructionList)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
