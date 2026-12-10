@@ -101,7 +101,7 @@ final class @templateBlockInstructionAST : @templateAbstractInstructionAST {
       error self.mLocation:"expression type should be '@u32' (it is '@" + expression.mResultType.definition.typeName.string + "')"
     end
 //    var blockInstructionList = [@templateInstructionForGeneration] ()
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,

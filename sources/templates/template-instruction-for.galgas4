@@ -415,18 +415,7 @@ final class @templateForInstructionAST : @templateAbstractInstructionAST {
     !?ioVariableMap.openBranch ()
   //--- 'before' branch
     !?ioVariableMap.openOverrideForRepeatBlock ()
-//    analyzeTemplateInstructionListWithoutBranch (
-//      inUsefulnessCallerEntityName,
-//      !?ioUsefulEntitiesGraph,
-//      inAnalysisContext,
-//      !?ioTypeMap,
-//      !localConstantList: @(),
-//      self.m_then_instructionList,
-//      !?ioVariableMap,
-//      ?let then_instructionList
-//    )
-
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
@@ -439,7 +428,7 @@ final class @templateForInstructionAST : @templateAbstractInstructionAST {
     !?ioVariableMap.closeOverride (self.mEndOf_before_branch)
   //--- 'between' branch
     !?ioVariableMap.openOverrideForRepeatBlock ()
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
@@ -453,7 +442,7 @@ final class @templateForInstructionAST : @templateAbstractInstructionAST {
     !?ioVariableMap.closeOverride (self.mEndOf_between_branch)
   //--- 'after' branch
     !?ioVariableMap.openOverrideForRepeatBlock ()
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
@@ -529,7 +518,7 @@ final class @templateForInstructionAST : @templateAbstractInstructionAST {
       )
     end
   //--- 'do' branch
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,

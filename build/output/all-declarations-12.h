@@ -193,6 +193,7 @@ class cPtr_templateLexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper templateLexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
@@ -208,9 +209,6 @@ class cPtr_templateLexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 extern const DirectoryWrapper gWrapperDirectory_0_templateLexiqueGenerationTemplates ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @templateLexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 class GGS_templateLexiqueGenerationTemplates final {
@@ -868,6 +866,7 @@ class GGS_ruleLabelImplementationAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper syntaxFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -883,9 +882,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementatio
 
 extern const DirectoryWrapper gWrapperDirectory_0_syntaxFileGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @syntaxFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_syntaxFileGenerationTemplate final {

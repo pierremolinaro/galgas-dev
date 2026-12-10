@@ -6498,6 +6498,7 @@ class cPtr_lexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper lexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
@@ -6513,9 +6514,6 @@ class cPtr_lexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 extern const DirectoryWrapper gWrapperDirectory_0_lexiqueGenerationTemplates ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @lexiqueGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lexiqueGenerationTemplates final {
@@ -9819,6 +9817,7 @@ class GGS_sortedLexicalStyleArray final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyleArray ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper lexicalTemplates
 //--------------------------------------------------------------------------------------------------
@@ -9834,9 +9833,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyleArra
 
 extern const DirectoryWrapper gWrapperDirectory_0_lexicalTemplates ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @lexicalTemplates
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lexicalTemplates final {

@@ -575,21 +575,37 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
       !?regularTextContentIndexStringList,
       !?regularBinaryContentIndexStringList
     )
-    outHeader = @filewrapperGenerationTemplate.filewrapperDeclaration (
-      regularFileIndexStringList,
-      directoryIndexStringList,
-      regularTextContentIndexStringList,
-      regularBinaryContentIndexStringList,
-      selfTypeDefinition.typeName.string
-    )
-    let TYPE_NAME = selfTypeDefinition.typeName.string
-    let TYPE_IDENTIFIER = selfTypeDefinition.typeName.string.identifierRepresentation
-    outHeader += """
+    let FILE_INDEX_STRING_LIST = regularFileIndexStringList
+    let DIRECTORY_INDEX_STRING_LIST = directoryIndexStringList
+    let TEXT_CONTENT_INDEX_STRING_LIST = regularTextContentIndexStringList
+    let BINARY_CONTENT_INDEX_STRING_LIST = regularBinaryContentIndexStringList
+    let FILEWRAPPER_NAME = selfTypeDefinition.typeName.string
+    outHeader = """
 //--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @#(TYPE_NAME)#
+// Filewrapper #(FILEWRAPPER_NAME)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(TYPE_IDENTIFIER)# final {
+#(for mValue in TEXT_CONTENT_INDEX_STRING_LIST do
+)#extern const char * gWrapperFileContent_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# ;
+#(end)#
+//--------------------------------------------------------------------------------------------------
+
+#(for mValue in BINARY_CONTENT_INDEX_STRING_LIST do
+)#extern const uint8_t gWrapperFileContent_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# [] ;
+#(end)#
+//--------------------------------------------------------------------------------------------------
+
+#(for mValue in FILE_INDEX_STRING_LIST do
+)#extern const RegularFileWrapper gWrapperFile_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# ;
+#(end)#
+//--------------------------------------------------------------------------------------------------
+
+#(for mValue in DIRECTORY_INDEX_STRING_LIST do
+)#extern const DirectoryWrapper gWrapperDirectory_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# ;
+#(end)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(FILEWRAPPER_NAME.identifierRepresentation)# final {
 """
     outHeader += @typeGenerationTemplate.unifiedClassBodyForPackage (
       selfTypeDefinition.typeName.string,
@@ -677,14 +693,6 @@ filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_gene
     ?@stringset UNUSED_VAR_SET,
     ?@bool USES_COLUMN_MARKER,
     ?@string GENERATED_INSTRUCTION_STRING
-  )
-
-  #template filewrapperDeclaration : "filewrapper-contents-declaration.h.galgasTemplate" (
-    ?[@string] FILE_INDEX_STRING_LIST,
-    ?[@string] DIRECTORY_INDEX_STRING_LIST,
-    ?[@string] TEXT_CONTENT_INDEX_STRING_LIST,
-    ?[@string] BINARY_CONTENT_INDEX_STRING_LIST,
-    ?@string FILEWRAPPER_NAME
   )
 
 }

@@ -1000,6 +1000,17 @@ void callExtensionMethod_checkLexicalExpression (class cPtr_lexicalExpressionAST
 
 //--------------------------------------------------------------------------------------------------
 //
+//Abstract extension proc '@abstractTemplateStringEnumeratedCollectionAST enterInSemanticContext'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_enterInSemanticContext (class cPtr_abstractTemplateStringEnumeratedCollectionAST * inObject,
+                                                 class GGS_unifiedTypeMap & io_ioTypeMap,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Extension proc '@currentVarManager checkSelfObjectIsFullyInitialized'
 //
 //--------------------------------------------------------------------------------------------------
@@ -2040,6 +2051,24 @@ class cGrammar_newTemplateGrammar : public cParser_galgas_34_ExpressionSyntax,
                                                                             GGS_semanticExpressionAST & outArgument2,
                                                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
+//------------------------------------- 'template_for_instruction_element' non terminal
+//--- indexing
+  public: virtual void nt_template_5F_for_5F_instruction_5F_element_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_template_5F_for_5F_instruction_5F_element_ (GGS_galgasDeclarationAST & ioArgument0,
+                                                                      GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & ioArgument1,
+                                                                      Lexique_galgasScanner_34_ * inCompiler) ;
+
+//------------------------------------- 'template_for_instruction_enumerated_object' non terminal
+//--- indexing
+  public: virtual void nt_template_5F_for_5F_instruction_5F_enumerated_5F_object_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_template_5F_for_5F_instruction_5F_enumerated_5F_object_ (GGS_galgasDeclarationAST & ioArgument0,
+                                                                                   GGS_abstractTemplateStringEnumeratedCollectionAST & outArgument1,
+                                                                                   Lexique_galgasScanner_34_ * inCompiler) ;
+
 //------------------------------------- 'template_if_instruction_core' non terminal
 //--- indexing
   public: virtual void nt_template_5F_if_5F_instruction_5F_core_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
@@ -2101,6 +2130,15 @@ class cGrammar_newTemplateGrammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual void nt_template_5F_string_5F_instruction_ (GGS_galgasDeclarationAST & ioArgument0,
                                                               GGS_templateStringAbstractInstructionAST & outArgument1,
                                                               Lexique_galgasScanner_34_ * inCompiler) ;
+
+//------------------------------------- 'template_string_instruction_list' non terminal
+//--- indexing
+  public: virtual void nt_template_5F_string_5F_instruction_5F_list_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_template_5F_string_5F_instruction_5F_list_ (GGS_galgasDeclarationAST & ioArgument0,
+                                                                      GGS__5B_templateStringAbstractInstructionAST_5D_ & outArgument1,
+                                                                      Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'term' non terminal
 //--- indexing
@@ -2179,6 +2217,32 @@ class cGrammar_newTemplateGrammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual int32_t select_galgas_34_ExpressionSyntax_28 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_ExpressionSyntax_29 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_30 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_31 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_32 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_33 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_34 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_35 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_36 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_37 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_38 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_39 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_40 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_41 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_ExpressionSyntax_42 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_TypeDefinitionSyntax_0 (Lexique_galgasScanner_34_ *) ;
 

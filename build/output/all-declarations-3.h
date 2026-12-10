@@ -301,6 +301,7 @@ class GGS_formalInputParameterForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalInputParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper typeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -318,9 +319,6 @@ extern const RegularFileWrapper gWrapperFile_0_typeGenerationTemplate ;
 
 extern const DirectoryWrapper gWrapperDirectory_0_typeGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @typeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeGenerationTemplate final {
@@ -381,6 +379,7 @@ class GGS_string extensionGetter_identifierRepresentation (const class GGS_unifi
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper semanticComponentGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -396,9 +395,6 @@ class GGS_string extensionGetter_identifierRepresentation (const class GGS_unifi
 
 extern const DirectoryWrapper gWrapperDirectory_0_semanticComponentGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @semanticComponentGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_semanticComponentGenerationTemplate final {
@@ -1112,6 +1108,7 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper semanticFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -1127,9 +1124,6 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
 
 extern const DirectoryWrapper gWrapperDirectory_0_semanticFileGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @semanticFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_semanticFileGenerationTemplate final {
@@ -4611,6 +4605,7 @@ class cPtr_extensionMethodForGeneration : public cPtr_semanticDeclarationWithHea
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
@@ -4626,9 +4621,6 @@ class cPtr_extensionMethodForGeneration : public cPtr_semanticDeclarationWithHea
 
 extern const DirectoryWrapper gWrapperDirectory_0_grammarRulesInTexDocumentTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_grammarRulesInTexDocumentTemplate final {

@@ -25,24 +25,28 @@
 //   SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-//syntax extension galgas4ExpressionSyntax {
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  rule <template_string_instruction_list> (?!@galgasDeclarationAST ioDeclarations,
-//                                           ![@templateStringAbstractInstructionAST] outInstructionList) {
-//    outInstructionList = []
-//    repeat
-//      enterTemplateString (!?outInstructionList)
-//    while
-//      <template_string_instruction> (!?ioDeclarations, ?let instruction)
-//      outInstructionList ++= instruction
-//    end
-//  }
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//}
+syntax extension galgas4ExpressionSyntax {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <template_string_instruction_list> (?!@galgasDeclarationAST ioDeclarations,
+                                           ![@templateStringAbstractInstructionAST] outInstructionList) {
+    outInstructionList = []
+    repeat
+    while
+      $)#string#($ (?let literalString)
+      outInstructionList ++= @templateStringEmitStringAST (literalString)
+      select
+      or
+        <template_string_instruction> (!?ioDeclarations, ?let instruction)
+        outInstructionList ++= instruction
+      end
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -118,30 +122,34 @@ extension [@templateStringInstructionForGeneration] {
 
 //--------------------------------------------------------------------------------------------------
 
-//extension [@templateStringInstructionForGeneration] {
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  proc generateTemplateCode (@string inTargetVarCppName,
-//                             ?!@stringset ioInclusionSet,
-//                             ?!@u32 ioTemporaryVariableIndex,
-//                             ?!@stringset ioUnusedVariableCppNameSet,
-//                             ?!@bool ioUseColumnMarker,
-//                             ?!@string ioGeneratedCode) {
-//    for instruction in self do
-//      instruction.templateCodeGeneration (
-//        inTargetVarCppName,
-//        !?ioGeneratedCode,
-//        !?ioInclusionSet,
-//        !?ioTemporaryVariableIndex,
-//        !?ioUnusedVariableCppNameSet,
-//        !?ioUseColumnMarker
-//      )
-//    end
-//  }
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//}
+proc analyzeTemplateInstructionListWithoutBranch (let @lstring inUsefulnessCallerEntityName,
+                                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                                  let @analysisContext inAnalysisContext,
+                                                  ?!@unifiedTypeMap ioTypeMap,
+                                                  ?localConstantList: let [@localConstant] inLocalConstantList,
+                                                  let [@templateStringAbstractInstructionAST] inSemanticInstructionListAST,
+                                                  ?!@localVarManager ioVariableMap,
+                                                 ![@templateStringInstructionForGeneration] outInstructionListForGeneration) {
+  outInstructionListForGeneration = @()
+//--- Declare local constants
+  for localConstant in inLocalConstantList do
+    if localConstant.mNoWarningIfUnused then
+      !?ioVariableMap.insertUsedLocalConstant (localConstant.mName, localConstant.mType, !cppName: localConstant.mCppName, !nameForCheckingVarUsing: localConstant.mCppName)
+    else
+      !?ioVariableMap.insertInitializedLocalConstant (localConstant.mName, localConstant.mType, localConstant.mCppName, localConstant.mCppName)
+    end
+  end
+//--- Instruction list
+  for instruction in inSemanticInstructionListAST do
+    instruction.templateInstructionAnalysis (
+      inUsefulnessCallerEntityName,
+      !?ioUsefulEntitiesGraph,
+      inAnalysisContext,
+      !?ioTypeMap,
+      !?ioVariableMap,
+      !?outInstructionListForGeneration
+    )
+  end
+}
 
 //--------------------------------------------------------------------------------------------------

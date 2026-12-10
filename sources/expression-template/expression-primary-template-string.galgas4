@@ -30,16 +30,9 @@ syntax extension galgas4ExpressionSyntax {
                  !@semanticExpressionAST outExpression) {
     $"""string#($ (?let openingString)
     <template_string_instruction> (!?ioDeclarations, ?let firstInstruction)
-    var [@templateStringAbstractInstructionAST] instructionListAST = [firstInstruction]
-    repeat
-    while
-      $)#string#($ (?let literalString)
-      instructionListAST ++= @templateStringEmitStringAST (literalString)
-      <template_string_instruction> (!?ioDeclarations, ?let instruction)
-      instructionListAST ++= instruction
-    end
+    <template_string_instruction_list> (!?ioDeclarations, ?let followingInstructionList)
     $)#string"""$ (?let closingString)
-    outExpression = @templateStringExpressionAST (openingString, instructionListAST, closingString)
+    outExpression = @templateStringExpressionAST (openingString, [firstInstruction] + followingInstructionList, closingString)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

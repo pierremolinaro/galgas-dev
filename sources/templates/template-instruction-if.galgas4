@@ -135,7 +135,7 @@ final class @templateIfInstructionAST : @templateAbstractInstructionAST {
      ?let [@ifTestForGeneration] testListForGeneration
    )
   //--- Then branch
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
@@ -153,7 +153,7 @@ final class @templateIfInstructionAST : @templateAbstractInstructionAST {
     end
     !?ioVariableMap.closeBranch (self.mEndOf_then_branch)
   //--- else branch
-    analyzeTemplateInstructionListWithoutBranch (
+    analyzeTemplateInstructionListWithoutBranch_EXX (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
@@ -180,7 +180,7 @@ final class @templateIfInstructionAST : @templateAbstractInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeTemplateInstructionListWithoutBranch (let @lstring inUsefulnessCallerEntityName,
+proc analyzeTemplateInstructionListWithoutBranch_EXX (let @lstring inUsefulnessCallerEntityName,
                                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                                   let @analysisContext inAnalysisContext,
                                                   ?!@unifiedTypeMap ioTypeMap,

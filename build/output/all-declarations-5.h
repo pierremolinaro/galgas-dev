@@ -639,6 +639,7 @@ class GGS__5B_galgasGUIComponentAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgasGUIComponentAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper guiGenerationTemplates
 //--------------------------------------------------------------------------------------------------
@@ -654,9 +655,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgasGUIComponent
 
 extern const DirectoryWrapper gWrapperDirectory_0_guiGenerationTemplates ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @guiGenerationTemplates
 //--------------------------------------------------------------------------------------------------
 
 class GGS_guiGenerationTemplates final {
@@ -5144,6 +5142,7 @@ class cPtr_buildOptionTypeForGeneration : public cPtr_semanticTypeForGeneration 
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper buildOptionGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -5159,9 +5158,6 @@ class cPtr_buildOptionTypeForGeneration : public cPtr_semanticTypeForGeneration 
 
 extern const DirectoryWrapper gWrapperDirectory_0_buildOptionGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @buildOptionGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_buildOptionGenerationTemplate final {
@@ -5543,6 +5539,7 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper buildOptionStringGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -5558,9 +5555,6 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 
 extern const DirectoryWrapper gWrapperDirectory_0_buildOptionStringGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @buildOptionStringGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_buildOptionStringGenerationTemplate final {
@@ -6299,6 +6293,7 @@ class GGS_propertyInCollectionAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper predefinedTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -6314,9 +6309,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionAS
 
 extern const DirectoryWrapper gWrapperDirectory_0_predefinedTypeGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @predefinedTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_predefinedTypeGenerationTemplate final {
@@ -8146,6 +8138,7 @@ class GGS_syntaxRuleAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper programFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -8161,9 +8154,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ;
 
 extern const DirectoryWrapper gWrapperDirectory_0_programFileGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @programFileGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_programFileGenerationTemplate final {
@@ -9609,6 +9599,7 @@ class cPtr_arrayTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper arrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
@@ -9624,9 +9615,6 @@ class cPtr_arrayTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 extern const DirectoryWrapper gWrapperDirectory_0_arrayTypeGenerationTemplate ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: filewrapper @arrayTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 class GGS_arrayTypeGenerationTemplate final {
