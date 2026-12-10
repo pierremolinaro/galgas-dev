@@ -36,11 +36,9 @@ syntax extension galgas4ExpressionSyntax {
     while
       $)#string#($ (?let literalString)
       outInstructionList ++= @templateStringEmitStringAST (literalString)
-      select
-      or
-        <template_string_instruction> (!?ioDeclarations, ?let instruction)
-        outInstructionList ++= instruction
-      end
+    while
+      <template_string_instruction> (!?ioDeclarations, ?let instruction)
+      outInstructionList ++= instruction
     end
   }
 

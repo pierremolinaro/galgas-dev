@@ -956,6 +956,7 @@ const DirectoryWrapper gWrapperDirectory_0_typeDumpGenerationTemplate (
 GGS_filewrapper GGS_typeDumpGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_typeDumpGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @typeDumpGenerationTemplate, template typeDump
 //--------------------------------------------------------------------------------------------------
@@ -8452,6 +8453,7 @@ const DirectoryWrapper gWrapperDirectory_0_xcodeProjectGenerationFilewrapper (
 GGS_filewrapper GGS_xcodeProjectGenerationFilewrapper::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_xcodeProjectGenerationFilewrapper) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @xcodeProjectGenerationFilewrapper, template xcodeproj
 //--------------------------------------------------------------------------------------------------

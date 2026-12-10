@@ -77,12 +77,6 @@ GGS_string GGS_string::makeEmptyString (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::appendCString (const char * inCString) {
-  mString.appendCString (inCString) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
@@ -112,6 +106,38 @@ void GGS_string::description (String & ioString,
     ioString.appendCString ("not built") ;
   }
   ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//     Template String Methods
+//--------------------------------------------------------------------------------------------------
+
+#ifdef PRAGMA_MARK_ALLOWED
+  #pragma mark Template String Methods
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_string::appendCString (const char * inCString) {
+  mString.appendCString (inCString) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+uint32_t GGS_string::currentColumn (void) const {
+  return mString.currentColumn () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_string::appendSpacesUntilColumn (const uint32_t inColumn) {
+  mString.appendSpacesUntilColumn (inColumn) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_string::incIndentation (const int32_t inIndendation) {
+  mString.incIndentation (inIndendation) ;
 }
 
 //--------------------------------------------------------------------------------------------------

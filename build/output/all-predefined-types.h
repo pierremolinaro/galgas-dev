@@ -259,8 +259,11 @@ class GGS_string final : public AC_GALGAS_root {
     public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
   #endif
 
-//--------------------------------- Append C String
+//--------------------------------- Methods for Template String
   public: void appendCString (const char * inCString) ;
+  public: uint32_t currentColumn (void) const ;
+  public: void appendSpacesUntilColumn (const uint32_t inColumn) ;
+  public: void incIndentation (const int32_t inIndendation) ;
 
 //-- Start of type generic part
 

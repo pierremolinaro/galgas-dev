@@ -31,7 +31,7 @@ syntax extension galgas4ExpressionSyntax {
 
   rule <template_string_instruction> (?!@galgasDeclarationAST ioDeclarations,
                                       !@templateStringAbstractInstructionAST outInstruction) {
-//    $!$
+    $!$
     let loc = @location.here
     <expression> (!?ioDeclarations, ?let expression)
     outInstruction = @templateEmitExpressionAST (expression, loc)

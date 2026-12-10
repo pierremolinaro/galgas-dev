@@ -288,6 +288,7 @@ const DirectoryWrapper gWrapperDirectory_0_targetGalgas_33_GenerationFileWrapper
 GGS_filewrapper GGS_targetGalgas_33_GenerationFileWrapper::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_targetGalgas_33_GenerationFileWrapper) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template clean_macosx
 //--------------------------------------------------------------------------------------------------
@@ -299,6 +300,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_macosx
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"clean\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_macosx
 //--------------------------------------------------------------------------------------------------
@@ -317,6 +319,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_macosx
   result.appendString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_macosx
 //--------------------------------------------------------------------------------------------------
@@ -327,6 +330,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_macosx
 //--------------------------------------------------------------------------------------------------
@@ -337,6 +341,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"debug\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_macosx
 //--------------------------------------------------------------------------------------------------
@@ -347,6 +352,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"release\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_macosx
 //--------------------------------------------------------------------------------------------------
@@ -357,6 +363,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"lto\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template clean_unix
 //--------------------------------------------------------------------------------------------------
@@ -368,6 +375,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_unix (
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"clean\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_unix
 //--------------------------------------------------------------------------------------------------
@@ -386,6 +394,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_unix (
   result.appendString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_unix
 //--------------------------------------------------------------------------------------------------
@@ -396,6 +405,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_unix
 //--------------------------------------------------------------------------------------------------
@@ -406,6 +416,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"debug\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_unix
 //--------------------------------------------------------------------------------------------------
@@ -416,6 +427,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"release\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_unix
 //--------------------------------------------------------------------------------------------------
@@ -426,6 +438,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"lto\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template install_unix
 //--------------------------------------------------------------------------------------------------
@@ -436,6 +449,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_install_5F_unix
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"install-release\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template clean_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -447,6 +461,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_x_38__
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n\n#-----------------------------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#-----------------------------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#-----------------------------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"clean\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#-----------------------------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -465,6 +480,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_x_38__
   result.appendString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -475,6 +491,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -485,6 +502,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"debug\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -495,6 +513,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"release\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_x86linux32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -505,6 +524,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n\n#-----------------------------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#-----------------------------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#-----------------------------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"lto\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#-----------------------------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template clean_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -516,6 +536,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_x_38__
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"clean\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -534,6 +555,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_x_38__
   result.appendString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -544,6 +566,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -554,6 +577,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"debug\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -564,6 +588,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"release\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_x86linux64_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -574,6 +599,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"lto\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template clean_win32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -585,6 +611,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_win_33
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"clean\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_win32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -603,6 +630,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_win_33
   result.appendString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_win32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -613,6 +641,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_win32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -623,6 +652,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"debug\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_win32_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -633,6 +663,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"lto\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template clean_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -644,6 +675,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_clean_5F_arm_36
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"clean\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -662,6 +694,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_arm_36
   result.appendString ("\", goal, maxParallelJobs, maxParallelJobs == 1)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_verbose_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -672,6 +705,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_verbos
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"all\", \"1\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_debug_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -682,6 +716,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_debug_
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"debug\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_release_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -692,6 +727,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_releas
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"release\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template build_lto_arm64_linux_on_mac
 //--------------------------------------------------------------------------------------------------
@@ -702,6 +738,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_build_5F_lto_5F
   result.appendString ("#! /usr/bin/python3\n# -*- coding: UTF-8 -*-\n#---------------------------------------------------------------------------------------------------\n\nimport sys, os, subprocess, atexit\n\n#---------------------------------------------------------------------------------------------------\n\ndef cleanup():\n  if childProcess.poll () == None :\n    childProcess.kill ()\n\n#---------------------------------------------------------------------------------------------------\n\n#--- Register a function for killing subprocess\natexit.register (cleanup)\n#--- Get script absolute path\nscriptDir = os.path.dirname (os.path.abspath (sys.argv [0]))\n#---\nchildProcess = subprocess.Popen ([\"python3\", \"build.py\", \"lto\"], cwd=scriptDir)\n#--- Wait for subprocess termination\nif childProcess.poll () == None :\n  childProcess.wait ()\nif childProcess.returncode != 0 :\n  sys.exit (childProcess.returncode)\n\n#---------------------------------------------------------------------------------------------------\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template codeblocks_project
 //--------------------------------------------------------------------------------------------------
@@ -1049,6 +1086,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_codeblocks_5F_p
   result.appendString ("/galgas/GGS_u64.cpp\" />\n  <Extensions>\n   <code_completion />\n   <envvars />\n   <debugger />\n   <lib_finder disable_auto=\"1\" />\n  </Extensions>\n </Project>\n</CodeBlocks_project_file>\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template makefile_info_plist
 //--------------------------------------------------------------------------------------------------
@@ -1107,6 +1145,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_inf
   result.appendString ("\n </array>\n</dict>\n</plist>\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template makefile_build_xcode
 //--------------------------------------------------------------------------------------------------
@@ -1117,6 +1156,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_bui
   result.appendString ("#!/bin/sh\ncd `dirname $0` && xcodebuild -alltargets -configuration Default\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template makefile_info_plist_strings
 //--------------------------------------------------------------------------------------------------
@@ -1128,6 +1168,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_makefile_5F_inf
   result.appendString ("/* Localized versions of Info.plist keys */\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template json_file_list
 //--------------------------------------------------------------------------------------------------
@@ -1220,6 +1261,7 @@ GGS_string GGS_targetGalgas_33_GenerationFileWrapper::class_func_json_5F_file_5F
   result.appendString ("\n  ]\n}\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @targetGalgas3GenerationFileWrapper, template project_header
 //--------------------------------------------------------------------------------------------------

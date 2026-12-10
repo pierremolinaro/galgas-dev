@@ -422,6 +422,7 @@ const DirectoryWrapper gWrapperDirectory_0_dictionaryGenerationTemplate (
 GGS_filewrapper GGS_dictionaryGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_dictionaryGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @dictionaryGenerationTemplate, template dictTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -538,6 +539,7 @@ GGS_string GGS_dictionaryGenerationTemplate::class_func_dictTypeHeader_31_ (cons
   result.appendString (" buildEmptyDictionary (LOCATION_ARGS) ;\n\n//--------------------------------- Implementation of reader 'description'\n  public: VIRTUAL_IN_DEBUG void description (String & ioString,\n                                             const int32_t inIndentation) const override ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @dictionaryGenerationTemplate, template dictTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -1313,6 +1315,7 @@ const DirectoryWrapper gWrapperDirectory_0_structureGenerationTemplate (
 GGS_filewrapper GGS_structureGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_structureGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @structureGenerationTemplate, template structTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -1397,6 +1400,7 @@ GGS_string GGS_structureGenerationTemplate::class_func_structTypeHeader_31_ (con
   result.appendString (" & inSource) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @structureGenerationTemplate, template structTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -4561,6 +4565,7 @@ const DirectoryWrapper gWrapperDirectory_0_enumGenerationTemplate (
 GGS_filewrapper GGS_enumGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_enumGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @enumGenerationTemplate, template enumTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -4654,6 +4659,7 @@ GGS_string GGS_enumGenerationTemplate::class_func_enumTypeHeader_31_ (const GGS_
   result.appendString ("  }\n\n  public: inline Enumeration enumValue (void) const {\n    return mEnum ;\n  }\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @enumGenerationTemplate, template enumTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -5406,6 +5412,7 @@ const DirectoryWrapper gWrapperDirectory_0_structGenerationTemplate (
 GGS_filewrapper GGS_structGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_structGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @structGenerationTemplate, template optionSetTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -5427,6 +5434,7 @@ GGS_string GGS_structGenerationTemplate::class_func_optionSetTypeHeader_31_ (con
   result.appendString (" (const uint64_t inFlags) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @structGenerationTemplate, template optionSetTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -6615,6 +6623,7 @@ const DirectoryWrapper gWrapperDirectory_0_graphGenerationTemplate (
 GGS_filewrapper GGS_graphGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_graphGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @graphGenerationTemplate, template graphTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -6697,6 +6706,7 @@ GGS_string GGS_graphGenerationTemplate::class_func_graphTypeHeader_31_ (const GG
   result.appendString (" ;\n\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @graphGenerationTemplate, template graphTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -7756,6 +7766,7 @@ const DirectoryWrapper gWrapperDirectory_0_optionalTypeGenerationTemplate (
 GGS_filewrapper GGS_optionalTypeGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_optionalTypeGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @optionalTypeGenerationTemplate, template optionalTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -7801,6 +7812,7 @@ GGS_string GGS_optionalTypeGenerationTemplate::class_func_optionalTypeHeader_31_
   result.appendString (" unwrappedValue (void) const {\n    return mValue ;\n  }\n\n//--------------------------------- GALGAS read only properties\n  public: inline GGS_bool readProperty_isNil (void) const {\n    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;\n  }\n\n  public: inline GGS_bool readProperty_isSome (void) const {\n    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;\n  }\n\n  \n//--- Methods that every type should implement\n  public: virtual bool isValid (void) const override ;\n  \n  public: virtual void drop (void) override ;\n\n  public: virtual void description (String & ioString,\n                                    const int32_t inIndentation) const override ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @optionalTypeGenerationTemplate, template optionalTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -11329,6 +11341,7 @@ const DirectoryWrapper gWrapperDirectory_0_mapGenerationTemplate (
 GGS_filewrapper GGS_mapGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_mapGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @mapGenerationTemplate, template mapTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -11472,6 +11485,7 @@ GGS_string GGS_mapGenerationTemplate::class_func_mapTypeHeader_31_ (const GGS_st
   result.appendString (">> sortedInfoArray (void) const ;\n\n//--- findNearestKey\n  protected: void findNearestKey (const String & inKey,\n                                  GenericUniqueArray <String> & outNearestKeyArray) const ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @mapGenerationTemplate, template mapTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------

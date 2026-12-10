@@ -130,15 +130,19 @@ final class @templateStringExpressionForGeneration : @semanticExpressionForGener
     let varName = "str" + ioTemporaryVariableIndex.string
     var useColumnMarker = false
     ioTemporaryVariableIndex += 1
-    ioGeneratedCode += "GGS_string " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+    var generatedCode = "GGS_string " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
     self.mInstructionList.generateTemplateCode (
       varName,
-      !?ioGeneratedCode,
+      !?generatedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
       !?useColumnMarker
     )
+    if useColumnMarker then
+      ioGeneratedCode += "uint32_t columnMarker = 0 ; \n"
+    end
+    ioGeneratedCode += generatedCode
     ioGeneratedCode += varName + ".appendCString (" + self.mClosingString.utf8RepresentationEscapingQuestionMark + ") ;\n"
     outCppExpression = varName
   }

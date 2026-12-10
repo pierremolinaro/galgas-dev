@@ -582,30 +582,30 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
     let FILEWRAPPER_NAME = selfTypeDefinition.typeName.string
     outHeader = """
 //--------------------------------------------------------------------------------------------------
-// Filewrapper #(FILEWRAPPER_NAME)#
+// Filewrapper #(!FILEWRAPPER_NAME)#
 //--------------------------------------------------------------------------------------------------
 
 #(for mValue in TEXT_CONTENT_INDEX_STRING_LIST do
-)#extern const char * gWrapperFileContent_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# ;
+)#extern const char * gWrapperFileContent_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
 #(for mValue in BINARY_CONTENT_INDEX_STRING_LIST do
-)#extern const uint8_t gWrapperFileContent_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# [] ;
+)#extern const uint8_t gWrapperFileContent_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# [] ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
 #(for mValue in FILE_INDEX_STRING_LIST do
-)#extern const RegularFileWrapper gWrapperFile_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# ;
+)#extern const RegularFileWrapper gWrapperFile_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
 #(for mValue in DIRECTORY_INDEX_STRING_LIST do
-)#extern const DirectoryWrapper gWrapperDirectory_#(mValue)#_#(FILEWRAPPER_NAME.identifierRepresentation)# ;
+)#extern const DirectoryWrapper gWrapperDirectory_#(!mValue)#_#(!FILEWRAPPER_NAME.identifierRepresentation)# ;
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(FILEWRAPPER_NAME.identifierRepresentation)# final {
+class GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)# final {
 """
     outHeader += @typeGenerationTemplate.unifiedClassBodyForPackage (
       selfTypeDefinition.typeName.string,
@@ -636,15 +636,15 @@ class GGS_#(FILEWRAPPER_NAME.identifierRepresentation)# final {
     )
     outImplementation += """
 //--------------------------------------------------------------------------------------------------
-//   Filewrapper #(FILEWRAPPER_NAME)#
+//   Filewrapper #(!FILEWRAPPER_NAME)#
 //--------------------------------------------------------------------------------------------------
 
-#(filewrapperImplementation)#
+#(!filewrapperImplementation)#
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_filewrapper GGS_#(TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_filewrapper (gWrapperDirectory_0_#(TYPE_IDENTIFIER)#) ;
+GGS_filewrapper GGS_#(!TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_filewrapper (gWrapperDirectory_0_#(!TYPE_IDENTIFIER)#) ;
 }
 """
   //--- template generation
@@ -667,33 +667,46 @@ GGS_filewrapper GGS_#(TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_AR
         !?useColumnMarker
       )
    //---
-      outImplementation += @filewrapperGenerationTemplate.filewrapperTemplateImplementation (
-        self.mSelfTypeEntry.definition.typeName.string,
-        filewrapperTemplate.mFilewrapperTemplateName,
-        filewrapperTemplate.mFilewrapperTemplateFormalInputParameters,
-        unusedVariableCppNameSet,
-        useColumnMarker,
-        generatedCodeForInstructionList
-      )
+      let TEMPLATE_NAME = filewrapperTemplate.mFilewrapperTemplateName
+      let FORMAL_ARGUMENT_LIST = filewrapperTemplate.mFilewrapperTemplateFormalInputParameters
+      let UNUSED_VAR_SET = unusedVariableCppNameSet
+      let USES_COLUMN_MARKER = useColumnMarker
+      let GENERATED_INSTRUCTION_STRING = generatedCodeForInstructionList
+      outImplementation += """
+//--------------------------------------------------------------------------------------------------
+//Filewrapper @#(!FILEWRAPPER_NAME)#, template #(!TEMPLATE_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)#::class_func_#(!TEMPLATE_NAME.identifierRepresentation)# (#(?^
+  for formalArg in FORMAL_ARGUMENT_LIST do
+    )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & #(
+    if UNUSED_VAR_SET.contains (formalArg.mFormalArgumentCppName) then
+      )#/* #(!formalArg.mFormalArgumentCppName)# */#(
+    else
+      !formalArg.mFormalArgumentCppName
+    end
+    )#,\n#(!^
+  end
+  )#Compiler * #(
+  if UNUSED_VAR_SET.contains (gCompilerCppName) then
+    )#/* #(!gCompilerCppName)# */#(
+  else
+    !gCompilerCppName
+  end
+  )#
+  #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  String result ;
+#(if USES_COLUMN_MARKER then)#  uint32_t columnMarker = 0 ;
+#(
+ end
+ block 2 : !GENERATED_INSTRUCTION_STRING end
+)#  return GGS_string (result) ;
+}
+"""
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
-filewrapper @filewrapperGenerationTemplate : "../+generation-templates/type_generation" {
-
-  #template filewrapperTemplateImplementation : "filewrapper-type-template.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TEMPLATE_NAME,
-    ?[@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
-    ?@stringset UNUSED_VAR_SET,
-    ?@bool USES_COLUMN_MARKER,
-    ?@string GENERATED_INSTRUCTION_STRING
-  )
 
 }
 

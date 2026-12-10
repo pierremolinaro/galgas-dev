@@ -598,6 +598,7 @@ const DirectoryWrapper gWrapperDirectory_0_typeGenerationTemplate (
 GGS_filewrapper GGS_typeGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_typeGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @typeGenerationTemplate, template unifiedClassBodyForType
 //--------------------------------------------------------------------------------------------------
@@ -1741,6 +1742,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_unifiedClassBodyForType (const
   result.appendString (" ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @typeGenerationTemplate, template unifiedClassBodyForPackage
 //--------------------------------------------------------------------------------------------------
@@ -1945,6 +1947,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (co
   result.appendString ("\n} ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @typeGenerationTemplate, template genericTypeImplementation
 //--------------------------------------------------------------------------------------------------
@@ -1985,6 +1988,7 @@ GGS_string GGS_typeGenerationTemplate::class_func_genericTypeImplementation (con
   result.appendString (" ;\n}\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @typeGenerationTemplate, template externTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -2043,6 +2047,7 @@ const DirectoryWrapper gWrapperDirectory_0_semanticComponentGenerationTemplate (
 GGS_filewrapper GGS_semanticComponentGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_semanticComponentGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template initializerImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2061,6 +2066,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_initializerImplem
   result.appendString ("\n\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template abstractExtensionGetterDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -2118,6 +2124,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_abstractExtension
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template abstractExtensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2191,6 +2198,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_abstractExtension
   result.appendString ("inCompiler COMMA_THERE) ;\n  }\n  return result ;\n}\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionGetterDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -2248,6 +2256,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionGetterDe
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2324,6 +2333,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionGetterIm
   result.appendString ("inCompiler COMMA_THERE) ;\n  }\n  return result ;\n}\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template overridingExtensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2342,6 +2352,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_overridingExtensi
   result.appendString ("\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template abstractExtensionMethodDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -2422,6 +2433,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_abstractExtension
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template abstractExtensionMethodImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2572,6 +2584,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_abstractExtension
   result.appendString ("inCompiler COMMA_THERE) ;\n  }\n}\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionMethodDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -2652,6 +2665,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionMethodDe
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionMethodImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2805,6 +2819,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionMethodIm
   result.appendString ("inCompiler COMMA_THERE) ;\n  }\n}\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template overridingExtensionMethodImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2822,6 +2837,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_overridingExtensi
   result.appendString ("\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionGetterAsFunctionDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -2879,6 +2895,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionGetterAs
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionGetterAsFunctionImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2896,6 +2913,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionGetterAs
   result.appendString ("\n\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionMethodAsFunctionDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -2976,6 +2994,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionMethodAs
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionMethodAsFunctionImplementation
 //--------------------------------------------------------------------------------------------------
@@ -2993,6 +3012,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionMethodAs
   result.appendString ("\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template extensionSetterAsFunctionDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -3073,6 +3093,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_extensionSetterAs
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template functionDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -3126,6 +3147,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_functionDeclarati
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template functionImplementation
 //--------------------------------------------------------------------------------------------------
@@ -3142,6 +3164,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_functionImplement
   result.appendString ("\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template routineDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -3216,6 +3239,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_routineDeclaratio
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template routineImplementation
 //--------------------------------------------------------------------------------------------------
@@ -3232,6 +3256,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_routineImplementa
   result.appendString ("\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template onceFunctionImplementation
 //--------------------------------------------------------------------------------------------------
@@ -3287,6 +3312,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_onceFunctionImple
   result.appendString (") ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template filewrapperTemplateDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -3326,6 +3352,7 @@ GGS_string GGS_semanticComponentGenerationTemplate::class_func_filewrapperTempla
   result.appendString ("COMMA_LOCATION_ARGS) ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticComponentGenerationTemplate, template filewrapperTemplateImplementation
 //--------------------------------------------------------------------------------------------------
@@ -3658,6 +3685,7 @@ const DirectoryWrapper gWrapperDirectory_0_semanticFileGenerationTemplate (
 GGS_filewrapper GGS_semanticFileGenerationTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_semanticFileGenerationTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @semanticFileGenerationTemplate, template semanticFileHeader
 //--------------------------------------------------------------------------------------------------
@@ -9096,6 +9124,7 @@ const DirectoryWrapper gWrapperDirectory_0_grammarRulesInTexDocumentTemplate (
 GGS_filewrapper GGS_grammarRulesInTexDocumentTemplate::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_grammarRulesInTexDocumentTemplate) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @grammarRulesInTexDocumentTemplate, template document
 //--------------------------------------------------------------------------------------------------

@@ -11273,6 +11273,7 @@ const DirectoryWrapper gWrapperDirectory_0_lexiqueGenerationTemplates (
 GGS_filewrapper GGS_lexiqueGenerationTemplates::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_lexiqueGenerationTemplates) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @lexiqueGenerationTemplates, template swiftUIImplementationZone2
 //--------------------------------------------------------------------------------------------------
@@ -11607,6 +11608,7 @@ GGS_string GGS_lexiqueGenerationTemplates::class_func_swiftUIImplementationZone_
   result.appendString ("\n\n//--------------------------------------------------------------------------------------------------\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @lexiqueGenerationTemplates, template headerZone2
 //--------------------------------------------------------------------------------------------------
@@ -11748,6 +11750,7 @@ GGS_string GGS_lexiqueGenerationTemplates::class_func_headerZone_32_ (const GGS_
   result.appendString (" & ioToken) ;\n\n//--- Style index\n  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;\n} ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @lexiqueGenerationTemplates, template implementationZone2Galgas3
 //--------------------------------------------------------------------------------------------------
@@ -15239,6 +15242,7 @@ const DirectoryWrapper gWrapperDirectory_0_lexicalTemplates (
 GGS_filewrapper GGS_lexicalTemplates::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_lexicalTemplates) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //Filewrapper @lexicalTemplates, template swiftUILexicalStyles
 //--------------------------------------------------------------------------------------------------
