@@ -60,7 +60,8 @@ final class @templateStringEmitStringForGeneration : @templateStringInstructionF
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@stringset _ioUnusedVariableCppNameSet,
                                         ?!@bool _ioUseColumnMarker) {
-    ioGeneratedCode += inTargetVarCppName  + ".appendCString (" + self.mString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+//    ioGeneratedCode += inTargetVarCppName  + ".appendCString (" + self.mString.utf8RepresentationEscapingQuestionMark + ") ;\n"
+    ioGeneratedCode += inTargetVarCppName  + ".appendCString (" + self.mString.utf8Representation + ") ;\n"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

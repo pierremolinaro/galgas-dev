@@ -432,13 +432,6 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !returnedTypeName: "char",
       !hasCompilerArgument: true
     )
-//    enterBaseGetterWithoutArgument (
-//      !?outMap,
-//      !?ioUnifiedTypeMap,
-//      !getterName: "removingFirst",
-//      !returnedTypeName: "string",
-//      !hasCompilerArgument: true
-//    )
     enterBaseGetterWithArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
