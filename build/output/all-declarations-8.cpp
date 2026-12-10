@@ -686,6 +686,7 @@ void callExtensionMethod_templateInstructionAnalysis (cPtr_templateStringAbstrac
 
 void callExtensionMethod_templateCodeGeneration (cPtr_templateStringInstructionForGeneration * inObject,
                                                  const GGS_string constin_inTargetVarCppName,
+                                                 const GGS_string constin_inColumnVarCppName,
                                                  GGS_string & io_ioGeneratedCode,
                                                  GGS_stringset & io_ioInclusionSet,
                                                  GGS_u_33__32_ & io__5F_ioTemporaryVariableIndex,
@@ -697,7 +698,7 @@ void callExtensionMethod_templateCodeGeneration (cPtr_templateStringInstructionF
 //--- Find proc
   if (nullptr != inObject) {
     macroValidSharedObject (inObject, cPtr_templateStringInstructionForGeneration) ;
-    inObject->method_templateCodeGeneration (constin_inTargetVarCppName, io_ioGeneratedCode, io_ioInclusionSet, io__5F_ioTemporaryVariableIndex, io__5F_ioUnusedVariableCppNameSet, io__5F_ioUseColumnMarker, inCompiler COMMA_THERE) ;
+    inObject->method_templateCodeGeneration (constin_inTargetVarCppName, constin_inColumnVarCppName, io_ioGeneratedCode, io_ioInclusionSet, io__5F_ioTemporaryVariableIndex, io__5F_ioUnusedVariableCppNameSet, io__5F_ioUseColumnMarker, inCompiler COMMA_THERE) ;
   }
 }
 //--------------------------------------------------------------------------------------------------
@@ -708,6 +709,7 @@ void callExtensionMethod_templateCodeGeneration (cPtr_templateStringInstructionF
 
 void extensionMethod_generateTemplateCode (const GGS__5B_templateStringInstructionForGeneration_5D_ inObject,
                                            const GGS_string constinArgument_inTargetVarCppName,
+                                           const GGS_string constinArgument_inColumnVarCppName,
                                            GGS_string & ioArgument_ioGeneratedCode,
                                            GGS_stringset & ioArgument_ioInclusionSet,
                                            GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
@@ -716,10 +718,10 @@ void extensionMethod_generateTemplateCode (const GGS__5B_templateStringInstructi
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   const GGS__5B_templateStringInstructionForGeneration_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_templateStringInstructionForGeneration_5D_ enumerator_5286 (temp_0) ;
-  while (enumerator_5286.hasCurrentObject ()) {
-    callExtensionMethod_templateCodeGeneration ((cPtr_templateStringInstructionForGeneration *) enumerator_5286.current (HERE).ptr (), constinArgument_inTargetVarCppName, ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, ioArgument_ioUseColumnMarker, inCompiler COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 106)) ;
-    enumerator_5286.gotoNextObject () ;
+  UpEnumerator__5B_templateStringInstructionForGeneration_5D_ enumerator_5411 (temp_0) ;
+  while (enumerator_5411.hasCurrentObject ()) {
+    callExtensionMethod_templateCodeGeneration ((cPtr_templateStringInstructionForGeneration *) enumerator_5411.current (HERE).ptr (), constinArgument_inTargetVarCppName, constinArgument_inColumnVarCppName, ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, ioArgument_ioUseColumnMarker, inCompiler COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 108)) ;
+    enumerator_5411.gotoNextObject () ;
   }
 }
 

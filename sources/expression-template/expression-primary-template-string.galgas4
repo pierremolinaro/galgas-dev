@@ -128,11 +128,13 @@ final class @templateStringExpressionForGeneration : @semanticExpressionForGener
                                     !@string outCppExpression) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
     let varName = "str" + ioTemporaryVariableIndex.string
+    let columnVarName = "column" + ioTemporaryVariableIndex.string
     var useColumnMarker = false
     ioTemporaryVariableIndex += 1
     var generatedCode = "GGS_string " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
     self.mInstructionList.generateTemplateCode (
       varName,
+      columnVarName,
       !?generatedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
@@ -140,7 +142,7 @@ final class @templateStringExpressionForGeneration : @semanticExpressionForGener
       !?useColumnMarker
     )
     if useColumnMarker then
-      ioGeneratedCode += "uint32_t columnMarker = 0 ; \n"
+      ioGeneratedCode += "uint32_t " + columnVarName + " = 0 ; \n"
     end
     ioGeneratedCode += generatedCode
     ioGeneratedCode += varName + ".appendCString (" + self.mClosingString.utf8RepresentationEscapingQuestionMark + ") ;\n"

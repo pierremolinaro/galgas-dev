@@ -6049,6 +6049,7 @@ class cPtr_templateStringInstructionForGeneration : public AbstractStrongPtrClas
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
@@ -6254,6 +6255,7 @@ class cPtr_templateStringBlockInstructionForGeneration : public cPtr_templateStr
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
@@ -7695,6 +7697,7 @@ class cPtr_templateStringForInstructionForGeneration : public cPtr_templateStrin
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,

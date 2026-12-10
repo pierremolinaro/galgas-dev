@@ -174,6 +174,7 @@ class cPtr_templateEmitExpressionForGeneration : public cPtr_templateStringInstr
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
@@ -463,6 +464,7 @@ void callExtensionMethod_templateInstructionAnalysis (class cPtr_templateStringA
 
 void callExtensionMethod_templateCodeGeneration (class cPtr_templateStringInstructionForGeneration * inObject,
                                                  const class GGS_string constin_inTargetVarCppName,
+                                                 const class GGS_string constin_inColumnVarCppName,
                                                  class GGS_string & io_ioGeneratedCode,
                                                  class GGS_stringset & io_ioInclusionSet,
                                                  class GGS_u_33__32_ & io__5F_ioTemporaryVariableIndex,
@@ -479,6 +481,7 @@ void callExtensionMethod_templateCodeGeneration (class cPtr_templateStringInstru
 
 void extensionMethod_generateTemplateCode (const class GGS__5B_templateStringInstructionForGeneration_5D_ inObject,
                                            const class GGS_string constin_inTargetVarCppName,
+                                           const class GGS_string constin_inColumnVarCppName,
                                            class GGS_string & io_ioGeneratedCode,
                                            class GGS_stringset & io_ioInclusionSet,
                                            class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
@@ -635,6 +638,7 @@ class cPtr_templateStringInstructionAcquireColumnForGeneration : public cPtr_tem
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
@@ -811,6 +815,7 @@ class cPtr_templateStringInstructionApplyColumnForGeneration : public cPtr_templ
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
@@ -1035,6 +1040,7 @@ class cPtr_templateStringIfInstructionForGeneration : public cPtr_templateString
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
@@ -1233,6 +1239,7 @@ class cPtr_templateStringEmitStringForGeneration : public cPtr_templateStringIns
 
 //--- Extension proc templateCodeGeneration
   public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
            class GGS_string & arg_ioGeneratedCode,
            class GGS_stringset & arg_ioInclusionSet,
            class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,

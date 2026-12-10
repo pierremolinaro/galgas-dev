@@ -80,6 +80,7 @@ abstract class @templateStringInstructionForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
@@ -97,6 +98,7 @@ extension [@templateStringInstructionForGeneration] {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc generateTemplateCode (@string inTargetVarCppName,
+                             @string inColumnVarCppName,
                              ?!@string ioGeneratedCode,
                              ?!@stringset ioInclusionSet,
                              ?!@u32 ioTemporaryVariableIndex,
@@ -105,6 +107,7 @@ extension [@templateStringInstructionForGeneration] {
     for instruction in self do
       instruction.templateCodeGeneration (
         inTargetVarCppName,
+        inColumnVarCppName,
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,

@@ -54,6 +54,7 @@ final class @templateStringEmitStringForGeneration : @templateStringInstructionF
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string _inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,

@@ -88,6 +88,7 @@ final class @templateEmitExpressionForGeneration : @templateStringInstructionFor
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string _inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,

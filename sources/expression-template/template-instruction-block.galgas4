@@ -130,6 +130,7 @@ final class @templateStringBlockInstructionForGeneration : @templateStringInstru
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
@@ -142,6 +143,7 @@ final class @templateStringBlockInstructionForGeneration : @templateStringInstru
     ioGeneratedCode += "}\n"
     self.mBlockInstructionList.generateTemplateCode (
       inTargetVarCppName,
+      inColumnVarCppName,
       !?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,

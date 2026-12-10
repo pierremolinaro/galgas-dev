@@ -74,13 +74,14 @@ final class @templateStringInstructionAcquireColumnForGeneration : @templateStri
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset _ioInclusionSet,
                                         ?!@u32 _ioTemporaryVariableIndex,
                                         ?!@stringset _ioUnusedVariableCppNameSet,
                                         ?!@bool ioUseColumnMarker) {
     ioUseColumnMarker = true
-    ioGeneratedCode += "columnMarker = " + inTargetVarCppName + ".currentColumn () ;\n"
+    ioGeneratedCode += inColumnVarCppName + " = " + inTargetVarCppName + ".currentColumn () ;\n"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

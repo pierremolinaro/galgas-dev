@@ -198,6 +198,7 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
@@ -215,6 +216,7 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
     ioGeneratedCode += "if (GalgasBool::boolTrue == " + testVar + ") {\n"
     self.m_then_instructionList.generateTemplateCode (
       inTargetVarCppName,
+      inColumnVarCppName,
       !?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
@@ -231,6 +233,7 @@ final class @templateStringIfInstructionForGeneration : @templateStringInstructi
       ioGeneratedCode += "if (GalgasBool::boolFalse == " + testVar + ") {\n"
       self.m_else_instructionList.generateTemplateCode (
         inTargetVarCppName,
+        inColumnVarCppName,
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,

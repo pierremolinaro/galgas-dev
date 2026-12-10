@@ -576,6 +576,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc templateCodeGeneration (@string inTargetVarCppName,
+                                        @string inColumnVarCppName,
                                         ?!@string ioGeneratedCode,
                                         ?!@stringset ioInclusionSet,
                                         ?!@u32 ioTemporaryVariableIndex,
@@ -619,6 +620,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
       ioGeneratedCode += boolVarCppName + ") {\n"
       self.mBeforeInstructionList.generateTemplateCode (
         inTargetVarCppName,
+        inColumnVarCppName,
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
@@ -634,6 +636,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
     //--- Generate 'do' instruction
       self.mDoInstructionList.generateTemplateCode (
         inTargetVarCppName,
+        inColumnVarCppName,
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
@@ -675,6 +678,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
         ioGeneratedCode += boolVarCppName + ") {\n"
         self.mBetweenInstructionList.generateTemplateCode (
           inTargetVarCppName,
+          inColumnVarCppName,
           !?ioGeneratedCode,
           !?ioInclusionSet,
           !?ioTemporaryVariableIndex,
@@ -690,6 +694,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
       !?ioGeneratedCode.decIndentation (2)
       self.mAfterInstructionList.generateTemplateCode (
         inTargetVarCppName,
+        inColumnVarCppName,
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
@@ -710,6 +715,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
     //--- Generate 'do' instruction
       self.mDoInstructionList.generateTemplateCode (
         inTargetVarCppName,
+        inColumnVarCppName,
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
@@ -731,6 +737,7 @@ final class @templateStringForInstructionForGeneration : @templateStringInstruct
         ioGeneratedCode += ") {\n"
        self.mBetweenInstructionList.generateTemplateCode (
           inTargetVarCppName,
+          inColumnVarCppName,
           !?ioGeneratedCode,
           !?ioInclusionSet,
           !?ioTemporaryVariableIndex,
