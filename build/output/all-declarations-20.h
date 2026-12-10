@@ -260,16 +260,16 @@ void routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (const class GGS_st
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'templateCodeGenerationForListInstruction?&&&&&'
+//Routine 'templateCodeGenerationForListInstructionEx?&&&&&'
 //
 //--------------------------------------------------------------------------------------------------
 
-void routine_templateCodeGenerationForListInstruction_3F__26__26__26__26__26_ (const class GGS__5B_templateInstructionForGeneration_5D_ constinArgument0,
-                                                                               class GGS_string & ioArgument1,
-                                                                               class GGS_stringset & ioArgument2,
-                                                                               class GGS_u_33__32_ & ioArgument3,
-                                                                               class GGS_stringset & ioArgument4,
-                                                                               class GGS_bool & ioArgument5,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
+void routine_templateCodeGenerationForListInstructionEx_3F__26__26__26__26__26_ (const class GGS__5B_templateInstructionForGeneration_5D_ constinArgument0,
+                                                                                 class GGS_string & ioArgument1,
+                                                                                 class GGS_stringset & ioArgument2,
+                                                                                 class GGS_u_33__32_ & ioArgument3,
+                                                                                 class GGS_stringset & ioArgument4,
+                                                                                 class GGS_bool & ioArgument5,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
 

@@ -550,16 +550,16 @@ lexique galgasScanner4 {
   //   PARAMETER LABELS, DELIMITORS
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $?selector:$ ! tokenString style selectorStyle #errorMessage "the '\?selector:' delimitor"
+  case $?selector:$ ! tokenString style argLabelStyle #errorMessage "the '\?selector:' delimitor"
   case $?$ style delimitersStyle #errorMessage "the '?' delimitor"
   
-  case $?!selector:$ ! tokenString style selectorStyle #errorMessage "the '\?!selector:' delimitor"
+  case $?!selector:$ ! tokenString style argLabelStyle #errorMessage "the '\?!selector:' delimitor"
   case $?!$ style delimitersStyle #errorMessage "the '?!' delimitor"
   
-  case $!selector:$ ! tokenString style selectorStyle #errorMessage "the '!selector:' delimitor"
+  case $!selector:$ ! tokenString style argLabelStyle #errorMessage "the '!selector:' delimitor"
   case $!$ style delimitersStyle #errorMessage "the '!' delimitor"
   
-  case $!?selector:$ ! tokenString style selectorStyle #errorMessage "the '!\?selector:' delimitor"
+  case $!?selector:$ ! tokenString style argLabelStyle #errorMessage "the '!\?selector:' delimitor"
   case $!?$ style delimitersStyle #errorMessage "the '!?' delimitor"
   
   rule "?!" {

@@ -1412,7 +1412,7 @@ override proc @templateInstructionExpressionAST.templateInstructionAnalysis
   if expression.mResultType.definition.typeName.string != "string" then
     error self.mLocation:"expression type should be '@string' (it is '@" + expression.mResultType.definition.typeName.string + "')"
   end
-  ioInstructionList ++= @templateInstructionExpressionForGeneration (expression)
+  ioInstructionList ++= @templateInstructionExpressionForGeneration_EX (expression)
 }
 
 //--------------------------------------------------------------------------------------------------

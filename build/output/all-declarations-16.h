@@ -1465,6 +1465,15 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual void nt_template_5F_replacement_ (GGS__5B_templateReplacementAST_5D_ & ioArgument0,
                                                     Lexique_galgasScanner_34_ * inCompiler) ;
 
+//------------------------------------- 'template_string_instruction' non terminal
+//--- indexing
+  public: virtual void nt_template_5F_string_5F_instruction_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_template_5F_string_5F_instruction_ (GGS_galgasDeclarationAST & ioArgument0,
+                                                              GGS_templateStringAbstractInstructionAST & outArgument1,
+                                                              Lexique_galgasScanner_34_ * inCompiler) ;
+
 //------------------------------------- 'term' non terminal
 //--- indexing
   public: virtual void nt_term_indexing (Lexique_galgasScanner_34_ * inCompiler) ;

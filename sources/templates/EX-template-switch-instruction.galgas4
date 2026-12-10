@@ -297,7 +297,7 @@ override proc @templateInstructionSwitchForGeneration.templateCodeGeneration
     end
     if branch.mInstructionList.count > 0 then
       !?ioGeneratedCode.incIndentation (2)
-      templateCodeGenerationForListInstruction (
+      templateCodeGenerationForListInstructionEx (
         branch.mInstructionList,
         !?ioGeneratedCode,
         !?ioInclusionSet,

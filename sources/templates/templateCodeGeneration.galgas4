@@ -68,7 +68,7 @@ override proc @templateInstructionIfForGeneration.templateCodeGeneration
     ioGeneratedCode += "switch (" + testVar + ") {\n"
     ioGeneratedCode += "case GalgasBool::boolTrue : {\n"
     !?ioGeneratedCode.incIndentation (2)
-    templateCodeGenerationForListInstruction (
+    templateCodeGenerationForListInstructionEx (
       templateInstructionIfBranch.mInstructionList,
       !?ioGeneratedCode,
       !?ioInclusionSet,
@@ -82,7 +82,7 @@ override proc @templateInstructionIfForGeneration.templateCodeGeneration
     !?ioGeneratedCode.incIndentation (2)
   end
 //--- else instructions
-  templateCodeGenerationForListInstruction (
+  templateCodeGenerationForListInstructionEx (
     self.mElseInstructionList,
     !?ioGeneratedCode,
     !?ioInclusionSet,

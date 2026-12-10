@@ -14,16 +14,16 @@ String styleNameForIndex (const uint32_t inStyleIndex) {
   const char * array [15] = {
     "", // 0 (default style is denoted by an empty string)
     "keywordsStyle", // 1
-    "delimitersStyle", // 2
-    "selectorStyle", // 3
-    "terminalStyle", // 4
-    "nonTerminalStyle", // 5
-    "integerStyle", // 6
-    "floatStyle", // 7
-    "characterStyle", // 8
-    "stringStyle", // 9
-    "typeNameStyle", // 10
-    "attributeStyle", // 11
+    "attributeStyle", // 2
+    "typeNameStyle", // 3
+    "delimitersStyle", // 4
+    "argLabelStyle", // 5
+    "terminalStyle", // 6
+    "nonTerminalStyle", // 7
+    "integerStyle", // 8
+    "floatStyle", // 9
+    "characterStyle", // 10
+    "stringStyle", // 11
     "commentStyle", // 12
     "LexicalError", // 13
     "Template" // 14

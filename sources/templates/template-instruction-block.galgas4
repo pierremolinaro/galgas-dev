@@ -148,7 +148,7 @@ final class @templateBlockInstructionForGeneration : @templateInstructionForGene
     ioGeneratedCode += "if (" + indendationVarCppName + ".isValid ()) {\n"
     ioGeneratedCode += "  result.incIndentation (int32_t (" + indendationVarCppName + ".u32 ())) ;\n"
     ioGeneratedCode += "}\n"
-    templateCodeGenerationForListInstruction (
+    templateCodeGenerationForListInstructionEx (
       self.mBlockInstructionList,
       !?ioGeneratedCode,
       !?ioInclusionSet,

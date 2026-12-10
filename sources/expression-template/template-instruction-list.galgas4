@@ -1,0 +1,147 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 27 novembre 2026, ..., 2026 Pierre Molinaro.
+//
+//  e-mail : pierre@pcmolinaro.name
+//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+//--------------------------------------------------------------------------------------------------
+//   SYNTAX
+//--------------------------------------------------------------------------------------------------
+
+//syntax extension galgas4ExpressionSyntax {
+//
+//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+//
+//  rule <template_string_instruction_list> (?!@galgasDeclarationAST ioDeclarations,
+//                                           ![@templateStringAbstractInstructionAST] outInstructionList) {
+//    outInstructionList = []
+//    repeat
+//      enterTemplateString (!?outInstructionList)
+//    while
+//      <template_string_instruction> (!?ioDeclarations, ?let instruction)
+//      outInstructionList ++= instruction
+//    end
+//  }
+//
+//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+//
+//}
+
+//--------------------------------------------------------------------------------------------------
+
+abstract class @templateStringAbstractInstructionAST {
+
+  abstract proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap)
+
+//  abstract proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+//                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+//                                           ?inferenceType: let @unifiedTypeMapEntry inType,
+//                                           let @analysisContext inAnalysisContext,
+//                                           ?!@unifiedTypeMap ioTypeMap,
+//                                           ?!@localVarManager ioVariableMap,
+//                                           !@semanticExpressionForGeneration outExpression)
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  abstract proc templateInstructionAnalysis (@lstring inUsefulnessCallerEntityName,
+                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             @analysisContext inAnalysisContext,
+                                             ?!@unifiedTypeMap ioTypeMap,
+                                             ?!@localVarManager ioVariableMap,
+                                             ?![@templateStringInstructionForGeneration] ioInstructionList)
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+abstract class @templateStringInstructionForGeneration {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  abstract proc templateCodeGeneration (@string inTargetVarCppName,
+                                        ?!@string ioGeneratedCode,
+                                        ?!@stringset ioInclusionSet,
+                                        ?!@u32 _ioTemporaryVariableIndex,
+                                        ?!@stringset _ioUnusedVariableCppNameSet,
+                                        ?!@bool _ioUseColumnMarker)
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+extension [@templateStringInstructionForGeneration] {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  proc generateTemplateCode (@string inTargetVarCppName,
+                             ?!@string ioGeneratedCode,
+                             ?!@stringset ioInclusionSet,
+                             ?!@u32 ioTemporaryVariableIndex,
+                             ?!@stringset ioUnusedVariableCppNameSet,
+                             ?!@bool ioUseColumnMarker) {
+    for instruction in self do
+      instruction.templateCodeGeneration (
+        inTargetVarCppName,
+        !?ioGeneratedCode,
+        !?ioInclusionSet,
+        !?ioTemporaryVariableIndex,
+        !?ioUnusedVariableCppNameSet,
+        !?ioUseColumnMarker
+      )
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+//extension [@templateStringInstructionForGeneration] {
+//
+//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+//
+//  proc generateTemplateCode (@string inTargetVarCppName,
+//                             ?!@stringset ioInclusionSet,
+//                             ?!@u32 ioTemporaryVariableIndex,
+//                             ?!@stringset ioUnusedVariableCppNameSet,
+//                             ?!@bool ioUseColumnMarker,
+//                             ?!@string ioGeneratedCode) {
+//    for instruction in self do
+//      instruction.templateCodeGeneration (
+//        inTargetVarCppName,
+//        !?ioGeneratedCode,
+//        !?ioInclusionSet,
+//        !?ioTemporaryVariableIndex,
+//        !?ioUnusedVariableCppNameSet,
+//        !?ioUseColumnMarker
+//      )
+//    end
+//  }
+//
+//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+//
+//}
+
+//--------------------------------------------------------------------------------------------------

@@ -34,7 +34,7 @@ syntax extension galgasTemplateInstructionSyntax {
     $!$
     let loc = @location.here
     <expression> (!?ioDeclarations, ?let expression)
-    outInstruction = @templateSendInstructionAST (expression, loc)
+    outInstruction = @templateSendInstructionAST_EX (expression, loc)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,7 +43,7 @@ syntax extension galgasTemplateInstructionSyntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateSendInstructionAST : @templateAbstractInstructionAST {
+final class @templateSendInstructionAST_EX : @templateAbstractInstructionAST {
   private let @semanticExpressionAST mExpression
   private let @location mLocation
 
@@ -64,17 +64,10 @@ final class @templateSendInstructionAST : @templateAbstractInstructionAST {
       !?ioVariableMap,
       ?let @semanticExpressionForGeneration expression
     )
-//    self.mExpression.expressionAnalysis (
-//      inUsefulnessCallerEntityName,
-//      !?ioUsefulEntitiesGraph,
-//      inAnalysisContext,
-//      !?ioTypeMap,
-//      ?let expression
-//    )
     if expression.mResultType.definition.typeName.string != "string" then
       error self.mLocation : "expression type should be '@string' (it is '@" + expression.mResultType.definition.typeName.string + "')"
     end
-    ioInstructionList ++= @templateInstructionExpressionForGeneration (expression)
+    ioInstructionList ++= @templateInstructionExpressionForGeneration_EX (expression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -83,7 +76,7 @@ final class @templateSendInstructionAST : @templateAbstractInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @templateInstructionExpressionForGeneration : @templateInstructionForGeneration {
+final class @templateInstructionExpressionForGeneration_EX : @templateInstructionForGeneration {
   private let @semanticExpressionForGeneration mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

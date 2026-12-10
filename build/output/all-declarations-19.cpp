@@ -399,21 +399,21 @@ void cPtr_externProcedureDeclarationAST::method_enterDeclarationInSemanticContex
                                                                                    GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_4283 = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_4328 = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
   const GGS_externProcedureDeclarationAST temp_0 = this ;
-  UpEnumerator__5B_formalParameterAST_5D_ enumerator_4365 (temp_0.readProperty_mFormalArgumentListAST ()) ;
-  while (enumerator_4365.hasCurrentObject ()) {
-    GGS_unifiedTypeMapEntry var_parameterTypeIndex_4459 ;
+  UpEnumerator__5B_formalParameterAST_5D_ enumerator_4410 (temp_0.readProperty_mFormalArgumentListAST ()) ;
+  while (enumerator_4410.hasCurrentObject ()) {
+    GGS_unifiedTypeMapEntry var_parameterTypeIndex_4504 ;
     {
-    extensionSetter_makeEntry (ioArgument_ioTypeMap, enumerator_4365.current (HERE).readProperty_mFormalArgumentTypeName (), var_parameterTypeIndex_4459, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 94)) ;
+    extensionSetter_makeEntry (ioArgument_ioTypeMap, enumerator_4410.current (HERE).readProperty_mFormalArgumentTypeName (), var_parameterTypeIndex_4504, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 93)) ;
     }
-    var_routineSignature_4283.plusPlusAssignOperation (GGS_formalParameterSignatureElement::init_21__21__21__21_ (enumerator_4365.current (HERE).readProperty_mFormalSelector (), var_parameterTypeIndex_4459, enumerator_4365.current (HERE).readProperty_mFormalArgumentPassingMode (), enumerator_4365.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 95)) ;
-    enumerator_4365.gotoNextObject () ;
+    var_routineSignature_4328.plusPlusAssignOperation (GGS_formalParameterSignatureElement::init_21__21__21__21_ (enumerator_4410.current (HERE).readProperty_mFormalSelector (), var_parameterTypeIndex_4504, enumerator_4410.current (HERE).readProperty_mFormalArgumentPassingMode (), enumerator_4410.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 94)) ;
+    enumerator_4410.gotoNextObject () ;
   }
   {
   const GGS_externProcedureDeclarationAST temp_1 = this ;
   const GGS_externProcedureDeclarationAST temp_2 = this ;
-  extensionSetter_insertKey (ioArgument_ioSemanticContext.mProperty_mRoutineMap, temp_1.readProperty_mRoutineName (), var_routineSignature_4283, temp_2.readProperty_isFilePrivate (), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 103)) ;
+  extensionSetter_insertKey (ioArgument_ioSemanticContext.mProperty_mRoutineMap, temp_1.readProperty_mRoutineName (), var_routineSignature_4328, temp_2.readProperty_isFilePrivate (), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 102)) ;
   }
 }
 
@@ -430,31 +430,31 @@ void cPtr_externProcedureDeclarationAST::method_semanticAnalysis (GGS__5B_lstrin
                                                                   GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
                                                                   Compiler * inCompiler
                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_formalParameterForGeneration_5D_ var_formalArgumentList_5527 = GGS__5B_formalParameterForGeneration_5D_::init (inCompiler COMMA_HERE) ;
-  GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_5591 = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_formalParameterForGeneration_5D_ var_formalArgumentList_5572 = GGS__5B_formalParameterForGeneration_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_formalParameterSignatureElement_5D_ var_routineSignature_5636 = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
   const GGS_externProcedureDeclarationAST temp_0 = this ;
-  UpEnumerator__5B_formalParameterAST_5D_ enumerator_5673 (temp_0.readProperty_mFormalArgumentListAST ()) ;
-  while (enumerator_5673.hasCurrentObject ()) {
-    GGS_unifiedTypeMapEntry var_parameterType_5709 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_5673.current (HERE).readProperty_mFormalArgumentTypeName (), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 123)) ;
-    var_formalArgumentList_5527.plusPlusAssignOperation (GGS_formalParameterForGeneration::init_21__21__21__21__21_ (enumerator_5673.current (HERE).readProperty_mFormalSelector (), enumerator_5673.current (HERE).readProperty_mFormalArgumentPassingMode (), var_parameterType_5709, enumerator_5673.current (HERE).readProperty_mFormalArgumentName (), enumerator_5673.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 124)) ;
-    var_routineSignature_5591.plusPlusAssignOperation (GGS_formalParameterSignatureElement::init_21__21__21__21_ (enumerator_5673.current (HERE).readProperty_mFormalSelector (), var_parameterType_5709, enumerator_5673.current (HERE).readProperty_mFormalArgumentPassingMode (), enumerator_5673.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 131)) ;
-    enumerator_5673.gotoNextObject () ;
+  UpEnumerator__5B_formalParameterAST_5D_ enumerator_5718 (temp_0.readProperty_mFormalArgumentListAST ()) ;
+  while (enumerator_5718.hasCurrentObject ()) {
+    GGS_unifiedTypeMapEntry var_parameterType_5754 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_5718.current (HERE).readProperty_mFormalArgumentTypeName (), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 122)) ;
+    var_formalArgumentList_5572.plusPlusAssignOperation (GGS_formalParameterForGeneration::init_21__21__21__21__21_ (enumerator_5718.current (HERE).readProperty_mFormalSelector (), enumerator_5718.current (HERE).readProperty_mFormalArgumentPassingMode (), var_parameterType_5754, enumerator_5718.current (HERE).readProperty_mFormalArgumentName (), enumerator_5718.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 123)) ;
+    var_routineSignature_5636.plusPlusAssignOperation (GGS_formalParameterSignatureElement::init_21__21__21__21_ (enumerator_5718.current (HERE).readProperty_mFormalSelector (), var_parameterType_5754, enumerator_5718.current (HERE).readProperty_mFormalArgumentPassingMode (), enumerator_5718.current (HERE).readProperty_mFormalArgumentName ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 130)) ;
+    enumerator_5718.gotoNextObject () ;
   }
   const GGS_externProcedureDeclarationAST temp_1 = this ;
-  GGS_lstring var_mangledName_6214 = function_routineMangledName (temp_1.readProperty_mRoutineName (), var_routineSignature_5591, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 138)) ;
-  GGS_lstring var_nameForUsefulness_6323 = function_procedureNameForUsefulEntitiesGraph (var_mangledName_6214, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 140)) ;
+  GGS_lstring var_mangledName_6259 = function_routineMangledName (temp_1.readProperty_mRoutineName (), var_routineSignature_5636, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 137)) ;
+  GGS_lstring var_nameForUsefulness_6368 = function_procedureNameForUsefulEntitiesGraph (var_mangledName_6259, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 139)) ;
   {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_6323, var_nameForUsefulness_6323, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 141)) ;
+  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_6368, var_nameForUsefulness_6368, inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 140)) ;
   }
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
     const GGS_externProcedureDeclarationAST temp_3 = this ;
     test_2 = temp_3.readProperty_usefullProcedure ().boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
-      ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_6323  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 143)) ;
+      ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_6368  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 142)) ;
     }
   }
-  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_routinePrototypeDeclarationForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (GGS_string ("proc ").add_operation (var_mangledName_6214.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 147)), GGS_bool (true), GGS_string ("proc-").add_operation (var_mangledName_6214.readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("extern-procedure-declaration.galgas4", 149)), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 149)), var_mangledName_6214.readProperty_string (), var_formalArgumentList_5527, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 146)) ;
+  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_routinePrototypeDeclarationForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (GGS_string ("proc ").add_operation (var_mangledName_6259.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 146)), GGS_bool (true), GGS_string ("proc-").add_operation (var_mangledName_6259.readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("extern-procedure-declaration.galgas4", 148)), inCompiler COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 148)), var_mangledName_6259.readProperty_string (), var_formalArgumentList_5572, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 145)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -466,7 +466,7 @@ void cPtr_externProcedureDeclarationAST::method_semanticAnalysis (GGS__5B_lstrin
 GGS_headerKind cPtr_routinePrototypeDeclarationForGeneration::getter_headerKind (Compiler */* inCompiler */
                                                                                  COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_headerKind result ; // Returned variable
-  result = GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("extern-procedure-declaration.galgas4", 170)) ;
+  result = GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("extern-procedure-declaration.galgas4", 169)) ;
 //---
   return result ;
 }
@@ -482,7 +482,7 @@ void cPtr_routinePrototypeDeclarationForGeneration::method_appendDeclaration_31_
                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_routinePrototypeDeclarationForGeneration temp_0 = this ;
   const GGS_routinePrototypeDeclarationForGeneration temp_1 = this ;
-  outArgument_outHeader = GGS_semanticComponentGenerationTemplate::class_func_routineDeclaration (temp_0.readProperty_routineMangledName (), temp_1.readProperty_mFormalArgumentList (), inCompiler  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 177)) ;
+  outArgument_outHeader = GGS_semanticComponentGenerationTemplate::class_func_routineDeclaration (temp_0.readProperty_routineMangledName (), temp_1.readProperty_mFormalArgumentList (), inCompiler  COMMA_SOURCE_FILE ("extern-procedure-declaration.galgas4", 176)) ;
 }
 
 //--------------------------------------------------------------------------------------------------

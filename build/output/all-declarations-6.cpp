@@ -393,51 +393,6 @@ const GALGAS_TypeDescriptor * GGS_dictionaryTypeForGeneration::staticTypeDescrip
 //   Filewrapper dictionaryGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_dictionaryGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_dictionaryGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_dictionaryGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_dictionaryGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_dictionaryGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_dictionaryGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_dictionaryGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_dictionaryGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_dictionaryGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_dictionaryGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_dictionaryGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_dictionaryGenerationTemplate_0 [1] = {
@@ -446,8 +401,7 @@ static const RegularFileWrapper * gWrapperAllFiles_dictionaryGenerationTemplate_
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_dictionaryGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_dictionaryGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_dictionaryGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -457,7 +411,7 @@ const DirectoryWrapper gWrapperDirectory_0_dictionaryGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_dictionaryGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_dictionaryGenerationTemplate_0
 ) ;
 
@@ -1330,51 +1284,6 @@ const GALGAS_TypeDescriptor * GGS_structTypeForGeneration::staticTypeDescriptor 
 //   Filewrapper structureGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_structureGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_structureGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_structureGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_structureGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_structureGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_structureGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_structureGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_structureGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_structureGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_structureGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_structureGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_structureGenerationTemplate_0 [1] = {
@@ -1383,8 +1292,7 @@ static const RegularFileWrapper * gWrapperAllFiles_structureGenerationTemplate_0
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_structureGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_structureGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_structureGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -1394,7 +1302,7 @@ const DirectoryWrapper gWrapperDirectory_0_structureGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_structureGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_structureGenerationTemplate_0
 ) ;
 
@@ -4624,51 +4532,6 @@ const GALGAS_TypeDescriptor * GGS_enumTypeForGeneration::staticTypeDescriptor (v
 //   Filewrapper enumGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_enumGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_enumGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_enumGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_enumGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_enumGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_enumGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_enumGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_enumGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_enumGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_enumGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_enumGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_enumGenerationTemplate_0 [1] = {
@@ -4677,8 +4540,7 @@ static const RegularFileWrapper * gWrapperAllFiles_enumGenerationTemplate_0 [1] 
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_enumGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_enumGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_enumGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -4688,7 +4550,7 @@ const DirectoryWrapper gWrapperDirectory_0_enumGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_enumGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_enumGenerationTemplate_0
 ) ;
 
@@ -5515,51 +5377,6 @@ const GALGAS_TypeDescriptor * GGS_optionSetTypeForGeneration::staticTypeDescript
 //   Filewrapper structGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_structGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_structGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_structGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_structGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_structGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_structGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_structGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_structGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_structGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_structGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_structGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_structGenerationTemplate_0 [1] = {
@@ -5568,8 +5385,7 @@ static const RegularFileWrapper * gWrapperAllFiles_structGenerationTemplate_0 [1
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_structGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_structGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_structGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -5579,7 +5395,7 @@ const DirectoryWrapper gWrapperDirectory_0_structGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_structGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_structGenerationTemplate_0
 ) ;
 
@@ -6770,51 +6586,6 @@ const GALGAS_TypeDescriptor * GGS_graphDeclarationForGeneration::staticTypeDescr
 //   Filewrapper graphGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_graphGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_graphGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_graphGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_graphGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_graphGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_graphGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_graphGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_graphGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_graphGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_graphGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_graphGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_graphGenerationTemplate_0 [1] = {
@@ -6823,8 +6594,7 @@ static const RegularFileWrapper * gWrapperAllFiles_graphGenerationTemplate_0 [1]
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_graphGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_graphGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_graphGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -6834,7 +6604,7 @@ const DirectoryWrapper gWrapperDirectory_0_graphGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_graphGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_graphGenerationTemplate_0
 ) ;
 
@@ -7957,51 +7727,6 @@ const GALGAS_TypeDescriptor * GGS_optionalTypeForGeneration::staticTypeDescripto
 //   Filewrapper optionalTypeGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_optionalTypeGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_optionalTypeGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_optionalTypeGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_optionalTypeGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_optionalTypeGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_optionalTypeGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_optionalTypeGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_optionalTypeGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_optionalTypeGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_optionalTypeGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_optionalTypeGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_optionalTypeGenerationTemplate_0 [1] = {
@@ -8010,8 +7735,7 @@ static const RegularFileWrapper * gWrapperAllFiles_optionalTypeGenerationTemplat
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_optionalTypeGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_optionalTypeGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_optionalTypeGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -8021,7 +7745,7 @@ const DirectoryWrapper gWrapperDirectory_0_optionalTypeGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_optionalTypeGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_optionalTypeGenerationTemplate_0
 ) ;
 
@@ -11576,51 +11300,6 @@ const GALGAS_TypeDescriptor * GGS_mapTypeForGeneration::staticTypeDescriptor (vo
 //   Filewrapper mapGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
-//--- All files of 'helpers' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_mapGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'helpers' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_mapGenerationTemplate_2 [1] = {
-  nullptr
-} ;
-
-//--- Directory 'helpers'
-
-const DirectoryWrapper gWrapperDirectory_2_mapGenerationTemplate (
-  "helpers",
-  0,
-  gWrapperAllFiles_mapGenerationTemplate_2,
-  0,
-  gWrapperAllDirectories_mapGenerationTemplate_2
-) ;
-
-//--- All files of 'build' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_mapGenerationTemplate_1 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of 'build' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_mapGenerationTemplate_1 [2] = {
-  & gWrapperDirectory_2_mapGenerationTemplate,
-  nullptr
-} ;
-
-//--- Directory 'build'
-
-const DirectoryWrapper gWrapperDirectory_1_mapGenerationTemplate (
-  "build",
-  0,
-  gWrapperAllFiles_mapGenerationTemplate_1,
-  1,
-  gWrapperAllDirectories_mapGenerationTemplate_1
-) ;
-
 //--- All files of '' directory
 
 static const RegularFileWrapper * gWrapperAllFiles_mapGenerationTemplate_0 [1] = {
@@ -11629,8 +11308,7 @@ static const RegularFileWrapper * gWrapperAllFiles_mapGenerationTemplate_0 [1] =
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_mapGenerationTemplate_0 [2] = {
-  & gWrapperDirectory_1_mapGenerationTemplate,
+static const DirectoryWrapper * gWrapperAllDirectories_mapGenerationTemplate_0 [1] = {
   nullptr
 } ;
 
@@ -11640,7 +11318,7 @@ const DirectoryWrapper gWrapperDirectory_0_mapGenerationTemplate (
   "",
   0,
   gWrapperAllFiles_mapGenerationTemplate_0,
-  1,
+  0,
   gWrapperAllDirectories_mapGenerationTemplate_0
 ) ;
 

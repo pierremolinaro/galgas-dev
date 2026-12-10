@@ -28,12 +28,17 @@ struct EditorSettingView : View {
   @AppStorage("BoldForSource-%!entry.name%")
   private var mBoldFor_%!entry.name% : Bool = false
 
+  @AppStorage("BackColorForSource-%!entry.name%")
+  private var mBackColorFor_%!entry.name% : Color = .white
+
   @AppStorage("ItalicForSource-%!entry.name%")
   private var mItalicFor_%!entry.name% : Bool = false
 
-%end%
-  @AppStorage("ColorForSource_lexical_error")
+%end%  @AppStorage("ColorForSource_lexical_error")
   private var mColorFor_lexical_error : Color = .red
+
+  @AppStorage("BackColorForSource_lexical_error")
+  private var mBackColorFor_lexical_error : Color = .white
 
   @AppStorage("BoldForSource_lexical_error")
   private var mBoldFor_lexical_error : Bool = false
@@ -43,6 +48,9 @@ struct EditorSettingView : View {
 
   @AppStorage("ColorForSourceForSource_template")
   private var mColorFor_template : Color = .gray
+
+  @AppStorage("BackColorForSourceForSource_template")
+  private var mBackColorFor_template : Color = .white
 
   @AppStorage("BoldForSource_template")
   private var mBoldFor_template : Bool = false
@@ -76,6 +84,7 @@ struct EditorSettingView : View {
           ColorPicker ("", selection: self.$mColorFor_%!entry.name%).labelsHidden ()
           Toggle ("Bold", isOn: self.$mBoldFor_%!entry.name%)
           Toggle ("Italic", isOn: self.$mItalicFor_%!entry.name%)
+          ColorPicker ("", selection: self.$mBackColorFor_%!entry.name%).labelsHidden ()
         }
       }
 %end%      LabeledContent ("Lexical Error") {
@@ -83,6 +92,7 @@ struct EditorSettingView : View {
           ColorPicker ("", selection: self.$mColorFor_lexical_error).labelsHidden ()
           Toggle ("Bold", isOn: self.$mBoldFor_lexical_error)
           Toggle ("Italic", isOn: self.$mItalicFor_lexical_error)
+          ColorPicker ("", selection: self.$mBackColorFor_lexical_error).labelsHidden ()
         }
       }
       LabeledContent ("Template") {
@@ -90,6 +100,7 @@ struct EditorSettingView : View {
           ColorPicker ("", selection: self.$mColorFor_template).labelsHidden ()
           Toggle ("Bold", isOn: self.$mBoldFor_template)
           Toggle ("Italic", isOn: self.$mItalicFor_template)
+          ColorPicker ("", selection: self.$mBackColorFor_template).labelsHidden ()
         }
       }
     }.padding (20)
@@ -107,13 +118,16 @@ struct LexicalStyleSnapShot {
   fileprivate(set) var mDefaultColor : Color = .black
 %for (entry) in LEXICAL_STYLE_SORTED_ARRAY do
 %  fileprivate var mColorFor_%!entry.name% : Color = .black
+  fileprivate var mBackColorFor_%!entry.name% : Color = .white
   fileprivate var mBoldFor_%!entry.name% : Bool = false
   fileprivate var mItalicFor_%!entry.name% : Bool = false
 %end
 %  fileprivate var mColorFor_lexical_error : Color = .red
+  fileprivate var mBackColorFor_lexical_error : Color = .white
   fileprivate var mBoldFor_lexical_error : Bool = false
   fileprivate var mItalicFor_lexical_error : Bool = false
   fileprivate var mColorFor_template : Color = .gray
+  fileprivate var mBackColorFor_template : Color = .white
   fileprivate var mBoldFor_template : Bool = false
   fileprivate var mItalicFor_template : Bool = false
   fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]?] ()
@@ -149,6 +163,12 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
       didChange = true
     }
   }
+  if let s = ud.string (forKey: "BackColorForSource-%!entry.name%"), let v = Color (rawValue: s) {
+    if ioLexicalStyleSnapShot.mBackColorFor_%!entry.name% != v {
+      ioLexicalStyleSnapShot.mBackColorFor_%!entry.name% = v
+      didChange = true
+    }
+  }
   if ud.string (forKey: "BoldForSource-%!entry.name%") != nil {
     let v = ud.bool (forKey: "BoldForSource-%!entry.name%")
     if ioLexicalStyleSnapShot.mBoldFor_%!entry.name% != v {
@@ -170,6 +190,12 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
       didChange = true
     }
   }
+  if let s = ud.string (forKey: "BackColorFor_lexical_error"), let v = Color (rawValue: s) {
+    if ioLexicalStyleSnapShot.mBackColorFor_lexical_error != v {
+      ioLexicalStyleSnapShot.mBackColorFor_lexical_error = v
+      didChange = true
+    }
+  }
   if ud.string (forKey: "BoldFor_lexical_error") != nil {
     let v = ud.bool (forKey: "BoldFor_lexical_error")
     if ioLexicalStyleSnapShot.mBoldFor_lexical_error != v {
@@ -187,6 +213,12 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
   if let s = ud.string (forKey: "ColorFor_template"), let v = Color (rawValue: s) {
     if ioLexicalStyleSnapShot.mColorFor_template != v {
       ioLexicalStyleSnapShot.mColorFor_template = v
+      didChange = true
+    }
+  }
+  if let s = ud.string (forKey: "BackColorFor_template"), let v = Color (rawValue: s) {
+    if ioLexicalStyleSnapShot.mBackColorFor_template != v {
+      ioLexicalStyleSnapShot.mBackColorFor_template = v
       didChange = true
     }
   }
@@ -217,6 +249,7 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
     if ioLexicalStyleSnapShot.mColorFor_%!entry.name% != ioLexicalStyleSnapShot.mDefaultColor {
       attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_%!entry.name%)
     }
+    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_%!entry.name%)
     if ioLexicalStyleSnapShot.mBoldFor_%!entry.name% && ioLexicalStyleSnapShot.mItalicFor_%!entry.name% {
       attributes [.font] = boldItalicFont
     }else if ioLexicalStyleSnapShot.mBoldFor_%!entry.name% {
@@ -231,6 +264,7 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
     if ioLexicalStyleSnapShot.mColorFor_lexical_error != ioLexicalStyleSnapShot.mDefaultColor {
       attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_lexical_error)
     }
+    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_lexical_error)
     if ioLexicalStyleSnapShot.mBoldFor_lexical_error && ioLexicalStyleSnapShot.mItalicFor_lexical_error {
       attributes [.font] = boldItalicFont
     }else if ioLexicalStyleSnapShot.mBoldFor_lexical_error {
@@ -244,6 +278,7 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
     if ioLexicalStyleSnapShot.mColorFor_template != ioLexicalStyleSnapShot.mDefaultColor {
       attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_template)
     }
+    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_template)
     if ioLexicalStyleSnapShot.mBoldFor_template && ioLexicalStyleSnapShot.mItalicFor_template {
       attributes [.font] = boldItalicFont
     }else if ioLexicalStyleSnapShot.mBoldFor_template {

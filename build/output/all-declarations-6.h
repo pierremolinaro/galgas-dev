@@ -279,8 +279,6 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_dictionaryGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_dictionaryGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_dictionaryGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -675,8 +673,6 @@ class cPtr_structTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_structureGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_structureGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_structureGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -2499,8 +2495,6 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_enumGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_enumGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_enumGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -2798,8 +2792,6 @@ class cPtr_optionSetTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_structGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_structGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_structGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3369,8 +3361,6 @@ class cPtr_graphDeclarationForGeneration : public cPtr_semanticTypeForGeneration
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_graphGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_graphGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_graphGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3665,8 +3655,6 @@ class cPtr_optionalTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_optionalTypeGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_optionalTypeGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_optionalTypeGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5654,8 +5642,6 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 extern const DirectoryWrapper gWrapperDirectory_0_mapGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_1_mapGenerationTemplate ;
-extern const DirectoryWrapper gWrapperDirectory_2_mapGenerationTemplate ;
 
 
 //--------------------------------------------------------------------------------------------------

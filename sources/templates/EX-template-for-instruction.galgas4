@@ -320,7 +320,7 @@ override proc @templateInstructionForeachForGeneration.templateCodeGeneration (
   if self.mBeforeInstructionList.count > 0 then
     ioGeneratedCode += "if (nonEmpty_" + self.mEnumeratorCppName + ") {\n"
     !?ioGeneratedCode.incIndentation (2)
-    templateCodeGenerationForListInstruction (
+    templateCodeGenerationForListInstructionEx (
       self.mBeforeInstructionList,
       !?ioGeneratedCode,
       !?ioInclusionSet,
@@ -334,7 +334,7 @@ override proc @templateInstructionForeachForGeneration.templateCodeGeneration (
   ioGeneratedCode += "while (" + self.mEnumeratorCppName + ".hasCurrentObject ()) {\n"
   !?ioGeneratedCode.incIndentation (2)
 //--- Do
-  templateCodeGenerationForListInstruction (
+  templateCodeGenerationForListInstructionEx (
     self.mDoInstructionList,
     !?ioGeneratedCode,
     !?ioInclusionSet,
@@ -348,7 +348,7 @@ override proc @templateInstructionForeachForGeneration.templateCodeGeneration (
   if self.mBetweenInstructionList.count > 0 then
     ioGeneratedCode += "if (" + self.mEnumeratorCppName + ".hasCurrentObject ()) {\n"
     !?ioGeneratedCode.incIndentation (2)
-    templateCodeGenerationForListInstruction (
+    templateCodeGenerationForListInstructionEx (
       self.mBetweenInstructionList,
       !?ioGeneratedCode,
       !?ioInclusionSet,
@@ -369,7 +369,7 @@ override proc @templateInstructionForeachForGeneration.templateCodeGeneration (
   if self.mAfterInstructionList.count > 0 then
     ioGeneratedCode += "if (nonEmpty_" + self.mEnumeratorCppName + ") {\n"
     !?ioGeneratedCode.incIndentation (2)
-    templateCodeGenerationForListInstruction (
+    templateCodeGenerationForListInstructionEx (
       self.mAfterInstructionList,
       !?ioGeneratedCode,
       !?ioInclusionSet,

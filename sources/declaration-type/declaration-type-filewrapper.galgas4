@@ -61,7 +61,7 @@ syntax extension galgas4DeclarationsSyntax {
     while
       $#template$
       $identifier$ (?let filewrapperTemplateName)
-//      warning filewrapperTemplateName : "OBSOLETE"
+      warning filewrapperTemplateName : "OBSOLETE"
       $:$
       $"string"$ (?let filewrapperTemplatePath)
       var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()
@@ -605,29 +605,26 @@ class GGS_#(TYPE_IDENTIFIER)# final {
                                               ?!@stringset ioInclusionSet,
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
+    let FILEWRAPPER_NAME = self.mSelfTypeEntry.definition.typeName.string
+    let TYPE_IDENTIFIER = FILEWRAPPER_NAME.identifierRepresentation
     outImplementation = ""
   //--- Embedded files
     var @string filewrapperImplementation = ""
     generateWrapperContents (
-      self.mSelfTypeEntry.definition.typeName.string,
+      FILEWRAPPER_NAME,
       "",
       0,
       self.regularRootFileMap,
       self.wrapperDirectoryMap,
       !?filewrapperImplementation
     )
-    let FILEWRAPPER_NAME = self.mSelfTypeEntry.definition.typeName.string
-    let TYPE_IDENTIFIER = FILEWRAPPER_NAME.identifierRepresentation
     outImplementation += """
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper #(FILEWRAPPER_NAME)#
 //--------------------------------------------------------------------------------------------------
 
 #(filewrapperImplementation)#
-"""
 
-  //--- Type
-    outImplementation += """
 //--------------------------------------------------------------------------------------------------
 
 GGS_filewrapper GGS_#(TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_ARGS) {
@@ -645,7 +642,7 @@ GGS_filewrapper GGS_#(TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_AR
         unusedVariableCppNameSet ++= entry.mFormalArgumentCppName
       end
       var @bool useColumnMarker = false
-      templateCodeGenerationForListInstruction (
+      templateCodeGenerationForListInstructionEx (
         filewrapperTemplate.mTemplateInstructionListForGeneration,
         !?generatedCodeForInstructionList,
         !?ioInclusionSet,

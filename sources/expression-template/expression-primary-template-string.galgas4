@@ -1,3 +1,6 @@
+//--------------------------------------------------------------------------------------------------
+//
+//  Copyright (C) 9 december 2026, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -26,17 +29,17 @@ syntax extension galgas4ExpressionSyntax {
   rule <primary> (?!@galgasDeclarationAST ioDeclarations,
                  !@semanticExpressionAST outExpression) {
     $"""string#($ (?let openingString)
-    <expression> (!?ioDeclarations, ?let firstExpression)
-    let endOfFirstExpression = @location.here 
-    var [@templateStringElementAST] elementArray = []
+    <template_string_instruction> (!?ioDeclarations, ?let firstInstruction)
+    var [@templateStringAbstractInstructionAST] instructionListAST = [firstInstruction]
     repeat
     while
       $)#string#($ (?let literalString)
-      <expression> (!?ioDeclarations, ?let expression)
-      elementArray ++= @(literalString, expression, .here)
+      instructionListAST ++= @templateStringEmitStringAST (literalString)
+      <template_string_instruction> (!?ioDeclarations, ?let instruction)
+      instructionListAST ++= instruction
     end
     $)#string"""$ (?let closingString)
-    outExpression = @templateStringExpressionAST (openingString, firstExpression, endOfFirstExpression, elementArray, closingString)
+    outExpression = @templateStringExpressionAST (openingString, instructionListAST, closingString)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -47,62 +50,38 @@ syntax extension galgas4ExpressionSyntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-struct @templateStringElementAST {
-  let @lstring mLiteralString
-  let @semanticExpressionAST mExpression
-  let @location mEndOfExpression
-}
-
-//--------------------------------------------------------------------------------------------------
-
 final class @templateStringExpressionAST : @semanticExpressionAST {
   private let @lstring mOpeningString
-  private let @semanticExpressionAST mFirstExpression
-  let @location mEndOfFirstExpression
-  private let [@templateStringElementAST] mElementArray
+  private let [@templateStringAbstractInstructionAST] mInstructionList
   private let @lstring mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+    for instruction in self.mInstructionList do
+      instruction.enterExpressionInSemanticContext (!?ioTypeMap)
+    end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
                                            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @unifiedTypeMapEntry inType,
+                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
                                            let @analysisContext inAnalysisContext,
                                            ?!@unifiedTypeMap ioTypeMap,
                                            ?!@localVarManager ioVariableMap,
                                            !@semanticExpressionForGeneration outExpression) {
-    self.mFirstExpression.analyzeSemanticExpression (
-      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
-      !?ioUsefulEntitiesGraph,
-      !inferenceType: inType,
-      inAnalysisContext,
-      !?ioTypeMap,
-      !?ioVariableMap,
-      ?let firstExpressionIR
-    )
-    if firstExpressionIR.mResultType != inAnalysisContext.predefinedTypes.mStringType then
-      error self.mEndOfFirstExpression : "expression type should be @string"
-    end
-    var [@templateStringElementForGeneration] elementArray = []
-    for element in self.mElementArray do
-      element.mExpression.analyzeSemanticExpression (
-        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+   var [@templateStringInstructionForGeneration] instructionListIR = []
+   for instruction in self.mInstructionList do
+     instruction.templateInstructionAnalysis (
+        inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
-        !inferenceType: inType,
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?let expressionIR
+        !?instructionListIR
       )
-      if expressionIR.mResultType != inAnalysisContext.predefinedTypes.mStringType then
-        error element.mEndOfExpression : "expression type should be @string"
-      end
-      elementArray ++= @(element.mLiteralString.string, expressionIR)
     end
 //    let lines = self.mString.string.componentsSeparatedByString ('\n')
 //    if lines.count < 2 then
@@ -128,8 +107,7 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
         inAnalysisContext.predefinedTypes.mStringType,
         self.mOpeningString.location,
         self.mOpeningString.string,
-        firstExpressionIR,
-        elementArray,
+        instructionListIR,
         self.mClosingString.string
       )
 //    end
@@ -143,17 +121,9 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-struct @templateStringElementForGeneration {
-  let @string mLiteralString
-  let @semanticExpressionForGeneration mExpression
-}
-
-//--------------------------------------------------------------------------------------------------
-
 final class @templateStringExpressionForGeneration : @semanticExpressionForGeneration {
   private let @string mOpeningString
-  private let @semanticExpressionForGeneration mFirstExpression
-  private let [@templateStringElementForGeneration] mElementArray
+  private let [@templateStringInstructionForGeneration] mInstructionList
   private let @string mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -165,27 +135,17 @@ final class @templateStringExpressionForGeneration : @semanticExpressionForGener
                                     !@string outCppExpression) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
     let varName = "str" + ioTemporaryVariableIndex.string
+    var useColumnMarker = false
     ioTemporaryVariableIndex += 1
     ioGeneratedCode += "GGS_string " + varName + " (" + self.mOpeningString.utf8RepresentationEscapingQuestionMark + ") ;\n"
-    self.mFirstExpression.generateExpression (
+    self.mInstructionList.generateTemplateCode (
+      varName,
       !?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let firstExpression
+      !?useColumnMarker
     )
-    ioGeneratedCode += varName + ".plusAssignOperation (" + firstExpression + ", " + gCompilerCppName + " COMMA_HERE) ;\n"
-    for element in self.mElementArray do
-      ioGeneratedCode += varName + ".appendCString (" + element.mLiteralString.utf8RepresentationEscapingQuestionMark + ") ;\n"
-      element.mExpression.generateExpression (
-        !?ioGeneratedCode,
-        !?ioInclusionSet,
-        !?ioTemporaryVariableIndex,
-        !?ioUnusedVariableCppNameSet,
-        ?let expression
-      )
-      ioGeneratedCode += varName + ".plusAssignOperation (" + expression + ", " + gCompilerCppName + " COMMA_HERE) ;\n"
-    end
     ioGeneratedCode += varName + ".appendCString (" + self.mClosingString.utf8RepresentationEscapingQuestionMark + ") ;\n"
     outCppExpression = varName
   }

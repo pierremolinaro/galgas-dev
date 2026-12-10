@@ -80,15 +80,14 @@ class @externProcedureDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@unifiedTypeMap ioTypeMap,
-    ?!@semanticContext ioSemanticContext) {
-  //--- Build signature
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+            let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+            let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+            let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+            let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+            ?!@unifiedTypeMap ioTypeMap,
+            ?!@semanticContext ioSemanticContext) {
+    //--- Build signature
     var routineSignature = [@formalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       !?ioTypeMap.makeEntry (argument.mFormalArgumentTypeName, ?let parameterTypeIndex)

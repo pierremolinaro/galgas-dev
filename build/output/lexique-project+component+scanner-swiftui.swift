@@ -104,33 +104,33 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     let kTerminalSymbolStyles : [UInt8] = [
       0, // Default
       0, // 1 : projectComponentScanner_1_identifier
-      6, // 2 : projectComponentScanner_1_literalInt
-      8, // 3 : projectComponentScanner_1__27_char_27_
+      8, // 2 : projectComponentScanner_1_literalInt
+      10, // 3 : projectComponentScanner_1__27_char_27_
       12, // 4 : projectComponentScanner_1_comment
       12, // 5 : projectComponentScanner_1_commentMark
-      9, // 6 : projectComponentScanner_1__22_string_22_
-      11, // 7 : projectComponentScanner_1__23_macAppBundleBaseName
-      11, // 8 : projectComponentScanner_1__23_codeblocks_2D_linux_33__32_
-      11, // 9 : projectComponentScanner_1__23_codeblocks_2D_linux_36__34_
-      11, // 10 : projectComponentScanner_1__23_codeblocks_2D_windows
-      11, // 11 : projectComponentScanner_1__23_libpmCustomPath
-      11, // 12 : projectComponentScanner_1__23_productName
-      11, // 13 : projectComponentScanner_1__23_version
-      11, // 14 : projectComponentScanner_1__23_macCodeSign
-      11, // 15 : projectComponentScanner_1__23_makefile_2D_macosx
-      11, // 16 : projectComponentScanner_1__23_makefile_2D_unix
-      11, // 17 : projectComponentScanner_1__23_makefile_2D_x_38__36_linux_33__32__2D_on_2D_macosx
-      11, // 18 : projectComponentScanner_1__23_makefile_2D_x_38__36_linux_36__34__2D_on_2D_macosx
-      11, // 19 : projectComponentScanner_1__23_makefile_2D_arm_36__34__2D_linux_2D_on_2D_macosx
-      11, // 20 : projectComponentScanner_1__23_makefile_2D_win_33__32__2D_on_2D_macosx
-      11, // 21 : projectComponentScanner_1__23_macSwiftApp
-      11, // 22 : projectComponentScanner_1__23_lexical_2D_style
-      11, // 23 : projectComponentScanner_1__23_bool_2D_build_2D_option
-      11, // 24 : projectComponentScanner_1__23_string_2D_build_2D_option
-      11, // 25 : projectComponentScanner_1__23_u_33__32__2D_build_2D_option
-      2, // 26 : projectComponentScanner_1__2E_
-      2, // 27 : projectComponentScanner_1__3A_
-      2, // 28 : projectComponentScanner_1__2D__3E_
+      11, // 6 : projectComponentScanner_1__22_string_22_
+      2, // 7 : projectComponentScanner_1__23_macAppBundleBaseName
+      2, // 8 : projectComponentScanner_1__23_codeblocks_2D_linux_33__32_
+      2, // 9 : projectComponentScanner_1__23_codeblocks_2D_linux_36__34_
+      2, // 10 : projectComponentScanner_1__23_codeblocks_2D_windows
+      2, // 11 : projectComponentScanner_1__23_libpmCustomPath
+      2, // 12 : projectComponentScanner_1__23_productName
+      2, // 13 : projectComponentScanner_1__23_version
+      2, // 14 : projectComponentScanner_1__23_macCodeSign
+      2, // 15 : projectComponentScanner_1__23_makefile_2D_macosx
+      2, // 16 : projectComponentScanner_1__23_makefile_2D_unix
+      2, // 17 : projectComponentScanner_1__23_makefile_2D_x_38__36_linux_33__32__2D_on_2D_macosx
+      2, // 18 : projectComponentScanner_1__23_makefile_2D_x_38__36_linux_36__34__2D_on_2D_macosx
+      2, // 19 : projectComponentScanner_1__23_makefile_2D_arm_36__34__2D_linux_2D_on_2D_macosx
+      2, // 20 : projectComponentScanner_1__23_makefile_2D_win_33__32__2D_on_2D_macosx
+      2, // 21 : projectComponentScanner_1__23_macSwiftApp
+      2, // 22 : projectComponentScanner_1__23_lexical_2D_style
+      2, // 23 : projectComponentScanner_1__23_bool_2D_build_2D_option
+      2, // 24 : projectComponentScanner_1__23_string_2D_build_2D_option
+      2, // 25 : projectComponentScanner_1__23_u_33__32__2D_build_2D_option
+      4, // 26 : projectComponentScanner_1__2E_
+      4, // 27 : projectComponentScanner_1__3A_
+      4, // 28 : projectComponentScanner_1__2D__3E_
       13, // 29 : projectComponentScanner_2_ERROR
       14  // 30 : projectComponentScanner_2_TEMPLATE
     ]
