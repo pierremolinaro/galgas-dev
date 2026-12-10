@@ -23,35 +23,6 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc enterTemplateString (?![@templateAbstractInstructionAST] outResultingInstructionList) {
-  let s = @string.retrieveAndResetTemplateString
-  if s.count > 0 then
-    outResultingInstructionList ++= @templateInstructionStringAST (s)
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @templateInstructionStringAST : @templateAbstractInstructionAST {
-  private let @string mTemplateString
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc templateInstructionAnalysis (let @lstring _inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                             let @analysisContext _inAnalysisContext,
-                                             ?!@unifiedTypeMap _ioTypeMap,
-                                             ?!@localVarManager _ioVariableMap,
-                                             ?![@templateInstructionForGeneration] ioInstructionList) {
-    ioInstructionList ++= @templateInstructionStringForGeneration (self.mTemplateString)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
 final class @templateInstructionStringForGeneration : @templateInstructionForGeneration {
   private let @string mTemplateString
 

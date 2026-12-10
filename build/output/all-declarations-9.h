@@ -9,199 +9,6 @@
 #include "all-declarations-8.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @scopeLocalVarMap_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_scopeLocalVarMap_2E_element final : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
-  }
-
-  public: GGS_unifiedTypeMapEntry mProperty_mType ;
-  public: inline GGS_unifiedTypeMapEntry readProperty_mType (void) const {
-    return mProperty_mType ;
-  }
-
-  public: GGS_string mProperty_mCppName ;
-  public: inline GGS_string readProperty_mCppName (void) const {
-    return mProperty_mCppName ;
-  }
-
-  public: GGS_string mProperty_mNameForCheckingFormalParameterUsing ;
-  public: inline GGS_string readProperty_mNameForCheckingFormalParameterUsing (void) const {
-    return mProperty_mNameForCheckingFormalParameterUsing ;
-  }
-
-  public: GGS_localVariableAttributes mProperty_mAttributes ;
-  public: inline GGS_localVariableAttributes readProperty_mAttributes (void) const {
-    return mProperty_mAttributes ;
-  }
-
-  public: GGS_localVarValuation mProperty_mState ;
-  public: inline GGS_localVarValuation readProperty_mState (void) const {
-    return mProperty_mState ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_scopeLocalVarMap_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
-  }
-
-  public: inline void setter_setMType (const GGS_unifiedTypeMapEntry & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mType = inValue ;
-  }
-
-  public: inline void setter_setMCppName (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mCppName = inValue ;
-  }
-
-  public: inline void setter_setMNameForCheckingFormalParameterUsing (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mNameForCheckingFormalParameterUsing = inValue ;
-  }
-
-  public: inline void setter_setMAttributes (const GGS_localVariableAttributes & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mAttributes = inValue ;
-  }
-
-  public: inline void setter_setMState (const GGS_localVarValuation & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mState = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_scopeLocalVarMap_2E_element (const GGS_lstring & in_lkey,
-                                           const GGS_unifiedTypeMapEntry & in_mType,
-                                           const GGS_string & in_mCppName,
-                                           const GGS_string & in_mNameForCheckingFormalParameterUsing,
-                                           const GGS_localVariableAttributes & in_mAttributes,
-                                           const GGS_localVarValuation & in_mState) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_scopeLocalVarMap_2E_element (const GGS_scopeLocalVarMap_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_scopeLocalVarMap_2E_element & operator = (const GGS_scopeLocalVarMap_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_scopeLocalVarMap_2E_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                               const class GGS_unifiedTypeMapEntry & inOperand1,
-                                                                               const class GGS_string & inOperand2,
-                                                                               const class GGS_string & inOperand3,
-                                                                               const class GGS_localVariableAttributes & inOperand4,
-                                                                               const class GGS_localVarValuation & inOperand5,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: scopeLocalVarMap.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_scopeLocalVarMap_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_scopeLocalVarMap_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_scopeLocalVarMap_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_scopeLocalVarMap_2E_element_3F_ (const GGS_scopeLocalVarMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
-
-//--------------------------------- nil initializer
-  public: static GGS_scopeLocalVarMap_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_scopeLocalVarMap_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element_3F_ ;
-
-//--------------------------------------------------------------------------------------------------
 //
 //Extension mutating proc '@[scopeLocalVarMap] neutralAccess'
 //
@@ -4051,340 +3858,6 @@ class GGS_string callExtensionGetter_generateSwiftCocoaDefaultSendCode (const cl
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
-
-//--------------------------------------------------------------------------------------------------
-//   LEXIQUE  galgasScanner_34_
-//--------------------------------------------------------------------------------------------------
-//   TOKEN CLASS
-//--------------------------------------------------------------------------------------------------
-
-class cTokenFor_galgasScanner_34_ : public cToken {
-  public: BigSigned mLexicalAttribute_bigintValue ;
-  public: utf32 mLexicalAttribute_charValue ;
-  public: double mLexicalAttribute_floatValue ;
-  public: String mLexicalAttribute_tokenString ;
-  public: uint32_t mLexicalAttribute_uint_33__32_value ;
-
-  public: cTokenFor_galgasScanner_34_ (void) ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//   SCANNER CLASS
-//--------------------------------------------------------------------------------------------------
-
-class Lexique_galgasScanner_34_ : public Lexique {
-
-//--- Constructors
-  public: Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
-                                     const String & inSourceFileName,
-                                     const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                     const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                     const TemplateDelimiter inTemplateReplacementArray [],
-                                     const int32_t inTemplateReplacementArrayCount
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
-                                     const String & inSourceString,
-                                     const String & inStringForError,
-                                     const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                     const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                     const TemplateDelimiter inTemplateReplacementArray [],
-                                     const int32_t inTemplateReplacementArrayCount
-                                     COMMA_LOCATION_ARGS) ;
-
-//--- Instrospection
-  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
-
-//--- Declaring a protected virtual destructor enables the compiler to raise
-//    an error if a direct delete is performed; only the static proc
-//    SharedObject::detachPointer may invoke delete.
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    protected: virtual ~ Lexique_galgasScanner_34_ (void) { }
-  #endif
-
-
-//--- Terminal symbols enumeration
-  public: const static int32_t kToken_ = 0 ;
-  public: static const int32_t kToken_identifier = 1 ;
-  public: static const int32_t kToken_literalDouble = 2 ;
-  public: static const int32_t kToken_literalInt = 3 ;
-  public: static const int32_t kToken__27_char_27_ = 4 ;
-  public: static const int32_t kToken__24_terminal_24_ = 5 ;
-  public: static const int32_t kToken_comment = 6 ;
-  public: static const int32_t kToken_commentMark = 7 ;
-  public: static const int32_t kToken__22__22__22_string_22__22__22_ = 8 ;
-  public: static const int32_t kToken__22__22__22_string_23__28_ = 9 ;
-  public: static const int32_t kToken__29__23_string_23__28_ = 10 ;
-  public: static const int32_t kToken__29__23_string_22__22__22_ = 11 ;
-  public: static const int32_t kToken__40_type = 12 ;
-  public: static const int32_t kToken__3F_selector_3A_ = 13 ;
-  public: static const int32_t kToken__3F_ = 14 ;
-  public: static const int32_t kToken__3F__21_selector_3A_ = 15 ;
-  public: static const int32_t kToken__3F__21_ = 16 ;
-  public: static const int32_t kToken__21_selector_3A_ = 17 ;
-  public: static const int32_t kToken__21_ = 18 ;
-  public: static const int32_t kToken__21__3F_selector_3A_ = 19 ;
-  public: static const int32_t kToken__21__3F_ = 20 ;
-  public: static const int32_t kToken__3C_ = 21 ;
-  public: static const int32_t kToken__3C__3D_ = 22 ;
-  public: static const int32_t kToken__3C__3C_ = 23 ;
-  public: static const int32_t kToken__3C_non_5F_terminal_3E_ = 24 ;
-  public: static const int32_t kToken__22_string_22_ = 25 ;
-  public: static const int32_t kToken_abstract = 26 ;
-  public: static const int32_t kToken_after = 27 ;
-  public: static const int32_t kToken_as = 28 ;
-  public: static const int32_t kToken_before = 29 ;
-  public: static const int32_t kToken_between = 30 ;
-  public: static const int32_t kToken_block = 31 ;
-  public: static const int32_t kToken_case = 32 ;
-  public: static const int32_t kToken_class = 33 ;
-  public: static const int32_t kToken_default = 34 ;
-  public: static const int32_t kToken_do = 35 ;
-  public: static const int32_t kToken_drop = 36 ;
-  public: static const int32_t kToken_else = 37 ;
-  public: static const int32_t kToken_elsif = 38 ;
-  public: static const int32_t kToken_end = 39 ;
-  public: static const int32_t kToken_enum = 40 ;
-  public: static const int32_t kToken_error = 41 ;
-  public: static const int32_t kToken_extension = 42 ;
-  public: static const int32_t kToken_extern = 43 ;
-  public: static const int32_t kToken_false = 44 ;
-  public: static const int32_t kToken_fileprivate = 45 ;
-  public: static const int32_t kToken_filewrapper = 46 ;
-  public: static const int32_t kToken_final = 47 ;
-  public: static const int32_t kToken_for = 48 ;
-  public: static const int32_t kToken_fixit = 49 ;
-  public: static const int32_t kToken_func = 50 ;
-  public: static const int32_t kToken_grammar = 51 ;
-  public: static const int32_t kToken_graph = 52 ;
-  public: static const int32_t kToken_guard = 53 ;
-  public: static const int32_t kToken_gui = 54 ;
-  public: static const int32_t kToken_if = 55 ;
-  public: static const int32_t kToken_in = 56 ;
-  public: static const int32_t kToken_indexing = 57 ;
-  public: static const int32_t kToken_init = 58 ;
-  public: static const int32_t kToken_is = 59 ;
-  public: static const int32_t kToken_label = 60 ;
-  public: static const int32_t kToken_let = 61 ;
-  public: static const int32_t kToken_lexique = 62 ;
-  public: static const int32_t kToken_list = 63 ;
-  public: static const int32_t kToken_loop = 64 ;
-  public: static const int32_t kToken_map = 65 ;
-  public: static const int32_t kToken_mutating = 66 ;
-  public: static const int32_t kToken_nil = 67 ;
-  public: static const int32_t kToken_not = 68 ;
-  public: static const int32_t kToken_on = 69 ;
-  public: static const int32_t kToken_optionset = 70 ;
-  public: static const int32_t kToken_or = 71 ;
-  public: static const int32_t kToken_override = 72 ;
-  public: static const int32_t kToken_package = 73 ;
-  public: static const int32_t kToken_public = 74 ;
-  public: static const int32_t kToken_protected = 75 ;
-  public: static const int32_t kToken_private = 76 ;
-  public: static const int32_t kToken_proc = 77 ;
-  public: static const int32_t kToken_project = 78 ;
-  public: static const int32_t kToken_repeat = 79 ;
-  public: static const int32_t kToken_rewind = 80 ;
-  public: static const int32_t kToken_rule = 81 ;
-  public: static const int32_t kToken_select = 82 ;
-  public: static const int32_t kToken_self = 83 ;
-  public: static const int32_t kToken_send = 84 ;
-  public: static const int32_t kToken_sortedarray = 85 ;
-  public: static const int32_t kToken_spoil = 86 ;
-  public: static const int32_t kToken_super = 87 ;
-  public: static const int32_t kToken_struct = 88 ;
-  public: static const int32_t kToken_style = 89 ;
-  public: static const int32_t kToken_switch = 90 ;
-  public: static const int32_t kToken_syntax = 91 ;
-  public: static const int32_t kToken_tag = 92 ;
-  public: static const int32_t kToken_template = 93 ;
-  public: static const int32_t kToken_then = 94 ;
-  public: static const int32_t kToken_true = 95 ;
-  public: static const int32_t kToken_var = 96 ;
-  public: static const int32_t kToken_warning = 97 ;
-  public: static const int32_t kToken_while = 98 ;
-  public: static const int32_t kToken_with = 99 ;
-  public: static const int32_t kToken__23_binaryFileExtension = 100 ;
-  public: static const int32_t kToken__23_clonable = 101 ;
-  public: static const int32_t kToken__23_comparable = 102 ;
-  public: static const int32_t kToken__23_equatable = 103 ;
-  public: static const int32_t kToken__23_errorMessage = 104 ;
-  public: static const int32_t kToken__23_from = 105 ;
-  public: static const int32_t kToken__23_generatedInSeparateFile = 106 ;
-  public: static const int32_t kToken__23_initArgLabel = 107 ;
-  public: static const int32_t kToken__23_insertAfter = 108 ;
-  public: static const int32_t kToken__23_insertBefore = 109 ;
-  public: static const int32_t kToken__23_insertOrReplaceSetter = 110 ;
-  public: static const int32_t kToken__23_insertSetter = 111 ;
-  public: static const int32_t kToken__23_noAdvanceOnMatch = 112 ;
-  public: static const int32_t kToken__23_nonAtomicSelection = 113 ;
-  public: static const int32_t kToken__23_preserved = 114 ;
-  public: static const int32_t kToken__23_replaceBy = 115 ;
-  public: static const int32_t kToken__23_remove = 116 ;
-  public: static const int32_t kToken__23_removeSetter = 117 ;
-  public: static const int32_t kToken__23_replaceSetter = 118 ;
-  public: static const int32_t kToken__23_searchMethod = 119 ;
-  public: static const int32_t kToken__23_searchSubscript = 120 ;
-  public: static const int32_t kToken__23_searchString = 121 ;
-  public: static const int32_t kToken__23_template = 122 ;
-  public: static const int32_t kToken__23_templateEndMark = 123 ;
-  public: static const int32_t kToken__23_templateReplacement = 124 ;
-  public: static const int32_t kToken__23_textFileExtension = 125 ;
-  public: static const int32_t kToken__23_translatable = 126 ;
-  public: static const int32_t kToken__23_unused = 127 ;
-  public: static const int32_t kToken__23_usefull = 128 ;
-  public: static const int32_t kToken__2A_ = 129 ;
-  public: static const int32_t kToken__2C_ = 130 ;
-  public: static const int32_t kToken__2B_ = 131 ;
-  public: static const int32_t kToken__26__2B_ = 132 ;
-  public: static const int32_t kToken__26__2D_ = 133 ;
-  public: static const int32_t kToken__26__2A_ = 134 ;
-  public: static const int32_t kToken__26__2F_ = 135 ;
-  public: static const int32_t kToken__3E_ = 136 ;
-  public: static const int32_t kToken__3B_ = 137 ;
-  public: static const int32_t kToken__3A_ = 138 ;
-  public: static const int32_t kToken__3A__3E_ = 139 ;
-  public: static const int32_t kToken__2D_ = 140 ;
-  public: static const int32_t kToken__28_ = 141 ;
-  public: static const int32_t kToken__29_ = 142 ;
-  public: static const int32_t kToken__2D__3E_ = 143 ;
-  public: static const int32_t kToken__3D__3D_ = 144 ;
-  public: static const int32_t kToken__3D_ = 145 ;
-  public: static const int32_t kToken__26__26_ = 146 ;
-  public: static const int32_t kToken__25_ = 147 ;
-  public: static const int32_t kToken__5B_ = 148 ;
-  public: static const int32_t kToken__5D_ = 149 ;
-  public: static const int32_t kToken__2B__2B__3D_ = 150 ;
-  public: static const int32_t kToken__2E_ = 151 ;
-  public: static const int32_t kToken__40__28_ = 152 ;
-  public: static const int32_t kToken__2E__2E__2E_ = 153 ;
-  public: static const int32_t kToken__2E__2E__3C_ = 154 ;
-  public: static const int32_t kToken__2B__3D_ = 155 ;
-  public: static const int32_t kToken__2D__3D_ = 156 ;
-  public: static const int32_t kToken__2A__3D_ = 157 ;
-  public: static const int32_t kToken__2F__3D_ = 158 ;
-  public: static const int32_t kToken__26__3D_ = 159 ;
-  public: static const int32_t kToken__7C__3D_ = 160 ;
-  public: static const int32_t kToken__5E__3D_ = 161 ;
-  public: static const int32_t kToken__2F_ = 162 ;
-  public: static const int32_t kToken__21__3D_ = 163 ;
-  public: static const int32_t kToken__3E__3D_ = 164 ;
-  public: static const int32_t kToken__26_ = 165 ;
-  public: static const int32_t kToken__7B_ = 166 ;
-  public: static const int32_t kToken__7D_ = 167 ;
-  public: static const int32_t kToken__7C__7C_ = 168 ;
-  public: static const int32_t kToken__7C_ = 169 ;
-  public: static const int32_t kToken__5E_ = 170 ;
-  public: static const int32_t kToken__3E__3E_ = 171 ;
-  public: static const int32_t kToken__7E_ = 172 ;
-  public: static const int32_t kToken__3D__3D__3D_ = 173 ;
-  public: static const int32_t kToken__21__3D__3D_ = 174 ;
-  public: static const int32_t kToken__3F__5E_ = 175 ;
-  public: static const int32_t kToken__21__5E_ = 176 ;
-  public: static const int32_t kToken__2D__5E_ = 177 ;
-
-//--- Key words table 'galgasKeyWordList'
-  public: static int32_t search_into_galgasKeyWordList (const String & inSearchedString) ;
-
-//--- Key words table 'attributeKeyWordList'
-  public: static int32_t search_into_attributeKeyWordList (const String & inSearchedString) ;
-
-//--- Key words table 'galgasDelimitorsList'
-  public: static int32_t search_into_galgasDelimitorsList (const String & inSearchedString) ;
-
-
-//--- Routines
-  protected: void proc_backSlashEscape (cTokenFor_galgasScanner_34_ & token) ;
-
-
-//--- Assign from attribute
-  public: GGS_lbigint synthetizedAttribute_bigintValue (void) const ;
-  public: GGS_lchar synthetizedAttribute_charValue (void) const ;
-  public: GGS_lf_36__34_ synthetizedAttribute_floatValue (void) const ;
-  public: GGS_lstring synthetizedAttribute_tokenString (void) const ;
-  public: GGS_lu_33__32_ synthetizedAttribute_uint_33__32_value (void) const ;
-
-
-//--- Attribute access
-  public: BigSigned attributeValue_bigintValue (void) const ;
-  public: utf32 attributeValue_charValue (void) const ;
-  public: double attributeValue_floatValue (void) const ;
-  public: String attributeValue_tokenString (void) const ;
-  public: uint32_t attributeValue_uint_33__32_value (void) const ;
-
-
-//--- indexing keys
-  public: static const uint32_t kIndexing_classDefinition = 0 ;
-  public: static const uint32_t kIndexing_enumDefinition = 1 ;
-  public: static const uint32_t kIndexing_structDefinition = 2 ;
-  public: static const uint32_t kIndexing_mapDefinition = 3 ;
-  public: static const uint32_t kIndexing_dictionaryDefinition = 4 ;
-  public: static const uint32_t kIndexing_externTypeDefinition = 5 ;
-  public: static const uint32_t kIndexing_filewrapperDefinition = 6 ;
-  public: static const uint32_t kIndexing_filewrapperReference = 7 ;
-  public: static const uint32_t kIndexing_graphDefinition = 8 ;
-  public: static const uint32_t kIndexing_classReferencedAsSuperClass = 9 ;
-  public: static const uint32_t kIndexing_typeReferenceInConstructor = 10 ;
-  public: static const uint32_t kIndexing_typeReferenceInTypeMethod = 11 ;
-  public: static const uint32_t kIndexing_routineDefinition = 12 ;
-  public: static const uint32_t kIndexing_routineCall = 13 ;
-  public: static const uint32_t kIndexing_functionDefinition = 14 ;
-  public: static const uint32_t kIndexing_functionCall = 15 ;
-  public: static const uint32_t kIndexing_terminalDeclaration = 16 ;
-  public: static const uint32_t kIndexing_terminalReference = 17 ;
-  public: static const uint32_t kIndexing_ruleDefinition = 18 ;
-  public: static const uint32_t kIndexing_ruleReference = 19 ;
-  public: static const uint32_t kIndexing_abstractExtensionSetterDefinition = 20 ;
-  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionSetter = 21 ;
-  public: static const uint32_t kIndexing_overrideabstractExtensionSetterDefinition = 22 ;
-  public: static const uint32_t kIndexing_extensionSetterDefinition = 23 ;
-  public: static const uint32_t kIndexing_typeReferenceExtensionSetter = 24 ;
-  public: static const uint32_t kIndexing_overrideExtensionSetterDefinition = 25 ;
-  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionSetterDefinition = 26 ;
-  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionSetter = 27 ;
-  public: static const uint32_t kIndexing_abstractExtensionMethodDefinition = 28 ;
-  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionMethod = 29 ;
-  public: static const uint32_t kIndexing_overrideAbstractExtensionMethodDefinition = 30 ;
-  public: static const uint32_t kIndexing_extensionMethodDefinition = 31 ;
-  public: static const uint32_t kIndexing_typeReferenceExtensionMethod = 32 ;
-  public: static const uint32_t kIndexing_overrideExtensionMethodDefinition = 33 ;
-  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionMethodDefinition = 34 ;
-  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionMethod = 35 ;
-  public: static const uint32_t kIndexing_abstractExtensionGetterDefinition = 36 ;
-  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionGetter = 37 ;
-  public: static const uint32_t kIndexing_overrideAbstractExtensionGetterDefinition = 38 ;
-  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionGetter = 39 ;
-  public: static const uint32_t kIndexing_extensionGetterDefinition = 40 ;
-  public: static const uint32_t kIndexing_typeReferenceExtensionGetter = 41 ;
-  public: static const uint32_t kIndexing_overrideExtensionGetterDefinition = 42 ;
-  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionGetter = 43 ;
-  public: static const uint32_t kIndexing_optionComponentDefinition = 44 ;
-  public: static const uint32_t kIndexing_optionComponentReference = 45 ;
-  public: static const uint32_t kIndexing_grammarComponentDefinition = 46 ;
-  public: static const uint32_t kIndexing_grammarComponentReference = 47 ;
-  public: static const uint32_t kIndexing_indexingNameDefinition = 48 ;
-  public: static const uint32_t kIndexing_indexingNameReference = 49 ;
-
-//--- Parse lexical token
-  protected: void internalParseLexicalToken (cTokenFor_galgasScanner_34_ & token) ;
-  protected: virtual bool parseLexicalToken (void) override ;
-
-//--- Get terminal message
-  protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
-
-//--- Get terminal count
-  public: virtual int32_t terminalVocabularyCount (void) const override { return 177 ; }
-
-//--- Get Token String
-  public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;
-
-//--- Enter Token
-  protected: void enterToken (cTokenFor_galgasScanner_34_ & ioToken) ;
-
-//--- Style index
-  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;
-} ;
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateInstructionGetColumnLocationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5631,112 +5104,6 @@ class cPtr_templateExpressionAST : public AbstractStrongPtrClass {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @templateBlockInstructionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_templateBlockInstructionAST : public GGS_templateAbstractInstructionAST {
-//--------------------------------- Default constructor
-  public: GGS_templateBlockInstructionAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_templateBlockInstructionAST (const class cPtr_templateBlockInstructionAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
-  public: class GGS_location readProperty_mLocation (void) const ;
-
-  public: class GGS__5B_templateAbstractInstructionAST_5D_ readProperty_mBlockInstructionList (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_templateBlockInstructionAST init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
-                                                                   const class GGS_location & inOperand1,
-                                                                   const class GGS__5B_templateAbstractInstructionAST_5D_ & inOperand2,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_templateBlockInstructionAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateBlockInstructionAST ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @templateBlockInstructionAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_templateBlockInstructionAST : public cPtr_templateAbstractInstructionAST {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void templateBlockInstructionAST_init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
-                                                             const class GGS_location & inOperand1,
-                                                             const class GGS__5B_templateAbstractInstructionAST_5D_ & inOperand2,
-                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc templateInstructionAnalysis
-  public: virtual void method_templateInstructionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS__5B_templateInstructionForGeneration_5D_ & arg_ioInstructionList,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_semanticExpressionAST mProperty_mExpression ;
-  public: GGS_location mProperty_mLocation ;
-  public: GGS__5B_templateAbstractInstructionAST_5D_ mProperty_mBlockInstructionList ;
-
-
-//--- Default constructor
-  public: cPtr_templateBlockInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_templateBlockInstructionAST (const GGS_semanticExpressionAST & in_mExpression,
-                                            const GGS_location & in_mLocation,
-                                            const GGS__5B_templateAbstractInstructionAST_5D_ & in_mBlockInstructionList,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @templateBlockInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -5841,42 +5208,46 @@ class cPtr_templateBlockInstructionForGeneration : public cPtr_templateInstructi
 
 } ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//LEXIQUE galgasTemplateScanner
-//
-//--------------------------------------------------------------------------------------------------
-//                       T O K E N    C L A S S
-//--------------------------------------------------------------------------------------------------
-
-typedef cTokenFor_galgasScanner_34_ cTokenFor_galgasTemplateScanner ;
 
 //--------------------------------------------------------------------------------------------------
-//                     S C A N N E R    C L A S S
+//   LEXIQUE  galgasScanner_34_
+//--------------------------------------------------------------------------------------------------
+//   TOKEN CLASS
 //--------------------------------------------------------------------------------------------------
 
-class Lexique_galgasTemplateScanner : public Lexique_galgasScanner_34_ {
+class cTokenFor_galgasScanner_34_ : public cToken {
+  public: BigSigned mLexicalAttribute_bigintValue ;
+  public: utf32 mLexicalAttribute_charValue ;
+  public: double mLexicalAttribute_floatValue ;
+  public: String mLexicalAttribute_tokenString ;
+  public: uint32_t mLexicalAttribute_uint_33__32_value ;
 
-//--- Scanner mode for template scanner
-  private: int32_t mMatchedTemplateDelimiterIndex ;
+  public: cTokenFor_galgasScanner_34_ (void) ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//   SCANNER CLASS
+//--------------------------------------------------------------------------------------------------
+
+class Lexique_galgasScanner_34_ : public Lexique {
 
 //--- Constructors
-  public: Lexique_galgasTemplateScanner (Compiler * inCallerCompiler,
-                                         const String & inSourceFileName,
-                                         const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                         const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                         const TemplateDelimiter inTemplateReplacementArray [],
-                                         const int32_t inTemplateReplacementArrayCount
-                                         COMMA_LOCATION_ARGS) ;
+  public: Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
+                                     const String & inSourceFileName,
+                                     const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+                                     const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+                                     const TemplateDelimiter inTemplateReplacementArray [],
+                                     const int32_t inTemplateReplacementArrayCount
+                                     COMMA_LOCATION_ARGS) ;
 
-  public: Lexique_galgasTemplateScanner (Compiler * inCallerCompiler,
-                                         const String & inSourceString,
-                                         const String & inStringForError,
-                                         const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                         const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                         const TemplateDelimiter inTemplateReplacementArray [],
-                                         const int32_t inTemplateReplacementArrayCount
-                                         COMMA_LOCATION_ARGS) ;
+  public: Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
+                                     const String & inSourceString,
+                                     const String & inStringForError,
+                                     const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+                                     const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+                                     const TemplateDelimiter inTemplateReplacementArray [],
+                                     const int32_t inTemplateReplacementArrayCount
+                                     COMMA_LOCATION_ARGS) ;
 
 //--- Instrospection
   public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
@@ -5885,11 +5256,290 @@ class Lexique_galgasTemplateScanner : public Lexique_galgasScanner_34_ {
 //    an error if a direct delete is performed; only the static proc
 //    SharedObject::detachPointer may invoke delete.
   #ifndef DO_NOT_GENERATE_CHECKINGS
-    protected: virtual ~ Lexique_galgasTemplateScanner (void) { }
+    protected: virtual ~ Lexique_galgasScanner_34_ (void) { }
   #endif
 
+
+//--- Terminal symbols enumeration
+  public: const static int32_t kToken_ = 0 ;
+  public: static const int32_t kToken_identifier = 1 ;
+  public: static const int32_t kToken_literalDouble = 2 ;
+  public: static const int32_t kToken_literalInt = 3 ;
+  public: static const int32_t kToken__27_char_27_ = 4 ;
+  public: static const int32_t kToken__24_terminal_24_ = 5 ;
+  public: static const int32_t kToken_comment = 6 ;
+  public: static const int32_t kToken_commentMark = 7 ;
+  public: static const int32_t kToken__22__22__22_string_22__22__22_ = 8 ;
+  public: static const int32_t kToken__22__22__22_string_23__28_ = 9 ;
+  public: static const int32_t kToken__29__23_string_23__28_ = 10 ;
+  public: static const int32_t kToken__29__23_string_22__22__22_ = 11 ;
+  public: static const int32_t kToken__40_type = 12 ;
+  public: static const int32_t kToken__3F_selector_3A_ = 13 ;
+  public: static const int32_t kToken__3F_ = 14 ;
+  public: static const int32_t kToken__3F__21_selector_3A_ = 15 ;
+  public: static const int32_t kToken__3F__21_ = 16 ;
+  public: static const int32_t kToken__21_selector_3A_ = 17 ;
+  public: static const int32_t kToken__21_ = 18 ;
+  public: static const int32_t kToken__21__3F_selector_3A_ = 19 ;
+  public: static const int32_t kToken__21__3F_ = 20 ;
+  public: static const int32_t kToken__3C_ = 21 ;
+  public: static const int32_t kToken__3C__3D_ = 22 ;
+  public: static const int32_t kToken__3C__3C_ = 23 ;
+  public: static const int32_t kToken__3C_non_5F_terminal_3E_ = 24 ;
+  public: static const int32_t kToken__22_string_22_ = 25 ;
+  public: static const int32_t kToken_abstract = 26 ;
+  public: static const int32_t kToken_after = 27 ;
+  public: static const int32_t kToken_as = 28 ;
+  public: static const int32_t kToken_before = 29 ;
+  public: static const int32_t kToken_between = 30 ;
+  public: static const int32_t kToken_block = 31 ;
+  public: static const int32_t kToken_case = 32 ;
+  public: static const int32_t kToken_class = 33 ;
+  public: static const int32_t kToken_default = 34 ;
+  public: static const int32_t kToken_do = 35 ;
+  public: static const int32_t kToken_drop = 36 ;
+  public: static const int32_t kToken_else = 37 ;
+  public: static const int32_t kToken_elsif = 38 ;
+  public: static const int32_t kToken_end = 39 ;
+  public: static const int32_t kToken_enum = 40 ;
+  public: static const int32_t kToken_error = 41 ;
+  public: static const int32_t kToken_extension = 42 ;
+  public: static const int32_t kToken_extern = 43 ;
+  public: static const int32_t kToken_false = 44 ;
+  public: static const int32_t kToken_fileprivate = 45 ;
+  public: static const int32_t kToken_filewrapper = 46 ;
+  public: static const int32_t kToken_final = 47 ;
+  public: static const int32_t kToken_for = 48 ;
+  public: static const int32_t kToken_fixit = 49 ;
+  public: static const int32_t kToken_func = 50 ;
+  public: static const int32_t kToken_grammar = 51 ;
+  public: static const int32_t kToken_graph = 52 ;
+  public: static const int32_t kToken_guard = 53 ;
+  public: static const int32_t kToken_gui = 54 ;
+  public: static const int32_t kToken_if = 55 ;
+  public: static const int32_t kToken_in = 56 ;
+  public: static const int32_t kToken_indexing = 57 ;
+  public: static const int32_t kToken_init = 58 ;
+  public: static const int32_t kToken_is = 59 ;
+  public: static const int32_t kToken_label = 60 ;
+  public: static const int32_t kToken_let = 61 ;
+  public: static const int32_t kToken_lexique = 62 ;
+  public: static const int32_t kToken_list = 63 ;
+  public: static const int32_t kToken_loop = 64 ;
+  public: static const int32_t kToken_map = 65 ;
+  public: static const int32_t kToken_mutating = 66 ;
+  public: static const int32_t kToken_nil = 67 ;
+  public: static const int32_t kToken_not = 68 ;
+  public: static const int32_t kToken_on = 69 ;
+  public: static const int32_t kToken_optionset = 70 ;
+  public: static const int32_t kToken_or = 71 ;
+  public: static const int32_t kToken_override = 72 ;
+  public: static const int32_t kToken_package = 73 ;
+  public: static const int32_t kToken_public = 74 ;
+  public: static const int32_t kToken_protected = 75 ;
+  public: static const int32_t kToken_private = 76 ;
+  public: static const int32_t kToken_proc = 77 ;
+  public: static const int32_t kToken_project = 78 ;
+  public: static const int32_t kToken_repeat = 79 ;
+  public: static const int32_t kToken_rewind = 80 ;
+  public: static const int32_t kToken_rule = 81 ;
+  public: static const int32_t kToken_select = 82 ;
+  public: static const int32_t kToken_self = 83 ;
+  public: static const int32_t kToken_send = 84 ;
+  public: static const int32_t kToken_sortedarray = 85 ;
+  public: static const int32_t kToken_spoil = 86 ;
+  public: static const int32_t kToken_super = 87 ;
+  public: static const int32_t kToken_struct = 88 ;
+  public: static const int32_t kToken_style = 89 ;
+  public: static const int32_t kToken_switch = 90 ;
+  public: static const int32_t kToken_syntax = 91 ;
+  public: static const int32_t kToken_tag = 92 ;
+  public: static const int32_t kToken_template = 93 ;
+  public: static const int32_t kToken_then = 94 ;
+  public: static const int32_t kToken_true = 95 ;
+  public: static const int32_t kToken_var = 96 ;
+  public: static const int32_t kToken_warning = 97 ;
+  public: static const int32_t kToken_while = 98 ;
+  public: static const int32_t kToken_with = 99 ;
+  public: static const int32_t kToken__23_binaryFileExtension = 100 ;
+  public: static const int32_t kToken__23_clonable = 101 ;
+  public: static const int32_t kToken__23_comparable = 102 ;
+  public: static const int32_t kToken__23_equatable = 103 ;
+  public: static const int32_t kToken__23_errorMessage = 104 ;
+  public: static const int32_t kToken__23_from = 105 ;
+  public: static const int32_t kToken__23_generatedInSeparateFile = 106 ;
+  public: static const int32_t kToken__23_initArgLabel = 107 ;
+  public: static const int32_t kToken__23_insertAfter = 108 ;
+  public: static const int32_t kToken__23_insertBefore = 109 ;
+  public: static const int32_t kToken__23_insertOrReplaceSetter = 110 ;
+  public: static const int32_t kToken__23_insertSetter = 111 ;
+  public: static const int32_t kToken__23_noAdvanceOnMatch = 112 ;
+  public: static const int32_t kToken__23_nonAtomicSelection = 113 ;
+  public: static const int32_t kToken__23_preserved = 114 ;
+  public: static const int32_t kToken__23_replaceBy = 115 ;
+  public: static const int32_t kToken__23_remove = 116 ;
+  public: static const int32_t kToken__23_removeSetter = 117 ;
+  public: static const int32_t kToken__23_replaceSetter = 118 ;
+  public: static const int32_t kToken__23_searchMethod = 119 ;
+  public: static const int32_t kToken__23_searchSubscript = 120 ;
+  public: static const int32_t kToken__23_searchString = 121 ;
+  public: static const int32_t kToken__23_template = 122 ;
+  public: static const int32_t kToken__23_templateEndMark = 123 ;
+  public: static const int32_t kToken__23_templateReplacement = 124 ;
+  public: static const int32_t kToken__23_textFileExtension = 125 ;
+  public: static const int32_t kToken__23_translatable = 126 ;
+  public: static const int32_t kToken__23_unused = 127 ;
+  public: static const int32_t kToken__23_usefull = 128 ;
+  public: static const int32_t kToken__2A_ = 129 ;
+  public: static const int32_t kToken__2C_ = 130 ;
+  public: static const int32_t kToken__2B_ = 131 ;
+  public: static const int32_t kToken__26__2B_ = 132 ;
+  public: static const int32_t kToken__26__2D_ = 133 ;
+  public: static const int32_t kToken__26__2A_ = 134 ;
+  public: static const int32_t kToken__26__2F_ = 135 ;
+  public: static const int32_t kToken__3E_ = 136 ;
+  public: static const int32_t kToken__3B_ = 137 ;
+  public: static const int32_t kToken__3A_ = 138 ;
+  public: static const int32_t kToken__3A__3E_ = 139 ;
+  public: static const int32_t kToken__2D_ = 140 ;
+  public: static const int32_t kToken__28_ = 141 ;
+  public: static const int32_t kToken__29_ = 142 ;
+  public: static const int32_t kToken__2D__3E_ = 143 ;
+  public: static const int32_t kToken__3D__3D_ = 144 ;
+  public: static const int32_t kToken__3D_ = 145 ;
+  public: static const int32_t kToken__26__26_ = 146 ;
+  public: static const int32_t kToken__25_ = 147 ;
+  public: static const int32_t kToken__5B_ = 148 ;
+  public: static const int32_t kToken__5D_ = 149 ;
+  public: static const int32_t kToken__2B__2B__3D_ = 150 ;
+  public: static const int32_t kToken__2E_ = 151 ;
+  public: static const int32_t kToken__40__28_ = 152 ;
+  public: static const int32_t kToken__2E__2E__2E_ = 153 ;
+  public: static const int32_t kToken__2E__2E__3C_ = 154 ;
+  public: static const int32_t kToken__2B__3D_ = 155 ;
+  public: static const int32_t kToken__2D__3D_ = 156 ;
+  public: static const int32_t kToken__2A__3D_ = 157 ;
+  public: static const int32_t kToken__2F__3D_ = 158 ;
+  public: static const int32_t kToken__26__3D_ = 159 ;
+  public: static const int32_t kToken__7C__3D_ = 160 ;
+  public: static const int32_t kToken__5E__3D_ = 161 ;
+  public: static const int32_t kToken__2F_ = 162 ;
+  public: static const int32_t kToken__21__3D_ = 163 ;
+  public: static const int32_t kToken__3E__3D_ = 164 ;
+  public: static const int32_t kToken__26_ = 165 ;
+  public: static const int32_t kToken__7B_ = 166 ;
+  public: static const int32_t kToken__7D_ = 167 ;
+  public: static const int32_t kToken__7C__7C_ = 168 ;
+  public: static const int32_t kToken__7C_ = 169 ;
+  public: static const int32_t kToken__5E_ = 170 ;
+  public: static const int32_t kToken__3E__3E_ = 171 ;
+  public: static const int32_t kToken__7E_ = 172 ;
+  public: static const int32_t kToken__3D__3D__3D_ = 173 ;
+  public: static const int32_t kToken__21__3D__3D_ = 174 ;
+  public: static const int32_t kToken__3F__5E_ = 175 ;
+  public: static const int32_t kToken__21__5E_ = 176 ;
+  public: static const int32_t kToken__2D__5E_ = 177 ;
+
+//--- Key words table 'galgasKeyWordList'
+  public: static int32_t search_into_galgasKeyWordList (const String & inSearchedString) ;
+
+//--- Key words table 'attributeKeyWordList'
+  public: static int32_t search_into_attributeKeyWordList (const String & inSearchedString) ;
+
+//--- Key words table 'galgasDelimitorsList'
+  public: static int32_t search_into_galgasDelimitorsList (const String & inSearchedString) ;
+
+
+//--- Routines
+  protected: void proc_backSlashEscape (cTokenFor_galgasScanner_34_ & token) ;
+
+
+//--- Assign from attribute
+  public: GGS_lbigint synthetizedAttribute_bigintValue (void) const ;
+  public: GGS_lchar synthetizedAttribute_charValue (void) const ;
+  public: GGS_lf_36__34_ synthetizedAttribute_floatValue (void) const ;
+  public: GGS_lstring synthetizedAttribute_tokenString (void) const ;
+  public: GGS_lu_33__32_ synthetizedAttribute_uint_33__32_value (void) const ;
+
+
+//--- Attribute access
+  public: BigSigned attributeValue_bigintValue (void) const ;
+  public: utf32 attributeValue_charValue (void) const ;
+  public: double attributeValue_floatValue (void) const ;
+  public: String attributeValue_tokenString (void) const ;
+  public: uint32_t attributeValue_uint_33__32_value (void) const ;
+
+
+//--- indexing keys
+  public: static const uint32_t kIndexing_classDefinition = 0 ;
+  public: static const uint32_t kIndexing_enumDefinition = 1 ;
+  public: static const uint32_t kIndexing_structDefinition = 2 ;
+  public: static const uint32_t kIndexing_mapDefinition = 3 ;
+  public: static const uint32_t kIndexing_dictionaryDefinition = 4 ;
+  public: static const uint32_t kIndexing_externTypeDefinition = 5 ;
+  public: static const uint32_t kIndexing_filewrapperDefinition = 6 ;
+  public: static const uint32_t kIndexing_filewrapperReference = 7 ;
+  public: static const uint32_t kIndexing_graphDefinition = 8 ;
+  public: static const uint32_t kIndexing_classReferencedAsSuperClass = 9 ;
+  public: static const uint32_t kIndexing_typeReferenceInConstructor = 10 ;
+  public: static const uint32_t kIndexing_typeReferenceInTypeMethod = 11 ;
+  public: static const uint32_t kIndexing_routineDefinition = 12 ;
+  public: static const uint32_t kIndexing_routineCall = 13 ;
+  public: static const uint32_t kIndexing_functionDefinition = 14 ;
+  public: static const uint32_t kIndexing_functionCall = 15 ;
+  public: static const uint32_t kIndexing_terminalDeclaration = 16 ;
+  public: static const uint32_t kIndexing_terminalReference = 17 ;
+  public: static const uint32_t kIndexing_ruleDefinition = 18 ;
+  public: static const uint32_t kIndexing_ruleReference = 19 ;
+  public: static const uint32_t kIndexing_abstractExtensionSetterDefinition = 20 ;
+  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionSetter = 21 ;
+  public: static const uint32_t kIndexing_overrideabstractExtensionSetterDefinition = 22 ;
+  public: static const uint32_t kIndexing_extensionSetterDefinition = 23 ;
+  public: static const uint32_t kIndexing_typeReferenceExtensionSetter = 24 ;
+  public: static const uint32_t kIndexing_overrideExtensionSetterDefinition = 25 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionSetterDefinition = 26 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionSetter = 27 ;
+  public: static const uint32_t kIndexing_abstractExtensionMethodDefinition = 28 ;
+  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionMethod = 29 ;
+  public: static const uint32_t kIndexing_overrideAbstractExtensionMethodDefinition = 30 ;
+  public: static const uint32_t kIndexing_extensionMethodDefinition = 31 ;
+  public: static const uint32_t kIndexing_typeReferenceExtensionMethod = 32 ;
+  public: static const uint32_t kIndexing_overrideExtensionMethodDefinition = 33 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionMethodDefinition = 34 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionMethod = 35 ;
+  public: static const uint32_t kIndexing_abstractExtensionGetterDefinition = 36 ;
+  public: static const uint32_t kIndexing_typeReferenceAbstractExtensionGetter = 37 ;
+  public: static const uint32_t kIndexing_overrideAbstractExtensionGetterDefinition = 38 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideAbstractExtensionGetter = 39 ;
+  public: static const uint32_t kIndexing_extensionGetterDefinition = 40 ;
+  public: static const uint32_t kIndexing_typeReferenceExtensionGetter = 41 ;
+  public: static const uint32_t kIndexing_overrideExtensionGetterDefinition = 42 ;
+  public: static const uint32_t kIndexing_typeReferenceOverrideExtensionGetter = 43 ;
+  public: static const uint32_t kIndexing_optionComponentDefinition = 44 ;
+  public: static const uint32_t kIndexing_optionComponentReference = 45 ;
+  public: static const uint32_t kIndexing_grammarComponentDefinition = 46 ;
+  public: static const uint32_t kIndexing_grammarComponentReference = 47 ;
+  public: static const uint32_t kIndexing_indexingNameDefinition = 48 ;
+  public: static const uint32_t kIndexing_indexingNameReference = 49 ;
+
 //--- Parse lexical token
+  protected: void internalParseLexicalToken (cTokenFor_galgasScanner_34_ & token) ;
   protected: virtual bool parseLexicalToken (void) override ;
+
+//--- Get terminal message
+  protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
+
+//--- Get terminal count
+  public: virtual int32_t terminalVocabularyCount (void) const override { return 177 ; }
+
+//--- Get Token String
+  public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;
+
+//--- Enter Token
+  protected: void enterToken (cTokenFor_galgasScanner_34_ & ioToken) ;
+
+//--- Style index
+  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6019,6 +5669,908 @@ class cPtr_templateInstructionForeachAST : public cPtr_templateInstructionAST_5F
                                               const GGS__5B_templateInstructionAST_5F_EX_5D_ & in_mAfterInstructionList,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateInstructionForeachForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateInstructionForeachForGeneration : public GGS_templateInstructionForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_templateInstructionForeachForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateInstructionForeachForGeneration (const class cPtr_templateInstructionForeachForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_bool readProperty_mIsAscending (void) const ;
+
+  public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
+
+  public: class GGS_string readProperty_mEnumeratorCppName (void) const ;
+
+  public: class GGS__5B_templateInstructionForGeneration_5D_ readProperty_mBeforeInstructionList (void) const ;
+
+  public: class GGS__5B_templateInstructionForGeneration_5D_ readProperty_mDoInstructionList (void) const ;
+
+  public: class GGS_string readProperty_mIndexCppName (void) const ;
+
+  public: class GGS__5B_templateInstructionForGeneration_5D_ readProperty_mBetweenInstructionList (void) const ;
+
+  public: class GGS__5B_templateInstructionForGeneration_5D_ readProperty_mAfterInstructionList (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateInstructionForeachForGeneration init_21__21__21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
+                                                                                                   const class GGS_semanticExpressionForGeneration & inOperand1,
+                                                                                                   const class GGS_string & inOperand2,
+                                                                                                   const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand3,
+                                                                                                   const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand4,
+                                                                                                   const class GGS_string & inOperand5,
+                                                                                                   const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand6,
+                                                                                                   const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand7,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateInstructionForeachForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionForeachForGeneration ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateInstructionForeachForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateInstructionForeachForGeneration : public cPtr_templateInstructionForGeneration {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateInstructionForeachForGeneration_init_21__21__21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
+                                                                                             const class GGS_semanticExpressionForGeneration & inOperand1,
+                                                                                             const class GGS_string & inOperand2,
+                                                                                             const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand3,
+                                                                                             const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand4,
+                                                                                             const class GGS_string & inOperand5,
+                                                                                             const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand6,
+                                                                                             const class GGS__5B_templateInstructionForGeneration_5D_ & inOperand7,
+                                                                                             Compiler * inCompiler) ;
+
+
+//--- Extension proc templateCodeGeneration
+  public: virtual void method_templateCodeGeneration (class GGS_string & arg_ioGeneratedCode,
+           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_bool & arg__ioUseColumnMarker,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_bool mProperty_mIsAscending ;
+  public: GGS_semanticExpressionForGeneration mProperty_mExpression ;
+  public: GGS_string mProperty_mEnumeratorCppName ;
+  public: GGS__5B_templateInstructionForGeneration_5D_ mProperty_mBeforeInstructionList ;
+  public: GGS__5B_templateInstructionForGeneration_5D_ mProperty_mDoInstructionList ;
+  public: GGS_string mProperty_mIndexCppName ;
+  public: GGS__5B_templateInstructionForGeneration_5D_ mProperty_mBetweenInstructionList ;
+  public: GGS__5B_templateInstructionForGeneration_5D_ mProperty_mAfterInstructionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateInstructionForeachForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateInstructionForeachForGeneration (const GGS_bool & in_mIsAscending,
+                                                        const GGS_semanticExpressionForGeneration & in_mExpression,
+                                                        const GGS_string & in_mEnumeratorCppName,
+                                                        const GGS__5B_templateInstructionForGeneration_5D_ & in_mBeforeInstructionList,
+                                                        const GGS__5B_templateInstructionForGeneration_5D_ & in_mDoInstructionList,
+                                                        const GGS_string & in_mIndexCppName,
+                                                        const GGS__5B_templateInstructionForGeneration_5D_ & in_mBetweenInstructionList,
+                                                        const GGS__5B_templateInstructionForGeneration_5D_ & in_mAfterInstructionList,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateInstructionExpressionForGeneration_5F_EX reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateInstructionExpressionForGeneration_5F_EX : public GGS_templateInstructionForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_templateInstructionExpressionForGeneration_5F_EX (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateInstructionExpressionForGeneration_5F_EX (const class cPtr_templateInstructionExpressionForGeneration_5F_EX * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateInstructionExpressionForGeneration_5F_EX init_21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateInstructionExpressionForGeneration_5F_EX & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionExpressionForGeneration_5F_EX ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateInstructionExpressionForGeneration_EX class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateInstructionExpressionForGeneration_5F_EX : public cPtr_templateInstructionForGeneration {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateInstructionExpressionForGeneration_5F_EX_init_21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
+                                                                          Compiler * inCompiler) ;
+
+
+//--- Extension proc templateCodeGeneration
+  public: virtual void method_templateCodeGeneration (class GGS_string & arg_ioGeneratedCode,
+           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_bool & arg__ioUseColumnMarker,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_semanticExpressionForGeneration mProperty_mExpression ;
+
+
+//--- Default constructor
+  public: cPtr_templateInstructionExpressionForGeneration_5F_EX (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateInstructionExpressionForGeneration_5F_EX (const GGS_semanticExpressionForGeneration & in_mExpression,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@[templateInstructionForGeneration] generateTemplateCode'
+//
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_generateTemplateCode (const class GGS__5B_templateInstructionForGeneration_5D_ inObject,
+                                           class GGS_stringset & io_ioInclusionSet,
+                                           class GGS_u_33__32_ & io_ioTemporaryVariableIndex,
+                                           class GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                           class GGS_bool & io_ioUseColumnMarker,
+                                           class GGS_string & io_ioGeneratedCode,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@templateInstructionForGeneration templateCodeGeneration'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_templateCodeGeneration (class cPtr_templateInstructionForGeneration * inObject,
+                                                 class GGS_string & io_ioGeneratedCode,
+                                                 class GGS_stringset & io_ioInclusionSet,
+                                                 class GGS_u_33__32_ & io__5F_ioTemporaryVariableIndex,
+                                                 class GGS_stringset & io__5F_ioUnusedVariableCppNameSet,
+                                                 class GGS_bool & io__5F_ioUseColumnMarker,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@templateInstructionAST_EX templateInstructionAnalysis'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_templateInstructionAnalysis (class cPtr_templateInstructionAST_5F_EX * inObject,
+                                                      const class GGS_lstring constin_inUsefulnessCallerEntityName,
+                                                      class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
+                                                      const class GGS_templateAnalysisContext constin_inAnalysisContext,
+                                                      class GGS_unifiedTypeMap & io_ioTypeMap,
+                                                      class GGS__5B_templateInstructionForGeneration_5D_ & io_ioInstructionList,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateAnalysisContext struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateAnalysisContext final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_semanticContext mProperty_mSemanticContext ;
+  public: inline GGS_semanticContext readProperty_mSemanticContext (void) const {
+    return mProperty_mSemanticContext ;
+  }
+
+  public: GGS_predefinedTypes mProperty_mPredefinedTypes ;
+  public: inline GGS_predefinedTypes readProperty_mPredefinedTypes (void) const {
+    return mProperty_mPredefinedTypes ;
+  }
+
+  public: GGS_templateVariableMap mProperty_mTemplateVariableMap ;
+  public: inline GGS_templateVariableMap readProperty_mTemplateVariableMap (void) const {
+    return mProperty_mTemplateVariableMap ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_templateAnalysisContext (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setMSemanticContext (const GGS_semanticContext & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mSemanticContext = inValue ;
+  }
+
+  public: inline void setter_setMPredefinedTypes (const GGS_predefinedTypes & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mPredefinedTypes = inValue ;
+  }
+
+  public: inline void setter_setMTemplateVariableMap (const GGS_templateVariableMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mTemplateVariableMap = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_templateAnalysisContext (const GGS_semanticContext & in_mSemanticContext,
+                                       const GGS_predefinedTypes & in_mPredefinedTypes,
+                                       const GGS_templateVariableMap & in_mTemplateVariableMap) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_templateAnalysisContext (const GGS_templateAnalysisContext & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_templateAnalysisContext & operator = (const GGS_templateAnalysisContext & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateAnalysisContext init_21__21__21_ (const class GGS_semanticContext & inOperand0,
+                                                               const class GGS_predefinedTypes & inOperand1,
+                                                               const class GGS_templateVariableMap & inOperand2,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateAnalysisContext ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@templateExpressionAST templateExpressionAnalysis'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_templateExpressionAnalysis (class cPtr_templateExpressionAST * inObject,
+                                                     const class GGS_lstring constin_inUsefulnessCallerEntityName,
+                                                     class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
+                                                     const class GGS_templateAnalysisContext constin_inAnalysisContext,
+                                                     class GGS_unifiedTypeMap & io_ioTypeMap,
+                                                     class GGS_semanticExpressionForGeneration & out_outExpression,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateClassFunctionAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateClassFunctionAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateClassFunctionAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateClassFunctionAST (const class cPtr_templateClassFunctionAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_lstring readProperty_mTypeName (void) const ;
+
+  public: class GGS_lstring readProperty_mClassFunctionName (void) const ;
+
+  public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mExpressionList (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateClassFunctionAST init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                const class GGS_lstring & inOperand1,
+                                                                const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateClassFunctionAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateClassFunctionAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateClassFunctionAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateClassFunctionAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateClassFunctionAST_init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                          const class GGS_lstring & inOperand1,
+                                                          const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                          Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_lstring mProperty_mTypeName ;
+  public: GGS_lstring mProperty_mClassFunctionName ;
+  public: GGS__5B_templateExpressionElementAST_5D_ mProperty_mExpressionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateClassFunctionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateClassFunctionAST (const GGS_lstring & in_mTypeName,
+                                         const GGS_lstring & in_mClassFunctionName,
+                                         const GGS__5B_templateExpressionElementAST_5D_ & in_mExpressionList,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateFileWrapperTemplateCallAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateFileWrapperTemplateCallAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateFileWrapperTemplateCallAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateFileWrapperTemplateCallAST (const class cPtr_templateFileWrapperTemplateCallAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_lstring readProperty_mFileWrapperName (void) const ;
+
+  public: class GGS_lstring readProperty_mTemplateName (void) const ;
+
+  public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mOutExpressionList (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateFileWrapperTemplateCallAST init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                          const class GGS_lstring & inOperand1,
+                                                                          const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateFileWrapperTemplateCallAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateFileWrapperTemplateCallAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateFileWrapperTemplateCallAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateFileWrapperTemplateCallAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateFileWrapperTemplateCallAST_init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                    const class GGS_lstring & inOperand1,
+                                                                    const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                    Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_lstring mProperty_mFileWrapperName ;
+  public: GGS_lstring mProperty_mTemplateName ;
+  public: GGS__5B_templateExpressionElementAST_5D_ mProperty_mOutExpressionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateFileWrapperTemplateCallAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateFileWrapperTemplateCallAST (const GGS_lstring & in_mFileWrapperName,
+                                                   const GGS_lstring & in_mTemplateName,
+                                                   const GGS__5B_templateExpressionElementAST_5D_ & in_mOutExpressionList,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateExtensionTemplateCallAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateExtensionTemplateCallAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateExtensionTemplateCallAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateExtensionTemplateCallAST (const class cPtr_templateExtensionTemplateCallAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_templateExpressionAST readProperty_mExpressionValue (void) const ;
+
+  public: class GGS_lstring readProperty_mTemplateName (void) const ;
+
+  public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mOutExpressionList (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateExtensionTemplateCallAST init_21__21__21_ (const class GGS_templateExpressionAST & inOperand0,
+                                                                        const class GGS_lstring & inOperand1,
+                                                                        const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateExtensionTemplateCallAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateExtensionTemplateCallAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateExtensionTemplateCallAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateExtensionTemplateCallAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateExtensionTemplateCallAST_init_21__21__21_ (const class GGS_templateExpressionAST & inOperand0,
+                                                                  const class GGS_lstring & inOperand1,
+                                                                  const class GGS__5B_templateExpressionElementAST_5D_ & inOperand2,
+                                                                  Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_templateExpressionAST mProperty_mExpressionValue ;
+  public: GGS_lstring mProperty_mTemplateName ;
+  public: GGS__5B_templateExpressionElementAST_5D_ mProperty_mOutExpressionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateExtensionTemplateCallAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateExtensionTemplateCallAST (const GGS_templateExpressionAST & in_mExpressionValue,
+                                                 const GGS_lstring & in_mTemplateName,
+                                                 const GGS__5B_templateExpressionElementAST_5D_ & in_mOutExpressionList,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateAndOperationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateAndOperationAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateAndOperationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateAndOperationAST (const class cPtr_templateAndOperationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_location readProperty_mOperatorLocation (void) const ;
+
+  public: class GGS_templateExpressionAST readProperty_mLeftExpression (void) const ;
+
+  public: class GGS_templateExpressionAST readProperty_mRightExpression (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateAndOperationAST init_21__21__21_ (const class GGS_location & inOperand0,
+                                                               const class GGS_templateExpressionAST & inOperand1,
+                                                               const class GGS_templateExpressionAST & inOperand2,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateAndOperationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateAndOperationAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateAndOperationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateAndOperationAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateAndOperationAST_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                         const class GGS_templateExpressionAST & inOperand1,
+                                                         const class GGS_templateExpressionAST & inOperand2,
+                                                         Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_location mProperty_mOperatorLocation ;
+  public: GGS_templateExpressionAST mProperty_mLeftExpression ;
+  public: GGS_templateExpressionAST mProperty_mRightExpression ;
+
+
+//--- Default constructor
+  public: cPtr_templateAndOperationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateAndOperationAST (const GGS_location & in_mOperatorLocation,
+                                        const GGS_templateExpressionAST & in_mLeftExpression,
+                                        const GGS_templateExpressionAST & in_mRightExpression,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateOrOperationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateOrOperationAST : public GGS_templateExpressionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateOrOperationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateOrOperationAST (const class cPtr_templateOrOperationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_location readProperty_mOperatorLocation (void) const ;
+
+  public: class GGS_templateExpressionAST readProperty_mLeftExpression (void) const ;
+
+  public: class GGS_templateExpressionAST readProperty_mRightExpression (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateOrOperationAST init_21__21__21_ (const class GGS_location & inOperand0,
+                                                              const class GGS_templateExpressionAST & inOperand1,
+                                                              const class GGS_templateExpressionAST & inOperand2,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateOrOperationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateOrOperationAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateOrOperationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateOrOperationAST : public cPtr_templateExpressionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateOrOperationAST_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                        const class GGS_templateExpressionAST & inOperand1,
+                                                        const class GGS_templateExpressionAST & inOperand2,
+                                                        Compiler * inCompiler) ;
+
+
+//--- Extension proc templateExpressionAnalysis
+  public: virtual void method_templateExpressionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_templateAnalysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticExpressionForGeneration & arg_outExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_location mProperty_mOperatorLocation ;
+  public: GGS_templateExpressionAST mProperty_mLeftExpression ;
+  public: GGS_templateExpressionAST mProperty_mRightExpression ;
+
+
+//--- Default constructor
+  public: cPtr_templateOrOperationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateOrOperationAST (const GGS_location & in_mOperatorLocation,
+                                       const GGS_templateExpressionAST & in_mLeftExpression,
+                                       const GGS_templateExpressionAST & in_mRightExpression,
+                                       Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;

@@ -47,7 +47,6 @@ syntax extension galgas4DeclarationsSyntax {
     var [@lstring] filewrapperTextFileExtensionList = []
     var [@lstring] filewrapperBinaryFileExtensionList = []
     var [@filewrapperTemplateAST] filewrapperTemplateListEX = []
-    var [@filewrapperTemplateAST] filewrapperTemplateList = []
     ${$
     repeat
     while
@@ -58,40 +57,6 @@ syntax extension galgas4DeclarationsSyntax {
       $#binaryFileExtension$
       $"string"$ (?let @lstring pathExtension)
       filewrapperBinaryFileExtensionList ++= pathExtension
-    while
-      $#template$
-      $identifier$ (?let filewrapperTemplateName)
-      warning filewrapperTemplateName : "OBSOLETE"
-      $:$
-      $"string"$ (?let filewrapperTemplatePath)
-      var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()
-      $($
-      select
-      or
-        repeat
-          let @lstring selector
-          select
-            selector = "".nowhere
-          or
-            $?$
-            selector = "".nowhere
-          or
-            $?selector:$ (?selector)
-          end
-          <type_definition> (!?ioDeclarations, ?let typeName)
-          $identifier$ (?let argumentName)
-          let isUnused = argumentName.hasPrefix ("_")
-          filewrapperTemplateFormalInputParameters ++= @(selector, typeName, argumentName, isUnused)
-        while
-          $,$
-        end
-      end
-      $)$
-      filewrapperTemplateList ++= @(
-        filewrapperTemplateName,
-        filewrapperTemplatePath,
-        filewrapperTemplateFormalInputParameters
-      )
     while
       $template$
       $identifier$ (?let filewrapperTemplateName)
@@ -136,7 +101,6 @@ syntax extension galgas4DeclarationsSyntax {
       filewrapperPath,
       filewrapperTextFileExtensionList,
       filewrapperBinaryFileExtensionList,
-      filewrapperTemplateList,
       filewrapperTemplateListEX
     )
   }
@@ -199,7 +163,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   private let @lstring mFilewrapperPath
   private let [@lstring] mFilewrapperTextFileExtensionList
   private let [@lstring] mFilewrapperBinaryFileExtensionList
-  private let [@filewrapperTemplateAST] mFilewrapperTemplateList
   private let [@filewrapperTemplateAST] mFilewrapperTemplateListEX
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -221,12 +184,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
     let key = @lstring ("@" + self.mFilewrapperName, self.mFilewrapperName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for templ in self.mFilewrapperTemplateListEX do
-      for formal in templ.mFilewrapperTemplateFormalInputParameters do
-        let argKey = @lstring ("@" + formal.mFormalArgumentTypeName, formal.mFormalArgumentTypeName.location)
-        !?ioSemanticTypePrecedenceGraph.noteNode (argKey)
-      end
-    end
-    for templ in self.mFilewrapperTemplateList do
       for formal in templ.mFilewrapperTemplateFormalInputParameters do
         let argKey = @lstring ("@" + formal.mFormalArgumentTypeName, formal.mFormalArgumentTypeName.location)
         !?ioSemanticTypePrecedenceGraph.noteNode (argKey)
@@ -302,24 +259,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   //--- Templates are class functions
     !?ioTypeMap.makeEntryFromString ("string", ?let stringType)
     for aTemplate in self.mFilewrapperTemplateListEX do
-      var formalArgumentList = [@functionSignatureElement] ()
-      for formalInputArgument in aTemplate.mFilewrapperTemplateFormalInputParameters do
-        !?ioTypeMap.makeEntry (formalInputArgument.mFormalArgumentTypeName, ?let typeIndex)
-        formalArgumentList ++= @(
-          formalInputArgument.mFormalTemplateSelector,
-          typeIndex,
-          formalInputArgument.mFormalArgumentName.string,
-          true
-        )
-      end
-      !?classFunctionMap.insertKey (
-         aTemplate.mFilewrapperTemplateName,
-         !argumentTypeList: formalArgumentList,
-         !hasCompilerArgument: true,
-         !returnedType: stringType
-      )
-    end
-    for aTemplate in self.mFilewrapperTemplateList do
       var formalArgumentList = [@functionSignatureElement] ()
       for formalInputArgument in aTemplate.mFilewrapperTemplateFormalInputParameters do
         !?ioTypeMap.makeEntry (formalInputArgument.mFormalArgumentTypeName, ?let typeIndex)
@@ -473,57 +412,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
           !?ioUsefulEntitiesGraph,
           templateAnalysisContext,
           !?ioTypeMap,
-          resultingInstructionList,
-          !?templateInstructionListForGeneration
-        )
-      //--- Enter in generation list
-        filewrapperTemplateListForGeneration ++= @(
-          filewrapperTemplate.mFilewrapperTemplateName.string,
-          filewrapperTemplateFormalInputParameters,
-          templateInstructionListForGeneration
-        )
-      end
-    //-------------------------------- Analyze filewrapper templates
-      for filewrapperTemplate in self.mFilewrapperTemplateList do // §§§
-        if filewrapperTemplate.mFilewrapperTemplatePath.string.firstCharacterOrNul == '/' then
-          error filewrapperTemplate.mFilewrapperTemplatePath
-           : "the path should not begin with a '/'; it is relative to filewrapper path '" + absoluteSourcePath + "'"
-        end
-        let absoluteTemplatePath = absoluteSourcePath + "/" + filewrapperTemplate.mFilewrapperTemplatePath
-      //--- Parse template
-        grammar newTemplateGrammar (!? #from @(), ?let resultingInstructionList)
-           in @lstring (absoluteTemplatePath, filewrapperTemplate.mFilewrapperTemplatePath.location)
-      //--- Build template variable map
-        var @localVarManager variableMap = @(inSemanticContext.mGlobalConstantMap)
-        var @templateVariableMap templateVariableMap = @()
-        var [@formalInputParameterForGeneration] filewrapperTemplateFormalInputParameters = @()
-        for formal in filewrapperTemplate.mFilewrapperTemplateFormalInputParameters do
-          let type = ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName)
-          let @string cppVarName = "in_" + formal.mFormalArgumentName.string.identifierRepresentation
-          !?templateVariableMap.insertKey (formal.mFormalArgumentName, type, cppVarName)
-          !?variableMap.insertUsedLocalConstant (
-            formal.mFormalArgumentName,
-            type,
-            !cppName: cppVarName,
-            !nameForCheckingVarUsing: cppVarName
-          )
-          filewrapperTemplateFormalInputParameters ++= @(formal.mFormalTemplateSelector, type, cppVarName, formal.mFormalArgumentName, true)
-        end
-      //--- Analyze template
-        var templateInstructionListForGeneration = [@templateInstructionForGeneration] ()
-        let @analysisContext analysisContext = @(
-          inSemanticContext,
-          inPredefinedTypes,
-          !selfObjectCppName: "",
-          !selfAvailability: .none,
-          !selfObjectCppPrefixForAccessingProperty: ""
-        )
-        templateInstructionListAnalysis (
-          filewrapperNameForUsefulness,
-          !?ioUsefulEntitiesGraph,
-          analysisContext,
-          !?ioTypeMap,
-          !?variableMap,
           resultingInstructionList,
           !?templateInstructionListForGeneration
         )
@@ -933,27 +821,6 @@ private proc recursivlyEnumerateRegularFile (let @wrapperFileMap inFilewrapperFi
 
 //--------------------------------------------------------------------------------------------------
 
-proc templateInstructionListAnalysis (let @lstring inUsefulnessCallerEntityName,
-                                      ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                      let @analysisContext inAnalysisContext,
-                                      ?!@unifiedTypeMap ioTypeMap,
-                                      ?!@localVarManager ioVariableMap,
-                                      let [@templateAbstractInstructionAST] inInstructionList,
-                                      ?![@templateInstructionForGeneration] ioInstructionList) {
-  for instruction in inInstructionList do
-    instruction.templateInstructionAnalysis (
-      inUsefulnessCallerEntityName,
-      !?ioUsefulEntitiesGraph,
-      inAnalysisContext,
-      !?ioTypeMap,
-      !?ioVariableMap,
-      !?ioInstructionList
-    )
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-
 proc templateInstructionListAnalysis_EX (let @lstring inUsefulnessCallerEntityName,
                                          ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                          let @templateAnalysisContext inAnalysisContext,
@@ -972,4 +839,3 @@ proc templateInstructionListAnalysis_EX (let @lstring inUsefulnessCallerEntityNa
 }
 
 //--------------------------------------------------------------------------------------------------
-

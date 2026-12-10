@@ -22,59 +22,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//   SYNTAX
-//--------------------------------------------------------------------------------------------------
-
-syntax extension galgasTemplateInstructionSyntax {
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <template_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                               !@templateAbstractInstructionAST outInstruction) {
-    $!$
-    let loc = @location.here
-    <expression> (!?ioDeclarations, ?let expression)
-    outInstruction = @templateSendInstructionAST_EX (expression, loc)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
-final class @templateSendInstructionAST_EX : @templateAbstractInstructionAST {
-  private let @semanticExpressionAST mExpression
-  private let @location mLocation
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc templateInstructionAnalysis (let @lstring inUsefulnessCallerEntityName,
-                                             ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @analysisContext inAnalysisContext,
-                                             ?!@unifiedTypeMap ioTypeMap,
-                                             ?!@localVarManager ioVariableMap,
-                                             ?![@templateInstructionForGeneration] ioInstructionList) {
-    self.mExpression.analyzeSemanticExpression (
-      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
-      !?ioUsefulEntitiesGraph,
-      !inferenceType: inAnalysisContext.predefinedTypes.mStringType,
-      inAnalysisContext,
-      !?ioTypeMap,
-      !?ioVariableMap,
-      ?let @semanticExpressionForGeneration expression
-    )
-    if expression.mResultType.definition.typeName.string != "string" then
-      error self.mLocation : "expression type should be '@string' (it is '@" + expression.mResultType.definition.typeName.string + "')"
-    end
-    ioInstructionList ++= @templateInstructionExpressionForGeneration_EX (expression)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
-//--------------------------------------------------------------------------------------------------
 
 final class @templateInstructionExpressionForGeneration_EX : @templateInstructionForGeneration {
   private let @semanticExpressionForGeneration mExpression
