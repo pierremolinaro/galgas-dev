@@ -10,6 +10,31 @@
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'optionSetTypeHeader1'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionSetTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                   const class GGS_string & constinArgument1,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'optionSetTypeSpecificImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionSetTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                               const class GGS_string & constinArgument1,
+                                                               const class GGS__5B_lstring_5D_ & constinArgument2,
+                                                               const class GGS_bigint & constinArgument3,
+                                                               const class GGS_bool & constinArgument4,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'check_K_L_escapeCharacters?'
 //
 //--------------------------------------------------------------------------------------------------

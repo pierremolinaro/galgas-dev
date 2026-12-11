@@ -4918,6 +4918,7 @@ class GGS_range final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_range ;
 
+
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
 //--------------------------------------------------------------------------------------------------

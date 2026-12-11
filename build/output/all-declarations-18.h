@@ -79,6 +79,45 @@ void routine_enterModifierWith_32_InputArguments_26__26__3F_arg_31_TypeName_3F_a
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'optionTypeHeader1'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                const class GGS_string & constinArgument1,
+                                                const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
+                                                const class GGS__5B_projectBuildOption_5D_ & constinArgument4,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'optionTypeSpecificImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                            const class GGS__5B_projectBuildOption_5D_ & constinArgument1,
+                                                            const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                            const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'optionImplementationSwiftUI'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionImplementationSwiftUI (const class GGS__5B_projectBuildOption_5D_ & constinArgument0,
+                                                       const class GGS__5B_projectBuildOption_5D_ & constinArgument1,
+                                                       const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Function 'buildOptionTypeHeader1'
 //
 //--------------------------------------------------------------------------------------------------
@@ -454,29 +493,4 @@ class GGS_string function_enumTypeSpecificImplementation (const class GGS_string
                                                           const class GGS_bool & constinArgument4,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'optionSetTypeHeader1'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_optionSetTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                   const class GGS_string & constinArgument1,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'optionSetTypeSpecificImplementation'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_optionSetTypeSpecificImplementation (const class GGS_string & constinArgument0,
-                                                               const class GGS_string & constinArgument1,
-                                                               const class GGS__5B_lstring_5D_ & constinArgument2,
-                                                               const class GGS_bigint & constinArgument3,
-                                                               const class GGS_bool & constinArgument4,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
 

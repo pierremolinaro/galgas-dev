@@ -3428,6 +3428,7 @@ void GGS_range::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
 //--------------------------------------------------------------------------------------------------
@@ -3868,6 +3869,7 @@ StringCommandLineOption gBuildOption_extractLIBPMOption (
 GGS_string GGS_buildOptionValue::class_func_extractLIBPMOption (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_extractLIBPMOption.readProperty_value ()) ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

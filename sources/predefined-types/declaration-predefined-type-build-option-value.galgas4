@@ -163,7 +163,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outHeader = @buildOptionGenerationTemplate.buildOptionTypeHeader1 (
+    outHeader = optionTypeHeader1 (
       selfTypeDefinition.typeName.string,
       selfTypeDefinition.typeName.string.identifierRepresentation,
       self.boolBuildOptionArray,
@@ -185,8 +185,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outImplementation = @buildOptionGenerationTemplate.buildOptionTypeSpecificImplementation (
-      selfTypeDefinition.typeName.string,
+    outImplementation = optionTypeSpecificImplementation (
       selfTypeDefinition.typeName.string.identifierRepresentation,
       self.boolBuildOptionArray,
       self.u32BuildOptionArray,
@@ -210,7 +209,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
         !lineComment: "//",
         !header: "",
         !defaultUserZone1: "\n\n",
-        !generatedZone2: @buildOptionGenerationTemplate.optionImplementationSwiftUI (
+        !generatedZone2: optionImplementationSwiftUI (
           self.boolBuildOptionArray,
           self.u32BuildOptionArray,
           self.stringBuildOptionArray
@@ -228,29 +227,263 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @buildOptionGenerationTemplate : "../+generation-templates/type_generation" {
+private func optionTypeHeader1 (@string TYPE_NAME,
+                                ?@string TYPE_IDENTIFIER,
+                                ?[@projectBuildOption] BOOL_OPTION_ARRAY,
+                                ?[@projectBuildOption] UINT_OPTION_ARRAY,
+                                ?[@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//                               Bool options
+//--------------------------------------------------------------------------------------------------
 
-  template buildOptionTypeHeader1 : "buildOptionValue.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-    ?[@projectBuildOption] UINT_OPTION_ARRAY,
-    ?[@projectBuildOption] STRING_OPTION_ARRAY
-  )
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+  )#extern BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
+end
+)#//--------------------------------------------------------------------------------------------------
+//                               UInt options
+//--------------------------------------------------------------------------------------------------
 
-  template buildOptionTypeSpecificImplementation : "buildOptionValue.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-    ?[@projectBuildOption] UINT_OPTION_ARRAY,
-    ?[@projectBuildOption] STRING_OPTION_ARRAY
-  )
+#(for (sortedOption) in UINT_OPTION_ARRAY do
+  )#extern UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
+end
+)#//--------------------------------------------------------------------------------------------------
+//                              String options
+//--------------------------------------------------------------------------------------------------
 
-  template optionImplementationSwiftUI : "build-options-implementation-swiftui.galgasTemplate" (
-    ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-    ?[@projectBuildOption] UINT_OPTION_ARRAY,
-    ?[@projectBuildOption] STRING_OPTION_ARRAY
-  )
+#(for (sortedOption) in STRING_OPTION_ARRAY do
+  )#extern StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
+end
+)#//--------------------------------------------------------------------------------------------------
+//   Package #(!TYPE_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!TYPE_IDENTIFIER)#  {
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func optionTypeSpecificImplementation (?@string TYPE_IDENTIFIER,
+                                               ?[@projectBuildOption] BOOL_OPTION_ARRAY,
+                                               ?[@projectBuildOption] UINT_OPTION_ARRAY,
+                                               ?[@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//                               Bool options
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+)#//--------------------------------------------------------------------------------------------------
+
+BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
+  "build",
+  #(!sortedOption.mIdentifier.string.utf8RepresentationEscapingQuestionMark)#,
+  #(!sortedOption.mInvocationChar.char.u32.string)#,
+  #(!sortedOption.mInvocationString.string.utf8RepresentationEscapingQuestionMark)#,
+  #(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_bool (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+//                               U32 options
+#(for (sortedOption) in UINT_OPTION_ARRAY do
+)#//--------------------------------------------------------------------------------------------------
+
+UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
+  "build",
+  #(!sortedOption.mIdentifier.string.utf8RepresentationEscapingQuestionMark)#,
+  #(!sortedOption.mInvocationChar.char.u32.string)#,
+  #(!sortedOption.mInvocationString.string.utf8RepresentationEscapingQuestionMark)#,
+  #(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#,
+  0
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_u_33__32_ (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+//                              String options
+#(for (sortedOption) in STRING_OPTION_ARRAY do
+)#//--------------------------------------------------------------------------------------------------
+
+StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
+  "build",
+  #(!sortedOption.mIdentifier.string.utf8RepresentationEscapingQuestionMark)#,
+  #(!sortedOption.mInvocationChar.char.u32.string)#,
+  #(!sortedOption.mInvocationString.string.utf8RepresentationEscapingQuestionMark)#,
+  #(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#,
+  ""
+) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_value ()) ;
+}
+#(end)#
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func optionImplementationSwiftUI ([@projectBuildOption] BOOL_OPTION_ARRAY,
+                                          [@projectBuildOption] UINT_OPTION_ARRAY,
+                                          [@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+
+import SwiftUI
+
+//--------------------------------------------------------------------------------------------------
+
+fileprivate let SELECTED_COMPILER_TOOL_INDEX_PREFKEY = "selected.compiler.tool.index"
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
+end
+for (sortedOption) in UINT_OPTION_ARRAY do
+  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
+end
+for (sortedOption) in STRING_OPTION_ARRAY do
+  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
+end)#
+//--------------------------------------------------------------------------------------------------
+//   Options View
+//--------------------------------------------------------------------------------------------------
+
+struct OptionView : View {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  private let mCompilerTools : [CompilerTool] = compilerTools ()
+  @AppStorage(SELECTED_COMPILER_TOOL_INDEX_PREFKEY) private var mSelectedCompilerIndex = 0
+  @State private var mCommandLine = compilerCommandExplained ()
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Bool options
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+  )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : Bool = false\n#(
+end)#
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // UInt options (ATTENTION UINT ---> Int)
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+#(for (sortedOption) in UINT_OPTION_ARRAY do
+  )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : Int = 0\n#(
+end)#
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // String options
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+#(for (sortedOption) in STRING_OPTION_ARRAY do
+  )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : String = ""\n#(
+end)#
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Body
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  @ViewBuilder var body : some View {
+    VStack {
+      HStack {
+        Picker("Compiler", selection: self.$mSelectedCompilerIndex) {
+          ForEach (self.mCompilerTools, id: \\.id) { tool in
+            Text (tool.url.lastPathComponent).tag (tool.id)
+          }
+        }.pickerStyle (.automatic)
+        Spacer ()
+      }
+      ScrollView {
+        VStack (alignment: .leading) {
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+  )#          Toggle (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#, isOn: self.$#(!sortedOption.mIdentifier.string)#)\n#(
+end
+for (sortedOption) in UINT_OPTION_ARRAY do
+  )#          HStack { Text (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", value: self.$#(!sortedOption.mIdentifier.string)#, format: .number.precision (.fractionLength (0))) }\n#(
+end
+for (sortedOption) in STRING_OPTION_ARRAY do
+  )#          HStack { Text (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", text: self.$#(!sortedOption.mIdentifier.string)#) }\n#(
+end
+)#        }.padding ()
+      }.background (.white)
+      HStack { Text ("Build Command") ; Spacer () }
+      TextEditor (text: .constant (self.mCommandLine))
+      .font (.system (size: 12).monospaced())
+      .frame (height: 64)
+    }.padding ()
+    .onReceive (NotificationCenter.default.publisher (for: UserDefaults.didChangeNotification)) { _ in
+      self.mCommandLine = compilerCommandExplained ()
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func compilerCommandExplained () -> String {
+  let command : CommandLineToolInvocation = commandLineToolInvocation ()
+  var result = command.tool.lastPathComponent
+  for arg in command.arguments {
+    result += " " + arg
+  }
+  return result
+}
+
+//--------------------------------------------------------------------------------------------------
+
+struct CommandLineToolInvocation {
+  let tool : URL
+  let arguments : [String]
+}
+
+//--------------------------------------------------------------------------------------------------
+
+func commandLineToolInvocation () -> CommandLineToolInvocation {
+  let ud = UserDefaults.standard
+  let compilerTools : [CompilerTool] = compilerTools ()
+  let selectedCompilerIndex : Int = ud.integer (forKey: SELECTED_COMPILER_TOOL_INDEX_PREFKEY)
+  let tool = compilerTools [selectedCompilerIndex].url
+  var arguments = [String] ()
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+    )#  if ud.bool (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) {\n#(
+    )#    arguments.append (#(!("--" + sortedOption.mInvocationString.string).utf8RepresentationEscapingQuestionMark)#)\n#(
+    )#  }\n#(
+end
+for (sortedOption) in UINT_OPTION_ARRAY do
+    )#  do{\n#(
+    )#    let v : Int = ud.integer (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY)\n#(
+    )#    if v != 0 {\n#(
+    )#      arguments.append (#(!("--" + sortedOption.mInvocationString + "=").utf8RepresentationEscapingQuestionMark)# + String (v))\n#(
+    )#    }\n#(
+    )#  }\n#(
+end
+for (sortedOption) in STRING_OPTION_ARRAY do
+    )#  do{\n#(
+    )#    let v : String = ud.string (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) ?? ""\n#(
+    )#    if v != "" {\n#(
+    )#      arguments.append (#(!("--" + sortedOption.mInvocationString + "=").utf8RepresentationEscapingQuestionMark)# + v)\n#(
+    )#    }\n#(
+    )#  }\n#(
+end
+)#  return CommandLineToolInvocation (tool: tool, arguments: arguments)
+}
+
+//--------------------------------------------------------------------------------------------------
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
