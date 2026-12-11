@@ -150,7 +150,6 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
       !?ioTypeMap,
       !localConstantList: @(),
       self.m_else_instructionList,
-//      self.mEndOf_if_instruction,
       !?ioVariableMap,
       ?let else_instructionList
     )

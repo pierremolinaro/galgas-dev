@@ -267,7 +267,7 @@ private proc compileProject (let @lstring inProjectSourceFilePath,
       end
       tableOfTypeString += linkForType (entry.lkey.string) + "<br>"
     end
-    let typeDumpString = @typeDumpGenerationTemplate.typeDump (
+    let typeDumpString = typeDump (
       inProjectSourceFilePath.string.lastPathComponent,
       typeMap,
       firstLetterSet,
@@ -413,22 +413,312 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
 }
 
 //--------------------------------------------------------------------------------------------------
-//           G E N E R A T I O N    F I L E W R A P P E R S
-//--------------------------------------------------------------------------------------------------
-
-filewrapper @typeDumpGenerationTemplate : "+generation-templates/target_generation" {
-  template typeDump : "typeDump.html.galgasTemplate" (
-    ?@string PROJECT_NAME,
-    ?@unifiedTypeMap UNIFIED_TYPE_MAP,
-    ?@stringset FIRST_LETTER_SET,
-    ?@string TABLE_OF_TYPES_STRING
-  )
-}
-
-//--------------------------------------------------------------------------------------------------
 
 func linkForType (?let @string inTypeName ) -> @string {
   result = "<a class=\"header_link\" href=\"#" + inTypeName + "\">@" + inTypeName + "</a>"
 }
 
 //--------------------------------------------------------------------------------------------------
+
+private func typeDump (@string PROJECT_NAME,
+                       ?@unifiedTypeMap UNIFIED_TYPE_MAP,
+                       ?@stringset FIRST_LETTER_SET,
+                       ?@string TABLE_OF_TYPES_STRING) -> @string {
+  result = """
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Types of #(!PROJECT_NAME)#</title>
+<style type="text/css">body {
+  font-family: Georgia, sans-serif ;
+  font-size: small ;
+}
+
+h1 {
+  text-align: center ;
+}
+
+.selecteur {
+  color:green ;
+}
+
+a.header_link {
+  background-color: #FFFFCC ;
+}
+
+a:visited, a:link, a:active{
+  color: blue ;
+  text-decoration: underline ;
+}
+
+a:hover {
+  color:green ;
+  background-color: #FFFF00 ;
+  text-decoration: none ;
+}
+
+table.result {
+  border: 1px solid #666666 ;
+  border-collapse: collapse ;
+}
+
+td.result_title {
+  font-weight: bold ;
+  text-align: center ;
+  background-color: yellow ;
+  border-top: 2px solid #666666 ;
+}
+
+tr.result_line {
+  background-color: #EEEEEE ;
+  border-top: 1px solid #999999 ;
+}
+
+</style>
+</head>
+<body>
+<div>
+<h1>Types of #(!PROJECT_NAME)#</h1>
+<p>This document lists all #(!UNIFIED_TYPE_MAP.count.string)# defined types, sorted by name.</p>
+<p>#(
+for (key) in FIRST_LETTER_SET
+do )#<a class="header_link" href="##(!key.characterAtIndex (0).u32.string)#">#(!key)#</a>#(
+between )# - #(
+end
+)#</p>
+<p>#(
+!TABLE_OF_TYPES_STRING)#
+</p>
+<table class="result">
+#(for (type_lkey, element) in UNIFIED_TYPE_MAP do)#
+<tr><td colspan="2" class="result_title"><a name="#(!type_lkey.string)#">@#(!type_lkey.string)#</a></td></tr>
+<tr class="result_line">
+  <td>Kind</td>
+  <td>
+    #(if not element.definition.isConcrete then)#abstract #(end
+    switch element.definition.typeKind
+    case classType : )#class#(
+    case enumType (*) : )#enum#(
+    case structType : )#struct#(
+    case valueType : )#value type#(
+    case packageType : )#package#(
+    end)#
+</td></tr>
+#(if not element.definition.superType.isNull then
+)#<tr class="result_line"><td>Superclass</td><td>#(!linkForType (element.definition.superType.definition.typeName.string))#</td></tr>#(
+end)#
+<tr class="result_line"><td>Operators</td>
+  <td>
+    #(if element.definition.features.contains (.infixAddOperator) then
+      )#addition: #(!linkForType (type_lkey.string))# + #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixSubOperator) then
+      )#substraction: #(!linkForType (type_lkey.string))# - #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixMulOperator) then
+      )#multiplication: #(!linkForType (type_lkey.string))# * #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixDivOperator) then
+      )#division: #(!linkForType (type_lkey.string))# / #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixModOperator) then
+      )#modulo: #(!linkForType (type_lkey.string))# <b>mod</b> #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixShiftOperator) then
+      )#left shift: #(!linkForType (type_lkey.string))# &lt;&lt; #(!linkForType ("u32"))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+      )#left shift: #(!linkForType (type_lkey.string))# &lt;&lt; #(!linkForType ("bigint"))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+      )#right shift: #(!linkForType (type_lkey.string))# &gt;&gt; #(!linkForType ("u32"))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+      )#right shift: #(!linkForType (type_lkey.string))# &gt;&gt; #(!linkForType ("bigint"))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.prefixPlusOperator) then
+      )#prefix +: + #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.prefixMinusOperator) then
+      )#prefix -: - #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.prefixTildeOperator) then
+      )#bit wise negation: ~ #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixAndOperator) then
+      )#boolean and: #(!linkForType (type_lkey.string))# &amp; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixOrOperator) then
+      )#inclusive or: #(!linkForType (type_lkey.string))# | #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.infixXorOperator) then
+      )#exclusive or: #(!linkForType (type_lkey.string))# ^ #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.prefixNotOperator) then
+      )#boolean negation: <b>not</b> #(!linkForType (type_lkey.string))# &rarr; #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    )#equality test: #(!linkForType (type_lkey.string))# == #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+    )#inequality test: #(!linkForType (type_lkey.string))# != #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+    if element.definition.features.contains (.comparable) then
+      )#lower than test: #(!linkForType (type_lkey.string))# &lt; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+      )#lower or equal test: #(!linkForType (type_lkey.string))# &lt;= #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+      )#greater than test: #(!linkForType (type_lkey.string))# &gt; #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+      )#greater or equal test: #(!linkForType (type_lkey.string))# &gt;= #(!linkForType (type_lkey.string))# &rarr; #(!linkForType ("bool"))#<br><br>#(
+    end
+    if element.definition.features.contains (.plusAssignOperatorWithExpression) then
+      )#+= instruction: #(!linkForType (type_lkey.string))# += #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.minusAssignOperatorWithExpression) then
+      )#-= instruction: #(!linkForType (type_lkey.string))# -= #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.mulAssignOperatorWithExpression) then
+      )#*= instruction: #(!linkForType (type_lkey.string))# *= #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+    if element.definition.features.contains (.divAssignOperatorWithExpression) then
+      )#/= instruction: #(!linkForType (type_lkey.string))# /= #(!linkForType (type_lkey.string))#<br><br>#(
+    end
+  )#
+</td></tr>
+#(
+if element.definition.enumerationDescriptorList.count > 0 then
+  )#<tr class="result_line"><td><b>for</b> constants</td><td>#(
+  for (entry) in element.definition.enumerationDescriptorList do
+    !linkForType (entry.mEnumeratedType.definition.typeName.string))# #(!entry.mEnumerationName)#<br>#(
+  end
+  )#</td></tr>#(
+end
+if not element.definition.typeForEnumeratedElement.isNull then
+  )#<tr class="result_line"><td><b>for</b> enumeration type</td><td>#(!linkForType (element.definition.typeForEnumeratedElement.definition.typeName.string))#</td></tr>#(
+end
+//--- Class functions
+if element.definition.classFunctionMap.count > 0 then
+  )#<tr class="result_line"><td>Class Functions</td><td>#(
+  for (lkey, mArgumentTypeList, *, mReturnedType) in element.definition.classFunctionMap do
+    )#<b>class function</b> #(!lkey.string
+    for (formal) in mArgumentTypeList do
+      )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
+      )# <span class="selecteur">?#(if formal.mFormalSelector.string != "" then !formal.mFormalSelector.string + ":" end)#</span>#(
+      !linkForType (formal.mFormalArgumentType.definition.typeName.string) )# #(!formal.mFormalArgumentName
+    end
+    )# &rarr; #(!linkForType (mReturnedType.definition.typeName.string) )#<br><br>#(
+  end
+end
+//--- Readers
+if element.definition.getterMap.count > 0 then
+  )#<tr class="result_line"><td>Getters</td><td>#(
+  for (lkey, mKind, mArgumentTypeList, *, *, mReturnedType, mQualifier, *) in element.definition.getterMap do
+    switch mKind
+    case definedAsMember :
+    case definedAsExtension : )#(extension) #(
+    end
+    switch mQualifier
+    case isVirtualAbstract : )#<b>abstract</b> #(
+    case isBasic :
+    case isBasicFinal :
+    case isInherited :
+    case isVirtual :
+    case isVirtualOverriding : )#<b>override</b> #(
+    case isVirtualOverridingAbstract : )#<b>abstract override</b> #(
+    end
+    )#<b>getter</b> #(!lkey.string
+    for (formal) in mArgumentTypeList do
+      )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
+      )# ?<span class="selecteur">#(if formal.mFormalSelector.string != "" then !formal.mFormalSelector.string + ":" end)#</span>#(
+      !linkForType (formal.mFormalArgumentType.definition.typeName.string) )# #(!formal.mFormalArgumentName
+    end
+    )# &rarr; #(!linkForType (mReturnedType.definition.typeName.string) )#<br><br>#(
+  end
+  )#</td></tr>#(
+end
+//--- Methods
+if element.definition.instanceMethodMap.count > 0 then
+  )#<tr class="result_line"><td>Methods</td><td>#(
+  for (lkey, mKind, mParameterList, *, *, mQualifier, *) in element.definition.instanceMethodMap do
+    switch mKind
+    case definedAsMember :
+    case definedAsExtension : )#(extension) #(
+    end
+    switch mQualifier
+    case isVirtualAbstract : )#<b>abstract</b> #(
+    case isBasic :
+    case isBasicFinal :
+    case isInherited :
+    case isVirtual :
+    case isVirtualOverriding : )#<b>override</b> #(
+    case isVirtualOverridingAbstract : )#<b>abstract override</b> #(
+    end
+    )#<b>proc</b> #(!lkey.string
+    for (parameter) in mParameterList do
+      )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
+      switch parameter.mFormalArgumentPassingMode
+      case argumentConstantIn : )# <span class="selecteur">?#(
+      case argumentVarIn      : )# <span class="selecteur">?#(
+      case argumentInOut      : )# <span class="selecteur">?!#(
+      case argumentOut        : )# <span class="selecteur">!#(
+      end
+      if parameter.mFormalSelector.string != "" then !parameter.mFormalSelector.string + ":" end)#</span>#(
+      !linkForType (parameter.mFormalArgumentType.definition.typeName.string) )# #(!parameter.mFormalArgumentName
+    end
+    )#<br><br>#(
+  end
+  )#</td></tr>#(
+end
+//--- Modifiers
+if element.definition.setterMap.count > 0 then
+  )#<tr class="result_line"><td>Setters</td><td>#(
+  for (lkey, mKind, mParameterList, *, mQualifier, *) in element.definition.setterMap do
+    switch mKind
+    case definedAsMember :
+    case definedAsExtension : )#(extension) #(
+    end
+    switch mQualifier
+    case isVirtualAbstract : )#<b>abstract</b> #(
+    case isBasic :
+    case isBasicFinal :
+    case isInherited :
+    case isVirtual :
+    case isVirtualOverriding : )#<b>override</b> #(
+    case isVirtualOverridingAbstract : )#<b>abstract override</b> #(
+    end
+    )#<b>setter</b> #(!lkey.string
+    for (parameter) in mParameterList do
+      )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
+      switch parameter.mFormalArgumentPassingMode
+      case argumentConstantIn : )# <span class="selecteur">?#(
+      case argumentVarIn      : )# <span class="selecteur">?#(
+      case argumentInOut      : )# <span class="selecteur">?!#(
+      case argumentOut        : )# <span class="selecteur">!#(
+      end
+      if parameter.mFormalSelector.string != "" then !parameter.mFormalSelector.string + ":" end)#</span>#(
+      !linkForType (parameter.mFormalArgumentType.definition.typeName.string) )# #(!parameter.mFormalArgumentName
+    end
+    )#<br><br>#(
+  end
+  )#</td></tr>#(
+end
+//--- type proc
+if element.definition.classMethodMap.count > 0 then
+  )#<tr class="result_line"><td>Type procs</td><td>#(
+  for (lkey, mParameterList, *) in element.definition.classMethodMap do
+    )#<b>proc</b> @#(!lkey.string)# #(!lkey.string
+    for (parameter) in mParameterList do
+      )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
+      switch parameter.mFormalArgumentPassingMode
+      case argumentConstantIn : )# <span class="selecteur">?#(
+      case argumentVarIn      : )# <span class="selecteur">?#(
+      case argumentInOut      : )# <span class="selecteur">?!#(
+      case argumentOut        : )# <span class="selecteur">!#(
+      end
+      if parameter.mFormalSelector.string != "" then !parameter.mFormalSelector.string + ":" end)#</span>#(
+      !linkForType (parameter.mFormalArgumentType.definition.typeName.string) )# #(!parameter.mFormalArgumentName
+    end
+    )#<br><br>#(
+  end
+  )#</td></tr>#(
+end
+end)#
+</table>
+</div>
+</body>
+</html>
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+

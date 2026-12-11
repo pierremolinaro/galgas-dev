@@ -394,11 +394,11 @@ private proc appendStructASTForRangeType (?![@semanticDeclarationAST] ioDeclarat
 
 filewrapper @predefinedTypeGenerationTemplate : "../+generation-templates/type_generation" {
 
-  template predefinedTypesImplementation : "predefined_types.cpp.galgasTemplate" (
-    ?@sortedLexicalStyleArray LEXICAL_STYLE_SORTED_ARRAY
-  )
+//  template predefinedTypesImplementation : "predefined_types.cpp.galgasTemplate" (
+//    ?@sortedLexicalStyleArray LEXICAL_STYLE_SORTED_ARRAY
+//  )
 
-  template primitiveTypesHeaderPrologue : "predefined-types-file-header.h.galgasTemplate" ()
+//  template primitiveTypesHeaderPrologue : "predefined-types-file-header.h.galgasTemplate" ()
 
   template sint_type : "GGS-s32-type.h.galgasTemplate" ()
 
@@ -439,3 +439,70 @@ filewrapper @predefinedTypeGenerationTemplate : "../+generation-templates/type_g
 
 //--------------------------------------------------------------------------------------------------
 
+func predefinedTypesImplementation (@sortedLexicalStyleArray LEXICAL_STYLE_SORTED_ARRAY) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+
+#include "all-predefined-types.h"
+
+//--------------------------------------------------------------------------------------------------
+// Lexical styles
+//--------------------------------------------------------------------------------------------------
+
+String styleNameForIndex (const uint32_t inStyleIndex) {
+  const char * array [#(!(LEXICAL_STYLE_SORTED_ARRAY.count + 3).string)#] = {
+    "", // 0 (default style is denoted by an empty string)
+#(
+for (aStyle) in LEXICAL_STYLE_SORTED_ARRAY do
+  )#    #(!aStyle.name.cStringRepresentation)#, // #(!aStyle.index.string)#\n#(
+end
+)#    "LexicalError", // #(!(LEXICAL_STYLE_SORTED_ARRAY.count + 1).string)#
+    "Template" // #(!(LEXICAL_STYLE_SORTED_ARRAY.count + 2).string)#
+  } ;
+  return (inStyleIndex < #(!(LEXICAL_STYLE_SORTED_ARRAY.count + 3).string)#) ? array [inStyleIndex] : "" ;
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+func primitiveTypesHeaderPrologue () -> @string {
+  result = """
+#pragma once
+
+//--------------------------------------------------------------------------------------------------
+
+#include "AC_GALGAS_root.h"
+#include "GALGAS_TypeDescriptor.h"
+#include "ComparisonResult.h"
+#include "ComparisonKind.h"
+#include "EnumerationOrder.h"
+#include "Enumerator_range.h"
+#include "String-class.h"
+#include "Timer.h"
+#include "AC_GALGAS_reference_class.h"
+#include "AC_GALGAS_enumAssociatedValues.h"
+#include "DirectedGraph.h"
+#include "AbstractStrongPtrClass.h"
+#include "BoolCommandLineOption.h"
+#include "UIntCommandLineOption.h"
+#include "StringCommandLineOption.h"
+#include "PrologueEpilogue.h"
+#include "BigSigned.h"
+#include "GenericDictionary.h"
+#include "Lexique.h"
+#include "FileManager.h"
+#include "execution-mode.h"
+#include "filewrapper-utilities.h"
+#include "SharedGenericPtrWithValueSemantics.h"
+
+//--------------------------------------------------------------------------------------------------
+// Lexical styles
+//--------------------------------------------------------------------------------------------------
+
+String styleNameForIndex (const uint32_t inStyleIndex) ;
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

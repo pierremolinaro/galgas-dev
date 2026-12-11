@@ -8,6 +8,7 @@
 
 #include "all-declarations-1.h"
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @projectBuildOption struct
 //--------------------------------------------------------------------------------------------------
@@ -333,6 +334,7 @@ class GGS__5B_formalParameterAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalParameterAST struct
@@ -712,6 +714,7 @@ class GGS_propertyInCollectionInitializationAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionInitializationAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @typedProperty struct
 //--------------------------------------------------------------------------------------------------
@@ -1005,6 +1008,7 @@ class GGS__5B_enumerationDescriptor_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumerationDescriptor_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @enumerationDescriptor struct
@@ -1390,8 +1394,9 @@ class GGS_constantIndexMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @typeKindEnum_2E_enumType struct
+// Phase 1: @typeKindEnum.enumType struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeKindEnum_2E_enumType final : public AC_GALGAS_root {
@@ -1459,6 +1464,7 @@ class GGS_typeKindEnum_2E_enumType final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: typeKindEnum.enumType? optional
 //--------------------------------------------------------------------------------------------------
@@ -1473,8 +1479,6 @@ class GGS_typeKindEnum_2E_enumType_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_typeKindEnum_2E_enumType_3F_ (const GGS_typeKindEnum_2E_enumType & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_typeKindEnum_2E_enumType_3F_ init_nil (void) ;
@@ -1897,8 +1901,9 @@ class GGS_AccessControl final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @propertyMap_2E_element struct
+// Phase 1: @propertyMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_propertyMap_2E_element final : public AC_GALGAS_root {
@@ -1997,6 +2002,7 @@ class GGS_propertyMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: propertyMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -2011,8 +2017,6 @@ class GGS_propertyMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_propertyMap_2E_element_3F_ (const GGS_propertyMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_propertyMap_2E_element_3F_ init_nil (void) ;
@@ -2441,8 +2445,9 @@ class GGS__5B_functionSignatureElement_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_functionSignatureElement_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @initializerMap_2E_element struct
+// Phase 1: @initializerMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_initializerMap_2E_element final : public AC_GALGAS_root {
@@ -2519,6 +2524,7 @@ class GGS_initializerMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: initializerMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -2533,8 +2539,6 @@ class GGS_initializerMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_initializerMap_2E_element_3F_ (const GGS_initializerMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_initializerMap_2E_element_3F_ init_nil (void) ;
@@ -2814,8 +2818,9 @@ class GGS_classFunctionMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @classFunctionMap_2E_element struct
+// Phase 1: @classFunctionMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_classFunctionMap_2E_element final : public AC_GALGAS_root {
@@ -2914,6 +2919,7 @@ class GGS_classFunctionMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: classFunctionMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -2928,8 +2934,6 @@ class GGS_classFunctionMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_classFunctionMap_2E_element_3F_ (const GGS_classFunctionMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_classFunctionMap_2E_element_3F_ init_nil (void) ;
@@ -3368,8 +3372,9 @@ class GGS_methodQualifier final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodQualifier ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @getterMap_2E_element struct
+// Phase 1: @getterMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_getterMap_2E_element final : public AC_GALGAS_root {
@@ -3512,6 +3517,7 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: getterMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -3526,8 +3532,6 @@ class GGS_getterMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_getterMap_2E_element_3F_ (const GGS_getterMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_getterMap_2E_element_3F_ init_nil (void) ;
@@ -3837,8 +3841,9 @@ class GGS_setterMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @setterMap_2E_element struct
+// Phase 1: @setterMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_setterMap_2E_element final : public AC_GALGAS_root {
@@ -3959,6 +3964,7 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: setterMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -3973,8 +3979,6 @@ class GGS_setterMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_setterMap_2E_element_3F_ (const GGS_setterMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_setterMap_2E_element_3F_ init_nil (void) ;
@@ -4300,8 +4304,9 @@ class GGS_instanceMethodMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @instanceMethodMap_2E_element struct
+// Phase 1: @instanceMethodMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_instanceMethodMap_2E_element final : public AC_GALGAS_root {
@@ -4433,6 +4438,7 @@ class GGS_instanceMethodMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: instanceMethodMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -4447,8 +4453,6 @@ class GGS_instanceMethodMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_instanceMethodMap_2E_element_3F_ (const GGS_instanceMethodMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_instanceMethodMap_2E_element_3F_ init_nil (void) ;
@@ -4713,8 +4717,9 @@ class GGS_classMethodMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @classMethodMap_2E_element struct
+// Phase 1: @classMethodMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_classMethodMap_2E_element final : public AC_GALGAS_root {
@@ -4802,6 +4807,7 @@ class GGS_classMethodMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: classMethodMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -4816,8 +4822,6 @@ class GGS_classMethodMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_classMethodMap_2E_element_3F_ (const GGS_classMethodMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_classMethodMap_2E_element_3F_ init_nil (void) ;
@@ -5077,8 +5081,9 @@ class GGS_readSubscriptMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @readSubscriptMap_2E_element struct
+// Phase 1: @readSubscriptMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_readSubscriptMap_2E_element final : public AC_GALGAS_root {
@@ -5166,6 +5171,7 @@ class GGS_readSubscriptMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: readSubscriptMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -5180,8 +5186,6 @@ class GGS_readSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_readSubscriptMap_2E_element_3F_ (const GGS_readSubscriptMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_readSubscriptMap_2E_element_3F_ init_nil (void) ;
@@ -5441,8 +5445,9 @@ class GGS_writeSubscriptMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @writeSubscriptMap_2E_element struct
+// Phase 1: @writeSubscriptMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_writeSubscriptMap_2E_element final : public AC_GALGAS_root {
@@ -5530,6 +5535,7 @@ class GGS_writeSubscriptMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: writeSubscriptMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -5544,8 +5550,6 @@ class GGS_writeSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_writeSubscriptMap_2E_element_3F_ (const GGS_writeSubscriptMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_writeSubscriptMap_2E_element_3F_ init_nil (void) ;
@@ -5600,6 +5604,7 @@ class GGS_writeSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: optionset @typeFeatures
@@ -5861,6 +5866,7 @@ class GGS_string extensionGetter_string (const class GGS_typeKindEnum & inObject
 class GGS_bool extensionGetter_generateCppObjectComparison (const class GGS_typeFeatures & inObject,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @functionSignatureElement struct
@@ -6145,6 +6151,7 @@ class GGS__5B_nonTerminalLabelAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_nonTerminalLabelAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonTerminalLabelAST struct
 //--------------------------------------------------------------------------------------------------
@@ -6416,6 +6423,7 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final : public AC_GALGAS_ro
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_signatureElementForGrammarAnalysis_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @signatureElementForGrammarAnalysis struct
@@ -7044,6 +7052,7 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleLabelImplementationAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ruleDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
@@ -7315,6 +7324,7 @@ class GGS__5B_formalParameterForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterForGeneration_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalParameterForGeneration struct
@@ -7835,8 +7845,9 @@ class GGS_nonterminalLabelMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @nonterminalMap_2E_element struct
+// Phase 1: @nonterminalMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_nonterminalMap_2E_element final : public AC_GALGAS_root {
@@ -7913,6 +7924,7 @@ class GGS_nonterminalMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: nonterminalMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -7927,8 +7939,6 @@ class GGS_nonterminalMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_nonterminalMap_2E_element_3F_ (const GGS_nonterminalMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_nonterminalMap_2E_element_3F_ init_nil (void) ;
@@ -8166,6 +8176,7 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final : public AC_GALGAS_roo
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalInputParameterForGeneration_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalInputParameterForGeneration struct
@@ -8550,6 +8561,7 @@ class GGS_string function_gCompilerCppName (Compiler * inCompiler
 class GGS_unifiedTypeDefinition extensionGetter_definition (const class GGS_unifiedTypeMapEntry & inObject,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @unifiedTypeDefinition struct

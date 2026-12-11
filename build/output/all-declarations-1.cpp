@@ -1,4 +1,5 @@
 #include "all-declarations-1.h"
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_actualOutputArgumentAST::GGS_actualOutputArgumentAST (void) :
@@ -526,6 +527,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_collectionValueElementFor
 const GALGAS_TypeDescriptor * GGS__5B_collectionValueElementForGeneration_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_collectionValueElementForGeneration_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2304,6 +2306,7 @@ const GALGAS_TypeDescriptor * GGS__5B_templateDelimitor_32_AST_5D_::staticTypeDe
   return & kTypeDescriptor_GALGAS__5B_templateDelimitor_32_AST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_templateDelimitor_32_AST::GGS_templateDelimitor_32_AST (void) :
@@ -2852,6 +2855,7 @@ const GALGAS_TypeDescriptor * GGS__5B_templateReplacementAST_5D_::staticTypeDesc
   return & kTypeDescriptor_GALGAS__5B_templateReplacementAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_templateReplacementAST::GGS_templateReplacementAST (void) :
@@ -3379,6 +3383,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalAttributeAST_5D_ (
 const GALGAS_TypeDescriptor * GGS__5B_lexicalAttributeAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_lexicalAttributeAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4326,6 +4331,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalMessageDeclaration
 const GALGAS_TypeDescriptor * GGS__5B_lexicalMessageDeclarationAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_lexicalMessageDeclarationAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -5774,6 +5780,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_indexingAST_5D_ ("[indexi
 const GALGAS_TypeDescriptor * GGS__5B_indexingAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_indexingAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7724,6 +7731,7 @@ const GALGAS_TypeDescriptor * GGS__5B_sentLexicalAttributeAST_5D_::staticTypeDes
   return & kTypeDescriptor_GALGAS__5B_sentLexicalAttributeAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_sentLexicalAttributeAST::GGS_sentLexicalAttributeAST (void) :
@@ -8241,6 +8249,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalListEntryAST_5D_ (
 const GALGAS_TypeDescriptor * GGS__5B_lexicalListEntryAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_lexicalListEntryAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10255,6 +10264,7 @@ const GALGAS_TypeDescriptor * GGS__5B_terminalAST_5D_::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS__5B_terminalAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_terminalAST::GGS_terminalAST (void) :
@@ -10812,6 +10822,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateDelimitorAST_5D_ 
 const GALGAS_TypeDescriptor * GGS__5B_templateDelimitorAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_templateDelimitorAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11698,6 +11709,7 @@ const GALGAS_TypeDescriptor * GGS__5B_formalInputParameterAST_5D_::staticTypeDes
   return & kTypeDescriptor_GALGAS__5B_formalInputParameterAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_formalInputParameterAST::GGS_formalInputParameterAST (void) :
@@ -12152,6 +12164,7 @@ const GALGAS_TypeDescriptor * GGS_xcodeProject::staticTypeDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_xcodeProject ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_sortedLexicalStyle::GGS_sortedLexicalStyle (void) :
@@ -12250,6 +12263,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyle ("sortedLe
 const GALGAS_TypeDescriptor * GGS_sortedLexicalStyle::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_sortedLexicalStyle ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@sortedLexicalStyleArray' array
@@ -15138,6 +15152,7 @@ uint32_t Lexique_projectComponentScanner::styleIndexForTerminal (const int32_t i
   } ;
   return (inTerminalIndex >= 0) ? kTerminalSymbolStyles [inTerminalIndex] : 0 ;
 }
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_projectTargets::GGS_projectTargets (void) :

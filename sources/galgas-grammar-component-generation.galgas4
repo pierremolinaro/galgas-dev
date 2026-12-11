@@ -43,7 +43,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
     for entry in self.mSyntaxComponents do
       ioInclusionSet ++= "syntax-" + entry.string.fileNameRepresentation
     end
-    outHeader = @grammarGenerationTemplate.grammarZone3HeaderGalgas3 (
+    outHeader = grammarZone3HeaderGalgas3 (
       self.mLexiqueName.identifierRepresentation,
       self.mNonTerminalMapForGrammarAnalysis,
       self.mNonTerminalToAddList,
@@ -74,7 +74,7 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
     end
   //---
 //    outImplementation = self.mCppFileContents
-    outImplementation = @grammarGenerationTemplate.grammarImplementation (
+    outImplementation = grammarImplementation (
       self.mGrammarName,
       self.mGrammarName.identifierRepresentation,
       self.mTemplateUnicodeStringToGenerate,
@@ -112,35 +112,162 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
 }
 
 //--------------------------------------------------------------------------------------------------
-//    G R A M M A R    H E A D E R    F I L E    G E N E R A T I O N
+//    G R A M M A R    F I L E    G E N E R A T I O N
 //--------------------------------------------------------------------------------------------------
 
-private filewrapper @grammarGenerationTemplate : "+generation-templates/grammar_generation" {
+private func grammarZone3HeaderGalgas3 (@string LEXIQUE_IDENTIFIER,
+                                        ?@nonTerminalSymbolMapForGrammarAnalysis NON_TERMINAL_MAP,
+                                        ?[@nonTerminalToAdd] ADDED_NON_TERMINAL_LIST,
+                                        ?@string START_SYMBOL_NAME,
+                                        ?@bool HAS_TRANSLATE_FEATURE,
+                                        ?@string GRAMMAR_NAME,
+                                        ?[@lstring] SYNTAX_COMPONENTS) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  GRAMMAR #(!GRAMMAR_NAME)#
+//--------------------------------------------------------------------------------------------------
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+class cGrammar_#(!GRAMMAR_NAME.identifierRepresentation)# : #(?^
+for (mValue) in SYNTAX_COMPONENTS
+  do )#public cParser_#( !mValue.string.identifierRepresentation
+  between )#,\n#(!^
+end
+)# {
+#(
+for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
+  )#//------------------------------------- '#(!lkey.string)#' non terminal\n#(
+  //--- indexing
+    )#//--- indexing\n#(
+    )#  public: virtual void nt_#(!lkey.string.identifierRepresentation)#_indexing (Lexique_#(!LEXIQUE_IDENTIFIER)# * inCompiler) ;\n\n#(
+  for (label_lkey, label_mFormalParametersList) in mNonterminalSymbolParametersMap do
+  )#//----------- '#(!label_lkey.string)#' label\n#(
+  //--- Non terminal declaration
+    )#  public: virtual void nt_#(!lkey.string.identifierRepresentation)#_#(!label_lkey.string.identifierRepresentation)# (#(?^
+    for (formal) in label_mFormalParametersList do (IDX)
+      if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
+        )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+      elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
+        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!IDX.string
+      elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentOut then
+        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!IDX.string
+      else // argumentIn
+        )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+      end
+      )#,\n#(!^
+    end
+    if HAS_TRANSLATE_FEATURE then
+      )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
+    end
+    )#Lexique_#(!LEXIQUE_IDENTIFIER)# * inCompiler) ;\n\n#(
+  //--- Start symbol ?
+    if START_SYMBOL_NAME == lkey.string then
+      )#//--- Start symbol\n#(
+      )#  public: static void _performSourceFileParsing_#(!label_lkey.string.identifierRepresentation)# (#(?^
+      )#Compiler * inCompiler,\n#(!^
+      if HAS_TRANSLATE_FEATURE then
+        )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
+      end
+      )#GGS_lstring inFileName#(
+      for (formal) in label_mFormalParametersList do (IDX)
+        )#,\n#(!^
+        if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
+          )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+        elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!IDX.string
+        elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentOut then
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!IDX.string
+        else // argumentIn
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+        end
+      end
+      )#\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
+      )#  public: static void _performSourceStringParsing_#(!label_lkey.string.identifierRepresentation)# (#(?^
+      )#Compiler * inCompiler,\n#(!^
+      if HAS_TRANSLATE_FEATURE then
+        )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
+      end
+      )#GGS_string inSourceString,\n#(!^
+      )#GGS_string inNameString#(
+      for (formal) in label_mFormalParametersList do (IDX)
+        )#,\n#(!^
+        if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
+          )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+        elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & ioArgument#(!IDX.string
+        elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentOut then
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# & outArgument#(!IDX.string
+        else // argumentIn
+          )#GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
+        end
+      end
+      )#\n#(!^ )#COMMA_LOCATION_ARGS) ;\n\n#(
+    end
+  end
+ //--- Start symbol ?
+  if START_SYMBOL_NAME == lkey.string then
+    )#//--- Indexing\n#(
+    )#  public: static void performIndexing (#(?^)#Compiler * inCompiler,\n#(
+    !^)#const String & inSourceFilePath) ;\n\n#(
+    )#//--- Only lexical analysis\n#(
+    )#  public: static void performOnlyLexicalAnalysis (#(?^)#Compiler * inCompiler,\n#(
+    !^)#const String & inSourceFilePath) ;\n\n#(
+    )#//--- Only syntax analysis\n#(
+    )#  public: static void performOnlySyntaxAnalysis (#(?^)#Compiler * inCompiler,\n#(
+    !^)#const String & inSourceFilePath) ;\n\n#(
+  end
+end
 
-  template grammarZone3HeaderGalgas3 : "grammar-zone3-galgas3.h.galgasTemplate" (
-    ?@string LEXIQUE_IDENTIFIER,
-    ?@nonTerminalSymbolMapForGrammarAnalysis NON_TERMINAL_MAP,
-    ?[@nonTerminalToAdd] ADDED_NON_TERMINAL_LIST,
-    ?@string START_SYMBOL_NAME,
-    ?@bool HAS_TRANSLATE_FEATURE,
-    ?@string GRAMMAR_NAME,
-    ?[@lstring] SYNTAX_COMPONENTS
-  )
+for (terminal) in ADDED_NON_TERMINAL_LIST
+  do )#  public: virtual int32_t select_#(!terminal.mSyntaxComponentName.identifierRepresentation)#_#(!terminal.mNonTerminalToAddCount.string)# (Lexique_#(!LEXIQUE_IDENTIFIER)# *) ;\n#(
+  between )#\n#(
+end
+)#} ;
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+//--------------------------------------------------------------------------------------------------
 
-  template grammarImplementation : "grammar-implementation.cpp.galgasTemplate" (
-    ?@string GRAMMAR_NAME,
-    ?@string GRAMMAR_IDENTIFIER,
-    ?@stringset UNICODE_STRINGS_SET,
-    ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST,
-    ?@string CPP_IMPLEMENTATION_STRING
-  )
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
+
+private func grammarImplementation (@string GRAMMAR_NAME,
+                                    ?@string GRAMMAR_IDENTIFIER,
+                                    ?@stringset UNICODE_STRINGS_SET,
+                                    ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST,
+                                    ?@string CPP_IMPLEMENTATION_STRING) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Grammar #(!GRAMMAR_NAME)#: Unicode strings
+//--------------------------------------------------------------------------------------------------
+#(
+  for (key) in UNICODE_STRINGS_SET do
+   if key.count > 0 then
+   )#\n//--- Unicode string for '$#(!key.utf8RepresentationWithoutDelimiters)#$'\n#(
+   )#static const std::initializer_list <utf32> kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!key.identifierRepresentation)# = #( !key.utf32Representation (!withZeroTerminator: false))# ;\n#(
+   end
+  end
+)#
+//--------------------------------------------------------------------------------------------------
+//   Grammar #(!GRAMMAR_NAME)#: template Replacements
+//--------------------------------------------------------------------------------------------------
+
+#( for (rep) in TEMPLATE_REPLACEMENT_LIST
+    before )#static const TemplateDelimiter #(!GRAMMAR_IDENTIFIER)#_kTemplateReplacementArray [#(!TEMPLATE_REPLACEMENT_LIST.count.string)#] = {\n#(
+    do
+      )#  TemplateDelimiter (kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!rep.mMatchString.string.identifierRepresentation)#, #(!rep.mMatchString.string.count.string)#, #(
+      )#kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!rep.mReplacementString.string.identifierRepresentation)#, #(!rep.mReplacementString.string.count.string)#, #(
+      if rep.mReplacementFunction.string.count == 0 then
+        )#nullptr#(
+      else
+        )#scanner_routine_#(!rep.mReplacementFunction.string
+      end
+      )#, true)#(
+    between )#,\n#(
+    after )#\n} ;\n#(
+  end
+!CPP_IMPLEMENTATION_STRING)#
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+

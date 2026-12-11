@@ -978,7 +978,7 @@ proc generatePredefinedTypeFiles (let @string inDirectory,
                                   ?![@string] ioToolCppFileList,
                                   ?!@stringset ioAllProductFileSet) {
 //----------------------------------------------------------------- Generate header file
-  var generatedCode = @predefinedTypeGenerationTemplate.primitiveTypesHeaderPrologue ()
+  var generatedCode = primitiveTypesHeaderPrologue ()
   generatedCode += "\n"
   for declaration in inSemanticDeclarationListForGeneration do
     if declaration.isPredefined then
@@ -1013,7 +1013,7 @@ proc generatePredefinedTypeFiles (let @string inDirectory,
     )
   end
 //----------------------------------------------------------------- Generate implementation file
-  generatedCode = @predefinedTypeGenerationTemplate.predefinedTypesImplementation (inLexicalStyleNameSortedArray )
+  generatedCode = predefinedTypesImplementation (inLexicalStyleNameSortedArray )
   for declaration in inSemanticDeclarationListForGeneration do
     if declaration.isPredefined then
       generatedCode += declaration.appendTypeGenericImplementation

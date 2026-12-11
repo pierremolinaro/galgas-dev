@@ -999,8 +999,9 @@ class GGS_unifiedTypeMapElementClass : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapElementClass ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @unifiedTypeMapEntry_2E_element struct
+// Phase 1: @unifiedTypeMapEntry.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_unifiedTypeMapEntry_2E_element final : public AC_GALGAS_root {
@@ -1068,6 +1069,7 @@ class GGS_unifiedTypeMapEntry_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: unifiedTypeMapEntry.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -1082,8 +1084,6 @@ class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_unifiedTypeMapEntry_2E_element_3F_ (const GGS_unifiedTypeMapEntry_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_unifiedTypeMapEntry_2E_element_3F_ init_nil (void) ;
@@ -1893,8 +1893,9 @@ class GGS_fixitElementAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @fixitElementAST_2E_fixItInsertAfter struct
+// Phase 1: @fixitElementAST.fixItInsertAfter struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementAST_2E_fixItInsertAfter final : public AC_GALGAS_root {
@@ -1971,6 +1972,7 @@ class GGS_fixitElementAST_2E_fixItInsertAfter final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertAfter ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: fixitElementAST.fixItInsertAfter? optional
 //--------------------------------------------------------------------------------------------------
@@ -1985,8 +1987,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_fixitElementAST_2E_fixItInsertAfter_3F_ (const GGS_fixitElementAST_2E_fixItInsertAfter & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_fixitElementAST_2E_fixItInsertAfter_3F_ init_nil (void) ;
@@ -2042,8 +2042,9 @@ class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertAfter_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @fixitElementAST_2E_fixItInsertBefore struct
+// Phase 1: @fixitElementAST.fixItInsertBefore struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementAST_2E_fixItInsertBefore final : public AC_GALGAS_root {
@@ -2120,6 +2121,7 @@ class GGS_fixitElementAST_2E_fixItInsertBefore final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertBefore ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: fixitElementAST.fixItInsertBefore? optional
 //--------------------------------------------------------------------------------------------------
@@ -2134,8 +2136,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_fixitElementAST_2E_fixItInsertBefore_3F_ (const GGS_fixitElementAST_2E_fixItInsertBefore & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_fixitElementAST_2E_fixItInsertBefore_3F_ init_nil (void) ;
@@ -2191,8 +2191,9 @@ class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertBefore_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @fixitElementAST_2E_fixItReplace struct
+// Phase 1: @fixitElementAST.fixItReplace struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementAST_2E_fixItReplace final : public AC_GALGAS_root {
@@ -2269,6 +2270,7 @@ class GGS_fixitElementAST_2E_fixItReplace final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItReplace ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: fixitElementAST.fixItReplace? optional
 //--------------------------------------------------------------------------------------------------
@@ -2283,8 +2285,6 @@ class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_fixitElementAST_2E_fixItReplace_3F_ (const GGS_fixitElementAST_2E_fixItReplace & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_fixitElementAST_2E_fixItReplace_3F_ init_nil (void) ;
@@ -2838,8 +2838,9 @@ class GGS_fixitElementForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @fixitElementForGeneration_2E_fixItInsertAfter struct
+// Phase 1: @fixitElementForGeneration.fixItInsertAfter struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementForGeneration_2E_fixItInsertAfter final : public AC_GALGAS_root {
@@ -2905,6 +2906,7 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter final : public AC_GALGAS
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertAfter ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: fixitElementForGeneration.fixItInsertAfter? optional
 //--------------------------------------------------------------------------------------------------
@@ -2919,8 +2921,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_r
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ (const GGS_fixitElementForGeneration_2E_fixItInsertAfter & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ init_nil (void) ;
@@ -2976,8 +2976,9 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_r
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @fixitElementForGeneration_2E_fixItInsertBefore struct
+// Phase 1: @fixitElementForGeneration.fixItInsertBefore struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementForGeneration_2E_fixItInsertBefore final : public AC_GALGAS_root {
@@ -3043,6 +3044,7 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore final : public AC_GALGA
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertBefore ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: fixitElementForGeneration.fixItInsertBefore? optional
 //--------------------------------------------------------------------------------------------------
@@ -3057,8 +3059,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ (const GGS_fixitElementForGeneration_2E_fixItInsertBefore & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ init_nil (void) ;
@@ -3114,8 +3114,9 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @fixitElementForGeneration_2E_fixItReplace struct
+// Phase 1: @fixitElementForGeneration.fixItReplace struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementForGeneration_2E_fixItReplace final : public AC_GALGAS_root {
@@ -3181,6 +3182,7 @@ class GGS_fixitElementForGeneration_2E_fixItReplace final : public AC_GALGAS_roo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItReplace ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: fixitElementForGeneration.fixItReplace? optional
 //--------------------------------------------------------------------------------------------------
@@ -3195,8 +3197,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root 
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_fixitElementForGeneration_2E_fixItReplace_3F_ (const GGS_fixitElementForGeneration_2E_fixItReplace & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_fixitElementForGeneration_2E_fixItReplace_3F_ init_nil (void) ;
@@ -3856,6 +3856,7 @@ class GGS_formalArgumentPassingModeAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalArgumentPassingModeAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalParameterSignatureElement struct
@@ -4768,6 +4769,7 @@ class GGS_selfAvailability final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAvailability ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @predefinedTypes struct
@@ -6826,6 +6828,7 @@ class GGS_lexicalStyleMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: optionset @projectTargets
 //--------------------------------------------------------------------------------------------------
@@ -6939,6 +6942,7 @@ class GGS_projectTargets final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_projectTargets ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @projectSettings struct
@@ -7322,6 +7326,7 @@ class GGS_internalRoutineMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @routineMap struct
 //--------------------------------------------------------------------------------------------------
@@ -7387,6 +7392,7 @@ class GGS_routineMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticContext struct
@@ -7524,6 +7530,7 @@ class GGS_semanticContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticContext ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @analysisContext struct
@@ -8257,6 +8264,7 @@ class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @currentVarManager struct
 //--------------------------------------------------------------------------------------------------
@@ -8332,6 +8340,7 @@ class GGS_currentVarManager final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_currentVarManager ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localVarManager struct
@@ -10086,6 +10095,7 @@ class GGS_ifExpressionKind final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionKind ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @CommaSeparatedExpressionElement struct
 //--------------------------------------------------------------------------------------------------
@@ -10457,8 +10467,9 @@ class GGS_ifTestForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ifTestForGeneration_2E_letVarExp struct
+// Phase 1: @ifTestForGeneration.letVarExp struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ifTestForGeneration_2E_letVarExp final : public AC_GALGAS_root {
@@ -10557,6 +10568,7 @@ class GGS_ifTestForGeneration_2E_letVarExp final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_letVarExp ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: ifTestForGeneration.letVarExp? optional
 //--------------------------------------------------------------------------------------------------
@@ -10571,8 +10583,6 @@ class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_ifTestForGeneration_2E_letVarExp_3F_ (const GGS_ifTestForGeneration_2E_letVarExp & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_ifTestForGeneration_2E_letVarExp_3F_ init_nil (void) ;
@@ -10628,8 +10638,9 @@ class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_letVarExp_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ifTestForGeneration_2E_optionalExp struct
+// Phase 1: @ifTestForGeneration.optionalExp struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ifTestForGeneration_2E_optionalExp final : public AC_GALGAS_root {
@@ -10728,6 +10739,7 @@ class GGS_ifTestForGeneration_2E_optionalExp final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_optionalExp ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: ifTestForGeneration.optionalExp? optional
 //--------------------------------------------------------------------------------------------------
@@ -10742,8 +10754,6 @@ class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_ifTestForGeneration_2E_optionalExp_3F_ (const GGS_ifTestForGeneration_2E_optionalExp & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_ifTestForGeneration_2E_optionalExp_3F_ init_nil (void) ;
@@ -10799,8 +10809,9 @@ class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_optionalExp_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ifTestForGeneration_2E_regular struct
+// Phase 1: @ifTestForGeneration.regular struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ifTestForGeneration_2E_regular final : public AC_GALGAS_root {
@@ -10866,6 +10877,7 @@ class GGS_ifTestForGeneration_2E_regular final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_regular ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: ifTestForGeneration.regular? optional
 //--------------------------------------------------------------------------------------------------
@@ -10880,8 +10892,6 @@ class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_ifTestForGeneration_2E_regular_3F_ (const GGS_ifTestForGeneration_2E_regular & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_ifTestForGeneration_2E_regular_3F_ init_nil (void) ;
@@ -11238,6 +11248,7 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectElementAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @forInstructionEnumeratedObjectElementAST struct
 //--------------------------------------------------------------------------------------------------
@@ -11555,6 +11566,7 @@ class GGS_abstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractEnumeratedCollectionAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @forInstructionEnumeratedObjectAST struct
 //--------------------------------------------------------------------------------------------------
@@ -11866,6 +11878,7 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_localConstant_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localConstant struct
@@ -12613,6 +12626,7 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectForGeneration_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @forInstructionEnumeratedObjectForGeneration struct
 //--------------------------------------------------------------------------------------------------
@@ -13210,6 +13224,7 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchExtractedValuesAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @switchBranchAST struct
 //--------------------------------------------------------------------------------------------------
@@ -13309,6 +13324,7 @@ class GGS_switchBranchAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchBranchAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @switchExtractedValuesAST struct
@@ -13765,6 +13781,7 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_extractedAssociatedValueForGeneration_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @switchBranchForGeneration struct
 //--------------------------------------------------------------------------------------------------
@@ -13864,6 +13881,7 @@ class GGS_switchBranchForGeneration final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchBranchForGeneration ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extractedAssociatedValueForGeneration struct
@@ -14896,8 +14914,9 @@ class GGS_assignmentSupplementAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @assignmentSupplementAST_2E_property struct
+// Phase 1: @assignmentSupplementAST.property struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_assignmentSupplementAST_2E_property final : public AC_GALGAS_root {
@@ -14963,6 +14982,7 @@ class GGS_assignmentSupplementAST_2E_property final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_property ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: assignmentSupplementAST.property? optional
 //--------------------------------------------------------------------------------------------------
@@ -14977,8 +14997,6 @@ class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_assignmentSupplementAST_2E_property_3F_ (const GGS_assignmentSupplementAST_2E_property & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_assignmentSupplementAST_2E_property_3F_ init_nil (void) ;
@@ -15217,8 +15235,9 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualOutputArgumentAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @assignmentSupplementAST_2E_subcript struct
+// Phase 1: @assignmentSupplementAST.subcript struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_assignmentSupplementAST_2E_subcript final : public AC_GALGAS_root {
@@ -15295,6 +15314,7 @@ class GGS_assignmentSupplementAST_2E_subcript final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_subcript ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: assignmentSupplementAST.subcript? optional
 //--------------------------------------------------------------------------------------------------
@@ -15309,8 +15329,6 @@ class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_assignmentSupplementAST_2E_subcript_3F_ (const GGS_assignmentSupplementAST_2E_subcript & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_assignmentSupplementAST_2E_subcript_3F_ init_nil (void) ;
@@ -15365,6 +15383,7 @@ class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_subcript_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @actualOutputArgumentAST struct

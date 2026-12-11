@@ -1,4 +1,5 @@
 #include "all-declarations-2.h"
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_projectBuildOption::GGS_projectBuildOption (void) :
@@ -536,6 +537,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_projectBuildOption_5D_ ("
 const GALGAS_TypeDescriptor * GGS__5B_projectBuildOption_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_projectBuildOption_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2723,6 +2725,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumerationDescriptor_5D_
 const GALGAS_TypeDescriptor * GGS__5B_enumerationDescriptor_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_enumerationDescriptor_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8565,6 +8568,7 @@ const GALGAS_TypeDescriptor * GGS_writeSubscriptMap::staticTypeDescriptor (void)
   return & kTypeDescriptor_GALGAS_writeSubscriptMap ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeFeatures::GGS_typeFeatures (void) :
@@ -9628,6 +9632,7 @@ const GALGAS_TypeDescriptor * GGS__5B_functionSignatureElement_5D_::staticTypeDe
   return & kTypeDescriptor_GALGAS__5B_functionSignatureElement_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_functionSignatureElement::GGS_functionSignatureElement (void) :
@@ -10165,6 +10170,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_nonTerminalLabelAST_5D_ (
 const GALGAS_TypeDescriptor * GGS__5B_nonTerminalLabelAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_nonTerminalLabelAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -12867,6 +12873,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalInputParameterForGe
 const GALGAS_TypeDescriptor * GGS__5B_formalInputParameterForGeneration_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_formalInputParameterForGeneration_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 

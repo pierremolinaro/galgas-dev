@@ -2,6 +2,7 @@
 
 
 //--- END OF USER ZONE 1
+
 //--------------------------------------------------------------------------------------------------
 
 #include "all-predefined-types.h"
@@ -30,6 +31,7 @@ String styleNameForIndex (const uint32_t inStyleIndex) {
   } ;
   return (inStyleIndex < 15) ? array [inStyleIndex] : "" ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //     @u64 generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -1512,6 +1514,7 @@ const GALGAS_TypeDescriptor * GGS_lstring::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lstring ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_lstring::GGS_lstring (void) :
@@ -2511,6 +2514,7 @@ const GALGAS_TypeDescriptor * GGS_lbool::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lbool ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_lbool::GGS_lbool (void) :
@@ -2612,6 +2616,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ("lbigint",
 const GALGAS_TypeDescriptor * GGS_lbigint::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lbigint ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2715,6 +2720,7 @@ const GALGAS_TypeDescriptor * GGS_lchar::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lchar ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_lchar::GGS_lchar (void) :
@@ -2816,6 +2822,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ("lf64",
 const GALGAS_TypeDescriptor * GGS_lf_36__34_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lf_36__34_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2919,6 +2926,7 @@ const GALGAS_TypeDescriptor * GGS_ls_33__32_::staticTypeDescriptor (void) const 
   return & kTypeDescriptor_GALGAS_ls_33__32_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_ls_33__32_::GGS_ls_33__32_ (void) :
@@ -3020,6 +3028,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ("ls64",
 const GALGAS_TypeDescriptor * GGS_ls_36__34_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_ls_36__34_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3123,6 +3132,7 @@ const GALGAS_TypeDescriptor * GGS_lu_33__32_::staticTypeDescriptor (void) const 
   return & kTypeDescriptor_GALGAS_lu_33__32_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_lu_33__32_::GGS_lu_33__32_ (void) :
@@ -3225,6 +3235,7 @@ const GALGAS_TypeDescriptor * GGS_lu_36__34_::staticTypeDescriptor (void) const 
   return & kTypeDescriptor_GALGAS_lu_36__34_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_lu_36__34_::GGS_lu_36__34_ (void) :
@@ -3326,6 +3337,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_range ("range",
 const GALGAS_TypeDescriptor * GGS_range::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_range ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4039,8 +4051,9 @@ const GALGAS_TypeDescriptor * GGS_bigint_3F_::staticTypeDescriptor (void) const 
   return & kTypeDescriptor_GALGAS_bigint_3F_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//Optional @bigint_3F_
+//Optional @bigint?
 //--------------------------------------------------------------------------------------------------
 
 GGS_bigint_3F_::GGS_bigint_3F_ (void) :
@@ -4056,7 +4069,6 @@ AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4146,6 +4158,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringString ("stringString",
 const GALGAS_TypeDescriptor * GGS_stringString::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_stringString ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 

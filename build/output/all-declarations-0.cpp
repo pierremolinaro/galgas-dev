@@ -9504,6 +9504,7 @@ const GALGAS_TypeDescriptor * GGS__5B_forInstructionEnumeratedObjectElementAST_5
   return & kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectElementAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_forInstructionEnumeratedObjectElementAST::GGS_forInstructionEnumeratedObjectElementAST (void) :
@@ -10533,6 +10534,7 @@ const GALGAS_TypeDescriptor * GGS__5B_localConstant_5D_::staticTypeDescriptor (v
   return & kTypeDescriptor_GALGAS__5B_localConstant_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_localConstant::GGS_localConstant (void) :
@@ -11466,6 +11468,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedO
 const GALGAS_TypeDescriptor * GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectForGeneration_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -12708,6 +12711,7 @@ const GALGAS_TypeDescriptor * GGS__5B_switchExtractedValuesAST_5D_::staticTypeDe
   return & kTypeDescriptor_GALGAS__5B_switchExtractedValuesAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_switchExtractedValuesAST::GGS_switchExtractedValuesAST (void) :
@@ -13664,6 +13668,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_extractedAssociatedValueF
 const GALGAS_TypeDescriptor * GGS__5B_extractedAssociatedValueForGeneration_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_extractedAssociatedValueForGeneration_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 

@@ -191,6 +191,7 @@ class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_r
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_collectionValueElementForGeneration_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @collectionValueElementForGeneration struct
 //--------------------------------------------------------------------------------------------------
@@ -786,8 +787,9 @@ class GGS_assignmentSupplementIR final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @assignmentSupplementIR_2E_property struct
+// Phase 1: @assignmentSupplementIR.property struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_assignmentSupplementIR_2E_property final : public AC_GALGAS_root {
@@ -853,6 +855,7 @@ class GGS_assignmentSupplementIR_2E_property final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_property ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: assignmentSupplementIR.property? optional
 //--------------------------------------------------------------------------------------------------
@@ -867,8 +870,6 @@ class GGS_assignmentSupplementIR_2E_property_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_assignmentSupplementIR_2E_property_3F_ (const GGS_assignmentSupplementIR_2E_property & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_assignmentSupplementIR_2E_property_3F_ init_nil (void) ;
@@ -924,8 +925,9 @@ class GGS_assignmentSupplementIR_2E_property_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_property_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @assignmentSupplementIR_2E_subcript struct
+// Phase 1: @assignmentSupplementIR.subcript struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_assignmentSupplementIR_2E_subcript final : public AC_GALGAS_root {
@@ -1002,6 +1004,7 @@ class GGS_assignmentSupplementIR_2E_subcript final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_subcript ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: assignmentSupplementIR.subcript? optional
 //--------------------------------------------------------------------------------------------------
@@ -1016,8 +1019,6 @@ class GGS_assignmentSupplementIR_2E_subcript_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_assignmentSupplementIR_2E_subcript_3F_ (const GGS_assignmentSupplementIR_2E_subcript & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_assignmentSupplementIR_2E_subcript_3F_ init_nil (void) ;
@@ -1392,8 +1393,9 @@ class GGS__5B_templateDelimitor_32_AST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateDelimitor_32_AST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @templateDelimitor_32_AST struct
+// Phase 1: @templateDelimitor2AST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_templateDelimitor_32_AST final : public AC_GALGAS_root {
@@ -1686,6 +1688,7 @@ class GGS__5B_templateReplacementAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateReplacementAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateReplacementAST struct
 //--------------------------------------------------------------------------------------------------
@@ -1957,6 +1960,7 @@ class GGS__5B_lexicalAttributeAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalAttributeAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalAttributeAST struct
@@ -2402,6 +2406,7 @@ class GGS__5B_sentLexicalAttributeAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_sentLexicalAttributeAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
@@ -2706,6 +2711,7 @@ class GGS__5B_lexicalMessageDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalMessageDeclarationAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalMessageDeclarationAST struct
@@ -3150,6 +3156,7 @@ class GGS__5B_lexicalListEntryAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalListEntryAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalListDeclarationAST struct
@@ -3726,6 +3733,7 @@ class GGS__5B_indexingAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_indexingAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @indexingAST struct
 //--------------------------------------------------------------------------------------------------
@@ -4169,6 +4177,7 @@ class GGS__5B_lexicalInstructionAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalInstructionAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalRoutineAST struct
@@ -4627,6 +4636,7 @@ class cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST : public AbstractStron
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @sentLexicalAttributeAST struct
 //--------------------------------------------------------------------------------------------------
@@ -4704,6 +4714,7 @@ class GGS_sentLexicalAttributeAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sentLexicalAttributeAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalListEntryAST struct
@@ -5416,6 +5427,7 @@ class GGS_lexicalTypeEnum final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTypeEnum ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalSentValue struct
 //--------------------------------------------------------------------------------------------------
@@ -6001,6 +6013,7 @@ class GGS__5B_terminalAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_terminalAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalAST struct
 //--------------------------------------------------------------------------------------------------
@@ -6305,6 +6318,7 @@ class GGS__5B_templateDelimitorAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateDelimitorAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateDelimitorAST struct
@@ -6766,6 +6780,7 @@ class GGS__5B_formalInputParameterAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalInputParameterAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalInputParameterAST struct
 //--------------------------------------------------------------------------------------------------
@@ -7109,6 +7124,7 @@ class GGS_xcodeProject final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_xcodeProject ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @sortedLexicalStyle struct
 //--------------------------------------------------------------------------------------------------
@@ -7197,6 +7213,7 @@ class GGS_sortedLexicalStyle final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyle ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: sortedLexicalStyleArray array
@@ -7701,8 +7718,9 @@ class Lexique_projectComponentScanner : public Lexique {
   protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalStyleMap_2E_element struct
+// Phase 1: @lexicalStyleMap.element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lexicalStyleMap_2E_element final : public AC_GALGAS_root {
@@ -7790,6 +7808,7 @@ class GGS_lexicalStyleMap_2E_element final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap_2E_element ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: lexicalStyleMap.element? optional
 //--------------------------------------------------------------------------------------------------
@@ -7804,8 +7823,6 @@ class GGS_lexicalStyleMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_lexicalStyleMap_2E_element_3F_ (const GGS_lexicalStyleMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_lexicalStyleMap_2E_element_3F_ init_nil (void) ;

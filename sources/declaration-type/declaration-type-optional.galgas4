@@ -142,8 +142,8 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis
-    (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (
+    ?![@lstring] ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @string _inProductDirectory,
     let @semanticContext _inSemanticContext,
@@ -161,8 +161,6 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
   //---
     let optionalType = ioTypeMap.typeMapEntryForLKey (self.optionalTypeName)
     let unwrappedType = ioTypeMap.typeMapEntryForLKey (self.unwrappedTypeName)
-//    let correspondingWeakTypeName = makeWeakTypeLName (unwrappedType.definition.typeName)
-//    let correspondingWeakTypeOrNull = ioTypeMap.typeMapEntryOrNullForLKey (correspondingWeakTypeName)
     ioSemanticDeclarationListForGeneration ++= @optionalTypeForGeneration (
       !infoMessage: "optional type " + self.optionalTypeName,
       optionalType,
@@ -189,11 +187,10 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
                                      !@string outHeader) {
     self.unwrappedType.addHeaderFileName1 (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outHeader = @optionalTypeGenerationTemplate.optionalTypeHeader1 (
+    outHeader = optionalTypeHeader1 (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
-      self.unwrappedType.identifierRepresentation,
-      if self.weakType.isNull then "" else self.weakType.identifierRepresentation end
+      self.unwrappedType.identifierRepresentation
     )
     outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
       selfTypeDefinition.typeName.string,
@@ -225,12 +222,11 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
       self.weakType.addHeaderFileName (!?ioInclusionSet)
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outImplementation = @optionalTypeGenerationTemplate.optionalTypeSpecificImplementation (
+    outImplementation = optionalTypeSpecificImplementation (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
       self.unwrappedType.identifierRepresentation,
-      selfTypeDefinition.features.generateCppObjectComparison,
-      if self.weakType.isNull then "" else self.weakType.identifierRepresentation end
+      selfTypeDefinition.features.generateCppObjectComparison
     )
   }
 
@@ -240,23 +236,162 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private filewrapper @optionalTypeGenerationTemplate : "../+generation-templates/type_generation" {
+private func optionalTypeHeader1 (@string TYPE_NAME,
+                                  ?@string TYPE_IDENTIFIER,
+                                  ?@string UNWRAPPED_TYPE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 1: " + TYPE_NAME + " optional")#
+//--------------------------------------------------------------------------------------------------
 
-  template optionalTypeHeader1 : "GALGAS-optional.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?@string UNWRAPPED_TYPE_IDENTIFIER,
-    ?@string WEAK_TYPE_IDENTIFIER // "" if no weak type
-  )
+class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# mValue ;
+  private: OptionalState mState ;
 
-  template optionalTypeSpecificImplementation : "GALGAS-optional.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?@string UNWRAPPED_TYPE_IDENTIFIER,
-    ?@bool GENERATE_COMPARISON,
-    ?@string WEAK_TYPE_IDENTIFIER // "" if no weak type
-  )
+//--------------------------------- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_#(!TYPE_IDENTIFIER)# init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
 
+private func optionalTypeSpecificImplementation (@string TYPE_NAME,
+                                                 ?@string TYPE_IDENTIFIER,
+                                                 ?@string UNWRAPPED_TYPE_IDENTIFIER,
+                                                 ?@bool GENERATE_COMPARISON) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!"Optional @" + TYPE_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+AC_GALGAS_root (),
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# & inSource) :
+AC_GALGAS_root (),
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init_nil (void) {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_#(!TYPE_IDENTIFIER)#::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# () ;
+}
+
+#(
+if GENERATE_COMPARISON then
+)#//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    if (mState < inOperand.mState) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (mState > inOperand.mState) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else if (mState == OptionalState::valuated) {
+      result = mValue.objectCompare (inOperand.mValue) ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+#(
+end
+)#//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
+     #(!^)#const int32_t inIndentation) const {
+  ioString.appendCString ("<optional @") ;
+  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
+  ioString.appendCString (": ") ;
+  switch (mState) {
+  case OptionalState::invalid :
+    ioString.appendCString ("invalid") ;
+    break ;
+  case OptionalState::isNil :
+    ioString.appendCString ("nil") ;
+    break ;
+  case OptionalState::valuated :
+    mValue.description (ioString, inIndentation) ;
+    break ;
+  }
+  ioString.appendCString (">") ;
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

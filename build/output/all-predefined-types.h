@@ -35,7 +35,6 @@
 //--------------------------------------------------------------------------------------------------
 
 String styleNameForIndex (const uint32_t inStyleIndex) ;
-
 //--------------------------------------------------------------------------------------------------
 //  @u64 type
 //--------------------------------------------------------------------------------------------------
@@ -3762,6 +3761,7 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lstring struct
 //--------------------------------------------------------------------------------------------------
@@ -4208,6 +4208,7 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lbool struct
 //--------------------------------------------------------------------------------------------------
@@ -4287,6 +4288,7 @@ class GGS_lbool final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbool ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lbigint struct
@@ -4368,6 +4370,7 @@ class GGS_lbigint final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lchar struct
 //--------------------------------------------------------------------------------------------------
@@ -4448,8 +4451,9 @@ class GGS_lchar final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lchar ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lf_36__34_ struct
+// Phase 1: @lf64 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lf_36__34_ final : public AC_GALGAS_root {
@@ -4528,8 +4532,9 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ls_33__32_ struct
+// Phase 1: @ls32 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ls_33__32_ final : public AC_GALGAS_root {
@@ -4608,8 +4613,9 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_33__32_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ls_36__34_ struct
+// Phase 1: @ls64 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ls_36__34_ final : public AC_GALGAS_root {
@@ -4688,8 +4694,9 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lu_33__32_ struct
+// Phase 1: @lu32 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lu_33__32_ final : public AC_GALGAS_root {
@@ -4768,8 +4775,9 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_33__32_ ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lu_36__34_ struct
+// Phase 1: @lu64 struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lu_36__34_ final : public AC_GALGAS_root {
@@ -4847,6 +4855,7 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_36__34_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @range struct
@@ -5128,6 +5137,7 @@ class GGS_buildOptionInvocationString  {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: bigint? optional
 //--------------------------------------------------------------------------------------------------
@@ -5142,8 +5152,6 @@ class GGS_bigint_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Constructor from unwrapped type
   public: GGS_bigint_3F_ (const GGS_bigint & inSource) ;
-
-//--------------------------------- Constructor from weak type
 
 //--------------------------------- nil initializer
   public: static GGS_bigint_3F_ init_nil (void) ;
@@ -5200,6 +5208,7 @@ class GGS_bigint_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @stringString struct

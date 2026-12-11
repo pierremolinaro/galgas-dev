@@ -395,7 +395,7 @@ proc generateAllGuiComponentsGalgas3 (let @optionComponentMapForGeneration inOpt
   for anOption in inOptionComponentMapForGeneration do
     let swiftuiFileName = "SettingsView.swift"
     ioSwiftAllProductFileList ++= swiftuiFileName
-    let swiftui_string = @guiGenerationTemplates.swiftui_gui_implementation (
+    let swiftui_string = swiftui_gui_implementation (
       anOption.mGuiComponentContext
     )
     @string.generateFileWithPattern (
@@ -413,14 +413,130 @@ proc generateAllGuiComponentsGalgas3 (let @optionComponentMapForGeneration inOpt
 }
 
 //--------------------------------------------------------------------------------------------------
-//         G E N E R A T I O N    T E M P L A T E S
+
+private func swiftui_gui_implementation (?@guiAnalysisContext GUI_CONTEXT) -> @string {
+  result = """
+
+import SwiftUI
+import UniformTypeIdentifiers
+
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @guiGenerationTemplates : "+generation-templates/gui_generation" {
+extension UTType {
+#(for (lkey, *, *) in GUI_CONTEXT.mExtensionMap do
+)#  nonisolated static let #(!lkey.string.identifierRepresentation)# = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".#(!lkey.string.lowercased)#")\n#(
+end
+)#}
 
-  template swiftui_gui_implementation : "gui-implementation-swiftui.swift.galgasTemplate" (
-    ?@guiAnalysisContext GUI_CONTEXT
-  )
+//--------------------------------------------------------------------------------------------------
+
+extension ProjectDocument {
+  static let readableContentTypes : [UTType] = [#(
+for (lkey, *, *) in GUI_CONTEXT.mExtensionMap
+  do )#.#(!lkey.string.identifierRepresentation
+  between )#, #(
+end
+)#]
+}
+
+//--------------------------------------------------------------------------------------------------
+//    Project file extensions
+//--------------------------------------------------------------------------------------------------
+
+let projectFileExtensions = Set ([#(
+for (lkey, *, *) in GUI_CONTEXT.mExtensionMap
+  do !lkey.string.lowercased.utf8RepresentationEscapingQuestionMark
+  between )#, #(
+end
+)#])
+
+//--------------------------------------------------------------------------------------------------
+//   Scanner for a given extension
+//--------------------------------------------------------------------------------------------------
+
+@MainActor func scannerFor (extension inExtension : String) -> AbstractScanner? {
+  var result : AbstractScanner? = nil
+  let fileExtension = inExtension.lowercased ()\n#(
+for (lkey, mLexiqueName, *) in GUI_CONTEXT.mExtensionMap
+  before )#  if#(
+  do )# fileExtension == #(!lkey.string.lowercased.utf8RepresentationEscapingQuestionMark)# {\n#(
+     )#    result = ScannerFor_#(!mLexiqueName)# ()\n#(
+  between )#  }else if#(
+  after )#  }\n#(
+end
+)#  return result
+}
+
+//--------------------------------------------------------------------------------------------------
+// Setting View
+//--------------------------------------------------------------------------------------------------
+
+struct SettingsView : View {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  enum SidebarItem {
+    case commandLineOptions
+    case editorSettings
+    case allocationDebugView
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  @State private var mSelection : SidebarItem = .commandLineOptions
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  @ViewBuilder var body : some View {
+    NavigationSplitView {
+      List(selection: self.$mSelection) {
+        Text ("Options").tag (SidebarItem.commandLineOptions)
+        Text ("Editor Settings").tag (SidebarItem.editorSettings)
+        Text ("Allocation Debug").tag (SidebarItem.allocationDebugView)
+      }
+      .toolbar (removing: .sidebarToggle)
+    } detail: {
+      switch self.mSelection {
+        case .commandLineOptions : OptionView ()
+        case .editorSettings : EditorSettingView ()
+        case .allocationDebugView : AllocationDebugView ()
+      }
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+
+#(for (aLexique) in GUI_CONTEXT.mWithLexiqueList do
+)#//--------------------------------------------------------------------------------------------------
+//   Popup list data for '#(!aLexique.mLexiqueClassName)#' lexique
+//--------------------------------------------------------------------------------------------------
+
+let gPopUpData_#(!aLexique.mLexiqueClassName)# : [[UInt16]] = [
+#(  for (aLabel) in aLexique.mLabels do
+)#  [#(!aLabel.mLeadingCharacterStrippedCount.string)#, // Leading character count to strip\n#(
+      for (entry) in aLabel.mTerminalList
+      do )#    #(!aLexique.mLexiqueClassName)#_1_#(!entry.mTerminal.string.identifierRepresentation)#, #(!entry.mDisplayFlags.string
+      between )#,\n#(
+      end    
+    )#\n  ]#(
+  between )#,\n#(
+  end
+)#
+]
+
+//--------------------------------------------------------------------------------------------------
+//   Block Comment for '#(!aLexique.mLexiqueClassName)#' lexique
+//--------------------------------------------------------------------------------------------------
+
+let gLineComment_#(!aLexique.mLexiqueClassName)# : String? = #(if aLexique.mBlockComment.count == 0 then )#nil#( else !aLexique.mBlockComment.utf8Representation end)#
+
+#(end)#
+//--------------------------------------------------------------------------------------------------
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

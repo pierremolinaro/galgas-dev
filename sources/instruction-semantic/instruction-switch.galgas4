@@ -145,10 +145,10 @@ final class @switchInstructionAST : @semanticInstructionAST {
                             ?![@semanticInstructionForGeneration] ioInstructionListForGeneration,
                             ?!@localVarManager ioVariableMap) {
   //--- Analyze switch expression
-    self.mSwitchExpression.analyzeSemanticExpression
-      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+    self.mSwitchExpression.analyzeSemanticExpression (
+      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
-      !inferenceType: @unifiedTypeMapEntry.null,
+      !inferenceType: .null,
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
@@ -203,7 +203,8 @@ final class @switchInstructionAST : @semanticInstructionAST {
                 extractedAssociatedValuesForGeneration ++= @(
                   descriptor.type,
                   cppName,
-                  descriptor.name)
+                  descriptor.name
+                )
                 if associatedValue.mExtractedValueName.string != "" then
                   if associatedValue.mMarkedAsUnused then
                     !?ioVariableMap.insertUsedLocalConstant (

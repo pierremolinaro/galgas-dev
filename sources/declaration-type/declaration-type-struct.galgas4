@@ -361,7 +361,7 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
       property.typeEntry.addHeaderFileName1 (!?ioInclusionSet)
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outHeader = @structureGenerationTemplate.structTypeHeader1 (
+    outHeader = structTypeHeader1 (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
       self.mTypedPropertyList
@@ -393,7 +393,7 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
     !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outImplementation = @structureGenerationTemplate.structTypeSpecificImplementation (
+    outImplementation = structTypeSpecificImplementation (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
       self.mTypedPropertyList,
@@ -411,24 +411,191 @@ final class @structTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @structureGenerationTemplate : "../+generation-templates/type_generation" {
+private func structTypeHeader1 (@string TYPE_NAME,
+                                ?@string TYPE_IDENTIFIER,
+                                ?[@typedProperty] PROPERTY_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 1: @" + TYPE_NAME + " struct")#
+//--------------------------------------------------------------------------------------------------
 
-  template structTypeHeader1 : "GALGAS-struct.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@typedProperty] PROPERTY_LIST
-  )
+class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+//--------------------------------- Properties
+#(
+for (property) in PROPERTY_LIST do
+  )#  public: GGS_#(!property.typeEntry.identifierRepresentation)# mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
+  )#  public: inline GGS_#(!property.typeEntry.identifierRepresentation)# readProperty_#(!property.name.string.identifierRepresentation)# (void) const {\n#(
+  )#    return mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
+  )#  }\n\n#(
+end
+)#//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
 
-  template structTypeSpecificImplementation  :"GALGAS-struct.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@typedProperty] PROPERTY_LIST,
-    ?[@typedProperty] INITIALIZER_ARGUMENT_LIST,
-    ?@string CONSTRUCTOR_INITIALIZATION_CODE,
-    ?@bool CONSTRUCTOR_NEEDS_COMPILER_VAR,
-    ?@bool GENERATE_SYNTHETIZED_INITIALIZER,
-    ?@bool GENERATE_COMPARISON
-  )  
+//--------------------------------- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//--------------------------------- Property setters
+#(
+for (property) in PROPERTY_LIST do
+  )#  public: inline void setter_set#(!property.name.string.capitalizingFirstCharacter.identifierRepresentation)# (const GGS_#(!property.typeEntry.identifierRepresentation)# & inValue COMMA_UNUSED_LOCATION_ARGS) {\n#(
+  )#    mProperty_#(!property.name.string.identifierRepresentation)# = inValue ;\n#( 
+  )#  }\n\n#(
+end)#//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (#(?^
+for (property) in PROPERTY_LIST
+  do )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation
+  between )#,\n#(!^
+end)#) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func structTypeSpecificImplementation (@string TYPE_NAME,
+                                               ?@string TYPE_IDENTIFIER,
+                                               ?[@typedProperty] PROPERTY_LIST,
+                                               ?[@typedProperty] INITIALIZER_ARGUMENT_LIST,
+                                               ?@string CONSTRUCTOR_INITIALIZATION_CODE,
+                                               ?@bool CONSTRUCTOR_NEEDS_COMPILER_VAR,
+                                               ?@bool GENERATE_SYNTHETIZED_INITIALIZER,
+                                               ?@bool GENERATE_COMPARISON) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+#(
+for (property) in PROPERTY_LIST
+  do )#mProperty_#(!property.name.string.identifierRepresentation)# ()#(
+  between )#,\n#(
+end)# {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
+#(
+for (property) in PROPERTY_LIST
+  do )#mProperty_#(!property.name.string.identifierRepresentation)# (inSource.mProperty_#(!property.name.string.identifierRepresentation)#)#(
+  between )#,\n#(
+end
+)# {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) {
+#(
+for (property) in PROPERTY_LIST
+  do )#  mProperty_#(!property.name.string.identifierRepresentation)# = inSource.mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
+end
+)#  return *this ;
+}
+
+#(
+if GENERATE_SYNTHETIZED_INITIALIZER then
+)#//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::#(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(?^
+  for (argument) in INITIALIZER_ARGUMENT_LIST do
+    )#const GGS_#(!argument.typeEntry.identifierRepresentation)# & in_#(!argument.name.string.identifierRepresentation)#,\n#(!^
+  end
+          )#Compiler * inCompiler
+          #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  result.setInitializedProperties (inCompiler) ;
+#(
+  for (argument) in INITIALIZER_ARGUMENT_LIST do
+    )#  result.mProperty_#(!argument.name.string.identifierRepresentation)# = in_#(!argument.name.string.identifierRepresentation)# ;\n#(
+  end
+)#  return result ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::setInitializedProperties (#(
+if CONSTRUCTOR_NEEDS_COMPILER_VAR then
+  )#Compiler * inCompiler#(
+else
+ )#Compiler * /* inCompiler */#(
+end
+)#) {
+#(!CONSTRUCTOR_INITIALIZATION_CODE)#}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (#(?^
+for (property) in PROPERTY_LIST
+  do (IDX) )#const GGS_#(!property.typeEntry.identifierRepresentation)# & inOperand#(!IDX.string
+  between )#,\n#(!^
+end)#) :\n#(
+for (property) in PROPERTY_LIST do (IDX)
+  )#mProperty_#(!property.name.string.identifierRepresentation)# (inOperand#(!IDX.string)#)#(
+  between )#,\n#(
+end
+)# {
+}
+
+#(if GENERATE_COMPARISON then)#//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+   ComparisonResult result = ComparisonResult::operandEqual ;
+#(for (property) in PROPERTY_LIST do
+  )#  if (result == ComparisonResult::operandEqual) {\n#(
+  )#    result = mProperty_#(!property.name.string.identifierRepresentation)#.objectCompare (inOperand.mProperty_#(!property.name.string.identifierRepresentation)#) ;\n#(
+  )#  }\n#(
+end
+)#  return result ;
+}
+
+#(end)#//--------------------------------------------------------------------------------------------------
+
+bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
+  return #(
+    for (property) in PROPERTY_LIST
+      do )#mProperty_#(!property.name.string.identifierRepresentation)#.isValid ()#(
+      between )# && #(
+    end
+)# ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
+#(  for (property) in PROPERTY_LIST
+    do )#  mProperty_#(!property.name.string.identifierRepresentation)#.drop () ;\n#(
+  end
+)#}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
+                              #(!^)#const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @#(!TYPE_NAME)#:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+#(
+for (property) in PROPERTY_LIST
+  do)#    mProperty_#(!property.name.string.identifierRepresentation)#.description (ioString, inIndentation+1) ;\n#(
+  between )#    ioString.appendCString (", ") ;\n#(
+end
+)#  }
+  ioString.appendCString (">") ;
+}
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -261,10 +261,9 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outHeader = @structGenerationTemplate.optionSetTypeHeader1 (
+    outHeader = optionSetTypeHeader1 (
       selfTypeDefinition.typeName.string,
-      selfTypeDefinition.typeName.string.identifierRepresentation,
-      self.mFlagList
+      selfTypeDefinition.typeName.string.identifierRepresentation
     )
     outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
       selfTypeDefinition.typeName.string,
@@ -291,7 +290,7 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
                                               ?!@stringset ioInclusionSet,
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
-    outImplementation = @structGenerationTemplate.optionSetTypeSpecificImplementation (
+    outImplementation = optionSetTypeSpecificImplementation (
       self.mSelfTypeEntry.definition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
       self.mFlagList,
@@ -306,21 +305,218 @@ final class @optionSetTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @structGenerationTemplate : "../+generation-templates/type_generation" {
+private func optionSetTypeHeader1 (@string TYPE_NAME,
+                                   ?@string TYPE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 1: optionset @" + TYPE_NAME)#
+//--------------------------------------------------------------------------------------------------
 
-  template optionSetTypeHeader1 : "GALGAS-option_set.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@lstring] SLOT_LIST
-  )
+class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  private: uint64_t mFlags ;
+  private: bool mIsValid ;
 
-  template optionSetTypeSpecificImplementation : "GALGAS-option_set.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@lstring] SLOT_LIST,
-    ?@bigint FULL_SET,
-    ?@bool EQUATABLE
-  )
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+
+//--------------------------------- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//--------------------------------- Private constructor
+  private: GGS_#(!TYPE_IDENTIFIER)# (const uint64_t inFlags) ;
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
+
+private func optionSetTypeSpecificImplementation (@string TYPE_NAME,
+                                                  ?@string TYPE_IDENTIFIER,
+                                                  ?[@lstring] SLOT_LIST,
+                                                  ?@bigint FULL_SET,
+                                                  ?@bool EQUATABLE) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+AC_GALGAS_root (),
+mFlags (0),
+mIsValid (false) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const uint64_t inFlags) :
+AC_GALGAS_root (),
+mFlags (inFlags),
+mIsValid (true) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  return GGS_#(!TYPE_IDENTIFIER)# (0) ;
+}
+
+#(for (mValue) in SLOT_LIST do (idx)
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!mValue.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_#(!TYPE_IDENTIFIER)# (uint64_t (1) << #(!idx.string)#) ;
+}
+
+#(end
+if EQUATABLE then
+)#//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+   ComparisonResult result = ComparisonResult::invalid ;
+   if (mIsValid && inOperand.mIsValid) {
+     result = ComparisonResult::operandEqual ;
+     if (mFlags < inOperand.mFlags) {
+       result = ComparisonResult::firstOperandLowerThanSecond ;
+     }else if (mFlags > inOperand.mFlags) {
+       result = ComparisonResult::firstOperandGreaterThanSecond ;
+     }
+   }
+  return result ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+
+bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
+  return mIsValid ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_contains (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+            #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inOperand.isValid ()) {
+    result = GGS_bool ((mFlags & inOperand.mFlags) != 0) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::andAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+         #(!^)#Compiler * /* inCompiler */
+         #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mFlags &= inOperand.mFlags ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::orAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+         #(!^)#Compiler * /* inCompiler */
+         #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mFlags |= inOperand.mFlags ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::xorAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+         #(!^)#Compiler * /* inCompiler */
+         #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mFlags ^= inOperand.mFlags ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::minusAssignOperation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# inOperand,
+          #(!^)#Compiler * /* inCompiler */
+          #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  if (isValid () && inOperand.isValid ()) {
+    mFlags &= ~ inOperand.mFlags ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_or (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+                                      #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (mIsValid && inOperand.mIsValid) {
+    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags | inOperand.mFlags) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_and (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+                                      #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (mIsValid && inOperand.mIsValid) {
+    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags & inOperand.mFlags) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_xor (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand
+                                      #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (mIsValid && inOperand.mIsValid) {
+    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags ^ inOperand.mFlags) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::subtract_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,
+                 #(!^)#Compiler * /* inCompiler */
+                 #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (mIsValid && inOperand.mIsValid) {
+    result = GGS_#(!TYPE_IDENTIFIER)# (mFlags & ~ inOperand.mFlags) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_tilde (UNUSED_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (mIsValid) {
+    result = GGS_#(!TYPE_IDENTIFIER)# (uint64_t (#(!FULL_SET.hexString)#) ^ mFlags) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
+                              #(!^)#const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<optionset @#(!TYPE_NAME)#:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+#(
+for (mValue) in SLOT_LIST do (idx)
+   )#    if ((mFlags & (uint64_t (1) << #(!idx.string)#)) != 0) {\n#(
+   )#      ioString.appendCString (" #(!mValue.string)#") ;\n#(
+   )#    }\n#(
+end
+)#  }
+  ioString.appendCString (">") ;
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
