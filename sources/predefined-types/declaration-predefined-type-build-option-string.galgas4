@@ -164,7 +164,7 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                     !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outHeader = @buildOptionStringGenerationTemplate.buildOptionTypeHeader1 (
+    outHeader = buildOptionTypeHeader1 (
       selfTypeDefinition.typeName.string,
       selfTypeDefinition.typeName.string.identifierRepresentation
     )
@@ -183,8 +183,7 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
                                               !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outImplementation = @buildOptionStringGenerationTemplate.buildOptionTypeSpecificImplementation (
-      selfTypeDefinition.typeName.string,
+    outImplementation = buildOptionTypeSpecificImplementation (
       selfTypeDefinition.typeName.string.identifierRepresentation,
       self.boolBuildOptionArray,
       self.u32BuildOptionArray,
@@ -198,21 +197,58 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @buildOptionStringGenerationTemplate : "../+generation-templates/type_generation" {
+private func buildOptionTypeHeader1 (@string TYPE_NAME,
+                                     @string TYPE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Package #(!TYPE_NAME)#
+//--------------------------------------------------------------------------------------------------
 
-  template buildOptionTypeHeader1 : "buildOptionString.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER
-  )
+class GGS_#(!TYPE_IDENTIFIER)#  {
 
-  template buildOptionTypeSpecificImplementation : "buildOptionString.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?[@projectBuildOption] BOOL_OPTION_ARRAY,
-    ?[@projectBuildOption] UINT_OPTION_ARRAY,
-    ?[@projectBuildOption] STRING_OPTION_ARRAY
-  )
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
+
+private func buildOptionTypeSpecificImplementation (@string TYPE_IDENTIFIER,
+                                                    ?[@projectBuildOption] BOOL_OPTION_ARRAY,
+                                                    ?[@projectBuildOption] UINT_OPTION_ARRAY,
+                                                    ?[@projectBuildOption] STRING_OPTION_ARRAY) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//                               Bool options
+#(for (sortedOption) in BOOL_OPTION_ARRAY do
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_string ()) ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+//                               U32 options
+#(for (sortedOption) in UINT_OPTION_ARRAY do
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_string ()) ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+//                              String options
+#(for (sortedOption) in STRING_OPTION_ARRAY do
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_string ()) ;
+}
+#(end)#
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
 

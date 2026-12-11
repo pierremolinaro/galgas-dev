@@ -1202,7 +1202,7 @@ void cPtr_buildOptionStringTypeForGeneration::method_appendDeclaration_31_ (GGS_
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_buildOptionStringTypeForGeneration temp_0 = this ;
   GGS_unifiedTypeDefinition var_selfTypeDefinition_7962 = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 166)) ;
-  outArgument_outHeader = GGS_buildOptionStringGenerationTemplate::class_func_buildOptionTypeHeader_31_ (var_selfTypeDefinition_7962.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_7962.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 169)), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 167)) ;
+  outArgument_outHeader = function_buildOptionTypeHeader_31_ (var_selfTypeDefinition_7962.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_7962.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 169)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 167)) ;
   const GGS_buildOptionStringTypeForGeneration temp_1 = this ;
   outArgument_outHeader.plusAssignOperation(GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (var_selfTypeDefinition_7962.readProperty_typeName ().readProperty_string (), extensionGetter_identifierRepresentation (temp_1.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 173)), var_selfTypeDefinition_7962.readProperty_classFunctionMap (), var_selfTypeDefinition_7962.readProperty_classMethodMap (), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 171)), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 171)) ;
 }
@@ -1219,12 +1219,90 @@ void cPtr_buildOptionStringTypeForGeneration::method_appendSpecificImplementatio
   const GGS_buildOptionStringTypeForGeneration temp_0 = this ;
   extensionMethod_addHeaderFileName (temp_0.readProperty_mSelfTypeEntry (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 184)) ;
   const GGS_buildOptionStringTypeForGeneration temp_1 = this ;
-  GGS_unifiedTypeDefinition var_selfTypeDefinition_8864 = extensionGetter_definition (temp_1.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 185)) ;
+  GGS_unifiedTypeDefinition var_selfTypeDefinition_8827 = extensionGetter_definition (temp_1.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 185)) ;
   const GGS_buildOptionStringTypeForGeneration temp_2 = this ;
   const GGS_buildOptionStringTypeForGeneration temp_3 = this ;
   const GGS_buildOptionStringTypeForGeneration temp_4 = this ;
-  outArgument_outImplementation = GGS_buildOptionStringGenerationTemplate::class_func_buildOptionTypeSpecificImplementation (var_selfTypeDefinition_8864.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_8864.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 188)), temp_2.readProperty_boolBuildOptionArray (), temp_3.readProperty_u_33__32_BuildOptionArray (), temp_4.readProperty_stringBuildOptionArray (), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 186)) ;
+  outArgument_outImplementation = function_buildOptionTypeSpecificImplementation (var_selfTypeDefinition_8827.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 187)), temp_2.readProperty_boolBuildOptionArray (), temp_3.readProperty_u_33__32_BuildOptionArray (), temp_4.readProperty_stringBuildOptionArray (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 186)) ;
 }
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'buildOptionTypeHeader1'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_string function_buildOptionTypeHeader_31_ (const GGS_string & constinArgument_TYPE_5F_NAME,
+                                               const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
+                                               Compiler * inCompiler
+                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string result ; // Returned variable
+  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//   Package ") ;
+  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
+  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.appendCString ("  {\n\n") ;
+  result = str0 ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'buildOptionTypeSpecificImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_string function_buildOptionTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
+                                                           const GGS__5B_projectBuildOption_5D_ & constinArgument_BOOL_5F_OPTION_5F_ARRAY,
+                                                           const GGS__5B_projectBuildOption_5D_ & constinArgument_UINT_5F_OPTION_5F_ARRAY,
+                                                           const GGS__5B_projectBuildOption_5D_ & constinArgument_STRING_5F_OPTION_5F_ARRAY,
+                                                           Compiler * inCompiler
+                                                           COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string result ; // Returned variable
+  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//                               Bool options\n") ;
+  UpEnumerator__5B_projectBuildOption_5D_ enumerator_10391 (constinArgument_BOOL_5F_OPTION_5F_ARRAY) ;
+  while (enumerator_10391.hasCurrentObject ()) {
+  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
+  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.appendCString ("::class_func_") ;
+  str0.plusAssignOperation (enumerator_10391.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 224)), inCompiler COMMA_HERE) ;
+  str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_string (gBuildOption_") ;
+  str0.plusAssignOperation (enumerator_10391.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 225)), inCompiler COMMA_HERE) ;
+  str0.appendCString (".readProperty_string ()) ;\n}\n\n") ;
+    enumerator_10391.gotoNextObject () ;
+  }
+  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//                               U32 options\n") ;
+  UpEnumerator__5B_projectBuildOption_5D_ enumerator_10954 (constinArgument_UINT_5F_OPTION_5F_ARRAY) ;
+  while (enumerator_10954.hasCurrentObject ()) {
+  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
+  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.appendCString ("::class_func_") ;
+  str0.plusAssignOperation (enumerator_10954.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 234)), inCompiler COMMA_HERE) ;
+  str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_string (gBuildOption_") ;
+  str0.plusAssignOperation (enumerator_10954.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 235)), inCompiler COMMA_HERE) ;
+  str0.appendCString (".readProperty_string ()) ;\n}\n\n") ;
+    enumerator_10954.gotoNextObject () ;
+  }
+  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//                              String options\n") ;
+  UpEnumerator__5B_projectBuildOption_5D_ enumerator_11519 (constinArgument_STRING_5F_OPTION_5F_ARRAY) ;
+  while (enumerator_11519.hasCurrentObject ()) {
+  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
+  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
+  str0.appendCString ("::class_func_") ;
+  str0.plusAssignOperation (enumerator_11519.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 244)), inCompiler COMMA_HERE) ;
+  str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_string (gBuildOption_") ;
+  str0.plusAssignOperation (enumerator_11519.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 245)), inCompiler COMMA_HERE) ;
+  str0.appendCString (".readProperty_string ()) ;\n}\n") ;
+    enumerator_11519.gotoNextObject () ;
+  }
+  str0.appendCString ("\n\n") ;
+  result = str0 ;
+//---
+  return result ;
+}
+
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -7435,211 +7513,6 @@ GGS_string function_optionSetTypeHeader_31_ (const GGS_string & constinArgument_
   str0.appendCString (" (void) ;\n\n//--------------------------------- Private constructor\n  private: GGS_") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
   str0.appendCString (" (const uint64_t inFlags) ;\n\n") ;
-  result = str0 ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'optionSetTypeSpecificImplementation'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string function_optionSetTypeSpecificImplementation (const GGS_string & constinArgument_TYPE_5F_NAME,
-                                                         const GGS_string & constinArgument_TYPE_5F_IDENTIFIER,
-                                                         const GGS__5B_lstring_5D_ & constinArgument_SLOT_5F_LIST,
-                                                         const GGS_bigint & constinArgument_FULL_5F_SET,
-                                                         const GGS_bool & constinArgument_EQUATABLE,
-                                                         Compiler * inCompiler
-                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  uint32_t column0 = 0 ; 
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (void) :\nAC_GALGAS_root (),\nmFlags (0),\nmIsValid (false) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (const uint64_t inFlags) :\nAC_GALGAS_root (),\nmFlags (inFlags),\nmIsValid (true) {\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {\n  return GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (0) ;\n}\n\n") ;
-  UpEnumerator__5B_lstring_5D_ enumerator_14587 (constinArgument_SLOT_5F_LIST) ;
-  GGS_u_33__32_ index_14582 (uint32_t (0)) ;
-  while (enumerator_14587.hasCurrentObject ()) {
-  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::class_func_") ;
-  str0.plusAssignOperation (enumerator_14587.current_entry (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-type-optionset.galgas4", 366)), inCompiler COMMA_HERE) ;
-  str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (uint64_t (1) << ") ;
-  str0.plusAssignOperation (index_14582.getter_string (SOURCE_FILE ("declaration-type-optionset.galgas4", 367)), inCompiler COMMA_HERE) ;
-  str0.appendCString (") ;\n}\n\n") ;
-    enumerator_14587.gotoNextObject () ;
-    index_14582.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 363)) ;
-  }
-  GalgasBool test_1 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_1) {
-    test_1 = constinArgument_EQUATABLE.boolEnum () ;
-    if (GalgasBool::boolTrue == test_1) {
-    str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nComparisonResult GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-    str0.appendCString ("::objectCompare (const GGS_") ;
-    str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-    str0.appendCString (" & inOperand) const {\n   ComparisonResult result = ComparisonResult::invalid ;\n   if (mIsValid && inOperand.mIsValid) {\n     result = ComparisonResult::operandEqual ;\n     if (mFlags < inOperand.mFlags) {\n       result = ComparisonResult::firstOperandLowerThanSecond ;\n     }else if (mFlags > inOperand.mFlags) {\n       result = ComparisonResult::firstOperandGreaterThanSecond ;\n     }\n   }\n  return result ;\n}\n\n") ;
-    }
-  }
-  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nbool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::isValid (void) const {\n  return mIsValid ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_bool GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::getter_contains (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" & inOperand\n            ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_bool result ;\n  if (isValid () && inOperand.isValid ()) {\n    result = GGS_bool ((mFlags & inOperand.mFlags) != 0) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::andAssignOperation (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" inOperand,\n         ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("Compiler * /* inCompiler */\n         ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags &= inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::orAssignOperation (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" inOperand,\n         ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("Compiler * /* inCompiler */\n         ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags |= inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::xorAssignOperation (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" inOperand,\n         ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("Compiler * /* inCompiler */\n         ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags ^= inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::minusAssignOperation (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" inOperand,\n          ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("Compiler * /* inCompiler */\n          ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) {\n  if (isValid () && inOperand.isValid ()) {\n    mFlags &= ~ inOperand.mFlags ;\n  }\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::operator_or (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" & inOperand\n                                      ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (mFlags | inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::operator_and (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" & inOperand\n                                      ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (mFlags & inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::operator_xor (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" & inOperand\n                                      ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (mFlags ^ inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::subtract_operation (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("const GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" & inOperand,\n                 ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("Compiler * /* inCompiler */\n                 ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("COMMA_UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" result ;\n  if (mIsValid && inOperand.mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (mFlags & ~ inOperand.mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nGGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::operator_tilde (UNUSED_LOCATION_ARGS) const {\n  GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" result ;\n  if (mIsValid) {\n    result = GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (uint64_t (") ;
-  str0.plusAssignOperation (constinArgument_FULL_5F_SET.getter_hexString (SOURCE_FILE ("declaration-type-optionset.galgas4", 495)), inCompiler COMMA_HERE) ;
-  str0.appendCString (") ^ mFlags) ;\n  }\n  return result ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nvoid GGS_") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString ("::description (") ;
-  column0 = str0.currentColumn () ;
-  str0.appendCString ("String & ioString,\n                              ") ;
-  str0.appendSpacesUntilColumn (column0) ;
-  str0.appendCString ("const int32_t /* inIndentation */) const {\n  ioString.appendCString (\"<optionset @") ;
-  str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString (":\") ;\n  if (! isValid ()) {\n    ioString.appendCString (\" not built\") ;\n  }else{\n") ;
-  UpEnumerator__5B_lstring_5D_ enumerator_20296 (constinArgument_SLOT_5F_LIST) ;
-  GGS_u_33__32_ index_20291 (uint32_t (0)) ;
-  while (enumerator_20296.hasCurrentObject ()) {
-  str0.appendCString ("    if ((mFlags & (uint64_t (1) << ") ;
-  str0.plusAssignOperation (index_20291.getter_string (SOURCE_FILE ("declaration-type-optionset.galgas4", 510)), inCompiler COMMA_HERE) ;
-  str0.appendCString (")) != 0) {\n") ;
-  str0.appendCString ("      ioString.appendCString (\" ") ;
-  str0.plusAssignOperation (enumerator_20296.current_entry (HERE).readProperty_string (), inCompiler COMMA_HERE) ;
-  str0.appendCString ("\") ;\n") ;
-  str0.appendCString ("    }\n") ;
-    enumerator_20296.gotoNextObject () ;
-    index_20291.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("declaration-type-optionset.galgas4", 509)) ;
-  }
-  str0.appendCString ("  }\n  ioString.appendCString (\">\") ;\n}\n\n") ;
   result = str0 ;
 //---
   return result ;

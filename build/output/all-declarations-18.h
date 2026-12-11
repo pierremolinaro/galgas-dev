@@ -79,6 +79,30 @@ void routine_enterModifierWith_32_InputArguments_26__26__3F_arg_31_TypeName_3F_a
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'buildOptionTypeHeader1'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_buildOptionTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                     const class GGS_string & constinArgument1,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'buildOptionTypeSpecificImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_buildOptionTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                                 const class GGS__5B_projectBuildOption_5D_ & constinArgument1,
+                                                                 const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                                 const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'appendPredefinedArrayTypeAST&?'
 //
 //--------------------------------------------------------------------------------------------------

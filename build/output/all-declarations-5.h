@@ -1271,47 +1271,6 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 
 
 //--------------------------------------------------------------------------------------------------
-// Filewrapper buildOptionStringGenerationTemplate
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_buildOptionStringGenerationTemplate ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_buildOptionStringGenerationTemplate final {
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_string class_func_buildOptionTypeHeader_31_ (const class GGS_string & inOperand0,
-                                                                        const class GGS_string & inOperand1,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_buildOptionTypeSpecificImplementation (const class GGS_string & inOperand0,
-                                                                                    const class GGS_string & inOperand1,
-                                                                                    const class GGS__5B_projectBuildOption_5D_ & inOperand2,
-                                                                                    const class GGS__5B_projectBuildOption_5D_ & inOperand3,
-                                                                                    const class GGS__5B_projectBuildOption_5D_ & inOperand4,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @u_36__34_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
 

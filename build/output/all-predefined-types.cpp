@@ -3869,6 +3869,7 @@ GGS_string GGS_buildOptionValue::class_func_extractLIBPMOption (UNUSED_LOCATION_
   return GGS_string (gBuildOption_extractLIBPMOption.readProperty_value ()) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
 //--------------------------------------------------------------------------------------------------
@@ -4009,34 +4010,30 @@ GGS_string GGS_buildOptionInvocationString::class_func_max_5F_warnings (UNUSED_L
 //                              String options
 //--------------------------------------------------------------------------------------------------
 
-
 GGS_string GGS_buildOptionInvocationString::class_func_emit_5F_issue_5F_json_5F_file (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_string ()) ;
 }
 //--------------------------------------------------------------------------------------------------
-
 
 GGS_string GGS_buildOptionInvocationString::class_func_outputKeywordList (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_outputKeywordList.readProperty_string ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-
 GGS_string GGS_buildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_mode.readProperty_string ()) ;
 }
 //--------------------------------------------------------------------------------------------------
-
 
 GGS_string GGS_buildOptionInvocationString::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_create_5F_project.readProperty_string ()) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-
 GGS_string GGS_buildOptionInvocationString::class_func_extractLIBPMOption (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_extractLIBPMOption.readProperty_string ()) ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @bigint? generic code implementation
