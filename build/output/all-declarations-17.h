@@ -306,6 +306,16 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'swiftUILexicalStyles'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_swiftUILexicalStyles (const class GGS_sortedLexicalStyleArray & constinArgument0,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'updateLIBPMatPath?'
 //
 //--------------------------------------------------------------------------------------------------

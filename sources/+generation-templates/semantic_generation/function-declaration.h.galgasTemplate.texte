@@ -1,0 +1,17 @@
+//--------------------------------------------------------------------------------------------------
+//
+//#(!"Function '" + FUNCTION_NAME + "'")#
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!RETURN_TYPE_IDENTIFIER)# function_#(![FUNCTION_NAME identifierRepresentation])# (#(?^
+  for (formalArg) in FORMAL_ARGUMENT_LIST do (IDX)
+    if formalArg.mIsConstant then
+      )#const class GGS_#( ![formalArg.mFormalArgumentType identifierRepresentation] )# & constinArgument#( ![IDX string])#,\n#(!^
+    else
+      )#class GGS_#( ![formalArg.mFormalArgumentType identifierRepresentation] )# inArgument#( ![IDX string])#,\n#(!^
+    end
+  end
+  )#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) ;
+

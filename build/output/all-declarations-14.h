@@ -8,6 +8,7 @@
 
 #include "all-declarations-13.h"
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexiqueDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -29,6 +30,8 @@ class GGS_lexiqueDeclarationForGeneration : public GGS_semanticDeclarationWithHe
   public: class GGS_string readProperty_mCppContents (void) const ;
 
   public: class GGS_string readProperty_mSwiftUIImplementation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -67,6 +70,7 @@ class GGS_lexiqueDeclarationForGeneration : public GGS_semanticDeclarationWithHe
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueDeclarationForGeneration ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexiqueDeclarationForGeneration class
@@ -110,6 +114,8 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_string mProperty_mLexiqueName ;
   public: GGS_string mProperty_mSuperLexiqueName ;
@@ -146,6 +152,8 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @primitiveTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -163,6 +171,8 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
   public: class GGS_string readProperty_mCppDeclarationString (void) const ;
 
   public: class GGS_bool readProperty_isPackage (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -199,6 +209,7 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_primitiveTypeForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @primitiveTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -220,6 +231,8 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 //--- Extension func appendPrimitiveTypeDeclaration
   public: virtual class GGS_string getter_appendPrimitiveTypeDeclaration (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+
 
 //--- Properties
   public: GGS_string mProperty_mPredefinedTypeName ;
@@ -251,6 +264,7 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -1531,6 +1545,7 @@ class cParser_galgas_34_InstructionsSyntax {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @superMethodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1546,6 +1561,8 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1580,6 +1597,7 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superMethodCallInstructionAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @superMethodCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1610,6 +1628,8 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mMethodName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
@@ -1637,6 +1657,7 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //

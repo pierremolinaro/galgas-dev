@@ -217,6 +217,30 @@ void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'arrayTypeHeader1'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_arrayTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                               const class GGS_string & constinArgument1,
+                                               const class GGS_string & constinArgument2,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'arrayTypeSpecificImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_arrayTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                           const class GGS_string & constinArgument1,
+                                                           const class GGS_bool & constinArgument2,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Function 'makeDictionaryTypeName'
 //
 //--------------------------------------------------------------------------------------------------

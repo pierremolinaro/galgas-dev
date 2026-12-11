@@ -1,0 +1,127 @@
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 1: @" + TYPE_NAME + " graph")#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+//--- Private Data member
+  private: class SharedGraph_#(!TYPE_IDENTIFIER)# * mSharedGraph ;
+
+//--- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//--- Virtual destructor
+  public: virtual ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//--- count
+  public: uint32_t count (void) const ;
+
+//--- isValid
+  public: inline bool isValid (void) const override {
+    return mSharedGraph != nullptr ;
+  }
+
+//--- drop
+  public: void drop (void) override ;
+
+//--- Handle copy
+  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+
+//--- Create a new list
+  protected: void makeNewEmptyGraph (LOCATION_ARGS) ;
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_isNodeDefined (const GGS_string & inKey COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_#(![STRING_ARRAY_TYPE identifierRepresentation])# getter_keyList (LOCATION_ARGS) const ;
+
+  public: class GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# getter_lkeyList (LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_undefinedNodeCount (LOCATION_ARGS) const ;
+
+  public: class GGS__5B_string_5D_ getter_undefinedNodeKeyList (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const GGS_string & inKey,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: GGS_string getter_graphviz (UNUSED_LOCATION_ARGS) const ;
+
+  public: GGS__5B_stringString_5D_ getter_edges (UNUSED_LOCATION_ARGS) const ;
+
+//--------------------------------- Setters
+  public: void setter_addEdge (const class GGS_lstring & inSourceNodeKey,
+                               const class GGS_lstring & inTargetNodeKey
+                               COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeEdgesToNode (const GGS_string & inNodeName,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeEdgesToDominators (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;
+
+//--- Description
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--- Internal methods for handling graph
+  protected: void reversedGraphFromGraph (const GGS_#(!TYPE_IDENTIFIER)# & inGraph
+                                          COMMA_LOCATION_ARGS) ;
+
+  protected: void subGraph (GGS_#(!TYPE_IDENTIFIER)# & outResultingGraph,
+                            const class GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & inStartNodes,
+                            const class GGS_stringset & inNodesToExclude,
+                            Compiler * inCompiler
+                            COMMA_LOCATION_ARGS) const ;
+
+
+  protected: GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# graph (void) const ;
+
+  private: void insulateGraph (LOCATION_ARGS) ;
+
+  protected: void internalAddNode (const GGS_lstring & inKey,
+                                   const char * inErrorMessage,
+                                   const GGS_#(![ASSOCIATED_ELEMENT_TYPE identifierRepresentation])# & inElement,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_noteNode (const GGS_lstring & inKey
+                                COMMA_LOCATION_ARGS) ;
+
+  public: GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# getter_undefinedNodeReferenceList (LOCATION_ARGS) const ;
+
+  protected: void internalTopologicalSort (GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outSortedList,
+                                           GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outSortedNodeKeyList,
+                                           GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outUnsortedList,
+                                           GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outUnsortedNodeKeyList,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) const ;
+
+  protected: void internalFindCircularities (GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outInfoList,
+                                             GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outNodeKeyList
+                                             COMMA_UNUSED_LOCATION_ARGS) const ;
+
+  protected: void internalNodesWithNoPredecessor (GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outSortedList,
+                                                  GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outSortedNodeKeyList
+                                                  COMMA_LOCATION_ARGS) const ;
+
+  protected: void internalNodesWithNoSuccessor (GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outSortedList,
+                                                GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outSortedNodeKeyList
+                                                COMMA_LOCATION_ARGS) const ;
+
+
+  protected: void internalDepthFirstTopologicalSort (GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outSortedList,
+                                                     GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outSortedNodeKeyList,
+                                                     GGS_#(![ASSOCIATED_ARRAY_TYPE identifierRepresentation])# & outUnsortedList,
+                                                     GGS_#(![LSTRING_ARRAY_TYPE identifierRepresentation])# & outUnsortedNodeKeyList,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const ;
+
+  friend class SharedGraph_#(!TYPE_IDENTIFIER)# ;
+
+

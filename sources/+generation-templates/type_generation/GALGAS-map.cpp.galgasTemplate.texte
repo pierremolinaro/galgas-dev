@@ -1,0 +1,610 @@
+//--------------------------------------------------------------------------------------------------
+//  Map type @#(!TYPE_IDENTIFIER)#
+//--------------------------------------------------------------------------------------------------
+
+#include "GenericMapRoot.h"
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+mSharedRoot () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::~ GGS_#(!TYPE_IDENTIFIER)# (void) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
+mSharedRoot (inSource.mSharedRoot) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) {
+  mSharedRoot = inSource.mSharedRoot ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_LOCATION_ARGS) {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  result.build (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_contains (#(?^)#const GGS_string & inKey
+            #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_hasKeyAtLevel (#(?^)#const GGS_string & inKey,
+            #(!^)#const GGS_u_33__32_ & inLevel
+            #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_#(!TYPE_IDENTIFIER)#::getter_locationForKey (#(?^)#const GGS_string & inKey,
+            #(!^)#Compiler * inCompiler
+            #(!^)#COMMA_LOCATION_ARGS) const {
+  GGS_location result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      String message = "'locationForKey' map reader run-time error: the '" ;
+      message.appendString (inKey.stringValue ()) ;
+      message.appendCString ("' does not exist in map") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_lkey.mProperty_location ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ GGS_#(!TYPE_IDENTIFIER)#::getter_keyList (#(?^)#Compiler * inCompiler
+      #(!^)#COMMA_LOCATION_ARGS) const {
+  GGS__5B_lstring_5D_ result ;
+  if (isValid ()) {
+    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    mSharedRoot->populateKeyList (result) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
+  return mSharedRoot.isNotNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::drop (void)  {
+  mSharedRoot.setToNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::build (LOCATION_ARGS) {
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>>::make (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::performInsert (const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inElement.mProperty_lkey.isValid ()) {
+    OptionalSharedRef <GenericMapNode <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> existingNode ;
+    const bool allowReplacing = false ;
+    mSharedRoot.insulate (THERE) ;
+    mSharedRoot->insertOrReplaceInfo (
+      inElement,
+      allowReplacing,
+      existingNode
+      COMMA_THERE
+    ) ;
+    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    if (existingNode.isNotNil ()) {
+      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
+      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
+      if (existingInfo.isNotNil ()) {
+        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>
+GGS_#(!TYPE_IDENTIFIER)#::infoForKey (const String & inKey) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->infoForKey (inKey) ;
+  }else{
+    return SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t GGS_#(!TYPE_IDENTIFIER)#::count (void) const  {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->count () ;
+  }else{
+    return 0 ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>>
+GGS_#(!TYPE_IDENTIFIER)#::sortedInfoArray (void) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->sortedInfoArray () ;
+  }else{
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringset GGS_#(!TYPE_IDENTIFIER)#::getter_keySet (Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const {
+  GGS_stringset result ;
+  if (isValid ()) {
+    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    mSharedRoot->populateKeySet (result, inCompiler) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const {
+  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!OPTIONAL_ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_ (const class GGS_string & inKey,
+                      Compiler * /* inCompiler */
+                      COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_#(!OPTIONAL_ELEMENT_TYPE_IDENTIFIER)# result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      result = GGS_#(!OPTIONAL_ELEMENT_TYPE_IDENTIFIER)#::init_nil () ;
+    }else{
+      GGS_#(!ELEMENT_TYPE_IDENTIFIER)# element ;
+      element.mProperty_lkey = info->mProperty_lkey ;
+#(  for (property) in PROPERTY_LIST do
+     )#      element.mProperty_#(![property.name identifierRepresentation])# = info->mProperty_#(![property.name identifierRepresentation])# ;\n#(
+   end
+)#      result = element ;
+    }
+  }
+  return result ;
+}
+
+#(for (entry) in SEARCH_SUBCRIPT_LIST do
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_#(![entry.mName identifierRepresentation])# (#(?^)#const GGS_lstring & inLKey,
+    #(!^)#Compiler * inCompiler
+    #(!^)#COMMA_LOCATION_ARGS) const {
+  GGS_#(!ELEMENT_TYPE_IDENTIFIER)# result ;
+  if (isValid () && inLKey.isValid ()) {
+    const String key = inLKey.mProperty_string.stringValue () ;
+    const SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info = infoForKey (key) ;
+    if (info.isNotNil ()) {
+      result = info.value () ;
+    }else{
+      const char * kErrorMessage = #(![entry.mErrorMessage utf8RepresentationEscapingQuestionMark])# ;
+      GenericUniqueArray <String> nearestKeyArray ;
+      findNearestKey (key, nearestKeyArray) ;
+      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kErrorMessage COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+#(
+end
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_mapWithMapToOverride (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMapToOverride
+       #(!^)#COMMA_LOCATION_ARGS) {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_overriddenMap (#(?^)#Compiler * inCompiler\n#(
+        !^)#COMMA_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (isValid ()) {
+    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
+    if (result.mSharedRoot.isNil ()) {
+      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+#(for (entry) in INSERT_SETTER_LIST do
+)#//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::setter_#(![entry.mInsertMethodName identifierRepresentation])# (#(?^)#GGS_lstring inLKey#(
+for (property) in PROPERTY_LIST do (IDX)
+)#,\n#(!^)#GGS_#(![property.typeEntry identifierRepresentation])# inArgument#(![IDX string]
+end
+)#,\n #(!^)#Compiler * inCompiler
+  #(!^)#COMMA_LOCATION_ARGS) {
+  const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# element (inLKey#(
+  for (*) in PROPERTY_LIST do (IDX) )#, inArgument#(![IDX string] end)#) ;
+  const char * kInsertErrorMessage = #(![entry.mErrorMessage utf8RepresentationEscapingQuestionMark])# ;
+#(
+if [entry.mShadowErrorMessage count] == 0 then
+)#  const char * kShadowErrorMessage = nullptr ;
+#(else
+)#  const char * kShadowErrorMessage = #(![entry.mShadowErrorMessage utf8RepresentationEscapingQuestionMark])# ;
+#(end
+)#  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
+}
+
+#(end
+
+for (entry) in SEARCH_METHOD_LIST do
+)#//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::method_#(![entry.mName identifierRepresentation])# (#(?^)#GGS_lstring inLKey#(
+  for (property) in PROPERTY_LIST
+    do (IDX) )#,\n#(!^)#GGS_#(![property.typeEntry identifierRepresentation])# & outArgument#(![IDX string]
+  end
+  )#,\n #(!^)#Compiler * inCompiler
+       #(!^)#COMMA_LOCATION_ARGS) const {
+  SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info ;
+  if (isValid () && inLKey.isValid ()) {
+    const String key = inLKey.mProperty_string.stringValue () ;
+    info = infoForKey (key) ;
+    if (info.isNil ()) {
+      GenericUniqueArray <String> nearestKeyArray ;
+      findNearestKey (key, nearestKeyArray) ;
+      const char * kSearchErrorMessage = #(![entry.mErrorMessage utf8RepresentationEscapingQuestionMark])# ;
+      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kSearchErrorMessage COMMA_THERE) ;
+    }
+  }
+  if (info.isNil ()) {
+#(for (*) in PROPERTY_LIST do (IDX)
+    )#    outArgument#(![IDX string])#.drop () ;\n#(
+  end
+)#  }else{
+#(for (property) in PROPERTY_LIST do (IDX)
+    )#    outArgument#(![IDX string])# = info->mProperty_#(![property.name identifierRepresentation])# ;\n#(
+  end
+)#  }
+}
+#(
+end
+
+for (entry) in REMOVE_SETTER_LIST do
+  )#//--------------------------------------------------------------------------------------------------\n\n#(
+  )#void GGS_#(!TYPE_IDENTIFIER)#::setter_#(![entry.mName identifierRepresentation])# (#(?^)#GGS_lstring inLKey#(
+  for (property) in PROPERTY_LIST do (IDX)
+    )#,\n#(!^)#GGS_#(![property.typeEntry identifierRepresentation])# & outArgument#(![IDX string]
+  end
+  )#,\n #(!^)#Compiler * inCompiler#(
+  )#\n #(!^)#COMMA_LOCATION_ARGS) {
+  SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info ;
+  if (isValid () && inLKey.isValid ()) {
+    const char * kRemoveErrorMessage = #(![entry.mErrorMessage utf8RepresentationEscapingQuestionMark])# ;
+    const String key = inLKey.mProperty_string.stringValue () ;
+    mSharedRoot.insulate (THERE) ;
+    info = mSharedRoot->removeAndReturnRemovedInfo (key) ;
+    if (info.isNil ()) {
+      GenericUniqueArray <String> nearestKeyArray ;
+      findNearestKey (key, nearestKeyArray) ;
+      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kRemoveErrorMessage COMMA_THERE) ;
+    }
+  }
+  if (info.isNil ()) {
+#(for (*) in PROPERTY_LIST do (IDX)
+    )#    outArgument#(![IDX string])#.drop () ;\n#(
+  end
+)#  }else{
+#(for (property) in PROPERTY_LIST do (IDX)
+    )#    outArgument#(![IDX string])# = info->mProperty_#(![property.name identifierRepresentation])# ;\n#(
+  end
+)#  }
+}
+#(
+end
+
+
+for (entry) in REPLACE_SETTER_LIST do
+  )#//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::setter_#(![entry.mName identifierRepresentation])# (#(?^)#GGS_#(!ELEMENT_TYPE_IDENTIFIER)# inElement,
+       #(!^)#Compiler * inCompiler
+       #(!^)#COMMA_LOCATION_ARGS) {
+  if (isValid () && inElement.isValid ()) {
+    const char * kReplaceErrorMessage = #(![entry.mErrorMessage utf8RepresentationEscapingQuestionMark])# ;
+    const String key = inElement.mProperty_lkey.mProperty_string.stringValue () ;
+    mSharedRoot.insulate (HERE) ;
+    OptionalSharedRef <GenericMapNode <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> node = mSharedRoot->searchNode (key) ;
+    if (node.isNil ()) {
+      GenericUniqueArray <String> nearestKeyArray ;
+      findNearestKey (key, nearestKeyArray) ;
+      inCompiler->semanticErrorWith_K_message (
+        inElement.mProperty_lkey,
+        nearestKeyArray,
+        kReplaceErrorMessage
+        COMMA_THERE
+      ) ;
+    }else{
+      node->mSharedInfo = SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>::make (inElement COMMA_THERE) ;
+    }
+  }
+}
+#(
+end
+
+if HAS_INSERT_OR_REPLACE then
+  )#//--------------------------------------------------------------------------------------------------\n\n#(
+  )#void GGS_#(!TYPE_IDENTIFIER)#::setter_insertOrReplace (#(?^)#GGS_lstring inLKey#(
+  for (property) in PROPERTY_LIST
+    do (IDX) )#,\n#(!^)#GGS_#(![property.typeEntry identifierRepresentation])# inArgument#(![IDX string]
+  end
+  )#\n #(!^)#COMMA_LOCATION_ARGS) {
+  const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# element (inLKey#(
+  for (*) in PROPERTY_LIST do (IDX) )#, inArgument#(![IDX string] end)#) ;
+  OptionalSharedRef <GenericMapNode <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> unusedExistingNode ;
+  const bool allowReplacing = true ;
+  mSharedRoot.insulate (THERE) ;
+  mSharedRoot->insertOrReplaceInfo (element, allowReplacing, unusedExistingNode COMMA_THERE) ;
+}
+
+#(
+end
+
+for (property) in PROPERTY_LIST do (IDX)
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(![property.typeEntry identifierRepresentation])# GGS_#(!TYPE_IDENTIFIER)#::getter_#(![property.name identifierRepresentation])#ForKey (#(?^)#const GGS_string & inKey,
+         #(!^)#Compiler * inCompiler
+         #(!^)#COMMA_LOCATION_ARGS) const {
+  GGS_#(![property.typeEntry identifierRepresentation])# result ;
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    const SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> info = infoForKey (key) ;
+    if (info.isNil ()) {
+      String message = "cannot read property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_#(![property.name identifierRepresentation])# ;
+    }
+  }
+  return result ;
+}
+#(end
+
+for (property) in PROPERTY_LIST do (IDX)
+)#//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::setter_set#(![[property.name capitalizingFirstCharacter] identifierRepresentation])#ForKey (#(?^)#GGS_#(![property.typeEntry identifierRepresentation])# inValue,
+         #(!^)#GGS_string inKey,
+         #(!^)#Compiler * inCompiler
+         #(!^)#COMMA_LOCATION_ARGS) {
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    mSharedRoot.insulate (HERE) ;
+    OptionalSharedRef <GenericMapNode <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> node = mSharedRoot->searchNode (key) ;
+    if (node.isNil ()) {
+      String message = "cannot write property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      node->mSharedInfo->mProperty_#(![property.name identifierRepresentation])# = inValue ;
+    }
+  }
+}
+#(
+end
+
+)#//--------------------------------------------------------------------------------------------------
+
+static void GGS_#(!TYPE_IDENTIFIER)#_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> & inArray,
+                                                        String & ioString,
+                                                        const int32_t inIndentation) {
+  const int32_t n = inArray.count () ;
+  ioString.appendString (" (") ;
+  ioString.appendSigned (n) ;
+  ioString.appendString (" object") ;
+  if (n > 1) {
+    ioString.appendString ("s") ;
+  }
+  ioString.appendString ("):") ;
+  for (int32_t i = 0 ; i < n ; i++) {
+    ioString.appendNewLine () ;
+    ioString.appendStringMultiple ("| ", inIndentation) ;
+    ioString.appendString ("|-at ") ;
+    ioString.appendSigned (i) ;
+    ioString.appendString (": key '") ;
+    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
+    ioString.appendString ("'") ;
+#(
+for (property) in PROPERTY_LIST do
+)#    ioString.appendNewLine () ;
+    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
+    ioString.appendString ("#(!property.name.string)#:") ;
+    inArray (i COMMA_HERE)->mProperty_#(![property.name identifierRepresentation])#.description (ioString, inIndentation + 1) ;
+#(end
+)#  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_#(!TYPE_IDENTIFIER)#::description (String & ioString,
+                                          const int32_t inIndentation) const {
+  ioString.appendCString ("<map @#(!TYPE_IDENTIFIER)#") ;
+  if (isValid ()) {
+    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> array = sortedInfoArray () ;
+    GGS_#(!TYPE_IDENTIFIER)#_internalDescription (array, ioString, inIndentation) ;
+    OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> subRoot = mSharedRoot->overriddenRoot () ;
+    uint32_t idx = 0 ;
+    while (subRoot.isNotNil ()) {
+     idx += 1 ;
+     ioString.appendNewLine () ;
+     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
+     ioString.appendString (" override #") ;
+     ioString.appendUnsigned (idx) ;
+     const auto subRootArray = subRoot->sortedInfoArray () ;
+     GGS_#(!TYPE_IDENTIFIER)#_internalDescription (subRootArray, ioString, inIndentation) ;
+     subRoot = subRoot->overriddenRoot () ;
+    }
+  }else{
+    ioString.appendCString (" not built") ;
+  }
+  ioString.appendCString (">") ;
+}
+
+#(if GENERATE_COMPARISON then
+)#//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    if (count () < inOperand.count ()) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (count () > inOperand.count ()) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> left = sortedInfoArray () ;
+      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> right = inOperand.sortedInfoArray () ;
+      for (int32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {
+        result = left (i COMMA_HERE).value ().objectCompare (right (i COMMA_HERE).value ()) ;
+      }
+    }
+  }
+  return result ;
+}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+//  Down Enumerator for @#(!TYPE_IDENTIFIER)#
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_#(!TYPE_IDENTIFIER)#::DownEnumerator_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+  mIndex = mInfoArray.count () - 1 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!ELEMENT_TYPE_IDENTIFIER)# DownEnumerator_#(!TYPE_IDENTIFIER)#::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring DownEnumerator_#(!TYPE_IDENTIFIER)#::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+#(for (property) in PROPERTY_LIST do
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(![property.typeEntry identifierRepresentation])# DownEnumerator_#(!TYPE_IDENTIFIER)#::current_#(![property.name identifierRepresentation])# (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_#(![property.name identifierRepresentation])# ;
+}
+
+#(
+end
+
+)#//--------------------------------------------------------------------------------------------------
+//  Up Enumerator for @#(!TYPE_IDENTIFIER)#
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_#(!TYPE_IDENTIFIER)#::UpEnumerator_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!ELEMENT_TYPE_IDENTIFIER)# UpEnumerator_#(!TYPE_IDENTIFIER)#::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring UpEnumerator_#(!TYPE_IDENTIFIER)#::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+#(for (property) in PROPERTY_LIST do
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(![property.typeEntry identifierRepresentation])# UpEnumerator_#(!TYPE_IDENTIFIER)#::current_#(![property.name identifierRepresentation])# (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_#(![property.name identifierRepresentation])# ;
+}
+
+#(
+end
+)#

@@ -1,0 +1,24 @@
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 1: @" + TYPE_NAME + " extern type")#
+//--------------------------------------------------------------------------------------------------
+//  Predeclarations (from GALGAS extern type declaration
+//--------------------------------------------------------------------------------------------------
+
+#(!PRE_DECLARATION)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
+//--------------------------------- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//---
+  public: virtual bool isValid (void) const override ;
+  public: virtual void drop (void) override ;
+
+//--- For log instruction
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Code (from GALGAS extern type declaration)
+#(!CODE)#
+

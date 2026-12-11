@@ -517,11 +517,9 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
       self.mSuperClass.addHeaderFileName (!?ioInclusionSet)
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    outHeader = @classGenerationTemplate.referenceClassTypeHeader1 (
-      selfTypeDefinition.typeName.string,
+    outHeader = referenceClassTypeHeader1 (
       self.mSelfTypeEntry.identifierRepresentation,
       if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
-      self.mIsAbstract,
       self.mCurrentTypedAttributeList
     )
     outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
@@ -553,23 +551,17 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition
       if self.generateHeaderInSeparateFile then
-        let @string part1 = @classGenerationTemplate.referenceClassTypeHeader2part1 (
+        let @string part1 = referenceClassTypeHeader2part1 (
           selfTypeDefinition.typeName.string,
           self.mSelfTypeEntry.identifierRepresentation,
           if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
-          self.mCurrentTypedAttributeList,
-          self.mAllTypedAttributeList,
-          self.mIsAbstract,
           self.mSelfTypeEntry.definition.getterMap,
           self.mSelfTypeEntry.definition.instanceMethodMap,
           self.initializerMap
         )
-        let @string part2 = @classGenerationTemplate.referenceClassTypeHeader2part2 (
-          selfTypeDefinition.typeName.string,
+        let @string part2 = referenceClassTypeHeader2part2 (
           self.mSelfTypeEntry.identifierRepresentation,
-          if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
           self.mCurrentTypedAttributeList,
-          self.mAllTypedAttributeList,
           self.mIsAbstract,
           self.synthetizedInitializerArgumentList
         )
@@ -587,23 +579,17 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
         )
         outHeader = "#include \"" + headerFileName + "\"\n\n"
       else
-        outHeader = @classGenerationTemplate.referenceClassTypeHeader2part1 (
+        outHeader = referenceClassTypeHeader2part1 (
           selfTypeDefinition.typeName.string,
           self.mSelfTypeEntry.identifierRepresentation,
           if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
-          self.mCurrentTypedAttributeList,
-          self.mAllTypedAttributeList,
-          self.mIsAbstract,
           self.mSelfTypeEntry.definition.getterMap,
           self.mSelfTypeEntry.definition.instanceMethodMap,
           self.initializerMap
         )
-        outHeader += @classGenerationTemplate.referenceClassTypeHeader2part2 (
-          selfTypeDefinition.typeName.string,
+        outHeader += referenceClassTypeHeader2part2 (
           self.mSelfTypeEntry.identifierRepresentation,
-          if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
           self.mCurrentTypedAttributeList,
-          self.mAllTypedAttributeList,
           self.mIsAbstract,
           self.synthetizedInitializerArgumentList
         )
@@ -617,27 +603,17 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
                                                !@string outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-//    let at = self.mAllTypedAttributeList.subListWithRange (
-//      @(0, self.mAllTypedAttributeList.count - self.mCurrentTypedAttributeList.count)
-//    )
-    let at = self.mAllTypedAttributeList.sublist (
-      !from: 0,
-      !count: self.mAllTypedAttributeList.count - self.mCurrentTypedAttributeList.count
-    )
-    outImplementation = @classGenerationTemplate.referenceClassTypeSpecificImplementation (
+    outImplementation = referenceClassTypeSpecificImplementation (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
       if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
       !currentPropertyList: self.mCurrentTypedAttributeList,
       !allPropertyList: self.mAllTypedAttributeList,
-      !inheritedPropertyList: at,
       self.mIsAbstract,
-      self.initializerNeedsCompilerVariable,
       self.propertyInitializationCode,
       selfTypeDefinition.features.contains (.generateSynthetizedInitializer),
       self.synthetizedInitializerArgumentList,
       self.inheritedSynthetizedInitializerArgumentList,
-      selfTypeDefinition.initializerMap,
       self.clonable
     )
   }
@@ -758,59 +734,375 @@ func generateClassInstanceMethodDeclaration (?let @lstring inMethodName,
 }
 
 //--------------------------------------------------------------------------------------------------
-//! Generation Filewrappers
+
+private func referenceClassTypeHeader1 (@string TYPE_IDENTIFIER,
+                                        @string SUPER_TYPE_IDENTIFIER,
+                                        [@typedProperty] CURRENT_PROPERTY_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 1: @" + TYPE_IDENTIFIER)# reference class
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @classGenerationTemplate : "../+generation-templates/type_generation" {
-  #textFileExtension "galgas4"
+class GGS_#(!TYPE_IDENTIFIER)# : public #(
+  if SUPER_TYPE_IDENTIFIER == ""
+  then )#AC_GALGAS_reference_class#(
+  else )#GGS_#(!SUPER_TYPE_IDENTIFIER
+  end)# {
+//--------------------------------- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
-  template referenceClassTypeHeader1 : "GALGAS-class.h1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?@string SUPER_TYPE_IDENTIFIER,
-    ?@bool IS_ABSTRACT,
-    ?[@typedProperty] CURRENT_PROPERTY_LIST
-  )
+//--------------------------------- Constructor from pointer
+  public: GGS_#(!TYPE_IDENTIFIER)# (const class cPtr_#(!TYPE_IDENTIFIER)# * inSourcePtr) ;
 
-  template referenceClassTypeHeader2part1 : "GALGAS-class.h2-part1.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?@string SUPER_TYPE_IDENTIFIER,
-    ?[@typedProperty] CURRENT_PROPERTY_LIST,
-    ?[@typedProperty] ALL_PROPERTY_LIST,
-    ?@bool IS_ABSTRACT,
-    ?@getterMap GETTER_MAP,
-    ?@instanceMethodMap INSTANCE_METHOD_MAP,
-    ?@initializerMap INITIALIZER_MAP
-  )
+//--------------------------------- Property access
+#(
+for (property) in CURRENT_PROPERTY_LIST do
+  )#  public: class GGS_#(!property.typeEntry.identifierRepresentation)# readProperty_#(!property.name.string.identifierRepresentation)# (void) const ;\n#(
+  if property.hasSetter then
+    )#  public: void setProperty_#(!property.name.string.identifierRepresentation)# (const GGS_#(!property.typeEntry.identifierRepresentation)# & inValue) ;\n#(
+  end
+  )#\n#(
+end)#
 
-  template referenceClassTypeHeader2part2 : "GALGAS-class.h2-part2.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?@string SUPER_TYPE_IDENTIFIER,
-    ?[@typedProperty] CURRENT_PROPERTY_LIST,
-    ?[@typedProperty] ALL_PROPERTY_LIST,
-    ?@bool IS_ABSTRACT,
-    ?[@typedProperty] INITIALIZER_ARGUMENT_LIST
-  )
-
-  template referenceClassTypeSpecificImplementation : "GALGAS-class.cpp.galgasTemplate" (
-    ?@string TYPE_NAME,
-    ?@string TYPE_IDENTIFIER,
-    ?@string SUPER_TYPE_IDENTIFIER,
-    ?currentPropertyList: [@typedProperty] CURRENT_PROPERTY_LIST,
-    ?allPropertyList: [@typedProperty] ALL_PROPERTY_LIST,
-    ?inheritedPropertyList: [@typedProperty] INHERITED_ATTRIBUTE_LIST,
-    ?@bool IS_ABSTRACT,
-    ?@bool CONSTRUCTOR_NEEDS_COMPILER_VAR,
-    ?@string CONSTRUCTOR_INITIALIZATION_CODE,
-    ?@bool GENERATE_SYNTHETIZED_INITIALIZER,
-    ?[@typedProperty] INITIALIZER_ARGUMENT_LIST,
-    ?[@typedProperty] INHERITED_INITIALIZER_ARGUMENT_LIST,
-    ?@initializerMap INITIALIZER_MAP,
-    ?@bool CLONABLE
-  )
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
 
+private func referenceClassTypeHeader2part1 (@string TYPE_NAME,
+                                             @string TYPE_IDENTIFIER,
+                                             @string SUPER_TYPE_IDENTIFIER,
+                                             @getterMap GETTER_MAP,
+                                             @instanceMethodMap INSTANCE_METHOD_MAP,
+                                             @initializerMap INITIALIZER_MAP) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!" Phase 2: pointer class for @" + TYPE_NAME + " class")#
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_#(!TYPE_IDENTIFIER)# : public #(if SUPER_TYPE_IDENTIFIER == "" then )#AbstractStrongPtrClass#( else )#cPtr_#(!SUPER_TYPE_IDENTIFIER end)# {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+#( for (lkey, formalArgumentList) in INITIALIZER_MAP do
+)#  public: void #(!TYPE_IDENTIFIER)#_#(!lkey.string.identifierRepresentation)# (#(?^
+    for (formal) in formalArgumentList do (IDX)
+      if formal.isConstant
+      then
+        )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & inOperand#(!IDX.string)#,\n#(!^
+      else
+        )#class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# inOperand#(!IDX.string)#,\n#(!^
+      end
+    end
+    )#Compiler * inCompiler) ;
+#(end)#
+
+#(
+for (lkey, *, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier, replacementGetter) in GETTER_MAP do
+  if replacementGetter == "" then
+    !generateClassGetterDeclaration (lkey, argumentTypeList, hasCompilerArgument, returnedType, qualifier)
+  end
+end
+for (lkey, *, argumentTypeList, *, hasCompilerArgument, qualifier, *) in INSTANCE_METHOD_MAP do
+  !generateClassInstanceMethodDeclaration (lkey, argumentTypeList, hasCompilerArgument, qualifier)
+end
+)#
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func referenceClassTypeHeader2part2 (@string TYPE_IDENTIFIER,
+                                             [@typedProperty] CURRENT_PROPERTY_LIST,
+                                             @bool IS_ABSTRACT,
+                                             [@typedProperty] INITIALIZER_ARGUMENT_LIST) -> @string {
+  result = """
+//--- Properties
+#(
+  for (property) in CURRENT_PROPERTY_LIST do
+    )#  public: GGS_#(!property.typeEntry.identifierRepresentation)# mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
+  end
+)#
+
+#(if INITIALIZER_ARGUMENT_LIST.count > 0 then)#//--- Default constructor
+  public: cPtr_#(!TYPE_IDENTIFIER)# (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+#(end)#
+//--- Constructor
+  public: cPtr_#(!TYPE_IDENTIFIER)# (#(?^
+  for (property) in INITIALIZER_ARGUMENT_LIST
+    do )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation
+       )#,\n#(!^
+  end
+  )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS) ;
+
+#(if not IS_ABSTRACT then
+)#//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+#(end
+)#//--- Attribute accessors
+#(
+
+if IS_ABSTRACT then
+)#//--- Description
+  public: virtual void description (#(?^)#String & ioString,
+                           #(!^)#const int32_t inIndentation) const override = 0 ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+#(
+
+else
+)#//--- Description
+  public: virtual void description (#(?^)#String & ioString,
+                           #(!^)#const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+#(
+end
+
+)#
+} ;
+
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func referenceClassTypeSpecificImplementation (@string TYPE_NAME,
+                                                       ?@string TYPE_IDENTIFIER,
+                                                       ?@string SUPER_TYPE_IDENTIFIER,
+                                                       ?currentPropertyList: [@typedProperty] CURRENT_PROPERTY_LIST,
+                                                       ?allPropertyList: [@typedProperty] ALL_PROPERTY_LIST,
+                                                       ?@bool IS_ABSTRACT,
+                                                       ?@string CONSTRUCTOR_INITIALIZATION_CODE,
+                                                       ?@bool GENERATE_SYNTHETIZED_INITIALIZER,
+                                                       ?[@typedProperty] INITIALIZER_ARGUMENT_LIST,
+                                                       ?[@typedProperty] INHERITED_INITIALIZER_ARGUMENT_LIST,
+                                                       ?@bool CLONABLE) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//#(!" @" + TYPE_IDENTIFIER)# reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
+#(if SUPER_TYPE_IDENTIFIER == ""
+  then )#AC_GALGAS_reference_class#(
+  else )#GGS_#(!SUPER_TYPE_IDENTIFIER)##(
+  end)# () {
+}
+
+#(
+if CLONABLE then
+)#
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init_21_cloned (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inObject,
+           #(!^)#Compiler * inCompiler
+           #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (inObject.isValid ()) {
+    macroMyNew (result.mObjectPtr, cPtr_#(!TYPE_IDENTIFIER)# (inCompiler COMMA_HERE)) ;
+#(  for (property) in ALL_PROPERTY_LIST do
+    )#    ((cPtr_#(!TYPE_IDENTIFIER)# *) result.mObjectPtr)->mProperty_#(!property.name.string.identifierRepresentation)# = ((cPtr_#(!TYPE_IDENTIFIER)# *) inObject.mObjectPtr)->mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
+  end
+)#  }
+  return result ;
+}
+#(
+end
+if (not IS_ABSTRACT) & GENERATE_SYNTHETIZED_INITIALIZER then
+)#//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::
+#(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(?^
+  for (property) in INITIALIZER_ARGUMENT_LIST do
+    )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation)#,\n#(!^
+  end
+          )#Compiler * inCompiler
+          #(!^)#COMMA_LOCATION_ARGS) {
+  cPtr_#(!TYPE_IDENTIFIER)# * object = nullptr ;
+  macroMyNew (object, cPtr_#(!TYPE_IDENTIFIER)# (inCompiler COMMA_THERE)) ;
+  object->#(!TYPE_IDENTIFIER)#_#(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(
+  for (property) in INITIALIZER_ARGUMENT_LIST do
+    )#in_#(!property.name.string.identifierRepresentation)#, #(
+  end
+ )#inCompiler) ;
+  const GGS_#(!TYPE_IDENTIFIER)# result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+#(end
+if GENERATE_SYNTHETIZED_INITIALIZER then
+)#
+void cPtr_#(!TYPE_IDENTIFIER)#::
+#(!TYPE_IDENTIFIER)#_#(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(?^
+  for (property) in INITIALIZER_ARGUMENT_LIST do
+    )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation)#,\n#(!^
+  end
+          )#Compiler * /* inCompiler */) {
+#(
+  for (property) in INITIALIZER_ARGUMENT_LIST do
+    )#  mProperty_#(!property.name.string.identifierRepresentation)# = in_#(!property.name.string.identifierRepresentation)# ;\n#(
+  end
+)#}
+
+#(end
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const cPtr_#(!TYPE_IDENTIFIER)# * inSourcePtr) :
+#( if SUPER_TYPE_IDENTIFIER == ""
+  then )#AC_GALGAS_reference_class#(
+  else )#GGS_#(!SUPER_TYPE_IDENTIFIER
+  end)# (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_#(!TYPE_IDENTIFIER)#) ;
+}
+#(
+for (property) in CURRENT_PROPERTY_LIST do
+)#//--------------------------------------------------------------------------------------------------\n\n#(
+  )#GGS_#(!property.typeEntry.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::readProperty_#(!property.name.string.identifierRepresentation)# (void) const {\n#(
+    )#  if (nullptr == mObjectPtr) {\n#(
+    )#    return GGS_#(!property.typeEntry.identifierRepresentation)# () ;\n#(
+    )#  }else{\n#(
+    )#    cPtr_#(!TYPE_IDENTIFIER)# * p = (cPtr_#(!TYPE_IDENTIFIER)# *) mObjectPtr ;\n#(
+    )#    macroValidSharedObject (p, cPtr_#(!TYPE_IDENTIFIER)#) ;\n#(
+    )#    return p->mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
+    )#  }\n#(
+  )#}\n\n#(
+  if property.hasSetter then
+  )#//--------------------------------------------------------------------------------------------------\n
+void GGS_#(!TYPE_IDENTIFIER)#::setProperty_#(!property.name.string.identifierRepresentation)# (const GGS_#(!property.typeEntry.identifierRepresentation)# & inValue) {\n#(
+      )#  if (nullptr != mObjectPtr) {\n#(
+      )#    cPtr_#(!TYPE_IDENTIFIER)# * p = (cPtr_#(!TYPE_IDENTIFIER)# *) mObjectPtr ;\n#(
+      )#    macroValidSharedObject (p, cPtr_#(!TYPE_IDENTIFIER)#) ;\n#(
+      )#    p->mProperty_#(!property.name.string.identifierRepresentation)# = inValue ;\n#(
+      )#  }\n#(
+    )#}\n\n#(
+  end
+end
+
+)#//--------------------------------------------------------------------------------------------------
+//#(!"Pointer class for @" + TYPE_NAME + " class")#
+//--------------------------------------------------------------------------------------------------
+
+#(if INITIALIZER_ARGUMENT_LIST.count != 0 then
+)#cPtr_#(!TYPE_IDENTIFIER)#::cPtr_#(!TYPE_IDENTIFIER)# (Compiler * inCompiler COMMA_LOCATION_ARGS) :\n#(
+  if SUPER_TYPE_IDENTIFIER == ""
+  then )#AbstractStrongPtrClass#(
+  else )#cPtr_#(!SUPER_TYPE_IDENTIFIER
+  end
+  )# (inCompiler COMMA_THERE)#(
+  for (property) in CURRENT_PROPERTY_LIST
+    do )#,\nmProperty_#(!property.name.string.identifierRepresentation)# ()#(
+  end
+)# {
+#(!CONSTRUCTOR_INITIALIZATION_CODE)#}
+#(end)#
+//--------------------------------------------------------------------------------------------------
+
+cPtr_#(!TYPE_IDENTIFIER)#::cPtr_#(!TYPE_IDENTIFIER)# (#(?^
+  for (property) in INITIALIZER_ARGUMENT_LIST
+    do )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation
+       )#,\n#(!^
+  end
+  )#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS#(
+)#) :
+#(if SUPER_TYPE_IDENTIFIER == "" then )#AbstractStrongPtrClass#( else )#cPtr_#(!SUPER_TYPE_IDENTIFIER end)# (#(
+  for (property) in INHERITED_INITIALIZER_ARGUMENT_LIST
+    do )#in_#(!property.name.string.identifierRepresentation)#, #(
+  end
+  )#inCompiler COMMA_THERE)#(
+  for (property) in CURRENT_PROPERTY_LIST do
+    )#,\n#( )#mProperty_#(!property.name.string.identifierRepresentation)# ()#(
+  end
+)# {
+#(!CONSTRUCTOR_INITIALIZATION_CODE
+  for (property) in INITIALIZER_ARGUMENT_LIST do
+    )#  mProperty_#(!property.name.string.identifierRepresentation)# = in_#(!property.name.string.identifierRepresentation)# ;\n#(
+  end
+)#}
+
+#(
+if not IS_ABSTRACT then
+  )#//--------------------------------------------------------------------------------------------------\n\n#(
+  )#const GALGAS_TypeDescriptor * cPtr_#(!TYPE_IDENTIFIER)#::classDescriptor (void) const {\n#(
+  )#  return & kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;\n#(
+  )#}\n\n#(
+  if ALL_PROPERTY_LIST.count == 0 then
+    )#void cPtr_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,\n#(
+                               !^)#const int32_t /* inIndentation */) const {\n#(
+    )#  ioString.appendCString ("[@#(!TYPE_NAME)#]") ;\n#(
+    )#}\n\n#(
+  else
+    )#void cPtr_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,\n#(
+                               !^)#const int32_t inIndentation) const {\n#(
+    )#  ioString.appendCString ("[@#(!TYPE_NAME)#:") ;\n#(
+    for (property) in ALL_PROPERTY_LIST
+      do )#  mProperty_#(!property.name.string.identifierRepresentation)#.description (ioString, inIndentation+1) ;\n#(
+      between )#  ioString.appendCString (", ") ;\n#(
+    end
+    )#  ioString.appendCString ("]") ;\n#(
+    )#}\n\n#(
+  end
+end
+
+if not IS_ABSTRACT then
+)#//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_#(!TYPE_IDENTIFIER)# (#(
+  for (property) in INITIALIZER_ARGUMENT_LIST
+  do  )#mProperty_#(!property.name.string.identifierRepresentation)#, #(
+  end
+  )#inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+#(end
+)#
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_#(!TYPE_IDENTIFIER)#::printNonNullClassInstanceProperties (void) const {
+  #(if SUPER_TYPE_IDENTIFIER == "" then
+     )#  AbstractStrongPtrClass::printNonNullClassInstanceProperties () ;\n#(
+  else
+    )#  cPtr_#(!SUPER_TYPE_IDENTIFIER)#::printNonNullClassInstanceProperties () ;\n#(
+  end
+  for (property) in CURRENT_PROPERTY_LIST do
+    )#    mProperty_#(!property.name.string.identifierRepresentation)#.printNonNullClassInstanceProperties ("#(!property.name.string)#") ;\n#(
+  end
+)#  }
+#endif
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

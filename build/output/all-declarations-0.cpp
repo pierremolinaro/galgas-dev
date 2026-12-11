@@ -1,4 +1,5 @@
 #include "all-declarations-0.h"
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_actualParameterAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -427,6 +428,7 @@ const GALGAS_TypeDescriptor * GGS__5B_actualParameterAST_5D_::staticTypeDescript
   return & kTypeDescriptor_GALGAS__5B_actualParameterAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @actualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -497,6 +499,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterAST ("actualPa
 const GALGAS_TypeDescriptor * GGS_actualParameterAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_actualParameterAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_semanticInstructionForGeneration_5D_' array
@@ -926,6 +929,7 @@ const GALGAS_TypeDescriptor * GGS__5B_semanticInstructionForGeneration_5D_::stat
   return & kTypeDescriptor_GALGAS__5B_semanticInstructionForGeneration_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @semanticInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -996,6 +1000,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticInstructionForGenerat
 const GALGAS_TypeDescriptor * GGS_semanticInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_semanticInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_actualParameterForGeneration_5D_' array
@@ -1562,6 +1567,7 @@ const GALGAS_TypeDescriptor * GGS_unifiedTypeMapEntry::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS_unifiedTypeMapEntry ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_abstractSyntaxInstructionForGrammarAnalysis_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -1990,6 +1996,7 @@ const GALGAS_TypeDescriptor * GGS__5B_abstractSyntaxInstructionForGrammarAnalysi
   return & kTypeDescriptor_GALGAS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @abstractSyntaxInstructionForGrammarAnalysis reference class
 //--------------------------------------------------------------------------------------------------
@@ -2082,6 +2089,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractSyntaxInstructionForG
 const GALGAS_TypeDescriptor * GGS_abstractSyntaxInstructionForGrammarAnalysis::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_abstractSyntaxInstructionForGrammarAnalysis ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @syntaxInstructionAST reference class
@@ -2176,6 +2184,7 @@ const GALGAS_TypeDescriptor * GGS_syntaxInstructionAST::staticTypeDescriptor (vo
   return & kTypeDescriptor_GALGAS_syntaxInstructionAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @semanticExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2246,6 +2255,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionAST ("seman
 const GALGAS_TypeDescriptor * GGS_semanticExpressionAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_semanticExpressionAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @syntaxInstructionForGeneration reference class
@@ -2339,6 +2349,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxInstructionForGeneratio
 const GALGAS_TypeDescriptor * GGS_syntaxInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_syntaxInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @semanticExpressionForGeneration reference class
@@ -2694,6 +2705,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST ("fixitElemen
 const GALGAS_TypeDescriptor * GGS_fixitElementAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_fixitElementAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_fixitElementAST_5D_' array
@@ -3396,6 +3408,7 @@ const GALGAS_TypeDescriptor * GGS_fixitElementForGeneration::staticTypeDescripto
   return & kTypeDescriptor_GALGAS_fixitElementForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_fixitElementForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -3887,6 +3900,7 @@ void extensionMethod_generateFixIt (const GGS__5B_fixitElementForGeneration_5D_ 
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 // @errorInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4103,6 +4117,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_errorInstructionForGeneration
 const GALGAS_TypeDescriptor * GGS_errorInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_errorInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_formalParameterSignatureElement_5D_' array
@@ -4532,6 +4547,7 @@ const GALGAS_TypeDescriptor * GGS__5B_formalParameterSignatureElement_5D_::stati
   return & kTypeDescriptor_GALGAS__5B_formalParameterSignatureElement_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @procCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4950,6 +4966,7 @@ GGS_string extensionGetter_cppFunctionName (const GGS_opAssignmentOperator & inO
 
 
 
+
 //--------------------------------------------------------------------------------------------------
 // @opAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5211,6 +5228,7 @@ const GALGAS_TypeDescriptor * GGS_opAssignInstructionForGeneration::staticTypeDe
   return & kTypeDescriptor_GALGAS_opAssignInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @plusPlusAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5450,6 +5468,7 @@ const GALGAS_TypeDescriptor * GGS_plusPlusAssignInstructionForGeneration::static
   return & kTypeDescriptor_GALGAS_plusPlusAssignInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @warningInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5645,6 +5664,7 @@ const GALGAS_TypeDescriptor * GGS_warningInstructionForGeneration::staticTypeDes
   return & kTypeDescriptor_GALGAS_warningInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @abstractGrammarInstructionSyntaxDirectedTranslationResult reference class
 //--------------------------------------------------------------------------------------------------
@@ -5758,6 +5778,7 @@ void callExtensionMethod_analyzeGrammarInstructionSDT (cPtr_abstractGrammarInstr
     inObject->method_analyzeGrammarInstructionSDT (constin_inAnalysisContext, io_ioTypeMap, constin_inHasTranslateFeature, constin_inSyntaxDirectedTranslationResultVarName, io_ioAssignementList, io_ioVariableMap, inCompiler COMMA_THERE) ;
   }
 }
+
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionSyntaxDirectedTranslationResultNone reference class
 //--------------------------------------------------------------------------------------------------
@@ -5861,6 +5882,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirec
 const GALGAS_TypeDescriptor * GGS_grammarInstructionSyntaxDirectedTranslationResultNone::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultNone ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionSyntaxDirectedTranslationDropResult reference class
@@ -5991,6 +6013,7 @@ const GALGAS_TypeDescriptor * GGS_grammarInstructionSyntaxDirectedTranslationDro
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationDropResult ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionSyntaxDirectedTranslationResultInVar reference class
 //--------------------------------------------------------------------------------------------------
@@ -6119,6 +6142,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirec
 const GALGAS_TypeDescriptor * GGS_grammarInstructionSyntaxDirectedTranslationResultInVar::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInVar ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar reference class
@@ -6271,6 +6295,7 @@ const GALGAS_TypeDescriptor * GGS_grammarInstructionSyntaxDirectedTranslationRes
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst reference class
 //--------------------------------------------------------------------------------------------------
@@ -6421,6 +6446,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirec
 const GALGAS_TypeDescriptor * GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionWithSourceFileForGeneration reference class
@@ -6704,6 +6730,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionWithSourceF
 const GALGAS_TypeDescriptor * GGS_grammarInstructionWithSourceFileForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionWithSourceFileForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @grammarInstructionWithSourceExpressionForGeneration reference class
@@ -7009,6 +7036,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionWithSourceE
 const GALGAS_TypeDescriptor * GGS_grammarInstructionWithSourceExpressionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionWithSourceExpressionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_semanticInstructionAST_5D_' array
@@ -7438,6 +7466,7 @@ const GALGAS_TypeDescriptor * GGS__5B_semanticInstructionAST_5D_::staticTypeDesc
   return & kTypeDescriptor_GALGAS__5B_semanticInstructionAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @loopInstructionWithVariantForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -7741,6 +7770,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodKind ("methodKind",
 const GALGAS_TypeDescriptor * GGS_methodKind::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_methodKind ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_CommaSeparatedExpressionElement_5D_' array
@@ -8169,6 +8199,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionE
 const GALGAS_TypeDescriptor * GGS__5B_CommaSeparatedExpressionElement_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionElement_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_ifTestForGeneration_5D_' array
@@ -8842,6 +8873,7 @@ const GALGAS_TypeDescriptor * GGS_ifTestForGeneration::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS_ifTestForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @ifInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -9036,6 +9068,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifInstructionForGeneration ("
 const GALGAS_TypeDescriptor * GGS_ifInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_ifInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_forInstructionEnumeratedObjectElementAST_5D_' array
@@ -9564,6 +9597,7 @@ const GALGAS_TypeDescriptor * GGS_forInstructionEnumeratedObjectElementAST::stat
   return & kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectElementAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_forInstructionEnumeratedObjectAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -9992,6 +10026,7 @@ const GALGAS_TypeDescriptor * GGS__5B_forInstructionEnumeratedObjectAST_5D_::sta
   return & kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @abstractEnumeratedCollectionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10062,6 +10097,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractEnumeratedCollectionA
 const GALGAS_TypeDescriptor * GGS_abstractEnumeratedCollectionAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_abstractEnumeratedCollectionAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_localConstant_5D_' array
@@ -10626,6 +10662,7 @@ void callExtensionMethod_analyzeEnumeration (cPtr_abstractEnumeratedCollectionAS
     inObject->method_analyzeEnumeration (constin_inUsefulnessCallerEntityName, io_ioUsefulEntitiesGraph, constin_inAnalysisContext, io_ioTypeMap, io_ioVariableMap, io_ioLocalConstantListForDoBranch, out_outEnumeratorCppName, out_outEnumerationExpression, inCompiler COMMA_THERE) ;
   }
 }
+
 //--------------------------------------------------------------------------------------------------
 // @enumeratedCollectionVarInExpAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10821,6 +10858,7 @@ const GALGAS_TypeDescriptor * GGS_enumeratedCollectionVarInExpAST::staticTypeDes
   return & kTypeDescriptor_GALGAS_enumeratedCollectionVarInExpAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @enumeratedCollectionCstListInExpAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10993,6 +11031,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumeratedCollectionCstListIn
 const GALGAS_TypeDescriptor * GGS_enumeratedCollectionCstListInExpAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_enumeratedCollectionCstListInExpAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_forInstructionEnumeratedObjectForGeneration_5D_' array
@@ -11521,6 +11560,7 @@ const GALGAS_TypeDescriptor * GGS_forInstructionEnumeratedObjectForGeneration::s
   return & kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @forInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -11803,6 +11843,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionForGeneration (
 const GALGAS_TypeDescriptor * GGS_forInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_forInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_switchBranchAST_5D_' array
@@ -12231,6 +12272,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchBranchAST_5D_ ("[sw
 const GALGAS_TypeDescriptor * GGS__5B_switchBranchAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_switchBranchAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_switchExtractedValuesAST_5D_' array
@@ -12759,6 +12801,7 @@ const GALGAS_TypeDescriptor * GGS_switchExtractedValuesAST::staticTypeDescriptor
   return & kTypeDescriptor_GALGAS_switchExtractedValuesAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_switchBranchForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -13186,6 +13229,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchBranchForGeneration
 const GALGAS_TypeDescriptor * GGS__5B_switchBranchForGeneration_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_switchBranchForGeneration_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_extractedAssociatedValueForGeneration_5D_' array
@@ -13714,6 +13758,7 @@ const GALGAS_TypeDescriptor * GGS_extractedAssociatedValueForGeneration::staticT
   return & kTypeDescriptor_GALGAS_extractedAssociatedValueForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @switchInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -13886,6 +13931,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchInstructionForGeneratio
 const GALGAS_TypeDescriptor * GGS_switchInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_switchInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @setterCallInstructionForGeneration reference class
@@ -14214,6 +14260,7 @@ const GALGAS_TypeDescriptor * GGS_setterCallInstructionForGeneration::staticType
   return & kTypeDescriptor_GALGAS_setterCallInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @selfSetterCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14453,6 +14500,7 @@ const GALGAS_TypeDescriptor * GGS_selfSetterCallInstructionForGeneration::static
   return & kTypeDescriptor_GALGAS_selfSetterCallInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @loopInstructionWithoutVariantForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14648,6 +14696,7 @@ const GALGAS_TypeDescriptor * GGS_loopInstructionWithoutVariantForGeneration::st
   return & kTypeDescriptor_GALGAS_loopInstructionWithoutVariantForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @undefinedLocalConstantDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14798,6 +14847,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_undefinedLocalConstantDeclara
 const GALGAS_TypeDescriptor * GGS_undefinedLocalConstantDeclarationForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_undefinedLocalConstantDeclarationForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @localVariableOrConstantDeclarationWithSourceExpressionForGeneration reference class
@@ -14993,6 +15043,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableOrConstantDeclar
 const GALGAS_TypeDescriptor * GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @localVariableDeclarationForGeneration reference class
@@ -15319,6 +15370,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST ("ass
 const GALGAS_TypeDescriptor * GGS_assignmentSupplementAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_assignmentSupplementAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_actualOutputArgumentAST_5D_' array

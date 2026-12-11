@@ -1,0 +1,26 @@
+//--------------------------------------------------------------------------------------------------
+//   @bigint type
+//--------------------------------------------------------------------------------------------------
+ 
+class GGS_bigint final : public AC_GALGAS_root {
+//--------------------------------- Private properties
+  private: bool mIsValid ;
+  private: BigSigned mValue ;
+
+//--------------------------------- Accessors
+  public: inline bool isValid (void) const override { return mIsValid ; }
+  public: inline BigSigned bigintValue (void) const { return mValue ; }
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_bigint (void) ;
+
+//--------------------------------- Constructor
+  public: GGS_bigint (const BigSigned & inValue) ;
+  public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Destructor
+  public: virtual ~ GGS_bigint (void) ;
+
+#(
+

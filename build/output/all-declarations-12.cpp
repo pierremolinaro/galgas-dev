@@ -435,6 +435,7 @@ void extensionMethod_checkGetAccess (const GGS_AccessControl inObject,
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 // @templateLexiqueComponentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2361,6 +2362,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ("
 const GALGAS_TypeDescriptor * GGS_ruleLabelImplementationAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_ruleLabelImplementationAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_ruleLabelImplementationAST_5D_' array
@@ -4961,6 +4963,7 @@ void callExtensionMethod_generateInstruction (cPtr_semanticInstructionForGenerat
     inObject->method_generateInstruction (io_ioInclusionSet, io_ioTemporaryVariableIndex, io_ioUnusedVariableCppNameSet, constin_inGenerateSyntaxDirectedTranslationString, io_ioGeneratedCode, inCompiler COMMA_THERE) ;
   }
 }
+
 //--------------------------------------------------------------------------------------------------
 // @semanticBlockInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5182,6 +5185,7 @@ GGS_string callExtensionGetter_appendPrimitiveTypeDeclaration (const cPtr_semant
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @functionPrototypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5376,6 +5380,7 @@ const GALGAS_TypeDescriptor * GGS_functionPrototypeDeclarationForGeneration::sta
   return & kTypeDescriptor_GALGAS_functionPrototypeDeclarationForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @functionImplementationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5568,6 +5573,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionImplementationForGene
 const GALGAS_TypeDescriptor * GGS_functionImplementationForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_functionImplementationForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @onceFunctionDeclarationForGeneration reference class
@@ -5784,6 +5790,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_onceFunctionDeclarationForGen
 const GALGAS_TypeDescriptor * GGS_onceFunctionDeclarationForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_onceFunctionDeclarationForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @programComponentForGeneration reference class

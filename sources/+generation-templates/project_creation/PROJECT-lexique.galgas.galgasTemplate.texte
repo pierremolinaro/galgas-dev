@@ -1,0 +1,99 @@
+lexique #(!PROJECT_NAME)#_lexique {
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Identifiers and keywords
+//-----------------------------------------------------------------------------------------------------------------------
+
+var @string tokenString
+
+case $identifier$ ! tokenString #errorMessage "an identifier"
+
+//--- This is the keyword list
+list keyWordList style keywordsStyle #errorMessage "the '\#(K' keyword" {
+  "begin",
+  "end"
+}
+
+rule 'a'->'z' |  'A'->'Z' {
+  repeat
+    enterCharacterIntoString (!?tokenString !*)
+  while 'a'->'z' | 'A'->'Z' | '_' | '0'->'9' :
+  end
+  send #searchString tokenString in keyWordList default $identifier$
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Literal decimal integers
+//-----------------------------------------------------------------------------------------------------------------------
+
+var @u32 uint32value
+case $integer$ !uint32value style integerStyle #errorMessage "a 32-bit unsigned decimal number"
+
+#errorMessage decimalNumberTooLarge : "decimal number too large"
+#errorMessage internalError : "internal error"
+
+rule '0'->'9' {
+  enterCharacterIntoString (!?tokenString !*)
+  repeat
+  while '0'->'9' :
+    enterCharacterIntoString (!?tokenString !*)
+  while '_' :
+  end
+  convertDecimalStringToU32 (!tokenString !?uint32value error decimalNumberTooLarge, internalError)
+  send $integer$
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Literal character strings
+//-----------------------------------------------------------------------------------------------------------------------
+
+case $"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
+
+#errorMessage incorrectStringEnd : "string does not end with '\"'"
+
+rule '"' {
+  repeat
+   while ' ' | '!' | '#'-> '\u{FFFD}' :
+    enterCharacterIntoString (!?tokenString !*)
+  end
+  select
+  case '"' :
+    send $"string"$
+  default
+    error incorrectStringEnd
+  end
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Delimiters
+//-----------------------------------------------------------------------------------------------------------------------
+
+list delimitorsList style delimitersStyle #errorMessage "the '\)#K' delimitor" {
+  ":",    ",",    ";",   "!",  "{",  "}", "->", "@", "*", "-"
+}
+
+rule list delimitorsList
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Comments
+//-----------------------------------------------------------------------------------------------------------------------
+
+case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
+rule "//" {
+  repeat
+  while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{FFFD}' :
+  end
+  drop $comment$
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Separators
+//-----------------------------------------------------------------------------------------------------------------------
+
+rule '\u{1}' -> ' ' {
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+
+}
+

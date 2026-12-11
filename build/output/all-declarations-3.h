@@ -8,6 +8,7 @@
 
 #include "all-declarations-2.h"
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticDeclarationWithHeaderForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -23,6 +24,8 @@ class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclar
   public: class GGS_bool readProperty_generateHeader (void) const ;
 
   public: class GGS_string readProperty_implementationCppFileName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -57,6 +60,7 @@ class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclar
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticDeclarationWithHeaderForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticDeclarationWithHeaderForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -86,6 +90,8 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
 //--- Extension func isPredefined
   public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
+
+
 //--- Properties
   public: GGS_bool mProperty_generateHeader ;
   public: GGS_string mProperty_implementationCppFileName ;
@@ -111,6 +117,8 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -124,6 +132,8 @@ class GGS_semanticTypeForGeneration : public GGS_semanticDeclarationForGeneratio
 
 //--------------------------------- Property access
   public: class GGS_unifiedTypeMapEntry readProperty_mSelfTypeEntry (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -157,6 +167,7 @@ class GGS_semanticTypeForGeneration : public GGS_semanticDeclarationForGeneratio
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticTypeForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -188,6 +199,8 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
 //--- Extension func isPredefined
   public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
+
+
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mSelfTypeEntry ;
 
@@ -210,6 +223,7 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -243,6 +257,7 @@ class GGS_semanticFileGenerationTemplate final {
 //--------------------------------- Class Methods
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [actualInputParameterAST] array
@@ -426,6 +441,7 @@ class GGS__5B_actualInputParameterAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualInputParameterAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractInputParameter reference class
 //--------------------------------------------------------------------------------------------------
@@ -438,6 +454,8 @@ class GGS_abstractInputParameter : public AC_GALGAS_reference_class {
   public: GGS_abstractInputParameter (const class cPtr_abstractInputParameter * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -546,6 +564,7 @@ class GGS_actualInputParameterAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualInputParameterAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @overridingExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -569,6 +588,8 @@ class GGS_overridingExtensionGetterAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_mOverridingExtensionGetterInstructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOfReaderLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -606,6 +627,7 @@ class GGS_overridingExtensionGetterAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overridingExtensionGetterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @overridingExtensionGetterAST class
@@ -676,6 +698,8 @@ class cPtr_overridingExtensionGetterAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mOverridingExtensionGetterName ;
@@ -712,6 +736,8 @@ class cPtr_overridingExtensionGetterAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @overrideExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -739,6 +765,8 @@ class GGS_overrideExtensionGetterForGeneration : public GGS_semanticDeclarationW
   public: class GGS__5B_typedProperty_5D_ readProperty_mTypedAttributeList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSemanticInstructionListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -781,6 +809,7 @@ class GGS_overrideExtensionGetterForGeneration : public GGS_semanticDeclarationW
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideExtensionGetterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @overrideExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -814,6 +843,8 @@ class cPtr_overrideExtensionGetterForGeneration : public cPtr_semanticDeclaratio
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
@@ -857,6 +888,8 @@ class cPtr_overrideExtensionGetterForGeneration : public cPtr_semanticDeclaratio
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -874,6 +907,8 @@ class GGS_abstractExtensionMethodAST : public GGS_semanticDeclarationAST {
   public: class GGS_lstring readProperty_mAbstractExtensionMethodName (void) const ;
 
   public: class GGS__5B_formalParameterAST_5D_ readProperty_mAbstractExtensionMethodFormalParameterList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -908,6 +943,7 @@ class GGS_abstractExtensionMethodAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractExtensionMethodAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractExtensionMethodAST class
@@ -975,6 +1011,8 @@ class cPtr_abstractExtensionMethodAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mAbstractExtensionMethodName ;
@@ -1005,6 +1043,8 @@ class cPtr_abstractExtensionMethodAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1022,6 +1062,8 @@ class GGS_abstractExtensionMethodForGeneration : public GGS_semanticDeclarationW
   public: class GGS_string readProperty_mAbstractExtensionMethodName (void) const ;
 
   public: class GGS__5B_formalParameterForGeneration_5D_ readProperty_mAbstractExtensionMethodFormalParameterList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1059,6 +1101,7 @@ class GGS_abstractExtensionMethodForGeneration : public GGS_semanticDeclarationW
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractExtensionMethodForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1093,6 +1136,8 @@ class cPtr_abstractExtensionMethodForGeneration : public cPtr_semanticDeclaratio
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
   public: GGS_string mProperty_mAbstractExtensionMethodName ;
@@ -1125,6 +1170,8 @@ class cPtr_abstractExtensionMethodForGeneration : public cPtr_semanticDeclaratio
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @overridingAbstractExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1142,6 +1189,8 @@ class GGS_overridingAbstractExtensionMethodAST : public GGS_semanticDeclarationA
   public: class GGS_lstring readProperty_mOverridingExtensionMethodName (void) const ;
 
   public: class GGS__5B_formalParameterAST_5D_ readProperty_mOverridingExtensionMethodFormalParameterList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1176,6 +1225,7 @@ class GGS_overridingAbstractExtensionMethodAST : public GGS_semanticDeclarationA
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overridingAbstractExtensionMethodAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @overridingAbstractExtensionMethodAST class
@@ -1243,6 +1293,8 @@ class cPtr_overridingAbstractExtensionMethodAST : public cPtr_semanticDeclaratio
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mOverridingExtensionMethodName ;
@@ -1273,6 +1325,8 @@ class cPtr_overridingAbstractExtensionMethodAST : public cPtr_semanticDeclaratio
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1294,6 +1348,8 @@ class GGS_extensionSetterAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_mExtensionSetterInstructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOfSetterDeclarationLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1330,6 +1386,7 @@ class GGS_extensionSetterAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionSetterAST class
@@ -1399,6 +1456,8 @@ class cPtr_extensionSetterAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mExtensionSetterName ;
@@ -1433,6 +1492,8 @@ class cPtr_extensionSetterAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1454,6 +1515,8 @@ class GGS_extensionSetterForGeneration : public GGS_semanticDeclarationWithHeade
   public: class GGS__5B_typedProperty_5D_ readProperty_mTypedAttributeList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSemanticInstructionListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1493,6 +1556,7 @@ class GGS_extensionSetterForGeneration : public GGS_semanticDeclarationWithHeade
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionSetterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1528,6 +1592,8 @@ class cPtr_extensionSetterForGeneration : public cPtr_semanticDeclarationWithHea
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
@@ -1565,6 +1631,8 @@ class cPtr_extensionSetterForGeneration : public cPtr_semanticDeclarationWithHea
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @initializerAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1584,6 +1652,8 @@ class GGS_initializerAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_mInstructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOfInitializerLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1619,6 +1689,7 @@ class GGS_initializerAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @initializerAST class
@@ -1672,6 +1743,8 @@ class cPtr_initializerAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS__5B_formalInputParameterAST_5D_ mProperty_mFormalParameterList ;
@@ -1704,6 +1777,8 @@ class cPtr_initializerAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionInitializerForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1725,6 +1800,8 @@ class GGS_extensionInitializerForGeneration : public GGS_semanticDeclarationWith
   public: class GGS__5B_typedProperty_5D_ readProperty_mTypedAttributeList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_semanticInstructionListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1764,6 +1841,7 @@ class GGS_extensionInitializerForGeneration : public GGS_semanticDeclarationWith
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionInitializerForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1794,6 +1872,8 @@ class cPtr_extensionInitializerForGeneration : public cPtr_semanticDeclarationWi
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
@@ -1831,6 +1911,8 @@ class cPtr_extensionInitializerForGeneration : public cPtr_semanticDeclarationWi
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1854,6 +1936,8 @@ class GGS_extensionGetterAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_mExtensionGetterInstructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOfReaderLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1891,6 +1975,7 @@ class GGS_extensionGetterAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionGetterAST class
@@ -1961,6 +2046,8 @@ class cPtr_extensionGetterAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mExtensionGetterName ;
@@ -1997,6 +2084,8 @@ class cPtr_extensionGetterAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2024,6 +2113,8 @@ class GGS_extensionGetterForGeneration : public GGS_semanticDeclarationWithHeade
   public: class GGS__5B_typedProperty_5D_ readProperty_mTypedAttributeList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSemanticInstructionListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2066,6 +2157,7 @@ class GGS_extensionGetterForGeneration : public GGS_semanticDeclarationWithHeade
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2104,6 +2196,8 @@ class cPtr_extensionGetterForGeneration : public cPtr_semanticDeclarationWithHea
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
@@ -2147,6 +2241,8 @@ class cPtr_extensionGetterForGeneration : public cPtr_semanticDeclarationWithHea
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @overridingExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2168,6 +2264,8 @@ class GGS_overridingExtensionMethodAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_mOverridingExtensionMethodInstructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOfMethodLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2204,6 +2302,7 @@ class GGS_overridingExtensionMethodAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overridingExtensionMethodAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @overridingExtensionMethodAST class
@@ -2273,6 +2372,8 @@ class cPtr_overridingExtensionMethodAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mOverridingExtensionMethodName ;
@@ -2307,6 +2408,8 @@ class cPtr_overridingExtensionMethodAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @overridingExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2330,6 +2433,8 @@ class GGS_overridingExtensionMethodForGeneration : public GGS_semanticDeclaratio
   public: class GGS__5B_typedProperty_5D_ readProperty_mTypedAttributeList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSemanticInstructionListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2370,6 +2475,7 @@ class GGS_overridingExtensionMethodForGeneration : public GGS_semanticDeclaratio
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overridingExtensionMethodForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @overridingExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2401,6 +2507,8 @@ class cPtr_overridingExtensionMethodForGeneration : public cPtr_semanticDeclarat
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
@@ -2440,6 +2548,8 @@ class cPtr_overridingExtensionMethodForGeneration : public cPtr_semanticDeclarat
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2459,6 +2569,8 @@ class GGS_abstractExtensionGetterAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_formalInputParameterAST_5D_ readProperty_mAbstractExtensionGetterFormalInputParameterList (void) const ;
 
   public: class GGS_lstring readProperty_mAbstractExtensionGetterReturnedTypeName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2494,6 +2606,7 @@ class GGS_abstractExtensionGetterAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractExtensionGetterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractExtensionGetterAST class
@@ -2562,6 +2675,8 @@ class cPtr_abstractExtensionGetterAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mAbstractExtensionGetterName ;
@@ -2594,6 +2709,8 @@ class cPtr_abstractExtensionGetterAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2613,6 +2730,8 @@ class GGS_abstractExtensionGetterForGeneration : public GGS_semanticDeclarationW
   public: class GGS_unifiedTypeMapEntry readProperty_mResultType (void) const ;
 
   public: class GGS__5B_formalInputParameterForGeneration_5D_ readProperty_mAbstractExtensionGetterFormalParameterList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2651,6 +2770,7 @@ class GGS_abstractExtensionGetterForGeneration : public GGS_semanticDeclarationW
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractExtensionGetterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2686,6 +2806,8 @@ class cPtr_abstractExtensionGetterForGeneration : public cPtr_semanticDeclaratio
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
   public: GGS_string mProperty_mAbstractExtensionGetterName ;
@@ -2720,6 +2842,8 @@ class cPtr_abstractExtensionGetterForGeneration : public cPtr_semanticDeclaratio
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @overridingAbstractExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2739,6 +2863,8 @@ class GGS_overridingAbstractExtensionGetterAST : public GGS_semanticDeclarationA
   public: class GGS__5B_formalInputParameterAST_5D_ readProperty_mAbstractExtensionGetterFormalInputParameterList (void) const ;
 
   public: class GGS_lstring readProperty_mAbstractExtensionGetterReturnedTypeName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2774,6 +2900,7 @@ class GGS_overridingAbstractExtensionGetterAST : public GGS_semanticDeclarationA
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overridingAbstractExtensionGetterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @overridingAbstractExtensionGetterAST class
@@ -2842,6 +2969,8 @@ class cPtr_overridingAbstractExtensionGetterAST : public cPtr_semanticDeclaratio
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mAbstractExtensionGetterName ;
@@ -2873,6 +3002,7 @@ class cPtr_overridingAbstractExtensionGetterAST : public cPtr_semanticDeclaratio
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum equatableComparableExtension
@@ -3283,6 +3413,7 @@ class GGS_equatableExtensionMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @equatableExtensionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3298,6 +3429,8 @@ class GGS_equatableExtensionAST : public GGS_semanticDeclarationAST {
   public: class GGS_lstring readProperty_mTypeName (void) const ;
 
   public: class GGS_equatableComparableExtension readProperty_mExtension (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3331,6 +3464,7 @@ class GGS_equatableExtensionAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @equatableExtensionAST class
@@ -3382,6 +3516,8 @@ class cPtr_equatableExtensionAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_equatableComparableExtension mProperty_mExtension ;
@@ -3410,6 +3546,8 @@ class cPtr_equatableExtensionAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3431,6 +3569,8 @@ class GGS_extensionMethodAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_mExtensionMethodInstructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOfMethodLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3467,6 +3607,7 @@ class GGS_extensionMethodAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionMethodAST class
@@ -3536,6 +3677,8 @@ class cPtr_extensionMethodAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mExtensionMethodName ;
@@ -3570,6 +3713,8 @@ class cPtr_extensionMethodAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -3593,6 +3738,8 @@ class GGS_extensionMethodForGeneration : public GGS_semanticDeclarationWithHeade
   public: class GGS__5B_typedProperty_5D_ readProperty_mTypedAttributeList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSemanticInstructionListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3633,6 +3780,7 @@ class GGS_extensionMethodForGeneration : public GGS_semanticDeclarationWithHeade
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @extensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -3669,6 +3817,8 @@ class cPtr_extensionMethodForGeneration : public cPtr_semanticDeclarationWithHea
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mReceiverType ;
@@ -3709,6 +3859,7 @@ class cPtr_extensionMethodForGeneration : public cPtr_semanticDeclarationWithHea
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 // Filewrapper grammarRulesInTexDocumentTemplate
 //--------------------------------------------------------------------------------------------------
@@ -3740,6 +3891,7 @@ class GGS_grammarRulesInTexDocumentTemplate final {
 //--------------------------------- Class Methods
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [syntaxComponentForGrammarAnalysis] array
@@ -3922,6 +4074,7 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final : public AC_GALGAS_roo
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxComponentForGrammarAnalysis_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [productionRuleForGrammarAnalysis] array
@@ -4183,6 +4336,7 @@ class GGS_syntaxComponentForGrammarAnalysis final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentForGrammarAnalysis ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [row] array
 //--------------------------------------------------------------------------------------------------
@@ -4364,6 +4518,7 @@ class GGS__5B_row_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_row_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [2string] array
@@ -5942,6 +6097,7 @@ class GGS_headerRepartitionMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalImplicitRuleAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5955,6 +6111,8 @@ class GGS_lexicalImplicitRuleAST : public GGS_abstractLexicalRuleAST {
 
 //--------------------------------- Property access
   public: class GGS_lstring readProperty_mListName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -5986,6 +6144,7 @@ class GGS_lexicalImplicitRuleAST : public GGS_abstractLexicalRuleAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalImplicitRuleAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalImplicitRuleAST class
@@ -6019,6 +6178,8 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
   public: virtual void method_checkLexicalRule (class GGS_lexiqueAnalysisContext & arg_ioLexiqueAnalysisContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mListName ;
 
@@ -6044,6 +6205,8 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @externProcedureDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -6063,6 +6226,8 @@ class GGS_externProcedureDeclarationAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_formalParameterAST_5D_ readProperty_mFormalArgumentListAST (void) const ;
 
   public: class GGS_bool readProperty_usefullProcedure (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -6098,6 +6263,7 @@ class GGS_externProcedureDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externProcedureDeclarationAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @externProcedureDeclarationAST class
@@ -6151,6 +6317,8 @@ class cPtr_externProcedureDeclarationAST : public cPtr_semanticDeclarationAST {
            class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_bool mProperty_isFilePrivate ;
   public: GGS_lstring mProperty_mRoutineName ;
@@ -6183,6 +6351,8 @@ class cPtr_externProcedureDeclarationAST : public cPtr_semanticDeclarationAST {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @routinePrototypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -6198,6 +6368,8 @@ class GGS_routinePrototypeDeclarationForGeneration : public GGS_semanticDeclarat
   public: class GGS_string readProperty_routineMangledName (void) const ;
 
   public: class GGS__5B_formalParameterForGeneration_5D_ readProperty_mFormalArgumentList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -6234,6 +6406,7 @@ class GGS_routinePrototypeDeclarationForGeneration : public GGS_semanticDeclarat
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @routinePrototypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -6260,6 +6433,8 @@ class cPtr_routinePrototypeDeclarationForGeneration : public cPtr_semanticDeclar
   public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_string mProperty_routineMangledName ;
@@ -6290,6 +6465,8 @@ class cPtr_routinePrototypeDeclarationForGeneration : public cPtr_semanticDeclar
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [programRuleAST] array
@@ -6730,6 +6907,7 @@ class GGS_typeDefinition final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDefinition ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @unifiedTypeMapElementClass class
 //--------------------------------------------------------------------------------------------------
@@ -6750,6 +6928,8 @@ class cPtr_unifiedTypeMapElementClass : public AbstractStrongPtrClass {
 
 //--- Extension proc clear
   public: virtual void method_clear (Compiler * COMMA_LOCATION_ARGS) ;
+
+
 
 //--- Properties
   public: GGS_typeDefinition mProperty_mDefinition ;
@@ -6775,6 +6955,7 @@ class cPtr_unifiedTypeMapElementClass : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //

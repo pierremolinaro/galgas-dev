@@ -1,0 +1,108 @@
+//--------------------------------------------------------------------------------------------------
+//   LEXIQUE  #(!LEXIQUE_IDENTIFIER)#
+//--------------------------------------------------------------------------------------------------
+//   TOKEN CLASS
+//--------------------------------------------------------------------------------------------------
+
+class cTokenFor_#(!LEXIQUE_IDENTIFIER)# : public cToken {
+#(
+  for (lkey, mLexicalType) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalAttributeMap do
+    )#  public: #(!mLexicalType.cppTypeName)# mLexicalAttribute_#(!lkey.string.identifierRepresentation)# ;\n#(
+  end
+)#
+  public: cTokenFor_#(!LEXIQUE_IDENTIFIER)# (void) ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//   SCANNER CLASS
+//--------------------------------------------------------------------------------------------------
+
+class Lexique_#(!LEXIQUE_IDENTIFIER)# : public Lexique {
+
+//--- Constructors
+  public: Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceFileName,
+              #(!^)#const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+              #(!^)#const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+              #(!^)#const TemplateDelimiter inTemplateReplacementArray [],
+              #(!^)#const int32_t inTemplateReplacementArrayCount
+              #(!^)#COMMA_LOCATION_ARGS) ;
+
+  public: Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceString,
+              #(!^)#const String & inStringForError,
+              #(!^)#const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+              #(!^)#const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+              #(!^)#const TemplateDelimiter inTemplateReplacementArray [],
+              #(!^)#const int32_t inTemplateReplacementArrayCount
+              #(!^)#COMMA_LOCATION_ARGS) ;
+
+//--- Instrospection
+  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
+
+//--- Declaring a protected virtual destructor enables the compiler to raise
+//    an error if a direct delete is performed; only the static proc
+//    SharedObject::detachPointer may invoke delete.
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    protected: virtual ~ Lexique_#(!LEXIQUE_IDENTIFIER)# (void) { }
+  #endif
+
+
+//--- Terminal symbols enumeration
+  public: const static int32_t kToken_ = 0 ;
+#(  for (terminal) in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
+    )#  public: static const int32_t kToken_#(!terminal.mTerminalName.string.identifierRepresentation)# = #(!(idx + 1).string)# ;\n#(
+  end
+  for (delimitorList) in DELIMITOR_LIST_LIST do
+    )#\n//--- Key words table '#(!delimitorList.mName.string)#'\n#(
+    )#  public: static int32_t search_into_#(!delimitorList.mName.string)# (const String & inSearchedString) ;\n#(
+  end
+)#
+
+//--- Routines
+#(
+  for routine in LEXICAL_ROUTINE_LIST do
+    )#  protected: void proc_#(!routine.mLexicalRoutineName.string.identifierRepresentation)# (cTokenFor_#(!LEXIQUE_IDENTIFIER)# & token) ;\n#(
+  end
+)#
+
+//--- Assign from attribute
+#(
+  for (lkey, mLexicalType) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalAttributeMap do
+    )#  public: GGS_l#(!mLexicalType.lexicalTypeBaseName.identifierRepresentation)# synthetizedAttribute_#(!lkey.string.identifierRepresentation)# (void) const ;\n#(
+  end
+)#
+
+//--- Attribute access
+#(
+  for (lkey, mLexicalType) in LEXIQUE_ANALYSIS_CONTEXT.mLexicalAttributeMap do
+    )#  public: #(!mLexicalType.cppTypeName)# attributeValue_#(!lkey.string.identifierRepresentation)# (void) const ;\n#(
+  end
+)#
+
+//--- indexing keys
+#(
+  for (index) in INDEXING_LIST do (idx)
+    )#  public: static const uint32_t kIndexing_#(!index.mIndexName.string.identifierRepresentation)# = #(!idx.string)# ;\n#(
+  end
+)#
+//--- Parse lexical token
+  protected: void internalParseLexicalToken (cTokenFor_#(!LEXIQUE_IDENTIFIER)# & token) ;
+  protected: virtual bool parseLexicalToken (void) override ;
+
+//--- Get terminal message
+  protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
+
+//--- Get terminal count
+  public: virtual int32_t terminalVocabularyCount (void) const override { return #(!LEXIQUE_ANALYSIS_CONTEXT.mTerminalList.count.string)# ; }
+
+//--- Get Token String
+  public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;
+
+//--- Enter Token
+  protected: void enterToken (cTokenFor_#(!LEXIQUE_IDENTIFIER)# & ioToken) ;
+
+//--- Style index
+  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;
+} ;
+

@@ -1,0 +1,409 @@
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+#( for (lkey formalArgumentList) in INITIALIZER_MAP do
+)#  public: static GGS_#(!TYPE_IDENTIFIER)# #(![lkey identifierRepresentation])# (#(?^
+    for (formal) in formalArgumentList do (IDX)
+      if formal.isConstant
+      then
+        )#const class GGS_#( ![formal.mFormalArgumentType identifierRepresentation] )# & inOperand#(![IDX string])#,\n#(!^
+      else
+        )#class GGS_#( ![formal.mFormalArgumentType identifierRepresentation] )# inOperand#(![IDX string])#,\n#(!^
+      end
+    end
+    )#Compiler * inCompiler
+    #(!^)#COMMA_LOCATION_ARGS) ;
+#(end
+
+if [CLASS_FUNC_MAP count] > 0 then
+  )#//--------------------------------- GALGAS class functions\n#(
+  for (lkey mArgumentTypeList mHasCompilerArgument mReturnedType) in CLASS_FUNC_MAP do
+    )#  public: static class GGS_#(![mReturnedType identifierRepresentation])# class_func_#(![lkey.string identifierRepresentation])# (#(?^
+    for (formal) in mArgumentTypeList
+      do (IDX) )#const class GGS_#( ![formal.mFormalArgumentType identifierRepresentation] )# & inOperand#(![IDX string]
+      between )#,\n#(!^
+    end
+    if mHasCompilerArgument & ([mArgumentTypeList count] > 0) then
+      )#,\n#(!^)#Compiler * inCompiler#(
+      )#\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
+    elsif mHasCompilerArgument then
+      )#Compiler * inCompiler#(
+      )#\n#(!^ )#COMMA_LOCATION_ARGS) ;\n\n#(
+    elsif [mArgumentTypeList count] > 0 then
+      )#\n#(!^ )#COMMA_LOCATION_ARGS) ;\n\n#(
+    else
+      )#LOCATION_ARGS) ;\n\n#(
+    end
+  end
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures generateCopyConstructorAndAssignmentOperator]] then
+)#//--------------------------------- Handle copy
+  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixShiftOperator]] then
+  )#//--------------------------------- << and >> shift operators\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# left_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# left_shift_operation (#(?^)#const class GGS_bigint inShiftOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# right_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# right_shift_operation (#(?^)#const class GGS_bigint inShiftOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures andAssignOperatorWithExpression]] then
+  )#//--------------------------------- &= operator\n#(
+  )#  public: void andAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                   Compiler * inCompiler\n#(
+  )#                                   COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures orAssignOperatorWithExpression]] then
+  )#//--------------------------------- |= operator\n#(
+  )#  public: void orAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                  Compiler * inCompiler\n#(
+  )#                                  COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures xorAssignOperatorWithExpression]] then
+  )#//--------------------------------- ^= operator\n#(
+  )#  public: void xorAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                   Compiler * inCompiler\n#(
+  )#                                   COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures plusAssignOperatorWithExpression]] then
+  )#//--------------------------------- += operator\n#(
+  )#  public: void plusAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                    Compiler * inCompiler\n#(
+  )#                                    COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures minusAssignOperatorWithExpression]] then
+  )#//--------------------------------- -= operator\n#(
+  )#  public: void minusAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                     Compiler * inCompiler\n#(
+  )#                                     COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures mulAssignOperatorWithExpression]] then
+  )#//--------------------------------- *= operator\n#(
+  )#  public: void mulAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                   Compiler * inCompiler\n#(
+  )#                                   COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures divAssignOperatorWithExpression]] then
+  )#//--------------------------------- /= operator\n#(
+  )#  public: void divAssignOperation (const GGS_#(!TYPE_IDENTIFIER)# inOperand,\n#(
+  )#                                   Compiler * inCompiler\n#(
+  )#                                   COMMA_LOCATION_ARGS) ;\n\n#(
+end
+
+if SUPPORT_ARRAY_LITERAL_VALUE then
+)#//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (#(?^)#const GGS_#(![ENUMERATED_OBJECT_TYPE identifierRepresentation])# & inOperand
+  #(!^)#COMMA_LOCATION_ARGS) ;
+#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixAndOperator]] then
+  )#//--------------------------------- & operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_and (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixOrOperator]] then
+  )#//--------------------------------- | operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_or (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixXorOperator]] then
+  )#//--------------------------------- ^ operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_xor (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures prefixNotOperator]] then
+  )#//--------------------------------- not operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_not (LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures prefixTildeOperator]] then
+  )#//--------------------------------- ~ operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_tilde (LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixAddOperator]] then
+  )#//--------------------------------- + operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# add_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixAddOperatorNoOVF]] then
+  )#//--------------------------------- &+ operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# wrapping_add_operation (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixSubOperatorNoOVF]] then
+  )#//--------------------------------- &- operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# wrapping_subtract_operation (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixSubOperator]] then
+  )#//--------------------------------- - operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# subtract_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixMulOperator]] then
+  )#//--------------------------------- * operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# multiply_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixMulOperatorNoOVF]] then
+  )#//--------------------------------- &* operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# wrapping_multiply_operation (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixDivOperator]] then
+  )#//--------------------------------- / operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# divide_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixDivOperatorNoOVF]] then
+  )#//--------------------------------- &/ operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# wrapping_divide_operation (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures infixModOperator]] then
+  )#//--------------------------------- mod operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# modulo_operation (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inOperand,\n#(
+  !^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures prefixMinusOperator]] then
+  )#//--------------------------------- prefix - operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_unary_minus (#(?^)#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures prefixMinusOperatorNoOVF]] then
+  )#//--------------------------------- prefix &- operator\n#(
+  )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_unary_minus_no_ovf (void) const ;\n\n#(
+end
+
+if [SUPPORTED_OPERATORS contains ![@typeFeatures generateDescriptionGetterUtilityMethod]] then
+  )#//--------------------------------- Implementation of func 'description'\n#(
+  )#  public: void description (String & ioString,\n#(
+  )#                            const int32_t inIndentation) const override ;\n#(
+end
+
+if [SUPPORTED_OPERATORS generateCppObjectComparison]
+  & not [SUPPORTED_OPERATORS contains ![@typeFeatures doNotGenererateObjectCompare]] then
+)#//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;
+#(end
+
+
+)#
+//--------------------------------- Setters
+#(
+for (lkey mKind mParameterList mHasCompilerArgument mQualifier mErrorMessage) in MODIFIER_MAP do
+  if mKind == [@methodKind definedAsMember] then
+    if (mErrorMessage == "") & ((mQualifier == [@methodQualifier isVirtualAbstract]) | (mQualifier == [@methodQualifier isBasic]) | (mQualifier == [@methodQualifier isBasicFinal])) then
+      )#  public: void setter_#(![lkey.string identifierRepresentation])# (#(?^
+      for (parameter) in mParameterList do (IDX)
+        if parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# constinArgument#( ![IDX string]
+        elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & ioArgument#( ![IDX string]
+        elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & outArgument#( ![IDX string]
+        else // argumentIn
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# inArgument#( ![IDX string]
+        end
+      between )#,\n#(!^
+      end
+      if [mParameterList count] == 0 then
+        if mHasCompilerArgument then
+          )#Compiler * inCompiler\n#(
+          !^)#COMMA_LOCATION_ARGS#(
+        else
+          !^)#LOCATION_ARGS#(
+        end
+      else
+        if mHasCompilerArgument then
+          )#,\n#(!^)#Compiler * inCompiler\n#(
+          !^)#COMMA_LOCATION_ARGS#(
+        else
+          )#\n#(!^)#COMMA_LOCATION_ARGS#(
+        end
+      end
+      )#) ;\n\n#(
+    end
+  end
+end
+)#
+//--------------------------------- Instance Methods
+#(
+for (lkey mKind mParameterList mDeclarationLocation mHasCompilerArgument mQualifier mErrorMessage) in INSTANCE_METHOD_MAP do
+  if mKind == [@methodKind definedAsMember] then
+    if (mErrorMessage == "") & ((mQualifier == [@methodQualifier isVirtualAbstract]) | (mQualifier == [@methodQualifier isBasic]) | (mQualifier == [@methodQualifier isBasicFinal])) then
+      )#  public: void method_#(![lkey.string identifierRepresentation])# (#(?^
+      for (parameter) in mParameterList do (IDX)
+        if parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# constinArgument#( ![IDX string]
+        elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & ioArgument#( ![IDX string]
+        elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & outArgument#( ![IDX string]
+        else // argumentIn
+          )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# inArgument#( ![IDX string]
+        end
+      between )#,\n#(!^
+      end
+      if [mParameterList count] == 0 then
+        if mHasCompilerArgument then
+          )#Compiler * inCompiler\n#(
+          !^)#COMMA_LOCATION_ARGS#(
+        else
+          !^)#LOCATION_ARGS#(
+        end
+      else
+        if mHasCompilerArgument then
+          )#,\n#(!^)#Compiler * inCompiler\n#(
+          !^)#COMMA_LOCATION_ARGS#(
+        else
+          )#\n#(!^)#COMMA_LOCATION_ARGS#(
+        end
+      end
+      )#) const ;\n\n#(
+    end
+  end
+end
+)#//--------------------------------- Class Methods
+#(
+for (lkey mParameterList mHasCompilerArgument) in CLASS_METHOD_MAP do
+  )#  public: static void class_method_#(![lkey.string identifierRepresentation])# (#(?^
+  for (parameter) in mParameterList do (IDX)
+    if parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# constinArgument#( ![IDX string]
+    elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & ioArgument#( ![IDX string]
+    elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & outArgument#( ![IDX string]
+    else // argumentIn
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# inArgument#( ![IDX string]
+    end
+  between )#,\n#(!^
+  end
+  if [mParameterList count] == 0 then
+    if mHasCompilerArgument then
+      )#Compiler * inCompiler\n#(
+      !^)#COMMA_LOCATION_ARGS#(
+    else
+      !^)#LOCATION_ARGS#(
+    end
+  else
+    if mHasCompilerArgument then
+      )#,\n#(!^)#Compiler * inCompiler\n#(
+      !^)#COMMA_LOCATION_ARGS#(
+    else
+      )#\n#(!^)#COMMA_LOCATION_ARGS#(
+    end
+  end
+  )#) ;\n\n#(
+end
+)#
+//--------------------------------- Getters
+#(
+for (lkey kind argumentTypeList * hasCompilerArgument returnedType qualifier replacementGetter) in GETTER_MAP do
+  if replacementGetter == "" then
+    switch kind
+    case definedAsExtension :
+    case definedAsMember :
+      if (qualifier == [@methodQualifier isVirtualAbstract]) | (qualifier == [@methodQualifier isBasic]) | (qualifier == [@methodQualifier isBasicFinal]) then
+        )#  public: class GGS_#( ![returnedType identifierRepresentation] )# getter_#( ![lkey.string identifierRepresentation] )# (#(?^
+        for (formal) in argumentTypeList
+          do (IDX) )#const class GGS_#(![formal.mFormalArgumentType identifierRepresentation])# & constinOperand#( ![IDX string]
+          between )#,\n#( !^
+        end
+        if [argumentTypeList count] == 0 then
+          if hasCompilerArgument then
+            )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
+          else
+            )#LOCATION_ARGS#(
+          end
+        else
+          if hasCompilerArgument then
+            )#,\n#( !^ )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
+          else
+            )#\n#( !^ )#COMMA_LOCATION_ARGS#(
+          end
+        end
+        )#) const ;\n\n#(
+      end
+    end
+  end
+end
+
+)#
+//--------------------------------- Read subcripts
+#(
+for (key argumentList resultType) in READ_SUBCRIPT_MAP do
+)#  public: class GGS_#(![resultType identifierRepresentation])# readSubscript_#(
+   ![key identifierRepresentation])# (#(?^
+  for (formal) in argumentList do (IDX)
+    )#const class GGS_#(![formal.mFormalArgumentType identifierRepresentation])# & in#( ![IDX string] )#,\n#( !^
+  end
+  )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS) const ;\n\n#(
+end
+)#
+
+//--------------------------------- Write subcripts
+#(
+for (key argumentList resultType) in WRITE_SUBCRIPT_MAP do
+)#  public: void writeSubscript_#(
+   ![key identifierRepresentation])# (#(?^
+  for (formal) in argumentList do (IDX)
+    )#const class GGS_#(![formal.mFormalArgumentType identifierRepresentation])# in#( ![IDX string] )#,\n#( !^
+  end
+  )#const class GGS_#(![resultType identifierRepresentation])# inValue,\n#( !^
+  )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
+end
+)#
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+#(
+
+if [ENUMERATION_DESCRIPTOR_LIST count] > 0 then
+)#//--------------------------------- Friend
+  friend class UpEnumerator_#(!TYPE_IDENTIFIER)# ;
+  friend class DownEnumerator_#(!TYPE_IDENTIFIER)# ;
+#(end
+)#
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;
+
+#(

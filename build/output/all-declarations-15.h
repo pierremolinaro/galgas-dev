@@ -841,6 +841,38 @@ void extensionMethod_generateAtPath (const class GGS_XcodeProjectDescriptor inOb
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'xcodeproj'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_xcodeproj (const class GGS_string & constinArgument0,
+                                     const class GGS_string & constinArgument1,
+                                     const class GGS__5B_XCodeGroup_5D_ & constinArgument2,
+                                     const class GGS__5B_string_5D_ & constinArgument3,
+                                     const class GGS__5B_XCodeToolTarget_5D_ & constinArgument4,
+                                     const class GGS__5B_XCodeAppTarget_5D_ & constinArgument5,
+                                     const class GGS__5B__32_string_5D_ & constinArgument6,
+                                     const class GGS__5B__32_string_5D_ & constinArgument7,
+                                     const class GGS__5B__32_string_5D_ & constinArgument8,
+                                     const class GGS__5B__32_string_5D_ & constinArgument9,
+                                     const class GGS__5B__32_string_5D_ & constinArgument10,
+                                     const class GGS__5B__32_string_5D_ & constinArgument11,
+                                     const class GGS__5B__32_string_5D_ & constinArgument12,
+                                     const class GGS__5B__32_string_5D_ & constinArgument13,
+                                     const class GGS__5B__32_string_5D_ & constinArgument14,
+                                     const class GGS__5B__32_string_5D_ & constinArgument15,
+                                     const class GGS__5B__32_string_5D_ & constinArgument16,
+                                     const class GGS__5B_BuildFile_5D_ & constinArgument17,
+                                     const class GGS_string & constinArgument18,
+                                     const class GGS__5B_string_5D_ & constinArgument19,
+                                     const class GGS_string & constinArgument20,
+                                     const class GGS_string & constinArgument21,
+                                     const class GGS_string & constinArgument22,
+                                     Compiler * inCompiler
+                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Extension proc '@lexicalRoutineAST checkLexicalRule'
 //
 //--------------------------------------------------------------------------------------------------
@@ -884,6 +916,7 @@ class GGS_string extensionGetter_generateLexicalRuleCode (const class GGS_lexica
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @u_38_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -896,6 +929,8 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_u_38_PredefinedTypeAST (const class cPtr_u_38_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -927,6 +962,7 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_PredefinedTypeAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @u8PredefinedTypeAST class
@@ -965,6 +1001,8 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            class GGS_getterMap & arg_outGetterMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
 
 
@@ -989,6 +1027,7 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -1273,6 +1312,7 @@ class GGS_lstring function_makeOptionalTypeLName (const class GGS_lstring & cons
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1304,6 +1344,8 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
   public: class GGS_stringset readProperty_mTemplateUnicodeStringToGenerate (void) const ;
 
   public: class GGS__5B_templateReplacementAST_5D_ readProperty_mTemplateReplacementList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1347,6 +1389,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarForGeneration ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarForGeneration class
@@ -1398,6 +1441,8 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_string mProperty_mGrammarName ;
   public: GGS_string mProperty_mLexiqueName ;
@@ -1444,6 +1489,8 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateGetterCallInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1463,6 +1510,8 @@ class GGS_templateGetterCallInExpressionAST : public GGS_templateExpressionAST {
   public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mExpressionList (void) const ;
 
   public: class GGS_location readProperty_mExpressionLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1498,6 +1547,7 @@ class GGS_templateGetterCallInExpressionAST : public GGS_templateExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateGetterCallInExpressionAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @templateGetterCallInExpressionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1523,6 +1573,8 @@ class cPtr_templateGetterCallInExpressionAST : public cPtr_templateExpressionAST
            class GGS_unifiedTypeMap & arg_ioTypeMap,
            class GGS_semanticExpressionForGeneration & arg_outExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_templateExpressionAST mProperty_mReceiverExpression ;
@@ -1554,6 +1606,7 @@ class cPtr_templateGetterCallInExpressionAST : public cPtr_templateExpressionAST
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -1916,6 +1969,7 @@ void callExtensionMethod_generatePoisonedVariables (class cPtr_actualParameterFo
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @outputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1929,6 +1983,8 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionForGeneration readProperty_mOutputActualParameterExpression (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1962,6 +2018,7 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputActualParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @outputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1993,6 +2050,8 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
            class GGS_stringset & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_semanticExpressionForGeneration mProperty_mOutputActualParameterExpression ;
 
@@ -2019,6 +2078,8 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @outputInputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2036,6 +2097,8 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
   public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS__5B_unifiedTypeMapEntry_5D_ readProperty_mTypeList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2071,6 +2134,7 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputInputActualParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @outputInputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2104,6 +2168,8 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
            class GGS_stringset & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_string mProperty_mOutputInputVariableCppName ;
   public: GGS__5B_lstring_5D_ mProperty_mStructAttributeList ;
@@ -2134,6 +2200,8 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @inputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2149,6 +2217,8 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
   public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2183,6 +2253,7 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputActualParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @inputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2215,6 +2286,8 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
            class GGS_stringset & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_string mProperty_mInputActualCppName ;
   public: GGS__5B__32_string_5D_ mProperty_mPoisonedVarNameList ;
@@ -2243,6 +2316,8 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @inputJokerParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2258,6 +2333,8 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
   public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -2292,6 +2369,7 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputJokerParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @inputJokerParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2324,6 +2402,8 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
            class GGS_stringset & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_string mProperty_mInputActualCppName ;
   public: GGS__5B__32_string_5D_ mProperty_mPoisonedVarNameList ;
@@ -2351,6 +2431,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //  GRAMMAR galgas4Grammar

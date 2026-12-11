@@ -2,6 +2,7 @@
 
 
 //--- END OF USER ZONE 1
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @terminalInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
@@ -33,6 +34,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
            const class GGS_bool arg_inDebug,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
 //--- START OF USER ZONE 2
 
   public: virtual void printInstructionForGrammar (HTMLString & inHTMLfile) const override ;
@@ -51,6 +53,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
                                                         PureBNFproductionsList & ioProductions) const override ;
 
 //--- END OF USER ZONE 2
+
 //--- Properties
   public: GGS_lstring mProperty_mTerminalSymbolName ;
   public: GGS_u_33__32_ mProperty_mTerminalSymbolIndex ;
@@ -78,4 +81,5 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

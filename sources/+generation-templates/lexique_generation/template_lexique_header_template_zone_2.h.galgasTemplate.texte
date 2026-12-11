@@ -1,0 +1,51 @@
+//--------------------------------------------------------------------------------------------------
+//
+//#(!"LEXIQUE " + LEXIQUE_IDENTIFIER)#
+//
+//--------------------------------------------------------------------------------------------------
+//                       T O K E N    C L A S S
+//--------------------------------------------------------------------------------------------------
+
+typedef cTokenFor_#(!SUPER_LEXIQUE_IDENTIFIER)# cTokenFor_#(!LEXIQUE_IDENTIFIER)# ;
+
+//--------------------------------------------------------------------------------------------------
+//                     S C A N N E R    C L A S S
+//--------------------------------------------------------------------------------------------------
+
+class Lexique_#(!LEXIQUE_IDENTIFIER)# : public Lexique_#(!SUPER_LEXIQUE_IDENTIFIER)# {
+
+//--- Scanner mode for template scanner
+  private: int32_t mMatchedTemplateDelimiterIndex ;
+
+//--- Constructors
+  public: Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceFileName,
+              #(!^)#const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+              #(!^)#const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+              #(!^)#const TemplateDelimiter inTemplateReplacementArray [],
+              #(!^)#const int32_t inTemplateReplacementArrayCount
+              #(!^)#COMMA_LOCATION_ARGS) ;
+
+  public: Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceString,
+              #(!^)#const String & inStringForError,
+              #(!^)#const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+              #(!^)#const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+              #(!^)#const TemplateDelimiter inTemplateReplacementArray [],
+              #(!^)#const int32_t inTemplateReplacementArrayCount
+              #(!^)#COMMA_LOCATION_ARGS) ;
+
+//--- Instrospection
+  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
+
+//--- Declaring a protected virtual destructor enables the compiler to raise
+//    an error if a direct delete is performed; only the static proc
+//    SharedObject::detachPointer may invoke delete.
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    protected: virtual ~ Lexique_#(!LEXIQUE_IDENTIFIER)# (void) { }
+  #endif
+
+//--- Parse lexical token
+  protected: virtual bool parseLexicalToken (void) override ;
+} ;
+

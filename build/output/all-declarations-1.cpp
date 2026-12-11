@@ -98,6 +98,7 @@ const GALGAS_TypeDescriptor * GGS_actualOutputArgumentAST::staticTypeDescriptor 
   return & kTypeDescriptor_GALGAS_actualOutputArgumentAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_collectionValueElementForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -615,6 +616,7 @@ const GALGAS_TypeDescriptor * GGS_collectionValueElementForGeneration::staticTyp
   return & kTypeDescriptor_GALGAS_collectionValueElementForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_semanticExpressionForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -1043,6 +1045,7 @@ const GALGAS_TypeDescriptor * GGS__5B_semanticExpressionForGeneration_5D_::stati
   return & kTypeDescriptor_GALGAS__5B_semanticExpressionForGeneration_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @superInitInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1237,6 +1240,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superInitInstructionForGenera
 const GALGAS_TypeDescriptor * GGS_superInitInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_superInitInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @typeMethodCallInstructionForGeneration reference class
@@ -1608,6 +1612,7 @@ const GALGAS_TypeDescriptor * GGS_assignmentSupplementIR::staticTypeDescriptor (
   return & kTypeDescriptor_GALGAS_assignmentSupplementIR ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @assignmentInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1868,6 +1873,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentInstructionForGener
 const GALGAS_TypeDescriptor * GGS_assignmentInstructionForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_assignmentInstructionForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_templateDelimitor_32_AST_5D_' array
@@ -2416,6 +2422,7 @@ const GALGAS_TypeDescriptor * GGS_templateDelimitor_32_AST::staticTypeDescriptor
   return & kTypeDescriptor_GALGAS_templateDelimitor_32_AST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_templateReplacementAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -2943,6 +2950,7 @@ const GALGAS_TypeDescriptor * GGS_templateReplacementAST::staticTypeDescriptor (
   return & kTypeDescriptor_GALGAS_templateReplacementAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalAttributeAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -3460,6 +3468,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalAttributeAST::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS_lexicalAttributeAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_terminalDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -3887,6 +3896,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_terminalDeclarationAST_5D
 const GALGAS_TypeDescriptor * GGS__5B_terminalDeclarationAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_terminalDeclarationAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalMessageDeclarationAST_5D_' array
@@ -4405,6 +4415,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalMessageDeclarationAST::staticTypeDescri
   return & kTypeDescriptor_GALGAS_lexicalMessageDeclarationAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalListDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -4832,6 +4843,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalListDeclarationAST
 const GALGAS_TypeDescriptor * GGS__5B_lexicalListDeclarationAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_lexicalListDeclarationAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_abstractLexicalRuleAST_5D_' array
@@ -5261,6 +5273,7 @@ const GALGAS_TypeDescriptor * GGS__5B_abstractLexicalRuleAST_5D_::staticTypeDesc
   return & kTypeDescriptor_GALGAS__5B_abstractLexicalRuleAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @abstractLexicalRuleAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5331,6 +5344,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractLexicalRuleAST ("abst
 const GALGAS_TypeDescriptor * GGS_abstractLexicalRuleAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_abstractLexicalRuleAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_indexingAST_5D_' array
@@ -5849,6 +5863,7 @@ const GALGAS_TypeDescriptor * GGS_indexingAST::staticTypeDescriptor (void) const
   return & kTypeDescriptor_GALGAS_indexingAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalRoutineAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -6276,6 +6291,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalRoutineAST_5D_ ("[
 const GALGAS_TypeDescriptor * GGS__5B_lexicalRoutineAST_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_lexicalRoutineAST_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalInstructionAST_5D_' array
@@ -6705,6 +6721,7 @@ const GALGAS_TypeDescriptor * GGS__5B_lexicalInstructionAST_5D_::staticTypeDescr
   return & kTypeDescriptor_GALGAS__5B_lexicalInstructionAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @lexicalInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -6775,6 +6792,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalInstructionAST ("lexic
 const GALGAS_TypeDescriptor * GGS_lexicalInstructionAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalInstructionAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_' array
@@ -7204,6 +7222,7 @@ const GALGAS_TypeDescriptor * GGS__5B_lexicalRoutineOrFunctionFormalInputArgumen
   return & kTypeDescriptor_GALGAS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @lexicalRoutineOrFunctionFormalInputArgumentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7274,6 +7293,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionForma
 const GALGAS_TypeDescriptor * GGS_lexicalRoutineOrFunctionFormalInputArgumentAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_sentLexicalAttributeAST_5D_' array
@@ -7791,6 +7811,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sentLexicalAttributeAST ("sen
 const GALGAS_TypeDescriptor * GGS_sentLexicalAttributeAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_sentLexicalAttributeAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalListEntryAST_5D_' array
@@ -8329,6 +8350,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalListEntryAST::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS_lexicalListEntryAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_semanticDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -8757,6 +8779,7 @@ const GALGAS_TypeDescriptor * GGS__5B_semanticDeclarationAST_5D_::staticTypeDesc
   return & kTypeDescriptor_GALGAS__5B_semanticDeclarationAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @semanticDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -8849,6 +8872,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticDeclarationAST ("sema
 const GALGAS_TypeDescriptor * GGS_semanticDeclarationAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_semanticDeclarationAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalSentValue_5D_' array
@@ -9278,6 +9302,7 @@ const GALGAS_TypeDescriptor * GGS__5B_lexicalSentValue_5D_::staticTypeDescriptor
   return & kTypeDescriptor_GALGAS__5B_lexicalSentValue_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_semanticDeclarationForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -9706,6 +9731,7 @@ const GALGAS_TypeDescriptor * GGS__5B_semanticDeclarationForGeneration_5D_::stat
   return & kTypeDescriptor_GALGAS__5B_semanticDeclarationForGeneration_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @semanticDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -9798,6 +9824,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticDeclarationForGenerat
 const GALGAS_TypeDescriptor * GGS_semanticDeclarationForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_semanticDeclarationForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_terminalAST_5D_' array
@@ -10356,6 +10383,7 @@ const GALGAS_TypeDescriptor * GGS_terminalAST::staticTypeDescriptor (void) const
   return & kTypeDescriptor_GALGAS_terminalAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_templateDelimitorAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -10883,6 +10911,7 @@ const GALGAS_TypeDescriptor * GGS_templateDelimitorAST::staticTypeDescriptor (vo
   return & kTypeDescriptor_GALGAS_templateDelimitorAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @lexiqueComponentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -11238,6 +11267,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentAST ("lexique
 const GALGAS_TypeDescriptor * GGS_lexiqueComponentAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexiqueComponentAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_formalInputParameterAST_5D_' array
@@ -11785,6 +11815,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalInputParameterAST ("for
 const GALGAS_TypeDescriptor * GGS_formalInputParameterAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_formalInputParameterAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @onceFunctionDeclarationAST reference class
@@ -12587,180 +12618,6 @@ const GALGAS_TypeDescriptor * GGS_sortedLexicalStyleArray::staticTypeDescriptor 
   return & kTypeDescriptor_GALGAS_sortedLexicalStyleArray ;
 }
 
-
-//--------------------------------------------------------------------------------------------------
-//   Filewrapper lexicalTemplates
-//--------------------------------------------------------------------------------------------------
-
-//--- All files of '' directory
-
-static const RegularFileWrapper * gWrapperAllFiles_lexicalTemplates_0 [1] = {
-  nullptr
-} ;
-
-//--- All sub-directories of '' directory
-
-static const DirectoryWrapper * gWrapperAllDirectories_lexicalTemplates_0 [1] = {
-  nullptr
-} ;
-
-//--- Directory ''
-
-const DirectoryWrapper gWrapperDirectory_0_lexicalTemplates (
-  "",
-  0,
-  gWrapperAllFiles_lexicalTemplates_0,
-  0,
-  gWrapperAllDirectories_lexicalTemplates_0
-) ;
-
-
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_filewrapper GGS_lexicalTemplates::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_filewrapper (gWrapperDirectory_0_lexicalTemplates) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @lexicalTemplates, template swiftUILexicalStyles
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_lexicalTemplates::class_func_swiftUILexicalStyles (const GGS_sortedLexicalStyleArray & in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY,
-                                                                  Compiler * /* inCompiler */
-                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-  result.appendString ("//--------------------------------------------------------------------------------------------------\n//   EDITOR SETTING VIEW\n//--------------------------------------------------------------------------------------------------\n\nimport SwiftUI\n\n//--------------------------------------------------------------------------------------------------\n\nstruct EditorSettingView : View {\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  @State private var mUnused = false\n\n  @AppStorage(\"FontForSource\")\n  private var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))\n\n  @AppStorage(\"LineHeightForSource\")\n  private var mLineHeight : Int = 12\n\n  @AppStorage(\"ColorForSource\")\n  private var mDefaultColor : Color = .black\n\n") ;
-  GGS_u_33__32_ index_853_ (0) ;
-  if (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY.isValid ()) {
-    UpEnumerator_sortedLexicalStyleArray enumerator_853 (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-    while (enumerator_853.hasCurrentObject ()) {
-      result.appendString ("  @AppStorage(\"ColorForSource-") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\")\n  private var mColorFor_") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Color = .black\n\n  @AppStorage(\"BoldForSource-") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\")\n  private var mBoldFor_") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Bool = false\n\n  @AppStorage(\"BackColorForSource-") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\")\n  private var mBackColorFor_") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Color = .white\n\n  @AppStorage(\"ItalicForSource-") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\")\n  private var mItalicFor_") ;
-      result.appendString (enumerator_853.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Bool = false\n\n") ;
-      enumerator_853.gotoNextObject () ;
-      index_853_.increment () ;
-    }
-  }
-  result.appendString ("  @AppStorage(\"ColorForSource_lexical_error\")\n  private var mColorFor_lexical_error : Color = .red\n\n  @AppStorage(\"BackColorForSource_lexical_error\")\n  private var mBackColorFor_lexical_error : Color = .white\n\n  @AppStorage(\"BoldForSource_lexical_error\")\n  private var mBoldFor_lexical_error : Bool = false\n\n  @AppStorage(\"ItalicForSource_lexical_error\")\n  private var mItalicFor_lexical_error : Bool = false\n\n  @AppStorage(\"ColorForSourceForSource_template\")\n  private var mColorFor_template : Color = .gray\n\n  @AppStorage(\"BackColorForSourceForSource_template\")\n  private var mBackColorFor_template : Color = .white\n\n  @AppStorage(\"BoldForSource_template\")\n  private var mBoldFor_template : Bool = false\n\n  @AppStorage(\"ItalicForSource_template\")\n  private var mItalicFor_template : Bool = false\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  var body : some View {\n    Form {\n      LabeledContent (\"Font\") { CustomFontPicker (fontBinding: self.$mFont) }\n      Picker(\"Line Height\", selection: self.$mLineHeight) {\n        Text(\"1.0\").tag(10)\n        Text(\"1.1\").tag(11)\n        Text(\"1.2\").tag(12)\n        Text(\"1.5\").tag(15)\n        Text(\"1.7\").tag(17)\n        Text(\"2.0\").tag(20)\n      }.pickerStyle(.automatic)\n      LabeledContent (\"Default Color\") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mDefaultColor).labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mUnused).hidden () // Hidden, unused\n          Toggle (\"Italic\", isOn: self.$mUnused).hidden () // Hidden, unused\n        }\n      }\n") ;
-  GGS_u_33__32_ index_2895_ (0) ;
-  if (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY.isValid ()) {
-    UpEnumerator_sortedLexicalStyleArray enumerator_2895 (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-    while (enumerator_2895.hasCurrentObject ()) {
-      result.appendString ("      LabeledContent (") ;
-      result.appendString (enumerator_2895.current_entry (HERE).readProperty_comment ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("lexicalStyles.swift.galgasTemplate", 82)).stringValue ()) ;
-      result.appendString (") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mColorFor_") ;
-      result.appendString (enumerator_2895.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (").labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mBoldFor_") ;
-      result.appendString (enumerator_2895.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (")\n          Toggle (\"Italic\", isOn: self.$mItalicFor_") ;
-      result.appendString (enumerator_2895.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (")\n          ColorPicker (\"\", selection: self.$mBackColorFor_") ;
-      result.appendString (enumerator_2895.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (").labelsHidden ()\n        }\n      }\n") ;
-      enumerator_2895.gotoNextObject () ;
-      index_2895_.increment () ;
-    }
-  }
-  result.appendString ("      LabeledContent (\"Lexical Error\") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mColorFor_lexical_error).labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mBoldFor_lexical_error)\n          Toggle (\"Italic\", isOn: self.$mItalicFor_lexical_error)\n          ColorPicker (\"\", selection: self.$mBackColorFor_lexical_error).labelsHidden ()\n        }\n      }\n      LabeledContent (\"Template\") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mColorFor_template).labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mBoldFor_template)\n          Toggle (\"Italic\", isOn: self.$mItalicFor_template)\n          ColorPicker (\"\", selection: self.$mBackColorFor_template).labelsHidden ()\n        }\n      }\n    }.padding (20)\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstruct LexicalStyleSnapShot {\n  fileprivate(set) var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))\n  fileprivate(set) var mLineHeight : Int = 12\n  fileprivate(set) var mDefaultColor : Color = .black\n") ;
-  GGS_u_33__32_ index_4572_ (0) ;
-  if (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY.isValid ()) {
-    UpEnumerator_sortedLexicalStyleArray enumerator_4572 (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-    while (enumerator_4572.hasCurrentObject ()) {
-      result.appendString ("  fileprivate var mColorFor_") ;
-      result.appendString (enumerator_4572.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Color = .black\n  fileprivate var mBackColorFor_") ;
-      result.appendString (enumerator_4572.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Color = .white\n  fileprivate var mBoldFor_") ;
-      result.appendString (enumerator_4572.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Bool = false\n  fileprivate var mItalicFor_") ;
-      result.appendString (enumerator_4572.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" : Bool = false\n") ;
-      enumerator_4572.gotoNextObject () ;
-      index_4572_.increment () ;
-    }
-  }
-  result.appendString ("  fileprivate var mColorFor_lexical_error : Color = .red\n  fileprivate var mBackColorFor_lexical_error : Color = .white\n  fileprivate var mBoldFor_lexical_error : Bool = false\n  fileprivate var mItalicFor_lexical_error : Bool = false\n  fileprivate var mColorFor_template : Color = .gray\n  fileprivate var mBackColorFor_template : Color = .white\n  fileprivate var mBoldFor_template : Bool = false\n  fileprivate var mItalicFor_template : Bool = false\n  fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]\?] ()\n}\n\n//--------------------------------------------------------------------------------------------------\n\nfunc stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> Bool {\n  var didChange = false\n  let ud = UserDefaults.standard\n  if let s = ud.string (forKey: \"FontForSource\"), let v = CustomFont (rawValue: s) {\n    if ioLexicalStyleSnapShot.mFont != v {\n      ioLexicalStyleSnapShot.mFont = v\n      didChange = true\n    }\n  }\n  if let s = ud.string (forKey: \"LineHeightForSource\"), let v = Int (s) {\n    if ioLexicalStyleSnapShot.mLineHeight != v {\n      ioLexicalStyleSnapShot.mLineHeight = v\n      didChange = true\n    }\n  }\n  if let s = ud.string (forKey: \"ColorForSource\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mDefaultColor != v {\n      ioLexicalStyleSnapShot.mDefaultColor = v\n      didChange = true\n    }\n  }\n") ;
-  GGS_u_33__32_ index_6250_ (0) ;
-  if (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY.isValid ()) {
-    UpEnumerator_sortedLexicalStyleArray enumerator_6250 (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-    while (enumerator_6250.hasCurrentObject ()) {
-      result.appendString ("  if let s = ud.string (forKey: \"ColorForSource-") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mColorFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" != v {\n      ioLexicalStyleSnapShot.mColorFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" = v\n      didChange = true\n    }\n  }\n  if let s = ud.string (forKey: \"BackColorForSource-") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mBackColorFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" != v {\n      ioLexicalStyleSnapShot.mBackColorFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" = v\n      didChange = true\n    }\n  }\n  if ud.string (forKey: \"BoldForSource-") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\") != nil {\n    let v = ud.bool (forKey: \"BoldForSource-") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\")\n    if ioLexicalStyleSnapShot.mBoldFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" != v {\n      ioLexicalStyleSnapShot.mBoldFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" = v\n      didChange = true\n    }\n  }\n  if ud.string (forKey: \"ItalicForSource-") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\") != nil {\n    let v = ud.bool (forKey: \"ItalicForSource-") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\")\n    if ioLexicalStyleSnapShot.mItalicFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" != v {\n      ioLexicalStyleSnapShot.mItalicFor_") ;
-      result.appendString (enumerator_6250.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" = v\n      didChange = true\n    }\n  }\n") ;
-      enumerator_6250.gotoNextObject () ;
-      index_6250_.increment () ;
-    }
-  }
-  result.appendString ("    if let s = ud.string (forKey: \"ColorFor_lexical_error\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mColorFor_lexical_error != v {\n      ioLexicalStyleSnapShot.mColorFor_lexical_error = v\n      didChange = true\n    }\n  }\n  if let s = ud.string (forKey: \"BackColorFor_lexical_error\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mBackColorFor_lexical_error != v {\n      ioLexicalStyleSnapShot.mBackColorFor_lexical_error = v\n      didChange = true\n    }\n  }\n  if ud.string (forKey: \"BoldFor_lexical_error\") != nil {\n    let v = ud.bool (forKey: \"BoldFor_lexical_error\")\n    if ioLexicalStyleSnapShot.mBoldFor_lexical_error != v {\n      ioLexicalStyleSnapShot.mBoldFor_lexical_error = v\n      didChange = true\n    }\n  }\n  if ud.string (forKey: \"ItalicFor_lexical_error\") != nil {\n    let v = ud.bool (forKey: \"ItalicFor_lexical_error\")\n    if ioLexicalStyleSnapShot.mItalicFor_lexical_error != v {\n      ioLexicalStyleSnapShot.mItalicFor_lexical_error = v\n      didChange = true\n    }\n  }\n  if let s = ud.string (forKey: \"ColorFor_template\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mColorFor_template != v {\n      ioLexicalStyleSnapShot.mColorFor_template = v\n      didChange = true\n    }\n  }\n  if let s = ud.string (forKey: \"BackColorFor_template\"), let v = Color (rawValue: s) {\n    if ioLexicalStyleSnapShot.mBackColorFor_template != v {\n      ioLexicalStyleSnapShot.mBackColorFor_template = v\n      didChange = true\n    }\n  }\n  if ud.string (forKey: \"BoldFor_template\") != nil {\n    let v = ud.bool (forKey: \"BoldFor_template\")\n    if ioLexicalStyleSnapShot.mBoldFor_template != v {\n      ioLexicalStyleSnapShot.mBoldFor_template = v\n      didChange = true\n    }\n  }\n  if ud.string (forKey: \"ItalicFor_template\") != nil {\n    let v = ud.bool (forKey: \"ItalicFor_template\")\n    if ioLexicalStyleSnapShot.mItalicFor_template != v {\n      ioLexicalStyleSnapShot.mItalicFor_template = v\n      didChange = true\n    }\n  }\n//--- Update mAttributeArray \?\n  if didChange {\n    let fontManager = NSFontManager.shared\n    let boldFont = fontManager.convert (ioLexicalStyleSnapShot.mFont.nsFont, toHaveTrait: .boldFontMask)\n    let italicFont = fontManager.convert (ioLexicalStyleSnapShot.mFont.nsFont, toHaveTrait: .italicFontMask)\n    let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)\n    ioLexicalStyleSnapShot.mAttributeArray.removeAll (keepingCapacity: true)\n    var attributes = [NSAttributedString.Key : Any] ()\n") ;
-  GGS_u_33__32_ index_9860_ (0) ;
-  if (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY.isValid ()) {
-    UpEnumerator_sortedLexicalStyleArray enumerator_9860 (in_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-    while (enumerator_9860.hasCurrentObject ()) {
-      result.appendString ("  //--- Attributes for ") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString ("\n    if ioLexicalStyleSnapShot.mColorFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" != ioLexicalStyleSnapShot.mDefaultColor {\n      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (")\n    }\n    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (")\n    if ioLexicalStyleSnapShot.mBoldFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" && ioLexicalStyleSnapShot.mItalicFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" {\n      attributes [.font] = boldItalicFont\n    }else if ioLexicalStyleSnapShot.mBoldFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" {\n      attributes [.font] = boldFont\n    }else if ioLexicalStyleSnapShot.mItalicFor_") ;
-      result.appendString (enumerator_9860.current_entry (HERE).readProperty_name ().stringValue ()) ;
-      result.appendString (" {\n      attributes [.font] = italicFont\n    }\n    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty \? nil : attributes)\n    attributes.removeAll (keepingCapacity: true)\n") ;
-      enumerator_9860.gotoNextObject () ;
-      index_9860_.increment () ;
-    }
-  }
-  result.appendString ("  //--- Lexical error\n    if ioLexicalStyleSnapShot.mColorFor_lexical_error != ioLexicalStyleSnapShot.mDefaultColor {\n      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_lexical_error)\n    }\n    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_lexical_error)\n    if ioLexicalStyleSnapShot.mBoldFor_lexical_error && ioLexicalStyleSnapShot.mItalicFor_lexical_error {\n      attributes [.font] = boldItalicFont\n    }else if ioLexicalStyleSnapShot.mBoldFor_lexical_error {\n      attributes [.font] = boldFont\n    }else if ioLexicalStyleSnapShot.mItalicFor_lexical_error {\n      attributes [.font] = italicFont\n    }\n    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty \? nil : attributes)\n    attributes.removeAll (keepingCapacity: true)\n  //--- Template\n    if ioLexicalStyleSnapShot.mColorFor_template != ioLexicalStyleSnapShot.mDefaultColor {\n      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_template)\n    }\n    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_template)\n    if ioLexicalStyleSnapShot.mBoldFor_template && ioLexicalStyleSnapShot.mItalicFor_template {\n      attributes [.font] = boldItalicFont\n    }else if ioLexicalStyleSnapShot.mBoldFor_template {\n      attributes [.font] = boldFont\n    }else if ioLexicalStyleSnapShot.mItalicFor_template {\n      attributes [.font] = italicFont\n    }\n    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty \? nil : attributes)\n  }\n//---\n  return didChange\n}\n\n//--------------------------------------------------------------------------------------------------\n") ;
-  return GGS_string (result) ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //   Filewrapper targetGalgas3GenerationFileWrapper
@@ -15526,5 +15383,522 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_projectTargets ("projectTarge
 
 const GALGAS_TypeDescriptor * GGS_projectTargets::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_projectTargets ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Map type @lexicalStyleMap
+//--------------------------------------------------------------------------------------------------
+
+#include "GenericMapRoot.h"
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap::GGS_lexicalStyleMap (void) :
+mSharedRoot () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap::~ GGS_lexicalStyleMap (void) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap::GGS_lexicalStyleMap (const GGS_lexicalStyleMap & inSource) :
+mSharedRoot (inSource.mSharedRoot) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap & GGS_lexicalStyleMap::operator = (const GGS_lexicalStyleMap & inSource) {
+  mSharedRoot = inSource.mSharedRoot ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap GGS_lexicalStyleMap::init (Compiler * COMMA_LOCATION_ARGS) {
+  GGS_lexicalStyleMap result ;
+  result.build (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_lexicalStyleMap::getter_contains (const GGS_string & inKey
+                                               COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_lexicalStyleMap::getter_hasKeyAtLevel (const GGS_string & inKey,
+                                                    const GGS_u_33__32_ & inLevel
+                                                    COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_lexicalStyleMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_lexicalStyleMap::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_lexicalStyleMap::getter_locationForKey (const GGS_string & inKey,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  GGS_location result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      String message = "'locationForKey' map reader run-time error: the '" ;
+      message.appendString (inKey.stringValue ()) ;
+      message.appendCString ("' does not exist in map") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_lkey.mProperty_location ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ GGS_lexicalStyleMap::getter_keyList (Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  GGS__5B_lstring_5D_ result ;
+  if (isValid ()) {
+    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    mSharedRoot->populateKeyList (result) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_lexicalStyleMap::isValid (void) const {
+  return mSharedRoot.isNotNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::drop (void)  {
+  mSharedRoot.setToNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::build (LOCATION_ARGS) {
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalStyleMap_2E_element>>::make (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::performInsert (const GGS_lexicalStyleMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inElement.mProperty_lkey.isValid ()) {
+    OptionalSharedRef <GenericMapNode <GGS_lexicalStyleMap_2E_element>> existingNode ;
+    const bool allowReplacing = false ;
+    mSharedRoot.insulate (THERE) ;
+    mSharedRoot->insertOrReplaceInfo (
+      inElement,
+      allowReplacing,
+      existingNode
+      COMMA_THERE
+    ) ;
+    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    if (existingNode.isNotNil ()) {
+      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
+      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
+      if (existingInfo.isNotNil ()) {
+        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element>
+GGS_lexicalStyleMap::infoForKey (const String & inKey) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->infoForKey (inKey) ;
+  }else{
+    return SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t GGS_lexicalStyleMap::count (void) const  {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->count () ;
+  }else{
+    return 0 ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element>>
+GGS_lexicalStyleMap::sortedInfoArray (void) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->sortedInfoArray () ;
+  }else{
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element>> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringset GGS_lexicalStyleMap::getter_keySet (Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const {
+  GGS_stringset result ;
+  if (isValid ()) {
+    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    mSharedRoot->populateKeySet (result, inCompiler) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const {
+  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap_2E_element_3F_ GGS_lexicalStyleMap::readSubscript__3F_ (const class GGS_string & inKey,
+                      Compiler * /* inCompiler */
+                      COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_lexicalStyleMap_2E_element_3F_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      result = GGS_lexicalStyleMap_2E_element_3F_::init_nil () ;
+    }else{
+      GGS_lexicalStyleMap_2E_element element ;
+      element.mProperty_lkey = info->mProperty_lkey ;
+      element.mProperty_mComment = info->mProperty_mComment ;
+      element.mProperty_mStyleIndex = info->mProperty_mStyleIndex ;
+      result = element ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap GGS_lexicalStyleMap::class_func_mapWithMapToOverride (const GGS_lexicalStyleMap & inMapToOverride
+                                                                          COMMA_LOCATION_ARGS) {
+  GGS_lexicalStyleMap result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalStyleMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap GGS_lexicalStyleMap::getter_overriddenMap (Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) const {
+  GGS_lexicalStyleMap result ;
+  if (isValid ()) {
+    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
+    if (result.mSharedRoot.isNil ()) {
+      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::setter_insert (GGS_lstring inLKey,
+                                         GGS_lstring inArgument0,
+                                         GGS_u_33__32_ inArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) {
+  const GGS_lexicalStyleMap_2E_element element (inLKey, inArgument0, inArgument1) ;
+  const char * kInsertErrorMessage = "the '%K' style is already declared in %L" ;
+  const char * kShadowErrorMessage = nullptr ;
+  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::method_search (GGS_lstring inLKey,
+                                         GGS_lstring & outArgument0,
+                                         GGS_u_33__32_ & outArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) const {
+  SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element> info ;
+  if (isValid () && inLKey.isValid ()) {
+    const String key = inLKey.mProperty_string.stringValue () ;
+    info = infoForKey (key) ;
+    if (info.isNil ()) {
+      GenericUniqueArray <String> nearestKeyArray ;
+      findNearestKey (key, nearestKeyArray) ;
+      const char * kSearchErrorMessage = "the '%K' style is not declared" ;
+      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kSearchErrorMessage COMMA_THERE) ;
+    }
+  }
+  if (info.isNil ()) {
+    outArgument0.drop () ;
+    outArgument1.drop () ;
+  }else{
+    outArgument0 = info->mProperty_mComment ;
+    outArgument1 = info->mProperty_mStyleIndex ;
+  }
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_lexicalStyleMap::getter_mCommentForKey (const GGS_string & inKey,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const {
+  GGS_lstring result ;
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    const SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element> info = infoForKey (key) ;
+    if (info.isNil ()) {
+      String message = "cannot read property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_mComment ;
+    }
+  }
+  return result ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_lexicalStyleMap::getter_mStyleIndexForKey (const GGS_string & inKey,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    const SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element> info = infoForKey (key) ;
+    if (info.isNil ()) {
+      String message = "cannot read property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_mStyleIndex ;
+    }
+  }
+  return result ;
+}
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::setter_setMCommentForKey (GGS_lstring inValue,
+                                                    GGS_string inKey,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) {
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    mSharedRoot.insulate (HERE) ;
+    OptionalSharedRef <GenericMapNode <GGS_lexicalStyleMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    if (node.isNil ()) {
+      String message = "cannot write property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      node->mSharedInfo->mProperty_mComment = inValue ;
+    }
+  }
+}
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::setter_setMStyleIndexForKey (GGS_u_33__32_ inValue,
+                                                       GGS_string inKey,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) {
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    mSharedRoot.insulate (HERE) ;
+    OptionalSharedRef <GenericMapNode <GGS_lexicalStyleMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    if (node.isNil ()) {
+      String message = "cannot write property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      node->mSharedInfo->mProperty_mStyleIndex = inValue ;
+    }
+  }
+}
+//--------------------------------------------------------------------------------------------------
+
+static void GGS_lexicalStyleMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element>> & inArray,
+                                                        String & ioString,
+                                                        const int32_t inIndentation) {
+  const int32_t n = inArray.count () ;
+  ioString.appendString (" (") ;
+  ioString.appendSigned (n) ;
+  ioString.appendString (" object") ;
+  if (n > 1) {
+    ioString.appendString ("s") ;
+  }
+  ioString.appendString ("):") ;
+  for (int32_t i = 0 ; i < n ; i++) {
+    ioString.appendNewLine () ;
+    ioString.appendStringMultiple ("| ", inIndentation) ;
+    ioString.appendString ("|-at ") ;
+    ioString.appendSigned (i) ;
+    ioString.appendString (": key '") ;
+    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
+    ioString.appendString ("'") ;
+    ioString.appendNewLine () ;
+    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
+    ioString.appendString ("mComment:") ;
+    inArray (i COMMA_HERE)->mProperty_mComment.description (ioString, inIndentation + 1) ;
+    ioString.appendNewLine () ;
+    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
+    ioString.appendString ("mStyleIndex:") ;
+    inArray (i COMMA_HERE)->mProperty_mStyleIndex.description (ioString, inIndentation + 1) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalStyleMap::description (String & ioString,
+                                          const int32_t inIndentation) const {
+  ioString.appendCString ("<map @lexicalStyleMap") ;
+  if (isValid ()) {
+    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalStyleMap_2E_element>> array = sortedInfoArray () ;
+    GGS_lexicalStyleMap_internalDescription (array, ioString, inIndentation) ;
+    OptionalSharedRef <GenericMapRoot <GGS_lexicalStyleMap_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
+    uint32_t idx = 0 ;
+    while (subRoot.isNotNil ()) {
+     idx += 1 ;
+     ioString.appendNewLine () ;
+     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
+     ioString.appendString (" override #") ;
+     ioString.appendUnsigned (idx) ;
+     const auto subRootArray = subRoot->sortedInfoArray () ;
+     GGS_lexicalStyleMap_internalDescription (subRootArray, ioString, inIndentation) ;
+     subRoot = subRoot->overriddenRoot () ;
+    }
+  }else{
+    ioString.appendCString (" not built") ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Down Enumerator for @lexicalStyleMap
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_lexicalStyleMap::DownEnumerator_lexicalStyleMap (const GGS_lexicalStyleMap & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+  mIndex = mInfoArray.count () - 1 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap_2E_element DownEnumerator_lexicalStyleMap::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring DownEnumerator_lexicalStyleMap::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring DownEnumerator_lexicalStyleMap::current_mComment (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mComment ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ DownEnumerator_lexicalStyleMap::current_mStyleIndex (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mStyleIndex ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Up Enumerator for @lexicalStyleMap
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_lexicalStyleMap::UpEnumerator_lexicalStyleMap (const GGS_lexicalStyleMap & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalStyleMap_2E_element UpEnumerator_lexicalStyleMap::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring UpEnumerator_lexicalStyleMap::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring UpEnumerator_lexicalStyleMap::current_mComment (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mComment ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ UpEnumerator_lexicalStyleMap::current_mStyleIndex (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mStyleIndex ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//     @lexicalStyleMap generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap ("lexicalStyleMap",
+                                                                    nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_lexicalStyleMap::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_lexicalStyleMap ;
 }
 

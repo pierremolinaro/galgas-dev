@@ -1,4 +1,5 @@
 #include "all-declarations-14.h"
+
 //--------------------------------------------------------------------------------------------------
 // @lexiqueDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -236,6 +237,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueDeclarationForGenerati
 const GALGAS_TypeDescriptor * GGS_lexiqueDeclarationForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexiqueDeclarationForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @primitiveTypeForGeneration reference class

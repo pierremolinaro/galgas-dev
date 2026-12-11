@@ -2080,23 +2080,23 @@ void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
   const GGS_XcodeProjectDescriptor temp_20 = inObject ;
   const GGS_XcodeProjectDescriptor temp_21 = inObject ;
   const GGS_XcodeProjectDescriptor temp_22 = inObject ;
-  GGS_string var_contents_17854 = GGS_xcodeProjectGenerationFilewrapper::class_func_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_m_5F_M_5F_FileList (), temp_10.readProperty_m_5F_MM_5F_FileList (), temp_11.readProperty_mFrameworkFileList (), temp_12.readProperty_mHeaderFileList (), temp_13.readProperty_mInfoPlistFileList (), temp_14.readProperty_mTIFF_5F_fileList (), temp_15.readProperty_mICNS_5F_fileList (), temp_16.readProperty_mXIB_5F_fileList (), temp_17.readProperty_mBuildFileList (), temp_18.readProperty_mDefaultConfigurationRef (), temp_19.readProperty_mDefaultConfigurationSettingList (), temp_20.readProperty_mProjectBuildConfigurationRef (), temp_21.readProperty_mApplicationBundleName (), temp_22.readProperty_mProjectName (), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 444)) ;
-  GGS_string var_projectCoreFile_18565 = constinArgument_inPath.add_operation (GGS_string ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 469)) ;
+  GGS_string var_contents_16763 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_m_5F_M_5F_FileList (), temp_10.readProperty_m_5F_MM_5F_FileList (), temp_11.readProperty_mFrameworkFileList (), temp_12.readProperty_mHeaderFileList (), temp_13.readProperty_mInfoPlistFileList (), temp_14.readProperty_mTIFF_5F_fileList (), temp_15.readProperty_mICNS_5F_fileList (), temp_16.readProperty_mXIB_5F_fileList (), temp_17.readProperty_mBuildFileList (), temp_18.readProperty_mDefaultConfigurationRef (), temp_19.readProperty_mDefaultConfigurationSettingList (), temp_20.readProperty_mProjectBuildConfigurationRef (), temp_21.readProperty_mApplicationBundleName (), temp_22.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 413)) ;
+  GGS_string var_projectCoreFile_17439 = constinArgument_inPath.add_operation (GGS_string ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 438)) ;
   GalgasBool test_23 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_23) {
-    GGS_bool test_24 = var_projectCoreFile_18565.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 470)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 470)) ;
+    GGS_bool test_24 = var_projectCoreFile_17439.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
     if (GalgasBool::boolTrue != test_24.boolEnum ()) {
-      test_24 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 470)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 470)) ;
+      test_24 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
     }
     GGS_bool test_25 = test_24 ;
     if (GalgasBool::boolTrue != test_25.boolEnum ()) {
-      test_25 = GGS_bool (ComparisonKind::notEqual, GGS_string::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 470)).objectCompare (var_contents_17854)) ;
+      test_25 = GGS_bool (ComparisonKind::notEqual, GGS_string::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).objectCompare (var_contents_16763)) ;
     }
     test_23 = test_25.boolEnum () ;
     if (GalgasBool::boolTrue == test_23) {
-      GGS_bool joker_18823 ; // Joker input parameter
-      var_contents_17854.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_18823, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 471)) ;
-      var_contents_17854.method_makeDirectoryAndWriteToFile (var_projectCoreFile_18565, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 472)) ;
+      GGS_bool joker_17697 ; // Joker input parameter
+      var_contents_16763.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17697, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 440)) ;
+      var_contents_16763.method_makeDirectoryAndWriteToFile (var_projectCoreFile_17439, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 441)) ;
     }
   }
 }
@@ -2228,6 +2228,7 @@ GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const GGS_lexicalRoutineAS
 //---
   return result ;
 }
+
 
 
 
@@ -3616,6 +3617,7 @@ void extensionSetter_combineManagerWith (GGS_currentVarManager & ioObject,
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 // @unifiedTypeMapElementClass reference class
 //--------------------------------------------------------------------------------------------------
@@ -4099,6 +4101,7 @@ void extensionSetter_getOptionalTypeName (GGS_galgasDeclarationAST & ioObject,
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 // @grammarForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4545,6 +4548,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateExpressionElementAST 
 const GALGAS_TypeDescriptor * GGS_templateExpressionElementAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateExpressionElementAST ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @templateGetterCallInExpressionAST reference class
@@ -5823,6 +5827,7 @@ void callExtensionMethod_generatePoisonedVariables (cPtr_actualParameterForGener
     inObject->method_generatePoisonedVariables (io_ioImplementation, io_ioUnusedVariableCppNameSet, inCompiler COMMA_THERE) ;
   }
 }
+
 //--------------------------------------------------------------------------------------------------
 // @outputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -5958,6 +5963,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputActualParameterForGener
 const GALGAS_TypeDescriptor * GGS_outputActualParameterForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_outputActualParameterForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @outputInputActualParameterForGeneration reference class
@@ -6139,6 +6145,7 @@ const GALGAS_TypeDescriptor * GGS_outputInputActualParameterForGeneration::stati
   return & kTypeDescriptor_GALGAS_outputInputActualParameterForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 // @inputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -6296,6 +6303,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputActualParameterForGenera
 const GALGAS_TypeDescriptor * GGS_inputActualParameterForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_inputActualParameterForGeneration ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @inputJokerParameterForGeneration reference class
@@ -7351,6 +7359,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_elemen
 const GALGAS_TypeDescriptor * GGS_unifiedTypeMapEntry_2E_element_3F_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_element_3F_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // @superMethodCallInstructionAST reference class

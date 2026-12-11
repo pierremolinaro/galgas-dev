@@ -9,166 +9,6 @@
 #include "all-declarations-1.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lexicalStyleMap_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lexicalStyleMap_2E_element final : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
-  }
-
-  public: GGS_lstring mProperty_mComment ;
-  public: inline GGS_lstring readProperty_mComment (void) const {
-    return mProperty_mComment ;
-  }
-
-  public: GGS_u_33__32_ mProperty_mStyleIndex ;
-  public: inline GGS_u_33__32_ readProperty_mStyleIndex (void) const {
-    return mProperty_mStyleIndex ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_lexicalStyleMap_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
-  }
-
-  public: inline void setter_setMComment (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mComment = inValue ;
-  }
-
-  public: inline void setter_setMStyleIndex (const GGS_u_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mStyleIndex = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_lexicalStyleMap_2E_element (const GGS_lstring & in_lkey,
-                                          const GGS_lstring & in_mComment,
-                                          const GGS_u_33__32_ & in_mStyleIndex) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_lexicalStyleMap_2E_element (const GGS_lexicalStyleMap_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_lexicalStyleMap_2E_element & operator = (const GGS_lexicalStyleMap_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_lexicalStyleMap_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                  const class GGS_lstring & inOperand1,
-                                                                  const class GGS_u_33__32_ & inOperand2,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: lexicalStyleMap.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lexicalStyleMap_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_lexicalStyleMap_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_lexicalStyleMap_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_lexicalStyleMap_2E_element_3F_ (const GGS_lexicalStyleMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
-
-//--------------------------------- nil initializer
-  public: static GGS_lexicalStyleMap_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_lexicalStyleMap_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap_2E_element_3F_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @projectBuildOption struct
 //--------------------------------------------------------------------------------------------------
 
@@ -310,6 +150,7 @@ class cParser_projectComponentSyntax {
 
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalParameterAST] array
@@ -603,6 +444,7 @@ class GGS_formalParameterAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalParameterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [typedProperty] array
@@ -979,6 +821,7 @@ class GGS_typedProperty final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typedProperty ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [enumerationDescriptor] array
@@ -2408,6 +2251,7 @@ class GGS_initializerMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [functionSignatureElement] array
@@ -6103,6 +5947,7 @@ class GGS_functionSignatureElement final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionSignatureElement ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [nonTerminalLabelAST] array
 //--------------------------------------------------------------------------------------------------
@@ -6374,6 +6219,7 @@ class GGS_nonTerminalLabelAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalLabelAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [signatureElementForGrammarAnalysis] array
 //--------------------------------------------------------------------------------------------------
@@ -6634,6 +6480,7 @@ class GGS_signatureElementForGrammarAnalysis final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_signatureElementForGrammarAnalysis ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [syntaxInstructionAST] array
 //--------------------------------------------------------------------------------------------------
@@ -6816,6 +6663,7 @@ class GGS__5B_syntaxInstructionAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxInstructionAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [ruleDeclarationAST] array
 //--------------------------------------------------------------------------------------------------
@@ -6997,6 +6845,7 @@ class GGS__5B_ruleDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleDeclarationAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [ruleLabelImplementationAST] array
@@ -7268,6 +7117,7 @@ class GGS_ruleDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleDeclarationAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalParameterForGeneration] array
@@ -8116,6 +7966,7 @@ class GGS_nonterminalMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalInputParameterForGeneration] array

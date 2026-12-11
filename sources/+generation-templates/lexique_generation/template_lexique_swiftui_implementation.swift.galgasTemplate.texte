@@ -1,0 +1,104 @@
+
+import SwiftUI
+
+//--------------------------------------------------------------------------------------------------
+//                           Template Replacements
+//--------------------------------------------------------------------------------------------------
+
+#(if [TEMPLATE_REPLACEMENT_LIST count] > 0 then
+)#fileprivate let kTemplateReplacementArray_#(![LEXIQUE_CLASS_NAME identifierRepresentation])# : [String] = [
+#(
+for (rep) in TEMPLATE_REPLACEMENT_LIST
+  do )#  #(![rep.mMatchString utf8RepresentationEscapingQuestionMark]
+  between )#,\n#(
+end)#
+]
+#(end)#
+//--------------------------------------------------------------------------------------------------
+//                           Template Delimiters
+//--------------------------------------------------------------------------------------------------
+
+#(if [TEMPLATE_DELIMITOR_LIST count] > 0 then
+)#fileprivate let kTemplateDefinitionArray_#(![LEXIQUE_CLASS_NAME identifierRepresentation])# : [TemplateDelimiter] = [
+#(
+for (delimitor) in TEMPLATE_DELIMITOR_LIST
+  do  )#  TemplateDelimiter (startString: #(![delimitor.mStartString utf8RepresentationEscapingQuestionMark])#, endString: #(
+      if [delimitor.mEndString count] == 0 then
+        )#nil#(
+      else
+        ![delimitor.mEndString utf8RepresentationEscapingQuestionMark]
+      end
+      )#, discardStartString: #(
+      ![not delimitor.mPreservesStartDelimiter cString]
+      )#)#(
+  between )#,\n#(
+end)#
+]
+#(end)#
+//--------------------------------------------------------------------------------------------------
+//            Terminal Symbols as end of script in template mark
+//--------------------------------------------------------------------------------------------------
+
+#( for (terminal) in TERMINAL_LIST
+    before )#fileprivate let kEndOfScriptInTemplateArray_#(![LEXIQUE_CLASS_NAME identifierRepresentation])# : [Bool] = [\n#(
+    do )#  #(![terminal.isEndOfTemplateMark cString])# /* #(!terminal.mTerminalName.string)# */#(
+    between )#,\n#(
+    after )#\n]\n#(
+  end
+)#
+
+//--------------------------------------------------------------------------------------------------
+
+/* func #(!LEXIQUE_CLASS_NAME)#_lexiqueIdentifier () -> String {
+  return "#(!LEXIQUE_CLASS_NAME)#"
+} */
+
+//--------------------------------------------------------------------------------------------------
+//   Template Scanner Class
+//--------------------------------------------------------------------------------------------------
+
+class ScannerFor_#(!LEXIQUE_CLASS_NAME)# : ScannerFor_#(!SUPER_LEXIQUE_CLASS_NAME)# {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func isTemplateLexique () -> Bool { true }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   Lexical analysis
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func parseLexicalTokenForLexicalColoring () -> LexicalToken {
+    let startLocation = self.currentLocation
+    if let idx = self.mEndTemplateDelimiterIndex,
+       self.testForInputString (kTemplateDefinitionArray_galgasTemplateScanner [idx].endString, advance: true) {
+      self.mEndTemplateDelimiterIndex = nil
+    }
+    if self.mEndTemplateDelimiterIndex != nil {
+      return super.parseLexicalTokenForLexicalColoring ()
+    }else{ // In template string, find code start string
+      while self.mEndTemplateDelimiterIndex == nil, self.currentChar != 0 {
+        var idx = 0
+        while self.mEndTemplateDelimiterIndex == nil, idx < kTemplateDefinitionArray_galgasTemplateScanner.count {
+          if self.testForInputString (kTemplateDefinitionArray_galgasTemplateScanner [idx].startString, advance: true) {
+            self.mEndTemplateDelimiterIndex = idx
+          }
+          idx += 1
+        }
+        if self.mEndTemplateDelimiterIndex == nil {
+          self.advance ()
+        }
+      }
+      return LexicalToken (
+        range: NSRange (location: startLocation, length: self.currentLocation - startLocation),
+        tokenCode: #(!SUPER_LEXIQUE_CLASS_NAME)#_2_TEMPLATE,
+        templateDelimiterIndex: self.mEndTemplateDelimiterIndex
+      )
+    }
+  }
+  
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+

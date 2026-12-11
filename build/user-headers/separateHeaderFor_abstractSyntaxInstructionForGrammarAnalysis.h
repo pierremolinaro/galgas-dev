@@ -5,6 +5,7 @@ class PureBNFproductionsList ;
 class GrammarVocabulary ;
 
 //--- END OF USER ZONE 1
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractSyntaxInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
@@ -34,6 +35,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
            const class GGS_bool arg_inDebug,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
 //--- START OF USER ZONE 2
 
   public: virtual void printInstructionForGrammar (HTMLString & inHTMLfile) const = 0 ;
@@ -52,6 +54,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
                                                         PureBNFproductionsList & ioProductions) const = 0 ;
 
 //--- END OF USER ZONE 2
+
 //--- Properties
   public: GGS_location mProperty_mStartLocation ;
 
@@ -73,4 +76,5 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 

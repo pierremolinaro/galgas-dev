@@ -1,5 +1,145 @@
 #include "all-declarations-18.h"
 //--------------------------------------------------------------------------------------------------
+//Overriding extension proc '@abstractExtensionGetterAST buildExtensionListMaps'
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_abstractExtensionGetterAST::method_buildExtensionListMaps (GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioAbstractExtensionSetterListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioExtensionSetterListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingExtensionSetterListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingAbstractExtensionSetterListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioAbstractExtensionMethodListMapAST */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioExtensionMethodListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingExtensionMethodListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingAbstractExtensionMethodListMap */,
+                                                                     GGS_genericExtensionMethodListMap & ioArgument_ioAbstractExtensionGetterListMap,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioExtensionGetterListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingExtensionGetterListMap */,
+                                                                     GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingAbstractExtensionGetterListMap */,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  const GGS_abstractExtensionGetterAST temp_0 = this ;
+  const GGS_abstractExtensionGetterAST temp_1 = this ;
+  extensionSetter_insertKey (ioArgument_ioAbstractExtensionGetterListMap, temp_0.readProperty_mTypeName ().readProperty_string (), temp_1.readProperty_mAbstractExtensionGetterName (), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 174)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//Overriding extension func '@abstractExtensionGetterForGeneration headerKind'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_headerKind cPtr_abstractExtensionGetterForGeneration::getter_headerKind (Compiler */* inCompiler */
+                                                                             COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_headerKind result ; // Returned variable
+  result = GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("abstract-getter.galgas4", 194)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//Overriding extension proc '@abstractExtensionGetterForGeneration appendDeclaration1'
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_abstractExtensionGetterForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
+                                                                              GGS_string & outArgument_outHeader,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_abstractExtensionGetterForGeneration temp_0 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_1 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_2 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_3 = this ;
+  outArgument_outHeader = GGS_semanticComponentGenerationTemplate::class_func_abstractExtensionGetterDeclaration (extensionGetter_definition (temp_0.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 202)).readProperty_typeName ().readProperty_string (), temp_1.readProperty_mAbstractExtensionGetterName (), temp_2.readProperty_mAbstractExtensionGetterFormalParameterList (), temp_3.readProperty_mResultType (), inCompiler  COMMA_SOURCE_FILE ("abstract-getter.galgas4", 201)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Overriding extension proc '@abstractExtensionGetterForGeneration appendSpecificImplementation'
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_abstractExtensionGetterForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
+                                                                                     GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                     GGS_string & outArgument_outImplementation,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_abstractExtensionGetterForGeneration temp_0 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_1 = this ;
+  ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("func-").add_operation (extensionGetter_definition (temp_0.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 215)).readProperty_typeName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 215)), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 214)).add_operation (GGS_string ("-"), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 215)).add_operation (temp_1.readProperty_mAbstractExtensionGetterName ().getter_fileNameRepresentation (SOURCE_FILE ("abstract-getter.galgas4", 216)), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 216))  COMMA_SOURCE_FILE ("abstract-getter.galgas4", 214)) ;
+  const GGS_abstractExtensionGetterForGeneration temp_2 = this ;
+  extensionMethod_addHeaderFileName (temp_2.readProperty_mResultType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 217)) ;
+  const GGS_abstractExtensionGetterForGeneration temp_3 = this ;
+  extensionMethod_addHeaderFileName (temp_3.readProperty_mReceiverType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 218)) ;
+  const GGS_abstractExtensionGetterForGeneration temp_4 = this ;
+  UpEnumerator__5B_formalInputParameterForGeneration_5D_ enumerator_10870 (temp_4.readProperty_mAbstractExtensionGetterFormalParameterList ()) ;
+  while (enumerator_10870.hasCurrentObject ()) {
+    extensionMethod_addHeaderFileName (enumerator_10870.current (HERE).readProperty_mFormalArgumentType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 220)) ;
+    enumerator_10870.gotoNextObject () ;
+  }
+  const GGS_abstractExtensionGetterForGeneration temp_5 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_6 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_7 = this ;
+  const GGS_abstractExtensionGetterForGeneration temp_8 = this ;
+  outArgument_outImplementation = GGS_semanticComponentGenerationTemplate::class_func_abstractExtensionGetterImplementation (extensionGetter_definition (temp_5.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("abstract-getter.galgas4", 223)).readProperty_typeName ().readProperty_string (), temp_6.readProperty_mAbstractExtensionGetterName (), temp_7.readProperty_mAbstractExtensionGetterFormalParameterList (), temp_8.readProperty_mResultType (), inCompiler  COMMA_SOURCE_FILE ("abstract-getter.galgas4", 222)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//Overriding extension func '@overridingAbstractExtensionGetterAST keyRepresentation'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_string cPtr_overridingAbstractExtensionGetterAST::getter_keyRepresentation (Compiler * inCompiler
+                                                                                COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_string result ; // Returned variable
+  const GGS_overridingAbstractExtensionGetterAST temp_0 = this ;
+  const GGS_overridingAbstractExtensionGetterAST temp_1 = this ;
+  result = GGS_string ("overriding extension func @").add_operation (temp_0.readProperty_mTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 89)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 89)).add_operation (temp_1.readProperty_mAbstractExtensionGetterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 89)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//Overriding extension proc '@overridingAbstractExtensionGetterAST enterDeclarationInGraph'
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_overridingAbstractExtensionGetterAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & /* ioArgument__5F_ioSemanticTypePrecedenceGraph */,
+                                                                                GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
+                                                                                GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
+                                                                                GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
+                                                                                GGS_extensionGetterMapForBuildingContext & ioArgument_ioExtensionGetterMapForBuildingContext,
+                                                                                GGS_extensionSetterMapForBuildingContext & /* ioArgument__5F_ioExtensionSetterMapForBuildingContext */,
+                                                                                GGS__5B_semanticDeclarationAST_5D_ & ioArgument_ioExtensionOverrideDefinitionList,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_overridingAbstractExtensionGetterAST temp_0 = this ;
+  ioArgument_ioExtensionOverrideDefinitionList.plusPlusAssignOperation (temp_0  COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 104)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    const GGS_overridingAbstractExtensionGetterAST temp_2 = this ;
+    test_1 = ioArgument_ioExtensionGetterMapForBuildingContext.getter_contains (temp_2.readProperty_mTypeName ().readProperty_string () COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 106)).operator_not (SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 106)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      {
+      const GGS_overridingAbstractExtensionGetterAST temp_3 = this ;
+      ioArgument_ioExtensionGetterMapForBuildingContext.setter_insertKey (temp_3.readProperty_mTypeName (), GGS_extensionGetterMapForType::init (inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 107)) ;
+      }
+    }
+  }
+  const GGS_overridingAbstractExtensionGetterAST temp_4 = this ;
+  GGS_extensionGetterMapForBuildingContext_2E_element var_entry_5053 = ioArgument_ioExtensionGetterMapForBuildingContext.readSubscript__3F_searchKey (temp_4.readProperty_mTypeName (), inCompiler COMMA_HERE) ;
+  {
+  const GGS_overridingAbstractExtensionGetterAST temp_5 = this ;
+  const GGS_overridingAbstractExtensionGetterAST temp_6 = this ;
+  const GGS_overridingAbstractExtensionGetterAST temp_7 = this ;
+  var_entry_5053.mProperty_mExtensionGetterMapForType.setter_insertKey (temp_5.readProperty_mAbstractExtensionGetterName (), temp_6.readProperty_mAbstractExtensionGetterReturnedTypeName (), temp_7.readProperty_mAbstractExtensionGetterFormalInputParameterList (), GGS_methodQualifier::class_func_isVirtualOverridingAbstract (SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 117)), inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 113)) ;
+  }
+  {
+  ioArgument_ioExtensionGetterMapForBuildingContext.setter_replaceKey (var_entry_5053, inCompiler COMMA_SOURCE_FILE ("extension-overriding-abstract-getter.galgas4", 119)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //Overriding extension proc '@overridingAbstractExtensionGetterAST enterDeclarationInSemanticContext'
 //--------------------------------------------------------------------------------------------------
 
@@ -2989,6 +3129,626 @@ GGS_string function_linkForType (const GGS_string & constinArgument_inTypeName,
                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   result = GGS_string ("<a class=\"header_link\" href=\"#").add_operation (constinArgument_inTypeName, inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 431)).add_operation (GGS_string ("\">@"), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 431)).add_operation (constinArgument_inTypeName, inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 431)).add_operation (GGS_string ("</a>"), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 431)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'xcodeproj'
+//
+//--------------------------------------------------------------------------------------------------
+
+GGS_string function_xcodeproj (const GGS_string & constinArgument_PROJECT_5F_REF,
+                               const GGS_string & constinArgument_MAIN_5F_GROUP_5F_REF,
+                               const GGS__5B_XCodeGroup_5D_ & constinArgument_GROUPS,
+                               const GGS__5B_string_5D_ & constinArgument_MAIN_5F_GROUP_5F_CHILDREN_5F_REFS,
+                               const GGS__5B_XCodeToolTarget_5D_ & constinArgument_TOOL_5F_TARGET_5F_LIST,
+                               const GGS__5B_XCodeAppTarget_5D_ & constinArgument_APP_5F_TARGET_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_C_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_CPP_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_SWIFT_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_M_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_MM_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_FRAMEWORK_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_HEADER_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_PLIST_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_TIFF_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_ICNS_5F_FILE_5F_LIST,
+                               const GGS__5B__32_string_5D_ & constinArgument_XIB_5F_FILE_5F_LIST,
+                               const GGS__5B_BuildFile_5D_ & constinArgument_BUILD_5F_FILE_5F_LIST,
+                               const GGS_string & constinArgument_DEFAULT_5F_CONFIGURATION_5F_REF,
+                               const GGS__5B_string_5D_ & constinArgument_DEFAULT_5F_CONFIGURATION_5F_SETTING_5F_LIST,
+                               const GGS_string & constinArgument_PROJECT_5F_BUILD_5F_DEFAULT_5F_CONFIGURATION_5F_REF,
+                               const GGS_string & constinArgument_APPLICATION_5F_BUNDLE_5F_BASE,
+                               const GGS_string & constinArgument_PROJECT_5F_NAME,
+                               Compiler * inCompiler
+                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string result ; // Returned variable
+  GGS_string str0 ("\n// !$*UTF8*$!\n{\n  archiveVersion = 1;\n  classes = {\n  };\n  objectVersion = 42;\n  objects = {\n\n  /*------------------------------------------------------------------ PBXBuildFile */\n") ;
+  UpEnumerator__5B_BuildFile_5D_ enumerator_19350 (constinArgument_BUILD_5F_FILE_5F_LIST) ;
+  while (enumerator_19350.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_19350.current_entry (HERE).readProperty_mBuildReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_19350.current_entry (HERE).readProperty_mFileName (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXBuildFile;\n") ;
+  str0.appendCString ("    fileRef = ") ;
+  str0.plusAssignOperation (enumerator_19350.current_entry (HERE).readProperty_mFileReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n") ;
+  str0.appendCString ("    settings = {ATTRIBUTES = (); };\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_19350.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ PBXFileReference */\n") ;
+  UpEnumerator__5B__32_string_5D_ enumerator_19683 (constinArgument_C_5F_FILE_5F_LIST) ;
+  while (enumerator_19683.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_19683.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_19683.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = sourcecode.c.c;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_19683.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 495)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 495)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_19683.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 496)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_19683.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_20098 (constinArgument_CPP_5F_FILE_5F_LIST) ;
+  while (enumerator_20098.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_20098.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_20098.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = sourcecode.cpp.cpp;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_20098.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 505)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 505)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_20098.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 506)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_20098.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_20519 (constinArgument_SWIFT_5F_FILE_5F_LIST) ;
+  while (enumerator_20519.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_20519.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_20519.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = sourcecode.swift;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_20519.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 515)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 515)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_20519.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 516)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_20519.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_20940 (constinArgument_M_5F_FILE_5F_LIST) ;
+  while (enumerator_20940.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_20940.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_20940.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = sourcecode.c.obj;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_20940.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 525)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 525)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_20940.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 526)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_20940.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_21357 (constinArgument_MM_5F_FILE_5F_LIST) ;
+  while (enumerator_21357.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_21357.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_21357.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = sourcecode.cpp.objcpp;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_21357.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 535)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 535)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_21357.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 536)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_21357.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_21780 (constinArgument_HEADER_5F_FILE_5F_LIST) ;
+  while (enumerator_21780.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_21780.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_21780.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = sourcecode.c.h;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_21780.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 545)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 545)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_21780.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 546)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_21780.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_22200 (constinArgument_FRAMEWORK_5F_FILE_5F_LIST) ;
+  while (enumerator_22200.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_22200.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_22200.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    lastKnownFileType = wrapper.framework;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_22200.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 554)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 554)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_22200.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 555)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_22200.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_22598 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_22598.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_22598.current_entry (HERE).readProperty_mProductFileReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    explicitFileType = \"compiled.mach-o.executable\";\n") ;
+  str0.appendCString ("    includeInIndex = 0;\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_22598.current_entry (HERE).readProperty_mProductFileName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 564)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = BUILT_PRODUCTS_DIR;\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_22598.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_22943 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_22943.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_22943.current_entry (HERE).readProperty_mProductFileReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    explicitFileType = \"compiled.mach-o.executable\";\n") ;
+  str0.appendCString ("    includeInIndex = 0;\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_22943.current_entry (HERE).readProperty_mProductFileName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 573)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = BUILT_PRODUCTS_DIR;\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_22943.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_23284 (constinArgument_PLIST_5F_FILE_5F_LIST) ;
+  while (enumerator_23284.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_23284.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = text.plist;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_23284.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 582)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 582)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_23284.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 583)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_23284.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_23674 (constinArgument_XIB_5F_FILE_5F_LIST) ;
+  while (enumerator_23674.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_23674.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    fileEncoding = 4;\n") ;
+  str0.appendCString ("    lastKnownFileType = wrapper.xib;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_23674.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 592)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 592)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_23674.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 593)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_23674.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_24063 (constinArgument_TIFF_5F_FILE_5F_LIST) ;
+  while (enumerator_24063.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_24063.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    lastKnownFileType = image.tiff;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_24063.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 601)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 601)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_24063.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 602)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_24063.gotoNextObject () ;
+  }
+  UpEnumerator__5B__32_string_5D_ enumerator_24424 (constinArgument_ICNS_5F_FILE_5F_LIST) ;
+  while (enumerator_24424.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_24424.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFileReference;\n") ;
+  str0.appendCString ("    lastKnownFileType = image.icns;\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_24424.current_entry (HERE).readProperty_mValue_31_ ().getter_lastPathComponent (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 610)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 610)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_24424.current_entry (HERE).readProperty_mValue_31_ ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 611)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_24424.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ PBXFrameworksBuildPhase */\n\n") ;
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_24889 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_24889.hasCurrentObject ()) {
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = GGS_bool (ComparisonKind::greaterThan, enumerator_24889.current_entry (HERE).readProperty_mFrameworksFileRefList ().getter_count (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 619)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+    str0.appendCString ("  ") ;
+    str0.plusAssignOperation (enumerator_24889.current_entry (HERE).readProperty_mFrameworkBuildPhaseRef (), inCompiler COMMA_HERE) ;
+    str0.appendCString (" = {\n") ;
+    str0.appendCString ("    isa = PBXFrameworksBuildPhase;\n") ;
+    str0.appendCString ("    buildActionMask = 2147483647;\n") ;
+    str0.appendCString ("    files = (\n") ;
+    UpEnumerator__5B_string_5D_ enumerator_25138 (enumerator_24889.current_entry (HERE).readProperty_mFrameworksFileRefList ()) ;
+    while (enumerator_25138.hasCurrentObject ()) {
+    str0.appendCString ("      ") ;
+    str0.plusAssignOperation (enumerator_25138.current_entry (HERE), inCompiler COMMA_HERE) ;
+    str0.appendCString (",\n") ;
+      enumerator_25138.gotoNextObject () ;
+    }
+    str0.appendCString ("    );\n") ;
+    str0.appendCString ("    runOnlyForDeploymentPostprocessing = 0;\n") ;
+    str0.appendCString ("  };\n\n") ;
+    }
+  }
+    enumerator_24889.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_25322 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_25322.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_25322.current_entry (HERE).readProperty_mFrameworkBuildPhaseRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXFrameworksBuildPhase;\n") ;
+  str0.appendCString ("    buildActionMask = 2147483647;\n") ;
+  str0.appendCString ("    files = (\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_25510 (enumerator_25322.current_entry (HERE).readProperty_mFrameworksFileRefList ()) ;
+  while (enumerator_25510.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_25510.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (",\n") ;
+    enumerator_25510.gotoNextObject () ;
+  }
+  str0.appendCString ("    );\n") ;
+  str0.appendCString ("    runOnlyForDeploymentPostprocessing = 0;\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_25322.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ PBXGroup section */\n") ;
+  UpEnumerator__5B_XCodeGroup_5D_ enumerator_25781 (constinArgument_GROUPS) ;
+  while (enumerator_25781.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_25781.current (HERE).readProperty_mGroupReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_25781.current (HERE).readProperty_mGroupName (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n") ;
+  str0.appendCString ("    isa = PBXGroup;\n") ;
+  str0.appendCString ("    children = (\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_25927 (enumerator_25781.current (HERE).readProperty_mChildrenRefs ()) ;
+  while (enumerator_25927.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_25927.current (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (", \n") ;
+    enumerator_25927.gotoNextObject () ;
+  }
+  str0.appendCString ("    );\n") ;
+  str0.appendCString ("    name = ") ;
+  str0.plusAssignOperation (enumerator_25781.current (HERE).readProperty_mGroupName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 654)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    path = ") ;
+  str0.plusAssignOperation (enumerator_25781.current (HERE).readProperty_mGroupPath ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 655)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("    sourceTree = \"<group>\";\n") ;
+  str0.appendCString ("  };\n") ;
+    enumerator_25781.gotoNextObject () ;
+  }
+  str0.appendCString ("\n  ") ;
+  str0.plusAssignOperation (constinArgument_MAIN_5F_GROUP_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Main Group */ = {\n    isa = PBXGroup;\n    children = (\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_26287 (constinArgument_MAIN_5F_GROUP_5F_CHILDREN_5F_REFS) ;
+  while (enumerator_26287.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_26287.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (",\n") ;
+    enumerator_26287.gotoNextObject () ;
+  }
+  str0.appendCString ("    );\n    sourceTree = \"<group>\";\n  };\n\n  /*------------------------------------------------------------------ PBXNativeTarget */\n") ;
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_26498 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_26498.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mTargetRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mTargetName (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n    isa = PBXNativeTarget;\n    buildConfigurationList = ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mBuildConfigurationListRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n    buildPhases = (\n      ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mBuildPhaseRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ,\n") ;
+  GalgasBool test_2 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_2) {
+    test_2 = GGS_bool (ComparisonKind::greaterThan, enumerator_26498.current_entry (HERE).readProperty_mFrameworksFileRefList ().getter_count (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 680)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_2) {
+    str0.appendCString ("      ") ;
+    str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mFrameworkBuildPhaseRef (), inCompiler COMMA_HERE) ;
+    str0.appendCString (", /* Frameworks */\n") ;
+    }
+  }
+  str0.appendCString ("    );\n    buildRules = (\n    );\n    dependencies = (\n    );\n    name = ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mTargetName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 688)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n    productInstallPath = \"$(HOME)/bin\";\n    productName = ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mTargetName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 690)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n    productReference = ") ;
+  str0.plusAssignOperation (enumerator_26498.current_entry (HERE).readProperty_mProductFileReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n    productType = \"com.apple.product-type.tool\";\n  };\n \n") ;
+    enumerator_26498.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_27238 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_27238.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mTargetRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mTargetName (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" */ = {\n    isa = PBXNativeTarget;\n    buildConfigurationList = ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mBuildConfigurationListRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n    buildPhases = (\n      ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mResourceBuildRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" , /* Resources */\n      ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mFrameworkBuildPhaseRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" , /* Frameworks */\n      ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mBuildPhaseRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" , /* Sources */\n    );\n    buildRules = (\n    );\n    dependencies = (\n") ;
+  UpEnumerator__5B__32_string_5D_ enumerator_27651 (enumerator_27238.current_entry (HERE).readProperty_mDependentTargets ()) ;
+  while (enumerator_27651.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_27651.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ,\n") ;
+    enumerator_27651.gotoNextObject () ;
+  }
+  str0.appendCString ("    );\n    name = ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mTargetName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 714)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n    productInstallPath = \"$(HOME)/bin\";\n    productName = ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mTargetName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 716)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n    productReference = ") ;
+  str0.plusAssignOperation (enumerator_27238.current_entry (HERE).readProperty_mProductFileReference (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n    productType = \"com.apple.product-type.application\";\n  };\n\n") ;
+    enumerator_27238.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ PBXProject */\n  ") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Project object */ = {\n   isa = PBXProject;\n   buildConfigurationList = ") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_BUILD_5F_DEFAULT_5F_CONFIGURATION_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Build configuration list for PBXProject */;\n   compatibilityVersion = \"Xcode 2.4\";\n   hasScannedForEncodings = 1;\n   mainGroup = ") ;
+  str0.plusAssignOperation (constinArgument_MAIN_5F_GROUP_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n   projectDirPath = \"\";\n   projectRoot = \"\";\n   targets = (\n") ;
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_28496 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_28496.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_28496.current_entry (HERE).readProperty_mTargetRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (", \n") ;
+    enumerator_28496.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_28567 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_28567.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_28567.current_entry (HERE).readProperty_mTargetRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (", \n") ;
+    enumerator_28567.gotoNextObject () ;
+  }
+  str0.appendCString ("   );\n  };\n\n  /*------------------------------------------------------------------ PBXResourcesBuildPhase */\n\n") ;
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_28750 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_28750.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_28750.current_entry (HERE).readProperty_mResourceBuildRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Resources */ = {\n") ;
+  str0.appendCString ("    isa = PBXResourcesBuildPhase;\n") ;
+  str0.appendCString ("    buildActionMask = 2147483647;\n") ;
+  str0.appendCString ("    files = (\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_28937 (enumerator_28750.current_entry (HERE).readProperty_mResourceFileBuildRefs ()) ;
+  while (enumerator_28937.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_28937.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (",\n") ;
+    enumerator_28937.gotoNextObject () ;
+  }
+  str0.appendCString ("    );\n") ;
+  str0.appendCString ("    runOnlyForDeploymentPostprocessing = 0;\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_28750.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ PBXSourcesBuildPhase */\n") ;
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_29192 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_29192.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_29192.current_entry (HERE).readProperty_mBuildPhaseRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Sources */ = {\n      isa = PBXSourcesBuildPhase;\n      buildActionMask = 2147483647;\n      files = (\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_29364 (enumerator_29192.current_entry (HERE).readProperty_mBuildPhaseRefList ()) ;
+  while (enumerator_29364.hasCurrentObject ()) {
+  str0.appendCString ("        ") ;
+  str0.plusAssignOperation (enumerator_29364.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (",\n") ;
+    enumerator_29364.gotoNextObject () ;
+  }
+  str0.appendCString ("      );\n      runOnlyForDeploymentPostprocessing = 0;\n    };\n") ;
+    enumerator_29192.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_29508 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_29508.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_29508.current_entry (HERE).readProperty_mBuildPhaseRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Sources */ = {\n      isa = PBXSourcesBuildPhase;\n      buildActionMask = 2147483647;\n      files = (\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_29677 (enumerator_29508.current_entry (HERE).readProperty_mBuildPhaseRefList ()) ;
+  while (enumerator_29677.hasCurrentObject ()) {
+  str0.appendCString ("        ") ;
+  str0.plusAssignOperation (enumerator_29677.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (",\n") ;
+    enumerator_29677.gotoNextObject () ;
+  }
+  str0.appendCString ("      );\n      runOnlyForDeploymentPostprocessing = 0;\n    };\n") ;
+    enumerator_29508.gotoNextObject () ;
+  }
+  str0.appendCString ("\n\n  /*------------------------------------------------------------------ PBXTargetDependency */\n \n") ;
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_29923 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_29923.hasCurrentObject ()) {
+  UpEnumerator__5B__32_string_5D_ enumerator_29957 (enumerator_29923.current_entry (HERE).readProperty_mDependentTargets ()) ;
+  while (enumerator_29957.hasCurrentObject ()) {
+  str0.appendCString ("  ") ;
+  str0.plusAssignOperation (enumerator_29957.current_entry (HERE).readProperty_mValue_30_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" = {\n") ;
+  str0.appendCString ("    isa = PBXTargetDependency;\n") ;
+  str0.appendCString ("    target = ") ;
+  str0.plusAssignOperation (enumerator_29957.current_entry (HERE).readProperty_mValue_31_ (), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_29957.gotoNextObject () ;
+  }
+    enumerator_29923.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ PBXVariantGroup */\n \n  /*------------------------------------------------------------------ XCBuildConfiguration */\n    ") ;
+  str0.plusAssignOperation (constinArgument_DEFAULT_5F_CONFIGURATION_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */ = {\n      isa = XCBuildConfiguration;\n      buildSettings = {\n        CLANG_CXX_LANGUAGE_STANDARD = \"c++17\";\n        SWIFT_APPROACHABLE_CONCURRENCY = YES;\n        SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;\n        SWIFT_OPTIMIZATION_LEVEL = \"-Onone\";\n        SWIFT_STRICT_CONCURRENCY = complete;\n        SWIFT_VERSION = 6.0;\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_30711 (constinArgument_DEFAULT_5F_CONFIGURATION_5F_SETTING_5F_LIST) ;
+  while (enumerator_30711.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_30711.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n") ;
+    enumerator_30711.gotoNextObject () ;
+  }
+  str0.appendCString ("    };\n    name = Default;\n  };\n\n") ;
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_30833 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_30833.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_30833.current_entry (HERE).readProperty_mBuildConfigurationRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */ = {\n") ;
+  str0.appendCString ("      isa = XCBuildConfiguration;\n") ;
+  str0.appendCString ("      buildSettings = {\n") ;
+  str0.appendCString ("        ONLY_ACTIVE_ARCH = NO;\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_31035 (enumerator_30833.current_entry (HERE).readProperty_mBuildConfigurationSettingList ()) ;
+  while (enumerator_31035.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_31035.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n") ;
+    enumerator_31035.gotoNextObject () ;
+  }
+  str0.appendCString ("      PRODUCT_NAME = ") ;
+  str0.plusAssignOperation (enumerator_30833.current_entry (HERE).readProperty_mProductFileName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 830)), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n") ;
+  str0.appendCString ("    };\n") ;
+  str0.appendCString ("    name = Default;\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_30833.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_31271 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_31271.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_31271.current_entry (HERE).readProperty_mBuildConfigurationRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */ = {\n") ;
+  str0.appendCString ("      isa = XCBuildConfiguration;\n") ;
+  str0.appendCString ("      buildSettings = {\n") ;
+  UpEnumerator__5B_string_5D_ enumerator_31433 (enumerator_31271.current_entry (HERE).readProperty_mBuildConfigurationSettingList ()) ;
+  while (enumerator_31433.hasCurrentObject ()) {
+  str0.appendCString ("      ") ;
+  str0.plusAssignOperation (enumerator_31433.current_entry (HERE), inCompiler COMMA_HERE) ;
+  str0.appendCString (" ;\n") ;
+    enumerator_31433.gotoNextObject () ;
+  }
+  str0.appendCString ("      INFOPLIST_FILE = \"Info.plist\";\n") ;
+  str0.appendCString ("      PRODUCT_NAME = ") ;
+  str0.plusAssignOperation (enumerator_31271.current_entry (HERE).readProperty_mProductFileName ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 843)), inCompiler COMMA_HERE) ;
+  str0.appendCString (";\n") ;
+  str0.appendCString ("      PRODUCT_BUNDLE_IDENTIFIER = \"") ;
+  str0.plusAssignOperation (constinArgument_APPLICATION_5F_BUNDLE_5F_BASE, inCompiler COMMA_HERE) ;
+  str0.appendCString (".") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.appendCString ("\";\n") ;
+  str0.appendCString ("      SWIFT_ACTIVE_COMPILATION_CONDITIONS = \"CONFIGURATION_IS_DEBUG $(inherited)\";\n") ;
+  str0.appendCString ("      SWIFT_VERSION = 6.0;\n") ;
+  str0.appendCString ("    };\n") ;
+  str0.appendCString ("    name = Default;\n") ;
+  str0.appendCString ("  };\n\n") ;
+    enumerator_31271.gotoNextObject () ;
+  }
+  str0.appendCString ("  /*------------------------------------------------------------------ XCConfigurationList section */\n\n    ") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_BUILD_5F_DEFAULT_5F_CONFIGURATION_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Build configuration list for PBXProject */ = {\n      isa = XCConfigurationList;\n      buildConfigurations = (\n        ") ;
+  str0.plusAssignOperation (constinArgument_DEFAULT_5F_CONFIGURATION_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */,\n      );\n      defaultConfigurationIsVisible = 0;\n      defaultConfigurationName = Default;\n    };\n\n") ;
+  UpEnumerator__5B_XCodeToolTarget_5D_ enumerator_32345 (constinArgument_TOOL_5F_TARGET_5F_LIST) ;
+  while (enumerator_32345.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_32345.current_entry (HERE).readProperty_mBuildConfigurationListRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */ = {\n      isa = XCConfigurationList;\n      buildConfigurations = (\n        ") ;
+  str0.plusAssignOperation (enumerator_32345.current_entry (HERE).readProperty_mBuildConfigurationRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */,\n      );\n      defaultConfigurationIsVisible = 0;\n      defaultConfigurationName = Default;\n    };\n\n") ;
+    enumerator_32345.gotoNextObject () ;
+  }
+  UpEnumerator__5B_XCodeAppTarget_5D_ enumerator_32666 (constinArgument_APP_5F_TARGET_5F_LIST) ;
+  while (enumerator_32666.hasCurrentObject ()) {
+  str0.appendCString ("    ") ;
+  str0.plusAssignOperation (enumerator_32666.current_entry (HERE).readProperty_mBuildConfigurationListRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */ = {\n      isa = XCConfigurationList;\n      buildConfigurations = (\n        ") ;
+  str0.plusAssignOperation (enumerator_32666.current_entry (HERE).readProperty_mBuildConfigurationRef (), inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Default */,\n      );\n      defaultConfigurationIsVisible = 0;\n      defaultConfigurationName = Default;\n    };\n\n") ;
+    enumerator_32666.gotoNextObject () ;
+  }
+  str0.appendCString ("/*------------------------------------------------------------------ End */\n  };\n\n  rootObject = ") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_REF, inCompiler COMMA_HERE) ;
+  str0.appendCString (" /* Project object */;\n}\n") ;
+  result = str0 ;
 //---
   return result ;
 }
@@ -7359,479 +8119,6 @@ void cPtr_bigintPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioA
   }
   {
   routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("extract64ForSignedRepresentation"), GGS_string ("[u64]"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 285)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@bigintPredefinedTypeAST getSupportedOperatorFlags'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeFeatures cPtr_bigintPredefinedTypeAST::getter_getSupportedOperatorFlags (Compiler */* inCompiler */
-                                                                                 COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_typeFeatures result ; // Returned variable
-  result = GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 297)).operator_or (GGS_typeFeatures::class_func_prefixPlusOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 297)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 297)).operator_or (GGS_typeFeatures::class_func_prefixMinusOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 297)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 297)).operator_or (GGS_typeFeatures::class_func_infixAddOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 297)).operator_or (GGS_typeFeatures::class_func_infixSubOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)).operator_or (GGS_typeFeatures::class_func_infixMulOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)).operator_or (GGS_typeFeatures::class_func_infixDivOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)).operator_or (GGS_typeFeatures::class_func_infixShiftOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 299)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 298)).operator_or (GGS_typeFeatures::class_func_infixModOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 299)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 299)).operator_or (GGS_typeFeatures::class_func_infixAndOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 299)).operator_or (GGS_typeFeatures::class_func_infixOrOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)).operator_or (GGS_typeFeatures::class_func_infixXorOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)).operator_or (GGS_typeFeatures::class_func_prefixTildeOperator (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 301)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 300)).operator_or (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 301)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 301)).operator_or (GGS_typeFeatures::class_func_plusAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 302)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 301)).operator_or (GGS_typeFeatures::class_func_minusAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 302)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 302)).operator_or (GGS_typeFeatures::class_func_mulAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 303)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 302)).operator_or (GGS_typeFeatures::class_func_divAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 303)) COMMA_SOURCE_FILE ("declaration-predefined-type-bigint.galgas4", 303)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@locationPredefinedTypeAST getSupportedOperatorFlags'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeFeatures cPtr_locationPredefinedTypeAST::getter_getSupportedOperatorFlags (Compiler */* inCompiler */
-                                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_typeFeatures result ; // Returned variable
-  result = GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (SOURCE_FILE ("declaration-predefined-type-location.galgas4", 30)).operator_or (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("declaration-predefined-type-location.galgas4", 30)) COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 30)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@locationPredefinedTypeAST getClassFunctionMap'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_locationPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
-                                                                 GGS_classFunctionMap & outArgument_outMap,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  outArgument_outMap = GGS_classFunctionMap::init (inCompiler COMMA_HERE) ;
-  {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("nowhere"), GGS_string ("location"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 49)) ;
-  }
-  {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("here"), GGS_string ("location"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 56)) ;
-  }
-  {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("next"), GGS_string ("location"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 63)) ;
-  }
-  {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("separator"), GGS_string ("location"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 70)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@locationPredefinedTypeAST getGetterMap'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_locationPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
-                                                          GGS_getterMap & outArgument_outMap,
-                                                          Compiler * inCompiler
-                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioUnifiedTypeMap, outArgument_outMap, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 83)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("startLocationString"), GGS_string ("string"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 84)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("endLocationString"), GGS_string ("string"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 91)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("startLocationIndex"), GGS_string ("u32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 98)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("endLocationIndex"), GGS_string ("u32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 105)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("file"), GGS_string ("string"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 112)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("startLine"), GGS_string ("u32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 119)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("endLine"), GGS_string ("u32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 126)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("startColumn"), GGS_string ("u32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 133)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("endColumn"), GGS_string ("u32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 140)) ;
-  }
-  {
-  routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("isNowhere"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 147)) ;
-  }
-  {
-  routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F_argType_3F_argName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("union"), GGS_string::makeEmptyString (), GGS_string ("location"), GGS_string ("inOtherLocation"), GGS_string ("location"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 154)) ;
-  }
-  {
-  routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F_argType_3F_argName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("advancing"), GGS_string ("by"), GGS_string ("u32"), GGS_string ("inAmount"), GGS_string ("location"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 162)) ;
-  }
-  {
-  routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F_argType_3F_argName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("setting"), GGS_string ("length"), GGS_string ("u32"), GGS_string ("inLength"), GGS_string ("location"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 170)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@locationPredefinedTypeAST cppDeclarationString'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string cPtr_locationPredefinedTypeAST::getter_cppDeclarationString (Compiler * inCompiler
-                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ; // Returned variable
-  result = GGS_predefinedTypeGenerationTemplate::class_func_location_5F_type (inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-location.galgas4", 183)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@buildOptionValueDeclarationAST keyRepresentation'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string cPtr_buildOptionValueDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
-                                                                          COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ; // Returned variable
-  const GGS_buildOptionValueDeclarationAST temp_0 = this ;
-  result = GGS_string ("build option @").add_operation (temp_0.readProperty_buildOptionValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 29)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionValueDeclarationAST enterDeclarationInGraph'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
-                                                                          GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
-                                                                          GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
-                                                                          GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
-                                                                          GGS_extensionGetterMapForBuildingContext & /* ioArgument__5F_ioExtensionGetterMapForBuildingContext */,
-                                                                          GGS_extensionSetterMapForBuildingContext & /* ioArgument__5F_ioExtensionSetterMapForBuildingContext */,
-                                                                          GGS__5B_semanticDeclarationAST_5D_ & /* ioArgument__5F_ioExtensionOverrideDefinitionList */,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionValueDeclarationAST temp_0 = this ;
-  const GGS_buildOptionValueDeclarationAST temp_1 = this ;
-  GGS_lstring var_key_2390 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (temp_0.readProperty_buildOptionValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 42)), temp_1.readProperty_buildOptionValueName ().readProperty_location (), inCompiler COMMA_HERE) ;
-  {
-  const GGS_buildOptionValueDeclarationAST temp_2 = this ;
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2390, temp_2, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 43)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionValueDeclarationAST enterDeclarationInSemanticContext'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
-                                                                                    const GGS_extensionInitializerForBuildingContext /* constinArgument__5F_inExtensionInitializerMapForBuildingContext */,
-                                                                                    const GGS_extensionMethodMapForBuildingContext /* constinArgument__5F_inExtensionMethodMapForBuildingContext */,
-                                                                                    const GGS_extensionGetterMapForBuildingContext /* constinArgument__5F_inExtensionGetterMapForBuildingContext */,
-                                                                                    const GGS_extensionSetterMapForBuildingContext /* constinArgument__5F_inExtensionSetterMapForBuildingContext */,
-                                                                                    GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                                                    GGS_semanticContext & ioArgument_ioSemanticContext,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_classFunctionMap var_classFunctionMap_3239 = GGS_classFunctionMap::init (inCompiler COMMA_HERE) ;
-  GGS_unifiedTypeMapEntry var_boolType_3310 ;
-  {
-  extensionSetter_makeEntry (ioArgument_ioTypeMap, GGS_string ("bool").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 58)), var_boolType_3310, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 58)) ;
-  }
-  UpEnumerator__5B_projectBuildOption_5D_ enumerator_3376 (ioArgument_ioSemanticContext.readProperty_projectSettings ().readProperty_boolBuildOptionArray ()) ;
-  while (enumerator_3376.hasCurrentObject ()) {
-    {
-    GGS__5B_functionSignatureElement_5D_ temp_0 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 62)) ;
-    var_classFunctionMap_3239.setter_insertKey (enumerator_3376.current (HERE).readProperty_mIdentifier (), temp_0, GGS_bool (false), var_boolType_3310, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 60)) ;
-    }
-    enumerator_3376.gotoNextObject () ;
-  }
-  GGS_unifiedTypeMapEntry var_stringType_3637 ;
-  {
-  extensionSetter_makeEntry (ioArgument_ioTypeMap, GGS_string ("string").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 67)), var_stringType_3637, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 67)) ;
-  }
-  UpEnumerator__5B_projectBuildOption_5D_ enumerator_3707 (ioArgument_ioSemanticContext.readProperty_projectSettings ().readProperty_stringBuildOptionArray ()) ;
-  while (enumerator_3707.hasCurrentObject ()) {
-    {
-    GGS__5B_functionSignatureElement_5D_ temp_1 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 71)) ;
-    var_classFunctionMap_3239.setter_insertKey (enumerator_3707.current (HERE).readProperty_mIdentifier (), temp_1, GGS_bool (false), var_stringType_3637, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 69)) ;
-    }
-    enumerator_3707.gotoNextObject () ;
-  }
-  GGS_unifiedTypeMapEntry var_u_33__32_Type_3971 ;
-  {
-  extensionSetter_makeEntry (ioArgument_ioTypeMap, GGS_string ("u32").getter_nowhere (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 76)), var_u_33__32_Type_3971, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 76)) ;
-  }
-  UpEnumerator__5B_projectBuildOption_5D_ enumerator_4035 (ioArgument_ioSemanticContext.readProperty_projectSettings ().readProperty_u_33__32_BuildOptionArray ()) ;
-  while (enumerator_4035.hasCurrentObject ()) {
-    {
-    GGS__5B_functionSignatureElement_5D_ temp_2 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 80)) ;
-    var_classFunctionMap_3239.setter_insertKey (enumerator_4035.current (HERE).readProperty_mIdentifier (), temp_2, GGS_bool (false), var_u_33__32_Type_3971, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 78)) ;
-    }
-    enumerator_4035.gotoNextObject () ;
-  }
-  GGS_setterMap var_setterMap_4270 = GGS_setterMap::init (inCompiler COMMA_HERE) ;
-  GGS_instanceMethodMap var_instanceMethodMap_4313 = GGS_instanceMethodMap::init (inCompiler COMMA_HERE) ;
-  GGS_getterMap var_getterMap_4356 = GGS_getterMap::init (inCompiler COMMA_HERE) ;
-  GGS_initializerMap var_initializerMap_4396 = GGS_initializerMap::init (inCompiler COMMA_HERE) ;
-  GGS_typeFeatures var_features_4425 = GGS_typeFeatures::init (inCompiler COMMA_HERE) ;
-  const GGS_buildOptionValueDeclarationAST temp_3 = this ;
-  const GGS_buildOptionValueDeclarationAST temp_4 = this ;
-  const GGS_buildOptionValueDeclarationAST temp_5 = this ;
-  GGS_unifiedTypeDefinition var_typeDefinition_4492 = GGS_unifiedTypeDefinition::init_21_typeName_21_isPredefined_21_isConcrete_21_isFinal_21_superType_21_typeKind_21_supportArrayLiteral_21_allTypedPropertyList_21_propertyMap_21_currentTypedPropertyList_21_initializerMap_21_classFunctionMap_21_getterMap_21_setterMap_21_instanceMethodMap_21_classMethodMap_21_unwrappedType_21_readSubscriptMap_21_writeSubscriptMap_21_enumerationDescriptorList_21_features_21_generateHeaderInSeparateFile_21_typeForEnumeratedElement_21_headerFileName_21_headerKind (temp_3.readProperty_buildOptionValueName (), temp_4.readProperty_isPredefined (), GGS_bool (true), GGS_bool (true), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 97)), GGS_typeKindEnum::class_func_packageType (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 98)), GGS_bool (false), GGS__5B_typedProperty_5D_::init (inCompiler COMMA_HERE), GGS_propertyMap::init (inCompiler COMMA_HERE), GGS__5B_typedProperty_5D_::init (inCompiler COMMA_HERE), var_initializerMap_4396, var_classFunctionMap_3239, var_getterMap_4356, var_setterMap_4270, var_instanceMethodMap_4313, GGS_classMethodMap::init (inCompiler COMMA_HERE), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 109)), GGS_readSubscriptMap::init (inCompiler COMMA_HERE), GGS_writeSubscriptMap::init (inCompiler COMMA_HERE), GGS__5B_enumerationDescriptor_5D_::init (inCompiler COMMA_HERE), var_features_4425, GGS_bool (false), GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 115)), GGS_string ("build-option-").add_operation (temp_5.readProperty_buildOptionValueName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 116)), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 116)), GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 117)), inCompiler COMMA_HERE) ;
-  {
-  extensionSetter_insertType (ioArgument_ioTypeMap, var_typeDefinition_4492.readProperty_typeName (), var_typeDefinition_4492, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 119)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionValueDeclarationAST semanticAnalysis'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
-                                                                   GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
-                                                                   const GGS_string /* constinArgument__5F_inProductDirectory */,
-                                                                   const GGS_semanticContext constinArgument_inSemanticContext,
-                                                                   GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                                   const GGS_predefinedTypes /* constinArgument__5F_inPredefinedTypes */,
-                                                                   GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument_ioSemanticDeclarationListForGeneration,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionValueDeclarationAST temp_0 = this ;
-  GGS_lstring var_nameForUsefulness_6200 = function_typeNameForUsefulEntitiesGraph (temp_0.readProperty_buildOptionValueName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 132)) ;
-  {
-  ioArgument_ioUsefulEntitiesGraph.setter_addNode (var_nameForUsefulness_6200, var_nameForUsefulness_6200, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 133)) ;
-  }
-  GalgasBool test_1 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_1) {
-    const GGS_buildOptionValueDeclarationAST temp_2 = this ;
-    test_1 = temp_2.readProperty_isPredefined ().boolEnum () ;
-    if (GalgasBool::boolTrue == test_1) {
-      ioArgument_ioUsefulnessRootEntities.plusPlusAssignOperation (var_nameForUsefulness_6200  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 135)) ;
-    }
-  }
-  const GGS_buildOptionValueDeclarationAST temp_3 = this ;
-  GGS_unifiedTypeMapEntry var_selfType_6462 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_3.readProperty_buildOptionValueName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 138)) ;
-  const GGS_buildOptionValueDeclarationAST temp_4 = this ;
-  ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_buildOptionTypeForGeneration::init_21_infoMessage_21__21_boolBuildOptionArray_21_u_33__32_BuildOptionArray_21_stringBuildOptionArray (GGS_string ("build option ").add_operation (temp_4.readProperty_buildOptionValueName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 140)), var_selfType_6462, constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_boolBuildOptionArray (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_u_33__32_BuildOptionArray (), constinArgument_inSemanticContext.readProperty_projectSettings ().readProperty_stringBuildOptionArray (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 139)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionTypeForGeneration appendDeclaration1'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
-                                                                      GGS_string & outArgument_outHeader,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionTypeForGeneration temp_0 = this ;
-  GGS_unifiedTypeDefinition var_selfTypeDefinition_7806 = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 165)) ;
-  const GGS_buildOptionTypeForGeneration temp_1 = this ;
-  const GGS_buildOptionTypeForGeneration temp_2 = this ;
-  const GGS_buildOptionTypeForGeneration temp_3 = this ;
-  outArgument_outHeader = GGS_buildOptionGenerationTemplate::class_func_buildOptionTypeHeader_31_ (var_selfTypeDefinition_7806.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_7806.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 168)), temp_1.readProperty_boolBuildOptionArray (), temp_2.readProperty_u_33__32_BuildOptionArray (), temp_3.readProperty_stringBuildOptionArray (), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 166)) ;
-  const GGS_buildOptionTypeForGeneration temp_4 = this ;
-  outArgument_outHeader.plusAssignOperation(GGS_typeGenerationTemplate::class_func_unifiedClassBodyForPackage (var_selfTypeDefinition_7806.readProperty_typeName ().readProperty_string (), extensionGetter_identifierRepresentation (temp_4.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 175)), var_selfTypeDefinition_7806.readProperty_classFunctionMap (), var_selfTypeDefinition_7806.readProperty_classMethodMap (), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 173)), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 173)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionTypeForGeneration appendSpecificImplementation'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                             GGS_stringset & ioArgument_ioInclusionSet,
-                                                                             GGS_string & outArgument_outImplementation,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionTypeForGeneration temp_0 = this ;
-  extensionMethod_addHeaderFileName (temp_0.readProperty_mSelfTypeEntry (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 186)) ;
-  const GGS_buildOptionTypeForGeneration temp_1 = this ;
-  GGS_unifiedTypeDefinition var_selfTypeDefinition_8802 = extensionGetter_definition (temp_1.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 187)) ;
-  const GGS_buildOptionTypeForGeneration temp_2 = this ;
-  const GGS_buildOptionTypeForGeneration temp_3 = this ;
-  const GGS_buildOptionTypeForGeneration temp_4 = this ;
-  outArgument_outImplementation = GGS_buildOptionGenerationTemplate::class_func_buildOptionTypeSpecificImplementation (var_selfTypeDefinition_8802.readProperty_typeName ().readProperty_string (), var_selfTypeDefinition_8802.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 190)), temp_2.readProperty_boolBuildOptionArray (), temp_3.readProperty_u_33__32_BuildOptionArray (), temp_4.readProperty_stringBuildOptionArray (), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 188)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionTypeForGeneration appendSpecificFiles'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionTypeForGeneration::method_appendSpecificFiles (const GGS_string constinArgument_inProductDirectory,
-                                                                    GGS_stringset & ioArgument_ioAllProductFileSet,
-                                                                    GGS__5B_string_5D_ & ioArgument_ioSwiftAppProductFileList,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 203)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      ioArgument_ioAllProductFileSet.plusPlusAssignOperation (GGS_string ("build-options-swiftui.swift")  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 205)) ;
-      ioArgument_ioSwiftAppProductFileList.plusPlusAssignOperation (GGS_string ("build-options-swiftui.swift")  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 206)) ;
-      {
-      const GGS_buildOptionTypeForGeneration temp_1 = this ;
-      const GGS_buildOptionTypeForGeneration temp_2 = this ;
-      const GGS_buildOptionTypeForGeneration temp_3 = this ;
-      GGS_string::class_method_generateFileWithPattern (constinArgument_inProductDirectory, GGS_string ("build-options-swiftui.swift"), GGS_string ("//"), GGS_string::makeEmptyString (), GGS_string ("\n\n"), GGS_buildOptionGenerationTemplate::class_func_optionImplementationSwiftUI (temp_1.readProperty_boolBuildOptionArray (), temp_2.readProperty_u_33__32_BuildOptionArray (), temp_3.readProperty_stringBuildOptionArray (), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 213)), GGS_string ("\n\n"), GGS_string ("\n\n"), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-value.galgas4", 207)) ;
-      }
-    }
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@u16PredefinedTypeAST cppDeclarationString'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string cPtr_u_31__36_PredefinedTypeAST::getter_cppDeclarationString (Compiler * inCompiler
-                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ; // Returned variable
-  result = GGS_predefinedTypeGenerationTemplate::class_func_u_31__36__5F_type (inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 12)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@u16PredefinedTypeAST getSupportedOperatorFlags'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeFeatures cPtr_u_31__36_PredefinedTypeAST::getter_getSupportedOperatorFlags (Compiler */* inCompiler */
-                                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_typeFeatures result ; // Returned variable
-  result = GGS_typeFeatures::class_func_infixAddOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)).operator_or (GGS_typeFeatures::class_func_infixSubOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)).operator_or (GGS_typeFeatures::class_func_infixMulOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)).operator_or (GGS_typeFeatures::class_func_infixDivOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)).operator_or (GGS_typeFeatures::class_func_infixModOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 19)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 18)).operator_or (GGS_typeFeatures::class_func_infixShiftOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 19)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 19)).operator_or (GGS_typeFeatures::class_func_prefixPlusOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 19)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 19)).operator_or (GGS_typeFeatures::class_func_infixAndOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 19)).operator_or (GGS_typeFeatures::class_func_infixOrOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)).operator_or (GGS_typeFeatures::class_func_infixXorOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)).operator_or (GGS_typeFeatures::class_func_prefixTildeOperator (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)).operator_or (GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 21)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 20)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 21)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 21)).operator_or (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 21)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 21)).operator_or (GGS_typeFeatures::class_func_infixAddOperatorNoOVF (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 21)).operator_or (GGS_typeFeatures::class_func_infixSubOperatorNoOVF (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)).operator_or (GGS_typeFeatures::class_func_infixMulOperatorNoOVF (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)).operator_or (GGS_typeFeatures::class_func_infixDivOperatorNoOVF (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)).operator_or (GGS_typeFeatures::class_func_plusAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 23)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 22)).operator_or (GGS_typeFeatures::class_func_minusAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 23)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 23)).operator_or (GGS_typeFeatures::class_func_mulAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 24)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 23)).operator_or (GGS_typeFeatures::class_func_divAssignOperatorWithExpression (SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 24)) COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 24)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u16PredefinedTypeAST getClassFunctionMap'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_u_31__36_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
-                                                                  GGS_classFunctionMap & outArgument_outMap,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  outArgument_outMap = GGS_classFunctionMap::init (inCompiler COMMA_HERE) ;
-  {
-  routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("max"), GGS_string ("u16"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 32)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u16PredefinedTypeAST getGetterMap'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_u_31__36_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
-                                                           GGS_getterMap & outArgument_outMap,
-                                                           Compiler * inCompiler
-                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  routine_commonGetterMapForAllTypes_26__21_ (ioArgument_ioUnifiedTypeMap, outArgument_outMap, inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 45)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("f64"), GGS_string ("f64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 46)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("s32"), GGS_string ("s32"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 53)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("s64"), GGS_string ("s64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 60)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("bigint"), GGS_string ("bigint"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 67)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("u64"), GGS_string ("u64"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 74)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("lsbIndex"), GGS_string ("u16"), GGS_bool (true), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 81)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("significantBitCount"), GGS_string ("u16"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 88)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("oneBitCount"), GGS_string ("u16"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 95)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("string"), GGS_string ("string"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 102)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("hexString"), GGS_string ("string"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 109)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("xString"), GGS_string ("string"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 116)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("canAdd"), GGS_string ("u16"), GGS_string ("inOperand"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 123)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("canSubstract"), GGS_string ("u16"), GGS_string ("inOperand"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 130)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("canMultiply"), GGS_string ("u16"), GGS_string ("inOperand"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 137)) ;
-  }
-  {
-  routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("canDivide"), GGS_string ("u16"), GGS_string ("inOperand"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u16.galgas4", 144)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u16PredefinedTypeAST getClassMethodMap'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_u_31__36_PredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap & /* ioArgument__5F_ioUnifiedTypeMap */,
-                                                                GGS_classMethodMap & outArgument_outClassMethodMap,
-                                                                Compiler * inCompiler
-                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  outArgument_outClassMethodMap = GGS_classMethodMap::init (inCompiler COMMA_HERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//Overriding extension func '@buildOptionInvocationStringDeclarationAST keyRepresentation'
-//
-//--------------------------------------------------------------------------------------------------
-
-GGS_string cPtr_buildOptionInvocationStringDeclarationAST::getter_keyRepresentation (Compiler * inCompiler
-                                                                                     COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_string result ; // Returned variable
-  const GGS_buildOptionInvocationStringDeclarationAST temp_0 = this ;
-  result = GGS_string ("build option @").add_operation (temp_0.readProperty_buildOptionStringName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 30)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionInvocationStringDeclarationAST enterDeclarationInGraph'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
-                                                                                     GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
-                                                                                     GGS_extensionInitializerForBuildingContext & /* ioArgument__5F_ioExtensionInitializerForBuildingContext */,
-                                                                                     GGS_extensionMethodMapForBuildingContext & /* ioArgument__5F_ioExtensionMethodMapForBuildingContext */,
-                                                                                     GGS_extensionGetterMapForBuildingContext & /* ioArgument__5F_ioExtensionGetterMapForBuildingContext */,
-                                                                                     GGS_extensionSetterMapForBuildingContext & /* ioArgument__5F_ioExtensionSetterMapForBuildingContext */,
-                                                                                     GGS__5B_semanticDeclarationAST_5D_ & /* ioArgument__5F_ioExtensionOverrideDefinitionList */,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_buildOptionInvocationStringDeclarationAST temp_0 = this ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_1 = this ;
-  GGS_lstring var_key_2474 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (temp_0.readProperty_buildOptionStringName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 43)), temp_1.readProperty_buildOptionStringName ().readProperty_location (), inCompiler COMMA_HERE) ;
-  {
-  const GGS_buildOptionInvocationStringDeclarationAST temp_2 = this ;
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addNode (var_key_2474, temp_2, inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 44)) ;
-  }
-  const GGS_buildOptionInvocationStringDeclarationAST temp_3 = this ;
-  const GGS_buildOptionInvocationStringDeclarationAST temp_4 = this ;
-  GGS_lstring var_dep_2625 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (temp_3.readProperty_buildOptionValueName (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 45)), temp_4.readProperty_buildOptionStringName ().readProperty_location (), inCompiler COMMA_HERE) ;
-  {
-  ioArgument_ioSemanticTypePrecedenceGraph.setter_addEdge (var_key_2474, var_dep_2625 COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 46)) ;
   }
 }
 

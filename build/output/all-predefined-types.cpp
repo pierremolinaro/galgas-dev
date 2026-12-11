@@ -56,6 +56,7 @@ const GALGAS_TypeDescriptor * GGS__5B_u_36__34__5D_::staticTypeDescriptor (void)
   return & kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_u_36__34__5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -496,6 +497,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_stringString_5D_ ("[strin
 const GALGAS_TypeDescriptor * GGS__5B_stringString_5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_stringString_5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_stringString_5D_' array
@@ -1081,6 +1083,7 @@ const GALGAS_TypeDescriptor * GGS__5B_string_5D_::staticTypeDescriptor (void) co
   return & kTypeDescriptor_GALGAS__5B_string_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_string_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -1611,6 +1614,7 @@ const GALGAS_TypeDescriptor * GGS__5B_lstring_5D_::staticTypeDescriptor (void) c
   return & kTypeDescriptor_GALGAS__5B_lstring_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lstring_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -2051,6 +2055,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ("[u32]",
 const GALGAS_TypeDescriptor * GGS__5B_u_33__32__5D_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_u_33__32__5D_' array

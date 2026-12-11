@@ -7,6 +7,7 @@
 //--------------------------------------------------------------------------------------------------
 
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [actualParameterAST] array
 //--------------------------------------------------------------------------------------------------
@@ -189,6 +190,7 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualParameterAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @actualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -201,6 +203,8 @@ class GGS_actualParameterAST : public AC_GALGAS_reference_class {
   public: GGS_actualParameterAST (const class cPtr_actualParameterAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -230,6 +234,7 @@ class GGS_actualParameterAST : public AC_GALGAS_reference_class {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @actualParameterAST class
@@ -272,6 +277,8 @@ class cPtr_actualParameterAST : public AbstractStrongPtrClass {
   public: virtual void method_enterParameterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
 
 
@@ -289,6 +296,8 @@ class cPtr_actualParameterAST : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [semanticInstructionForGeneration] array
@@ -472,6 +481,7 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticInstructionForGeneration_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -484,6 +494,8 @@ class GGS_semanticInstructionForGeneration : public AC_GALGAS_reference_class {
   public: GGS_semanticInstructionForGeneration (const class cPtr_semanticInstructionForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -513,6 +525,7 @@ class GGS_semanticInstructionForGeneration : public AC_GALGAS_reference_class {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticInstructionForGeneration ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticInstructionForGeneration class
@@ -545,6 +558,8 @@ class cPtr_semanticInstructionForGeneration : public AbstractStrongPtrClass {
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
 
 
@@ -562,6 +577,8 @@ class cPtr_semanticInstructionForGeneration : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [actualParameterForGeneration] array
@@ -745,6 +762,7 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualParameterForGeneration_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @actualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -758,6 +776,8 @@ class GGS_actualParameterForGeneration : public AC_GALGAS_reference_class {
 
 //--------------------------------- Property access
   public: class GGS_unifiedTypeMapEntry readProperty_mFormalArgumentType (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -873,6 +893,7 @@ class GGS_unifiedTypeMapEntry final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @actualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -903,6 +924,8 @@ class cPtr_actualParameterForGeneration : public AbstractStrongPtrClass {
            class GGS_stringset & arg_ioUnusedVariableCppNameSet,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mFormalArgumentType ;
 
@@ -925,6 +948,8 @@ class cPtr_actualParameterForGeneration : public AbstractStrongPtrClass {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @unifiedTypeMapElementClass reference class
 //--------------------------------------------------------------------------------------------------
@@ -939,6 +964,8 @@ class GGS_unifiedTypeMapElementClass : public AC_GALGAS_reference_class {
 //--------------------------------- Property access
   public: class GGS_typeDefinition readProperty_mDefinition (void) const ;
   public: void setProperty_mDefinition (const GGS_typeDefinition & inValue) ;
+
+
 
 //-- Start of type generic part
 
@@ -1112,6 +1139,7 @@ class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [abstractSyntaxInstructionForGrammarAnalysis] array
@@ -1295,6 +1323,7 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractSyntaxInstructionForGrammarAnalysis reference class
 //--------------------------------------------------------------------------------------------------
@@ -1308,6 +1337,8 @@ class GGS_abstractSyntaxInstructionForGrammarAnalysis : public AC_GALGAS_referen
 
 //--------------------------------- Property access
   public: class GGS_location readProperty_mStartLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1342,6 +1373,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractSyntaxInstruct
 
 #include "separateHeaderFor_abstractSyntaxInstructionForGrammarAnalysis.h"
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1355,6 +1387,8 @@ class GGS_syntaxInstructionAST : public AC_GALGAS_reference_class {
 
 //--------------------------------- Property access
   public: class GGS_location readProperty_mInstructionLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1386,6 +1420,7 @@ class GGS_syntaxInstructionAST : public AC_GALGAS_reference_class {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxInstructionAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @syntaxInstructionAST class
@@ -1425,6 +1460,8 @@ class cPtr_syntaxInstructionAST : public AbstractStrongPtrClass {
            class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & arg_ioSyntaxInstructionList,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
 
@@ -1447,6 +1484,8 @@ class cPtr_syntaxInstructionAST : public AbstractStrongPtrClass {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1459,6 +1498,8 @@ class GGS_semanticExpressionAST : public AC_GALGAS_reference_class {
   public: GGS_semanticExpressionAST (const class cPtr_semanticExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1489,6 +1530,7 @@ class GGS_semanticExpressionAST : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticExpressionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1517,6 +1559,8 @@ class cPtr_semanticExpressionAST : public AbstractStrongPtrClass {
   public: virtual void method_enterExpressionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
 
 
@@ -1535,6 +1579,8 @@ class cPtr_semanticExpressionAST : public AbstractStrongPtrClass {
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1548,6 +1594,8 @@ class GGS_syntaxInstructionForGeneration : public GGS_semanticInstructionForGene
 
 //--------------------------------- Property access
   public: class GGS_location readProperty_mInstructionLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1580,6 +1628,7 @@ class GGS_syntaxInstructionForGeneration : public GGS_semanticInstructionForGene
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @syntaxInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1593,6 +1642,8 @@ class cPtr_syntaxInstructionForGeneration : public cPtr_semanticInstructionForGe
 //--------------------------------- Initializers
   public: void syntaxInstructionForGeneration_init_21_ (const class GGS_location & inOperand0,
                                                         Compiler * inCompiler) ;
+
+
 
 
 //--- Properties
@@ -1617,6 +1668,8 @@ class cPtr_syntaxInstructionForGeneration : public cPtr_semanticInstructionForGe
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1632,6 +1685,8 @@ class GGS_semanticExpressionForGeneration : public AC_GALGAS_reference_class {
   public: class GGS_unifiedTypeMapEntry readProperty_mResultType (void) const ;
 
   public: class GGS_location readProperty_mLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -1665,6 +1720,7 @@ class GGS_semanticExpressionForGeneration : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1692,6 +1748,8 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
            class GGS_string & arg_outCppExpression,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mResultType ;
   public: GGS_location mProperty_mLocation ;
@@ -1715,6 +1773,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum fixitElementAST
@@ -2278,6 +2337,7 @@ class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItReplace_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [fixitElementAST] array
@@ -3188,6 +3248,7 @@ class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root 
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItReplace_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [fixitElementForGeneration] array
 //--------------------------------------------------------------------------------------------------
@@ -3401,6 +3462,7 @@ void callExtensionMethod_generateExpression (class cPtr_semanticExpressionForGen
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @errorInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -3422,6 +3484,8 @@ class GGS_errorInstructionForGeneration : public GGS_semanticInstructionForGener
   public: class GGS__5B_string_5D_ readProperty_mBuiltVariableCppNameList (void) const ;
 
   public: class GGS__5B_fixitElementForGeneration_5D_ readProperty_mFixitListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3458,6 +3522,7 @@ class GGS_errorInstructionForGeneration : public GGS_semanticInstructionForGener
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_errorInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @errorInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -3484,6 +3549,8 @@ class cPtr_errorInstructionForGeneration : public cPtr_semanticInstructionForGen
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -3517,6 +3584,8 @@ class cPtr_errorInstructionForGeneration : public cPtr_semanticInstructionForGen
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalParameterSignatureElement] array
@@ -3883,6 +3952,7 @@ class GGS_formalParameterSignatureElement final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalParameterSignatureElement ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @procCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -3898,6 +3968,8 @@ class GGS_procCallInstructionForGeneration : public GGS_semanticInstructionForGe
   public: class GGS_lstring readProperty_routineMangledName (void) const ;
 
   public: class GGS__5B_actualParameterForGeneration_5D_ readProperty_mActualParameterList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3931,6 +4003,7 @@ class GGS_procCallInstructionForGeneration : public GGS_semanticInstructionForGe
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_procCallInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @procCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -3954,6 +4027,8 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_lstring mProperty_routineMangledName ;
@@ -3981,6 +4056,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum opAssignmentOperator
@@ -4098,6 +4174,7 @@ class GGS_string extensionGetter_cppFunctionName (const class GGS_opAssignmentOp
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @opAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4123,6 +4200,8 @@ class GGS_opAssignInstructionForGeneration : public GGS_semanticInstructionForGe
   public: class GGS_semanticExpressionForGeneration readProperty_mSourceExpression (void) const ;
 
   public: class GGS_string readProperty_mGeneratedMethod (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -4161,6 +4240,7 @@ class GGS_opAssignInstructionForGeneration : public GGS_semanticInstructionForGe
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_opAssignInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @opAssignInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -4189,6 +4269,8 @@ class cPtr_opAssignInstructionForGeneration : public cPtr_semanticInstructionFor
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -4227,6 +4309,8 @@ class cPtr_opAssignInstructionForGeneration : public cPtr_semanticInstructionFor
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @plusPlusAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4250,6 +4334,8 @@ class GGS_plusPlusAssignInstructionForGeneration : public GGS_semanticInstructio
   public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS_semanticExpressionForGeneration readProperty_mSourceExpression (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -4287,6 +4373,7 @@ class GGS_plusPlusAssignInstructionForGeneration : public GGS_semanticInstructio
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_plusPlusAssignInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @plusPlusAssignInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -4314,6 +4401,8 @@ class cPtr_plusPlusAssignInstructionForGeneration : public cPtr_semanticInstruct
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -4350,6 +4439,8 @@ class cPtr_plusPlusAssignInstructionForGeneration : public cPtr_semanticInstruct
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @warningInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4369,6 +4460,8 @@ class GGS_warningInstructionForGeneration : public GGS_semanticInstructionForGen
   public: class GGS_semanticExpressionForGeneration readProperty_mWarningExpression (void) const ;
 
   public: class GGS__5B_fixitElementForGeneration_5D_ readProperty_mFixitListForGeneration (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -4404,6 +4497,7 @@ class GGS_warningInstructionForGeneration : public GGS_semanticInstructionForGen
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_warningInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @warningInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -4429,6 +4523,8 @@ class cPtr_warningInstructionForGeneration : public cPtr_semanticInstructionForG
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -4461,6 +4557,8 @@ class cPtr_warningInstructionForGeneration : public cPtr_semanticInstructionForG
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractGrammarInstructionSyntaxDirectedTranslationResult reference class
 //--------------------------------------------------------------------------------------------------
@@ -4473,6 +4571,8 @@ class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_
   public: GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult (const class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4502,6 +4602,7 @@ class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractGrammarInstructionSyntaxDirectedTranslationResult ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractGrammarInstructionSyntaxDirectedTranslationResult class
@@ -4540,6 +4641,8 @@ class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult : public Ab
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
 
 
@@ -4557,6 +4660,7 @@ class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult : public Ab
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -6322,6 +6426,7 @@ class GGS_syntaxComponentMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentMap ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [projectBuildOption] array
 //--------------------------------------------------------------------------------------------------
@@ -7516,6 +7621,7 @@ class GGS_analysisContext final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_analysisContext ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [overrideKind] array
 //--------------------------------------------------------------------------------------------------
@@ -7697,6 +7803,7 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_overrideKind_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [scopeLocalVarMap] array
@@ -8303,6 +8410,7 @@ void callExtensionMethod_analyzeGrammarInstructionSDT (class cPtr_abstractGramma
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionSyntaxDirectedTranslationResultNone reference class
 //--------------------------------------------------------------------------------------------------
@@ -8315,6 +8423,8 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultNone : public GGS_abs
   public: GGS_grammarInstructionSyntaxDirectedTranslationResultNone (const class cPtr_grammarInstructionSyntaxDirectedTranslationResultNone * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8344,6 +8454,7 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultNone : public GGS_abs
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultNone ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionSyntaxDirectedTranslationResultNone class
@@ -8382,6 +8493,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_a
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
 
 
@@ -8403,6 +8516,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_a
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionSyntaxDirectedTranslationDropResult reference class
 //--------------------------------------------------------------------------------------------------
@@ -8416,6 +8531,8 @@ class GGS_grammarInstructionSyntaxDirectedTranslationDropResult : public GGS_abs
 
 //--------------------------------- Property access
   public: class GGS_location readProperty_mLocation (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -8447,6 +8564,7 @@ class GGS_grammarInstructionSyntaxDirectedTranslationDropResult : public GGS_abs
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationDropResult ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionSyntaxDirectedTranslationDropResult class
@@ -8486,6 +8604,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_a
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_location mProperty_mLocation ;
 
@@ -8511,6 +8631,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_a
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionSyntaxDirectedTranslationResultInVar reference class
 //--------------------------------------------------------------------------------------------------
@@ -8524,6 +8646,8 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_ab
 
 //--------------------------------- Property access
   public: class GGS_lstring readProperty_mActualParameterName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -8555,6 +8679,7 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_ab
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInVar ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionSyntaxDirectedTranslationResultInVar class
@@ -8594,6 +8719,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mActualParameterName ;
 
@@ -8619,6 +8746,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar reference class
 //--------------------------------------------------------------------------------------------------
@@ -8634,6 +8763,8 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publi
   public: class GGS_lstring readProperty_mActualParameterTypeName (void) const ;
 
   public: class GGS_lstring readProperty_mActualParameterName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -8666,6 +8797,7 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publi
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar class
@@ -8706,6 +8838,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mActualParameterTypeName ;
   public: GGS_lstring mProperty_mActualParameterName ;
@@ -8733,6 +8867,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst reference class
 //--------------------------------------------------------------------------------------------------
@@ -8748,6 +8884,8 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pub
   public: class GGS_lstring readProperty_mActualParameterTypeName (void) const ;
 
   public: class GGS_lstring readProperty_mActualParameterName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -8780,6 +8918,7 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pub
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst class
@@ -8820,6 +8959,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mActualParameterTypeName ;
   public: GGS_lstring mProperty_mActualParameterName ;
@@ -8846,6 +8987,8 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionWithSourceFileForGeneration reference class
@@ -8874,6 +9017,8 @@ class GGS_grammarInstructionWithSourceFileForGeneration : public GGS_semanticIns
   public: class GGS__5B_string_5D_ readProperty_mAssignementList (void) const ;
 
   public: class GGS_string readProperty_mSyntaxDirectedTranslationResultVarName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -8913,6 +9058,7 @@ class GGS_grammarInstructionWithSourceFileForGeneration : public GGS_semanticIns
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionWithSourceFileForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionWithSourceFileForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -8942,6 +9088,8 @@ class cPtr_grammarInstructionWithSourceFileForGeneration : public cPtr_semanticI
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -8982,6 +9130,8 @@ class cPtr_grammarInstructionWithSourceFileForGeneration : public cPtr_semanticI
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInstructionWithSourceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -9011,6 +9161,8 @@ class GGS_grammarInstructionWithSourceExpressionForGeneration : public GGS_seman
   public: class GGS__5B_string_5D_ readProperty_mAssignementList (void) const ;
 
   public: class GGS_string readProperty_mSyntaxDirectedTranslationResultVarName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -9051,6 +9203,7 @@ class GGS_grammarInstructionWithSourceExpressionForGeneration : public GGS_seman
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionWithSourceExpressionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInstructionWithSourceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -9081,6 +9234,8 @@ class cPtr_grammarInstructionWithSourceExpressionForGeneration : public cPtr_sem
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -9122,6 +9277,8 @@ class cPtr_grammarInstructionWithSourceExpressionForGeneration : public cPtr_sem
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [semanticInstructionAST] array
@@ -9305,6 +9462,7 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticInstructionAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -9317,6 +9475,8 @@ class GGS_semanticInstructionAST : public GGS_syntaxInstructionAST {
   public: GGS_semanticInstructionAST (const class cPtr_semanticInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9347,6 +9507,7 @@ class GGS_semanticInstructionAST : public GGS_syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticInstructionAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticInstructionAST class
@@ -9399,6 +9560,8 @@ class cPtr_semanticInstructionAST : public cPtr_syntaxInstructionAST {
            class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & arg_ioSyntaxInstructionList,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
 
 
@@ -9419,6 +9582,8 @@ class cPtr_semanticInstructionAST : public cPtr_syntaxInstructionAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @loopInstructionWithVariantForGeneration reference class
@@ -9441,6 +9606,8 @@ class GGS_loopInstructionWithVariantForGeneration : public GGS_semanticInstructi
   public: class GGS_semanticExpressionForGeneration readProperty_mLoopExpression (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSecondInstructions (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -9477,6 +9644,7 @@ class GGS_loopInstructionWithVariantForGeneration : public GGS_semanticInstructi
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithVariantForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @loopInstructionWithVariantForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -9503,6 +9671,8 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -9536,6 +9706,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum methodKind
@@ -9609,6 +9780,7 @@ class GGS_methodKind final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodKind ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [CommaSeparatedExpressionElement] array
@@ -9962,6 +10134,7 @@ class GGS_CommaSeparatedExpressionElement final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionElement ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [ifTestForGeneration] array
@@ -10745,6 +10918,7 @@ class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_regular_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ifInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -10764,6 +10938,8 @@ class GGS_ifInstructionForGeneration : public GGS_semanticInstructionForGenerati
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_m_5F_then_5F_instructionList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_m_5F_else_5F_instructionList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -10799,6 +10975,7 @@ class GGS_ifInstructionForGeneration : public GGS_semanticInstructionForGenerati
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @ifInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -10824,6 +11001,8 @@ class cPtr_ifInstructionForGeneration : public cPtr_semanticInstructionForGenera
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -10855,6 +11034,8 @@ class cPtr_ifInstructionForGeneration : public cPtr_semanticInstructionForGenera
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [forInstructionEnumeratedObjectElementAST] array
@@ -11127,6 +11308,7 @@ class GGS_forInstructionEnumeratedObjectElementAST final : public AC_GALGAS_root
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectElementAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [forInstructionEnumeratedObjectAST] array
 //--------------------------------------------------------------------------------------------------
@@ -11309,6 +11491,7 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractEnumeratedCollectionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -11321,6 +11504,8 @@ class GGS_abstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
   public: GGS_abstractEnumeratedCollectionAST (const class cPtr_abstractEnumeratedCollectionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -11429,6 +11614,7 @@ class GGS_forInstructionEnumeratedObjectAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractEnumeratedCollectionAST class
 //--------------------------------------------------------------------------------------------------
@@ -11458,6 +11644,8 @@ class cPtr_abstractEnumeratedCollectionAST : public AbstractStrongPtrClass {
   public: virtual void method_enterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
+
+
 //--- Properties
 
 
@@ -11475,6 +11663,8 @@ class cPtr_abstractEnumeratedCollectionAST : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [localConstant] array
@@ -11976,6 +12166,7 @@ class GGS_usefulEntitiesGraph final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_usefulEntitiesGraph ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @enumeratedCollectionVarInExpAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -11995,6 +12186,8 @@ class GGS_enumeratedCollectionVarInExpAST : public GGS_abstractEnumeratedCollect
   public: class GGS_semanticExpressionAST readProperty_mEnumeratedExpression (void) const ;
 
   public: class GGS_location readProperty_mEndOfEnumerationExpression (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -12030,6 +12223,7 @@ class GGS_enumeratedCollectionVarInExpAST : public GGS_abstractEnumeratedCollect
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumeratedCollectionVarInExpAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @enumeratedCollectionVarInExpAST class
 //--------------------------------------------------------------------------------------------------
@@ -12063,6 +12257,8 @@ class cPtr_enumeratedCollectionVarInExpAST : public cPtr_abstractEnumeratedColle
   public: virtual void method_enterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS_lstring mProperty_mEnumerationOptionalTypeName ;
   public: GGS_lstring mProperty_mEnumerationVariable ;
@@ -12094,6 +12290,8 @@ class cPtr_enumeratedCollectionVarInExpAST : public cPtr_abstractEnumeratedColle
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @enumeratedCollectionCstListInExpAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -12111,6 +12309,8 @@ class GGS_enumeratedCollectionCstListInExpAST : public GGS_abstractEnumeratedCol
   public: class GGS_semanticExpressionAST readProperty_mEnumeratedExpression (void) const ;
 
   public: class GGS_location readProperty_mEndOfEnumerationExpression (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -12145,6 +12345,7 @@ class GGS_enumeratedCollectionCstListInExpAST : public GGS_abstractEnumeratedCol
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumeratedCollectionCstListInExpAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @enumeratedCollectionCstListInExpAST class
 //--------------------------------------------------------------------------------------------------
@@ -12177,6 +12378,8 @@ class cPtr_enumeratedCollectionCstListInExpAST : public cPtr_abstractEnumeratedC
   public: virtual void method_enterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+
+
 //--- Properties
   public: GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ mProperty_mElementList ;
   public: GGS_semanticExpressionAST mProperty_mEnumeratedExpression ;
@@ -12205,6 +12408,8 @@ class cPtr_enumeratedCollectionCstListInExpAST : public cPtr_abstractEnumeratedC
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [forInstructionEnumeratedObjectForGeneration] array
@@ -12477,6 +12682,7 @@ class GGS_forInstructionEnumeratedObjectForGeneration final : public AC_GALGAS_r
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @forInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -12504,6 +12710,8 @@ class GGS_forInstructionForGeneration : public GGS_semanticInstructionForGenerat
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mDoInstructionList (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mAfterInstructionList (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -12543,6 +12751,7 @@ class GGS_forInstructionForGeneration : public GGS_semanticInstructionForGenerat
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @forInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -12572,6 +12781,8 @@ class cPtr_forInstructionForGeneration : public cPtr_semanticInstructionForGener
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -12611,6 +12822,8 @@ class cPtr_forInstructionForGeneration : public cPtr_semanticInstructionForGener
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [switchBranchAST] array
@@ -12793,6 +13006,7 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchBranchAST_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [switchExtractedValuesAST] array
@@ -13165,6 +13379,7 @@ class GGS_switchExtractedValuesAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchExtractedValuesAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [switchBranchForGeneration] array
 //--------------------------------------------------------------------------------------------------
@@ -13346,6 +13561,7 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchBranchForGeneration_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [extractedAssociatedValueForGeneration] array
@@ -13718,6 +13934,7 @@ class GGS_extractedAssociatedValueForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extractedAssociatedValueForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @switchInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -13735,6 +13952,8 @@ class GGS_switchInstructionForGeneration : public GGS_semanticInstructionForGene
   public: class GGS_semanticExpressionForGeneration readProperty_mSwitchExpression (void) const ;
 
   public: class GGS__5B_switchBranchForGeneration_5D_ readProperty_mBranches (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -13769,6 +13988,7 @@ class GGS_switchInstructionForGeneration : public GGS_semanticInstructionForGene
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @switchInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -13793,6 +14013,8 @@ class cPtr_switchInstructionForGeneration : public cPtr_semanticInstructionForGe
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mEnumType ;
@@ -13822,6 +14044,8 @@ class cPtr_switchInstructionForGeneration : public cPtr_semanticInstructionForGe
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @setterCallInstructionForGeneration reference class
@@ -13854,6 +14078,8 @@ class GGS_setterCallInstructionForGeneration : public GGS_semanticInstructionFor
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
 
   public: class GGS_unifiedTypeMapEntry readProperty_mMethodBaseType (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -13895,6 +14121,7 @@ class GGS_setterCallInstructionForGeneration : public GGS_semanticInstructionFor
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterCallInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @setterCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -13926,6 +14153,8 @@ class cPtr_setterCallInstructionForGeneration : public cPtr_semanticInstructionF
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -13970,6 +14199,8 @@ class cPtr_setterCallInstructionForGeneration : public cPtr_semanticInstructionF
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfSetterCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -13993,6 +14224,8 @@ class GGS_selfSetterCallInstructionForGeneration : public GGS_semanticInstructio
   public: class GGS__5B_actualParameterForGeneration_5D_ readProperty_mActualParameterList (void) const ;
 
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -14030,6 +14263,7 @@ class GGS_selfSetterCallInstructionForGeneration : public GGS_semanticInstructio
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfSetterCallInstructionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfSetterCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -14057,6 +14291,8 @@ class cPtr_selfSetterCallInstructionForGeneration : public cPtr_semanticInstruct
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_string mProperty_mSelfCppName ;
@@ -14093,6 +14329,8 @@ class cPtr_selfSetterCallInstructionForGeneration : public cPtr_semanticInstruct
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @loopInstructionWithoutVariantForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14112,6 +14350,8 @@ class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstru
   public: class GGS__5B_ifTestForGeneration_5D_ readProperty_mLoopExpression (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mSecondInstructions (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -14147,6 +14387,7 @@ class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstru
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithoutVariantForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @loopInstructionWithoutVariantForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -14172,6 +14413,8 @@ class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInst
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
@@ -14204,6 +14447,8 @@ class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInst
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @undefinedLocalConstantDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14219,6 +14464,8 @@ class GGS_undefinedLocalConstantDeclarationForGeneration : public GGS_semanticIn
   public: class GGS_unifiedTypeMapEntry readProperty_mTargetType (void) const ;
 
   public: class GGS_string readProperty_mCppVariableName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -14252,6 +14499,7 @@ class GGS_undefinedLocalConstantDeclarationForGeneration : public GGS_semanticIn
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_undefinedLocalConstantDeclarationForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @undefinedLocalConstantDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -14275,6 +14523,8 @@ class cPtr_undefinedLocalConstantDeclarationForGeneration : public cPtr_semantic
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mTargetType ;
@@ -14303,6 +14553,8 @@ class cPtr_undefinedLocalConstantDeclarationForGeneration : public cPtr_semantic
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localVariableOrConstantDeclarationWithSourceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14322,6 +14574,8 @@ class GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration : 
   public: class GGS_string readProperty_mCppVariableName (void) const ;
 
   public: class GGS_semanticExpressionForGeneration readProperty_mSourceExpression (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -14357,6 +14611,7 @@ class GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration : 
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @localVariableOrConstantDeclarationWithSourceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -14382,6 +14637,8 @@ class cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration :
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mTargetType ;
@@ -14414,6 +14671,8 @@ class cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration :
 
 } ;
 
+
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localVariableDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -14429,6 +14688,8 @@ class GGS_localVariableDeclarationForGeneration : public GGS_semanticInstruction
   public: class GGS_unifiedTypeMapEntry readProperty_mVariableType (void) const ;
 
   public: class GGS_string readProperty_mCppVariableName (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -14462,6 +14723,7 @@ class GGS_localVariableDeclarationForGeneration : public GGS_semanticInstruction
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableDeclarationForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @localVariableDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -14485,6 +14747,8 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mVariableType ;
@@ -14512,6 +14776,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum assignmentSupplementAST
@@ -14747,6 +15012,7 @@ class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_property_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [actualOutputArgumentAST] array

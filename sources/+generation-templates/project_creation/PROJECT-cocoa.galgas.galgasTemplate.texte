@@ -1,0 +1,9 @@
+gui cocoa {
+
+  with lexique #(!PROJECT_NAME)#_lexique {
+    fileExtension: "#(!PROJECT_NAME)#"
+    title: "Source"
+    blockComment : "#"
+  }
+
+}

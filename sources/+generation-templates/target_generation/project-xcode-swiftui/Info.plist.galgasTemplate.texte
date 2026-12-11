@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+ <key>CFBundleDevelopmentRegion</key>
+ <string>English</string>
+ <key>CFBundleExecutable</key>
+ <string>${EXECUTABLE_NAME}</string>
+ <key>CFBundleIconFile</key>
+ <string>application_icns</string>
+ <key>CFBundleIdentifier</key>
+ <string>#(!APPLICATION_BUNDLE_BASE)#.#(!PROJECT_NAME)#</string>
+ <key>CFBundleInfoDictionaryVersion</key>
+ <string>6.0</string>
+ <key>CFBundleName</key>
+ <string>${PRODUCT_NAME}</string>
+ <key>CFBundlePackageType</key>
+ <string>APPL</string>
+ <key>LSMinimumSystemVersion</key>
+ <string>#(!MACOSX_DEPLOYMENT_TARGET)#</string>
+ <key>CFBundleShortVersionString</key>
+ <string>#(!VERSION_STRING)#</string>
+ <key>NSMainNibFile</key>
+ <string>MainMenu</string>
+ <key>NSPrincipalClass</key>
+ <string>NSApplication</string>
+ <key>CFBundleDocumentTypes</key>
+ <array>
+#(for (key) in HANDLED_EXTENSION_SET do
+)#  <dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>#(!key)#_icns</string>
+      <key>CFBundleTypeIconSystemGenerated</key>
+      <integer>0</integer>
+      <key>CFBundleTypeName</key>
+      <string>#(!key)# Source</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSHandlerRank</key>
+      <string>Default</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>$(PRODUCT_BUNDLE_IDENTIFIER).#(!key)#</string>
+      </array>
+  </dict>
+#(end)#
+ </array>
+ <key>UTExportedTypeDeclarations</key>
+ <array>
+#(for (key) in HANDLED_EXTENSION_SET do
+)#  <dict>
+    <key>UTTypeConformsTo</key>
+    <array>
+      <string>public.text</string>
+    </array>
+    <key>UTTypeDescription</key>
+    <string>#(!key)#</string>
+    <key>UTTypeIcons</key>
+    <dict>
+      <key>UTTypeIconBadgeName</key>
+      <string>#(!key)#_icns</string>
+    </dict>
+    <key>UTTypeIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER).#(!key)#</string>
+    <key>UTTypeTagSpecification</key>
+    <dict>
+      <key>public.filename-extension</key>
+      <array>
+        <string>#(!key)#</string>
+      </array>
+    </dict>
+  </dict>
+#(end)#
+ </array>
+</dict>
+</plist>

@@ -1,0 +1,61 @@
+//-- Start of package generic part
+
+#(
+if [CLASS_FUNC_MAP count] > 0 then
+  )#//--------------------------------- GALGAS class getters\n#(
+  for (lkey mArgumentTypeList mHasCompilerArgument mReturnedType) in CLASS_FUNC_MAP do
+    )#  public: static class GGS_#(![mReturnedType identifierRepresentation])# class_func_#(![lkey.string identifierRepresentation])# (#(?^
+    for (formal) in mArgumentTypeList
+      do (IDX) )#const class GGS_#( ![formal.mFormalArgumentType identifierRepresentation] )# & inOperand#(![IDX string]
+      between )#,\n#(!^
+    end
+    if mHasCompilerArgument & ([mArgumentTypeList count] > 0) then
+      )#,\n#(!^)#Compiler * inCompiler#(
+      )#\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
+    elsif mHasCompilerArgument then
+      )#Compiler * inCompiler#(
+      )#\n#(!^ )#COMMA_LOCATION_ARGS) ;\n\n#(
+    elsif [mArgumentTypeList count] > 0 then
+      )#\n#(!^ )#COMMA_LOCATION_ARGS) ;\n\n#(
+    else
+      )#LOCATION_ARGS) ;\n\n#(
+    end
+  end
+end
+
+)#//--------------------------------- Class Methods
+#(
+for (lkey mParameterList mHasCompilerArgument) in CLASS_METHOD_MAP do
+  )#  public: static void class_method_#(![lkey.string identifierRepresentation])# (#(?^
+  for (parameter) in mParameterList do (IDX)
+    if parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# constinArgument#( ![IDX string]
+    elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & ioArgument#( ![IDX string]
+    elsif parameter.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# & outArgument#( ![IDX string]
+    else // argumentIn
+      )#class GGS_#( ![parameter.mFormalArgumentType identifierRepresentation] )# inArgument#( ![IDX string]
+    end
+  between )#,\n#(!^
+  end
+  if [mParameterList count] == 0 then
+    if mHasCompilerArgument then
+      )#Compiler * inCompiler\n#(
+      !^)#COMMA_LOCATION_ARGS#(
+    else
+      !^)#LOCATION_ARGS#(
+    end  
+  else
+    if mHasCompilerArgument then
+      )#,\n#(!^)#Compiler * inCompiler\n#(
+      !^)#COMMA_LOCATION_ARGS#(
+    else
+      )#\n#(!^)#COMMA_LOCATION_ARGS#(
+    end  
+  end
+  )#) ;\n\n#(
+end
+)#
+} ;
+
