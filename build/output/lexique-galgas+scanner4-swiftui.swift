@@ -2,6 +2,7 @@
 
 
 //--- END OF USER ZONE 1
+
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE galgasScanner4
 //--------------------------------------------------------------------------------------------------
@@ -1244,7 +1245,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'attributeKeyWordList'      
+//             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 fileprivate let kDictionary_galgasScanner_34__attributeKeyWordList : [String : UInt16] = [
@@ -1284,7 +1285,7 @@ fileprivate func search_into_galgasScanner_34__attributeKeyWordList (_ inSearche
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'galgasKeyWordList'      
+//             Key words table 'galgasKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 fileprivate let kDictionary_galgasScanner_34__galgasKeyWordList : [String : UInt16] = [

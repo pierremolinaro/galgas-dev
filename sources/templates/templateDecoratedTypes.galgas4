@@ -23,14 +23,6 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-//final class @templateBlockInstructionForGeneration_EX : @templateInstructionForGeneration {
-//  private let @semanticExpressionForGeneration mExpression
-//  private let @location mLocation
-//  private let [@templateInstructionForGeneration] mBlockInstructionList
-//}
-
-//--------------------------------------------------------------------------------------------------
-
 final class @templateInstructionGetColumnLocationForGeneration : @templateInstructionForGeneration {
 }
 

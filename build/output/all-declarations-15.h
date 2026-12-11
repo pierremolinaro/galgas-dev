@@ -852,6 +852,18 @@ void extensionMethod_checkLexicalRule (const class GGS_lexicalRoutineAST inObjec
 
 //--------------------------------------------------------------------------------------------------
 //
+//Extension func '@lexicalRoutineAST generateSwiftCocoaCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_generateSwiftCocoaCode (const class GGS_lexicalRoutineAST & inObject,
+                                                         const class GGS_string & constinArgument0,
+                                                         const class GGS_lexiqueAnalysisContext & constinArgument1,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Extension func '@lexicalRoutineAST lexicalRuleUsesLoopLocalVar' (as function)
 //
 //--------------------------------------------------------------------------------------------------

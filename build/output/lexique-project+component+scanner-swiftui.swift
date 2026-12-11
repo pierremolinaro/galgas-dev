@@ -2,6 +2,7 @@
 
 
 //--- END OF USER ZONE 1
+
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE projectComponentScanner
 //--------------------------------------------------------------------------------------------------
@@ -538,7 +539,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'attributeKeyWordList'      
+//             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 fileprivate let kDictionary_projectComponentScanner_attributeKeyWordList : [String : UInt16] = [

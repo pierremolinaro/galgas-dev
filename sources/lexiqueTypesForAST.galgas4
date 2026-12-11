@@ -108,12 +108,23 @@ abstract class @lexicalSendDefaultActionAST {
 
 final class @lexicalSendTerminalByDefaultAST : @lexicalSendDefaultActionAST {
   private let @lstring mDefaultSentTerminal
+
+  override proc checkLexicalDefaultAction
+    (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext ) {
+    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mDefaultSentTerminal, ?*)
+  }
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalErrorByDefaultAST : @lexicalSendDefaultActionAST {
   private let @lstring mDefaultErrorMessageName
+
+  override proc checkLexicalDefaultAction (?!@lexiqueAnalysisContext ioLexiqueAnalysisContext) {
+    !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mDefaultErrorMessageName.string)
+  }
+
 }
 
 //--------------------------------------------------------------------------------------------------

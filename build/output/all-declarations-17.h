@@ -87,6 +87,24 @@ class GGS_lstring function_lexiqueNameForUsefulEntitiesGraph (const class GGS_ls
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'lexiqueSwiftUIImplementationZone2'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_lexiqueSwiftUIImplementationZone_32_ (const class GGS_string & constinArgument0,
+                                                                const class GGS_lexicalAttributeMap & constinArgument1,
+                                                                const class GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument2,
+                                                                const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument3,
+                                                                const class GGS_lexiqueAnalysisContext & constinArgument4,
+                                                                const class GGS__5B_templateReplacementAST_5D_ & constinArgument5,
+                                                                const class GGS__5B_indexingAST_5D_ & constinArgument6,
+                                                                const class GGS__5B_templateDelimitor_32_AST_5D_ & constinArgument7,
+                                                                const class GGS_u_33__32_ & constinArgument8,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'buildLexicalFunctionMap!'
 //
 //--------------------------------------------------------------------------------------------------
@@ -592,28 +610,4 @@ class GGS_lstring function_methodNameForUsefulEntitiesGraph (const class GGS_str
                                                              const class GGS_lstring & constinArgument1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'handleEquatableComparableExtension&?&?acceptEquatable?acceptComparable'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_handleEquatableComparableExtension_26__3F__26__3F_acceptEquatable_3F_acceptComparable (class GGS_equatableExtensionMap & ioArgument0,
-                                                                                                    const class GGS_lstring constinArgument1,
-                                                                                                    class GGS_typeFeatures & ioArgument2,
-                                                                                                    const class GGS_bool constinArgument3,
-                                                                                                    const class GGS_bool constinArgument4,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'equatableNameForUsefulEntitiesGraph'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_equatableNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
 
