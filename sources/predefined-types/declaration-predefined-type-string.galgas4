@@ -1049,7 +1049,41 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func cppDeclarationString () -> @string {
-    result = @predefinedTypeGenerationTemplate.string_type ()
+    result = """
+//--------------------------------------------------------------------------------------------------
+//   @string type
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string final : public AC_GALGAS_root {
+//--------------------------------- Private data members
+  private: bool mIsValid ;
+  private: String mString ;
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: inline String stringValue (void) const { return mString ; }
+
+//--------------------------------- Default constructor
+  public: GGS_string (void) ;
+
+//--------------------------------- Constructor for making an empty string
+  public: static GGS_string makeEmptyString (void) ;
+
+//--------------------------------- Native constructor
+  public: GGS_string (const String & inValue) ;
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
+  #endif
+
+//--------------------------------- Methods for Template String
+  public: void appendCString (const char * inCString) ;
+  public: uint32_t currentColumn (void) const ;
+  public: void appendSpacesUntilColumn (const uint32_t inColumn) ;
+  public: void incIndentation (const int32_t inIndendation) ;
+
+"""
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

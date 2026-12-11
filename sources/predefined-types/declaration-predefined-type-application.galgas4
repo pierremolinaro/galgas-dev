@@ -32,12 +32,6 @@ final class @applicationPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
-    result = @predefinedTypeGenerationTemplate.application_package ()
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .generateDescriptionGetterUtilityMethod
   }
@@ -343,6 +337,19 @@ final class @applicationPredefinedTypeAST : @predefinedTypeAST {
 //      !argName3:"inValue",
 //      !compilerArgument:false
 //    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func cppDeclarationString () -> @string {
+    result = """
+//--------------------------------------------------------------------------------------------------
+// @application package
+//--------------------------------------------------------------------------------------------------
+
+class GGS_application final {
+
+"""
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
