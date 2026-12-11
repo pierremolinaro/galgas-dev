@@ -3,7 +3,7 @@
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
 #(
 for (property) in PROPERTY_LIST
-  do )#mProperty_#(![property.name identifierRepresentation])# ()#(
+  do )#mProperty_#(!property.name.identifierRepresentation)# ()#(
   between )#,\n#(
 end)# {
 }
@@ -13,7 +13,7 @@ end)# {
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
 #(
 for (property) in PROPERTY_LIST
-  do )#mProperty_#(![property.name identifierRepresentation])# (inSource.mProperty_#(![property.name identifierRepresentation])#)#(
+  do )#mProperty_#(!property.name.identifierRepresentation)# (inSource.mProperty_#(!property.name.identifierRepresentation)#)#(
   between )#,\n#(
 end
 )# {
@@ -24,7 +24,7 @@ end
 GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) {
 #(
 for (property) in PROPERTY_LIST
-  do )#  mProperty_#(![property.name identifierRepresentation])# = inSource.mProperty_#(![property.name identifierRepresentation])# ;\n#(
+  do )#  mProperty_#(!property.name.identifierRepresentation)# = inSource.mProperty_#(!property.name.identifierRepresentation)# ;\n#(
 end
 )#  return *this ;
 }
@@ -33,9 +33,9 @@ end
 if GENERATE_SYNTHETIZED_INITIALIZER then
 )#//---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::#(![[INITIALIZER_ARGUMENT_LIST initializerSignature] identifierRepresentation])# (#(?^
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::#(![INITIALIZER_ARGUMENT_LIST initializerSignature].identifierRepresentation)# (#(?^
   for (argument) in INITIALIZER_ARGUMENT_LIST do
-    )#const GGS_#(![argument.typeEntry identifierRepresentation])# & in_#(![argument.name identifierRepresentation])#,\n#(!^
+    )#const GGS_#(!argument.typeEntry.identifierRepresentation)# & in_#(!argument.name.identifierRepresentation)#,\n#(!^
   end
           )#Compiler * inCompiler
           #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
@@ -43,7 +43,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::#(![[INITIALIZER_ARGUMENT_LIS
   result.setInitializedProperties (inCompiler) ;
 #(
   for (argument) in INITIALIZER_ARGUMENT_LIST do
-    )#  result.mProperty_#(![argument.name identifierRepresentation])# = in_#(![argument.name identifierRepresentation])# ;\n#(
+    )#  result.mProperty_#(!argument.name.identifierRepresentation)# = in_#(!argument.name.identifierRepresentation)# ;\n#(
   end
 )#  return result ;
 }
@@ -64,11 +64,11 @@ end
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (#(?^
 for (property) in PROPERTY_LIST
-  do (IDX) )#const GGS_#(![property.typeEntry identifierRepresentation])# & inOperand#(![IDX string]
+  do (IDX) )#const GGS_#(!property.typeEntry.identifierRepresentation)# & inOperand#(!IDX string]
   between )#,\n#(!^
 end)#) :\n#(
 for (property) in PROPERTY_LIST do (IDX)
-  )#mProperty_#(![property.name identifierRepresentation])# (inOperand#(![IDX string])#)#(
+  )#mProperty_#(!property.name.identifierRepresentation)# (inOperand#(!IDX string])#)#(
   between )#,\n#(
 end
 )# {
@@ -80,7 +80,7 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
    ComparisonResult result = ComparisonResult::operandEqual ;
 #(for (property) in PROPERTY_LIST do
   )#  if (result == ComparisonResult::operandEqual) {\n#(
-  )#    result = mProperty_#(![property.name identifierRepresentation])#.objectCompare (inOperand.mProperty_#(![property.name identifierRepresentation])#) ;\n#(
+  )#    result = mProperty_#(!property.name.identifierRepresentation)#.objectCompare (inOperand.mProperty_#(!property.name.identifierRepresentation)#) ;\n#(
   )#  }\n#(
 end
 )#  return result ;
@@ -91,7 +91,7 @@ end
 bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
   return #(
     for (property) in PROPERTY_LIST
-      do )#mProperty_#(![property.name identifierRepresentation])#.isValid ()#(
+      do )#mProperty_#(!property.name.identifierRepresentation)#.isValid ()#(
       between )# && #(
     end
 )# ;
@@ -101,7 +101,7 @@ bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
 
 void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
 #(  for (property) in PROPERTY_LIST
-    do )#  mProperty_#(![property.name identifierRepresentation])#.drop () ;\n#(
+    do )#  mProperty_#(!property.name.identifierRepresentation)#.drop () ;\n#(
   end
 )#}
 
@@ -115,7 +115,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
   }else{
 #(
 for (property) in PROPERTY_LIST
-  do (IDX) )#    mProperty_#(![property.name identifierRepresentation])#.description (ioString, inIndentation+1) ;\n#(
+  do (IDX) )#    mProperty_#(!property.name.identifierRepresentation)#.description (ioString, inIndentation+1) ;\n#(
   between )#    ioString.appendCString (", ") ;\n#(
 end
 )#  }

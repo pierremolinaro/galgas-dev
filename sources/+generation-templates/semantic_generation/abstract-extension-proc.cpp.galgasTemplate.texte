@@ -4,17 +4,17 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_#(![METHOD_NAME identifierRepresentation])# (#(?^)#cPtr_#(![[RECEIVER_TYPE definition].typeName.string identifierRepresentation])# * inObject#(
+void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#(![RECEIVER_TYPE definition].typeName.string.identifierRepresentation)# * inObject#(
   for (formalArg) in FORMAL_ARGUMENT_LIST do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
-      )#const GGS_#(![formalArg.mFormalArgumentType identifierRepresentation])# constin_#(![formalArg.mFormalArgumentName identifierRepresentation]
+      )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.identifierRepresentation
     elsif formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
-      )#GGS_#(![formalArg.mFormalArgumentType identifierRepresentation])# & io_#(![formalArg.mFormalArgumentName identifierRepresentation]
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & io_#(!formalArg.mFormalArgumentName.identifierRepresentation
     elsif formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
-      )#GGS_#(![formalArg.mFormalArgumentType identifierRepresentation])# & out_#(![formalArg.mFormalArgumentName identifierRepresentation]
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & out_#(!formalArg.mFormalArgumentName.identifierRepresentation
     else // argumentIn
-      )#GGS_#(![formalArg.mFormalArgumentType identifierRepresentation])# in_#(![formalArg.mFormalArgumentName identifierRepresentation]
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.identifierRepresentation
     end
   end
   )#,\n#(!^)#Compiler * inCompiler#(
@@ -23,22 +23,22 @@ void callExtensionMethod_#(![METHOD_NAME identifierRepresentation])# (#(?^)#cPtr
 #(
   for (formalArg) in FORMAL_ARGUMENT_LIST do
     if formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
-      )#  out_#(![formalArg.mFormalArgumentName identifierRepresentation])#.drop () ;\n#(
+      )#  out_#(!formalArg.mFormalArgumentName.identifierRepresentation)#.drop () ;\n#(
     end
   end
 )#//--- Find proc
   if (nullptr != inObject) {
-    macroValidSharedObject (inObject, cPtr_#(![[RECEIVER_TYPE definition].typeName.string identifierRepresentation])#) ;
-    inObject->method_#(![METHOD_NAME identifierRepresentation])# (#(
+    macroValidSharedObject (inObject, cPtr_#(![RECEIVER_TYPE definition].typeName.string.identifierRepresentation)#) ;
+    inObject->method_#(!METHOD_NAME.identifierRepresentation)# (#(
     for (formalArg) in FORMAL_ARGUMENT_LIST do
       if formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
-        )#constin_#(![formalArg.mFormalArgumentName identifierRepresentation]
+        )#constin_#(!formalArg.mFormalArgumentName.identifierRepresentation
       elsif formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
-        )#io_#(![formalArg.mFormalArgumentName identifierRepresentation]
+        )#io_#(!formalArg.mFormalArgumentName.identifierRepresentation
       elsif formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
-        )#out_#(![formalArg.mFormalArgumentName identifierRepresentation]
+        )#out_#(!formalArg.mFormalArgumentName.identifierRepresentation
       else // argumentIn
-        )#in_#(![formalArg.mFormalArgumentName identifierRepresentation]
+        )#in_#(!formalArg.mFormalArgumentName.identifierRepresentation
       end
       )#, #(
     end

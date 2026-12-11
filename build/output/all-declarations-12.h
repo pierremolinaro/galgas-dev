@@ -253,6 +253,7 @@ class GGS_templateLexiqueGenerationTemplates final {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyIndexMap map
 //--------------------------------------------------------------------------------------------------
@@ -986,6 +987,7 @@ class GGS__5B_lstring_5D__3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D__3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @_5B_string_3A__5B_lstring_5D__5D_ dictionary
 //--------------------------------------------------------------------------------------------------
@@ -1308,6 +1310,7 @@ class GGS__5B_unifiedTypeMapEntry_5D__3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_unifiedTypeMapEntry_5D__3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @_5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ dictionary
 //--------------------------------------------------------------------------------------------------
@@ -1536,6 +1539,7 @@ class GGS__5B_unifiedTypeMapEntry_5D_ extensionGetter_listForKey (const class GG
                                                                   const class GGS_string & constinArgument0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodMapForGlobalCheckings map
@@ -1846,6 +1850,7 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterMapForGlobalCheckings map
 //--------------------------------------------------------------------------------------------------
@@ -2154,6 +2159,7 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCheckings_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterMapForGlobalCheckings map

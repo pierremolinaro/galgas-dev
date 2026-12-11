@@ -2813,6 +2813,7 @@ const GALGAS_TypeDescriptor * GGS_enumerationDescriptor::staticTypeDescriptor (v
   return & kTypeDescriptor_GALGAS_enumerationDescriptor ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum typeKindEnum
 //--------------------------------------------------------------------------------------------------
@@ -2821,7 +2822,6 @@ GGS_typeKindEnum::GGS_typeKindEnum (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2988,6 +2988,7 @@ ComparisonResult GGS_typeKindEnum::objectCompare (const GGS_typeKindEnum & inOpe
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //     @typeKindEnum generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -3000,6 +3001,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum ("typeKindEnum",
 const GALGAS_TypeDescriptor * GGS_typeKindEnum::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_typeKindEnum ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @propertyMap
@@ -3566,6 +3568,7 @@ GGS_unifiedTypeMapEntry UpEnumerator_propertyMap::current_mPropertyType (LOCATIO
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @propertyMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -3578,6 +3581,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap ("propertyMap",
 const GALGAS_TypeDescriptor * GGS_propertyMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_propertyMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @initializerMap
@@ -4022,6 +4026,7 @@ GGS__5B_functionSignatureElement_5D_ UpEnumerator_initializerMap::current_mArgum
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @initializerMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -4034,6 +4039,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap ("initializerM
 const GALGAS_TypeDescriptor * GGS_initializerMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_initializerMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @classFunctionMap
@@ -4614,6 +4620,7 @@ GGS_unifiedTypeMapEntry UpEnumerator_classFunctionMap::current_returnedType (LOC
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @classFunctionMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -4626,6 +4633,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap ("classFunct
 const GALGAS_TypeDescriptor * GGS_classFunctionMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_classFunctionMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @getterMap
@@ -5454,6 +5462,7 @@ GGS_string UpEnumerator_getterMap::current_mGetterNameThatObsoletesInvokationNam
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @getterMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -5466,6 +5475,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap ("getterMap",
 const GALGAS_TypeDescriptor * GGS_getterMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_getterMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @setterMap
@@ -6170,6 +6180,7 @@ GGS_string UpEnumerator_setterMap::current_mErrorMessage (LOCATION_ARGS) const {
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @setterMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -6182,6 +6193,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap ("setterMap",
 const GALGAS_TypeDescriptor * GGS_setterMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_setterMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @instanceMethodMap
@@ -6969,6 +6981,7 @@ GGS_string UpEnumerator_instanceMethodMap::current_mErrorMessage (LOCATION_ARGS)
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @instanceMethodMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -6981,6 +6994,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap ("instanceM
 const GALGAS_TypeDescriptor * GGS_instanceMethodMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_instanceMethodMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @classMethodMap
@@ -7499,6 +7513,7 @@ GGS_bool UpEnumerator_classMethodMap::current_mHasCompilerArgument (LOCATION_ARG
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @classMethodMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -7511,6 +7526,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap ("classMethodM
 const GALGAS_TypeDescriptor * GGS_classMethodMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_classMethodMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @readSubscriptMap
@@ -8016,6 +8032,7 @@ GGS_unifiedTypeMapEntry UpEnumerator_readSubscriptMap::current_valueType (LOCATI
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @readSubscriptMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -8028,6 +8045,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap ("readSubscr
 const GALGAS_TypeDescriptor * GGS_readSubscriptMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_readSubscriptMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @writeSubscriptMap
@@ -8533,6 +8551,7 @@ GGS_unifiedTypeMapEntry UpEnumerator_writeSubscriptMap::current_valueType (LOCAT
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @writeSubscriptMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -9011,6 +9030,7 @@ const GALGAS_TypeDescriptor * GGS_typeFeatures::staticTypeDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_typeFeatures ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum headerKind
 //--------------------------------------------------------------------------------------------------
@@ -9018,7 +9038,6 @@ const GALGAS_TypeDescriptor * GGS_typeFeatures::staticTypeDescriptor (void) cons
 GGS_headerKind::GGS_headerKind (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9101,6 +9120,7 @@ ComparisonResult GGS_headerKind::objectCompare (const GGS_headerKind & inOperand
   }
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @headerKind generic code implementation
@@ -11961,6 +11981,7 @@ const GALGAS_TypeDescriptor * GGS__5B_formalParameterForGeneration_5D_::staticTy
   return & kTypeDescriptor_GALGAS__5B_formalParameterForGeneration_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @nonterminalMap
 //--------------------------------------------------------------------------------------------------
@@ -12402,6 +12423,7 @@ GGS_lstring UpEnumerator_nonterminalMap::current_lkey (LOCATION_ARGS) const {
 GGS_nonterminalLabelMap UpEnumerator_nonterminalMap::current_mLabelMap (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mLabelMap ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

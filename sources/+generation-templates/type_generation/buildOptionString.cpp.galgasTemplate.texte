@@ -3,8 +3,8 @@
 #(for (sortedOption) in BOOL_OPTION_ARRAY do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(![sortedOption.mIdentifier identifierRepresentation])# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(![sortedOption.mIdentifier identifierRepresentation])#.readProperty_string ()) ;
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.identifierRepresentation)#.readProperty_string ()) ;
 }
 
 #(end
@@ -13,8 +13,8 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(![sortedOption.mIdentifier ide
 #(for (sortedOption) in UINT_OPTION_ARRAY do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(![sortedOption.mIdentifier identifierRepresentation])# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(![sortedOption.mIdentifier identifierRepresentation])#.readProperty_string ()) ;
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.identifierRepresentation)#.readProperty_string ()) ;
 }
 
 #(end
@@ -24,7 +24,7 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(![sortedOption.mIdentifier ide
 )#//--------------------------------------------------------------------------------------------------
 
 
-GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(![sortedOption.mIdentifier identifierRepresentation])# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(![sortedOption.mIdentifier identifierRepresentation])#.readProperty_string ()) ;
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.identifierRepresentation)#.readProperty_string ()) ;
 }
 #(end)#

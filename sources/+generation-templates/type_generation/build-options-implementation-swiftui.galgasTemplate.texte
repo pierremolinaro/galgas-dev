@@ -6,13 +6,13 @@ import SwiftUI
 
 fileprivate let SELECTED_COMPILER_TOOL_INDEX_PREFKEY = "selected.compiler.tool.index"
 #(for (sortedOption) in BOOL_OPTION_ARRAY do
-  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!["build-option:" + sortedOption.mIdentifier utf8RepresentationEscapingQuestionMark])#\n#(
+  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!"build-option:" + sortedOption.mIdentifier.utf8RepresentationEscapingQuestionMark)#\n#(
 end
 for (sortedOption) in UINT_OPTION_ARRAY do
-  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!["build-option:" + sortedOption.mIdentifier utf8RepresentationEscapingQuestionMark])#\n#(
+  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!"build-option:" + sortedOption.mIdentifier.utf8RepresentationEscapingQuestionMark)#\n#(
 end
 for (sortedOption) in STRING_OPTION_ARRAY do
-  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!["build-option:" + sortedOption.mIdentifier utf8RepresentationEscapingQuestionMark])#\n#(
+  )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!"build-option:" + sortedOption.mIdentifier.utf8RepresentationEscapingQuestionMark)#\n#(
 end)#
 //--------------------------------------------------------------------------------------------------
 //   Options View
@@ -64,13 +64,13 @@ end)#
       ScrollView {
         VStack (alignment: .leading) {
 #(for (sortedOption) in BOOL_OPTION_ARRAY do
-  )#          Toggle (#(![sortedOption.mExplanationString utf8RepresentationEscapingQuestionMark])#, isOn: self.$#(!sortedOption.mIdentifier.string)#)\n#(
+  )#          Toggle (#(!sortedOption.mExplanationString.utf8RepresentationEscapingQuestionMark)#, isOn: self.$#(!sortedOption.mIdentifier.string)#)\n#(
 end
 for (sortedOption) in UINT_OPTION_ARRAY do
-  )#          HStack { Text (#(![sortedOption.mExplanationString utf8RepresentationEscapingQuestionMark])#) ; TextField ("", value: self.$#(!sortedOption.mIdentifier.string)#, format: .number.precision (.fractionLength (0))) }\n#(
+  )#          HStack { Text (#(!sortedOption.mExplanationString.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", value: self.$#(!sortedOption.mIdentifier.string)#, format: .number.precision (.fractionLength (0))) }\n#(
 end
 for (sortedOption) in STRING_OPTION_ARRAY do
-  )#          HStack { Text (#(![sortedOption.mExplanationString utf8RepresentationEscapingQuestionMark])#) ; TextField ("", text: self.$#(!sortedOption.mIdentifier.string)#) }\n#(
+  )#          HStack { Text (#(!sortedOption.mExplanationString.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", text: self.$#(!sortedOption.mIdentifier.string)#) }\n#(
 end
 )#        }.padding ()
       }.background (.white)
@@ -116,14 +116,14 @@ func commandLineToolInvocation () -> CommandLineToolInvocation {
   var arguments = [String] ()
 #(for (sortedOption) in BOOL_OPTION_ARRAY do
     )#  if ud.bool (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) {\n#(
-    )#    arguments.append (#(!["--" + sortedOption.mInvocationString utf8RepresentationEscapingQuestionMark])#)\n#(
+    )#    arguments.append (#(!"--" + sortedOption.mInvocationString.utf8RepresentationEscapingQuestionMark)#)\n#(
     )#  }\n#(
 end
 for (sortedOption) in UINT_OPTION_ARRAY do
     )#  do{\n#(
     )#    let v : Int = ud.integer (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY)\n#(
     )#    if v != 0 {\n#(
-    )#      arguments.append (#(!["--" + sortedOption.mInvocationString + "=" utf8RepresentationEscapingQuestionMark])# + String (v))\n#(
+    )#      arguments.append (#(!"--" + sortedOption.mInvocationString + "=".utf8RepresentationEscapingQuestionMark)# + String (v))\n#(
     )#    }\n#(
     )#  }\n#(
 end
@@ -131,7 +131,7 @@ for (sortedOption) in STRING_OPTION_ARRAY do
     )#  do{\n#(
     )#    let v : String = ud.string (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) ?? ""\n#(
     )#    if v != "" {\n#(
-    )#      arguments.append (#(!["--" + sortedOption.mInvocationString + "=" utf8RepresentationEscapingQuestionMark])# + v)\n#(
+    )#      arguments.append (#(!"--" + sortedOption.mInvocationString + "=".utf8RepresentationEscapingQuestionMark)# + v)\n#(
     )#    }\n#(
     )#  }\n#(
 end

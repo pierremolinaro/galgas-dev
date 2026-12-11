@@ -1,4 +1,4 @@
-\#(!TEX encoding = UTF-8 Unicode
+%!TEX encoding = UTF-8 Unicode
 
 \documentclass[landscape]{book}
 \usepackage[a3paper]{geometry}
@@ -11,34 +11,34 @@
 
 \usetikzlibrary{
   arrows,
-  shapes.misc,\)# wg. rounded rectangle
-  shapes.arrows,\#(
-  matrix,\)#
-  scopes,\#(
-  shadows\)#
+  shapes.misc,% wg. rounded rectangle
+  shapes.arrows,%
+  matrix,%
+  scopes,%
+  shadows%
 }
 
 \tikzset{
   nonterminal/.style={
-    \#( The shape:
+    % The shape:
     rectangle,
-    \)# The size:
+    % The size:
     minimum size=6mm,
-    \#( The border:
+    % The border:
     very thick,
-    draw=red!50!black!50,         \)# 50\#( red and 50\)# black,
-                                  \#( and that mixed with 50\)# white
-    \#( The filling:
-    top color=white,              \)# a shading that is white at the top...
-    bottom color=red!50!black!20, \#( and something else at the bottom
-    \)# Font
+    draw=red!50!black!50,         % 50% red and 50% black,
+                                  % and that mixed with 50% white
+    % The filling:
+    top color=white,              % a shading that is white at the top...
+    bottom color=red!50!black!20, % and something else at the bottom
+    % Font
     font=\itshape\small
   },
   terminal/.style={
-    \#( The shape:
+    % The shape:
     rounded rectangle,
     minimum size=6mm,
-    \)# The rest
+    % The rest
     very thick,draw=black!50,
     top color=white,bottom color=black!20,
     font=\ttfamily\small

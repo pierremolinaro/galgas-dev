@@ -1437,6 +1437,7 @@ const GALGAS_TypeDescriptor * GGS_typeMethodCallInstructionForGeneration::static
   return & kTypeDescriptor_GALGAS_typeMethodCallInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum assignmentSupplementIR
 //--------------------------------------------------------------------------------------------------
@@ -1445,7 +1446,6 @@ GGS_assignmentSupplementIR::GGS_assignmentSupplementIR (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1597,6 +1597,7 @@ void GGS_assignmentSupplementIR::description (String & ioString,
   mAssociatedValues.description (ioString, inIndentation) ;
   ioString.appendCString (">") ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -12063,6 +12064,7 @@ const GALGAS_TypeDescriptor * GGS_onceFunctionDeclarationAST::staticTypeDescript
   return & kTypeDescriptor_GALGAS_onceFunctionDeclarationAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum xcodeProject
 //--------------------------------------------------------------------------------------------------
@@ -12070,7 +12072,6 @@ const GALGAS_TypeDescriptor * GGS_onceFunctionDeclarationAST::staticTypeDescript
 GGS_xcodeProject::GGS_xcodeProject (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -12136,6 +12137,7 @@ ComparisonResult GGS_xcodeProject::objectCompare (const GGS_xcodeProject & inOpe
   }
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @xcodeProject generic code implementation
@@ -15385,6 +15387,7 @@ const GALGAS_TypeDescriptor * GGS_projectTargets::staticTypeDescriptor (void) co
   return & kTypeDescriptor_GALGAS_projectTargets ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalStyleMap
 //--------------------------------------------------------------------------------------------------
@@ -15887,6 +15890,7 @@ GGS_lstring UpEnumerator_lexicalStyleMap::current_mComment (LOCATION_ARGS) const
 GGS_u_33__32_ UpEnumerator_lexicalStyleMap::current_mStyleIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mStyleIndex ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

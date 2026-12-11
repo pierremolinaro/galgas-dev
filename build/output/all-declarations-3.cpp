@@ -702,6 +702,7 @@ const GALGAS_TypeDescriptor * GGS__5B_actualInputParameterAST_5D_::staticTypeDes
   return & kTypeDescriptor_GALGAS__5B_actualInputParameterAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum formalArgumentPassingModeAST
 //--------------------------------------------------------------------------------------------------
@@ -709,7 +710,6 @@ const GALGAS_TypeDescriptor * GGS__5B_actualInputParameterAST_5D_::staticTypeDes
 GGS_formalArgumentPassingModeAST::GGS_formalArgumentPassingModeAST (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -809,6 +809,7 @@ ComparisonResult GGS_formalArgumentPassingModeAST::objectCompare (const GGS_form
   }
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @formalArgumentPassingModeAST generic code implementation
@@ -4499,6 +4500,7 @@ const GALGAS_TypeDescriptor * GGS_overridingAbstractExtensionGetterAST::staticTy
   return & kTypeDescriptor_GALGAS_overridingAbstractExtensionGetterAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum equatableComparableExtension
 //--------------------------------------------------------------------------------------------------
@@ -4506,7 +4508,6 @@ const GALGAS_TypeDescriptor * GGS_overridingAbstractExtensionGetterAST::staticTy
 GGS_equatableComparableExtension::GGS_equatableComparableExtension (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4558,6 +4559,7 @@ void GGS_equatableComparableExtension::description (String & ioString,
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @equatableComparableExtension generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -4570,6 +4572,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableComparableExtension 
 const GALGAS_TypeDescriptor * GGS_equatableComparableExtension::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_equatableComparableExtension ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @equatableExtensionMap
@@ -5013,6 +5016,7 @@ GGS_lstring UpEnumerator_equatableExtensionMap::current_lkey (LOCATION_ARGS) con
 GGS_equatableComparableExtension UpEnumerator_equatableExtensionMap::current_mExtension (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mExtension ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7414,6 +7418,7 @@ GGS_bool callExtensionGetter_isLinear (const cPtr_abstractSyntaxInstructionForGr
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //'@usefulEntitiesGraph' graph
 //--------------------------------------------------------------------------------------------------
@@ -8947,6 +8952,7 @@ const GALGAS_TypeDescriptor * GGS_usefulEntitiesGraph::staticTypeDescriptor (voi
   return & kTypeDescriptor_GALGAS_usefulEntitiesGraph ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @uselessEntityLocationMap
 //--------------------------------------------------------------------------------------------------
@@ -9425,6 +9431,7 @@ GGS_location UpEnumerator_uselessEntityLocationMap::current_mLocation (LOCATION_
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @uselessEntityLocationMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -9437,6 +9444,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap ("us
 const GALGAS_TypeDescriptor * GGS_uselessEntityLocationMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_uselessEntityLocationMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @headerCompositionMap
@@ -9942,6 +9950,7 @@ GGS_string UpEnumerator_headerCompositionMap::current_mHeaderString (LOCATION_AR
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @headerCompositionMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -9954,6 +9963,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap ("header
 const GALGAS_TypeDescriptor * GGS_headerCompositionMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_headerCompositionMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @headerRepartitionMap
@@ -10396,6 +10406,7 @@ GGS_lstring UpEnumerator_headerRepartitionMap::current_lkey (LOCATION_ARGS) cons
 GGS_string UpEnumerator_headerRepartitionMap::current_mHeaderFileName (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mHeaderFileName ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -12614,6 +12625,7 @@ GGS_string GGS_typeDumpGenerationTemplate::class_func_typeDump (const GGS_string
   result.appendString ("\n</table>\n</div>\n</body>\n</html>\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @unifiedTypeMap
 //--------------------------------------------------------------------------------------------------
@@ -13034,6 +13046,7 @@ GGS_unifiedTypeMapElementClass UpEnumerator_unifiedTypeMap::current_mElement (LO
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @unifiedTypeMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -13046,6 +13059,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMap ("unifiedTypeM
 const GALGAS_TypeDescriptor * GGS_unifiedTypeMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_unifiedTypeMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalExplicitTokenListMap
@@ -13612,6 +13626,7 @@ GGS_bool UpEnumerator_lexicalExplicitTokenListMap::current_isEndOfTemplateMark (
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalExplicitTokenListMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -14095,6 +14110,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedTokenArray ("sortedToke
 const GALGAS_TypeDescriptor * GGS_sortedTokenArray::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_sortedTokenArray ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalExplicitTokenListMapMap
@@ -14661,6 +14677,7 @@ GGS_bool UpEnumerator_lexicalExplicitTokenListMapMap::current_mShouldBeGenerated
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalExplicitTokenListMapMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -14673,6 +14690,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMapMa
 const GALGAS_TypeDescriptor * GGS_lexicalExplicitTokenListMapMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalExplicitTokenListMapMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalMessageMap
@@ -15223,6 +15241,7 @@ GGS_bool UpEnumerator_lexicalMessageMap::current_mMessageIsUsed (LOCATION_ARGS) 
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalMessageMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -15236,6 +15255,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalMessageMap::staticTypeDescriptor (void)
   return & kTypeDescriptor_GALGAS_lexicalMessageMap ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum lexicalArgumentModeAST
 //--------------------------------------------------------------------------------------------------
@@ -15243,7 +15263,6 @@ const GALGAS_TypeDescriptor * GGS_lexicalMessageMap::staticTypeDescriptor (void)
 GGS_lexicalArgumentModeAST::GGS_lexicalArgumentModeAST (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15310,6 +15329,7 @@ ComparisonResult GGS_lexicalArgumentModeAST::objectCompare (const GGS_lexicalArg
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalArgumentModeAST generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -15323,6 +15343,7 @@ const GALGAS_TypeDescriptor * GGS_lexicalArgumentModeAST::staticTypeDescriptor (
   return & kTypeDescriptor_GALGAS_lexicalArgumentModeAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum lexicalTypeEnum
 //--------------------------------------------------------------------------------------------------
@@ -15330,7 +15351,6 @@ const GALGAS_TypeDescriptor * GGS_lexicalArgumentModeAST::staticTypeDescriptor (
 GGS_lexicalTypeEnum::GGS_lexicalTypeEnum (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15498,6 +15518,7 @@ ComparisonResult GGS_lexicalTypeEnum::objectCompare (const GGS_lexicalTypeEnum &
   }
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @lexicalTypeEnum generic code implementation

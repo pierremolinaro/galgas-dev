@@ -37,9 +37,9 @@ mMatchedTemplateDelimiterIndex (-1) {
 //--------------------------------------------------------------------------------------------------
 #(
   for (key) in STRINGS_IN_EXPLICIT_RULES do
-   if [key count] > 0 then
-   )#\n//--- Unicode string for '$#(![key utf8RepresentationWithoutDelimiters])#$'\n#(
-   )#static const std::initializer_list <utf32> kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(![key identifierRepresentation])# = #( ![key utf32Representation !withZeroTerminator: false])# ;\n#(
+   if [key.count > 0 then
+   )#\n//--- Unicode string for '$#(!key utf8RepresentationWithoutDelimiters])#$'\n#(
+   )#static const std::initializer_list <utf32> kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!key.identifierRepresentation)# = #( !key utf32Representation !withZeroTerminator: false])# ;\n#(
    end
   end
 )#
@@ -48,15 +48,15 @@ mMatchedTemplateDelimiterIndex (-1) {
 //--------------------------------------------------------------------------------------------------
 
 #( for (delimitor) in TEMPLATE_DELIMITOR_LIST
-    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray [#(![[TEMPLATE_DELIMITOR_LIST count] string])#] = {\n#(
-    do )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(![delimitor.mStartString identifierRepresentation])#, #(![[delimitor.mStartString count] string])#, #(
-      if [delimitor.mEndString count] == 0 then
+    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray [#(![TEMPLATE_DELIMITOR_LIST.count string])#] = {\n#(
+    do )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!delimitor.mStartString.identifierRepresentation)#, #(![delimitor.mStartString.count string])#, #(
+      if [delimitor.mEndString.count == 0 then
         )#{}, 0,#(
       else
-        )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(![delimitor.mEndString identifierRepresentation])#, #(![[delimitor.mEndString count] string])#,#(
+        )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!delimitor.mEndString.identifierRepresentation)#, #(![delimitor.mEndString.count string])#,#(
       end
       )# nullptr, #(
-      ![not delimitor.mPreservesStartDelimiter cString]
+      !not delimitor.mPreservesStartDelimiter cString]
       )#)#(
     between )#,\n#(
     after )#\n} ;\n#(
@@ -67,11 +67,11 @@ mMatchedTemplateDelimiterIndex (-1) {
 //--------------------------------------------------------------------------------------------------
 
 #( for (rep) in TEMPLATE_REPLACEMENT_LIST
-    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [#(![[TEMPLATE_REPLACEMENT_LIST count] string])#] = {\n#(
+    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [#(![TEMPLATE_REPLACEMENT_LIST.count string])#] = {\n#(
     do
-      )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(![rep.mMatchString identifierRepresentation])#, #(![[rep.mMatchString count] string])#, #(
-      )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(![rep.mReplacementString identifierRepresentation])#, #(![[rep.mReplacementString count] string])#, #(
-      if [rep.mReplacementFunction count] == 0 then
+      )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!rep.mMatchString.identifierRepresentation)#, #(![rep.mMatchString.count string])#, #(
+      )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!rep.mReplacementString.identifierRepresentation)#, #(![rep.mReplacementString.count string])#, #(
+      if [rep.mReplacementFunction.count == 0 then
         )#nullptr#(
       else
         )#scanner_routine_#(!rep.mReplacementFunction.string
@@ -86,8 +86,8 @@ mMatchedTemplateDelimiterIndex (-1) {
 //--------------------------------------------------------------------------------------------------
 
 #( for (terminal) in TERMINAL_LIST
-    before )#static const bool #(!LEXIQUE_IDENTIFIER)#_kEndOfScriptInTemplateArray [#(![[TERMINAL_LIST count] string])#] = {\n#(
-    do )#  #(![terminal.isEndOfTemplateMark cString])# /* #(!terminal.mTerminalName.string)# */#(
+    before )#static const bool #(!LEXIQUE_IDENTIFIER)#_kEndOfScriptInTemplateArray [#(![TERMINAL_LIST.count string])#] = {\n#(
+    do )#  #(!terminal.isEndOfTemplateMark cString])# /* #(!terminal.mTerminalName.string)# */#(
     between )#,\n#(
     after )#\n} ;\n#(
   end
@@ -112,7 +112,7 @@ bool Lexique_#(!LEXIQUE_IDENTIFIER)#::parseLexicalToken (void) {
     while ((mMatchedTemplateDelimiterIndex < 0) && (mCurrentChar.u32 () != '\0')) {
       int32_t replacementIndex = 0 ;
       while (replacementIndex >= 0) {
-        replacementIndex = findTemplateDelimiterIndex (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray, #(![[TEMPLATE_REPLACEMENT_LIST count] string])#) ;
+        replacementIndex = findTemplateDelimiterIndex (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray, #(![TEMPLATE_REPLACEMENT_LIST.count string])#) ;
         if (replacementIndex >= 0) {
           if (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [replacementIndex].mReplacementFunction == nullptr) {
             token.mTemplateStringBeforeToken.appendString (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [replacementIndex].mEndString) ;
@@ -130,7 +130,7 @@ bool Lexique_#(!LEXIQUE_IDENTIFIER)#::parseLexicalToken (void) {
           }
         }
       }
-      mMatchedTemplateDelimiterIndex = findTemplateDelimiterIndex (#(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray, #(![[TEMPLATE_DELIMITOR_LIST count] string])#) ;
+      mMatchedTemplateDelimiterIndex = findTemplateDelimiterIndex (#(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray, #(![TEMPLATE_DELIMITOR_LIST.count string])#) ;
       if (mMatchedTemplateDelimiterIndex < 0) {
         token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;
         advance () ;
@@ -157,7 +157,7 @@ bool Lexique_#(!LEXIQUE_IDENTIFIER)#::parseLexicalToken (void) {
 GGS__5B_string_5D_ Lexique_#(!LEXIQUE_IDENTIFIER)#::symbols (LOCATION_ARGS) {
   GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
 #(for (terminal) in TERMINAL_LIST
-  do )#  result.plusPlusAssignOperation (GGS_string (#(![terminal.mTerminalName utf8RepresentationEscapingQuestionMark])#) COMMA_HERE) ;\n#(
+  do )#  result.plusPlusAssignOperation (GGS_string (#(!terminal.mTerminalName.utf8RepresentationEscapingQuestionMark)#) COMMA_HERE) ;\n#(
   end
 )#  return result ;
 }
@@ -165,26 +165,26 @@ GGS__5B_string_5D_ Lexique_#(!LEXIQUE_IDENTIFIER)#::symbols (LOCATION_ARGS) {
 //--------------------------------------------------------------------------------------------------
 
 static void getKeywordLists_#(!LEXIQUE_IDENTIFIER)# (GenericUniqueArray <String> & #(
-if [LEXICAL_TOKEN_LIST_MAP count] == 0 then )#/* ioList */#( else )#ioList#( end
+if [LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* ioList */#( else )#ioList#( end
 )#) {
 #(
 for (lkey mExplicitTokenListMap mTokenSortedList mShouldBeGenerated) in LEXICAL_TOKEN_LIST_MAP do
-  )#  ioList.appendObject (#(![LEXIQUE_COMPONENT_NAME + ":" + lkey utf8RepresentationEscapingQuestionMark])#) ;\n#(
+  )#  ioList.appendObject (#(!LEXIQUE_COMPONENT_NAME + ":" + lkey.utf8RepresentationEscapingQuestionMark)#) ;\n#(
 end
 )#}
 
 //--------------------------------------------------------------------------------------------------
 
-static void getKeywordsForIdentifier_#(!LEXIQUE_IDENTIFIER)# (#(?^)#const String & #(if [LEXICAL_TOKEN_LIST_MAP count] == 0 then )#/* inIdentifier */#( else )#inIdentifier#( end)#,
-     #(!^)#bool & #(if [LEXICAL_TOKEN_LIST_MAP count] == 0 then )#/* ioFound */#( else )#ioFound#( end)#,
-     #(!^)#GenericUniqueArray <String> & #(if [LEXICAL_TOKEN_LIST_MAP count] == 0 then )#/* ioList */#( else )#ioList#( end
+static void getKeywordsForIdentifier_#(!LEXIQUE_IDENTIFIER)# (#(?^)#const String & #(if [LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* inIdentifier */#( else )#inIdentifier#( end)#,
+     #(!^)#bool & #(if [LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* ioFound */#( else )#ioFound#( end)#,
+     #(!^)#GenericUniqueArray <String> & #(if [LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* ioList */#( else )#ioList#( end
 )#) {
 #(
 for (lkey mExplicitTokenListMap mTokenSortedList mShouldBeGenerated) in LEXICAL_TOKEN_LIST_MAP do
-  )#  if (inIdentifier == #(![LEXIQUE_COMPONENT_NAME + ":" + lkey utf8RepresentationEscapingQuestionMark])#) {\n#(
+  )#  if (inIdentifier == #(!LEXIQUE_COMPONENT_NAME + ":" + lkey.utf8RepresentationEscapingQuestionMark)#) {\n#(
   )#    ioFound = true ;\n#(
   for (token) in mTokenSortedList do
-    )#    ioList.appendObject (#(![token.mName utf8RepresentationEscapingQuestionMark])#) ;\n#(
+    )#    ioList.appendObject (#(!token.mName.utf8RepresentationEscapingQuestionMark)#) ;\n#(
   end
   )#    ioList.sortArrayUsingCompareMethod() ;\n#(
   )#  }\n#(

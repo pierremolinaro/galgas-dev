@@ -4,16 +4,16 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-void routine_#(![ROUTINE_NAME identifierRepresentation])# (#(?^
+void routine_#(!ROUTINE_NAME.identifierRepresentation)# (#(?^
   for (formalArg) in FORMAL_ARGUMENT_LIST do (IDX)
     if formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentConstantIn] then
-      )#const class GGS_#( ![formalArg.mFormalArgumentType identifierRepresentation] )# constinArgument#( ![IDX string]
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX string]
     elsif formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentInOut] then
-      )#class GGS_#( ![formalArg.mFormalArgumentType identifierRepresentation] )# & ioArgument#( ![IDX string]
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & ioArgument#( !IDX string]
     elsif formalArg.mFormalArgumentPassingMode == [@formalArgumentPassingModeAST argumentOut] then
-      )#class GGS_#( ![formalArg.mFormalArgumentType identifierRepresentation] )# & outArgument#( ![IDX string]
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & outArgument#( !IDX string]
     else // argumentIn
-      )#class GGS_#( ![formalArg.mFormalArgumentType identifierRepresentation] )# inArgument#( ![IDX string]
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#( !IDX string]
     end
     )#,\n#(!^
   end

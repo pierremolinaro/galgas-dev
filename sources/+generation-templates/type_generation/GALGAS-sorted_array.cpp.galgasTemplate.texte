@@ -9,9 +9,9 @@ static int32_t compareForSorting_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!ELEMEN
     )#  if (result == ComparisonResult::operandEqual) {\n#(
     )#    result = #(
     if entry.ascending then
-      )#inLeft.mProperty_#(![entry.name identifierRepresentation])#.objectCompare (inRight.mProperty_#(![entry.name identifierRepresentation])#)#(
+      )#inLeft.mProperty_#(!entry.name.identifierRepresentation)#.objectCompare (inRight.mProperty_#(!entry.name.identifierRepresentation)#)#(
     else
-      )#inRight.mProperty_#(![entry.name identifierRepresentation])#.objectCompare (inLeft.mProperty_#(![entry.name identifierRepresentation])#)#(
+      )#inRight.mProperty_#(!entry.name.identifierRepresentation)#.objectCompare (inLeft.mProperty_#(!entry.name.identifierRepresentation)#)#(
     end
     )# ;\n#(
     )#  }\n#(

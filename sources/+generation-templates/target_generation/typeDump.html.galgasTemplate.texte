@@ -53,10 +53,10 @@ tr.result_line {
 <body>
 <div>
 <h1>Types of #(!PROJECT_NAME)#</h1>
-<p>This document lists all #(![[UNIFIED_TYPE_MAP count] string])# defined types, sorted by name.</p>
+<p>This document lists all #(![UNIFIED_TYPE_MAP.count string])# defined types, sorted by name.</p>
 <p>#(
 for (key) in FIRST_LETTER_SET
-do )#<a class="header_link" href="##(![[[key characterAtIndex!0] u32] string])#">#(!key)#</a>#(
+do )#<a class="header_link" href="##(![[key characterAtIndex!0] u32] string])#">#(!key)#</a>#(
 between )# - #(
 end
 )#</p>
@@ -79,100 +79,100 @@ end
     end)#
 </td></tr>
 #(if not [[element definition].superType isNull] then
-)#<tr class="result_line"><td>Superclass</td><td>#(!linkForType (![[element definition].superType definition].typeName.string))#</td></tr>#(
+)#<tr class="result_line"><td>Superclass</td><td>#(!linkForType (![element definition].superType definition].typeName.string))#</td></tr>#(
 end)#
 <tr class="result_line"><td>Operators</td>
   <td>
-    #(if [[element definition].features contains ![@typeFeatures infixAddOperator]] then
+    #(if [[element definition].features contains !@typeFeatures infixAddOperator]] then
       )#addition: #(!linkForType (!type_lkey.string))# + #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixSubOperator]] then
+    if [[element definition].features contains !@typeFeatures infixSubOperator]] then
       )#substraction: #(!linkForType (!type_lkey.string))# - #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixMulOperator]] then
+    if [[element definition].features contains !@typeFeatures infixMulOperator]] then
       )#multiplication: #(!linkForType (!type_lkey.string))# * #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixDivOperator]] then
+    if [[element definition].features contains !@typeFeatures infixDivOperator]] then
       )#division: #(!linkForType (!type_lkey.string))# / #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixModOperator]] then
+    if [[element definition].features contains !@typeFeatures infixModOperator]] then
       )#modulo: #(!linkForType (!type_lkey.string))# <b>mod</b> #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixShiftOperator]] then
+    if [[element definition].features contains !@typeFeatures infixShiftOperator]] then
       )#left shift: #(!linkForType (!type_lkey.string))# &lt;&lt; #(!linkForType (!"u32"))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
       )#left shift: #(!linkForType (!type_lkey.string))# &lt;&lt; #(!linkForType (!"bigint"))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
       )#right shift: #(!linkForType (!type_lkey.string))# &gt;&gt; #(!linkForType (!"u32"))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
       )#right shift: #(!linkForType (!type_lkey.string))# &gt;&gt; #(!linkForType (!"bigint"))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures prefixPlusOperator]] then
+    if [[element definition].features contains !@typeFeatures prefixPlusOperator]] then
       )#prefix +: + #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures prefixMinusOperator]] then
+    if [[element definition].features contains !@typeFeatures prefixMinusOperator]] then
       )#prefix -: - #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures prefixTildeOperator]] then
+    if [[element definition].features contains !@typeFeatures prefixTildeOperator]] then
       )#bit wise negation: ~ #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixAndOperator]] then
+    if [[element definition].features contains !@typeFeatures infixAndOperator]] then
       )#boolean and: #(!linkForType (!type_lkey.string))# &amp; #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixOrOperator]] then
+    if [[element definition].features contains !@typeFeatures infixOrOperator]] then
       )#inclusive or: #(!linkForType (!type_lkey.string))# | #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures infixXorOperator]] then
+    if [[element definition].features contains !@typeFeatures infixXorOperator]] then
       )#exclusive or: #(!linkForType (!type_lkey.string))# ^ #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures prefixNotOperator]] then
+    if [[element definition].features contains !@typeFeatures prefixNotOperator]] then
       )#boolean negation: <b>not</b> #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!type_lkey.string))#<br><br>#(
     end
     )#equality test: #(!linkForType (!type_lkey.string))# == #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!"bool"))#<br><br>#(
     )#inequality test: #(!linkForType (!type_lkey.string))# != #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!"bool"))#<br><br>#(
-    if [[element definition].features contains ![@typeFeatures comparable]] then
+    if [[element definition].features contains !@typeFeatures comparable]] then
       )#lower than test: #(!linkForType (!type_lkey.string))# &lt; #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!"bool"))#<br><br>#(
       )#lower or equal test: #(!linkForType (!type_lkey.string))# &lt;= #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!"bool"))#<br><br>#(
       )#greater than test: #(!linkForType (!type_lkey.string))# &gt; #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!"bool"))#<br><br>#(
       )#greater or equal test: #(!linkForType (!type_lkey.string))# &gt;= #(!linkForType (!type_lkey.string))# &rarr; #(!linkForType (!"bool"))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures plusAssignOperatorWithExpression]] then
+    if [[element definition].features contains !@typeFeatures plusAssignOperatorWithExpression]] then
       )#+= instruction: #(!linkForType (!type_lkey.string))# += #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures minusAssignOperatorWithExpression]] then
+    if [[element definition].features contains !@typeFeatures minusAssignOperatorWithExpression]] then
       )#-= instruction: #(!linkForType (!type_lkey.string))# -= #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures mulAssignOperatorWithExpression]] then
+    if [[element definition].features contains !@typeFeatures mulAssignOperatorWithExpression]] then
       )#*= instruction: #(!linkForType (!type_lkey.string))# *= #(!linkForType (!type_lkey.string))#<br><br>#(
     end
-    if [[element definition].features contains ![@typeFeatures divAssignOperatorWithExpression]] then
+    if [[element definition].features contains !@typeFeatures divAssignOperatorWithExpression]] then
       )#/= instruction: #(!linkForType (!type_lkey.string))# /= #(!linkForType (!type_lkey.string))#<br><br>#(
     end
   )#
 </td></tr>
 #(
-if [[element definition].enumerationDescriptorList count] > 0 then
+if [[element definition].enumerationDescriptorList.count > 0 then
   )#<tr class="result_line"><td><b>for</b> constants</td><td>#(
   for (entry) in [element definition].enumerationDescriptorList do
-    !linkForType (![entry.mEnumeratedType definition].typeName.string))# #(!entry.mEnumerationName)#<br>#(
+    !linkForType (!entry.mEnumeratedType definition].typeName.string))# #(!entry.mEnumerationName)#<br>#(
   end
   )#</td></tr>#(
 end
 if not [[element definition].typeForEnumeratedElement isNull] then
-  )#<tr class="result_line"><td><b>for</b> enumeration type</td><td>#(!linkForType (![[element definition].typeForEnumeratedElement definition].typeName.string))#</td></tr>#(
+  )#<tr class="result_line"><td><b>for</b> enumeration type</td><td>#(!linkForType (![element definition].typeForEnumeratedElement definition].typeName.string))#</td></tr>#(
 end
 //--- Class functions
-if [[element definition].classFunctionMap count] > 0 then
+if [[element definition].classFunctionMap.count > 0 then
   )#<tr class="result_line"><td>Class Functions</td><td>#(
   for (lkey mArgumentTypeList mHasCompilerArgument mReturnedType) in [element definition].classFunctionMap do
     )#<b>class function</b> #(!lkey.string
     for (formal) in mArgumentTypeList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       )# <span class="selecteur">?#(if formal.mFormalSelector.string != "" then !formal.mFormalSelector.string + ":" end !)#</span>#(
-      linkForType (![formal.mFormalArgumentType definition].typeName.string) )# #( !formal.mFormalArgumentName
+      linkForType (!formal.mFormalArgumentType definition].typeName.string) )# #( !formal.mFormalArgumentName
     end
-    )# &rarr; #(!linkForType (![mReturnedType definition].typeName.string) )#<br><br>#(
+    )# &rarr; #(!linkForType (!mReturnedType definition].typeName.string) )#<br><br>#(
   end
 end
 //--- Readers
-if [[element definition].getterMap count] > 0 then
+if [[element definition].getterMap.count > 0 then
   )#<tr class="result_line"><td>Getters</td><td>#(
   for (lkey mKind mArgumentTypeList mDeclarationLocation mHasCompilerArgument mReturnedType mQualifier replacementGetter) in [element definition].getterMap do
     switch mKind
@@ -192,14 +192,14 @@ if [[element definition].getterMap count] > 0 then
     for (formal) in mArgumentTypeList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       )# ?<span class="selecteur">#(if formal.mFormalSelector.string != "" then !formal.mFormalSelector.string + ":" end)#</span>#(
-      !linkForType (![formal.mFormalArgumentType definition].typeName.string) )# #( !formal.mFormalArgumentName
+      !linkForType (!formal.mFormalArgumentType definition].typeName.string) )# #( !formal.mFormalArgumentName
     end
-    )# &rarr; #(!linkForType (![mReturnedType definition].typeName.string) )#<br><br>#(
+    )# &rarr; #(!linkForType (!mReturnedType definition].typeName.string) )#<br><br>#(
   end
   )#</td></tr>#(
 end
 //--- Methods
-if [[element definition].instanceMethodMap count] > 0 then
+if [[element definition].instanceMethodMap.count > 0 then
   )#<tr class="result_line"><td>Methods</td><td>#(
   for (lkey mKind mParameterList mDeclarationLocation mHasCompilerArgument mQualifier mErrorMessage) in [element definition].instanceMethodMap do
     switch mKind
@@ -225,14 +225,14 @@ if [[element definition].instanceMethodMap count] > 0 then
       case argumentOut        : )# <span class="selecteur">!#(
       end
       if parameter.mFormalSelector.string != "" then !parameter.mFormalSelector.string + ":" end)#</span>#(
-      !linkForType (![parameter.mFormalArgumentType definition].typeName.string) )# #( !parameter.mFormalArgumentName
+      !linkForType (!parameter.mFormalArgumentType definition].typeName.string) )# #( !parameter.mFormalArgumentName
     end
     )#<br><br>#(
   end
   )#</td></tr>#(
 end
 //--- Modifiers
-if [[element definition].setterMap count] > 0 then
+if [[element definition].setterMap.count > 0 then
   )#<tr class="result_line"><td>Setters</td><td>#(
   for (lkey mKind mParameterList mHasCompilerArgument mQualifier mErrorMessage) in [element definition].setterMap do
     switch mKind
@@ -258,14 +258,14 @@ if [[element definition].setterMap count] > 0 then
       case argumentOut        : )# <span class="selecteur">!#(
       end
       if parameter.mFormalSelector.string != "" then !parameter.mFormalSelector.string + ":" end)#</span>#(
-      !linkForType (![parameter.mFormalArgumentType definition].typeName.string) )# #( !parameter.mFormalArgumentName
+      !linkForType (!parameter.mFormalArgumentType definition].typeName.string) )# #( !parameter.mFormalArgumentName
     end
     )#<br><br>#(
   end
   )#</td></tr>#(
 end
 //--- type proc
-if [[element definition].classMethodMap count] > 0 then
+if [[element definition].classMethodMap.count > 0 then
   )#<tr class="result_line"><td>Type procs</td><td>#(
   for (lkey mParameterList mHasCompilerArgument) in [element definition].classMethodMap do
     )#<b>proc</b> @#(!lkey.string)# #(!lkey.string
@@ -278,7 +278,7 @@ if [[element definition].classMethodMap count] > 0 then
       case argumentOut        : )# <span class="selecteur">!#(
       end
       if parameter.mFormalSelector.string != "" then !parameter.mFormalSelector.string + ":" end)#</span>#(
-      !linkForType (![parameter.mFormalArgumentType definition].typeName.string) )# #( !parameter.mFormalArgumentName
+      !linkForType (!parameter.mFormalArgumentType definition].typeName.string) )# #( !parameter.mFormalArgumentName
     end
     )#<br><br>#(
   end

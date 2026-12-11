@@ -168,7 +168,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> @string {
-    result = "filewrapper @" + self.mFilewrapperName
+    result = "file wrapper @" + self.mFilewrapperName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

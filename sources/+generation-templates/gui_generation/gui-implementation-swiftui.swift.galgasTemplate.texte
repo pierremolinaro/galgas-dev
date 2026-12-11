@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 
 extension UTType {
 #(for (lkey 2*) in GUI_CONTEXT.mExtensionMap do
-)#  nonisolated static let #(![lkey identifierRepresentation])# = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".#(![lkey lowercased])#")\n#(
+)#  nonisolated static let #(!lkey.identifierRepresentation)# = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".#(!lkey lowercased])#")\n#(
 end
 )#}
 
@@ -15,7 +15,7 @@ end
 extension ProjectDocument {
   static let readableContentTypes : [UTType] = [#(
 for (lkey 2*) in GUI_CONTEXT.mExtensionMap
-  do )#.#(![lkey identifierRepresentation]
+  do )#.#(!lkey.identifierRepresentation
   between )#, #(
 end
 )#]
@@ -27,7 +27,7 @@ end
 
 let projectFileExtensions = Set ([#(
 for (lkey 2*) in GUI_CONTEXT.mExtensionMap
-  do ![[lkey lowercased] utf8RepresentationEscapingQuestionMark]
+  do ![lkey lowercased].utf8RepresentationEscapingQuestionMark
   between )#, #(
 end
 )#])
@@ -41,7 +41,7 @@ end
   let fileExtension = inExtension.lowercased ()\n#(
 for (lkey mLexiqueName *) in GUI_CONTEXT.mExtensionMap
   before )#  if#(
-  do )# fileExtension == #(![[lkey lowercased] utf8RepresentationEscapingQuestionMark])# {\n#(
+  do )# fileExtension == #(![lkey lowercased].utf8RepresentationEscapingQuestionMark)# {\n#(
      )#    result = ScannerFor_#(!mLexiqueName)# ()\n#(
   between )#  }else if#(
   after )#  }\n#(
@@ -98,9 +98,9 @@ struct SettingsView : View {
 
 let gPopUpData_#(!aLexique.mLexiqueClassName)# : [[UInt16]] = [
 #(  for (aLabel) in aLexique.mLabels do
-)#  [#(![aLabel.mLeadingCharacterStrippedCount string])#, // Leading character count to strip\n#(
+)#  [#(!aLabel.mLeadingCharacterStrippedCount string])#, // Leading character count to strip\n#(
       for (entry) in aLabel.mTerminalList
-      do )#    #(!aLexique.mLexiqueClassName)#_1_#(![entry.mTerminal identifierRepresentation])#, #(![entry.mDisplayFlags string]
+      do )#    #(!aLexique.mLexiqueClassName)#_1_#(!entry.mTerminal.identifierRepresentation)#, #(!entry.mDisplayFlags string]
       between )#,\n#(
       end    
     )#\n  ]#(
@@ -113,7 +113,7 @@ let gPopUpData_#(!aLexique.mLexiqueClassName)# : [[UInt16]] = [
 //   Block Comment for '#(!aLexique.mLexiqueClassName)#' lexique
 //--------------------------------------------------------------------------------------------------
 
-let gLineComment_#(!aLexique.mLexiqueClassName)# : String? = #(if [aLexique.mBlockComment count] == 0 then )#nil#( else ![aLexique.mBlockComment utf8Representation] end)#
+let gLineComment_#(!aLexique.mLexiqueClassName)# : String? = #(if [aLexique.mBlockComment.count == 0 then )#nil#( else !aLexique.mBlockComment utf8Representation] end)#
 
 #(end)#
 //--------------------------------------------------------------------------------------------------

@@ -3,7 +3,7 @@
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# (#(?^)#"#(!TYPE_NAME)#",
-                       #(!^ if [SUPER_TYPE_INDEX isNull] then )#nullptr#( else )#& kTypeDescriptor_GALGAS_#(![SUPER_TYPE_INDEX identifierRepresentation] end )#) ;
+                       #(!^ if [SUPER_TYPE_INDEX isNull] then )#nullptr#( else )#& kTypeDescriptor_GALGAS_#(!SUPER_TYPE_INDEX.identifierRepresentation end )#) ;
 
 //--------------------------------------------------------------------------------------------------
 

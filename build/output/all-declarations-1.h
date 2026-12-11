@@ -688,6 +688,7 @@ class cPtr_typeMethodCallInstructionForGeneration : public cPtr_semanticInstruct
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum assignmentSupplementIR
 //--------------------------------------------------------------------------------------------------
@@ -5311,6 +5312,7 @@ class GGS__5B_lexicalSentValue_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalSentValue_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum lexicalTypeEnum
 //--------------------------------------------------------------------------------------------------
@@ -7031,6 +7033,7 @@ class cPtr_onceFunctionDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 
 //--------------------------------------------------------------------------------------------------

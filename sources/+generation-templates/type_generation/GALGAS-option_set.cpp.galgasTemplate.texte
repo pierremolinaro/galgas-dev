@@ -23,8 +23,8 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_UNUSED
 #(for (mValue) in SLOT_LIST do (idx)
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(![mValue identifierRepresentation])# (UNUSED_LOCATION_ARGS) {
-  return GGS_#(!TYPE_IDENTIFIER)# (uint64_t (1) << #(![idx string])#) ;
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!mValue.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
+  return GGS_#(!TYPE_IDENTIFIER)# (uint64_t (1) << #(!idx string])#) ;
 }
 
 #(end
@@ -152,7 +152,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::subtract_operation (#(?^)#con
 GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_tilde (UNUSED_LOCATION_ARGS) const {
   GGS_#(!TYPE_IDENTIFIER)# result ;
   if (mIsValid) {
-    result = GGS_#(!TYPE_IDENTIFIER)# (uint64_t (#(![FULL_SET hexString])#) ^ mFlags) ;
+    result = GGS_#(!TYPE_IDENTIFIER)# (uint64_t (#(!FULL_SET hexString])#) ^ mFlags) ;
   }
   return result ;
 }
@@ -167,7 +167,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
   }else{
 #(
 for (mValue) in SLOT_LIST do (idx)
-   )#    if ((mFlags & (uint64_t (1) << #(![idx string])#)) != 0) {\n#(
+   )#    if ((mFlags & (uint64_t (1) << #(!idx string])#)) != 0) {\n#(
    )#      ioString.appendCString (" #(!mValue.string)#") ;\n#(
    )#    }\n#(
 end

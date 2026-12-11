@@ -1430,6 +1430,7 @@ const GALGAS_TypeDescriptor * GGS__5B_actualParameterForGeneration_5D_::staticTy
   return & kTypeDescriptor_GALGAS__5B_actualParameterForGeneration_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum unifiedTypeMapEntry
 //--------------------------------------------------------------------------------------------------
@@ -1438,7 +1439,6 @@ GGS_unifiedTypeMapEntry::GGS_unifiedTypeMapEntry (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1553,6 +1553,7 @@ ComparisonResult GGS_unifiedTypeMapEntry::objectCompare (const GGS_unifiedTypeMa
   }
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @unifiedTypeMapEntry generic code implementation
@@ -2463,6 +2464,7 @@ const GALGAS_TypeDescriptor * GGS_semanticExpressionForGeneration::staticTypeDes
   return & kTypeDescriptor_GALGAS_semanticExpressionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum fixitElementAST
 //--------------------------------------------------------------------------------------------------
@@ -2471,7 +2473,6 @@ GGS_fixitElementAST::GGS_fixitElementAST (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2691,6 +2692,7 @@ void GGS_fixitElementAST::description (String & ioString,
   mAssociatedValues.description (ioString, inIndentation) ;
   ioString.appendCString (">") ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3183,6 +3185,7 @@ void extensionMethod_enterFixItListInSemanticContext (const GGS__5B_fixitElement
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum fixitElementForGeneration
 //--------------------------------------------------------------------------------------------------
@@ -3191,7 +3194,6 @@ GGS_fixitElementForGeneration::GGS_fixitElementForGeneration (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3393,6 +3395,7 @@ void GGS_fixitElementForGeneration::description (String & ioString,
   mAssociatedValues.description (ioString, inIndentation) ;
   ioString.appendCString (">") ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4699,6 +4702,7 @@ const GALGAS_TypeDescriptor * GGS_procCallInstructionForGeneration::staticTypeDe
   return & kTypeDescriptor_GALGAS_procCallInstructionForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum opAssignmentOperator
 //--------------------------------------------------------------------------------------------------
@@ -4706,7 +4710,6 @@ const GALGAS_TypeDescriptor * GGS_procCallInstructionForGeneration::staticTypeDe
 GGS_opAssignmentOperator::GGS_opAssignmentOperator (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4841,6 +4844,7 @@ void GGS_opAssignmentOperator::description (String & ioString,
   ioString.appendCString (gEnumNameArrayFor_opAssignmentOperator [size_t (mEnum)]) ;
   ioString.appendCString (">") ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7684,6 +7688,7 @@ const GALGAS_TypeDescriptor * GGS_loopInstructionWithVariantForGeneration::stati
   return & kTypeDescriptor_GALGAS_loopInstructionWithVariantForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum methodKind
 //--------------------------------------------------------------------------------------------------
@@ -7691,7 +7696,6 @@ const GALGAS_TypeDescriptor * GGS_loopInstructionWithVariantForGeneration::stati
 GGS_methodKind::GGS_methodKind (void) :
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7757,6 +7761,7 @@ ComparisonResult GGS_methodKind::objectCompare (const GGS_methodKind & inOperand
   }
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //     @methodKind generic code implementation
@@ -8629,6 +8634,7 @@ const GALGAS_TypeDescriptor * GGS__5B_ifTestForGeneration_5D_::staticTypeDescrip
   return & kTypeDescriptor_GALGAS__5B_ifTestForGeneration_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum ifTestForGeneration
 //--------------------------------------------------------------------------------------------------
@@ -8637,7 +8643,6 @@ GGS_ifTestForGeneration::GGS_ifTestForGeneration (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8858,6 +8863,7 @@ void GGS_ifTestForGeneration::description (String & ioString,
   mAssociatedValues.description (ioString, inIndentation) ;
   ioString.appendCString (">") ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -15196,6 +15202,7 @@ const GALGAS_TypeDescriptor * GGS_localVariableDeclarationForGeneration::staticT
   return & kTypeDescriptor_GALGAS_localVariableDeclarationForGeneration ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Enum assignmentSupplementAST
 //--------------------------------------------------------------------------------------------------
@@ -15204,7 +15211,6 @@ GGS_assignmentSupplementAST::GGS_assignmentSupplementAST (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15356,6 +15362,7 @@ void GGS_assignmentSupplementAST::description (String & ioString,
   mAssociatedValues.description (ioString, inIndentation) ;
   ioString.appendCString (">") ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

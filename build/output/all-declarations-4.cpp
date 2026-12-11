@@ -517,6 +517,7 @@ const GALGAS_TypeDescriptor * GGS__5B_lexicalFunctionFormalArgumentAST_5D_::stat
   return & kTypeDescriptor_GALGAS__5B_lexicalFunctionFormalArgumentAST_5D_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalFunctionMap
 //--------------------------------------------------------------------------------------------------
@@ -1021,6 +1022,7 @@ GGS_lexicalTypeEnum UpEnumerator_lexicalFunctionMap::current_mReturnedLexicalTyp
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalFunctionMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -1033,6 +1035,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionMap ("lexicalF
 const GALGAS_TypeDescriptor * GGS_lexicalFunctionMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalFunctionMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalTagMap
@@ -1416,6 +1419,7 @@ GGS_lstring UpEnumerator_lexicalTagMap::current_lkey (LOCATION_ARGS) const {
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalTagMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -1428,6 +1432,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTagMap ("lexicalTagMap
 const GALGAS_TypeDescriptor * GGS_lexicalTagMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalTagMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalRoutineMap
@@ -1994,6 +1999,7 @@ GGS_bool UpEnumerator_lexicalRoutineMap::current_tokenArgument (LOCATION_ARGS) c
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @lexicalRoutineMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -2006,6 +2012,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineMap ("lexicalRo
 const GALGAS_TypeDescriptor * GGS_lexicalRoutineMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalRoutineMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @terminalMap
@@ -2450,6 +2457,7 @@ GGS__5B_lexicalSentValue_5D_ UpEnumerator_terminalMap::current_mSentAttributeLis
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @terminalMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -2462,6 +2470,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap ("terminalMap",
 const GALGAS_TypeDescriptor * GGS_terminalMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_terminalMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalAttributeMap
@@ -2904,6 +2913,7 @@ GGS_lstring UpEnumerator_lexicalAttributeMap::current_lkey (LOCATION_ARGS) const
 GGS_lexicalTypeEnum UpEnumerator_lexicalAttributeMap::current_mLexicalType (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mLexicalType ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -9968,6 +9978,7 @@ const GALGAS_TypeDescriptor * GGS_withLexiqueAST::staticTypeDescriptor (void) co
   return & kTypeDescriptor_GALGAS_withLexiqueAST ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @extensionMap
 //--------------------------------------------------------------------------------------------------
@@ -10444,6 +10455,7 @@ GGS_string UpEnumerator_extensionMap::current_mLexiqueName (LOCATION_ARGS) const
 GGS_u_33__32_ UpEnumerator_extensionMap::current_mIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -12714,6 +12726,7 @@ const GALGAS_TypeDescriptor * GGS_guiAnalysisContext::staticTypeDescriptor (void
   return & kTypeDescriptor_GALGAS_guiAnalysisContext ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @optionComponentMapForGeneration
 //--------------------------------------------------------------------------------------------------
@@ -13132,6 +13145,7 @@ GGS_lstring UpEnumerator_optionComponentMapForGeneration::current_lkey (LOCATION
 GGS_guiAnalysisContext UpEnumerator_optionComponentMapForGeneration::current_mGuiComponentContext (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mGuiComponentContext ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

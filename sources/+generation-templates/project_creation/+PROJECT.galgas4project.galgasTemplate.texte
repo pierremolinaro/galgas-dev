@@ -1,4 +1,4 @@
-#productName : #(![PROJECT_NAME utf8RepresentationEscapingQuestionMark])#
+#productName : #(!PROJECT_NAME.utf8RepresentationEscapingQuestionMark)#
 #version : 0.0.1
 
 #makefile-unix

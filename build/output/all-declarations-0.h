@@ -810,6 +810,7 @@ class GGS_actualParameterForGeneration : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum unifiedTypeMapEntry
 //--------------------------------------------------------------------------------------------------
@@ -1775,6 +1776,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum fixitElementAST
 //--------------------------------------------------------------------------------------------------
@@ -2532,6 +2534,7 @@ void extensionMethod_enterFixItListInSemanticContext (const class GGS__5B_fixitE
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @unifiedTypeMap map
 //--------------------------------------------------------------------------------------------------
@@ -2726,6 +2729,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticEx
                                                            class GGS_unifiedTypeMap & io_ioTypeMap,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum fixitElementForGeneration
@@ -3769,6 +3773,7 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterSignatureElement_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum formalArgumentPassingModeAST
 //--------------------------------------------------------------------------------------------------
@@ -4056,6 +4061,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4676,6 +4682,7 @@ void callExtensionMethod_analyzeSDT (class cPtr_abstractGrammarInstructionSyntax
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum selfAvailability
 //--------------------------------------------------------------------------------------------------
@@ -5060,6 +5067,7 @@ class GGS_predefinedTypes final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_predefinedTypes ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @filewrapperMap map
 //--------------------------------------------------------------------------------------------------
@@ -5305,6 +5313,7 @@ class GGS_filewrapperMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @functionMap map
 //--------------------------------------------------------------------------------------------------
@@ -5522,6 +5531,7 @@ class GGS_functionMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionMap ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @globalConstantMap map
 //--------------------------------------------------------------------------------------------------
@@ -5718,6 +5728,7 @@ class GGS_globalConstantMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_globalConstantMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarMap map
@@ -5935,6 +5946,7 @@ class GGS_grammarMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexiqueComponentMapForSemanticAnalysis map
@@ -6194,6 +6206,7 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentMapForSemanticAnalysis ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxComponentMap map
@@ -6608,6 +6621,7 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_projectBuildOption_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalStyleMap map
@@ -7113,6 +7127,7 @@ class GGS_projectSettings final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_projectSettings ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @internalRoutineMap map
@@ -7986,6 +8001,7 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_scopeLocalVarMap_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @scopeLocalVarMap map
@@ -9708,6 +9724,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum methodKind
 //--------------------------------------------------------------------------------------------------
@@ -9963,6 +9980,7 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionElement_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum ifExpressionKind
@@ -10317,6 +10335,7 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ifTestForGeneration_5D_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum ifTestForGeneration
@@ -11965,6 +11984,7 @@ void callExtensionMethod_analyzeEnumeration (class cPtr_abstractEnumeratedCollec
                                              class GGS_semanticExpressionForGeneration & out_outEnumerationExpression,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @usefulEntitiesGraph graph
@@ -14776,6 +14796,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 
 
 //--------------------------------------------------------------------------------------------------

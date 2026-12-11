@@ -1210,6 +1210,7 @@ GGS_string GGS_templateLexiqueGenerationTemplates::class_func_swiftuiImplementat
   result.appendString ("_2_TEMPLATE,\n        templateDelimiterIndex: self.mEndTemplateDelimiterIndex\n      )\n    }\n  }\n  \n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n}\n\n//--------------------------------------------------------------------------------------------------\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 //  Map type @propertyIndexMap
 //--------------------------------------------------------------------------------------------------
@@ -1653,6 +1654,7 @@ GGS_unifiedTypeMapEntry UpEnumerator_propertyIndexMap::current_mPropertyTypeInde
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @propertyIndexMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -1665,6 +1667,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap ("propertyIn
 const GALGAS_TypeDescriptor * GGS_propertyIndexMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_propertyIndexMap ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @nonterminalLabelMap
@@ -2229,6 +2232,7 @@ GGS__5B_formalParameterSignatureElement_5D_ UpEnumerator_nonterminalLabelMap::cu
 GGS_location UpEnumerator_nonterminalLabelMap::current_mEndOfArgumentLocation (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mEndOfArgumentLocation ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3110,6 +3114,7 @@ GGS_string GGS_syntaxFileGenerationTemplate::class_func_syntaxAnalyserClassDecla
   result.appendString ("\n} ;\n\n") ;
   return GGS_string (result) ;
 }
+
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_string_3A__5B_lstring_5D__5D_ GGS__5B_string_3A__5B_lstring_5D__5D_::buildEmptyDictionary (LOCATION_ARGS) {
@@ -3311,6 +3316,7 @@ GGS__5B_lstring_5D_ DownEnumerator__5B_string_3A__5B_lstring_5D__5D_::current_va
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @[string:[lstring]] generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -3463,6 +3469,7 @@ void callExtensionMethod_buildExtensionListMaps (cPtr_semanticDeclarationAST * i
     inObject->method_buildExtensionListMaps (io__5F_ioAbstractExtensionSetterListMap, io__5F_ioExtensionSetterListMap, io__5F_ioOverridingExtensionSetterListMap, io__5F_ioOverridingAbstractExtensionSetterListMap, io__5F_ioAbstractExtensionMethodListMapAST, io__5F_ioExtensionMethodListMap, io__5F_ioOverridingExtensionMethodListMap, io__5F_ioOverridingAbstractExtensionMethodListMap, io__5F_ioAbstractExtensionGetterListMap, io__5F_ioExtensionGetterListMap, io__5F_ioOverridingExtensionGetterListMap, io__5F_ioOverridingAbstractExtensionGetterListMap, inCompiler COMMA_THERE) ;
   }
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3665,6 +3672,7 @@ GGS__5B_unifiedTypeMapEntry_5D_ DownEnumerator__5B_string_3A__5B_unifiedTypeMapE
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @[string:[unifiedTypeMapEntry]] generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -3770,6 +3778,7 @@ GGS__5B_unifiedTypeMapEntry_5D_ extensionGetter_listForKey (const GGS_descendant
 //---
   return result ;
 }
+
 
 
 
@@ -4136,6 +4145,7 @@ GGS_lstring UpEnumerator_extensionMethodMapForGlobalCheckings::current_lkey (LOC
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @extensionMethodMapForGlobalCheckings generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -4148,6 +4158,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCh
 const GALGAS_TypeDescriptor * GGS_extensionMethodMapForGlobalCheckings::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @extensionSetterMapForGlobalCheckings
@@ -4511,6 +4522,7 @@ GGS_lstring UpEnumerator_extensionSetterMapForGlobalCheckings::current_lkey (LOC
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
 //     @extensionSetterMapForGlobalCheckings generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -4523,6 +4535,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCh
 const GALGAS_TypeDescriptor * GGS_extensionSetterMapForGlobalCheckings::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCheckings ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @extensionGetterMapForGlobalCheckings
@@ -4884,6 +4897,7 @@ GGS_extensionGetterMapForGlobalCheckings_2E_element UpEnumerator_extensionGetter
 GGS_lstring UpEnumerator_extensionGetterMapForGlobalCheckings::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
+
 
 
 //--------------------------------------------------------------------------------------------------

@@ -682,6 +682,7 @@ void callExtensionMethod_enterDeclarationInGraph (class cPtr_semanticDeclaration
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticTypePrecedenceGraph graph
 //--------------------------------------------------------------------------------------------------
@@ -882,6 +883,7 @@ class GGS_semanticTypePrecedenceGraph final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticTypePrecedenceGraph ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterMapForBuildingContext map
 //--------------------------------------------------------------------------------------------------
@@ -1078,6 +1080,7 @@ class GGS_extensionGetterMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForBuildingContext ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionInitializerForBuildingContext map
@@ -1276,6 +1279,7 @@ class GGS_extensionInitializerForBuildingContext final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForBuildingContext ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodMapForBuildingContext map
 //--------------------------------------------------------------------------------------------------
@@ -1472,6 +1476,7 @@ class GGS_extensionMethodMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForBuildingContext ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterMapForBuildingContext map
@@ -3774,6 +3779,7 @@ class GGS__5B_propertyInCollectionAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_propertyInCollectionAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum AccessControlAST
 //--------------------------------------------------------------------------------------------------
@@ -3887,6 +3893,7 @@ class GGS_AccessControlAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum propertyMutability
@@ -6399,6 +6406,7 @@ class cPtr_lexicalSendDefaultActionAST : public AbstractStrongPtrClass {
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum selfMutability
 //--------------------------------------------------------------------------------------------------
@@ -7761,50 +7769,6 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 
-
-//--------------------------------------------------------------------------------------------------
-// Filewrapper dictionaryGenerationTemplate
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_dictionaryGenerationTemplate ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_dictionaryGenerationTemplate final {
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_dictTypeHeader_31_ (const class GGS_string & inOperand0,
-                                                                 const class GGS_string & inOperand1,
-                                                                 const class GGS__5B_enumerationDescriptor_5D_ & inOperand2,
-                                                                 const class GGS_string & inOperand3,
-                                                                 const class GGS_string & inOperand4,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_dictTypeSpecificImplementation (const class GGS_string & inOperand0,
-                                                                             const class GGS__5B_enumerationDescriptor_5D_ & inOperand1,
-                                                                             const class GGS_string & inOperand2,
-                                                                             const class GGS_bool & inOperand3,
-                                                                             const class GGS_string & inOperand4,
-                                                                             const class GGS_string & inOperand5,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
 
 //--------------------------------------------------------------------------------------------------
 //   enum structComparison
@@ -10007,7 +9971,262 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--------------------------------------------------------------------------------------------------
-// Filewrapper enumGenerationTemplate
+// Phase 1: @optionSetDeclarationAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_optionSetDeclarationAST : public GGS_semanticDeclarationAST {
+//--------------------------------- Default constructor
+  public: GGS_optionSetDeclarationAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_optionSetDeclarationAST (const class cPtr_optionSetDeclarationAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_lstring readProperty_mOptionSetTypeName (void) const ;
+
+  public: class GGS__5B_lstring_5D_ readProperty_mFlagList (void) const ;
+
+  public: class GGS_bool readProperty_isEquatable (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_optionSetDeclarationAST init_21_isPredefined_21__21__21_isEquatable (const class GGS_bool & inOperand0,
+                                                                                          const class GGS_lstring & inOperand1,
+                                                                                          const class GGS__5B_lstring_5D_ & inOperand2,
+                                                                                          const class GGS_bool & inOperand3,
+                                                                                          Compiler * inCompiler
+                                                                                          COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_optionSetDeclarationAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionSetDeclarationAST ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @optionSetDeclarationAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_optionSetDeclarationAST : public cPtr_semanticDeclarationAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void optionSetDeclarationAST_init_21_isPredefined_21__21__21_isEquatable (const class GGS_bool & inOperand0,
+                                                                                    const class GGS_lstring & inOperand1,
+                                                                                    const class GGS__5B_lstring_5D_ & inOperand2,
+                                                                                    const class GGS_bool & inOperand3,
+                                                                                    Compiler * inCompiler) ;
+
+
+//--- Extension func keyRepresentation
+  public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc enterDeclarationInGraph
+  public: virtual void method_enterDeclarationInGraph (class GGS_semanticTypePrecedenceGraph & arg_ioSemanticTypePrecedenceGraph,
+           class GGS_equatableExtensionMap & arg_ioEquatableExtensionMap,
+           class GGS_extensionInitializerForBuildingContext & arg_ioExtensionInitializerForBuildingContext,
+           class GGS_extensionMethodMapForBuildingContext & arg_ioExtensionMethodMapForBuildingContext,
+           class GGS_extensionGetterMapForBuildingContext & arg_ioExtensionGetterMapForBuildingContext,
+           class GGS_extensionSetterMapForBuildingContext & arg_ioExtensionSetterMapForBuildingContext,
+           class GGS__5B_semanticDeclarationAST_5D_ & arg_ioExtensionOverrideDefinitionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterDeclarationInSemanticContext
+  public: virtual void method_enterDeclarationInSemanticContext (class GGS_equatableExtensionMap & arg__ioEquatableExtensionMap,
+           const class GGS_extensionInitializerForBuildingContext arg__inExtensionInitializerMapForBuildingContext,
+           const class GGS_extensionMethodMapForBuildingContext arg__inExtensionMethodMapForBuildingContext,
+           const class GGS_extensionGetterMapForBuildingContext arg__inExtensionGetterMapForBuildingContext,
+           const class GGS_extensionSetterMapForBuildingContext arg__inExtensionSetterMapForBuildingContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_semanticContext & arg__ioSemanticContext,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc semanticAnalysis
+  public: virtual void method_semanticAnalysis (class GGS__5B_lstring_5D_ & arg_ioUsefulnessRootEntities,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_string arg_inProductDirectory,
+           const class GGS_semanticContext arg__inSemanticContext,
+           class GGS_unifiedTypeMap & arg__ioTypeMap,
+           const class GGS_predefinedTypes arg__inPredefinedTypes,
+           class GGS__5B_semanticDeclarationForGeneration_5D_ & arg__ioSemanticDeclarationListForGeneration,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+
+//--- Properties
+  public: GGS_lstring mProperty_mOptionSetTypeName ;
+  public: GGS__5B_lstring_5D_ mProperty_mFlagList ;
+  public: GGS_bool mProperty_isEquatable ;
+
+
+//--- Default constructor
+  public: cPtr_optionSetDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_optionSetDeclarationAST (const GGS_bool & in_isPredefined,
+                                        const GGS_lstring & in_mOptionSetTypeName,
+                                        const GGS__5B_lstring_5D_ & in_mFlagList,
+                                        const GGS_bool & in_isEquatable,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @optionSetTypeForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_optionSetTypeForGeneration : public GGS_semanticTypeForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_optionSetTypeForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_optionSetTypeForGeneration (const class cPtr_optionSetTypeForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS__5B_lstring_5D_ readProperty_mFlagList (void) const ;
+
+  public: class GGS_bool readProperty_equatable (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_optionSetTypeForGeneration init_21_infoMessage_21__21__21_ (const class GGS_string & inOperand0,
+                                                                                 const class GGS_unifiedTypeMapEntry & inOperand1,
+                                                                                 const class GGS__5B_lstring_5D_ & inOperand2,
+                                                                                 const class GGS_bool & inOperand3,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_optionSetTypeForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionSetTypeForGeneration ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @optionSetTypeForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_optionSetTypeForGeneration : public cPtr_semanticTypeForGeneration {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void optionSetTypeForGeneration_init_21_infoMessage_21__21__21_ (const class GGS_string & inOperand0,
+                                                                           const class GGS_unifiedTypeMapEntry & inOperand1,
+                                                                           const class GGS__5B_lstring_5D_ & inOperand2,
+                                                                           const class GGS_bool & inOperand3,
+                                                                           Compiler * inCompiler) ;
+
+
+//--- Extension proc appendDeclaration1
+  public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
+           class GGS_string & arg_outHeader,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc appendSpecificImplementation
+  public: virtual void method_appendSpecificImplementation (const class GGS_unifiedTypeMap arg__inUnifiedTypeMap,
+           class GGS_stringset & arg__ioInclusionSet,
+           class GGS_string & arg_outImplementation,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+
+//--- Properties
+  public: GGS__5B_lstring_5D_ mProperty_mFlagList ;
+  public: GGS_bool mProperty_equatable ;
+
+
+//--- Default constructor
+  public: cPtr_optionSetTypeForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_optionSetTypeForGeneration (const GGS_string & in_infoMessage,
+                                           const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
+                                           const GGS__5B_lstring_5D_ & in_mFlagList,
+                                           const GGS_bool & in_equatable,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+
+//--------------------------------------------------------------------------------------------------
+// Filewrapper structGenerationTemplate
 //--------------------------------------------------------------------------------------------------
 
 
@@ -10019,43 +10238,31 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const DirectoryWrapper gWrapperDirectory_0_enumGenerationTemplate ;
+extern const DirectoryWrapper gWrapperDirectory_0_structGenerationTemplate ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_enumGenerationTemplate final {
+class GGS_structGenerationTemplate final {
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
   public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_enumTypeHeader_31_ (const class GGS_string & inOperand0,
-                                                                 const class GGS_string & inOperand1,
-                                                                 const class GGS__5B_enumConstantForGeneration_5D_ & inOperand2,
-                                                                 const class GGS_bool & inOperand3,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
+  public: static class GGS_string class_func_optionSetTypeHeader_31_ (const class GGS_string & inOperand0,
+                                                                      const class GGS_string & inOperand1,
+                                                                      const class GGS__5B_lstring_5D_ & inOperand2,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_enumTypeSpecificImplementation (const class GGS_string & inOperand0,
-                                                                             const class GGS_string & inOperand1,
-                                                                             const class GGS__5B_enumConstantForGeneration_5D_ & inOperand2,
-                                                                             const class GGS_bool & inOperand3,
-                                                                             const class GGS_bool & inOperand4,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
+  public: static class GGS_string class_func_optionSetTypeSpecificImplementation (const class GGS_string & inOperand0,
+                                                                                  const class GGS_string & inOperand1,
+                                                                                  const class GGS__5B_lstring_5D_ & inOperand2,
+                                                                                  const class GGS_bigint & inOperand3,
+                                                                                  const class GGS_bool & inOperand4,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Class Methods
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'makeEmbeddedTypeName'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_makeEmbeddedTypeName (const class GGS_string & constinArgument0,
-                                                const class GGS_string & constinArgument1,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
 

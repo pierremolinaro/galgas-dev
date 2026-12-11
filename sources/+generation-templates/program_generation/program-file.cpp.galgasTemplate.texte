@@ -21,7 +21,7 @@ static void print_tool_help_message (void) {
 static const char * kSourceFileExtensions [] = {
 #(
 for (prgm) in PROGRAM_RULE_LIST do
-  )#  #(![prgm.mSourceFileExtension utf8RepresentationEscapingQuestionMark])#,\n#(
+  )#  #(!prgm.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#,\n#(
 end
 )#  nullptr
 } ;    
@@ -31,7 +31,7 @@ end
 static const char * kSourceFileHelpMessages [] = {
 #(
 for (prgm) in PROGRAM_RULE_LIST do
-  )#  #(![prgm.mSourceFileHelp utf8RepresentationEscapingQuestionMark])#,\n#(
+  )#  #(!prgm.mSourceFileHelp.utf8RepresentationEscapingQuestionMark)#,\n#(
 end
 )#  nullptr
 } ;    
@@ -39,7 +39,7 @@ end
 //--------------------------------------------------------------------------------------------------
 
 const char * projectVersionString (void) {
-  return #(![PROJECT_VERSION_STRING utf8RepresentationEscapingQuestionMark])# ;
+  return #(!PROJECT_VERSION_STRING.utf8RepresentationEscapingQuestionMark)# ;
 }
 
 #(!BEFORE_AFTER_RULE_IMPLEMENTATION_STRING
@@ -78,16 +78,16 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
         const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;
         const GGS_location location = commonCompiler->here () ;
         const GGS_lstring sourceFilePath (sfp, location) ;
-#(if [PROGRAM_RULE_LIST count] > 0 then
+#(if [PROGRAM_RULE_LIST.count > 0 then
 )#        int r = 0 ;
         #(
           for (prgm) in PROGRAM_RULE_LIST 
           do (IDX)
-            )#if (fileExtension == #(![prgm.mSourceFileExtension utf8RepresentationEscapingQuestionMark])#) {\n#(
+            )#if (fileExtension == #(!prgm.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#) {\n#(
             if prgm.mReferenceGrammar.string == "" then
             )#          switch (executionMode ()) {\n#(
             )#          case kExecutionModeNormal :\n#(
-            )#            routine_#(!["programRule_" + [IDX string] identifierRepresentation])# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
+            )#            routine_#(!"programRule_" + [IDX string].identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLexicalAnalysisOnly :\n#(
             )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=lexical-only\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
@@ -105,33 +105,33 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
             else
             )#          switch (executionMode ()) {\n#(
             )#          case kExecutionModeNormal :\n#(
-            )#            routine_#(!["programRule_" + [IDX string] identifierRepresentation])# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
+            )#            routine_#(!"programRule_" + [IDX string].identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLexicalAnalysisOnly :\n#(
-            )#            cGrammar_#(![prgm.mReferenceGrammar identifierRepresentation])#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!prgm.mReferenceGrammar.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeSyntaxAnalysisOnly :\n#(
-            )#            cGrammar_#(![prgm.mReferenceGrammar identifierRepresentation])#::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!prgm.mReferenceGrammar.identifierRepresentation)#::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeIndexing :\n#(
-            )#            cGrammar_#(![prgm.mReferenceGrammar identifierRepresentation])#::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!prgm.mReferenceGrammar.identifierRepresentation)#::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLatex :\n#(
-            )#            cGrammar_#(![prgm.mReferenceGrammar identifierRepresentation])#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!prgm.mReferenceGrammar.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          }\n#(
             end
           between )#        }else #(
           end
 )#        }else{
-          printf ("*** Error: unhandled extension for file '\#(s' ***\\n", sourceFilesArray (i COMMA_HERE).cString ()) ;
+          printf ("*** Error: unhandled extension for file '%s' ***\\n", sourceFilesArray (i COMMA_HERE).cString ()) ;
           r = 1 ;
         }
         if (r != 0) {
           returnCode = r ;
         }
-)#end
-#(      }
+#(end
+)#      }
     //--- Error or warnings ?
       if (totalErrorCount () > 0) {
         returnCode = 1 ; // Error code

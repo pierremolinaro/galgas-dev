@@ -9,7 +9,7 @@ var @string tokenString
 case $identifier$ ! tokenString #errorMessage "an identifier"
 
 //--- This is the keyword list
-list keyWordList style keywordsStyle #errorMessage "the '\#(K' keyword" {
+list keyWordList style keywordsStyle #errorMessage "the '%K' keyword" {
   "begin",
   "end"
 }
@@ -68,7 +68,7 @@ rule '"' {
 //   Delimiters
 //-----------------------------------------------------------------------------------------------------------------------
 
-list delimitorsList style delimitersStyle #errorMessage "the '\)#K' delimitor" {
+list delimitorsList style delimitersStyle #errorMessage "the '%K' delimitor" {
   ":",    ",",    ";",   "!",  "{",  "}", "->", "@", "*", "-"
 }
 

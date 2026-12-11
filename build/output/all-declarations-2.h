@@ -628,6 +628,7 @@ class GGS__5B_typedProperty_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_typedProperty_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum propertyInCollectionInitializationAST
 //--------------------------------------------------------------------------------------------------
@@ -1083,6 +1084,7 @@ class GGS_enumerationDescriptor final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumerationDescriptor ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum typeKindEnum
 //--------------------------------------------------------------------------------------------------
@@ -1180,6 +1182,7 @@ class GGS_typeKindEnum final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @constantIndexMap map
@@ -1529,6 +1532,7 @@ class GGS_typeKindEnum_2E_enumType_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyMap map
 //--------------------------------------------------------------------------------------------------
@@ -1745,6 +1749,7 @@ class GGS_propertyMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum AccessControl
@@ -2062,6 +2067,7 @@ class GGS_propertyMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @initializerMap map
@@ -2584,6 +2590,7 @@ class GGS_initializerMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @classFunctionMap map
 //--------------------------------------------------------------------------------------------------
@@ -2978,6 +2985,7 @@ class GGS_classFunctionMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @getterMap map
 //--------------------------------------------------------------------------------------------------
@@ -3260,6 +3268,7 @@ class GGS_getterMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum methodQualifier
@@ -3573,6 +3582,7 @@ class GGS_getterMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @setterMap map
@@ -4019,6 +4029,7 @@ class GGS_setterMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @instanceMethodMap map
@@ -4493,6 +4504,7 @@ class GGS_instanceMethodMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @classMethodMap map
 //--------------------------------------------------------------------------------------------------
@@ -4861,6 +4873,7 @@ class GGS_classMethodMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @readSubscriptMap map
 //--------------------------------------------------------------------------------------------------
@@ -5223,6 +5236,7 @@ class GGS_readSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @writeSubscriptMap map
@@ -5748,6 +5762,7 @@ class GGS_typeFeatures final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeFeatures ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum headerKind
@@ -7412,6 +7427,7 @@ class GGS_formalParameterForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalParameterForGeneration ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalMap map
 //--------------------------------------------------------------------------------------------------
@@ -7600,6 +7616,7 @@ class GGS_nonterminalMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalLabelMap map

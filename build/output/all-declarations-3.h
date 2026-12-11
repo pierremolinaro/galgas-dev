@@ -3004,6 +3004,7 @@ class cPtr_overridingAbstractExtensionGetterAST : public cPtr_semanticDeclaratio
 } ;
 
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum equatableComparableExtension
 //--------------------------------------------------------------------------------------------------
@@ -3074,6 +3075,7 @@ class GGS_equatableComparableExtension final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableComparableExtension ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @equatableExtensionMap map
@@ -5039,6 +5041,7 @@ class GGS_bool callExtensionGetter_isLinear (const class cPtr_abstractSyntaxInst
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @uselessEntityLocationMap map
 //--------------------------------------------------------------------------------------------------
@@ -5395,6 +5398,7 @@ class GGS_uselessEntityLocationMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @headerCompositionMap map
@@ -5758,6 +5762,7 @@ class GGS_headerCompositionMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @headerRepartitionMap map
@@ -6826,6 +6831,7 @@ class GGS_typeDumpGenerationTemplate final {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
 //   enum typeDefinition
 //--------------------------------------------------------------------------------------------------
@@ -7125,6 +7131,7 @@ class GGS_unifiedTypeMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalExplicitTokenListMap map
@@ -7771,6 +7778,7 @@ class GGS_sortedTokenArray final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedTokenArray ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalExplicitTokenListMapMap map
 //--------------------------------------------------------------------------------------------------
@@ -8159,6 +8167,7 @@ class GGS_lexicalExplicitTokenListMapMap_2E_element_3F_ : public AC_GALGAS_root 
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMapMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalMessageMap map
 //--------------------------------------------------------------------------------------------------
@@ -8529,6 +8538,7 @@ class GGS_lexicalMessageMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 //   enum lexicalArgumentModeAST

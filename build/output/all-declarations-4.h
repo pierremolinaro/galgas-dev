@@ -269,6 +269,7 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final : public AC_GALGAS_root
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalFunctionFormalArgumentAST_5D_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalFunctionMap map
 //--------------------------------------------------------------------------------------------------
@@ -632,6 +633,7 @@ class GGS_lexicalFunctionMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalTagMap map
 //--------------------------------------------------------------------------------------------------
@@ -944,6 +946,7 @@ class GGS_lexicalTagMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTagMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalRoutineMap map
@@ -1516,6 +1519,7 @@ class GGS_lexicalRoutineMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element_3F_ ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalMap map
 //--------------------------------------------------------------------------------------------------
@@ -1853,6 +1857,7 @@ class GGS_terminalMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap_2E_element_3F_ ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalAttributeMap map
@@ -6585,6 +6590,7 @@ class GGS_withLexiqueAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_withLexiqueAST ;
 
+
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMap map
 //--------------------------------------------------------------------------------------------------
@@ -8167,6 +8173,7 @@ class GGS_guiAnalysisContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_guiAnalysisContext ;
+
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @optionComponentMapForGeneration map

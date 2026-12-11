@@ -3,9 +3,9 @@
 //--------------------------------------------------------------------------------------------------
 #(
   for (key) in UNICODE_STRINGS_SET do
-   if [key count] > 0 then
-   )#\n//--- Unicode string for '$#(![key utf8RepresentationWithoutDelimiters])#$'\n#(
-   )#static const std::initializer_list <utf32> kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(![key identifierRepresentation])# = #( ![key utf32Representation !withZeroTerminator: false])# ;\n#(
+   if [key.count > 0 then
+   )#\n//--- Unicode string for '$#(!key utf8RepresentationWithoutDelimiters])#$'\n#(
+   )#static const std::initializer_list <utf32> kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!key.identifierRepresentation)# = #( !key utf32Representation !withZeroTerminator: false])# ;\n#(
    end
   end
 )#
@@ -14,11 +14,11 @@
 //--------------------------------------------------------------------------------------------------
 
 #( for (rep) in TEMPLATE_REPLACEMENT_LIST
-    before )#static const TemplateDelimiter #(!GRAMMAR_IDENTIFIER)#_kTemplateReplacementArray [#(![[TEMPLATE_REPLACEMENT_LIST count] string])#] = {\n#(
+    before )#static const TemplateDelimiter #(!GRAMMAR_IDENTIFIER)#_kTemplateReplacementArray [#(![TEMPLATE_REPLACEMENT_LIST.count string])#] = {\n#(
     do
-      )#  TemplateDelimiter (kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(![rep.mMatchString identifierRepresentation])#, #(![[rep.mMatchString count] string])#, #(
-      )#kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(![rep.mReplacementString identifierRepresentation])#, #(![[rep.mReplacementString count] string])#, #(
-      if [rep.mReplacementFunction count] == 0 then
+      )#  TemplateDelimiter (kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!rep.mMatchString.identifierRepresentation)#, #(![rep.mMatchString.count string])#, #(
+      )#kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!rep.mReplacementString.identifierRepresentation)#, #(![rep.mReplacementString.count string])#, #(
+      if [rep.mReplacementFunction.count == 0 then
         )#nullptr#(
       else
         )#scanner_routine_#(!rep.mReplacementFunction.string
