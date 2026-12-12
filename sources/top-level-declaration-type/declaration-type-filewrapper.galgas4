@@ -629,22 +629,3 @@ private proc recursivlyEnumerateRegularFile (let @wrapperFileMap inFilewrapperFi
 }
 
 //--------------------------------------------------------------------------------------------------
-
-proc templateInstructionListAnalysis_EX (let @lstring inUsefulnessCallerEntityName,
-                                         ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                         let @templateAnalysisContext inAnalysisContext,
-                                         ?!@unifiedTypeMap ioTypeMap,
-                                         let [@templateInstructionAST_EX] inInstructionList,
-                                         ?![@templateInstructionForGeneration] ioInstructionList) {
-  for instruction in inInstructionList do
-    instruction.templateInstructionAnalysis
-      (inUsefulnessCallerEntityName,
-      !?ioUsefulEntitiesGraph,
-      inAnalysisContext,
-      !?ioTypeMap,
-      !?ioInstructionList
-    )
-  end
-}
-
-//--------------------------------------------------------------------------------------------------

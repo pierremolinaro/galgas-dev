@@ -47,18 +47,6 @@ proc generateInstructionList
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @templateInstructionForGeneration {
-
-  abstract proc templateCodeGeneration (?!@string ioGeneratedCode,
-                                        ?!@stringset ioInclusionSet,
-                                        ?!@u32 _ioTemporaryVariableIndex,
-                                        ?!@stringset _ioUnusedVariableCppNameSet,
-                                        ?!@bool _ioUseColumnMarker)
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
 abstract class @semanticExpressionForGeneration {
   public let @unifiedTypeMapEntry mResultType
   public let @location mLocation

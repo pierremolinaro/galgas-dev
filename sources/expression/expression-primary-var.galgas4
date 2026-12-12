@@ -107,29 +107,3 @@ final class @varInExpressionForGeneration : @semanticExpressionForGeneration {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-final class @globalConstantInExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @string mGlobalConstantName
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc generateExpression (?!@string _ioGeneratedCode,
-                                    ?!@stringset ioInclusionSet,
-                                    ?!@u32 _ioTemporaryVariableIndex,
-                                    ?!@stringset ioUnusedVariableCppNameSet,
-                                    !@string outCppExpression) {
-  //--- Add return type header
-    self.mResultType.addHeaderFileName (!?ioInclusionSet)
-  //--- Add function header
-    ioInclusionSet ++= "func-" + self.mGlobalConstantName.fileNameRepresentation
-  //---
-    outCppExpression = "function_" + self.mGlobalConstantName + " (inCompiler COMMA_HERE)"
-    !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
-
-//--------------------------------------------------------------------------------------------------

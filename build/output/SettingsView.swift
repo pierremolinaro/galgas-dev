@@ -11,20 +11,19 @@ import UniformTypeIdentifiers
 extension UTType {
   nonisolated static let galgas_34_ = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".galgas4")
   nonisolated static let galgas_34_project = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".galgas4project")
-  nonisolated static let galgasTemplate = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".galgastemplate")
 }
 
 //--------------------------------------------------------------------------------------------------
 
 extension ProjectDocument {
-  static let readableContentTypes : [UTType] = [.galgas_34_, .galgas_34_project, .galgasTemplate]
+  static let readableContentTypes : [UTType] = [.galgas_34_, .galgas_34_project]
 }
 
 //--------------------------------------------------------------------------------------------------
 //    Project file extensions
 //--------------------------------------------------------------------------------------------------
 
-let projectFileExtensions = Set (["galgas4", "galgas4project", "galgastemplate"])
+let projectFileExtensions = Set (["galgas4", "galgas4project"])
 
 //--------------------------------------------------------------------------------------------------
 //   Scanner for a given extension
@@ -37,8 +36,6 @@ let projectFileExtensions = Set (["galgas4", "galgas4project", "galgastemplate"]
     result = ScannerFor_galgasScanner4 ()
   }else if fileExtension == "galgas4project" {
     result = ScannerFor_projectComponentScanner ()
-  }else if fileExtension == "galgastemplate" {
-    result = ScannerFor_galgasTemplateScanner ()
   }
   return result
 }
@@ -285,20 +282,6 @@ let gPopUpData_galgasScanner4 : [[UInt16]] = [
 //--------------------------------------------------------------------------------------------------
 
 let gLineComment_galgasScanner4 : String? = "//"
-
-//--------------------------------------------------------------------------------------------------
-//   Popup list data for 'galgasTemplateScanner' lexique
-//--------------------------------------------------------------------------------------------------
-
-let gPopUpData_galgasTemplateScanner : [[UInt16]] = [
-
-]
-
-//--------------------------------------------------------------------------------------------------
-//   Block Comment for 'galgasTemplateScanner' lexique
-//--------------------------------------------------------------------------------------------------
-
-let gLineComment_galgasTemplateScanner : String? = nil
 
 
 //--------------------------------------------------------------------------------------------------

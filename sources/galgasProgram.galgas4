@@ -91,19 +91,6 @@ grammar galgas4Grammar ?sourceFilePath: @lstring inSourceFile {
 
 //--------------------------------------------------------------------------------------------------
 //
-//          Template
-//
-//--------------------------------------------------------------------------------------------------
-
-case . "galgasTemplate"
-#errorMessage "a GALGAS Template source file"
-grammar templateGrammar
-?sourceFilePath:@lstring inSourceFile {
-  grammar templateGrammar (?*) in inSourceFile
-}
-
-//--------------------------------------------------------------------------------------------------
-//
 //          galgas Project
 //
 //--------------------------------------------------------------------------------------------------

@@ -94,20 +94,6 @@ gui cocoa {
     label $\$terminal\$$, $!selector:$ -
     label $\$terminal\$$, $error$ -
 
-//    textMacro "Map" :
-//      "map @type {\n"
-//      "  public let @aType mProperty\n"
-//      "  #insertSetter insertKey #errorMessage \"the '%K' key is already declared in %L\"\n"
-//      "  #searchMethod searchKey #errorMessage \"there is no '%K' key\"\n"
-//      "}\n"
-  }
-
-  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  with lexique galgasTemplateScanner {
-    fileExtension : "galgasTemplate"
-    title: "Template"
-
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

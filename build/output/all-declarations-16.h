@@ -10,790 +10,614 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine lexicalUnicodeTestFunctionAnalysis!
+//   Routine analyzeSyntaxInstructionList?&?&????????&&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_lexicalUnicodeTestFunctionAnalysis_21_ (class GGS_stringset & outArgument0,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
+void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F__3F__3F__26__26__21_ (const class GGS_lstring constinArgument0,
+                                                                                                       class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                                                       const class GGS_analysisContext constinArgument2,
+                                                                                                       class GGS_unifiedTypeMap & ioArgument3,
+                                                                                                       const class GGS_bool constinArgument4,
+                                                                                                       const class GGS_terminalMap constinArgument5,
+                                                                                                       const class GGS_string constinArgument6,
+                                                                                                       const class GGS_nonterminalMap constinArgument7,
+                                                                                                       const class GGS_string constinArgument8,
+                                                                                                       const class GGS__5B_syntaxInstructionAST_5D_ constinArgument9,
+                                                                                                       const class GGS_location constinArgument10,
+                                                                                                       const class GGS_stringset constinArgument11,
+                                                                                                       class GGS_localVarManager & ioArgument12,
+                                                                                                       class GGS_u_33__32_ & ioArgument13,
+                                                                                                       class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument14,
+                                                                                                       Compiler * inCompiler
+                                                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function gLexicalTypeMap
+//  Function compareSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalTypeMap function_gLexicalTypeMap (Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
+class GGS_bool function_compareSyntaxSignature (const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument0,
+                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument1,
+                                                const class GGS_location & constinArgument2,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine buildLexicalPropertyMap??&
+//   Routine enterInstanceMethodWithoutArgument&?methodName?
 //--------------------------------------------------------------------------------------------------
 
-void routine_buildLexicalPropertyMap_3F__3F__26_ (const class GGS_lexicalTypeMap constinArgument0,
-                                                  const class GGS__5B_lexicalAttributeAST_5D_ constinArgument1,
-                                                  class GGS_lexicalAttributeMap & ioArgument2,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
+void routine_enterInstanceMethodWithoutArgument_26__3F_methodName_3F_ (class GGS_instanceMethodMap & ioArgument0,
+                                                                       const class GGS_string constinArgument1,
+                                                                       const class GGS_bool constinArgument2,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function headerZone2
+//   Routine enterInstanceMethodWithInputArgument&&?inputArgTypeName?inputArgName?methodName?
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_headerZone_32_ (const class GGS_string & constinArgument0,
-                                          const class GGS__5B_lexicalListDeclarationAST_5D_ & constinArgument1,
-                                          const class GGS_lexiqueAnalysisContext & constinArgument2,
-                                          const class GGS__5B_indexingAST_5D_ & constinArgument3,
-                                          const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument4,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
+void routine_enterInstanceMethodWithInputArgument_26__26__3F_inputArgTypeName_3F_inputArgName_3F_methodName_3F_ (class GGS_instanceMethodMap & ioArgument0,
+                                                                                                                 class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                 const class GGS_string constinArgument2,
+                                                                                                                 const class GGS_string constinArgument3,
+                                                                                                                 const class GGS_string constinArgument4,
+                                                                                                                 const class GGS_bool constinArgument5,
+                                                                                                                 Compiler * inCompiler
+                                                                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function implementationZone2Galgas3
+//   Routine enterBaseFinalGetterWithoutArgument&&?getterName?returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_implementationZone_32_Galgas_33_ (const class GGS_string & constinArgument0,
-                                                            const class GGS_bool & constinArgument1,
-                                                            const class GGS_lexicalAttributeMap & constinArgument2,
-                                                            const class GGS_lexicalMessageMap & constinArgument3,
-                                                            const class GGS__5B_terminalAST_5D_ & constinArgument4,
-                                                            const class GGS_lexicalExplicitTokenListMapMap & constinArgument5,
-                                                            const class GGS_stringset & constinArgument6,
-                                                            const class GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument7,
-                                                            const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument8,
-                                                            const class GGS_lexiqueAnalysisContext & constinArgument9,
-                                                            const class GGS__5B_templateDelimitor_32_AST_5D_ & constinArgument10,
-                                                            const class GGS_string & constinArgument11,
-                                                            const class GGS__5B_templateReplacementAST_5D_ & constinArgument12,
+void routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                   class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                   const class GGS_string constinArgument2,
+                                                                                                                   const class GGS_string constinArgument3,
+                                                                                                                   const class GGS_bool constinArgument4,
+                                                                                                                   Compiler * inCompiler
+                                                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterInheritedGetterWithoutArgument&&?getterName?returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterInheritedGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                   class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                   const class GGS_string constinArgument2,
+                                                                                                                   const class GGS_string constinArgument3,
+                                                                                                                   const class GGS_bool constinArgument4,
+                                                                                                                   Compiler * inCompiler
+                                                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterInheritedGetterWithArgument&&?getterName?argumentTypeName?argumentName?returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterInheritedGetterWithArgument_26__26__3F_getterName_3F_argumentTypeName_3F_argumentName_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                                                    class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                    const class GGS_string constinArgument2,
+                                                                                                                                                    const class GGS_string constinArgument3,
+                                                                                                                                                    const class GGS_string constinArgument4,
+                                                                                                                                                    const class GGS_string constinArgument5,
+                                                                                                                                                    const class GGS_bool constinArgument6,
+                                                                                                                                                    Compiler * inCompiler
+                                                                                                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseGetterWithArgument&&?getterName?argumentTypeName?argumentName?returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argumentTypeName_3F_argumentName_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                                               class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                               const class GGS_string constinArgument2,
+                                                                                                                                               const class GGS_string constinArgument3,
+                                                                                                                                               const class GGS_string constinArgument4,
+                                                                                                                                               const class GGS_string constinArgument5,
+                                                                                                                                               const class GGS_bool constinArgument6,
+                                                                                                                                               Compiler * inCompiler
+                                                                                                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseGetterWith2Arguments&&??????returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseGetterWith_32_Arguments_26__26__3F__3F__3F__3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                      class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                      const class GGS_string constinArgument2,
+                                                                                                                      const class GGS_string constinArgument3,
+                                                                                                                      const class GGS_string constinArgument4,
+                                                                                                                      const class GGS_string constinArgument5,
+                                                                                                                      const class GGS_string constinArgument6,
+                                                                                                                      const class GGS_string constinArgument7,
+                                                                                                                      const class GGS_bool constinArgument8,
+                                                                                                                      Compiler * inCompiler
+                                                                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseGetterWithoutArgument&&?getterName?returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                              class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                              const class GGS_string constinArgument2,
+                                                                                                              const class GGS_string constinArgument3,
+                                                                                                              const class GGS_bool constinArgument4,
+                                                                                                              Compiler * inCompiler
+                                                                                                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseGetterWithArgument&&?getterName?argSelector?argType?argName?returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F_argType_3F_argName_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                                                class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                const class GGS_string constinArgument2,
+                                                                                                                                                const class GGS_string constinArgument3,
+                                                                                                                                                const class GGS_string constinArgument4,
+                                                                                                                                                const class GGS_string constinArgument5,
+                                                                                                                                                const class GGS_string constinArgument6,
+                                                                                                                                                const class GGS_bool constinArgument7,
+                                                                                                                                                Compiler * inCompiler
+                                                                                                                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseFinalGetterWithArgument&&?getterName???returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                        class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                        const class GGS_string constinArgument2,
+                                                                                                                        const class GGS_string constinArgument3,
+                                                                                                                        const class GGS_string constinArgument4,
+                                                                                                                        const class GGS_string constinArgument5,
+                                                                                                                        const class GGS_bool constinArgument6,
+                                                                                                                        Compiler * inCompiler
+                                                                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseGetterWith2Arguments&&?getterName?arg1Selector?arg1TypeName?arg1Name?arg2Selector?arg2TypeName?arg2Name?returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseGetterWith_32_Arguments_26__26__3F_getterName_3F_arg_31_Selector_3F_arg_31_TypeName_3F_arg_31_Name_3F_arg_32_Selector_3F_arg_32_TypeName_3F_arg_32_Name_3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                                                                                                                          class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                                                                                          const class GGS_string constinArgument2,
+                                                                                                                                                                                                                          const class GGS_string constinArgument3,
+                                                                                                                                                                                                                          const class GGS_string constinArgument4,
+                                                                                                                                                                                                                          const class GGS_string constinArgument5,
+                                                                                                                                                                                                                          const class GGS_string constinArgument6,
+                                                                                                                                                                                                                          const class GGS_string constinArgument7,
+                                                                                                                                                                                                                          const class GGS_string constinArgument8,
+                                                                                                                                                                                                                          const class GGS_string constinArgument9,
+                                                                                                                                                                                                                          const class GGS_bool constinArgument10,
+                                                                                                                                                                                                                          Compiler * inCompiler
+                                                                                                                                                                                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseFinalGetterWith2Arguments&&?getterName?????returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseFinalGetterWith_32_Arguments_26__26__3F_getterName_3F__3F__3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                                     class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                     const class GGS_string constinArgument2,
+                                                                                                                                     const class GGS_string constinArgument3,
+                                                                                                                                     const class GGS_string constinArgument4,
+                                                                                                                                     const class GGS_string constinArgument5,
+                                                                                                                                     const class GGS_string constinArgument6,
+                                                                                                                                     const class GGS_string constinArgument7,
+                                                                                                                                     const class GGS_bool constinArgument8,
+                                                                                                                                     Compiler * inCompiler
+                                                                                                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterBaseFinalGetterWith3Arguments&&????????returnedTypeName?hasCompilerArgument
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterBaseFinalGetterWith_33_Arguments_26__26__3F__3F__3F__3F__3F__3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (class GGS_getterMap & ioArgument0,
+                                                                                                                                   class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                   const class GGS_string constinArgument2,
+                                                                                                                                   const class GGS_string constinArgument3,
+                                                                                                                                   const class GGS_string constinArgument4,
+                                                                                                                                   const class GGS_string constinArgument5,
+                                                                                                                                   const class GGS_string constinArgument6,
+                                                                                                                                   const class GGS_string constinArgument7,
+                                                                                                                                   const class GGS_string constinArgument8,
+                                                                                                                                   const class GGS_string constinArgument9,
+                                                                                                                                   const class GGS_bool constinArgument10,
+                                                                                                                                   Compiler * inCompiler
+                                                                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine commonGetterMapForAllTypes&!
+//--------------------------------------------------------------------------------------------------
+
+void routine_commonGetterMapForAllTypes_26__21_ (class GGS_unifiedTypeMap & ioArgument0,
+                                                 class GGS_getterMap & outArgument1,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterClassFunctionWithoutArgument&&?name?resultTypeName?hasLexiqueArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (class GGS_classFunctionMap & ioArgument0,
+                                                                                                   class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                   const class GGS_string constinArgument2,
+                                                                                                   const class GGS_string constinArgument3,
+                                                                                                   const class GGS_bool constinArgument4,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterClassFunctionWithArgument&&?name?argTypeName?argName?resultTypeName?hasLexiqueArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterClassFunctionWithArgument_26__26__3F_name_3F_argTypeName_3F_argName_3F_resultTypeName_3F_hasLexiqueArg (class GGS_classFunctionMap & ioArgument0,
+                                                                                                                          class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                          const class GGS_string constinArgument2,
+                                                                                                                          const class GGS_string constinArgument3,
+                                                                                                                          const class GGS_string constinArgument4,
+                                                                                                                          const class GGS_string constinArgument5,
+                                                                                                                          const class GGS_bool constinArgument6,
+                                                                                                                          Compiler * inCompiler
+                                                                                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterClassFunctionWith3Arguments&&?name?argTypeName1?argName1?argTypeName2?argName2?argTypeName3?argName3?resultTypeName?hasLexiqueArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterClassFunctionWith_33_Arguments_26__26__3F_name_3F_argTypeName_31__3F_argName_31__3F_argTypeName_32__3F_argName_32__3F_argTypeName_33__3F_argName_33__3F_resultTypeName_3F_hasLexiqueArg (class GGS_classFunctionMap & ioArgument0,
+                                                                                                                                                                                                           class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                                                                           const class GGS_string constinArgument2,
+                                                                                                                                                                                                           const class GGS_string constinArgument3,
+                                                                                                                                                                                                           const class GGS_string constinArgument4,
+                                                                                                                                                                                                           const class GGS_string constinArgument5,
+                                                                                                                                                                                                           const class GGS_string constinArgument6,
+                                                                                                                                                                                                           const class GGS_string constinArgument7,
+                                                                                                                                                                                                           const class GGS_string constinArgument8,
+                                                                                                                                                                                                           const class GGS_string constinArgument9,
+                                                                                                                                                                                                           const class GGS_bool constinArgument10,
+                                                                                                                                                                                                           Compiler * inCompiler
+                                                                                                                                                                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterModifierWithoutArgument&??compilerArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterModifierWithoutArgument_26__3F__3F_compilerArg (class GGS_setterMap & ioArgument0,
+                                                                  const class GGS_string constinArgument1,
+                                                                  const class GGS_bool constinArgument2,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterClassFunctionWith2Arguments&&?name?argLabel1?argTypeName1?argName1?argLabel2?argTypeName2?argName2?resultTypeName?hasLexiqueArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterClassFunctionWith_32_Arguments_26__26__3F_name_3F_argLabel_31__3F_argTypeName_31__3F_argName_31__3F_argLabel_32__3F_argTypeName_32__3F_argName_32__3F_resultTypeName_3F_hasLexiqueArg (class GGS_classFunctionMap & ioArgument0,
+                                                                                                                                                                                                         class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                                                                         const class GGS_string constinArgument2,
+                                                                                                                                                                                                         const class GGS_string constinArgument3,
+                                                                                                                                                                                                         const class GGS_string constinArgument4,
+                                                                                                                                                                                                         const class GGS_string constinArgument5,
+                                                                                                                                                                                                         const class GGS_string constinArgument6,
+                                                                                                                                                                                                         const class GGS_string constinArgument7,
+                                                                                                                                                                                                         const class GGS_string constinArgument8,
+                                                                                                                                                                                                         const class GGS_string constinArgument9,
+                                                                                                                                                                                                         const class GGS_bool constinArgument10,
+                                                                                                                                                                                                         Compiler * inCompiler
+                                                                                                                                                                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterModifierWithInputArgument&&?argTypeName?argName?setterName?compilerArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterModifierWithInputArgument_26__26__3F_argTypeName_3F_argName_3F_setterName_3F_compilerArg (class GGS_setterMap & ioArgument0,
+                                                                                                            class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                            const class GGS_string constinArgument2,
+                                                                                                            const class GGS_string constinArgument3,
+                                                                                                            const class GGS_string constinArgument4,
+                                                                                                            const class GGS_bool constinArgument5,
+                                                                                                            Compiler * inCompiler
+                                                                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterModifierWithOutputAndInputArguments&&?outputArgTypeName?outputArgName?inputArgTypeName?inputArgName?setterName?compilerArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterModifierWithOutputAndInputArguments_26__26__3F_outputArgTypeName_3F_outputArgName_3F_inputArgTypeName_3F_inputArgName_3F_setterName_3F_compilerArg (class GGS_setterMap & ioArgument0,
+                                                                                                                                                                      class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                                      const class GGS_string constinArgument2,
+                                                                                                                                                                      const class GGS_string constinArgument3,
+                                                                                                                                                                      const class GGS_string constinArgument4,
+                                                                                                                                                                      const class GGS_string constinArgument5,
+                                                                                                                                                                      const class GGS_string constinArgument6,
+                                                                                                                                                                      const class GGS_bool constinArgument7,
+                                                                                                                                                                      Compiler * inCompiler
+                                                                                                                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterModifierWith2InputArguments&&?arg1TypeName?arg1Name?arg2TypeName?arg2Name?setterName?compilerArg
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterModifierWith_32_InputArguments_26__26__3F_arg_31_TypeName_3F_arg_31_Name_3F_arg_32_TypeName_3F_arg_32_Name_3F_setterName_3F_compilerArg (class GGS_setterMap & ioArgument0,
+                                                                                                                                                           class GGS_unifiedTypeMap & ioArgument1,
+                                                                                                                                                           const class GGS_string constinArgument2,
+                                                                                                                                                           const class GGS_string constinArgument3,
+                                                                                                                                                           const class GGS_string constinArgument4,
+                                                                                                                                                           const class GGS_string constinArgument5,
+                                                                                                                                                           const class GGS_string constinArgument6,
+                                                                                                                                                           const class GGS_bool constinArgument7,
+                                                                                                                                                           Compiler * inCompiler
+                                                                                                                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function optionTypeHeader1
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                const class GGS_string & constinArgument1,
+                                                const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
+                                                const class GGS__5B_projectBuildOption_5D_ & constinArgument4,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function optionTypeSpecificImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_optionTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                            const class GGS__5B_projectBuildOption_5D_ & constinArgument1,
+                                                            const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                            const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function lexiqueNameForUsefulEntitiesGraph
+//  Function optionImplementationSwiftUI
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_lexiqueNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
+class GGS_string function_optionImplementationSwiftUI (const class GGS__5B_projectBuildOption_5D_ & constinArgument0,
+                                                       const class GGS__5B_projectBuildOption_5D_ & constinArgument1,
+                                                       const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function lexiqueSwiftUIImplementationZone2
+//  Function buildOptionTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_lexiqueSwiftUIImplementationZone_32_ (const class GGS_string & constinArgument0,
-                                                                const class GGS_lexicalAttributeMap & constinArgument1,
-                                                                const class GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument2,
-                                                                const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument3,
-                                                                const class GGS_lexiqueAnalysisContext & constinArgument4,
-                                                                const class GGS__5B_templateReplacementAST_5D_ & constinArgument5,
-                                                                const class GGS__5B_indexingAST_5D_ & constinArgument6,
-                                                                const class GGS__5B_templateDelimitor_32_AST_5D_ & constinArgument7,
-                                                                const class GGS_u_33__32_ & constinArgument8,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine buildLexicalFunctionMap!
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildLexicalFunctionMap_21_ (class GGS_lexicalFunctionMap & outArgument0,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine buildLexicalRoutineMap!
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildLexicalRoutineMap_21_ (class GGS_lexicalRoutineMap & outArgument0,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function gSwiftLexicalStyleFileName
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_gSwiftLexicalStyleFileName (Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine updateGalgasTargets?absoluteBuildDir?buildDirName?????appProductFileList?swiftAppProductFileList???&
-//--------------------------------------------------------------------------------------------------
-
-void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F__3F__3F_appProductFileList_3F_swiftAppProductFileList_3F__3F__3F__26_ (const class GGS_string constinArgument0,
-                                                                                                                                                       const class GGS_string constinArgument1,
-                                                                                                                                                       const class GGS_string constinArgument2,
-                                                                                                                                                       const class GGS_projectSettings constinArgument3,
-                                                                                                                                                       const class GGS__5B_string_5D_ constinArgument4,
-                                                                                                                                                       const class GGS__5B_string_5D_ constinArgument5,
-                                                                                                                                                       const class GGS__5B_string_5D_ constinArgument6,
-                                                                                                                                                       const class GGS__5B_string_5D_ constinArgument7,
-                                                                                                                                                       const class GGS__5B_string_5D_ constinArgument8,
-                                                                                                                                                       const class GGS_string constinArgument9,
-                                                                                                                                                       const class GGS_stringset constinArgument10,
-                                                                                                                                                       class GGS_stringset & ioArgument11,
-                                                                                                                                                       Compiler * inCompiler
-                                                                                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function json_file_list
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_json_5F_file_5F_list (const class GGS_stringset & constinArgument0,
-                                                const class GGS__5B_string_5D_ & constinArgument1,
-                                                const class GGS__5B_string_5D_ & constinArgument2,
-                                                const class GGS__5B_string_5D_ & constinArgument3,
-                                                const class GGS_string & constinArgument4,
-                                                const class GGS_string & constinArgument5,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function makefile_info_plist
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_makefile_5F_info_5F_plist (const class GGS_string & constinArgument0,
+class GGS_string function_buildOptionTypeHeader_31_ (const class GGS_string & constinArgument0,
                                                      const class GGS_string & constinArgument1,
-                                                     const class GGS_string & constinArgument2,
-                                                     const class GGS_stringset & constinArgument3,
-                                                     const class GGS_string & constinArgument4,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function project_header
+//  Function buildOptionTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_project_5F_header (const class GGS_string & constinArgument0,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function swiftUILexicalStyles
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_swiftUILexicalStyles (const class GGS_sortedLexicalStyleArray & constinArgument0,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateArm64LinuxMakefileTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateArm_36__34_LinuxMakefileTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                             const class GGS_string constinArgument1,
-                                                                             const class GGS_string constinArgument2,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateGalgasCodeBlocksLinuxI686Target??buildDirName?????
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateGalgasCodeBlocksLinuxI_36__38__36_Target_3F__3F_buildDirName_3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                                                       const class GGS_string constinArgument1,
-                                                                                                       const class GGS_string constinArgument2,
-                                                                                                       const class GGS__5B_string_5D_ constinArgument3,
-                                                                                                       const class GGS_string constinArgument4,
-                                                                                                       const class GGS__5B_string_5D_ constinArgument5,
-                                                                                                       const class GGS_string constinArgument6,
-                                                                                                       Compiler * inCompiler
-                                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateGalgasCodeBlocksLinuxX86_64Target??buildDirName?????
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateGalgasCodeBlocksLinuxX_38__36__5F__36__34_Target_3F__3F_buildDirName_3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                                                               const class GGS_string constinArgument1,
-                                                                                                               const class GGS_string constinArgument2,
-                                                                                                               const class GGS__5B_string_5D_ constinArgument3,
-                                                                                                               const class GGS_string constinArgument4,
-                                                                                                               const class GGS__5B_string_5D_ constinArgument5,
-                                                                                                               const class GGS_string constinArgument6,
-                                                                                                               Compiler * inCompiler
-                                                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateGalgasCodeBlocksWindowsTarget??buildDirName???libpmPath??
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateGalgasCodeBlocksWindowsTarget_3F__3F_buildDirName_3F__3F__3F_libpmPath_3F__3F_ (const class GGS_string constinArgument0,
-                                                                                                     const class GGS_string constinArgument1,
-                                                                                                     const class GGS_string constinArgument2,
-                                                                                                     const class GGS__5B_string_5D_ constinArgument3,
-                                                                                                     const class GGS_string constinArgument4,
-                                                                                                     const class GGS__5B_string_5D_ constinArgument5,
-                                                                                                     const class GGS_string constinArgument6,
-                                                                                                     Compiler * inCompiler
-                                                                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileLinux32OnMacOSXTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileLinux_33__32_OnMacOSXTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                                  const class GGS_string constinArgument1,
-                                                                                  const class GGS_string constinArgument2,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileLinux64OnMacOSXTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileLinux_36__34_OnMacOSXTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                                  const class GGS_string constinArgument1,
-                                                                                  const class GGS_string constinArgument2,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileMacTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileMacTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                const class GGS_string constinArgument1,
-                                                                const class GGS_string constinArgument2,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileMinGWOnMacOSXTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileMinGWOnMacOSXTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                          const class GGS_string constinArgument1,
-                                                                          const class GGS_string constinArgument2,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileUnixTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileUnixTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                 const class GGS_string constinArgument1,
-                                                                 const class GGS_string constinArgument2,
+class GGS_string function_buildOptionTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                                 const class GGS__5B_projectBuildOption_5D_ & constinArgument1,
+                                                                 const class GGS__5B_projectBuildOption_5D_ & constinArgument2,
+                                                                 const class GGS__5B_projectBuildOption_5D_ & constinArgument3,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine updateLIBPMatPath?
+//   Routine appendPredefinedArrayTypeAST&?
 //--------------------------------------------------------------------------------------------------
 
-void routine_updateLIBPMatPath_3F_ (const class GGS_string constinArgument0,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function transformLabelMap
-//--------------------------------------------------------------------------------------------------
-
-class GGS_nonterminalSymbolLabelMapForGrammarAnalysis function_transformLabelMap (const class GGS__5B_nonTerminalLabelAST_5D_ & constinArgument0,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine transformInstructionListForGrammarAnalysis?&usedTerminalMap?nonTerminalSymbolMap&addedTerminalIndex&
-//--------------------------------------------------------------------------------------------------
-
-void routine_transformInstructionListForGrammarAnalysis_3F__26_usedTerminalMap_3F_nonTerminalSymbolMap_26_addedTerminalIndex_26_ (const class GGS__5B_syntaxInstructionAST_5D_ constinArgument0,
-                                                                                                                                  class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument1,
-                                                                                                                                  const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument2,
-                                                                                                                                  class GGS_u_33__32_ & ioArgument3,
-                                                                                                                                  class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & ioArgument4,
-                                                                                                                                  Compiler * inCompiler
-                                                                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_debug_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_debug_5F_unix (Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_lto_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_lto_5F_unix (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_release_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_release_5F_unix (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_unix (const class GGS_string & constinArgument0,
-                                         const class GGS_string & constinArgument1,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function build_verbose_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_build_5F_verbose_5F_unix (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function clean_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_clean_5F_unix (Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function install_unix
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_install_5F_unix (Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine enterClassMethodWithInputArgument&&?methodName?argType?argName?compilerArgument
-//--------------------------------------------------------------------------------------------------
-
-void routine_enterClassMethodWithInputArgument_26__26__3F_methodName_3F_argType_3F_argName_3F_compilerArgument (class GGS_classMethodMap & ioArgument0,
-                                                                                                                class GGS_unifiedTypeMap & ioArgument1,
-                                                                                                                const class GGS_string constinArgument2,
-                                                                                                                const class GGS_string constinArgument3,
-                                                                                                                const class GGS_string constinArgument4,
-                                                                                                                const class GGS_bool constinArgument5,
-                                                                                                                Compiler * inCompiler
-                                                                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine enterClassMethodWithStringInputArgument&&?classMethod?argName?compilerArg
-//--------------------------------------------------------------------------------------------------
-
-void routine_enterClassMethodWithStringInputArgument_26__26__3F_classMethod_3F_argName_3F_compilerArg (class GGS_classMethodMap & ioArgument0,
-                                                                                                       class GGS_unifiedTypeMap & ioArgument1,
-                                                                                                       const class GGS_string constinArgument2,
-                                                                                                       const class GGS_string constinArgument3,
-                                                                                                       const class GGS_bool constinArgument4,
-                                                                                                       Compiler * inCompiler
-                                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function syntaxAnalyserClassDeclaration
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_syntaxAnalyserClassDeclaration (const class GGS_string & constinArgument0,
-                                                          const class GGS_string & constinArgument1,
-                                                          const class GGS_nonterminalMap & constinArgument2,
-                                                          const class GGS__5B_ruleDeclarationAST_5D_ & constinArgument3,
-                                                          const class GGS__5B_u_33__32__5D_ & constinArgument4,
-                                                          const class GGS_bool & constinArgument5,
-                                                          const class GGS_bool & constinArgument6,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function syntaxSignatureOfInstructionList
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_semanticInstructionForGeneration_5D_ function_syntaxSignatureOfInstructionList (const class GGS_string & constinArgument0,
-                                                                                              const class GGS__5B_semanticInstructionForGeneration_5D_ & constinArgument1,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateProcedure?static?&???????!
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateProcedure_3F_static_3F__26__3F__3F__3F__3F__3F__3F__3F__21_ (const class GGS_bool constinArgument0,
-                                                                                  const class GGS_string constinArgument1,
-                                                                                  class GGS_stringset & ioArgument2,
-                                                                                  const class GGS__5B_formalParameterForGeneration_5D_ constinArgument3,
-                                                                                  const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument4,
-                                                                                  const class GGS_bool constinArgument5,
-                                                                                  const class GGS_string constinArgument6,
-                                                                                  const class GGS_bool constinArgument7,
-                                                                                  const class GGS_bool constinArgument8,
-                                                                                  const class GGS_bool constinArgument9,
-                                                                                  class GGS_string & outArgument10,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateFunction?&??????static?const!
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateFunction_3F__26__3F__3F__3F__3F__3F__3F_static_3F_const_21_ (const class GGS_string constinArgument0,
-                                                                                  class GGS_stringset & ioArgument1,
-                                                                                  const class GGS__5B_formalInputParameterForGeneration_5D_ constinArgument2,
-                                                                                  const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument3,
-                                                                                  const class GGS_string constinArgument4,
-                                                                                  const class GGS_unifiedTypeMapEntry constinArgument5,
-                                                                                  const class GGS_string constinArgument6,
-                                                                                  const class GGS_bool constinArgument7,
-                                                                                  const class GGS_bool constinArgument8,
-                                                                                  class GGS_string & outArgument9,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateExtensionGetter?&?????!
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateExtensionGetter_3F__26__3F__3F__3F__3F__3F__21_ (const class GGS_string constinArgument0,
-                                                                      class GGS_stringset & ioArgument1,
-                                                                      const class GGS__5B_formalInputParameterForGeneration_5D_ constinArgument2,
-                                                                      const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument3,
-                                                                      const class GGS_string constinArgument4,
-                                                                      const class GGS_unifiedTypeMapEntry constinArgument5,
-                                                                      const class GGS_string constinArgument6,
-                                                                      class GGS_string & outArgument7,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateExtensionMethodNew?&???!
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateExtensionMethodNew_3F__26__3F__3F__3F__21_ (const class GGS_unifiedTypeMapEntry constinArgument0,
-                                                                 class GGS_stringset & ioArgument1,
-                                                                 const class GGS_string constinArgument2,
-                                                                 const class GGS__5B_formalParameterForGeneration_5D_ constinArgument3,
-                                                                 const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument4,
-                                                                 class GGS_string & outArgument5,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function unifiedClassBodyForType
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_unifiedClassBodyForType (const class GGS_string & constinArgument0,
-                                                   const class GGS_initializerMap & constinArgument1,
-                                                   const class GGS_classFunctionMap & constinArgument2,
-                                                   const class GGS_getterMap & constinArgument3,
-                                                   const class GGS_setterMap & constinArgument4,
-                                                   const class GGS_instanceMethodMap & constinArgument5,
-                                                   const class GGS_classMethodMap & constinArgument6,
-                                                   const class GGS_readSubscriptMap & constinArgument7,
-                                                   const class GGS_writeSubscriptMap & constinArgument8,
-                                                   const class GGS__5B_enumerationDescriptor_5D_ & constinArgument9,
-                                                   const class GGS_typeFeatures & constinArgument10,
-                                                   const class GGS_unifiedTypeMapEntry & constinArgument11,
-                                                   const class GGS_bool & constinArgument12,
+void routine_appendPredefinedArrayTypeAST_26__3F_ (class GGS_galgasDeclarationAST & ioArgument0,
+                                                   const class GGS_string constinArgument1,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function unifiedClassBodyForPackage
+//   Routine appendStructASTForRangeType&
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_unifiedClassBodyForPackage (const class GGS_classFunctionMap & constinArgument0,
-                                                      const class GGS_classMethodMap & constinArgument1,
+void routine_appendStructASTForRangeType_26_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine appendStructASTForTypeWithLocation&?
+//--------------------------------------------------------------------------------------------------
+
+void routine_appendStructASTForTypeWithLocation_26__3F_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
+                                                         const class GGS_string constinArgument1,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine append_stringString_StructAST&
+//--------------------------------------------------------------------------------------------------
+
+void routine_append_5F_stringString_5F_StructAST_26_ (class GGS__5B_semanticDeclarationAST_5D_ & ioArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function genericTypeImplementation
+//   Routine addExtensions????&&??isClass&&&&?acceptSetters
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_genericTypeImplementation (const class GGS_string & constinArgument0,
-                                                     const class GGS_string & constinArgument1,
-                                                     const class GGS_unifiedTypeMapEntry & constinArgument2,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
+void routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (const class GGS_extensionInitializerForBuildingContext constinArgument0,
+                                                                                                    const class GGS_extensionMethodMapForBuildingContext constinArgument1,
+                                                                                                    const class GGS_extensionGetterMapForBuildingContext constinArgument2,
+                                                                                                    const class GGS_extensionSetterMapForBuildingContext constinArgument3,
+                                                                                                    class GGS_semanticContext & ioArgument4,
+                                                                                                    class GGS_unifiedTypeMap & ioArgument5,
+                                                                                                    const class GGS_lstring constinArgument6,
+                                                                                                    const class GGS_bool constinArgument7,
+                                                                                                    class GGS_initializerMap & ioArgument8,
+                                                                                                    class GGS_getterMap & ioArgument9,
+                                                                                                    class GGS_setterMap & ioArgument10,
+                                                                                                    class GGS_instanceMethodMap & ioArgument11,
+                                                                                                    const class GGS_bool constinArgument12,
+                                                                                                    Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine generatePredefinedTypeFiles???&&&
+//   Routine handleNonTerminalDeclarations&?
 //--------------------------------------------------------------------------------------------------
 
-void routine_generatePredefinedTypeFiles_3F__3F__3F__26__26__26_ (const class GGS_string constinArgument0,
-                                                                  const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument1,
-                                                                  const class GGS_sortedLexicalStyleArray constinArgument2,
-                                                                  class GGS__5B_string_5D_ & ioArgument3,
-                                                                  class GGS__5B_string_5D_ & ioArgument4,
-                                                                  class GGS_stringset & ioArgument5,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
+void routine_handleNonTerminalDeclarations_26__3F_ (class GGS_nonTerminalSymbolMapForGrammarAnalysis & ioArgument0,
+                                                    const class GGS__5B_nonterminalDeclarationAST_5D_ constinArgument1,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function predefinedTypesImplementation
+//   Routine checkLabelMap????
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_predefinedTypesImplementation (const class GGS_sortedLexicalStyleArray & constinArgument0,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+void routine_checkLabelMap_3F__3F__3F__3F_ (const class GGS_location constinArgument0,
+                                            const class GGS__5B_nonTerminalLabelAST_5D_ constinArgument1,
+                                            const class GGS_location constinArgument2,
+                                            const class GGS_nonterminalSymbolLabelMapForGrammarAnalysis constinArgument3,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function primitiveTypesHeaderPrologue
+//   Routine handleNonTerminalDeclarationsFromRuleList&?
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_primitiveTypesHeaderPrologue (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function grammarRulesInTexDocumentTemplateDocument
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_grammarRulesInTexDocumentTemplateDocument (const class GGS_string & constinArgument0,
-                                                                     const class GGS_string & constinArgument1,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine emitProductionRulesInTexFile?????
-//--------------------------------------------------------------------------------------------------
-
-void routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                               const class GGS_string constinArgument1,
-                                                               const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument2,
-                                                               const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument3,
-                                                               const class GGS_lstring constinArgument4,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine checkUsefulEntities???
-//--------------------------------------------------------------------------------------------------
-
-void routine_checkUsefulEntities_3F__3F__3F_ (const class GGS_usefulEntitiesGraph constinArgument0,
-                                              const class GGS__5B_lstring_5D_ constinArgument1,
-                                              const class GGS_string constinArgument2,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function getterNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_getterNameForUsefulEntitiesGraph (const class GGS_string & constinArgument0,
-                                                             const class GGS_lstring & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function setterNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_setterNameForUsefulEntitiesGraph (const class GGS_string & constinArgument0,
-                                                             const class GGS_lstring & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function methodNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_methodNameForUsefulEntitiesGraph (const class GGS_string & constinArgument0,
-                                                             const class GGS_lstring & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function initializerNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_initializerNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                                  const class GGS_string & constinArgument1,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function equatableNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_equatableNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
+void routine_handleNonTerminalDeclarationsFromRuleList_26__3F_ (class GGS_nonTerminalSymbolMapForGrammarAnalysis & ioArgument0,
+                                                                const class GGS__5B_syntaxRuleAST_5D_ constinArgument1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function syntaxNameForUsefulEntitiesGraph
+//   Routine buildRuleList???&&&
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_syntaxNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+void routine_buildRuleList_3F__3F__3F__26__26__26_ (const class GGS_nonTerminalSymbolMapForGrammarAnalysis constinArgument0,
+                                                    const class GGS_lstring constinArgument1,
+                                                    const class GGS__5B_syntaxRuleAST_5D_ constinArgument2,
+                                                    class GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument3,
+                                                    class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & ioArgument4,
+                                                    class GGS_u_33__32_ & ioArgument5,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function functionNameForUsefulEntitiesGraph
+//   Routine compileBeforeClauseGalgas3&&?&?&
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_functionNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
+void routine_compileBeforeClauseGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B_lstring_5D_ & ioArgument0,
+                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                    const class GGS_analysisContext constinArgument2,
+                                                                    class GGS_unifiedTypeMap & ioArgument3,
+                                                                    const class GGS__5B_prologueEpilogueAST_5D_ constinArgument4,
+                                                                    class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function typeNameForUsefulEntitiesGraph
+//   Routine analyzeRoutineBody?&?&???!!
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_typeNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
+void routine_analyzeRoutineBody_3F__26__3F__26__3F__3F__3F__21__21_ (const class GGS_lstring constinArgument0,
+                                                                     class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                     const class GGS_analysisContext constinArgument2,
+                                                                     class GGS_unifiedTypeMap & ioArgument3,
+                                                                     const class GGS__5B_formalParameterAST_5D_ constinArgument4,
+                                                                     const class GGS__5B_semanticInstructionAST_5D_ constinArgument5,
+                                                                     const class GGS_location constinArgument6,
+                                                                     class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument7,
+                                                                     class GGS__5B_formalParameterForGeneration_5D_ & outArgument8,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function afterNameForUsefulEntitiesGraph
+//   Routine compileProgramRulesGalgas3&&?&?&
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_afterNameForUsefulEntitiesGraph (const class GGS_location & constinArgument0,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
+void routine_compileProgramRulesGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B_lstring_5D_ & ioArgument0,
+                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                    const class GGS_analysisContext constinArgument2,
+                                                                    class GGS_unifiedTypeMap & ioArgument3,
+                                                                    const class GGS__5B_programRuleAST_5D_ constinArgument4,
+                                                                    class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function beforeNameForUsefulEntitiesGraph
+//   Routine compileAfterClauseGalgas3&&?&?&
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_beforeNameForUsefulEntitiesGraph (const class GGS_location & constinArgument0,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+void routine_compileAfterClauseGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B_lstring_5D_ & ioArgument0,
+                                                                   class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                   const class GGS_analysisContext constinArgument2,
+                                                                   class GGS_unifiedTypeMap & ioArgument3,
+                                                                   const class GGS__5B_prologueEpilogueAST_5D_ constinArgument4,
+                                                                   class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function rootRuleNameForUsefulEntitiesGraph
+//  Function programFileImplementation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring function_rootRuleNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
+class GGS_string function_programFileImplementation (const class GGS__5B_string_5D_ & constinArgument0,
+                                                     const class GGS_string & constinArgument1,
+                                                     const class GGS__5B_programRuleAST_5D_ & constinArgument2,
+                                                     const class GGS_string & constinArgument3,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine compileSemanticDeclarationsGalgas&&???!!!
+//   Routine checkDiadicOperator?operatorIsHandled??&&
 //--------------------------------------------------------------------------------------------------
 
-void routine_compileSemanticDeclarationsGalgas_26__26__3F__3F__3F__21__21__21_ (class GGS__5B_lstring_5D_ & ioArgument0,
-                                                                                class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                                const class GGS_string constinArgument2,
-                                                                                const class GGS_galgasDeclarationAST constinArgument3,
-                                                                                const class GGS_projectSettings constinArgument4,
-                                                                                class GGS_semanticContext & outArgument5,
-                                                                                class GGS_unifiedTypeMap & outArgument6,
-                                                                                class GGS__5B_semanticDeclarationForGeneration_5D_ & outArgument7,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
+void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const class GGS_bool constinArgument0,
+                                                                       const class GGS_string constinArgument1,
+                                                                       const class GGS_location constinArgument2,
+                                                                       class GGS_semanticExpressionForGeneration & ioArgument3,
+                                                                       class GGS_semanticExpressionForGeneration & ioArgument4,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function buildPredefinedTypes
+//   Routine emitClassGraphFile??
 //--------------------------------------------------------------------------------------------------
 
-class GGS_predefinedTypes function_buildPredefinedTypes (const class GGS_unifiedTypeMap & constinArgument0,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+void routine_emitClassGraphFile_3F__3F_ (const class GGS_string constinArgument0,
+                                         const class GGS_unifiedTypeMap constinArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine buildGalgasSemanticContext??!!!
+//   Routine grammarAnalysisAndGeneration???????????!!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_buildGalgasSemanticContext_3F__3F__21__21__21_ (const class GGS_galgasDeclarationAST constinArgument0,
-                                                             const class GGS_projectSettings constinArgument1,
-                                                             class GGS_semanticContext & outArgument2,
-                                                             class GGS_unifiedTypeMap & outArgument3,
-                                                             class GGS__5B_semanticDeclarationAST_5D_ & outArgument4,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__21__21__21_ (const class GGS_lstring constinArgument0,
+                                                                                                   const class GGS_lstring constinArgument1,
+                                                                                                   const class GGS_u_33__32_ constinArgument2,
+                                                                                                   const class GGS_string constinArgument3,
+                                                                                                   const class GGS_terminalSymbolsMapForGrammarAnalysis constinArgument4,
+                                                                                                   const class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ constinArgument5,
+                                                                                                   const class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis constinArgument6,
+                                                                                                   const class GGS_string constinArgument7,
+                                                                                                   const class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis constinArgument8,
+                                                                                                   const class GGS_string constinArgument9,
+                                                                                                   const class GGS_string constinArgument10,
+                                                                                                   class GGS_string & outArgument11,
+                                                                                                   class GGS_string & outArgument12,
+                                                                                                   class GGS_string & outArgument13,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine generateSemanticDeclarationsGalgas3???&swift&&&
+//   Routine analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!
 //--------------------------------------------------------------------------------------------------
 
-void routine_generateSemanticDeclarationsGalgas_33__3F__3F__3F__26_swift_26__26__26_ (const class GGS_unifiedTypeMap constinArgument0,
-                                                                                      const class GGS_string constinArgument1,
-                                                                                      const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument2,
-                                                                                      class GGS__5B_string_5D_ & ioArgument3,
-                                                                                      class GGS__5B_string_5D_ & ioArgument4,
-                                                                                      class GGS__5B_string_5D_ & ioArgument5,
-                                                                                      class GGS_stringset & ioArgument6,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function gGenerateFewHeaderFiles
-//--------------------------------------------------------------------------------------------------
-
-class GGS_bool function_gGenerateFewHeaderFiles (Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateFewImplementationFilesWithFewHeaders???&&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateFewImplementationFilesWithFewHeaders_3F__3F__3F__26__26__26_ (const class GGS_unifiedTypeMap constinArgument0,
-                                                                                   const class GGS_string constinArgument1,
-                                                                                   const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument2,
-                                                                                   class GGS__5B_string_5D_ & ioArgument3,
-                                                                                   class GGS_stringset & ioArgument4,
-                                                                                   class GGS__5B_string_5D_ & ioArgument5,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateFewImplementationFiles???&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateFewImplementationFiles_3F__3F__3F__26__26_ (const class GGS_unifiedTypeMap constinArgument0,
-                                                                 const class GGS_string constinArgument1,
-                                                                 const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument2,
-                                                                 class GGS__5B_string_5D_ & ioArgument3,
-                                                                 class GGS_stringset & ioArgument4,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateManyHeaders??&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateManyHeaders_3F__3F__26__26_ (const class GGS_string constinArgument0,
-                                                  const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument1,
-                                                  class GGS_stringset & ioArgument2,
-                                                  class GGS__5B_string_5D_ & ioArgument3,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateManyImplementationFiles???&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateManyImplementationFiles_3F__3F__3F__26__26_ (const class GGS_unifiedTypeMap constinArgument0,
-                                                                  const class GGS_string constinArgument1,
-                                                                  const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument2,
-                                                                  class GGS__5B_string_5D_ & ioArgument3,
-                                                                  class GGS_stringset & ioArgument4,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateOneBigHeader??&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateOneBigHeader_3F__3F__26__26_ (const class GGS_string constinArgument0,
-                                                   const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument1,
-                                                   class GGS_stringset & ioArgument2,
-                                                   class GGS__5B_string_5D_ & ioArgument3,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function semanticFileHeader
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_semanticFileHeader (const class GGS__5B_string_5D_ & constinArgument0,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine buildHeader???&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildHeader_3F__3F__3F__26__26_ (const class GGS_headerCompositionMap constinArgument0,
-                                              const class GGS_string constinArgument1,
-                                              const class GGS_string constinArgument2,
-                                              class GGS_headerRepartitionMap & ioArgument3,
-                                              class GGS_string & ioArgument4,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function gGroupAmount
-//--------------------------------------------------------------------------------------------------
-
-class GGS_u_33__32_ function_gGroupAmount (Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,
+                                                                                                           class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                                                           const class GGS_analysisContext constinArgument2,
+                                                                                                           class GGS_unifiedTypeMap & ioArgument3,
+                                                                                                           const class GGS__5B_localConstant_5D_ constinArgument4,
+                                                                                                           const class GGS__5B_templateStringAbstractInstructionAST_5D_ constinArgument5,
+                                                                                                           class GGS_localVarManager & ioArgument6,
+                                                                                                           class GGS__5B_templateStringInstructionForGeneration_5D_ & outArgument7,
+                                                                                                           Compiler * inCompiler
+                                                                                                           COMMA_LOCATION_ARGS) ;
 
