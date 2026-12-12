@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -10,6 +9,15 @@
 #include "all-declarations-19.h"
 
 
+//--------------------------------------------------------------------------------------------------
+//  Function overridingExtensionGetterImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_overridingExtensionGetterImplementation (const class GGS_string & constinArgument0,
+                                                                   const class GGS_string & constinArgument1,
+                                                                   const class GGS_string & constinArgument2,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function onceFunctionImplementation
@@ -21,6 +29,15 @@ class GGS_string function_onceFunctionImplementation (const class GGS_string & c
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function abstractExtensionMethodDeclaration
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_abstractExtensionMethodDeclaration (const class GGS_string & constinArgument0,
+                                                              const class GGS_string & constinArgument1,
+                                                              const class GGS__5B_formalParameterForGeneration_5D_ & constinArgument2,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function abstractExtensionMethodImplementation
@@ -31,7 +48,6 @@ class GGS_string function_abstractExtensionMethodImplementation (const class GGS
                                                                  const class GGS__5B_formalParameterForGeneration_5D_ & constinArgument2,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine buildLocalVariableMapAndSignature?&?&!
@@ -45,7 +61,6 @@ void routine_buildLocalVariableMapAndSignature_3F__26__3F__26__21_ (const class 
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine checkMethodSignatures????
 //--------------------------------------------------------------------------------------------------
@@ -57,6 +72,25 @@ void routine_checkMethodSignatures_3F__3F__3F__3F_ (const class GGS__5B_formalPa
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function extensionSetterAsFunctionDeclaration
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionSetterAsFunctionDeclaration (const class GGS_string & constinArgument0,
+                                                                const class GGS_string & constinArgument1,
+                                                                const class GGS__5B_formalParameterForGeneration_5D_ & constinArgument2,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function extensionMethodAsFunctionImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionMethodAsFunctionImplementation (const class GGS_string & constinArgument0,
+                                                                   const class GGS_string & constinArgument1,
+                                                                   const class GGS_string & constinArgument2,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeInitializerBody?&?&???!!
@@ -74,7 +108,6 @@ void routine_analyzeInitializerBody_3F__26__3F__26__3F__3F__3F__21__21_ (const c
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine generateInitializer??&??!
 //--------------------------------------------------------------------------------------------------
@@ -88,6 +121,16 @@ void routine_generateInitializer_3F__3F__26__3F__3F__21_ (const class GGS_unifie
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function extensionGetterAsFunctionDeclaration
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionGetterAsFunctionDeclaration (const class GGS_string & constinArgument0,
+                                                                const class GGS_string & constinArgument1,
+                                                                const class GGS__5B_formalInputParameterForGeneration_5D_ & constinArgument2,
+                                                                const class GGS_string & constinArgument3,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function extensionGetterDeclaration
@@ -100,6 +143,15 @@ class GGS_string function_extensionGetterDeclaration (const class GGS_string & c
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function extensionGetterAsFunctionImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionGetterAsFunctionImplementation (const class GGS_string & constinArgument0,
+                                                                   const class GGS_string & constinArgument1,
+                                                                   const class GGS_string & constinArgument2,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function extensionGetterImplementation
@@ -113,6 +165,15 @@ class GGS_string function_extensionGetterImplementation (const class GGS_string 
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function overridingExtensionMethodImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_overridingExtensionMethodImplementation (const class GGS_string & constinArgument0,
+                                                                   const class GGS_string & constinArgument1,
+                                                                   const class GGS_string & constinArgument2,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function abstractExtensionGetterDeclaration
@@ -125,7 +186,6 @@ class GGS_string function_abstractExtensionGetterDeclaration (const class GGS_st
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function abstractExtensionGetterImplementation
 //--------------------------------------------------------------------------------------------------
@@ -137,7 +197,6 @@ class GGS_string function_abstractExtensionGetterImplementation (const class GGS
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function routineImplementation
 //--------------------------------------------------------------------------------------------------
@@ -146,7 +205,6 @@ class GGS_string function_routineImplementation (const class GGS_string & consti
                                                  const class GGS_string & constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine handleEquatableComparableExtension&?&?acceptEquatable?acceptComparable
@@ -160,6 +218,36 @@ void routine_handleEquatableComparableExtension_26__3F__26__3F_acceptEquatable_3
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function extensionMethodAsFunctionDeclaration
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionMethodAsFunctionDeclaration (const class GGS_string & constinArgument0,
+                                                                const class GGS_string & constinArgument1,
+                                                                const class GGS__5B_formalParameterForGeneration_5D_ & constinArgument2,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function extensionMethodDeclaration
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionMethodDeclaration (const class GGS_string & constinArgument0,
+                                                      const class GGS_string & constinArgument1,
+                                                      const class GGS__5B_formalParameterForGeneration_5D_ & constinArgument2,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function extensionMethodImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_extensionMethodImplementation (const class GGS_string & constinArgument0,
+                                                         const class GGS_string & constinArgument1,
+                                                         const class GGS__5B_formalParameterForGeneration_5D_ & constinArgument2,
+                                                         const class GGS_string & constinArgument3,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function templateLexiqueCppHeader
@@ -169,7 +257,6 @@ class GGS_string function_templateLexiqueCppHeader (const class GGS_string & con
                                                     const class GGS_string & constinArgument1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function templateLexiqueCppImplementation
@@ -186,7 +273,6 @@ class GGS_string function_templateLexiqueCppImplementation (const class GGS_stri
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function templateLexiqueSwiftuiImplementationZone
 //--------------------------------------------------------------------------------------------------
@@ -198,7 +284,6 @@ class GGS_string function_templateLexiqueSwiftuiImplementationZone (const class 
                                                                     const class GGS__5B_templateReplacementAST_5D_ & constinArgument4,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine semanticAnalysisOfSyntaxComponent?&?????&?????!
@@ -221,7 +306,6 @@ void routine_semanticAnalysisOfSyntaxComponent_3F__26__3F__3F__3F__3F__3F__26__3
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterNonterminalNonTerminalInMapAndCheck??&
 //--------------------------------------------------------------------------------------------------
@@ -231,7 +315,6 @@ void routine_enterNonterminalNonTerminalInMapAndCheck_3F__3F__26_ (const class G
                                                                    class GGS_nonterminalMap & ioArgument2,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine buildNonterminalDeclarationsMap??&!
@@ -243,7 +326,6 @@ void routine_buildNonterminalDeclarationsMap_3F__3F__26__21_ (const class GGS__5
                                                               class GGS_nonterminalMap & outArgument3,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine semanticAnalysisOfRuleLabel?&???&???????&!!!
@@ -269,7 +351,6 @@ void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F_
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function arrayTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -279,7 +360,6 @@ class GGS_string function_arrayTypeHeader_31_ (const class GGS_string & constinA
                                                const class GGS_string & constinArgument2,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function arrayTypeSpecificImplementation
@@ -291,7 +371,6 @@ class GGS_string function_arrayTypeSpecificImplementation (const class GGS_strin
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function makeDictionaryTypeName
 //--------------------------------------------------------------------------------------------------
@@ -300,7 +379,6 @@ class GGS_string function_makeDictionaryTypeName (const class GGS_string & const
                                                   const class GGS_string & constinArgument1,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function dictTypeHeader1
@@ -312,7 +390,6 @@ class GGS_string function_dictTypeHeader_31_ (const class GGS_string & constinAr
                                               const class GGS_string & constinArgument3,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function dictTypeSpecificImplementation
@@ -326,14 +403,12 @@ class GGS_string function_dictTypeSpecificImplementation (const class GGS_string
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function kForbiddenKeysForStruct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_stringset function_kForbiddenKeysForStruct (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function structTypeHeader1
@@ -344,7 +419,6 @@ class GGS_string function_structTypeHeader_31_ (const class GGS_string & constin
                                                 const class GGS__5B_typedProperty_5D_ & constinArgument2,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function structTypeSpecificImplementation
@@ -360,23 +434,4 @@ class GGS_string function_structTypeSpecificImplementation (const class GGS_stri
                                                             const class GGS_bool & constinArgument7,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------------------------------------------------------------------------
-//  Function makeEmbeddedTypeName
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_makeEmbeddedTypeName (const class GGS_string & constinArgument0,
-                                                const class GGS_string & constinArgument1,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------------------------------------------------------------------------
-//  Function makeOptionalTypeName
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_makeOptionalTypeName (const class GGS_string & constinArgument0,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
 

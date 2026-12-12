@@ -2,7 +2,6 @@
 
 
 //--- END OF USER ZONE 1
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selectInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
@@ -54,7 +53,6 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
                                                         PureBNFproductionsList & ioProductions) const override ;
 
 //--- END OF USER ZONE 2
-
 //--- Properties
   public: GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ mProperty_mSelectBranchList ;
   public: GGS_u_33__32_ mProperty_mAddedNonTerminalSymbolIndex ;

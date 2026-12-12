@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -11,9 +10,7 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@semanticContext removeAll'
-//
+//   Extension mutating proc @semanticContext.removeAll
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_removeAll (class GGS_semanticContext & ioObject,
@@ -21,9 +18,7 @@ void extensionSetter_removeAll (class GGS_semanticContext & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertDeclaredLocalVariable'
-//
+//   Extension mutating proc @localVarManager.insertDeclaredLocalVariable
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertDeclaredLocalVariable (class GGS_localVarManager & ioObject,
@@ -35,9 +30,7 @@ void extensionSetter_insertDeclaredLocalVariable (class GGS_localVarManager & io
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertUsedLocalConstant'
-//
+//   Extension mutating proc @localVarManager.insertUsedLocalConstant
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertUsedLocalConstant (class GGS_localVarManager & ioObject,
@@ -49,9 +42,7 @@ void extensionSetter_insertUsedLocalConstant (class GGS_localVarManager & ioObje
                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertDeclaredLocalConstant'
-//
+//   Extension mutating proc @localVarManager.insertDeclaredLocalConstant
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertDeclaredLocalConstant (class GGS_localVarManager & ioObject,
@@ -63,9 +54,7 @@ void extensionSetter_insertDeclaredLocalConstant (class GGS_localVarManager & io
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertInputFormalArgumentDeclaredAsUnused'
-//
+//   Extension mutating proc @localVarManager.insertInputFormalArgumentDeclaredAsUnused
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputFormalArgumentDeclaredAsUnused (class GGS_localVarManager & ioObject,
@@ -77,9 +66,7 @@ void extensionSetter_insertInputFormalArgumentDeclaredAsUnused (class GGS_localV
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertInputFormalArgument'
-//
+//   Extension mutating proc @localVarManager.insertInputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputFormalArgument (class GGS_localVarManager & ioObject,
@@ -91,9 +78,7 @@ void extensionSetter_insertInputFormalArgument (class GGS_localVarManager & ioOb
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertConstantInputFormalArgumentDeclaredAsUnused'
-//
+//   Extension mutating proc @localVarManager.insertConstantInputFormalArgumentDeclaredAsUnused
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertConstantInputFormalArgumentDeclaredAsUnused (class GGS_localVarManager & ioObject,
@@ -105,9 +90,7 @@ void extensionSetter_insertConstantInputFormalArgumentDeclaredAsUnused (class GG
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertConstantInputFormalArgument'
-//
+//   Extension mutating proc @localVarManager.insertConstantInputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertConstantInputFormalArgument (class GGS_localVarManager & ioObject,
@@ -119,9 +102,7 @@ void extensionSetter_insertConstantInputFormalArgument (class GGS_localVarManage
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertOutputFormalArgument'
-//
+//   Extension mutating proc @localVarManager.insertOutputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertOutputFormalArgument (class GGS_localVarManager & ioObject,
@@ -133,9 +114,7 @@ void extensionSetter_insertOutputFormalArgument (class GGS_localVarManager & ioO
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertInputOutputFormalArgumentDeclaredAsUnused'
-//
+//   Extension mutating proc @localVarManager.insertInputOutputFormalArgumentDeclaredAsUnused
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputOutputFormalArgumentDeclaredAsUnused (class GGS_localVarManager & ioObject,
@@ -147,9 +126,7 @@ void extensionSetter_insertInputOutputFormalArgumentDeclaredAsUnused (class GGS_
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertInputOutputFormalArgument'
-//
+//   Extension mutating proc @localVarManager.insertInputOutputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputOutputFormalArgument (class GGS_localVarManager & ioObject,
@@ -161,9 +138,7 @@ void extensionSetter_insertInputOutputFormalArgument (class GGS_localVarManager 
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertNonMutableProperty'
-//
+//   Extension mutating proc @localVarManager.insertNonMutableProperty
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertNonMutableProperty (class GGS_localVarManager & ioObject,
@@ -175,9 +150,7 @@ void extensionSetter_insertNonMutableProperty (class GGS_localVarManager & ioObj
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertMutableProperty'
-//
+//   Extension mutating proc @localVarManager.insertMutableProperty
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertMutableProperty (class GGS_localVarManager & ioObject,
@@ -189,9 +162,7 @@ void extensionSetter_insertMutableProperty (class GGS_localVarManager & ioObject
                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager insertInitializerSelfProperty'
-//
+//   Extension mutating proc @localVarManager.insertInitializerSelfProperty
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInitializerSelfProperty (class GGS_localVarManager & ioObject,
@@ -205,9 +176,7 @@ void extensionSetter_insertInitializerSelfProperty (class GGS_localVarManager & 
                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager openOverrideForRepeatBlock'
-//
+//   Extension mutating proc @localVarManager.openOverrideForRepeatBlock
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_openOverrideForRepeatBlock (class GGS_localVarManager & ioObject,
@@ -215,9 +184,7 @@ void extensionSetter_openOverrideForRepeatBlock (class GGS_localVarManager & ioO
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager closeOverride'
-//
+//   Extension mutating proc @localVarManager.closeOverride
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeOverride (class GGS_localVarManager & ioObject,
@@ -226,9 +193,7 @@ void extensionSetter_closeOverride (class GGS_localVarManager & ioObject,
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager closeBranch'
-//
+//   Extension mutating proc @localVarManager.closeBranch
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeBranch (class GGS_localVarManager & ioObject,
@@ -237,9 +202,7 @@ void extensionSetter_closeBranch (class GGS_localVarManager & ioObject,
                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager checkSelfObjectIsFullyInitialized'
-//
+//   Extension proc @localVarManager.checkSelfObjectIsFullyInitialized
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_localVarManager inObject,
@@ -248,9 +211,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_localVar
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager neutralAccess'
-//
+//   Extension mutating proc @localVarManager.neutralAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_neutralAccess (class GGS_localVarManager & ioObject,
@@ -262,9 +223,7 @@ void extensionSetter_neutralAccess (class GGS_localVarManager & ioObject,
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager searchForDropAccess'
-//
+//   Extension mutating proc @localVarManager.searchForDropAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForDropAccess (class GGS_localVarManager & ioObject,
@@ -273,9 +232,7 @@ void extensionSetter_searchForDropAccess (class GGS_localVarManager & ioObject,
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager searchForWriteAccess'
-//
+//   Extension mutating proc @localVarManager.searchForWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForWriteAccess (class GGS_localVarManager & ioObject,
@@ -287,9 +244,7 @@ void extensionSetter_searchForWriteAccess (class GGS_localVarManager & ioObject,
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager searchForReadAccess'
-//
+//   Extension mutating proc @localVarManager.searchForReadAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadAccess (class GGS_localVarManager & ioObject,
@@ -301,9 +256,7 @@ void extensionSetter_searchForReadAccess (class GGS_localVarManager & ioObject,
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@localVarManager searchForReadWriteAccess'
-//
+//   Extension mutating proc @localVarManager.searchForReadWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadWriteAccess (class GGS_localVarManager & ioObject,
@@ -315,16 +268,13 @@ void extensionSetter_searchForReadWriteAccess (class GGS_localVarManager & ioObj
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager checkAutomatonStates'
-//
+//   Extension proc @localVarManager.checkAutomatonStates
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const class GGS_localVarManager inObject,
                                            const class GGS_location constin_inErrorLocation,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -652,7 +602,6 @@ class cParser_templateSyntax {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterTemplateStringEx&
 //--------------------------------------------------------------------------------------------------
@@ -660,7 +609,6 @@ class cParser_templateSyntax {
 void routine_enterTemplateStringEx_26_ (class GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument0,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  GRAMMAR templateGrammar
@@ -867,7 +815,6 @@ class cGrammar_templateGrammar : public cParser_templateSyntax {
 
 //--------------------------------------------------------------------------------------------------
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine println?
 //--------------------------------------------------------------------------------------------------
@@ -875,7 +822,6 @@ class cGrammar_templateGrammar : public cParser_templateSyntax {
 void routine_println_3F_ (const class GGS_string constinArgument0,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine print?
@@ -885,14 +831,12 @@ void routine_print_3F_ (const class GGS_string constinArgument0,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function gSyntaxDirectedTranslationResultVarName
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string function_gSyntaxDirectedTranslationResultVarName (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeErrorOrWarningInstruction?&?&?????&!!!
@@ -914,7 +858,6 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function procedureNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
@@ -923,7 +866,6 @@ class GGS_lstring function_procedureNameForUsefulEntitiesGraph (const class GGS_
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function grammarNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
@@ -931,7 +873,6 @@ class GGS_lstring function_procedureNameForUsefulEntitiesGraph (const class GGS_
 class GGS_lstring function_grammarNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeSemanticInstructionList?&?&?localConstantList??&!
@@ -949,7 +890,6 @@ void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine generateInstructionList&?&&?&
 //--------------------------------------------------------------------------------------------------
@@ -962,7 +902,6 @@ void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_stringse
                                                               class GGS_string & ioArgument5,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeSemanticInstructionListWithoutBranch?&?&?localConstantList?&!

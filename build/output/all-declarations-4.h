@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -8,1562 +7,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-declarations-3.h"
-
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: [withLexiqueAST] array
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator__5B_withLexiqueAST_5D_ final {
-//--- Constructor
-  public: DownEnumerator__5B_withLexiqueAST_5D_ (const class GGS__5B_withLexiqueAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: DownEnumerator__5B_withLexiqueAST_5D_ (const DownEnumerator__5B_withLexiqueAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_withLexiqueAST_5D_ & operator = (const DownEnumerator__5B_withLexiqueAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_withLexiqueAST current (LOCATION_ARGS) const ;
-  public: class GGS_withLexiqueAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
-
-//---- Properties
-  private: const GenericArray <GGS_withLexiqueAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator__5B_withLexiqueAST_5D_ final {
-//--- Constructor
-  public: UpEnumerator__5B_withLexiqueAST_5D_ (const class GGS__5B_withLexiqueAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: UpEnumerator__5B_withLexiqueAST_5D_ (const UpEnumerator__5B_withLexiqueAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_withLexiqueAST_5D_ & operator = (const UpEnumerator__5B_withLexiqueAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
-
-//---
-  public: inline void rewind (void) { mCurrent = 0 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_withLexiqueAST current (LOCATION_ARGS) const ;
-  public: class GGS_withLexiqueAST current_entry (LOCATION_ARGS) const ;
-
-//---- Properties
-  private: const GenericArray <GGS_withLexiqueAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_withLexiqueAST_5D_ final : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GenericArray <GGS_withLexiqueAST> mSharedArray ;
-  private: bool mIsValid ;
-
-//--------------------------------- Default constructor
-  public: GGS__5B_withLexiqueAST_5D_ (void) ;
-
-//--------------------------------- Handle copy
-  public: GGS__5B_withLexiqueAST_5D_ (const GGS__5B_withLexiqueAST_5D_ & inSource) ;
-  public: GGS__5B_withLexiqueAST_5D_ & operator = (const GGS__5B_withLexiqueAST_5D_ & inSource) ;
-
-//--------------------------------- Direct access
-  public: void removeAll (void) ;
-  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
-
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
-
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS__5B_withLexiqueAST_5D_ init (Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_withLexiqueAST_5D_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_withLexiqueAST & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS__5B_withLexiqueAST_5D_ add_operation (const GGS__5B_withLexiqueAST_5D_ & inOperand,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_withLexiqueAST constinArgument0,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insert (class GGS_withLexiqueAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_remove (class GGS_withLexiqueAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAll (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeFirst (class GGS_withLexiqueAST & outArgument0,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeLast (class GGS_withLexiqueAST & outArgument0,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_withLexiqueAST getter_first (Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_withLexiqueAST getter_last (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_withLexiqueAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_withLexiqueAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_withLexiqueAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                           const class GGS_u_33__32_ & constinOperand1,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-  public: class GGS_withLexiqueAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
-                                    const class GGS_withLexiqueAST inValue,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_withLexiqueAST_5D_ ;
-  friend class DownEnumerator__5B_withLexiqueAST_5D_ ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_withLexiqueAST_5D_ ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: [projectIndexingDescriptorAST] array
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator__5B_projectIndexingDescriptorAST_5D_ final {
-//--- Constructor
-  public: DownEnumerator__5B_projectIndexingDescriptorAST_5D_ (const class GGS__5B_projectIndexingDescriptorAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: DownEnumerator__5B_projectIndexingDescriptorAST_5D_ (const DownEnumerator__5B_projectIndexingDescriptorAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_projectIndexingDescriptorAST_5D_ & operator = (const DownEnumerator__5B_projectIndexingDescriptorAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_projectIndexingDescriptorAST current (LOCATION_ARGS) const ;
-  public: class GGS_projectIndexingDescriptorAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
-
-//---- Properties
-  private: const GenericArray <GGS_projectIndexingDescriptorAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator__5B_projectIndexingDescriptorAST_5D_ final {
-//--- Constructor
-  public: UpEnumerator__5B_projectIndexingDescriptorAST_5D_ (const class GGS__5B_projectIndexingDescriptorAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: UpEnumerator__5B_projectIndexingDescriptorAST_5D_ (const UpEnumerator__5B_projectIndexingDescriptorAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_projectIndexingDescriptorAST_5D_ & operator = (const UpEnumerator__5B_projectIndexingDescriptorAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
-
-//---
-  public: inline void rewind (void) { mCurrent = 0 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_projectIndexingDescriptorAST current (LOCATION_ARGS) const ;
-  public: class GGS_projectIndexingDescriptorAST current_entry (LOCATION_ARGS) const ;
-
-//---- Properties
-  private: const GenericArray <GGS_projectIndexingDescriptorAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_projectIndexingDescriptorAST_5D_ final : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GenericArray <GGS_projectIndexingDescriptorAST> mSharedArray ;
-  private: bool mIsValid ;
-
-//--------------------------------- Default constructor
-  public: GGS__5B_projectIndexingDescriptorAST_5D_ (void) ;
-
-//--------------------------------- Handle copy
-  public: GGS__5B_projectIndexingDescriptorAST_5D_ (const GGS__5B_projectIndexingDescriptorAST_5D_ & inSource) ;
-  public: GGS__5B_projectIndexingDescriptorAST_5D_ & operator = (const GGS__5B_projectIndexingDescriptorAST_5D_ & inSource) ;
-
-//--------------------------------- Direct access
-  public: void removeAll (void) ;
-  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
-
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
-
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS__5B_projectIndexingDescriptorAST_5D_ init (Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-//--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_projectIndexingDescriptorAST_5D_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_projectIndexingDescriptorAST & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS__5B_projectIndexingDescriptorAST_5D_ add_operation (const GGS__5B_projectIndexingDescriptorAST_5D_ & inOperand,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_projectIndexingDescriptorAST constinArgument0,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insert (class GGS_projectIndexingDescriptorAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_remove (class GGS_projectIndexingDescriptorAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAll (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeFirst (class GGS_projectIndexingDescriptorAST & outArgument0,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeLast (class GGS_projectIndexingDescriptorAST & outArgument0,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_projectIndexingDescriptorAST getter_first (Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_projectIndexingDescriptorAST getter_last (Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_projectIndexingDescriptorAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_projectIndexingDescriptorAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_projectIndexingDescriptorAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                         const class GGS_u_33__32_ & constinOperand1,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-  public: class GGS_projectIndexingDescriptorAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
-                                    const class GGS_projectIndexingDescriptorAST inValue,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_projectIndexingDescriptorAST_5D_ ;
-  friend class DownEnumerator__5B_projectIndexingDescriptorAST_5D_ ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_projectIndexingDescriptorAST_5D_ ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @galgasGUIComponentAST struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_galgasGUIComponentAST final : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_mGUIComponentName ;
-  public: inline GGS_lstring readProperty_mGUIComponentName (void) const {
-    return mProperty_mGUIComponentName ;
-  }
-
-  public: GGS__5B_guiSimpleAttributeAST_5D_ mProperty_mGlobalSimpleAttributeList ;
-  public: inline GGS__5B_guiSimpleAttributeAST_5D_ readProperty_mGlobalSimpleAttributeList (void) const {
-    return mProperty_mGlobalSimpleAttributeList ;
-  }
-
-  public: GGS__5B_withLexiqueAST_5D_ mProperty_mWithLexiqueList ;
-  public: inline GGS__5B_withLexiqueAST_5D_ readProperty_mWithLexiqueList (void) const {
-    return mProperty_mWithLexiqueList ;
-  }
-
-  public: GGS__5B_projectIndexingDescriptorAST_5D_ mProperty_mProjectIndexingDescriptorList ;
-  public: inline GGS__5B_projectIndexingDescriptorAST_5D_ readProperty_mProjectIndexingDescriptorList (void) const {
-    return mProperty_mProjectIndexingDescriptorList ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_galgasGUIComponentAST (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMGUIComponentName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mGUIComponentName = inValue ;
-  }
-
-  public: inline void setter_setMGlobalSimpleAttributeList (const GGS__5B_guiSimpleAttributeAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mGlobalSimpleAttributeList = inValue ;
-  }
-
-  public: inline void setter_setMWithLexiqueList (const GGS__5B_withLexiqueAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mWithLexiqueList = inValue ;
-  }
-
-  public: inline void setter_setMProjectIndexingDescriptorList (const GGS__5B_projectIndexingDescriptorAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mProjectIndexingDescriptorList = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_galgasGUIComponentAST (const GGS_lstring & in_mGUIComponentName,
-                                     const GGS__5B_guiSimpleAttributeAST_5D_ & in_mGlobalSimpleAttributeList,
-                                     const GGS__5B_withLexiqueAST_5D_ & in_mWithLexiqueList,
-                                     const GGS__5B_projectIndexingDescriptorAST_5D_ & in_mProjectIndexingDescriptorList) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_galgasGUIComponentAST (const GGS_galgasGUIComponentAST & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_galgasGUIComponentAST & operator = (const GGS_galgasGUIComponentAST & inSource) ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_galgasGUIComponentAST init_21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                 const class GGS__5B_guiSimpleAttributeAST_5D_ & inOperand1,
-                                                                 const class GGS__5B_withLexiqueAST_5D_ & inOperand2,
-                                                                 const class GGS__5B_projectIndexingDescriptorAST_5D_ & inOperand3,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_galgasGUIComponentAST ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: [importedLexiqueAST] array
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator__5B_importedLexiqueAST_5D_ final {
-//--- Constructor
-  public: DownEnumerator__5B_importedLexiqueAST_5D_ (const class GGS__5B_importedLexiqueAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: DownEnumerator__5B_importedLexiqueAST_5D_ (const DownEnumerator__5B_importedLexiqueAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_importedLexiqueAST_5D_ & operator = (const DownEnumerator__5B_importedLexiqueAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_importedLexiqueAST current (LOCATION_ARGS) const ;
-  public: class GGS_importedLexiqueAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
-
-//---- Properties
-  private: const GenericArray <GGS_importedLexiqueAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator__5B_importedLexiqueAST_5D_ final {
-//--- Constructor
-  public: UpEnumerator__5B_importedLexiqueAST_5D_ (const class GGS__5B_importedLexiqueAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: UpEnumerator__5B_importedLexiqueAST_5D_ (const UpEnumerator__5B_importedLexiqueAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_importedLexiqueAST_5D_ & operator = (const UpEnumerator__5B_importedLexiqueAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
-
-//---
-  public: inline void rewind (void) { mCurrent = 0 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_importedLexiqueAST current (LOCATION_ARGS) const ;
-  public: class GGS_importedLexiqueAST current_entry (LOCATION_ARGS) const ;
-
-//---- Properties
-  private: const GenericArray <GGS_importedLexiqueAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_importedLexiqueAST_5D_ final : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GenericArray <GGS_importedLexiqueAST> mSharedArray ;
-  private: bool mIsValid ;
-
-//--------------------------------- Default constructor
-  public: GGS__5B_importedLexiqueAST_5D_ (void) ;
-
-//--------------------------------- Handle copy
-  public: GGS__5B_importedLexiqueAST_5D_ (const GGS__5B_importedLexiqueAST_5D_ & inSource) ;
-  public: GGS__5B_importedLexiqueAST_5D_ & operator = (const GGS__5B_importedLexiqueAST_5D_ & inSource) ;
-
-//--------------------------------- Direct access
-  public: void removeAll (void) ;
-  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
-
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
-
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS__5B_importedLexiqueAST_5D_ init (Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-//--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_importedLexiqueAST_5D_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_importedLexiqueAST & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS__5B_importedLexiqueAST_5D_ add_operation (const GGS__5B_importedLexiqueAST_5D_ & inOperand,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_importedLexiqueAST constinArgument0,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insert (class GGS_importedLexiqueAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_remove (class GGS_importedLexiqueAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAll (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeFirst (class GGS_importedLexiqueAST & outArgument0,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeLast (class GGS_importedLexiqueAST & outArgument0,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_importedLexiqueAST getter_first (Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_importedLexiqueAST getter_last (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_importedLexiqueAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_importedLexiqueAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_importedLexiqueAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                               const class GGS_u_33__32_ & constinOperand1,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-  public: class GGS_importedLexiqueAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
-                                    const class GGS_importedLexiqueAST inValue,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_importedLexiqueAST_5D_ ;
-  friend class DownEnumerator__5B_importedLexiqueAST_5D_ ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_importedLexiqueAST_5D_ ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @guiAnalysisContext struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_guiAnalysisContext final : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS__5B_string_5D_ mProperty_mImportedOptionComponentList ;
-  public: inline GGS__5B_string_5D_ readProperty_mImportedOptionComponentList (void) const {
-    return mProperty_mImportedOptionComponentList ;
-  }
-
-  public: GGS__5B_string_5D_ mProperty_mNibAndClassList ;
-  public: inline GGS__5B_string_5D_ readProperty_mNibAndClassList (void) const {
-    return mProperty_mNibAndClassList ;
-  }
-
-  public: GGS_extensionMap mProperty_mExtensionMap ;
-  public: inline GGS_extensionMap readProperty_mExtensionMap (void) const {
-    return mProperty_mExtensionMap ;
-  }
-
-  public: GGS__5B_importedLexiqueAST_5D_ mProperty_mWithLexiqueList ;
-  public: inline GGS__5B_importedLexiqueAST_5D_ readProperty_mWithLexiqueList (void) const {
-    return mProperty_mWithLexiqueList ;
-  }
-
-  public: GGS_string mProperty_mBuildRunOption ;
-  public: inline GGS_string readProperty_mBuildRunOption (void) const {
-    return mProperty_mBuildRunOption ;
-  }
-
-  public: GGS__5B_projectIndexingDescriptorAST_5D_ mProperty_mProjectIndexingDescriptorList ;
-  public: inline GGS__5B_projectIndexingDescriptorAST_5D_ readProperty_mProjectIndexingDescriptorList (void) const {
-    return mProperty_mProjectIndexingDescriptorList ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_guiAnalysisContext (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMImportedOptionComponentList (const GGS__5B_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mImportedOptionComponentList = inValue ;
-  }
-
-  public: inline void setter_setMNibAndClassList (const GGS__5B_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mNibAndClassList = inValue ;
-  }
-
-  public: inline void setter_setMExtensionMap (const GGS_extensionMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mExtensionMap = inValue ;
-  }
-
-  public: inline void setter_setMWithLexiqueList (const GGS__5B_importedLexiqueAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mWithLexiqueList = inValue ;
-  }
-
-  public: inline void setter_setMBuildRunOption (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mBuildRunOption = inValue ;
-  }
-
-  public: inline void setter_setMProjectIndexingDescriptorList (const GGS__5B_projectIndexingDescriptorAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mProjectIndexingDescriptorList = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_guiAnalysisContext (const GGS__5B_string_5D_ & in_mImportedOptionComponentList,
-                                  const GGS__5B_string_5D_ & in_mNibAndClassList,
-                                  const GGS_extensionMap & in_mExtensionMap,
-                                  const GGS__5B_importedLexiqueAST_5D_ & in_mWithLexiqueList,
-                                  const GGS_string & in_mBuildRunOption,
-                                  const GGS__5B_projectIndexingDescriptorAST_5D_ & in_mProjectIndexingDescriptorList) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_guiAnalysisContext (const GGS_guiAnalysisContext & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_guiAnalysisContext & operator = (const GGS_guiAnalysisContext & inSource) ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_guiAnalysisContext init (Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_guiAnalysisContext ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @optionComponentMapForGeneration map
-//--------------------------------------------------------------------------------------------------
-
-template <typename INFO> class GenericMapRoot ;
-
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_optionComponentMapForGeneration final {
-
-  public: DownEnumerator_optionComponentMapForGeneration (const class GGS_optionComponentMapForGeneration & inMap) ;
-
-  public: ~ DownEnumerator_optionComponentMapForGeneration (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-
-  public: class GGS_guiAnalysisContext current_mGuiComponentContext (LOCATION_ARGS) const ;
-
-  public: class GGS_optionComponentMapForGeneration_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_optionComponentMapForGeneration_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_optionComponentMapForGeneration (const DownEnumerator_optionComponentMapForGeneration &) = delete ;
-  private: DownEnumerator_optionComponentMapForGeneration & operator = (const DownEnumerator_optionComponentMapForGeneration &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_optionComponentMapForGeneration final {
-  public: UpEnumerator_optionComponentMapForGeneration (const class GGS_optionComponentMapForGeneration & inMap)  ;
-
-  public: ~ UpEnumerator_optionComponentMapForGeneration (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_guiAnalysisContext current_mGuiComponentContext (LOCATION_ARGS) const ;
-  public: class GGS_optionComponentMapForGeneration_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_optionComponentMapForGeneration_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_optionComponentMapForGeneration (const UpEnumerator_optionComponentMapForGeneration &) = delete ;
-  private: UpEnumerator_optionComponentMapForGeneration & operator = (const UpEnumerator_optionComponentMapForGeneration &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_optionComponentMapForGeneration final : public AC_GALGAS_root {
-
-//--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_optionComponentMapForGeneration_2E_element>> mSharedRoot ;
-
-//--- Default constructor
-  public: GGS_optionComponentMapForGeneration (void) ;
-
-//--- Virtual destructor
-  public: virtual ~ GGS_optionComponentMapForGeneration (void) ;
-
-//--- Handle copy
-  public: GGS_optionComponentMapForGeneration (const GGS_optionComponentMapForGeneration & inSource) ;
-  public: GGS_optionComponentMapForGeneration & operator = (const GGS_optionComponentMapForGeneration & inSource) ;
-
-//--- Build
-  protected: void build (LOCATION_ARGS) ;
-
-//--- isValid
-  public: bool isValid (void) const override ;
-
-//--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-
-//--- performInsert
-  protected: void performInsert (const class GGS_optionComponentMapForGeneration_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-//--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_optionComponentMapForGeneration_2E_element> infoForKey (const String & inKey) const ;
-
-//--- Count
-  public: int32_t count (void) const ;
-
-//--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_optionComponentMapForGeneration_2E_element>> sortedInfoArray (void) const ;
-
-//--- findNearestKey
-  protected: void findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_optionComponentMapForGeneration init (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_optionComponentMapForGeneration class_func_mapWithMapToOverride (const class GGS_optionComponentMapForGeneration & inOperand0
-                                                                                            COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_guiAnalysisContext constinArgument1,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMGuiComponentContextForKey (class GGS_guiAnalysisContext constinArgument0,
-                                                     class GGS_string constinArgument1,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
-                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_guiAnalysisContext getter_mGuiComponentContextForKey (const class GGS_string & constinOperand0,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_optionComponentMapForGeneration getter_overriddenMap (Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-  public: class GGS_optionComponentMapForGeneration_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_optionComponentMapForGeneration ;
-  friend class DownEnumerator_optionComponentMapForGeneration ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionComponentMapForGeneration ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @optionComponentMapForGeneration.element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_optionComponentMapForGeneration_2E_element final : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
-  }
-
-  public: GGS_guiAnalysisContext mProperty_mGuiComponentContext ;
-  public: inline GGS_guiAnalysisContext readProperty_mGuiComponentContext (void) const {
-    return mProperty_mGuiComponentContext ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_optionComponentMapForGeneration_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
-  }
-
-  public: inline void setter_setMGuiComponentContext (const GGS_guiAnalysisContext & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mGuiComponentContext = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_optionComponentMapForGeneration_2E_element (const GGS_lstring & in_lkey,
-                                                          const GGS_guiAnalysisContext & in_mGuiComponentContext) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_optionComponentMapForGeneration_2E_element (const GGS_optionComponentMapForGeneration_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_optionComponentMapForGeneration_2E_element & operator = (const GGS_optionComponentMapForGeneration_2E_element & inSource) ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_optionComponentMapForGeneration_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
-                                                                              const class GGS_guiAnalysisContext & inOperand1,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionComponentMapForGeneration_2E_element ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: optionComponentMapForGeneration.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_optionComponentMapForGeneration_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_optionComponentMapForGeneration_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_optionComponentMapForGeneration_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_optionComponentMapForGeneration_2E_element_3F_ (const GGS_optionComponentMapForGeneration_2E_element & inSource) ;
-
-//--------------------------------- nil initializer
-  public: static GGS_optionComponentMapForGeneration_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_optionComponentMapForGeneration_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionComponentMapForGeneration_2E_element_3F_ ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: [galgasGUIComponentAST] array
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator__5B_galgasGUIComponentAST_5D_ final {
-//--- Constructor
-  public: DownEnumerator__5B_galgasGUIComponentAST_5D_ (const class GGS__5B_galgasGUIComponentAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: DownEnumerator__5B_galgasGUIComponentAST_5D_ (const DownEnumerator__5B_galgasGUIComponentAST_5D_ &) = delete ;
-  private: DownEnumerator__5B_galgasGUIComponentAST_5D_ & operator = (const DownEnumerator__5B_galgasGUIComponentAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_galgasGUIComponentAST current (LOCATION_ARGS) const ;
-  public: class GGS_galgasGUIComponentAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
-
-//---- Properties
-  private: const GenericArray <GGS_galgasGUIComponentAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator__5B_galgasGUIComponentAST_5D_ final {
-//--- Constructor
-  public: UpEnumerator__5B_galgasGUIComponentAST_5D_ (const class GGS__5B_galgasGUIComponentAST_5D_ & inOperand) ;
-
-//--- No copy
-  private: UpEnumerator__5B_galgasGUIComponentAST_5D_ (const UpEnumerator__5B_galgasGUIComponentAST_5D_ &) = delete ;
-  private: UpEnumerator__5B_galgasGUIComponentAST_5D_ & operator = (const UpEnumerator__5B_galgasGUIComponentAST_5D_ &) = delete ;
-
-//---
-  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
-
-//---
-  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
-
-//---
-  public: inline void rewind (void) { mCurrent = 0 ; }
-  public: inline int32_t index (void) { return mCurrent ; }
-
-//--- Current element access
-  public: class GGS_galgasGUIComponentAST current (LOCATION_ARGS) const ;
-  public: class GGS_galgasGUIComponentAST current_entry (LOCATION_ARGS) const ;
-
-//---- Properties
-  private: const GenericArray <GGS_galgasGUIComponentAST> mSharedArray ;
-  private: int32_t mCurrent ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS__5B_galgasGUIComponentAST_5D_ final : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GenericArray <GGS_galgasGUIComponentAST> mSharedArray ;
-  private: bool mIsValid ;
-
-//--------------------------------- Default constructor
-  public: GGS__5B_galgasGUIComponentAST_5D_ (void) ;
-
-//--------------------------------- Handle copy
-  public: GGS__5B_galgasGUIComponentAST_5D_ (const GGS__5B_galgasGUIComponentAST_5D_ & inSource) ;
-  public: GGS__5B_galgasGUIComponentAST_5D_ & operator = (const GGS__5B_galgasGUIComponentAST_5D_ & inSource) ;
-
-//--------------------------------- Direct access
-  public: void removeAll (void) ;
-  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
-
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
-
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS__5B_galgasGUIComponentAST_5D_ init (Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B_galgasGUIComponentAST_5D_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS_galgasGUIComponentAST & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS__5B_galgasGUIComponentAST_5D_ add_operation (const GGS__5B_galgasGUIComponentAST_5D_ & inOperand,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_galgasGUIComponentAST constinArgument0,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insert (class GGS_galgasGUIComponentAST constinArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_remove (class GGS_galgasGUIComponentAST & outArgument0,
-                              class GGS_u_33__32_ constinArgument1,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAll (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeFirst (class GGS_galgasGUIComponentAST & outArgument0,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeLast (class GGS_galgasGUIComponentAST & outArgument0,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_galgasGUIComponentAST getter_first (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_galgasGUIComponentAST getter_last (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_galgasGUIComponentAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_galgasGUIComponentAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_galgasGUIComponentAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                  const class GGS_u_33__32_ & constinOperand1,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subcripts
-  public: class GGS_galgasGUIComponentAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Write subcripts
-  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
-                                    const class GGS_galgasGUIComponentAST inValue,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_galgasGUIComponentAST_5D_ ;
-  friend class DownEnumerator__5B_galgasGUIComponentAST_5D_ ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgasGUIComponentAST_5D_ ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @nonterminalCallInstruction reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_nonterminalCallInstruction : public GGS_syntaxInstructionAST {
-//--------------------------------- Default constructor
-  public: GGS_nonterminalCallInstruction (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_nonterminalCallInstruction (const class cPtr_nonterminalCallInstruction * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_lstring readProperty_mNonterminalName (void) const ;
-
-  public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
-  public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mGrammarInstructionSyntaxDirectedTranslationResult (void) const ;
-
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_nonterminalCallInstruction init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                      const class GGS_lstring & inOperand1,
-                                                                      const class GGS__5B_actualParameterAST_5D_ & inOperand2,
-                                                                      const class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & inOperand3,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_nonterminalCallInstruction & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalCallInstruction ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @nonterminalCallInstruction class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_nonterminalCallInstruction : public cPtr_syntaxInstructionAST {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void nonterminalCallInstruction_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                const class GGS_lstring & inOperand1,
-                                                                const class GGS__5B_actualParameterAST_5D_ & inOperand2,
-                                                                const class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & inOperand3,
-                                                                Compiler * inCompiler) ;
-
-
-//--- Extension proc analyzeSyntaxInstruction
-  public: virtual void method_analyzeSyntaxInstruction (const class GGS_lstring arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
-           const class GGS_bool arg_inHasTranslateFeature,
-           const class GGS_terminalMap arg_inTerminalMap,
-           const class GGS_string arg_inLexiqueName,
-           const class GGS_nonterminalMap arg_inNonterminalMap,
-           const class GGS_string arg_inComponentName,
-           const class GGS_stringset arg_inIndexNameSet,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg_ioInstructionListForGeneration,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS_u_33__32_ & arg_ioSelectMethodCount,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc transformInstructionForGrammarAnalysis
-  public: virtual void method_transformInstructionForGrammarAnalysis (class GGS_terminalSymbolsMapForGrammarAnalysis & arg_ioActuallyUsedTerminalSymbolMap,
-           const class GGS_nonTerminalSymbolMapForGrammarAnalysis arg_inNonTerminalSymbolMap,
-           class GGS_u_33__32_ & arg_ioAddedNonTerminalIndex,
-           class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & arg_ioSyntaxInstructionList,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-
-//--- Properties
-  public: GGS_lstring mProperty_mNonterminalName ;
-  public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
-  public: GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult mProperty_mGrammarInstructionSyntaxDirectedTranslationResult ;
-
-
-//--- Default constructor
-  public: cPtr_nonterminalCallInstruction (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_nonterminalCallInstruction (const GGS_location & in_mInstructionLocation,
-                                           const GGS_lstring & in_mNonterminalName,
-                                           const GGS__5B_actualParameterAST_5D_ & in_mActualParameterList,
-                                           const GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & in_mGrammarInstructionSyntaxDirectedTranslationResult,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @nonterminalInstructionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_nonterminalInstructionForGeneration : public GGS_syntaxInstructionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_nonterminalInstructionForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_nonterminalInstructionForGeneration (const class cPtr_nonterminalInstructionForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_string readProperty_mNonterminalName (void) const ;
-
-  public: class GGS_string readProperty_mLabelName (void) const ;
-
-  public: class GGS__5B_actualParameterForGeneration_5D_ readProperty_mActualParameterList (void) const ;
-
-  public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mGrammarInstructionSyntaxDirectedTranslationResult (void) const ;
-
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_nonterminalInstructionForGeneration init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                   const class GGS_string & inOperand1,
-                                                                                   const class GGS_string & inOperand2,
-                                                                                   const class GGS__5B_actualParameterForGeneration_5D_ & inOperand3,
-                                                                                   const class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & inOperand4,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_nonterminalInstructionForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalInstructionForGeneration ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @nonterminalInstructionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_nonterminalInstructionForGeneration : public cPtr_syntaxInstructionForGeneration {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void nonterminalInstructionForGeneration_init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                             const class GGS_string & inOperand1,
-                                                                             const class GGS_string & inOperand2,
-                                                                             const class GGS__5B_actualParameterForGeneration_5D_ & inOperand3,
-                                                                             const class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & inOperand4,
-                                                                             Compiler * inCompiler) ;
-
-
-//--- Extension func compareInstructionSyntaxSignature
-  public: virtual class GGS_bool getter_compareInstructionSyntaxSignature (const class GGS_semanticInstructionForGeneration _inTestedInstruction,
-           Compiler * COMMA_LOCATION_ARGS) const override ;
-
-//--- Extension proc appendSyntaxSignature
-  public: virtual void method_appendSyntaxSignature (const class GGS_string arg__inPosfix,
-           class GGS__5B_semanticInstructionForGeneration_5D_ & arg__ioInstructionListForGeneration,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-
-//--- Properties
-  public: GGS_string mProperty_mNonterminalName ;
-  public: GGS_string mProperty_mLabelName ;
-  public: GGS__5B_actualParameterForGeneration_5D_ mProperty_mActualParameterList ;
-  public: GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult mProperty_mGrammarInstructionSyntaxDirectedTranslationResult ;
-
-
-//--- Default constructor
-  public: cPtr_nonterminalInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_nonterminalInstructionForGeneration (const GGS_location & in_mInstructionLocation,
-                                                    const GGS_string & in_mNonterminalName,
-                                                    const GGS_string & in_mLabelName,
-                                                    const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                                    const GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult & in_mGrammarInstructionSyntaxDirectedTranslationResult,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -1648,7 +91,6 @@ class GGS__5B__32_lstring_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -1749,7 +191,6 @@ class GGS__5B__32_lstring_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__32_lstring_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @2lstring struct
 //--------------------------------------------------------------------------------------------------
@@ -1795,7 +236,6 @@ class GGS__32_lstring final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS__32_lstring & operator = (const GGS__32_lstring & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1828,7 +268,6 @@ class GGS__32_lstring final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__32_lstring ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [terminalCheckAssignement] array
@@ -1912,7 +351,6 @@ class GGS__5B_terminalCheckAssignement_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -2013,7 +451,6 @@ class GGS__5B_terminalCheckAssignement_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_terminalCheckAssignement_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalCheckAssignement struct
 //--------------------------------------------------------------------------------------------------
@@ -2069,7 +506,6 @@ class GGS_terminalCheckAssignement final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_terminalCheckAssignement & operator = (const GGS_terminalCheckAssignement & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2104,7 +540,6 @@ class GGS_terminalCheckAssignement final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalCheckAssignement ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalCheckInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2126,7 +561,6 @@ class GGS_terminalCheckInstructionAST : public GGS_syntaxInstructionAST {
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor (void) const ;
 
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mGrammarInstructionSyntaxDirectedTranslationToken (void) const ;
-
 
 
 
@@ -2165,7 +599,6 @@ class GGS_terminalCheckInstructionAST : public GGS_syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalCheckInstructionAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @terminalCheckInstructionAST class
@@ -2211,7 +644,6 @@ class cPtr_terminalCheckInstructionAST : public cPtr_syntaxInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mTerminalName ;
   public: GGS__5B_actualInputParameterAST_5D_ mProperty_mActualInputParameterList ;
@@ -2247,7 +679,6 @@ class cPtr_terminalCheckInstructionAST : public cPtr_syntaxInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalInstructionForGrammarAnalysis reference class
 //--------------------------------------------------------------------------------------------------
@@ -2263,7 +694,6 @@ class GGS_terminalInstructionForGrammarAnalysis : public GGS_abstractSyntaxInstr
   public: class GGS_lstring readProperty_mTerminalSymbolName (void) const ;
 
   public: class GGS_u_33__32_ readProperty_mTerminalSymbolIndex (void) const ;
-
 
 
 
@@ -2302,7 +732,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalInstructionFor
 
 #include "separateHeaderFor_terminalInstructionForGrammarAnalysis.h"
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @terminalCheckInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2326,7 +755,6 @@ class GGS_terminalCheckInstructionForGeneration : public GGS_syntaxInstructionFo
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor (void) const ;
 
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mGrammarInstructionSyntaxDirectedTranslationToken (void) const ;
-
 
 
 
@@ -2367,7 +795,6 @@ class GGS_terminalCheckInstructionForGeneration : public GGS_syntaxInstructionFo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalCheckInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @terminalCheckInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2407,7 +834,6 @@ class cPtr_terminalCheckInstructionForGeneration : public cPtr_syntaxInstruction
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mTerminalName ;
   public: GGS_string mProperty_mLexiqueIdentifier ;
@@ -2443,7 +869,6 @@ class cPtr_terminalCheckInstructionForGeneration : public cPtr_syntaxInstruction
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -2528,7 +953,6 @@ class GGS__5B_SyntaxInstructionListAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -2629,7 +1053,6 @@ class GGS__5B_SyntaxInstructionListAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_SyntaxInstructionListAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @SyntaxInstructionListAST struct
 //--------------------------------------------------------------------------------------------------
@@ -2675,7 +1098,6 @@ class GGS_SyntaxInstructionListAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_SyntaxInstructionListAST & operator = (const GGS_SyntaxInstructionListAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2709,7 +1131,6 @@ class GGS_SyntaxInstructionListAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_SyntaxInstructionListAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selectInstruction reference class
 //--------------------------------------------------------------------------------------------------
@@ -2725,7 +1146,6 @@ class GGS_selectInstruction : public GGS_syntaxInstructionAST {
   public: class GGS__5B_SyntaxInstructionListAST_5D_ readProperty_mSelectBranchList (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_select_5F_instruction (void) const ;
-
 
 
 
@@ -2761,7 +1181,6 @@ class GGS_selectInstruction : public GGS_syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selectInstruction ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selectInstruction class
@@ -2804,7 +1223,6 @@ class cPtr_selectInstruction : public cPtr_syntaxInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS__5B_SyntaxInstructionListAST_5D_ mProperty_mSelectBranchList ;
   public: GGS_location mProperty_mEndOf_5F_select_5F_instruction ;
@@ -2832,7 +1250,6 @@ class cPtr_selectInstruction : public cPtr_syntaxInstructionAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -2917,7 +1334,6 @@ class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ final : pu
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -3018,7 +1434,6 @@ class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ final : pu
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [semanticInstructionListForGeneration] array
 //--------------------------------------------------------------------------------------------------
@@ -3101,7 +1516,6 @@ class GGS__5B_semanticInstructionListForGeneration_5D_ final : public AC_GALGAS_
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -3202,7 +1616,6 @@ class GGS__5B_semanticInstructionListForGeneration_5D_ final : public AC_GALGAS_
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticInstructionListForGeneration_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticInstructionListForGeneration struct
 //--------------------------------------------------------------------------------------------------
@@ -3248,7 +1661,6 @@ class GGS_semanticInstructionListForGeneration final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_semanticInstructionListForGeneration & operator = (const GGS_semanticInstructionListForGeneration & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3282,7 +1694,6 @@ class GGS_semanticInstructionListForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticInstructionListForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selectInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -3300,7 +1711,6 @@ class GGS_selectInstructionForGeneration : public GGS_syntaxInstructionForGenera
   public: class GGS_u_33__32_ readProperty_mChoiceIndex (void) const ;
 
   public: class GGS__5B_semanticInstructionListForGeneration_5D_ readProperty_mListOfSemanticInstructionListForGeneration (void) const ;
-
 
 
 
@@ -3338,7 +1748,6 @@ class GGS_selectInstructionForGeneration : public GGS_syntaxInstructionForGenera
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selectInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selectInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -3375,7 +1784,6 @@ class cPtr_selectInstructionForGeneration : public cPtr_syntaxInstructionForGene
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mSyntaxComponentName ;
   public: GGS_u_33__32_ mProperty_mChoiceIndex ;
@@ -3407,7 +1815,6 @@ class cPtr_selectInstructionForGeneration : public cPtr_syntaxInstructionForGene
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @repeatInstruction reference class
 //--------------------------------------------------------------------------------------------------
@@ -3427,7 +1834,6 @@ class GGS_repeatInstruction : public GGS_syntaxInstructionAST {
   public: class GGS__5B_SyntaxInstructionListAST_5D_ readProperty_mRepeatBranchList (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_repeat_5F_instruction (void) const ;
-
 
 
 
@@ -3465,7 +1871,6 @@ class GGS_repeatInstruction : public GGS_syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_repeatInstruction ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @repeatInstruction class
@@ -3510,7 +1915,6 @@ class cPtr_repeatInstruction : public cPtr_syntaxInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS__5B_syntaxInstructionAST_5D_ mProperty_mRepeatedInstructionList ;
   public: GGS_location mProperty_mEndOf_5F_repeated_5F_instructions_5F_branch ;
@@ -3544,7 +1948,6 @@ class cPtr_repeatInstruction : public cPtr_syntaxInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @repeatInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -3566,7 +1969,6 @@ class GGS_repeatInstructionForGeneration : public GGS_syntaxInstructionForGenera
   public: class GGS_location readProperty_mEndOfRepeatedInstructions (void) const ;
 
   public: class GGS__5B_semanticInstructionListForGeneration_5D_ readProperty_mListOfSemanticInstructionListForGeneration (void) const ;
-
 
 
 
@@ -3606,7 +2008,6 @@ class GGS_repeatInstructionForGeneration : public GGS_syntaxInstructionForGenera
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_repeatInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @repeatInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -3645,7 +2046,6 @@ class cPtr_repeatInstructionForGeneration : public cPtr_syntaxInstructionForGene
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mSyntaxComponentName ;
   public: GGS_u_33__32_ mProperty_mChoiceIndex ;
@@ -3682,9 +2082,7 @@ class cPtr_repeatInstructionForGeneration : public cPtr_syntaxInstructionForGene
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@semanticDeclarationAST enterDeclarationInGraph'
-//
+//   Abstract extension proc @semanticDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterDeclarationInGraph (class cPtr_semanticDeclarationAST * inObject,
@@ -3697,7 +2095,6 @@ void callExtensionMethod_enterDeclarationInGraph (class cPtr_semanticDeclaration
                                                   class GGS__5B_semanticDeclarationAST_5D_ & io_ioExtensionOverrideDefinitionList,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticTypePrecedenceGraph graph
@@ -3826,7 +2223,6 @@ class GGS_semanticTypePrecedenceGraph final : public AC_GALGAS_root {
   friend class SharedGraph_semanticTypePrecedenceGraph ;
 
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3899,7 +2295,6 @@ class GGS_semanticTypePrecedenceGraph final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticTypePrecedenceGraph ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @equatableExtensionMap map
@@ -4008,7 +2403,6 @@ class GGS_equatableExtensionMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4090,7 +2484,6 @@ class GGS_equatableExtensionMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterMapForBuildingContext map
@@ -4199,7 +2592,6 @@ class GGS_extensionGetterMapForBuildingContext final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4289,7 +2681,6 @@ class GGS_extensionGetterMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForBuildingContext ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionInitializerForBuildingContext map
@@ -4398,7 +2789,6 @@ class GGS_extensionInitializerForBuildingContext final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4488,7 +2878,6 @@ class GGS_extensionInitializerForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForBuildingContext ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodMapForBuildingContext map
@@ -4597,7 +2986,6 @@ class GGS_extensionMethodMapForBuildingContext final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4687,7 +3075,6 @@ class GGS_extensionMethodMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForBuildingContext ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterMapForBuildingContext map
@@ -4796,7 +3183,6 @@ class GGS_extensionSetterMapForBuildingContext final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4888,9 +3274,7 @@ class GGS_extensionSetterMapForBuildingContext final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForBuildingContext ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@semanticDeclarationAST enterDeclarationInSemanticContext'
-//
+//   Abstract extension proc @semanticDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterDeclarationInSemanticContext (class cPtr_semanticDeclarationAST * inObject,
@@ -4905,9 +3289,7 @@ void callExtensionMethod_enterDeclarationInSemanticContext (class cPtr_semanticD
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@semanticDeclarationAST semanticAnalysis'
-//
+//   Abstract extension proc @semanticDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_semanticAnalysis (class cPtr_semanticDeclarationAST * inObject,
@@ -4920,7 +3302,6 @@ void callExtensionMethod_semanticAnalysis (class cPtr_semanticDeclarationAST * i
                                            class GGS__5B_semanticDeclarationForGeneration_5D_ & io__5F_ioSemanticDeclarationListForGeneration,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @predefinedTypeAST reference class
@@ -4935,7 +3316,6 @@ class GGS_predefinedTypeAST : public GGS_semanticDeclarationAST {
 
 //--------------------------------- Property access
   public: class GGS_string readProperty_mPredefinedTypeName (void) const ;
-
 
 
 
@@ -4970,7 +3350,6 @@ class GGS_predefinedTypeAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_predefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @predefinedTypeAST class
@@ -5068,7 +3447,6 @@ class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mPredefinedTypeName ;
 
@@ -5091,7 +3469,6 @@ class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5176,7 +3553,6 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root 
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -5277,7 +3653,6 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root 
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_formalInputParameterAST_5D__5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @binarysetPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5290,7 +3665,6 @@ class GGS_binarysetPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_binarysetPredefinedTypeAST (const class cPtr_binarysetPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -5324,7 +3698,6 @@ class GGS_binarysetPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binarysetPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @binarysetPredefinedTypeAST class
@@ -5367,7 +3740,6 @@ class cPtr_binarysetPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -5394,7 +3766,6 @@ class cPtr_binarysetPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @timerPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5407,7 +3778,6 @@ class GGS_timerPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_timerPredefinedTypeAST (const class cPtr_timerPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -5441,7 +3811,6 @@ class GGS_timerPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_timerPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @timerPredefinedTypeAST class
@@ -5484,7 +3853,6 @@ class cPtr_timerPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -5511,7 +3879,6 @@ class cPtr_timerPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @stringPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5524,7 +3891,6 @@ class GGS_stringPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_stringPredefinedTypeAST (const class cPtr_stringPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -5558,7 +3924,6 @@ class GGS_stringPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @stringPredefinedTypeAST class
@@ -5615,7 +3980,6 @@ class cPtr_stringPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -5642,7 +4006,6 @@ class cPtr_stringPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @bigintPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5655,7 +4018,6 @@ class GGS_bigintPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_bigintPredefinedTypeAST (const class cPtr_bigintPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -5689,7 +4051,6 @@ class GGS_bigintPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigintPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @bigintPredefinedTypeAST class
@@ -5734,7 +4095,6 @@ class cPtr_bigintPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -5761,7 +4121,6 @@ class cPtr_bigintPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @locationPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5774,7 +4133,6 @@ class GGS_locationPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_locationPredefinedTypeAST (const class cPtr_locationPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -5809,7 +4167,6 @@ class GGS_locationPredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_locationPredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @locationPredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -5843,7 +4200,6 @@ class cPtr_locationPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -5870,7 +4226,6 @@ class cPtr_locationPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @buildOptionValueDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -5884,7 +4239,6 @@ class GGS_buildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
 
 //--------------------------------- Property access
   public: class GGS_lstring readProperty_buildOptionValueName (void) const ;
-
 
 
 
@@ -5919,7 +4273,6 @@ class GGS_buildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_buildOptionValueDeclarationAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @buildOptionValueDeclarationAST class
@@ -5971,7 +4324,6 @@ class cPtr_buildOptionValueDeclarationAST : public cPtr_semanticDeclarationAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_buildOptionValueName ;
 
@@ -5999,7 +4351,6 @@ class cPtr_buildOptionValueDeclarationAST : public cPtr_semanticDeclarationAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @buildOptionTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -6017,7 +4368,6 @@ class GGS_buildOptionTypeForGeneration : public GGS_semanticTypeForGeneration {
   public: class GGS__5B_projectBuildOption_5D_ readProperty_u_33__32_BuildOptionArray (void) const ;
 
   public: class GGS__5B_projectBuildOption_5D_ readProperty_stringBuildOptionArray (void) const ;
-
 
 
 
@@ -6056,7 +4406,6 @@ class GGS_buildOptionTypeForGeneration : public GGS_semanticTypeForGeneration {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_buildOptionTypeForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @buildOptionTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -6094,7 +4443,6 @@ class cPtr_buildOptionTypeForGeneration : public cPtr_semanticTypeForGeneration 
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS__5B_projectBuildOption_5D_ mProperty_boolBuildOptionArray ;
   public: GGS__5B_projectBuildOption_5D_ mProperty_u_33__32_BuildOptionArray ;
@@ -6127,7 +4475,6 @@ class cPtr_buildOptionTypeForGeneration : public cPtr_semanticTypeForGeneration 
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @u_31__36_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -6140,7 +4487,6 @@ class GGS_u_31__36_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_u_31__36_PredefinedTypeAST (const class cPtr_u_31__36_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -6174,7 +4520,6 @@ class GGS_u_31__36_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_PredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @u16PredefinedTypeAST class
@@ -6214,7 +4559,6 @@ class cPtr_u_31__36_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -6241,7 +4585,6 @@ class cPtr_u_31__36_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @buildOptionInvocationStringDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -6257,7 +4600,6 @@ class GGS_buildOptionInvocationStringDeclarationAST : public GGS_semanticDeclara
   public: class GGS_lstring readProperty_buildOptionStringName (void) const ;
 
   public: class GGS_string readProperty_buildOptionValueName (void) const ;
-
 
 
 
@@ -6293,7 +4635,6 @@ class GGS_buildOptionInvocationStringDeclarationAST : public GGS_semanticDeclara
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_buildOptionInvocationStringDeclarationAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @buildOptionInvocationStringDeclarationAST class
@@ -6346,7 +4687,6 @@ class cPtr_buildOptionInvocationStringDeclarationAST : public cPtr_semanticDecla
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_buildOptionStringName ;
   public: GGS_string mProperty_buildOptionValueName ;
@@ -6376,7 +4716,6 @@ class cPtr_buildOptionInvocationStringDeclarationAST : public cPtr_semanticDecla
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @buildOptionStringTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -6394,7 +4733,6 @@ class GGS_buildOptionStringTypeForGeneration : public GGS_semanticTypeForGenerat
   public: class GGS__5B_projectBuildOption_5D_ readProperty_u_33__32_BuildOptionArray (void) const ;
 
   public: class GGS__5B_projectBuildOption_5D_ readProperty_stringBuildOptionArray (void) const ;
-
 
 
 
@@ -6433,7 +4771,6 @@ class GGS_buildOptionStringTypeForGeneration : public GGS_semanticTypeForGenerat
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_buildOptionStringTypeForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @buildOptionStringTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -6463,7 +4800,6 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -6498,7 +4834,6 @@ class cPtr_buildOptionStringTypeForGeneration : public cPtr_semanticTypeForGener
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @u_36__34_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -6511,7 +4846,6 @@ class GGS_u_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_u_36__34_PredefinedTypeAST (const class cPtr_u_36__34_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -6546,7 +4880,6 @@ class GGS_u_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_36__34_PredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @u64PredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -6580,7 +4913,6 @@ class cPtr_u_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -6607,7 +4939,6 @@ class cPtr_u_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Extension func @predefinedTypeAST.typeKind
 //--------------------------------------------------------------------------------------------------
@@ -6616,7 +4947,6 @@ class GGS_typeKindEnum callExtensionGetter_typeKind (const cPtr_predefinedTypeAS
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @predefinedTypeAST.cppDeclarationString
 //--------------------------------------------------------------------------------------------------
@@ -6624,7 +4954,6 @@ class GGS_typeKindEnum callExtensionGetter_typeKind (const cPtr_predefinedTypeAS
 class GGS_string callExtensionGetter_cppDeclarationString (const class cPtr_predefinedTypeAST * inObject,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Extension func @predefinedTypeAST.initializers
@@ -6635,9 +4964,7 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ callExtensionGetter_initialize
                                                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@predefinedTypeAST getClassFunctionMap'
-//
+//   Extension proc @predefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_getClassFunctionMap (class cPtr_predefinedTypeAST * inObject,
@@ -6647,9 +4974,7 @@ void callExtensionMethod_getClassFunctionMap (class cPtr_predefinedTypeAST * inO
                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@predefinedTypeAST getGetterMap'
-//
+//   Extension proc @predefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_getGetterMap (class cPtr_predefinedTypeAST * inObject,
@@ -6659,9 +4984,7 @@ void callExtensionMethod_getGetterMap (class cPtr_predefinedTypeAST * inObject,
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@predefinedTypeAST getSetterMap'
-//
+//   Extension proc @predefinedTypeAST.getSetterMap
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_getSetterMap (class cPtr_predefinedTypeAST * inObject,
@@ -6671,9 +4994,7 @@ void callExtensionMethod_getSetterMap (class cPtr_predefinedTypeAST * inObject,
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@predefinedTypeAST getInstanceMethodMap'
-//
+//   Extension proc @predefinedTypeAST.getInstanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_getInstanceMethodMap (class cPtr_predefinedTypeAST * inObject,
@@ -6683,9 +5004,7 @@ void callExtensionMethod_getInstanceMethodMap (class cPtr_predefinedTypeAST * in
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@predefinedTypeAST getClassMethodMap'
-//
+//   Extension proc @predefinedTypeAST.getClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_getClassMethodMap (class cPtr_predefinedTypeAST * inObject,
@@ -6694,7 +5013,6 @@ void callExtensionMethod_getClassMethodMap (class cPtr_predefinedTypeAST * inObj
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Extension func @predefinedTypeAST.getSupportedOperatorFlags
 //--------------------------------------------------------------------------------------------------
@@ -6702,7 +5020,6 @@ void callExtensionMethod_getClassMethodMap (class cPtr_predefinedTypeAST * inObj
 class GGS_typeFeatures callExtensionGetter_getSupportedOperatorFlags (const cPtr_predefinedTypeAST * inObject,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Extension func @predefinedTypeAST.supportsCollectionValue
@@ -6713,9 +5030,7 @@ class GGS_bool callExtensionGetter_supportsCollectionValue (const cPtr_predefine
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@predefinedTypeAST getEnumerationList'
-//
+//   Extension proc @predefinedTypeAST.getEnumerationList
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_getEnumerationList (class cPtr_predefinedTypeAST * inObject,
@@ -6724,7 +5039,6 @@ void callExtensionMethod_getEnumerationList (class cPtr_predefinedTypeAST * inOb
                                              class GGS_string & out_outEnumeratedType,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [propertyInCollectionAST] array
@@ -6808,7 +5122,6 @@ class GGS__5B_propertyInCollectionAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -6909,7 +5222,6 @@ class GGS__5B_propertyInCollectionAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_propertyInCollectionAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   enum AccessControlAST
 //--------------------------------------------------------------------------------------------------
@@ -6951,7 +5263,6 @@ class GGS_AccessControlAST final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -7025,7 +5336,6 @@ class GGS_AccessControlAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   enum propertyMutability
 //--------------------------------------------------------------------------------------------------
@@ -7058,7 +5368,6 @@ class GGS_propertyMutability final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -7097,7 +5406,6 @@ class GGS_propertyMutability final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMutability ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyInCollectionAST struct
@@ -7184,7 +5492,6 @@ class GGS_propertyInCollectionAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_propertyInCollectionAST & operator = (const GGS_propertyInCollectionAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7222,7 +5529,6 @@ class GGS_propertyInCollectionAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @s_33__32_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7235,7 +5541,6 @@ class GGS_s_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_s_33__32_PredefinedTypeAST (const class cPtr_s_33__32_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7270,7 +5575,6 @@ class GGS_s_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_PredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @s32PredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -7304,7 +5608,6 @@ class cPtr_s_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7331,7 +5634,6 @@ class cPtr_s_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @s_36__34_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7344,7 +5646,6 @@ class GGS_s_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_s_36__34_PredefinedTypeAST (const class cPtr_s_36__34_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7379,7 +5680,6 @@ class GGS_s_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_36__34_PredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @s64PredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -7413,7 +5713,6 @@ class cPtr_s_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7440,7 +5739,6 @@ class cPtr_s_36__34_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @charPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7453,7 +5751,6 @@ class GGS_charPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_charPredefinedTypeAST (const class cPtr_charPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7488,7 +5785,6 @@ class GGS_charPredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_charPredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @charPredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -7522,7 +5818,6 @@ class cPtr_charPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7549,7 +5844,6 @@ class cPtr_charPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @u_33__32_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7562,7 +5856,6 @@ class GGS_u_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_u_33__32_PredefinedTypeAST (const class cPtr_u_33__32_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7596,7 +5889,6 @@ class GGS_u_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_33__32_PredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @u32PredefinedTypeAST class
@@ -7636,7 +5928,6 @@ class cPtr_u_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7663,7 +5954,6 @@ class cPtr_u_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @filewrapperPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7676,7 +5966,6 @@ class GGS_filewrapperPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_filewrapperPredefinedTypeAST (const class cPtr_filewrapperPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7711,7 +6000,6 @@ class GGS_filewrapperPredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperPredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @filewrapperPredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -7745,7 +6033,6 @@ class cPtr_filewrapperPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7772,7 +6059,6 @@ class cPtr_filewrapperPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @doublePredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7785,7 +6071,6 @@ class GGS_doublePredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_doublePredefinedTypeAST (const class cPtr_doublePredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7820,7 +6105,6 @@ class GGS_doublePredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_doublePredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @doublePredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -7854,7 +6138,6 @@ class cPtr_doublePredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7881,7 +6164,6 @@ class cPtr_doublePredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @applicationPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -7894,7 +6176,6 @@ class GGS_applicationPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_applicationPredefinedTypeAST (const class cPtr_applicationPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -7928,7 +6209,6 @@ class GGS_applicationPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_applicationPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @applicationPredefinedTypeAST class
@@ -7966,7 +6246,6 @@ class cPtr_applicationPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -7993,7 +6272,6 @@ class cPtr_applicationPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @boolPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -8006,7 +6284,6 @@ class GGS_boolPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_boolPredefinedTypeAST (const class cPtr_boolPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -8041,7 +6318,6 @@ class GGS_boolPredefinedTypeAST : public GGS_predefinedTypeAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_boolPredefinedTypeAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @boolPredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
@@ -8075,7 +6351,6 @@ class cPtr_boolPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -8102,7 +6377,6 @@ class cPtr_boolPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @dataPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -8115,7 +6389,6 @@ class GGS_dataPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_dataPredefinedTypeAST (const class cPtr_dataPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -8149,7 +6422,6 @@ class GGS_dataPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dataPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @dataPredefinedTypeAST class
@@ -8203,7 +6475,6 @@ class cPtr_dataPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -8230,7 +6501,6 @@ class cPtr_dataPredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @stringsetPredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -8243,7 +6513,6 @@ class GGS_stringsetPredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_stringsetPredefinedTypeAST (const class cPtr_stringsetPredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -8277,7 +6546,6 @@ class GGS_stringsetPredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringsetPredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @stringsetPredefinedTypeAST class
@@ -8329,7 +6597,6 @@ class cPtr_stringsetPredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -8354,7 +6621,6 @@ class cPtr_stringsetPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -8439,7 +6705,6 @@ class GGS__5B_nonterminalDeclarationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -8540,7 +6805,6 @@ class GGS__5B_nonterminalDeclarationAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_nonterminalDeclarationAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
@@ -8586,7 +6850,6 @@ class GGS_nonterminalDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_nonterminalDeclarationAST & operator = (const GGS_nonterminalDeclarationAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8619,7 +6882,6 @@ class GGS_nonterminalDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalDeclarationAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [syntaxRuleAST] array
@@ -8703,7 +6965,6 @@ class GGS__5B_syntaxRuleAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -8804,7 +7065,6 @@ class GGS__5B_syntaxRuleAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxRuleAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [syntaxRuleLabelAST] array
 //--------------------------------------------------------------------------------------------------
@@ -8887,7 +7147,6 @@ class GGS__5B_syntaxRuleLabelAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -8988,7 +7247,6 @@ class GGS__5B_syntaxRuleLabelAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxRuleLabelAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxRuleAST struct
 //--------------------------------------------------------------------------------------------------
@@ -9034,7 +7292,6 @@ class GGS_syntaxRuleAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_syntaxRuleAST & operator = (const GGS_syntaxRuleAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9067,7 +7324,6 @@ class GGS_syntaxRuleAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [prologueEpilogueAST] array
@@ -9151,7 +7407,6 @@ class GGS__5B_prologueEpilogueAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -9252,7 +7507,6 @@ class GGS__5B_prologueEpilogueAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_prologueEpilogueAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @prologueEpilogueAST struct
 //--------------------------------------------------------------------------------------------------
@@ -9298,7 +7552,6 @@ class GGS_prologueEpilogueAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_prologueEpilogueAST & operator = (const GGS_prologueEpilogueAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9332,7 +7585,6 @@ class GGS_prologueEpilogueAST final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_prologueEpilogueAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @lexicalRoutineOrFunctionFormalInputArgumentAST.generateRoutineOrFunctionArgument
 //--------------------------------------------------------------------------------------------------
@@ -9340,7 +7592,6 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_prologueEpilogueAST ;
 class GGS_string callExtensionGetter_generateRoutineOrFunctionArgument (const class cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST * inObject,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalSendDefaultActionAST reference class
@@ -9354,7 +7605,6 @@ class GGS_lexicalSendDefaultActionAST : public AC_GALGAS_reference_class {
   public: GGS_lexicalSendDefaultActionAST (const class cPtr_lexicalSendDefaultActionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -9387,7 +7637,6 @@ class GGS_lexicalSendDefaultActionAST : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalSendDefaultActionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalSendDefaultActionAST class
 //--------------------------------------------------------------------------------------------------
@@ -9415,7 +7664,6 @@ class cPtr_lexicalSendDefaultActionAST : public AbstractStrongPtrClass {
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
 
-
 //--- Properties
 
 
@@ -9433,7 +7681,6 @@ class cPtr_lexicalSendDefaultActionAST : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -9470,7 +7717,6 @@ class GGS_selfMutability final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -9521,15 +7767,12 @@ class GGS_selfMutability final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfMutability ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@selfMutability selfIsMutable' (as function)
-//
+//  Extension func @selfMutability.selfIsMutable (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_bool extensionGetter_selfIsMutable (const class GGS_selfMutability & inObject,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfAvailability.available struct
@@ -9576,7 +7819,6 @@ class GGS_selfAvailability_2E_available final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_selfAvailability_2E_available & operator = (const GGS_selfAvailability_2E_available & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9611,7 +7853,6 @@ class GGS_selfAvailability_2E_available final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAvailability_2E_available ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: selfAvailability.available? optional
@@ -9656,7 +7897,6 @@ class GGS_selfAvailability_2E_available_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9684,7 +7924,6 @@ class GGS_selfAvailability_2E_available_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAvailability_2E_available_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateDelimiterDescriptorAST struct
@@ -9731,7 +7970,6 @@ class GGS_templateDelimiterDescriptorAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_templateDelimiterDescriptorAST & operator = (const GGS_templateDelimiterDescriptorAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9764,7 +8002,6 @@ class GGS_templateDelimiterDescriptorAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateDelimiterDescriptorAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [nonTerminalToAdd] array
@@ -9848,7 +8085,6 @@ class GGS__5B_nonTerminalToAdd_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -9949,7 +8185,6 @@ class GGS__5B_nonTerminalToAdd_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_nonTerminalToAdd_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonTerminalToAdd struct
 //--------------------------------------------------------------------------------------------------
@@ -9995,7 +8230,6 @@ class GGS_nonTerminalToAdd final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_nonTerminalToAdd & operator = (const GGS_nonTerminalToAdd & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -10029,7 +8263,6 @@ class GGS_nonTerminalToAdd final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalToAdd ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @galgas_33_GrammarComponentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10061,7 +8294,6 @@ class GGS_galgas_33_GrammarComponentAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_templateReplacementAST_5D_ readProperty_mTemplateReplacementList (void) const ;
 
   public: class GGS_bool readProperty_mHasTranslateFeature (void) const ;
-
 
 
 
@@ -10106,7 +8338,6 @@ class GGS_galgas_33_GrammarComponentAST : public GGS_semanticDeclarationAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_galgas_33_GrammarComponentAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: templateDelimiterDescriptorAST? optional
 //--------------------------------------------------------------------------------------------------
@@ -10150,7 +8381,6 @@ class GGS_templateDelimiterDescriptorAST_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -10176,7 +8406,6 @@ class GGS_templateDelimiterDescriptorAST_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateDelimiterDescriptorAST_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @galgas3GrammarComponentAST class
@@ -10237,7 +8466,6 @@ class cPtr_galgas_33_GrammarComponentAST : public cPtr_semanticDeclarationAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lbool mProperty_mHasIndexing ;
   public: GGS_lstring mProperty_mGrammarComponentName ;
@@ -10284,9 +8512,7 @@ class cPtr_galgas_33_GrammarComponentAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalArgumentModeAST lexicalFormalModeName' (as function)
-//
+//  Extension func @lexicalArgumentModeAST.lexicalFormalModeName (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_lexicalFormalModeName (const class GGS_lexicalArgumentModeAST & inObject,
@@ -10294,9 +8520,7 @@ class GGS_string extensionGetter_lexicalFormalModeName (const class GGS_lexicalA
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalArgumentModeAST cppConstInFormalArgument' (as function)
-//
+//  Extension func @lexicalArgumentModeAST.cppConstInFormalArgument (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_cppConstInFormalArgument (const class GGS_lexicalArgumentModeAST & inObject,
@@ -10304,9 +8528,7 @@ class GGS_string extensionGetter_cppConstInFormalArgument (const class GGS_lexic
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalArgumentModeAST cppReferenceInFormalArgument' (as function)
-//
+//  Extension func @lexicalArgumentModeAST.cppReferenceInFormalArgument (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_cppReferenceInFormalArgument (const class GGS_lexicalArgumentModeAST & inObject,
@@ -10314,15 +8536,12 @@ class GGS_string extensionGetter_cppReferenceInFormalArgument (const class GGS_l
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalArgumentModeAST cocoaPointerInFormalArgument' (as function)
-//
+//  Extension func @lexicalArgumentModeAST.cocoaPointerInFormalArgument (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_cocoaPointerInFormalArgument (const class GGS_lexicalArgumentModeAST & inObject,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalExpressionAST reference class
@@ -10336,7 +8555,6 @@ class GGS_lexicalExpressionAST : public AC_GALGAS_reference_class {
   public: GGS_lexicalExpressionAST (const class cPtr_lexicalExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -10369,7 +8587,6 @@ class GGS_lexicalExpressionAST : public AC_GALGAS_reference_class {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExpressionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalExpressionAST class
 //--------------------------------------------------------------------------------------------------
@@ -10397,7 +8614,6 @@ class cPtr_lexicalExpressionAST : public AbstractStrongPtrClass {
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
 
-
 //--- Properties
 
 
@@ -10417,7 +8633,6 @@ class cPtr_lexicalExpressionAST : public AbstractStrongPtrClass {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @lexicalExpressionAST.generateSwiftConditionCode
 //--------------------------------------------------------------------------------------------------
@@ -10427,7 +8642,6 @@ class GGS_string callExtensionGetter_generateSwiftConditionCode (const class cPt
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @lexicalExpressionAST.generateCppConditionCode
 //--------------------------------------------------------------------------------------------------
@@ -10436,7 +8650,6 @@ class GGS_string callExtensionGetter_generateCppConditionCode (const class cPtr_
                                                                const class GGS_lexiqueAnalysisContext constin__5F_inLexiqueAnalysisContext,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalOrExpressionAST reference class
@@ -10453,7 +8666,6 @@ class GGS_lexicalOrExpressionAST : public GGS_lexicalExpressionAST {
   public: class GGS_lexicalExpressionAST readProperty_mLeftOperand (void) const ;
 
   public: class GGS_lexicalExpressionAST readProperty_mRightOperand (void) const ;
-
 
 
 
@@ -10489,7 +8701,6 @@ class GGS_lexicalOrExpressionAST : public GGS_lexicalExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalOrExpressionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalOrExpressionAST class
 //--------------------------------------------------------------------------------------------------
@@ -10517,7 +8728,6 @@ class cPtr_lexicalOrExpressionAST : public cPtr_lexicalExpressionAST {
 //--- Extension proc checkLexicalExpression
   public: virtual void method_checkLexicalExpression (class GGS_lexiqueAnalysisContext & arg__ioLexiqueAnalysisContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -10548,7 +8758,6 @@ class cPtr_lexicalOrExpressionAST : public cPtr_lexicalExpressionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalCharacterSetMatchAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10562,7 +8771,6 @@ class GGS_lexicalCharacterSetMatchAST : public GGS_lexicalExpressionAST {
 
 //--------------------------------- Property access
   public: class GGS_lstring readProperty_mCharacterSetName (void) const ;
-
 
 
 
@@ -10597,7 +8805,6 @@ class GGS_lexicalCharacterSetMatchAST : public GGS_lexicalExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalCharacterSetMatchAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalCharacterSetMatchAST class
 //--------------------------------------------------------------------------------------------------
@@ -10626,7 +8833,6 @@ class cPtr_lexicalCharacterSetMatchAST : public cPtr_lexicalExpressionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mCharacterSetName ;
 
@@ -10653,7 +8859,6 @@ class cPtr_lexicalCharacterSetMatchAST : public cPtr_lexicalExpressionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalCharacterMatchAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10667,7 +8872,6 @@ class GGS_lexicalCharacterMatchAST : public GGS_lexicalExpressionAST {
 
 //--------------------------------- Property access
   public: class GGS_lchar readProperty_mCharacter (void) const ;
-
 
 
 
@@ -10702,7 +8906,6 @@ class GGS_lexicalCharacterMatchAST : public GGS_lexicalExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalCharacterMatchAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalCharacterMatchAST class
 //--------------------------------------------------------------------------------------------------
@@ -10731,7 +8934,6 @@ class cPtr_lexicalCharacterMatchAST : public cPtr_lexicalExpressionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lchar mProperty_mCharacter ;
 
@@ -10758,7 +8960,6 @@ class cPtr_lexicalCharacterMatchAST : public cPtr_lexicalExpressionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalCharacterIntervalMatchAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10774,7 +8975,6 @@ class GGS_lexicalCharacterIntervalMatchAST : public GGS_lexicalExpressionAST {
   public: class GGS_lchar readProperty_mLowerBound (void) const ;
 
   public: class GGS_lchar readProperty_mUpperBound (void) const ;
-
 
 
 
@@ -10810,7 +9010,6 @@ class GGS_lexicalCharacterIntervalMatchAST : public GGS_lexicalExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalCharacterIntervalMatchAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalCharacterIntervalMatchAST class
 //--------------------------------------------------------------------------------------------------
@@ -10838,7 +9037,6 @@ class cPtr_lexicalCharacterIntervalMatchAST : public cPtr_lexicalExpressionAST {
 //--- Extension proc checkLexicalExpression
   public: virtual void method_checkLexicalExpression (class GGS_lexiqueAnalysisContext & arg__ioLexiqueAnalysisContext,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -10869,7 +9067,6 @@ class cPtr_lexicalCharacterIntervalMatchAST : public cPtr_lexicalExpressionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalStringMatchAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10883,7 +9080,6 @@ class GGS_lexicalStringMatchAST : public GGS_lexicalExpressionAST {
 
 //--------------------------------- Property access
   public: class GGS_lstring readProperty_mString (void) const ;
-
 
 
 
@@ -10918,7 +9114,6 @@ class GGS_lexicalStringMatchAST : public GGS_lexicalExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStringMatchAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalStringMatchAST class
 //--------------------------------------------------------------------------------------------------
@@ -10947,7 +9142,6 @@ class cPtr_lexicalStringMatchAST : public cPtr_lexicalExpressionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mString ;
 
@@ -10974,7 +9168,6 @@ class cPtr_lexicalStringMatchAST : public cPtr_lexicalExpressionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalStringNotMatchAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -10992,7 +9185,6 @@ class GGS_lexicalStringNotMatchAST : public GGS_lexicalExpressionAST {
   public: class GGS_bool readProperty_advanceOnMatch (void) const ;
 
   public: class GGS_lstring readProperty_mErrorMessage (void) const ;
-
 
 
 
@@ -11029,7 +9221,6 @@ class GGS_lexicalStringNotMatchAST : public GGS_lexicalExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStringNotMatchAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexicalStringNotMatchAST class
 //--------------------------------------------------------------------------------------------------
@@ -11060,7 +9251,6 @@ class cPtr_lexicalStringNotMatchAST : public cPtr_lexicalExpressionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS__5B_lstring_5D_ mProperty_mStringArray ;
   public: GGS_bool mProperty_advanceOnMatch ;
@@ -11089,7 +9279,6 @@ class cPtr_lexicalStringNotMatchAST : public cPtr_lexicalExpressionAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -11174,7 +9363,6 @@ class GGS__5B_templateStringAbstractInstructionAST_5D_ final : public AC_GALGAS_
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -11275,7 +9463,6 @@ class GGS__5B_templateStringAbstractInstructionAST_5D_ final : public AC_GALGAS_
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringAbstractInstructionAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateStringAbstractInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -11288,7 +9475,6 @@ class GGS_templateStringAbstractInstructionAST : public AC_GALGAS_reference_clas
   public: GGS_templateStringAbstractInstructionAST (const class cPtr_templateStringAbstractInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -11321,7 +9507,6 @@ class GGS_templateStringAbstractInstructionAST : public AC_GALGAS_reference_clas
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringAbstractInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @templateStringAbstractInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -11350,7 +9535,6 @@ class cPtr_templateStringAbstractInstructionAST : public AbstractStrongPtrClass 
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
 
-
 //--- Properties
 
 
@@ -11368,7 +9552,6 @@ class cPtr_templateStringAbstractInstructionAST : public AbstractStrongPtrClass 
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -11453,7 +9636,6 @@ class GGS__5B_templateStringInstructionForGeneration_5D_ final : public AC_GALGA
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -11554,7 +9736,6 @@ class GGS__5B_templateStringInstructionForGeneration_5D_ final : public AC_GALGA
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringInstructionForGeneration_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateStringInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -11567,7 +9748,6 @@ class GGS_templateStringInstructionForGeneration : public AC_GALGAS_reference_cl
   public: GGS_templateStringInstructionForGeneration (const class cPtr_templateStringInstructionForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -11600,7 +9780,6 @@ class GGS_templateStringInstructionForGeneration : public AC_GALGAS_reference_cl
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @templateStringInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -11626,7 +9805,6 @@ class cPtr_templateStringInstructionForGeneration : public AbstractStrongPtrClas
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
 
-
 //--- Properties
 
 
@@ -11645,4 +9823,1378 @@ class cPtr_templateStringInstructionForGeneration : public AbstractStrongPtrClas
 
 } ;
 
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringBlockInstructionAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringBlockInstructionAST : public GGS_templateStringAbstractInstructionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateStringBlockInstructionAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateStringBlockInstructionAST (const class cPtr_templateStringBlockInstructionAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
+
+  public: class GGS_location readProperty_mLocation (void) const ;
+
+  public: class GGS__5B_templateStringAbstractInstructionAST_5D_ readProperty_mBlockInstructionList (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringBlockInstructionAST init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
+                                                                         const class GGS_location & inOperand1,
+                                                                         const class GGS__5B_templateStringAbstractInstructionAST_5D_ & inOperand2,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateStringBlockInstructionAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringBlockInstructionAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateStringBlockInstructionAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateStringBlockInstructionAST : public cPtr_templateStringAbstractInstructionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateStringBlockInstructionAST_init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
+                                                                   const class GGS_location & inOperand1,
+                                                                   const class GGS__5B_templateStringAbstractInstructionAST_5D_ & inOperand2,
+                                                                   Compiler * inCompiler) ;
+
+
+//--- Extension proc enterExpressionInSemanticContext
+  public: virtual void method_enterExpressionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc templateInstructionAnalysis
+  public: virtual void method_templateInstructionAnalysis (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_analysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_localVarManager & arg_ioVariableMap,
+           class GGS__5B_templateStringInstructionForGeneration_5D_ & arg_ioInstructionList,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_semanticExpressionAST mProperty_mExpression ;
+  public: GGS_location mProperty_mLocation ;
+  public: GGS__5B_templateStringAbstractInstructionAST_5D_ mProperty_mBlockInstructionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateStringBlockInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateStringBlockInstructionAST (const GGS_semanticExpressionAST & in_mExpression,
+                                                  const GGS_location & in_mLocation,
+                                                  const GGS__5B_templateStringAbstractInstructionAST_5D_ & in_mBlockInstructionList,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringBlockInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringBlockInstructionForGeneration : public GGS_templateStringInstructionForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_templateStringBlockInstructionForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateStringBlockInstructionForGeneration (const class cPtr_templateStringBlockInstructionForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
+
+  public: class GGS_location readProperty_mLocation (void) const ;
+
+  public: class GGS__5B_templateStringInstructionForGeneration_5D_ readProperty_mBlockInstructionList (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringBlockInstructionForGeneration init_21__21__21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
+                                                                                   const class GGS_location & inOperand1,
+                                                                                   const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand2,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateStringBlockInstructionForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringBlockInstructionForGeneration ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateStringBlockInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateStringBlockInstructionForGeneration : public cPtr_templateStringInstructionForGeneration {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateStringBlockInstructionForGeneration_init_21__21__21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
+                                                                             const class GGS_location & inOperand1,
+                                                                             const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand2,
+                                                                             Compiler * inCompiler) ;
+
+
+//--- Extension proc templateCodeGeneration
+  public: virtual void method_templateCodeGeneration (const class GGS_string arg_inTargetVarCppName,
+           const class GGS_string arg_inColumnVarCppName,
+           class GGS_string & arg_ioGeneratedCode,
+           class GGS_stringset & arg_ioInclusionSet,
+           class GGS_u_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_stringset & arg__ioUnusedVariableCppNameSet,
+           class GGS_bool & arg__ioUseColumnMarker,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_semanticExpressionForGeneration mProperty_mExpression ;
+  public: GGS_location mProperty_mLocation ;
+  public: GGS__5B_templateStringInstructionForGeneration_5D_ mProperty_mBlockInstructionList ;
+
+
+//--- Default constructor
+  public: cPtr_templateStringBlockInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateStringBlockInstructionForGeneration (const GGS_semanticExpressionForGeneration & in_mExpression,
+                                                            const GGS_location & in_mLocation,
+                                                            const GGS__5B_templateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: [templateStringForInstructionEnumeratedObjectAST] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ (const class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ (const DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & operator = (const DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST current (LOCATION_ARGS) const ;
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringForInstructionEnumeratedObjectAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ (const class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ (const UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & operator = (const UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST current (LOCATION_ARGS) const ;
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST current_entry (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringForInstructionEnumeratedObjectAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GenericArray <GGS_templateStringForInstructionEnumeratedObjectAST> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ (const GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & inSource) ;
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & operator = (const GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & inSource) ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override { return mIsValid ; }
+
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ init (Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_templateStringForInstructionEnumeratedObjectAST & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ add_operation (const GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ & inOperand,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_templateStringForInstructionEnumeratedObjectAST constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_templateStringForInstructionEnumeratedObjectAST constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_templateStringForInstructionEnumeratedObjectAST & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_templateStringForInstructionEnumeratedObjectAST & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_templateStringForInstructionEnumeratedObjectAST & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST getter_first (Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST getter_last (Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                  Compiler * inCompiler
+                                                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                 Compiler * inCompiler
+                                                                                                 COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                                            const class GGS_u_33__32_ & constinOperand1,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_templateStringForInstructionEnumeratedObjectAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_templateStringForInstructionEnumeratedObjectAST inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ ;
+  friend class DownEnumerator__5B_templateStringForInstructionEnumeratedObjectAST_5D_ ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @abstractTemplateStringEnumeratedCollectionAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_abstractTemplateStringEnumeratedCollectionAST : public AC_GALGAS_reference_class {
+//--------------------------------- Default constructor
+  public: GGS_abstractTemplateStringEnumeratedCollectionAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_abstractTemplateStringEnumeratedCollectionAST (const class cPtr_abstractTemplateStringEnumeratedCollectionAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_abstractTemplateStringEnumeratedCollectionAST init (Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_abstractTemplateStringEnumeratedCollectionAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractTemplateStringEnumeratedCollectionAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringForInstructionEnumeratedObjectAST struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringForInstructionEnumeratedObjectAST final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_bool mProperty_mAscending ;
+  public: inline GGS_bool readProperty_mAscending (void) const {
+    return mProperty_mAscending ;
+  }
+
+  public: GGS_abstractTemplateStringEnumeratedCollectionAST mProperty_mEnumeratedCollection ;
+  public: inline GGS_abstractTemplateStringEnumeratedCollectionAST readProperty_mEnumeratedCollection (void) const {
+    return mProperty_mEnumeratedCollection ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_templateStringForInstructionEnumeratedObjectAST (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setMAscending (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mAscending = inValue ;
+  }
+
+  public: inline void setter_setMEnumeratedCollection (const GGS_abstractTemplateStringEnumeratedCollectionAST & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mEnumeratedCollection = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_templateStringForInstructionEnumeratedObjectAST (const GGS_bool & in_mAscending,
+                                                               const GGS_abstractTemplateStringEnumeratedCollectionAST & in_mEnumeratedCollection) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_templateStringForInstructionEnumeratedObjectAST (const GGS_templateStringForInstructionEnumeratedObjectAST & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_templateStringForInstructionEnumeratedObjectAST & operator = (const GGS_templateStringForInstructionEnumeratedObjectAST & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringForInstructionEnumeratedObjectAST init_21__21_ (const class GGS_bool & inOperand0,
+                                                                                   const class GGS_abstractTemplateStringEnumeratedCollectionAST & inOperand1,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringForInstructionEnumeratedObjectAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: [templateStringForInstructionEnumeratedElementAST] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ (const class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ (const DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ & operator = (const DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringForInstructionEnumeratedElementAST current (LOCATION_ARGS) const ;
+  public: class GGS_templateStringForInstructionEnumeratedElementAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringForInstructionEnumeratedElementAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ (const class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ (const UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ & operator = (const UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringForInstructionEnumeratedElementAST current (LOCATION_ARGS) const ;
+  public: class GGS_templateStringForInstructionEnumeratedElementAST current_entry (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringForInstructionEnumeratedElementAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ final : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GenericArray <GGS_templateStringForInstructionEnumeratedElementAST> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inSource) ;
+  public: GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & operator = (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inSource) ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override { return mIsValid ; }
+
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ init (Compiler * inCompiler
+                                                                                    COMMA_LOCATION_ARGS) ;
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_templateStringForInstructionEnumeratedElementAST & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ add_operation (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inOperand,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_templateStringForInstructionEnumeratedElementAST constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_templateStringForInstructionEnumeratedElementAST constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_templateStringForInstructionEnumeratedElementAST & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_templateStringForInstructionEnumeratedElementAST & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_templateStringForInstructionEnumeratedElementAST & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringForInstructionEnumeratedElementAST getter_first (Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringForInstructionEnumeratedElementAST getter_last (Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                  Compiler * inCompiler
+                                                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                                             const class GGS_u_33__32_ & constinOperand1,
+                                                                                             Compiler * inCompiler
+                                                                                             COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_templateStringForInstructionEnumeratedElementAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_templateStringForInstructionEnumeratedElementAST inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ ;
+  friend class DownEnumerator__5B_templateStringForInstructionEnumeratedElementAST_5D_ ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringForInstructionEnumeratedElementAST_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringForInstructionEnumeratedElementAST struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringForInstructionEnumeratedElementAST final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_mOptionalTypeName ;
+  public: inline GGS_lstring readProperty_mOptionalTypeName (void) const {
+    return mProperty_mOptionalTypeName ;
+  }
+
+  public: GGS_bool mProperty_mDeclaredAsUnused ;
+  public: inline GGS_bool readProperty_mDeclaredAsUnused (void) const {
+    return mProperty_mDeclaredAsUnused ;
+  }
+
+  public: GGS_lstring mProperty_mOptionalConstantName ;
+  public: inline GGS_lstring readProperty_mOptionalConstantName (void) const {
+    return mProperty_mOptionalConstantName ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_templateStringForInstructionEnumeratedElementAST (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setMOptionalTypeName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mOptionalTypeName = inValue ;
+  }
+
+  public: inline void setter_setMDeclaredAsUnused (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mDeclaredAsUnused = inValue ;
+  }
+
+  public: inline void setter_setMOptionalConstantName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mOptionalConstantName = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_templateStringForInstructionEnumeratedElementAST (const GGS_lstring & in_mOptionalTypeName,
+                                                                const GGS_bool & in_mDeclaredAsUnused,
+                                                                const GGS_lstring & in_mOptionalConstantName) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_templateStringForInstructionEnumeratedElementAST (const GGS_templateStringForInstructionEnumeratedElementAST & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_templateStringForInstructionEnumeratedElementAST & operator = (const GGS_templateStringForInstructionEnumeratedElementAST & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringForInstructionEnumeratedElementAST init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                                        const class GGS_bool & inOperand1,
+                                                                                        const class GGS_lstring & inOperand2,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringForInstructionEnumeratedElementAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @abstractTemplateStringEnumeratedCollectionAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_abstractTemplateStringEnumeratedCollectionAST : public AbstractStrongPtrClass {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void abstractTemplateStringEnumeratedCollectionAST_init (Compiler * inCompiler) ;
+
+
+//--- Extension proc analyzeEnumeration
+  public: virtual void method_analyzeEnumeration (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_analysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_localVarManager & arg_ioVariableMap,
+           class GGS__5B_localConstant_5D_ & arg_ioLocalConstantListForDoBranch,
+           class GGS_string & arg_outEnumeratorCppName,
+           class GGS_semanticExpressionForGeneration & arg_outEnumerationExpression,
+           Compiler * COMMA_LOCATION_ARGS) = 0 ;
+
+//--- Extension proc enterInSemanticContext
+  public: virtual void method_enterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) = 0 ;
+
+
+//--- Properties
+
+
+
+//--- Constructor
+  public: cPtr_abstractTemplateStringEnumeratedCollectionAST (Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override = 0 ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension proc @abstractTemplateStringEnumeratedCollectionAST.analyzeEnumeration
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeEnumeration (class cPtr_abstractTemplateStringEnumeratedCollectionAST * inObject,
+                                             const class GGS_lstring constin_inUsefulnessCallerEntityName,
+                                             class GGS_usefulEntitiesGraph & io_ioUsefulEntitiesGraph,
+                                             const class GGS_analysisContext constin_inAnalysisContext,
+                                             class GGS_unifiedTypeMap & io_ioTypeMap,
+                                             class GGS_localVarManager & io_ioVariableMap,
+                                             class GGS__5B_localConstant_5D_ & io_ioLocalConstantListForDoBranch,
+                                             class GGS_string & out_outEnumeratorCppName,
+                                             class GGS_semanticExpressionForGeneration & out_outEnumerationExpression,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringEnumeratedCollectionVarInExpAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringEnumeratedCollectionVarInExpAST : public GGS_abstractTemplateStringEnumeratedCollectionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateStringEnumeratedCollectionVarInExpAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateStringEnumeratedCollectionVarInExpAST (const class cPtr_templateStringEnumeratedCollectionVarInExpAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_lstring readProperty_mEnumerationOptionalTypeName (void) const ;
+
+  public: class GGS_lstring readProperty_mEnumerationVariable (void) const ;
+
+  public: class GGS_semanticExpressionAST readProperty_mEnumeratedExpression (void) const ;
+
+  public: class GGS_location readProperty_mEndOfEnumerationExpression (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringEnumeratedCollectionVarInExpAST init_21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                                         const class GGS_lstring & inOperand1,
+                                                                                         const class GGS_semanticExpressionAST & inOperand2,
+                                                                                         const class GGS_location & inOperand3,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateStringEnumeratedCollectionVarInExpAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringEnumeratedCollectionVarInExpAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateStringEnumeratedCollectionVarInExpAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateStringEnumeratedCollectionVarInExpAST : public cPtr_abstractTemplateStringEnumeratedCollectionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateStringEnumeratedCollectionVarInExpAST_init_21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                                   const class GGS_lstring & inOperand1,
+                                                                                   const class GGS_semanticExpressionAST & inOperand2,
+                                                                                   const class GGS_location & inOperand3,
+                                                                                   Compiler * inCompiler) ;
+
+
+//--- Extension proc analyzeEnumeration
+  public: virtual void method_analyzeEnumeration (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_analysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_localVarManager & arg_ioVariableMap,
+           class GGS__5B_localConstant_5D_ & arg_ioLocalConstantListForDoBranch,
+           class GGS_string & arg_outEnumeratorCppName,
+           class GGS_semanticExpressionForGeneration & arg_outEnumerationExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterInSemanticContext
+  public: virtual void method_enterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_lstring mProperty_mEnumerationOptionalTypeName ;
+  public: GGS_lstring mProperty_mEnumerationVariable ;
+  public: GGS_semanticExpressionAST mProperty_mEnumeratedExpression ;
+  public: GGS_location mProperty_mEndOfEnumerationExpression ;
+
+
+//--- Default constructor
+  public: cPtr_templateStringEnumeratedCollectionVarInExpAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateStringEnumeratedCollectionVarInExpAST (const GGS_lstring & in_mEnumerationOptionalTypeName,
+                                                              const GGS_lstring & in_mEnumerationVariable,
+                                                              const GGS_semanticExpressionAST & in_mEnumeratedExpression,
+                                                              const GGS_location & in_mEndOfEnumerationExpression,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringEnumeratedCollectionCstListInExpAST reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringEnumeratedCollectionCstListInExpAST : public GGS_abstractTemplateStringEnumeratedCollectionAST {
+//--------------------------------- Default constructor
+  public: GGS_templateStringEnumeratedCollectionCstListInExpAST (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_templateStringEnumeratedCollectionCstListInExpAST (const class cPtr_templateStringEnumeratedCollectionCstListInExpAST * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ readProperty_mElementList (void) const ;
+
+  public: class GGS_semanticExpressionAST readProperty_mEnumeratedExpression (void) const ;
+
+  public: class GGS_location readProperty_mEndOfEnumerationExpression (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringEnumeratedCollectionCstListInExpAST init_21__21__21_ (const class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inOperand0,
+                                                                                         const class GGS_semanticExpressionAST & inOperand1,
+                                                                                         const class GGS_location & inOperand2,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_templateStringEnumeratedCollectionCstListInExpAST & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringEnumeratedCollectionCstListInExpAST ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @templateStringEnumeratedCollectionCstListInExpAST class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_templateStringEnumeratedCollectionCstListInExpAST : public cPtr_abstractTemplateStringEnumeratedCollectionAST {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void templateStringEnumeratedCollectionCstListInExpAST_init_21__21__21_ (const class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & inOperand0,
+                                                                                   const class GGS_semanticExpressionAST & inOperand1,
+                                                                                   const class GGS_location & inOperand2,
+                                                                                   Compiler * inCompiler) ;
+
+
+//--- Extension proc analyzeEnumeration
+  public: virtual void method_analyzeEnumeration (const class GGS_lstring arg_inUsefulnessCallerEntityName,
+           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
+           const class GGS_analysisContext arg_inAnalysisContext,
+           class GGS_unifiedTypeMap & arg_ioTypeMap,
+           class GGS_localVarManager & arg_ioVariableMap,
+           class GGS__5B_localConstant_5D_ & arg_ioLocalConstantListForDoBranch,
+           class GGS_string & arg_outEnumeratorCppName,
+           class GGS_semanticExpressionForGeneration & arg_outEnumerationExpression,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterInSemanticContext
+  public: virtual void method_enterInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ mProperty_mElementList ;
+  public: GGS_semanticExpressionAST mProperty_mEnumeratedExpression ;
+  public: GGS_location mProperty_mEndOfEnumerationExpression ;
+
+
+//--- Default constructor
+  public: cPtr_templateStringEnumeratedCollectionCstListInExpAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_templateStringEnumeratedCollectionCstListInExpAST (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ & in_mElementList,
+                                                                  const GGS_semanticExpressionAST & in_mEnumeratedExpression,
+                                                                  const GGS_location & in_mEndOfEnumerationExpression,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: [templateStringForInstructionEnumeratedObjectForGeneration] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ (const class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ (const DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & operator = (const DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringForInstructionEnumeratedObjectForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ (const class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ (const UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & operator = (const UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration current (LOCATION_ARGS) const ;
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration current_entry (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_templateStringForInstructionEnumeratedObjectForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ final : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GenericArray <GGS_templateStringForInstructionEnumeratedObjectForGeneration> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ (const GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & inSource) ;
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & operator = (const GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override { return mIsValid ; }
+
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ init (Compiler * inCompiler
+                                                                                             COMMA_LOCATION_ARGS) ;
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_templateStringForInstructionEnumeratedObjectForGeneration & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ add_operation (const GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ & inOperand,
+                                                                                               Compiler * inCompiler
+                                                                                               COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_templateStringForInstructionEnumeratedObjectForGeneration constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_templateStringForInstructionEnumeratedObjectForGeneration constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_templateStringForInstructionEnumeratedObjectForGeneration & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_templateStringForInstructionEnumeratedObjectForGeneration & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_templateStringForInstructionEnumeratedObjectForGeneration & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration getter_first (Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration getter_last (Compiler * inCompiler
+                                                                                           COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                            Compiler * inCompiler
+                                                                                                            COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                           Compiler * inCompiler
+                                                                                                           COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                                                      const class GGS_u_33__32_ & constinOperand1,
+                                                                                                      Compiler * inCompiler
+                                                                                                      COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_templateStringForInstructionEnumeratedObjectForGeneration readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                                                  Compiler * inCompiler
+                                                                                                  COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_templateStringForInstructionEnumeratedObjectForGeneration inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ ;
+  friend class DownEnumerator__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @templateStringForInstructionEnumeratedObjectForGeneration struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_templateStringForInstructionEnumeratedObjectForGeneration final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_string mProperty_mEnumerationOrder ;
+  public: inline GGS_string readProperty_mEnumerationOrder (void) const {
+    return mProperty_mEnumerationOrder ;
+  }
+
+  public: GGS_semanticExpressionForGeneration mProperty_mEnumeratedExpression ;
+  public: inline GGS_semanticExpressionForGeneration readProperty_mEnumeratedExpression (void) const {
+    return mProperty_mEnumeratedExpression ;
+  }
+
+  public: GGS_string mProperty_mEnumeratorCppName ;
+  public: inline GGS_string readProperty_mEnumeratorCppName (void) const {
+    return mProperty_mEnumeratorCppName ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_templateStringForInstructionEnumeratedObjectForGeneration (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setMEnumerationOrder (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mEnumerationOrder = inValue ;
+  }
+
+  public: inline void setter_setMEnumeratedExpression (const GGS_semanticExpressionForGeneration & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mEnumeratedExpression = inValue ;
+  }
+
+  public: inline void setter_setMEnumeratorCppName (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mEnumeratorCppName = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_templateStringForInstructionEnumeratedObjectForGeneration (const GGS_string & in_mEnumerationOrder,
+                                                                         const GGS_semanticExpressionForGeneration & in_mEnumeratedExpression,
+                                                                         const GGS_string & in_mEnumeratorCppName) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_templateStringForInstructionEnumeratedObjectForGeneration (const GGS_templateStringForInstructionEnumeratedObjectForGeneration & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_templateStringForInstructionEnumeratedObjectForGeneration & operator = (const GGS_templateStringForInstructionEnumeratedObjectForGeneration & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_templateStringForInstructionEnumeratedObjectForGeneration init_21__21__21_ (const class GGS_string & inOperand0,
+                                                                                                 const class GGS_semanticExpressionForGeneration & inOperand1,
+                                                                                                 const class GGS_string & inOperand2,
+                                                                                                 Compiler * inCompiler
+                                                                                                 COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringForInstructionEnumeratedObjectForGeneration ;
 

@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -10,7 +9,6 @@
 #include "all-declarations-17.h"
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine handleNonTerminalDeclarations&?
 //--------------------------------------------------------------------------------------------------
@@ -19,7 +17,6 @@ void routine_handleNonTerminalDeclarations_26__3F_ (class GGS_nonTerminalSymbolM
                                                     const class GGS__5B_nonterminalDeclarationAST_5D_ constinArgument1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine checkLabelMap????
@@ -32,7 +29,6 @@ void routine_checkLabelMap_3F__3F__3F__3F_ (const class GGS_location constinArgu
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine handleNonTerminalDeclarationsFromRuleList&?
 //--------------------------------------------------------------------------------------------------
@@ -41,7 +37,6 @@ void routine_handleNonTerminalDeclarationsFromRuleList_26__3F_ (class GGS_nonTer
                                                                 const class GGS__5B_syntaxRuleAST_5D_ constinArgument1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine buildRuleList???&&&
@@ -56,7 +51,6 @@ void routine_buildRuleList_3F__3F__3F__26__26__26_ (const class GGS_nonTerminalS
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine compileBeforeClauseGalgas3&&?&?&
 //--------------------------------------------------------------------------------------------------
@@ -69,7 +63,6 @@ void routine_compileBeforeClauseGalgas_33__26__26__3F__26__3F__26_ (class GGS__5
                                                                     class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeRoutineBody?&?&???!!
@@ -87,7 +80,6 @@ void routine_analyzeRoutineBody_3F__26__3F__26__3F__3F__3F__21__21_ (const class
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine compileProgramRulesGalgas3&&?&?&
 //--------------------------------------------------------------------------------------------------
@@ -100,7 +92,6 @@ void routine_compileProgramRulesGalgas_33__26__26__3F__26__3F__26_ (class GGS__5
                                                                     class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine compileAfterClauseGalgas3&&?&?&
@@ -115,7 +106,6 @@ void routine_compileAfterClauseGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function programFileImplementation
 //--------------------------------------------------------------------------------------------------
@@ -126,7 +116,6 @@ class GGS_string function_programFileImplementation (const class GGS__5B_string_
                                                      const class GGS_string & constinArgument3,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine checkDiadicOperator?operatorIsHandled??&&
@@ -140,7 +129,6 @@ void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const cla
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine emitClassGraphFile??
 //--------------------------------------------------------------------------------------------------
@@ -149,7 +137,6 @@ void routine_emitClassGraphFile_3F__3F_ (const class GGS_string constinArgument0
                                          const class GGS_unifiedTypeMap constinArgument1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine grammarAnalysisAndGeneration???????????!!!
@@ -172,7 +159,6 @@ void routine_grammarAnalysisAndGeneration_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!
 //--------------------------------------------------------------------------------------------------
@@ -188,7 +174,6 @@ void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_loca
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine performProjectCreation?
 //--------------------------------------------------------------------------------------------------
@@ -196,7 +181,6 @@ void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_loca
 void routine_performProjectCreation_3F_ (const class GGS_string constinArgument0,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_cocoa
@@ -206,7 +190,6 @@ class GGS_string function_projectCreation_5F_cocoa (const class GGS_string & con
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_grammar
 //--------------------------------------------------------------------------------------------------
@@ -214,7 +197,6 @@ class GGS_string function_projectCreation_5F_cocoa (const class GGS_string & con
 class GGS_string function_projectCreation_5F_grammar (const class GGS_string & constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_lexique
@@ -224,7 +206,6 @@ class GGS_string function_projectCreation_5F_lexique (const class GGS_string & c
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_program
 //--------------------------------------------------------------------------------------------------
@@ -232,7 +213,6 @@ class GGS_string function_projectCreation_5F_lexique (const class GGS_string & c
 class GGS_string function_projectCreation_5F_program (const class GGS_string & constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_project
@@ -242,14 +222,12 @@ class GGS_string function_projectCreation_5F_project (const class GGS_string & c
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_semantics
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string function_projectCreation_5F_semantics (Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function projectCreation_syntax
@@ -259,7 +237,6 @@ class GGS_string function_projectCreation_5F_syntax (const class GGS_string & co
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine projectCreation?
 //--------------------------------------------------------------------------------------------------
@@ -268,39 +245,47 @@ void routine_projectCreation_3F_ (const class GGS_string constinArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
-//   Routine printPredefinedLexicalActions
-//--------------------------------------------------------------------------------------------------
-
-void routine_printPredefinedLexicalActions (Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------------------------------------------------------------------------
-//  Function grammarZone3HeaderGalgas3
+//  Function build_debug_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_grammarZone_33_HeaderGalgas_33_ (const class GGS_string & constinArgument0,
-                                                           const class GGS_nonTerminalSymbolMapForGrammarAnalysis & constinArgument1,
-                                                           const class GGS__5B_nonTerminalToAdd_5D_ & constinArgument2,
-                                                           const class GGS_string & constinArgument3,
-                                                           const class GGS_bool & constinArgument4,
-                                                           const class GGS_string & constinArgument5,
-                                                           const class GGS__5B_lstring_5D_ & constinArgument6,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
+class GGS_string function_build_5F_debug_5F_macosx (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function grammarImplementation
+//  Function build_lto_macosx
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_grammarImplementation (const class GGS_string & constinArgument0,
-                                                 const class GGS_string & constinArgument1,
-                                                 const class GGS_stringset & constinArgument2,
-                                                 const class GGS__5B_templateReplacementAST_5D_ & constinArgument3,
-                                                 const class GGS_string & constinArgument4,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
+class GGS_string function_build_5F_lto_5F_macosx (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_macosx
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_macosx (const class GGS_string & constinArgument0,
+                                           const class GGS_string & constinArgument1,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_release_macosx
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_release_5F_macosx (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_verbose_macosx
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_verbose_5F_macosx (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function clean_macosx
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_clean_5F_macosx (Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 

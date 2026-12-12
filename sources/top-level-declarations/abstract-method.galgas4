@@ -177,15 +177,15 @@ final class @abstractExtensionMethodAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @abstractExtensionMethodForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  public let @unifiedTypeMapEntry mReceiverType
-  public let @string mAbstractExtensionMethodName
-  public let [@formalParameterForGeneration] mAbstractExtensionMethodFormalParameterList
+  private let @unifiedTypeMapEntry mReceiverType
+  private let @string mAbstractExtensionMethodName
+  private let [@formalParameterForGeneration] mAbstractExtensionMethodFormalParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
-                                      !@string outHeader) {
-    outHeader = @semanticComponentGenerationTemplate.abstractExtensionMethodDeclaration (
+                                    !@string outHeader) {
+    outHeader = abstractExtensionMethodDeclaration (
       self.mReceiverType.definition.typeName.string,
       self.mAbstractExtensionMethodName,
       self.mAbstractExtensionMethodFormalParameterList
@@ -219,6 +219,35 @@ final class @abstractExtensionMethodForGeneration : @semanticDeclarationWithHead
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func abstractExtensionMethodDeclaration (@string CLASS_NAME,
+                                                 @string METHOD_NAME,
+                                                 [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+      )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else // argumentIn
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) ;
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

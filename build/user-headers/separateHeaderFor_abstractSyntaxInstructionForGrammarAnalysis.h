@@ -5,7 +5,6 @@ class PureBNFproductionsList ;
 class GrammarVocabulary ;
 
 //--- END OF USER ZONE 1
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @abstractSyntaxInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
@@ -54,7 +53,6 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
                                                         PureBNFproductionsList & ioProductions) const = 0 ;
 
 //--- END OF USER ZONE 2
-
 //--- Properties
   public: GGS_location mProperty_mStartLocation ;
 

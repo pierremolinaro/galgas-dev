@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -8,7 +7,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-declarations-11.h"
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -32,7 +30,6 @@ class GGS_superMethodCallInstructionForGeneration : public GGS_semanticInstructi
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
 
   public: class GGS_unifiedTypeMapEntry readProperty_mBaseType (void) const ;
-
 
 
 
@@ -71,7 +68,6 @@ class GGS_superMethodCallInstructionForGeneration : public GGS_semanticInstructi
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superMethodCallInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @superMethodCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -98,7 +94,6 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -135,7 +130,6 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxSendInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -149,7 +143,6 @@ class GGS_syntaxSendInstructionAST : public GGS_syntaxInstructionAST {
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -184,7 +177,6 @@ class GGS_syntaxSendInstructionAST : public GGS_syntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxSendInstructionAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @syntaxSendInstructionAST class
@@ -226,7 +218,6 @@ class cPtr_syntaxSendInstructionAST : public cPtr_syntaxInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
@@ -254,7 +245,6 @@ class cPtr_syntaxSendInstructionAST : public cPtr_syntaxInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxSendInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -268,7 +258,6 @@ class GGS_syntaxSendInstructionForGeneration : public GGS_syntaxInstructionForGe
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
-
 
 
 
@@ -304,7 +293,6 @@ class GGS_syntaxSendInstructionForGeneration : public GGS_syntaxInstructionForGe
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxSendInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @syntaxSendInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -328,7 +316,6 @@ class cPtr_syntaxSendInstructionForGeneration : public cPtr_syntaxInstructionFor
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -358,7 +345,6 @@ class cPtr_syntaxSendInstructionForGeneration : public cPtr_syntaxInstructionFor
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @errorInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -378,7 +364,6 @@ class GGS_errorInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_lstring_5D_ readProperty_mBuiltVariableList (void) const ;
 
   public: class GGS__5B_fixitElementAST_5D_ readProperty_mFixitListAST (void) const ;
-
 
 
 
@@ -417,7 +402,6 @@ class GGS_errorInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_errorInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @errorInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -449,7 +433,6 @@ class cPtr_errorInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -485,7 +468,6 @@ class cPtr_errorInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @procCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -501,7 +483,6 @@ class GGS_procCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mRoutineName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -538,7 +519,6 @@ class GGS_procCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_procCallInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @procCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -570,7 +550,6 @@ class cPtr_procCallInstructionAST : public cPtr_semanticInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mRoutineName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
@@ -600,7 +579,6 @@ class cPtr_procCallInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfDivEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -614,7 +592,6 @@ class GGS_selfDivEqualExpressionInstructionAST : public GGS_semanticInstructionA
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -650,7 +627,6 @@ class GGS_selfDivEqualExpressionInstructionAST : public GGS_semanticInstructionA
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfDivEqualExpressionInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfDivEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -681,7 +657,6 @@ class cPtr_selfDivEqualExpressionInstructionAST : public cPtr_semanticInstructio
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
@@ -709,7 +684,6 @@ class cPtr_selfDivEqualExpressionInstructionAST : public cPtr_semanticInstructio
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfPlusEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -723,7 +697,6 @@ class GGS_selfPlusEqualExpressionInstructionAST : public GGS_semanticInstruction
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -759,7 +732,6 @@ class GGS_selfPlusEqualExpressionInstructionAST : public GGS_semanticInstruction
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfPlusEqualExpressionInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfPlusEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -790,7 +762,6 @@ class cPtr_selfPlusEqualExpressionInstructionAST : public cPtr_semanticInstructi
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
@@ -818,7 +789,6 @@ class cPtr_selfPlusEqualExpressionInstructionAST : public cPtr_semanticInstructi
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfMinusEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -832,7 +802,6 @@ class GGS_selfMinusEqualExpressionInstructionAST : public GGS_semanticInstructio
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -868,7 +837,6 @@ class GGS_selfMinusEqualExpressionInstructionAST : public GGS_semanticInstructio
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfMinusEqualExpressionInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfMinusEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -899,7 +867,6 @@ class cPtr_selfMinusEqualExpressionInstructionAST : public cPtr_semanticInstruct
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
@@ -927,7 +894,6 @@ class cPtr_selfMinusEqualExpressionInstructionAST : public cPtr_semanticInstruct
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfMulEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -941,7 +907,6 @@ class GGS_selfMulEqualExpressionInstructionAST : public GGS_semanticInstructionA
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -977,7 +942,6 @@ class GGS_selfMulEqualExpressionInstructionAST : public GGS_semanticInstructionA
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfMulEqualExpressionInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfMulEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1008,7 +972,6 @@ class cPtr_selfMulEqualExpressionInstructionAST : public cPtr_semanticInstructio
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_semanticExpressionAST mProperty_mExpression ;
 
@@ -1037,15 +1000,12 @@ class cPtr_selfMulEqualExpressionInstructionAST : public cPtr_semanticInstructio
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@opAssignmentOperator features' (as function)
-//
+//  Extension func @opAssignmentOperator.features (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeFeatures extensionGetter_features (const class GGS_opAssignmentOperator & inObject,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @opAssignExpressionInstructionAST reference class
@@ -1068,7 +1028,6 @@ class GGS_opAssignExpressionInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_opAssignmentOperator readProperty_mOperator (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -1108,7 +1067,6 @@ class GGS_opAssignExpressionInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_opAssignExpressionInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @opAssignExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1141,7 +1099,6 @@ class cPtr_opAssignExpressionInstructionAST : public cPtr_semanticInstructionAST
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1179,7 +1136,6 @@ class cPtr_opAssignExpressionInstructionAST : public cPtr_semanticInstructionAST
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @plusPlusEqualElementInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1199,7 +1155,6 @@ class GGS_plusPlusEqualElementInstructionAST : public GGS_semanticInstructionAST
   public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
 
 
 
@@ -1238,7 +1193,6 @@ class GGS_plusPlusEqualElementInstructionAST : public GGS_semanticInstructionAST
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_plusPlusEqualElementInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @plusPlusEqualElementInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1270,7 +1224,6 @@ class cPtr_plusPlusEqualElementInstructionAST : public cPtr_semanticInstructionA
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1306,7 +1259,6 @@ class cPtr_plusPlusEqualElementInstructionAST : public cPtr_semanticInstructionA
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @warningInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1324,7 +1276,6 @@ class GGS_warningInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_semanticExpressionAST readProperty_mMessageExpression (void) const ;
 
   public: class GGS__5B_fixitElementAST_5D_ readProperty_mFixitListAST (void) const ;
-
 
 
 
@@ -1362,7 +1313,6 @@ class GGS_warningInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_warningInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @warningInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1393,7 +1343,6 @@ class cPtr_warningInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1428,9 +1377,7 @@ class cPtr_warningInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@abstractGrammarInstructionSyntaxDirectedTranslationResult generateCode'
-//
+//   Abstract extension proc @abstractGrammarInstructionSyntaxDirectedTranslationResult.generateCode
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateCode (class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
@@ -1440,7 +1387,6 @@ void callExtensionMethod_generateCode (class cPtr_abstractGrammarInstructionSynt
                                        class GGS_string & io_ioGeneratedCode,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInFileInstructionAST reference class
@@ -1465,7 +1411,6 @@ class GGS_grammarInFileInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mAbstractGrammarInstructionSyntaxDirectedTranslationResult (void) const ;
-
 
 
 
@@ -1506,7 +1451,6 @@ class GGS_grammarInFileInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInFileInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInFileInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1540,7 +1484,6 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1580,7 +1523,6 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarInStringInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1608,7 +1550,6 @@ class GGS_grammarInStringInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mAbstractGrammarInstructionSyntaxDirectedTranslationResult (void) const ;
-
 
 
 
@@ -1651,7 +1592,6 @@ class GGS_grammarInStringInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInStringInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarInStringInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1687,7 +1627,6 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1731,7 +1670,6 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @loopInstructionWithVariantAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1761,7 +1699,6 @@ class GGS_loopInstructionWithVariantAST : public GGS_semanticInstructionAST {
   public: class GGS_location readProperty_mEndOfSecondInstructions (void) const ;
 
   public: class GGS_location readProperty_mEndOfLoopInstruction (void) const ;
-
 
 
 
@@ -1805,7 +1742,6 @@ class GGS_loopInstructionWithVariantAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithVariantAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @loopInstructionWithVariantAST class
 //--------------------------------------------------------------------------------------------------
@@ -1842,7 +1778,6 @@ class cPtr_loopInstructionWithVariantAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1888,7 +1823,6 @@ class cPtr_loopInstructionWithVariantAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @methodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -1906,7 +1840,6 @@ class GGS_methodCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -1944,7 +1877,6 @@ class GGS_methodCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodCallInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @methodCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -1975,7 +1907,6 @@ class cPtr_methodCallInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2009,7 +1940,6 @@ class cPtr_methodCallInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @methodCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -2037,7 +1967,6 @@ class GGS_methodCallInstructionForGeneration : public GGS_semanticInstructionFor
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
 
   public: class GGS_unifiedTypeMapEntry readProperty_mMethodBaseType (void) const ;
-
 
 
 
@@ -2079,7 +2008,6 @@ class GGS_methodCallInstructionForGeneration : public GGS_semanticInstructionFor
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodCallInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @methodCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2109,7 +2037,6 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2152,7 +2079,6 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ifInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2174,7 +2100,6 @@ class GGS_ifInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_m_5F_else_5F_instructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_if_5F_instruction (void) const ;
-
 
 
 
@@ -2214,7 +2139,6 @@ class GGS_ifInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @ifInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -2247,7 +2171,6 @@ class cPtr_ifInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2286,16 +2209,13 @@ class cPtr_ifInstructionAST : public cPtr_semanticInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@abstractEnumeratedCollectionAST enterInSemanticContext'
-//
+//   Abstract extension proc @abstractEnumeratedCollectionAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInSemanticContext (class cPtr_abstractEnumeratedCollectionAST * inObject,
                                                  class GGS_unifiedTypeMap & io_ioTypeMap,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @forInstructionAST reference class
@@ -2334,7 +2254,6 @@ class GGS_forInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_location readProperty_mEndOf_5F_after_5F_branch (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_foreach_5F_instruction (void) const ;
-
 
 
 
@@ -2382,7 +2301,6 @@ class GGS_forInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @forInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -2423,7 +2341,6 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2477,7 +2394,6 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @switchInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2497,7 +2413,6 @@ class GGS_switchInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_switchBranchAST_5D_ readProperty_mBranches (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_switch_5F_instruction (void) const ;
-
 
 
 
@@ -2536,7 +2451,6 @@ class GGS_switchInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @switchInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -2568,7 +2482,6 @@ class cPtr_switchInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2604,7 +2517,6 @@ class cPtr_switchInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @setterCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2626,7 +2538,6 @@ class GGS_setterCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mSetterName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -2666,7 +2577,6 @@ class GGS_setterCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterCallInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @setterCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -2699,7 +2609,6 @@ class cPtr_setterCallInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2737,7 +2646,6 @@ class cPtr_setterCallInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfSetterCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2753,7 +2661,6 @@ class GGS_selfSetterCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mSetterName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -2790,7 +2697,6 @@ class GGS_selfSetterCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfSetterCallInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfSetterCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -2822,7 +2728,6 @@ class cPtr_selfSetterCallInstructionAST : public cPtr_semanticInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mSetterName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
@@ -2852,7 +2757,6 @@ class cPtr_selfSetterCallInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @loopInstructionWithoutVariantAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -2878,7 +2782,6 @@ class GGS_loopInstructionWithoutVariantAST : public GGS_semanticInstructionAST {
   public: class GGS_location readProperty_mEndOfSecondInstructions (void) const ;
 
   public: class GGS_location readProperty_mEndOfLoopInstruction (void) const ;
-
 
 
 
@@ -2920,7 +2823,6 @@ class GGS_loopInstructionWithoutVariantAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithoutVariantAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @loopInstructionWithoutVariantAST class
 //--------------------------------------------------------------------------------------------------
@@ -2955,7 +2857,6 @@ class cPtr_loopInstructionWithoutVariantAST : public cPtr_semanticInstructionAST
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2997,7 +2898,6 @@ class cPtr_loopInstructionWithoutVariantAST : public cPtr_semanticInstructionAST
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localVariableOrConstantDeclarationWithAssignmentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3017,7 +2917,6 @@ class GGS_localVariableOrConstantDeclarationWithAssignmentAST : public GGS_seman
   public: class GGS_lstring readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
-
 
 
 
@@ -3056,7 +2955,6 @@ class GGS_localVariableOrConstantDeclarationWithAssignmentAST : public GGS_seman
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableOrConstantDeclarationWithAssignmentAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @localVariableOrConstantDeclarationWithAssignmentAST class
 //--------------------------------------------------------------------------------------------------
@@ -3088,7 +2986,6 @@ class cPtr_localVariableOrConstantDeclarationWithAssignmentAST : public cPtr_sem
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -3124,7 +3021,6 @@ class cPtr_localVariableOrConstantDeclarationWithAssignmentAST : public cPtr_sem
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @undefinedLocalConstantDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3140,7 +3036,6 @@ class GGS_undefinedLocalConstantDeclarationAST : public GGS_semanticInstructionA
   public: class GGS_lstring readProperty_mConstantTypeName (void) const ;
 
   public: class GGS_lstring readProperty_mConstantName (void) const ;
-
 
 
 
@@ -3177,7 +3072,6 @@ class GGS_undefinedLocalConstantDeclarationAST : public GGS_semanticInstructionA
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_undefinedLocalConstantDeclarationAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @undefinedLocalConstantDeclarationAST class
 //--------------------------------------------------------------------------------------------------
@@ -3209,7 +3103,6 @@ class cPtr_undefinedLocalConstantDeclarationAST : public cPtr_semanticInstructio
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mConstantTypeName ;
   public: GGS_lstring mProperty_mConstantName ;
@@ -3239,7 +3132,6 @@ class cPtr_undefinedLocalConstantDeclarationAST : public cPtr_semanticInstructio
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localConstantDeclarationWithAssignmentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3255,7 +3147,6 @@ class GGS_localConstantDeclarationWithAssignmentAST : public GGS_semanticInstruc
   public: class GGS_lstring readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
-
 
 
 
@@ -3292,7 +3183,6 @@ class GGS_localConstantDeclarationWithAssignmentAST : public GGS_semanticInstruc
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localConstantDeclarationWithAssignmentAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @localConstantDeclarationWithAssignmentAST class
 //--------------------------------------------------------------------------------------------------
@@ -3324,7 +3214,6 @@ class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstr
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mVariableName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
@@ -3354,7 +3243,6 @@ class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstr
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @dropInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3368,7 +3256,6 @@ class GGS_dropInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Property access
   public: class GGS__5B_lstring_5D_ readProperty_mDropList (void) const ;
-
 
 
 
@@ -3404,7 +3291,6 @@ class GGS_dropInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dropInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @dropInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -3435,7 +3321,6 @@ class cPtr_dropInstructionAST : public cPtr_semanticInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS__5B_lstring_5D_ mProperty_mDropList ;
 
@@ -3463,7 +3348,6 @@ class cPtr_dropInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localVariableDeclarationWithAssignmentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3479,7 +3363,6 @@ class GGS_localVariableDeclarationWithAssignmentAST : public GGS_semanticInstruc
   public: class GGS_lstring readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
-
 
 
 
@@ -3516,7 +3399,6 @@ class GGS_localVariableDeclarationWithAssignmentAST : public GGS_semanticInstruc
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableDeclarationWithAssignmentAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @localVariableDeclarationWithAssignmentAST class
 //--------------------------------------------------------------------------------------------------
@@ -3548,7 +3430,6 @@ class cPtr_localVariableDeclarationWithAssignmentAST : public cPtr_semanticInstr
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mVariableName ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
@@ -3578,7 +3459,6 @@ class cPtr_localVariableDeclarationWithAssignmentAST : public cPtr_semanticInstr
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @localVariableDeclarationNoAssignmentAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3594,7 +3474,6 @@ class GGS_localVariableDeclarationNoAssignmentAST : public GGS_semanticInstructi
   public: class GGS_lstring readProperty_mTypeName (void) const ;
 
   public: class GGS_lstring readProperty_mVariableName (void) const ;
-
 
 
 
@@ -3631,7 +3510,6 @@ class GGS_localVariableDeclarationNoAssignmentAST : public GGS_semanticInstructi
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableDeclarationNoAssignmentAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @localVariableDeclarationNoAssignmentAST class
 //--------------------------------------------------------------------------------------------------
@@ -3663,7 +3541,6 @@ class cPtr_localVariableDeclarationNoAssignmentAST : public cPtr_semanticInstruc
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mTypeName ;
   public: GGS_lstring mProperty_mVariableName ;
@@ -3693,7 +3570,6 @@ class cPtr_localVariableDeclarationNoAssignmentAST : public cPtr_semanticInstruc
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfAssignmentInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3709,7 +3585,6 @@ class GGS_selfAssignmentInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
-
 
 
 
@@ -3746,7 +3621,6 @@ class GGS_selfAssignmentInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAssignmentInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfAssignmentInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -3778,7 +3652,6 @@ class cPtr_selfAssignmentInstructionAST : public cPtr_semanticInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_assignmentSupplementAST mProperty_mSupplement ;
   public: GGS_semanticExpressionAST mProperty_mSourceExpression ;
@@ -3808,7 +3681,6 @@ class cPtr_selfAssignmentInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @superInitInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3822,7 +3694,6 @@ class GGS_superInitInstructionAST : public GGS_semanticInstructionAST {
 
 //--------------------------------- Property access
   public: class GGS__5B_actualOutputArgumentAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -3858,7 +3729,6 @@ class GGS_superInitInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superInitInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @superInitInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -3889,7 +3759,6 @@ class cPtr_superInitInstructionAST : public cPtr_semanticInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS__5B_actualOutputArgumentAST_5D_ mProperty_mActualParameterList ;
 
@@ -3917,7 +3786,6 @@ class cPtr_superInitInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @typeMethodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -3935,7 +3803,6 @@ class GGS_typeMethodCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -3973,7 +3840,6 @@ class GGS_typeMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeMethodCallInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @typeMethodCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -4004,7 +3870,6 @@ class cPtr_typeMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -4038,7 +3903,6 @@ class cPtr_typeMethodCallInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @assignmentInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -4056,7 +3920,6 @@ class GGS_assignmentInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
-
 
 
 
@@ -4094,7 +3957,6 @@ class GGS_assignmentInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @assignmentInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -4125,7 +3987,6 @@ class cPtr_assignmentInstructionAST : public cPtr_semanticInstructionAST {
 //--- Extension proc enterInstructionInSemanticContext
   public: virtual void method_enterInstructionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -4159,7 +4020,6 @@ class cPtr_assignmentInstructionAST : public cPtr_semanticInstructionAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @selfPropertyAssignmentInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -4177,7 +4037,6 @@ class GGS_selfPropertyAssignmentInstructionAST : public GGS_semanticInstructionA
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
-
 
 
 
@@ -4215,7 +4074,6 @@ class GGS_selfPropertyAssignmentInstructionAST : public GGS_semanticInstructionA
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfPropertyAssignmentInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @selfPropertyAssignmentInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -4248,7 +4106,6 @@ class cPtr_selfPropertyAssignmentInstructionAST : public cPtr_semanticInstructio
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mTargetSelfPropertyName ;
   public: GGS_assignmentSupplementAST mProperty_mSupplement ;
@@ -4278,7 +4135,6 @@ class cPtr_selfPropertyAssignmentInstructionAST : public cPtr_semanticInstructio
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4335,7 +4191,6 @@ class cGrammar_projectComponentGrammar : public cParser_projectComponentSyntax {
 
 //--------------------------------------------------------------------------------------------------
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4361,7 +4216,6 @@ class GGS_syntaxDeclarationForGeneration : public GGS_semanticDeclarationForGene
   public: class GGS_bool readProperty_mHasIndexing (void) const ;
 
   public: class GGS_bool readProperty_mHasTranslateFeature (void) const ;
-
 
 
 
@@ -4402,7 +4256,6 @@ class GGS_syntaxDeclarationForGeneration : public GGS_semanticDeclarationForGene
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxDeclarationForGeneration ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @syntaxDeclarationForGeneration class
@@ -4450,7 +4303,6 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mSyntaxComponentName ;
   public: GGS_string mProperty_mLexiqueName ;
@@ -4490,7 +4342,6 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @lexiqueDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4512,7 +4363,6 @@ class GGS_lexiqueDeclarationForGeneration : public GGS_semanticDeclarationWithHe
   public: class GGS_string readProperty_mCppContents (void) const ;
 
   public: class GGS_string readProperty_mSwiftUIImplementation (void) const ;
-
 
 
 
@@ -4553,7 +4403,6 @@ class GGS_lexiqueDeclarationForGeneration : public GGS_semanticDeclarationWithHe
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueDeclarationForGeneration ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @lexiqueDeclarationForGeneration class
@@ -4598,7 +4447,6 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mLexiqueName ;
   public: GGS_string mProperty_mSuperLexiqueName ;
@@ -4636,7 +4484,6 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @primitiveTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4654,7 +4501,6 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
   public: class GGS_string readProperty_mCppDeclarationString (void) const ;
 
   public: class GGS_bool readProperty_isPackage (void) const ;
-
 
 
 
@@ -4693,7 +4539,6 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_primitiveTypeForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @primitiveTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -4715,7 +4560,6 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 //--- Extension func appendPrimitiveTypeDeclaration
   public: virtual class GGS_string getter_appendPrimitiveTypeDeclaration (Compiler * COMMA_LOCATION_ARGS) const override ;
-
 
 
 //--- Properties
@@ -4751,9 +4595,7 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@formalArgumentPassingModeAST correspondingEffectiveParameterString' (as function)
-//
+//  Extension func @formalArgumentPassingModeAST.correspondingEffectiveParameterString (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_correspondingEffectiveParameterString (const class GGS_formalArgumentPassingModeAST & inObject,
@@ -4761,9 +4603,7 @@ class GGS_string extensionGetter_correspondingEffectiveParameterString (const cl
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@productionRuleForGrammarAnalysis displayRule'
-//
+//   Extension proc @productionRuleForGrammarAnalysis.displayRule
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_displayRule (const class GGS_productionRuleForGrammarAnalysis inObject,
@@ -4771,7 +4611,6 @@ void extensionMethod_displayRule (const class GGS_productionRuleForGrammarAnalys
                                   class GGS_string & io_ioGeneratedCode,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -5360,7 +5199,6 @@ class cParser_galgas_34_ExpressionSyntax {
 
 
 } ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function makeEmbeddedTypeLName

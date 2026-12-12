@@ -2,7 +2,6 @@
 
 
 //--- END OF USER ZONE 1
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @nonTerminalInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
@@ -54,7 +53,6 @@ class cPtr_nonTerminalInstructionForGrammarAnalysis : public cPtr_abstractSyntax
                                                         PureBNFproductionsList & ioProductions) const override ;
 
 //--- END OF USER ZONE 2
-
 //--- Properties
   public: GGS_lstring mProperty_mNonterminalSymbolName ;
   public: GGS_u_33__32_ mProperty_mNonterminalSymbolIndex ;

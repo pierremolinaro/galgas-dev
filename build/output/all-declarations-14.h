@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -11,9 +10,7 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@currentVarManager checkSelfObjectIsFullyInitialized'
-//
+//   Extension proc @currentVarManager.checkSelfObjectIsFullyInitialized
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_currentVarManager inObject,
@@ -22,9 +19,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const class GGS_currentV
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager neutralAccess'
-//
+//   Extension mutating proc @currentVarManager.neutralAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_neutralAccess (class GGS_currentVarManager & ioObject,
@@ -36,9 +31,7 @@ void extensionSetter_neutralAccess (class GGS_currentVarManager & ioObject,
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager searchForDropAccess'
-//
+//   Extension mutating proc @currentVarManager.searchForDropAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForDropAccess (class GGS_currentVarManager & ioObject,
@@ -47,9 +40,7 @@ void extensionSetter_searchForDropAccess (class GGS_currentVarManager & ioObject
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager searchForWriteAccess'
-//
+//   Extension mutating proc @currentVarManager.searchForWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForWriteAccess (class GGS_currentVarManager & ioObject,
@@ -61,9 +52,7 @@ void extensionSetter_searchForWriteAccess (class GGS_currentVarManager & ioObjec
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager searchForReadAccess'
-//
+//   Extension mutating proc @currentVarManager.searchForReadAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadAccess (class GGS_currentVarManager & ioObject,
@@ -75,9 +64,7 @@ void extensionSetter_searchForReadAccess (class GGS_currentVarManager & ioObject
                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager searchForReadWriteAccess'
-//
+//   Extension mutating proc @currentVarManager.searchForReadWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadWriteAccess (class GGS_currentVarManager & ioObject,
@@ -89,9 +76,7 @@ void extensionSetter_searchForReadWriteAccess (class GGS_currentVarManager & ioO
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager openScope'
-//
+//   Extension mutating proc @currentVarManager.openScope
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_openScope (class GGS_currentVarManager & ioObject,
@@ -99,9 +84,7 @@ void extensionSetter_openScope (class GGS_currentVarManager & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager closeScope'
-//
+//   Extension mutating proc @currentVarManager.closeScope
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeScope (class GGS_currentVarManager & ioObject,
@@ -110,9 +93,7 @@ void extensionSetter_closeScope (class GGS_currentVarManager & ioObject,
                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager insertKey'
-//
+//   Extension mutating proc @currentVarManager.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (class GGS_currentVarManager & ioObject,
@@ -126,9 +107,7 @@ void extensionSetter_insertKey (class GGS_currentVarManager & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@currentVarManager checkAutomatonStates'
-//
+//   Extension proc @currentVarManager.checkAutomatonStates
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const class GGS_currentVarManager inObject,
@@ -137,9 +116,7 @@ void extensionMethod_checkAutomatonStates (const class GGS_currentVarManager inO
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@currentVarManager combineManagerWith'
-//
+//   Extension mutating proc @currentVarManager.combineManagerWith
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_combineManagerWith (class GGS_currentVarManager & ioObject,
@@ -149,15 +126,12 @@ void extensionSetter_combineManagerWith (class GGS_currentVarManager & ioObject,
                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@unifiedTypeMap unsolvedEntryList' (as function)
-//
+//  Extension func @unifiedTypeMap.unsolvedEntryList (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS__5B_lstring_5D_ extensionGetter_unsolvedEntryList (const class GGS_unifiedTypeMap & inObject,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Extension func @unifiedTypeMapElementClass.definition
@@ -168,9 +142,7 @@ class GGS_unifiedTypeDefinition callExtensionGetter_definition (const cPtr_unifi
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@routineMap insertKey'
-//
+//   Extension mutating proc @routineMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (class GGS_routineMap & ioObject,
@@ -179,7 +151,6 @@ void extensionSetter_insertKey (class GGS_routineMap & ioObject,
                                 const class GGS_bool constin_inIsFilePrivate,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function routineArgumentFromFormalParameters
@@ -190,9 +161,7 @@ class GGS_string function_routineArgumentFromFormalParameters (const class GGS__
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@routineMap searchKey'
-//
+//   Extension proc @routineMap.searchKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_searchKey (const class GGS_routineMap inObject,
@@ -204,7 +173,6 @@ void extensionMethod_searchKey (const class GGS_routineMap inObject,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function routineMangledName
 //--------------------------------------------------------------------------------------------------
@@ -215,9 +183,7 @@ class GGS_lstring function_routineMangledName (const class GGS_lstring & constin
                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@routineMap locationForKey' (as function)
-//
+//  Extension func @routineMap.locationForKey (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_location extensionGetter_locationForKey (const class GGS_routineMap & inObject,
@@ -226,9 +192,7 @@ class GGS_location extensionGetter_locationForKey (const class GGS_routineMap & 
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@abstractInputParameter analyzeInputParameter'
-//
+//   Abstract extension proc @abstractInputParameter.analyzeInputParameter
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeInputParameter (class cPtr_abstractInputParameter * inObject,
@@ -242,9 +206,7 @@ void callExtensionMethod_analyzeInputParameter (class cPtr_abstractInputParamete
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@semanticInstructionAST analyzeSemanticInstruction'
-//
+//   Abstract extension proc @semanticInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeSemanticInstruction (class cPtr_semanticInstructionAST * inObject,
@@ -257,7 +219,6 @@ void callExtensionMethod_analyzeSemanticInstruction (class cPtr_semanticInstruct
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function makeOptionalTypeLName
 //--------------------------------------------------------------------------------------------------
@@ -265,7 +226,6 @@ void callExtensionMethod_analyzeSemanticInstruction (class cPtr_semanticInstruct
 class GGS_lstring function_makeOptionalTypeLName (const class GGS_lstring & constinArgument0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @grammarForGeneration reference class
@@ -298,7 +258,6 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
   public: class GGS_stringset readProperty_mTemplateUnicodeStringToGenerate (void) const ;
 
   public: class GGS__5B_templateReplacementAST_5D_ readProperty_mTemplateReplacementList (void) const ;
-
 
 
 
@@ -344,7 +303,6 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarForGeneration ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarForGeneration class
@@ -397,7 +355,6 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mGrammarName ;
   public: GGS_string mProperty_mLexiqueName ;
@@ -445,7 +402,6 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateInstructionGetColumnLocationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -458,7 +414,6 @@ class GGS_templateInstructionGetColumnLocationForGeneration : public GGS_templat
   public: GGS_templateInstructionGetColumnLocationForGeneration (const class cPtr_templateInstructionGetColumnLocationForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -491,7 +446,6 @@ class GGS_templateInstructionGetColumnLocationForGeneration : public GGS_templat
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateInstructionGetColumnLocationForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @templateInstructionGetColumnLocationForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -513,7 +467,6 @@ class cPtr_templateInstructionGetColumnLocationForGeneration : public cPtr_templ
            class GGS_stringset & arg__ioUnusedVariableCppNameSet,
            class GGS_bool & arg__ioUseColumnMarker,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -538,7 +491,6 @@ class cPtr_templateInstructionGetColumnLocationForGeneration : public cPtr_templ
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @templateGetterCallInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -558,7 +510,6 @@ class GGS_templateGetterCallInExpressionAST : public GGS_templateExpressionAST {
   public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mExpressionList (void) const ;
 
   public: class GGS_location readProperty_mExpressionLocation (void) const ;
-
 
 
 
@@ -596,7 +547,6 @@ class GGS_templateGetterCallInExpressionAST : public GGS_templateExpressionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateGetterCallInExpressionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @templateGetterCallInExpressionAST class
 //--------------------------------------------------------------------------------------------------
@@ -622,7 +572,6 @@ class cPtr_templateGetterCallInExpressionAST : public cPtr_templateExpressionAST
            class GGS_unifiedTypeMap & arg_ioTypeMap,
            class GGS_semanticExpressionForGeneration & arg_outExpression,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -655,7 +604,6 @@ class cPtr_templateGetterCallInExpressionAST : public cPtr_templateExpressionAST
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -708,7 +656,6 @@ class Lexique_galgasTemplateScanner : public Lexique_galgasScanner_34_ {
 //--- Parse lexical token
   protected: virtual bool parseLexicalToken (void) override ;
 } ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @sortedNonTerminalSymbolForGrammarAnalysis struct
@@ -765,7 +712,6 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final : public AC_GALGAS_roo
 //--------------------------------- Assignment operator
   public: GGS_sortedNonTerminalSymbolForGrammarAnalysis & operator = (const GGS_sortedNonTerminalSymbolForGrammarAnalysis & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -799,7 +745,6 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final : public AC_GALGAS_roo
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedNonTerminalSymbolForGrammarAnalysis ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: nonTerminalSymbolSortedArrayForGrammarAnalysis array
@@ -883,7 +828,6 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -971,9 +915,7 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@genericExtensionMethodListMap insertKey'
-//
+//   Extension mutating proc @genericExtensionMethodListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (class GGS_genericExtensionMethodListMap & ioObject,
@@ -983,9 +925,7 @@ void extensionSetter_insertKey (class GGS_genericExtensionMethodListMap & ioObje
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@descendantClassListMap insertKey'
-//
+//   Extension mutating proc @descendantClassListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (class GGS_descendantClassListMap & ioObject,
@@ -995,9 +935,7 @@ void extensionSetter_insertKey (class GGS_descendantClassListMap & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@actualParameterForGeneration generateActualParameter'
-//
+//   Abstract extension proc @actualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForGeneration * inObject,
@@ -1012,9 +950,7 @@ void callExtensionMethod_generateActualParameter (class cPtr_actualParameterForG
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@actualParameterForGeneration generatePoisonedVariables'
-//
+//   Abstract extension proc @actualParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generatePoisonedVariables (class cPtr_actualParameterForGeneration * inObject,
@@ -1022,7 +958,6 @@ void callExtensionMethod_generatePoisonedVariables (class cPtr_actualParameterFo
                                                     class GGS_stringset & io_ioUnusedVariableCppNameSet,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @outputActualParameterForGeneration reference class
@@ -1037,7 +972,6 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionForGeneration readProperty_mOutputActualParameterExpression (void) const ;
-
 
 
 
@@ -1073,7 +1007,6 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputActualParameterForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @outputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1106,7 +1039,6 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_semanticExpressionForGeneration mProperty_mOutputActualParameterExpression ;
 
@@ -1134,7 +1066,6 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @outputInputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1152,7 +1083,6 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
   public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS__5B_unifiedTypeMapEntry_5D_ readProperty_mTypeList (void) const ;
-
 
 
 
@@ -1190,7 +1120,6 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputInputActualParameterForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @outputInputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1225,7 +1154,6 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mOutputInputVariableCppName ;
   public: GGS__5B_lstring_5D_ mProperty_mStructAttributeList ;
@@ -1257,7 +1185,6 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @inputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1273,7 +1200,6 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
   public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
-
 
 
 
@@ -1310,7 +1236,6 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputActualParameterForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @inputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1344,7 +1269,6 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mInputActualCppName ;
   public: GGS__5B__32_string_5D_ mProperty_mPoisonedVarNameList ;
@@ -1374,7 +1298,6 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @inputJokerParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1390,7 +1313,6 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
   public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
-
 
 
 
@@ -1427,7 +1349,6 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputJokerParameterForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @inputJokerParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1461,7 +1382,6 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_string mProperty_mInputActualCppName ;
   public: GGS__5B__32_string_5D_ mProperty_mPoisonedVarNameList ;
@@ -1489,7 +1409,6 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------

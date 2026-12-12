@@ -9267,7 +9267,6 @@ void cParser_galgas_34_TypeDefinitionSyntax::rule_galgas_34_TypeDefinitionSyntax
   inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__29_ COMMA_SOURCE_FILE ("declaration-type-alias-and-type-declaration.galgas4", 182)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalRoutineFormalArgumentAST::GGS_lexicalRoutineFormalArgumentAST (void) :
@@ -9354,7 +9353,6 @@ void GGS_lexicalRoutineFormalArgumentAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + lexicalRoutineFormalArgumentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -9367,7 +9365,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineFormalArgumentA
 const GALGAS_TypeDescriptor * GGS_lexicalRoutineFormalArgumentAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalRoutineFormalArgumentAST ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9535,7 +9532,6 @@ void GGS_lexiqueAnalysisContext::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + lexiqueAnalysisContext generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -9548,7 +9544,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueAnalysisContext ("lexi
 const GALGAS_TypeDescriptor * GGS_lexiqueAnalysisContext::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexiqueAnalysisContext ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9822,7 +9817,6 @@ void GGS_XcodeProjectDescriptor::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + XcodeProjectDescriptor generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -9837,9 +9831,7 @@ const GALGAS_TypeDescriptor * GGS_XcodeProjectDescriptor::staticTypeDescriptor (
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addTIFF_file'
-//
+//   Extension proc @XcodeProjectDescriptor.addTIFF_file
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addTIFF_5F_file (GGS_XcodeProjectDescriptor & ioObject,
@@ -9856,9 +9848,7 @@ void extensionSetter_addTIFF_5F_file (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addInfoPlistFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addInfoPlistFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addInfoPlistFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9875,9 +9865,7 @@ void extensionSetter_addInfoPlistFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addXIBFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addXIBFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addXIBFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9894,9 +9882,7 @@ void extensionSetter_addXIBFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addFrameworkFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addFrameworkFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addFrameworkFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9913,9 +9899,7 @@ void extensionSetter_addFrameworkFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addSwiftFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addSwiftFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9932,9 +9916,7 @@ void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addMFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addMFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addMFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9951,9 +9933,7 @@ void extensionSetter_addMFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addMMFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addMMFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addMMFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9970,9 +9950,7 @@ void extensionSetter_addMMFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addCppFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addCppFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -9989,9 +9967,7 @@ void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addCFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addCFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -10008,9 +9984,7 @@ void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addHeaderFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addHeaderFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -10027,9 +10001,7 @@ void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addBuildFile'
-//
+//   Extension proc @XcodeProjectDescriptor.addBuildFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -10047,9 +10019,7 @@ void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addToolTarget'
-//
+//   Extension proc @XcodeProjectDescriptor.addToolTarget
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
@@ -10091,9 +10061,7 @@ void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addAppTarget'
-//
+//   Extension proc @XcodeProjectDescriptor.addAppTarget
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
@@ -10161,9 +10129,7 @@ void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addGroup'
-//
+//   Extension proc @XcodeProjectDescriptor.addGroup
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
@@ -10212,9 +10178,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addGroupWithFiles'
-//
+//   Extension proc @XcodeProjectDescriptor.addGroupWithFiles
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
@@ -10427,9 +10391,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor placeGroupAsMainGroup'
-//
+//   Extension proc @XcodeProjectDescriptor.placeGroupAsMainGroup
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObject,
@@ -10441,9 +10403,7 @@ void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObjec
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addSettingsToDefaultConfiguration'
-//
+//   Extension proc @XcodeProjectDescriptor.addSettingsToDefaultConfiguration
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescriptor & ioObject,
@@ -10455,9 +10415,7 @@ void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescript
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor getReferenceKey'
-//
+//   Extension proc @XcodeProjectDescriptor.getReferenceKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
@@ -10482,9 +10440,7 @@ void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor generateAtPath'
-//
+//   Extension proc @XcodeProjectDescriptor.generateAtPath
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
@@ -10538,9 +10494,7 @@ void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@lexicalRoutineAST checkLexicalRule'
-//
+//   Extension proc @lexicalRoutineAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkLexicalRule (const GGS_lexicalRoutineAST inObject,
@@ -10564,7 +10518,7 @@ void extensionMethod_checkLexicalRule (const GGS_lexicalRoutineAST inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter '@lexicalRoutineAST generateSwiftCocoaCode'
+//  Extension Getter @lexicalRoutineAST.generateSwiftCocoaCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_string extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST & inObject,
@@ -10600,9 +10554,8 @@ GGS_string extensionGetter_generateSwiftCocoaCode (const GGS_lexicalRoutineAST &
 
 
 
-
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter '@lexicalRoutineAST generateLexicalRuleCode'
+//  Extension Getter @lexicalRoutineAST.generateLexicalRuleCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_string extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST & inObject,
@@ -10638,9 +10591,8 @@ GGS_string extensionGetter_generateLexicalRuleCode (const GGS_lexicalRoutineAST 
 
 
 
-
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter '@lexicalRoutineAST lexicalRuleUsesLoopLocalVar'
+//  Extension Getter @lexicalRoutineAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const GGS_lexicalRoutineAST & inObject,
@@ -10663,8 +10615,6 @@ GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const GGS_lexicalRoutineAS
 //---
   return result ;
 }
-
-
 
 
 
@@ -10776,7 +10726,6 @@ AbstractPtrClass * cPtr_u_38_PredefinedTypeAST::duplicate (Compiler * inCompiler
   }
 #endif
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + u8PredefinedTypeAST generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -10789,7 +10738,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_PredefinedTypeAST ("u8Pr
 const GALGAS_TypeDescriptor * GGS_u_38_PredefinedTypeAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_u_38_PredefinedTypeAST ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10907,7 +10855,6 @@ void GGS_propertyInCollectionAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + propertyInCollectionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -10920,7 +10867,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionAST ("pro
 const GALGAS_TypeDescriptor * GGS_propertyInCollectionAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_propertyInCollectionAST ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10998,7 +10944,6 @@ void GGS_syntaxRuleAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + syntaxRuleAST generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -11011,7 +10956,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ("syntaxRuleAST
 const GALGAS_TypeDescriptor * GGS_syntaxRuleAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_syntaxRuleAST ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //  Abstract extension func @"lexicalSendDefaultActionAST.generateDefaultSendCode
@@ -11029,7 +10973,7 @@ GGS_string callExtensionGetter_generateDefaultSendCode (const cPtr_lexicalSendDe
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter '@selfMutability propertiesAreMutable'
+//  Extension Getter @selfMutability.propertiesAreMutable
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool extensionGetter_propertiesAreMutable (const GGS_selfMutability & inObject,
@@ -11056,8 +11000,6 @@ GGS_bool extensionGetter_propertiesAreMutable (const GGS_selfMutability & inObje
 //---
   return result ;
 }
-
-
 
 
 
@@ -11138,7 +11080,6 @@ void GGS_templateDelimiterDescriptorAST_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + templateDelimiterDescriptorAST? generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -11151,7 +11092,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateDelimiterDescriptorAS
 const GALGAS_TypeDescriptor * GGS_templateDelimiterDescriptorAST_3F_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateDelimiterDescriptorAST_3F_ ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //  Abstract extension proc @lexicalExpressionAST.checkLexicalExpression
@@ -11168,7 +11108,6 @@ void callExtensionMethod_checkLexicalExpression (cPtr_lexicalExpressionAST * inO
     inObject->method_checkLexicalExpression (io__5F_ioLexiqueAnalysisContext, inCompiler COMMA_THERE) ;
   }
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11246,7 +11185,6 @@ void GGS_templateStringForInstructionEnumeratedObjectAST::description (String & 
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + templateStringForInstructionEnumeratedObjectAST generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -11259,7 +11197,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringForInstructionE
 const GALGAS_TypeDescriptor * GGS_templateStringForInstructionEnumeratedObjectAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringForInstructionEnumeratedObjectAST ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //  Abstract extension proc @abstractTemplateStringEnumeratedCollectionAST.enterInSemanticContext
@@ -11276,7 +11213,6 @@ void callExtensionMethod_enterInSemanticContext (cPtr_abstractTemplateStringEnum
     inObject->method_enterInSemanticContext (io_ioTypeMap, inCompiler COMMA_THERE) ;
   }
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11343,7 +11279,6 @@ void GGS_routineMap::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + routineMap generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -11356,7 +11291,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineMap ("routineMap",
 const GALGAS_TypeDescriptor * GGS_routineMap::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_routineMap ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11431,7 +11365,6 @@ void GGS_currentVarManager::description (String & ioString,
   }
   ioString.appendCString (">") ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 // @" + currentVarManager generic code implementation

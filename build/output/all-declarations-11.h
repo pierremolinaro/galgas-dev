@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -8,7 +7,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-declarations-10.h"
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -93,7 +91,6 @@ class GGS__5B__5B_typeNameFormalParameterName_5D__5D_ final : public AC_GALGAS_r
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -194,7 +191,6 @@ class GGS__5B__5B_typeNameFormalParameterName_5D__5D_ final : public AC_GALGAS_r
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_typeNameFormalParameterName_5D__5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [externTypeGetter] array
 //--------------------------------------------------------------------------------------------------
@@ -277,7 +273,6 @@ class GGS__5B_externTypeGetter_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -378,7 +373,6 @@ class GGS__5B_externTypeGetter_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeGetter_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeGetter struct
 //--------------------------------------------------------------------------------------------------
@@ -434,7 +428,6 @@ class GGS_externTypeGetter final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_externTypeGetter & operator = (const GGS_externTypeGetter & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -468,7 +461,6 @@ class GGS_externTypeGetter final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeGetter ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [externTypeSetter] array
@@ -552,7 +544,6 @@ class GGS__5B_externTypeSetter_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -653,7 +644,6 @@ class GGS__5B_externTypeSetter_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeSetter_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeSetter struct
 //--------------------------------------------------------------------------------------------------
@@ -699,7 +689,6 @@ class GGS_externTypeSetter final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_externTypeSetter & operator = (const GGS_externTypeSetter & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -732,7 +721,6 @@ class GGS_externTypeSetter final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeSetter ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [externTypeMethod] array
@@ -816,7 +804,6 @@ class GGS__5B_externTypeMethod_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -917,7 +904,6 @@ class GGS__5B_externTypeMethod_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeMethod_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeMethod struct
 //--------------------------------------------------------------------------------------------------
@@ -973,7 +959,6 @@ class GGS_externTypeMethod final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_externTypeMethod & operator = (const GGS_externTypeMethod & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1009,15 +994,12 @@ class GGS_externTypeMethod final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeMethod ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@[typeNameFormalParameterName] initializerSignature' (as function)
-//
+//  Extension func @[typeNameFormalParameterName].initializerSignature (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_initializerSignature (const class GGS__5B_typeNameFormalParameterName_5D_ & inObject,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeDeclarationAST reference class
@@ -1044,7 +1026,6 @@ class GGS_externTypeDeclarationAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_externTypeSetter_5D_ readProperty_mExternTypeSetterList (void) const ;
 
   public: class GGS__5B_externTypeMethod_5D_ readProperty_mExternTypeMethodList (void) const ;
-
 
 
 
@@ -1085,7 +1066,6 @@ class GGS_externTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeDeclarationAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @externTypeDeclarationAST class
@@ -1143,7 +1123,6 @@ class cPtr_externTypeDeclarationAST : public cPtr_semanticDeclarationAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mExternTypeName ;
   public: GGS_string mProperty_mCppPreDeclarationCode ;
@@ -1183,7 +1162,6 @@ class cPtr_externTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -1201,7 +1179,6 @@ class GGS_externTypeDeclarationForGeneration : public GGS_semanticTypeForGenerat
   public: class GGS_string readProperty_mCppPreDeclarationCode (void) const ;
 
   public: class GGS_string readProperty_mCppClassCode (void) const ;
-
 
 
 
@@ -1240,7 +1217,6 @@ class GGS_externTypeDeclarationForGeneration : public GGS_semanticTypeForGenerat
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeDeclarationForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @externTypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -1264,7 +1240,6 @@ class cPtr_externTypeDeclarationForGeneration : public cPtr_semanticTypeForGener
   public: virtual void method_appendDeclaration_31_ (class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outHeader,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -1297,7 +1272,6 @@ class cPtr_externTypeDeclarationForGeneration : public cPtr_semanticTypeForGener
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -1343,7 +1317,6 @@ class GGS__5B_lstring_5D__3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1369,7 +1342,6 @@ class GGS__5B_lstring_5D__3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D__3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @_5B_string_3A__5B_lstring_5D__5D_ dictionary
@@ -1460,7 +1432,6 @@ class GGS__5B_string_3A__5B_lstring_5D__5D_ final : public GenericDictionary <GG
   public: VIRTUAL_IN_DEBUG void description (String & ioString,
                                              const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1524,7 +1495,6 @@ class GGS__5B_string_3A__5B_lstring_5D__5D_ final : public GenericDictionary <GG
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_lstring_5D__5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @genericExtensionMethodListMap struct
 //--------------------------------------------------------------------------------------------------
@@ -1560,7 +1530,6 @@ class GGS_genericExtensionMethodListMap final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_genericExtensionMethodListMap & operator = (const GGS_genericExtensionMethodListMap & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1593,9 +1562,7 @@ class GGS_genericExtensionMethodListMap final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_genericExtensionMethodListMap ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@genericExtensionMethodListMap listForKey' (as function)
-//
+//  Extension func @genericExtensionMethodListMap.listForKey (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS__5B_lstring_5D_ extensionGetter_listForKey (const class GGS_genericExtensionMethodListMap & inObject,
@@ -1604,9 +1571,7 @@ class GGS__5B_lstring_5D_ extensionGetter_listForKey (const class GGS_genericExt
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@semanticDeclarationAST buildExtensionListMaps'
-//
+//   Extension proc @semanticDeclarationAST.buildExtensionListMaps
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_buildExtensionListMaps (class cPtr_semanticDeclarationAST * inObject,
@@ -1624,7 +1589,6 @@ void callExtensionMethod_buildExtensionListMaps (class cPtr_semanticDeclarationA
                                                  class GGS_genericExtensionMethodListMap & io__5F_ioOverridingAbstractExtensionGetterListMap,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [unifiedTypeMapEntry]? optional
@@ -1669,7 +1633,6 @@ class GGS__5B_unifiedTypeMapEntry_5D__3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1695,7 +1658,6 @@ class GGS__5B_unifiedTypeMapEntry_5D__3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_unifiedTypeMapEntry_5D__3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @_5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ dictionary
@@ -1786,7 +1748,6 @@ class GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ final : public GenericDi
   public: VIRTUAL_IN_DEBUG void description (String & ioString,
                                              const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1850,7 +1811,6 @@ class GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ final : public GenericDi
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @descendantClassListMap struct
 //--------------------------------------------------------------------------------------------------
@@ -1886,7 +1846,6 @@ class GGS_descendantClassListMap final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_descendantClassListMap & operator = (const GGS_descendantClassListMap & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1919,16 +1878,13 @@ class GGS_descendantClassListMap final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_descendantClassListMap ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@descendantClassListMap listForKey' (as function)
-//
+//  Extension func @descendantClassListMap.listForKey (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS__5B_unifiedTypeMapEntry_5D_ extensionGetter_listForKey (const class GGS_descendantClassListMap & inObject,
                                                                   const class GGS_string & constinArgument0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodMapForGlobalCheckings map
@@ -2034,7 +1990,6 @@ class GGS_extensionMethodMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2102,7 +2057,6 @@ class GGS_extensionMethodMapForGlobalCheckings final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodMapForGlobalCheckings.element struct
 //--------------------------------------------------------------------------------------------------
@@ -2138,7 +2092,6 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------- Assignment operator
   public: GGS_extensionMethodMapForGlobalCheckings_2E_element & operator = (const GGS_extensionMethodMapForGlobalCheckings_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2170,7 +2123,6 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: extensionMethodMapForGlobalCheckings.element? optional
@@ -2215,7 +2167,6 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2241,7 +2192,6 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterMapForGlobalCheckings map
@@ -2347,7 +2297,6 @@ class GGS_extensionSetterMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2415,7 +2364,6 @@ class GGS_extensionSetterMapForGlobalCheckings final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCheckings ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionSetterMapForGlobalCheckings.element struct
 //--------------------------------------------------------------------------------------------------
@@ -2451,7 +2399,6 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------- Assignment operator
   public: GGS_extensionSetterMapForGlobalCheckings_2E_element & operator = (const GGS_extensionSetterMapForGlobalCheckings_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2483,7 +2430,6 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCheckings_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: extensionSetterMapForGlobalCheckings.element? optional
@@ -2528,7 +2474,6 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2554,7 +2499,6 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCheckings_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterMapForGlobalCheckings map
@@ -2660,7 +2604,6 @@ class GGS_extensionGetterMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2728,7 +2671,6 @@ class GGS_extensionGetterMapForGlobalCheckings final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForGlobalCheckings ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionGetterMapForGlobalCheckings.element struct
 //--------------------------------------------------------------------------------------------------
@@ -2764,7 +2706,6 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------- Assignment operator
   public: GGS_extensionGetterMapForGlobalCheckings_2E_element & operator = (const GGS_extensionGetterMapForGlobalCheckings_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2796,7 +2737,6 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForGlobalCheckings_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: extensionGetterMapForGlobalCheckings.element? optional
@@ -2841,7 +2781,6 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2869,9 +2808,7 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForGlobalCheckings_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@semanticInstructionForGeneration generateInstruction'
-//
+//   Abstract extension proc @semanticInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateInstruction (class cPtr_semanticInstructionForGeneration * inObject,
@@ -2882,7 +2819,6 @@ void callExtensionMethod_generateInstruction (class cPtr_semanticInstructionForG
                                               class GGS_string & io_ioGeneratedCode,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticBlockInstructionForGeneration reference class
@@ -2897,7 +2833,6 @@ class GGS_semanticBlockInstructionForGeneration : public GGS_semanticInstruction
 
 //--------------------------------- Property access
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mInstructionList (void) const ;
-
 
 
 
@@ -2932,7 +2867,6 @@ class GGS_semanticBlockInstructionForGeneration : public GGS_semanticInstruction
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticBlockInstructionForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticBlockInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -2955,7 +2889,6 @@ class cPtr_semanticBlockInstructionForGeneration : public cPtr_semanticInstructi
            const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
            class GGS_string & arg_ioGeneratedCode,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -2984,7 +2917,6 @@ class cPtr_semanticBlockInstructionForGeneration : public cPtr_semanticInstructi
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @semanticDeclarationForGeneration.getImplementationCppFileName
 //--------------------------------------------------------------------------------------------------
@@ -2992,7 +2924,6 @@ class cPtr_semanticBlockInstructionForGeneration : public cPtr_semanticInstructi
 class GGS_string callExtensionGetter_getImplementationCppFileName (const class cPtr_semanticDeclarationForGeneration * inObject,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @semanticDeclarationForGeneration.hasCppHeaderFile
@@ -3002,7 +2933,6 @@ class GGS_bool callExtensionGetter_hasCppHeaderFile (const class cPtr_semanticDe
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @semanticDeclarationForGeneration.isPredefined
 //--------------------------------------------------------------------------------------------------
@@ -3010,7 +2940,6 @@ class GGS_bool callExtensionGetter_hasCppHeaderFile (const class cPtr_semanticDe
 class GGS_bool callExtensionGetter_isPredefined (const class cPtr_semanticDeclarationForGeneration * inObject,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @semanticDeclarationForGeneration.headerKind
@@ -3020,7 +2949,6 @@ class GGS_headerKind callExtensionGetter_headerKind (const class cPtr_semanticDe
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   Extension func @semanticDeclarationForGeneration.appendPrimitiveTypeDeclaration
 //--------------------------------------------------------------------------------------------------
@@ -3028,7 +2956,6 @@ class GGS_headerKind callExtensionGetter_headerKind (const class cPtr_semanticDe
 class GGS_string callExtensionGetter_appendPrimitiveTypeDeclaration (const cPtr_semanticDeclarationForGeneration * inObject,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @programComponentForGeneration reference class
@@ -3045,7 +2972,6 @@ class GGS_programComponentForGeneration : public GGS_semanticDeclarationWithHead
   public: class GGS_stringset readProperty_mInclusionSet (void) const ;
 
   public: class GGS_string readProperty_mImplementationString (void) const ;
-
 
 
 
@@ -3084,7 +3010,6 @@ class GGS_programComponentForGeneration : public GGS_semanticDeclarationWithHead
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_programComponentForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @programComponentForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -3112,7 +3037,6 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
            class GGS_stringset & arg__ioInclusionSet,
            class GGS_string & arg_outImplementation,
            Compiler * COMMA_LOCATION_ARGS) override ;
-
 
 
 //--- Properties
@@ -3147,9 +3071,7 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@semanticDeclarationForGeneration appendDeclaration1'
-//
+//   Extension proc @semanticDeclarationForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendDeclaration_31_ (class cPtr_semanticDeclarationForGeneration * inObject,
@@ -3159,9 +3081,7 @@ void callExtensionMethod_appendDeclaration_31_ (class cPtr_semanticDeclarationFo
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@semanticDeclarationForGeneration appendDeclaration2'
-//
+//   Extension proc @semanticDeclarationForGeneration.appendDeclaration2
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendDeclaration_32_ (class cPtr_semanticDeclarationForGeneration * inObject,
@@ -3170,7 +3090,6 @@ void callExtensionMethod_appendDeclaration_32_ (class cPtr_semanticDeclarationFo
                                                 class GGS_string & out_outHeader,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   Extension func @semanticDeclarationForGeneration.appendTypeGenericImplementation
@@ -3181,9 +3100,7 @@ class GGS_string callExtensionGetter_appendTypeGenericImplementation (const cPtr
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@semanticDeclarationForGeneration appendSpecificImplementation'
-//
+//   Extension proc @semanticDeclarationForGeneration.appendSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendSpecificImplementation (class cPtr_semanticDeclarationForGeneration * inObject,
@@ -3194,9 +3111,7 @@ void callExtensionMethod_appendSpecificImplementation (class cPtr_semanticDeclar
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@semanticDeclarationForGeneration appendSpecificFiles'
-//
+//   Extension proc @semanticDeclarationForGeneration.appendSpecificFiles
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendSpecificFiles (class cPtr_semanticDeclarationForGeneration * inObject,

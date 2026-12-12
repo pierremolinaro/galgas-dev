@@ -29,3 +29,4 @@ from macosx_gcc_tools import buildForMacOS
 buildForMacOS (dictionary, jsonFilePath, "galgas4", "build", goal, maxParallelJobs, maxParallelJobs == 1)
 
 #---------------------------------------------------------------------------------------------------
+

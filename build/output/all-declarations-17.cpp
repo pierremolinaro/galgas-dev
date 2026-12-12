@@ -1,5 +1,4 @@
 #include "all-declarations-17.h"
-
 //--------------------------------------------------------------------------------------------------
 //   Routine generateFewImplementationFilesWithFewHeaders???&&&
 //--------------------------------------------------------------------------------------------------
@@ -200,7 +199,6 @@ void routine_generateFewImplementationFilesWithFewHeaders_3F__3F__3F__26__26__26
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine generateManyImplementationFiles???&&
 //--------------------------------------------------------------------------------------------------
@@ -258,7 +256,6 @@ void routine_generateManyImplementationFiles_3F__3F__3F__26__26_ (const GGS_unif
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function semanticFileHeader
 //--------------------------------------------------------------------------------------------------
@@ -267,7 +264,7 @@ GGS_string function_semanticFileHeader (const GGS__5B_string_5D_ & constinArgume
                                         Compiler * inCompiler
                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n#pragma once\n\n//--------------------------------------------------------------------------------------------------\n\n#include \"all-predefined-types.h\"\n\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  GGS_string str0 ("#pragma once\n\n//--------------------------------------------------------------------------------------------------\n\n#include \"all-predefined-types.h\"\n\n//--------------------------------------------------------------------------------------------------\n\n") ;
   UpEnumerator__5B_string_5D_ enumerator_27350 (constinArgument_IMPORTED_5F_COMPONENT_5F_LIST) ;
   while (enumerator_27350.hasCurrentObject ()) {
   str0.appendCString ("#include \"") ;
@@ -280,7 +277,6 @@ GGS_string function_semanticFileHeader (const GGS__5B_string_5D_ & constinArgume
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -313,7 +309,6 @@ GGS_string cPtr_lexicalImplicitRuleAST::getter_generateLexicalRuleCode (const GG
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @lexicalImplicitRuleAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
@@ -325,7 +320,6 @@ GGS_bool cPtr_lexicalImplicitRuleAST::getter_lexicalRuleUsesLoopLocalVar (Compil
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -358,7 +352,7 @@ GGS_string cPtr_lexicalImplicitRuleAST::getter_generateSwiftCocoaCode (const GGS
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalImplicitRuleAST checkLexicalRule'
+//   Overriding extension proc @lexicalImplicitRuleAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalImplicitRuleAST::method_checkLexicalRule (GGS_lexiqueAnalysisContext & ioArgument_ioLexiqueAnalysisContext,
@@ -370,7 +364,6 @@ void cPtr_lexicalImplicitRuleAST::method_checkLexicalRule (GGS_lexiqueAnalysisCo
   GGS_bool joker_3593 ; // Joker input parameter
   ioArgument_ioLexiqueAnalysisContext.readProperty_mLexicalTokenListMap ().method_searchKey (temp_0.readProperty_mListName (), joker_3585, joker_3589, joker_3593, inCompiler COMMA_SOURCE_FILE ("lexical-implicit-rule.galgas4", 69)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine parseAndAnalyzeProject??
@@ -396,7 +389,6 @@ void routine_parseAndAnalyzeProject_3F__3F_ (const GGS_lstring constinArgument_i
   routine_compileProject_3F__3F__3F_ (constinArgument_inProjectSourceFilePath, constinArgument_inSourceToAnalyze, var_projectSettings_5050, inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 131)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -573,7 +565,6 @@ void routine_compileProject_3F__3F__3F_ (const GGS_lstring constinArgument_inPro
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine projectGeneration??absoluteBuildDir?buildDirName????????
 //--------------------------------------------------------------------------------------------------
@@ -702,7 +693,6 @@ void routine_projectGeneration_3F__3F_absoluteBuildDir_3F_buildDirName_3F__3F__3
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function linkForType
 //--------------------------------------------------------------------------------------------------
@@ -717,7 +707,6 @@ GGS_string function_linkForType (const GGS_string & constinArgument_inTypeName,
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function typeDump
 //--------------------------------------------------------------------------------------------------
@@ -729,7 +718,7 @@ GGS_string function_typeDump (const GGS_string & constinArgument_PROJECT_5F_NAME
                               Compiler * inCompiler
                               COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n<title>Types of ") ;
+  GGS_string str0 ("<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n<title>Types of ") ;
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("</title>\n<style type=\"text/css\">body {\n  font-family: Georgia, sans-serif ;\n  font-size: small ;\n}\n\nh1 {\n  text-align: center ;\n}\n\n.selecteur {\n  color:green ;\n}\n\na.header_link {\n  background-color: #FFFFCC ;\n}\n\na:visited, a:link, a:active{\n  color: blue ;\n  text-decoration: underline ;\n}\n\na:hover {\n  color:green ;\n  background-color: #FFFF00 ;\n  text-decoration: none ;\n}\n\ntable.result {\n  border: 1px solid #666666 ;\n  border-collapse: collapse ;\n}\n\ntd.result_title {\n  font-weight: bold ;\n  text-align: center ;\n  background-color: yellow ;\n  border-top: 2px solid #666666 ;\n}\n\ntr.result_line {\n  background-color: #EEEEEE ;\n  border-top: 1px solid #999999 ;\n}\n\n</style>\n</head>\n<body>\n<div>\n<h1>Types of ") ;
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
@@ -1494,7 +1483,6 @@ GGS_string function_typeDump (const GGS_string & constinArgument_PROJECT_5F_NAME
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function xcodeproj
 //--------------------------------------------------------------------------------------------------
@@ -1525,7 +1513,7 @@ GGS_string function_xcodeproj (const GGS_string & constinArgument_PROJECT_5F_REF
                                Compiler * inCompiler
                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n// !$*UTF8*$!\n{\n  archiveVersion = 1;\n  classes = {\n  };\n  objectVersion = 42;\n  objects = {\n\n  /*------------------------------------------------------------------ PBXBuildFile */\n") ;
+  GGS_string str0 ("// !$*UTF8*$!\n{\n  archiveVersion = 1;\n  classes = {\n  };\n  objectVersion = 42;\n  objects = {\n\n  /*------------------------------------------------------------------ PBXBuildFile */\n") ;
   UpEnumerator__5B_BuildFile_5D_ enumerator_19350 (constinArgument_BUILD_5F_FILE_5F_LIST) ;
   while (enumerator_19350.hasCurrentObject ()) {
   str0.appendCString ("  ") ;
@@ -2114,7 +2102,7 @@ GGS_string function_xcodeproj (const GGS_string & constinArgument_PROJECT_5F_REF
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputActualParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @outputActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputActualParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -2123,7 +2111,6 @@ void cPtr_outputActualParameterAST::method_enterParameterInSemanticContext (GGS_
   const GGS_outputActualParameterAST temp_0 = this ;
   callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mOutputActualParameterExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 107)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @outputActualParameterAST.isCompatibleWith
@@ -2153,7 +2140,7 @@ GGS_bool cPtr_outputActualParameterAST::getter_isCompatibleWith (const GGS_forma
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputActualParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @outputActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputActualParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & ioArgument_ioActualOutputArgumentList,
@@ -2166,7 +2153,7 @@ void cPtr_outputActualParameterAST::method_enterInActualOutputParameterList (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputActualParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @outputActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputActualParameterAST::method_checkAgainstFormalArgument (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2223,14 +2210,13 @@ void cPtr_outputActualParameterAST::method_checkAgainstFormalArgument (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputActualParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @outputInputActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputActualParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                  Compiler * /* inCompiler */
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @outputInputActualParameterAST.isCompatibleWith
@@ -2256,7 +2242,7 @@ GGS_bool cPtr_outputInputActualParameterAST::getter_isCompatibleWith (const GGS_
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputActualParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @outputInputActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputActualParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -2268,7 +2254,7 @@ void cPtr_outputInputActualParameterAST::method_enterInActualOutputParameterList
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputActualParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @outputInputActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputActualParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2369,7 +2355,7 @@ void cPtr_outputInputActualParameterAST::method_checkAgainstFormalArgument (cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputJokerParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @outputInputJokerParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputJokerParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -2378,7 +2364,6 @@ void cPtr_outputInputJokerParameterAST::method_enterParameterInSemanticContext (
   const GGS_outputInputJokerParameterAST temp_0 = this ;
   callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_expression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 291)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @outputInputJokerParameterAST.isCompatibleWith
@@ -2404,7 +2389,7 @@ GGS_bool cPtr_outputInputJokerParameterAST::getter_isCompatibleWith (const GGS_f
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputJokerParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @outputInputJokerParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputJokerParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -2416,7 +2401,7 @@ void cPtr_outputInputJokerParameterAST::method_enterInActualOutputParameterList 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputJokerParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @outputInputJokerParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputJokerParameterAST::method_checkAgainstFormalArgument (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2478,14 +2463,13 @@ void cPtr_outputInputJokerParameterAST::method_checkAgainstFormalArgument (const
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputSelfParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @outputInputSelfParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputSelfParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                Compiler * /* inCompiler */
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @outputInputSelfParameterAST.isCompatibleWith
@@ -2511,7 +2495,7 @@ GGS_bool cPtr_outputInputSelfParameterAST::getter_isCompatibleWith (const GGS_fo
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputSelfParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @outputInputSelfParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputSelfParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -2523,7 +2507,7 @@ void cPtr_outputInputSelfParameterAST::method_enterInActualOutputParameterList (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputSelfParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @outputInputSelfParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputSelfParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2607,14 +2591,13 @@ void cPtr_outputInputSelfParameterAST::method_checkAgainstFormalArgument (const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualExistingVariableParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputActualExistingVariableParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualExistingVariableParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                            Compiler * /* inCompiler */
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputActualExistingVariableParameterAST.isCompatibleWith
@@ -2640,7 +2623,7 @@ GGS_bool cPtr_inputActualExistingVariableParameterAST::getter_isCompatibleWith (
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualExistingVariableParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputActualExistingVariableParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualExistingVariableParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -2652,7 +2635,7 @@ void cPtr_inputActualExistingVariableParameterAST::method_enterInActualOutputPar
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualExistingVariableParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputActualExistingVariableParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualExistingVariableParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2743,14 +2726,13 @@ void cPtr_inputActualExistingVariableParameterAST::method_checkAgainstFormalArgu
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualSelfPropertyParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputActualSelfPropertyParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualSelfPropertyParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                        Compiler * /* inCompiler */
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputActualSelfPropertyParameterAST.isCompatibleWith
@@ -2776,7 +2758,7 @@ GGS_bool cPtr_inputActualSelfPropertyParameterAST::getter_isCompatibleWith (cons
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualSelfPropertyParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputActualSelfPropertyParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualSelfPropertyParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -2788,7 +2770,7 @@ void cPtr_inputActualSelfPropertyParameterAST::method_enterInActualOutputParamet
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualSelfPropertyParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputActualSelfPropertyParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualSelfPropertyParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2891,14 +2873,13 @@ void cPtr_inputActualSelfPropertyParameterAST::method_checkAgainstFormalArgument
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualSelfParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputActualSelfParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualSelfParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                Compiler * /* inCompiler */
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputActualSelfParameterAST.isCompatibleWith
@@ -2924,7 +2905,7 @@ GGS_bool cPtr_inputActualSelfParameterAST::getter_isCompatibleWith (const GGS_fo
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualSelfParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputActualSelfParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualSelfParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -2936,7 +2917,7 @@ void cPtr_inputActualSelfParameterAST::method_enterInActualOutputParameterList (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualSelfParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputActualSelfParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualSelfParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3032,14 +3013,13 @@ void cPtr_inputActualSelfParameterAST::method_checkAgainstFormalArgument (const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualNewVariableParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputActualNewVariableParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualNewVariableParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                       Compiler * /* inCompiler */
                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputActualNewVariableParameterAST.isCompatibleWith
@@ -3065,7 +3045,7 @@ GGS_bool cPtr_inputActualNewVariableParameterAST::getter_isCompatibleWith (const
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualNewVariableParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputActualNewVariableParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualNewVariableParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -3077,7 +3057,7 @@ void cPtr_inputActualNewVariableParameterAST::method_enterInActualOutputParamete
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualNewVariableParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputActualNewVariableParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualNewVariableParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3178,14 +3158,13 @@ void cPtr_inputActualNewVariableParameterAST::method_checkAgainstFormalArgument 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualNewConstantParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputActualNewConstantParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualNewConstantParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                       Compiler * /* inCompiler */
                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputActualNewConstantParameterAST.isCompatibleWith
@@ -3211,7 +3190,7 @@ GGS_bool cPtr_inputActualNewConstantParameterAST::getter_isCompatibleWith (const
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualNewConstantParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputActualNewConstantParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualNewConstantParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -3223,7 +3202,7 @@ void cPtr_inputActualNewConstantParameterAST::method_enterInActualOutputParamete
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualNewConstantParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputActualNewConstantParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualNewConstantParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3337,14 +3316,13 @@ void cPtr_inputActualNewConstantParameterAST::method_checkAgainstFormalArgument 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputSingleJokerActualParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputSingleJokerActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputSingleJokerActualParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                       Compiler * /* inCompiler */
                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputSingleJokerActualParameterAST.isCompatibleWith
@@ -3370,7 +3348,7 @@ GGS_bool cPtr_inputSingleJokerActualParameterAST::getter_isCompatibleWith (const
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputSingleJokerActualParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputSingleJokerActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputSingleJokerActualParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -3382,7 +3360,7 @@ void cPtr_inputSingleJokerActualParameterAST::method_enterInActualOutputParamete
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputSingleJokerActualParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputSingleJokerActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputSingleJokerActualParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3449,14 +3427,13 @@ void cPtr_inputSingleJokerActualParameterAST::method_checkAgainstFormalArgument 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputJokerActualParameterAST enterParameterInSemanticContext'
+//   Overriding extension proc @inputJokerActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerActualParameterAST::method_enterParameterInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
                                                                                 Compiler * /* inCompiler */
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @inputJokerActualParameterAST.isCompatibleWith
@@ -3474,7 +3451,7 @@ GGS_bool cPtr_inputJokerActualParameterAST::getter_isCompatibleWith (const GGS_f
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputJokerActualParameterAST enterInActualOutputParameterList'
+//   Overriding extension proc @inputJokerActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerActualParameterAST::method_enterInActualOutputParameterList (GGS__5B_actualOutputArgumentAST_5D_ & /* ioArgument__5F_ioActualOutputArgumentList */,
@@ -3486,7 +3463,7 @@ void cPtr_inputJokerActualParameterAST::method_enterInActualOutputParameterList 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputJokerActualParameterAST checkAgainstFormalArgument'
+//   Overriding extension proc @inputJokerActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerActualParameterAST::method_checkAgainstFormalArgument (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3519,7 +3496,6 @@ void cPtr_inputJokerActualParameterAST::method_checkAgainstFormalArgument (const
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine compileAllGuiComponentFromASTGalgas3??!
 //--------------------------------------------------------------------------------------------------
@@ -3539,7 +3515,6 @@ void routine_compileAllGuiComponentFromASTGalgas_33__3F__3F__21_ (const GGS__5B_
     enumerator_9044.gotoNextObject () ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3739,7 +3714,6 @@ void routine_guiComponentSemanticAnalysis_3F__3F__26_ (const GGS_galgasGUICompon
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine generateAllGuiComponentsGalgas3??&swift
 //--------------------------------------------------------------------------------------------------
@@ -3762,7 +3736,6 @@ void routine_generateAllGuiComponentsGalgas_33__3F__3F__26_swift (const GGS_opti
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function swiftui_gui_implementation
 //--------------------------------------------------------------------------------------------------
@@ -3771,7 +3744,7 @@ GGS_string function_swiftui_5F_gui_5F_implementation (const GGS_guiAnalysisConte
                                                       Compiler * inCompiler
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n\nimport SwiftUI\nimport UniformTypeIdentifiers\n\n//--------------------------------------------------------------------------------------------------\n\nextension UTType {\n") ;
+  GGS_string str0 ("\nimport SwiftUI\nimport UniformTypeIdentifiers\n\n//--------------------------------------------------------------------------------------------------\n\nextension UTType {\n") ;
   UpEnumerator_extensionMap enumerator_15512 (constinArgument_GUI_5F_CONTEXT.readProperty_mExtensionMap ()) ;
   while (enumerator_15512.hasCurrentObject ()) {
   str0.appendCString ("  nonisolated static let ") ;
@@ -3877,7 +3850,7 @@ GGS_string function_swiftui_5F_gui_5F_implementation (const GGS_guiAnalysisConte
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nonterminalCallInstruction transformInstructionForGrammarAnalysis'
+//   Overriding extension proc @nonterminalCallInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nonterminalCallInstruction::method_transformInstructionForGrammarAnalysis (GGS_terminalSymbolsMapForGrammarAnalysis & /* ioArgument__5F_ioActuallyUsedTerminalSymbolMap */,
@@ -3896,7 +3869,7 @@ void cPtr_nonterminalCallInstruction::method_transformInstructionForGrammarAnaly
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nonterminalCallInstruction analyzeSyntaxInstruction'
+//   Overriding extension proc @nonterminalCallInstruction.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nonterminalCallInstruction::method_analyzeSyntaxInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -3935,7 +3908,7 @@ void cPtr_nonterminalCallInstruction::method_analyzeSyntaxInstruction (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nonterminalInstructionForGeneration appendSyntaxSignature'
+//   Overriding extension proc @nonterminalInstructionForGeneration.appendSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nonterminalInstructionForGeneration::method_appendSyntaxSignature (const GGS_string constinArgument_inPosfix,
@@ -3946,7 +3919,6 @@ void cPtr_nonterminalInstructionForGeneration::method_appendSyntaxSignature (con
   const GGS_nonterminalInstructionForGeneration temp_1 = this ;
   ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_nonterminalInstructionForGeneration::init_21__21__21__21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mNonterminalName (), constinArgument_inPosfix, GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_HERE), GGS_grammarInstructionSyntaxDirectedTranslationResultNone::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-non-terminal.galgas4", 143)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @nonterminalInstructionForGeneration.compareInstructionSyntaxSignature
@@ -4012,7 +3984,7 @@ GGS_bool cPtr_nonterminalInstructionForGeneration::getter_compareInstructionSynt
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nonterminalInstructionForGeneration generateInstruction'
+//   Overriding extension proc @nonterminalInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nonterminalInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -4071,7 +4043,7 @@ void cPtr_nonterminalInstructionForGeneration::method_generateInstruction (GGS_s
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@terminalCheckInstructionAST transformInstructionForGrammarAnalysis'
+//   Overriding extension proc @terminalCheckInstructionAST.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalCheckInstructionAST::method_transformInstructionForGrammarAnalysis (GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument_ioActuallyUsedTerminalSymbolMap,
@@ -4105,7 +4077,7 @@ void cPtr_terminalCheckInstructionAST::method_transformInstructionForGrammarAnal
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@terminalCheckInstructionAST analyzeSyntaxInstruction'
+//   Overriding extension proc @terminalCheckInstructionAST.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalCheckInstructionAST::method_analyzeSyntaxInstruction (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -4206,7 +4178,7 @@ void cPtr_terminalCheckInstructionAST::method_analyzeSyntaxInstruction (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@terminalInstructionForGrammarAnalysis tikzNodeForSyntaxInstruction'
+//   Overriding extension proc @terminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalInstructionForGrammarAnalysis::method_tikzNodeForSyntaxInstruction (GGS__5B_row_5D_ & ioArgument_ioRowList,
@@ -4230,7 +4202,6 @@ void cPtr_terminalInstructionForGrammarAnalysis::method_tikzNodeForSyntaxInstruc
   ioArgument_ioColumn.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 215)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @terminalInstructionForGrammarAnalysis.isLinear
 //--------------------------------------------------------------------------------------------------
@@ -4245,7 +4216,7 @@ GGS_bool cPtr_terminalInstructionForGrammarAnalysis::getter_isLinear (Compiler *
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@terminalCheckInstructionForGeneration appendSyntaxSignature'
+//   Overriding extension proc @terminalCheckInstructionForGeneration.appendSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalCheckInstructionForGeneration::method_appendSyntaxSignature (const GGS_string /* constinArgument__5F_inPosfix */,
@@ -4258,7 +4229,6 @@ void cPtr_terminalCheckInstructionForGeneration::method_appendSyntaxSignature (c
   const GGS_terminalCheckInstructionForGeneration temp_3 = this ;
   ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_terminalCheckInstructionForGeneration::init_21__21__21__21__21__21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mTerminalName (), temp_2.readProperty_mLexiqueIdentifier (), GGS__5B_terminalCheckAssignement_5D_::init (inCompiler COMMA_HERE), temp_3.readProperty_mIndexingKeyList (), GGS_grammarInstructionSyntaxDirectedTranslationResultNone::init (inCompiler COMMA_HERE), GGS_grammarInstructionSyntaxDirectedTranslationResultNone::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 256)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @terminalCheckInstructionForGeneration.compareInstructionSyntaxSignature
@@ -4324,7 +4294,7 @@ GGS_bool cPtr_terminalCheckInstructionForGeneration::getter_compareInstructionSy
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@terminalCheckInstructionForGeneration generateInstruction'
+//   Overriding extension proc @terminalCheckInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_terminalCheckInstructionForGeneration::method_generateInstruction (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
@@ -4375,7 +4345,7 @@ void cPtr_terminalCheckInstructionForGeneration::method_generateInstruction (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selectInstruction transformInstructionForGrammarAnalysis'
+//   Overriding extension proc @selectInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selectInstruction::method_transformInstructionForGrammarAnalysis (GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument_ioActuallyUsedTerminalSymbolMap,
@@ -4402,7 +4372,7 @@ void cPtr_selectInstruction::method_transformInstructionForGrammarAnalysis (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selectInstruction analyzeSyntaxInstruction'
+//   Overriding extension proc @selectInstruction.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selectInstruction::method_analyzeSyntaxInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4445,7 +4415,7 @@ void cPtr_selectInstruction::method_analyzeSyntaxInstruction (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selectInstructionForGeneration appendSyntaxSignature'
+//   Overriding extension proc @selectInstructionForGeneration.appendSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selectInstructionForGeneration::method_appendSyntaxSignature (const GGS_string constinArgument_inPosfix,
@@ -4464,7 +4434,6 @@ void cPtr_selectInstructionForGeneration::method_appendSyntaxSignature (const GG
   const GGS_selectInstructionForGeneration temp_3 = this ;
   ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_selectInstructionForGeneration::init_21__21__21__21_ (temp_1.readProperty_mInstructionLocation (), temp_2.readProperty_mSyntaxComponentName (), temp_3.readProperty_mChoiceIndex (), var_listOfSemanticInstructionListForGeneration_6945, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-select.galgas4", 171)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @selectInstructionForGeneration.compareInstructionSyntaxSignature
@@ -4544,7 +4513,7 @@ GGS_bool cPtr_selectInstructionForGeneration::getter_compareInstructionSyntaxSig
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selectInstructionForGeneration generateInstruction'
+//   Overriding extension proc @selectInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selectInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -4579,7 +4548,7 @@ void cPtr_selectInstructionForGeneration::method_generateInstruction (GGS_string
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@repeatInstruction transformInstructionForGrammarAnalysis'
+//   Overriding extension proc @repeatInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_repeatInstruction::method_transformInstructionForGrammarAnalysis (GGS_terminalSymbolsMapForGrammarAnalysis & ioArgument_ioActuallyUsedTerminalSymbolMap,
@@ -4613,7 +4582,7 @@ void cPtr_repeatInstruction::method_transformInstructionForGrammarAnalysis (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@repeatInstruction analyzeSyntaxInstruction'
+//   Overriding extension proc @repeatInstruction.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_repeatInstruction::method_analyzeSyntaxInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4663,7 +4632,7 @@ void cPtr_repeatInstruction::method_analyzeSyntaxInstruction (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@repeatInstructionForGeneration appendSyntaxSignature'
+//   Overriding extension proc @repeatInstructionForGeneration.appendSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_repeatInstructionForGeneration::method_appendSyntaxSignature (const GGS_string constinArgument_inPosfix,
@@ -4685,7 +4654,6 @@ void cPtr_repeatInstructionForGeneration::method_appendSyntaxSignature (const GG
   const GGS_repeatInstructionForGeneration temp_5 = this ;
   ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_repeatInstructionForGeneration::init_21__21__21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mSyntaxComponentName (), temp_4.readProperty_mChoiceIndex (), var_repeated_5F_instructionList_8211, temp_5.readProperty_mEndOfRepeatedInstructions (), var_listOfSemanticInstructionListForGeneration_8321, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-repeat.galgas4", 210)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @repeatInstructionForGeneration.compareInstructionSyntaxSignature
@@ -4766,7 +4734,7 @@ GGS_bool cPtr_repeatInstructionForGeneration::getter_compareInstructionSyntaxSig
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@repeatInstructionForGeneration generateInstruction'
+//   Overriding extension proc @repeatInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_repeatInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -4834,7 +4802,6 @@ void cPtr_repeatInstructionForGeneration::method_generateInstruction (GGS_string
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("instruction-repeat.galgas4", 312)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterInstanceMethodWithoutArgument&?methodName?
 //--------------------------------------------------------------------------------------------------
@@ -4848,7 +4815,6 @@ void routine_enterInstanceMethodWithoutArgument_26__3F_methodName_3F_ (GGS_insta
   ioArgument_ioInstanceMethodMap.setter_insertKey (constinArgument_inInstanceMethodName.getter_nowhere (SOURCE_FILE ("semanticsInstanceMethods.galgas4", 29)), GGS_methodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsInstanceMethods.galgas4", 30)), GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_HERE), GGS_location::class_func_nowhere (SOURCE_FILE ("semanticsInstanceMethods.galgas4", 32)), constinArgument_inHasCompilerArgument, GGS_methodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsInstanceMethods.galgas4", 34)), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("semanticsInstanceMethods.galgas4", 28)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4875,7 +4841,6 @@ void routine_enterInstanceMethodWithInputArgument_26__26__3F_inputArgTypeName_3F
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterBaseFinalGetterWithoutArgument&&?getterName?returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
@@ -4897,7 +4862,6 @@ void routine_enterBaseFinalGetterWithoutArgument_26__26__3F_getterName_3F_return
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterInheritedGetterWithoutArgument&&?getterName?returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
@@ -4917,7 +4881,6 @@ void routine_enterInheritedGetterWithoutArgument_26__26__3F_getterName_3F_return
   ioArgument_ioGetterMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inGetterName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 64)), inCompiler COMMA_HERE), GGS_methodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 65)), GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 67)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_3189, GGS_methodQualifier::class_func_isInherited (SOURCE_FILE ("semanticsGetters.galgas4", 70)), GGS_string::makeEmptyString () COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 63)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4949,7 +4912,6 @@ void routine_enterInheritedGetterWithArgument_26__26__3F_getterName_3F_argumentT
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterBaseGetterWithArgument&&?getterName?argumentTypeName?argumentName?returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
@@ -4977,7 +4939,6 @@ void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argumentTypeNa
   ioArgument_ioGetterMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inGetterName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 118)), inCompiler COMMA_HERE), GGS_methodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 119)), var_argList_5108, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 121)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_5055, GGS_methodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 124)), GGS_string::makeEmptyString () COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 117)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5015,7 +4976,6 @@ void routine_enterBaseGetterWith_32_Arguments_26__26__3F__3F__3F__3F__3F__3F_ret
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterBaseGetterWithoutArgument&&?getterName?returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
@@ -5035,7 +4995,6 @@ void routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTyp
   ioArgument_ioGetterMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inGetterName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 169)), inCompiler COMMA_HERE), GGS_methodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 170)), GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 172)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_7173, GGS_methodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 175)), GGS_string::makeEmptyString () COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 168)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5068,7 +5027,6 @@ void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterBaseFinalGetterWithArgument&&?getterName???returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
@@ -5096,7 +5054,6 @@ void routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_r
   ioArgument_ioGetterMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inGetterName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 222)), inCompiler COMMA_HERE), GGS_methodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 223)), var_argList_9319, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 225)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_9266, GGS_methodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 228)), GGS_string::makeEmptyString () COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 221)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5136,7 +5093,6 @@ void routine_enterBaseGetterWith_32_Arguments_26__26__3F_getterName_3F_arg_31_Se
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterBaseFinalGetterWith2Arguments&&?getterName?????returnedTypeName?hasCompilerArgument
 //--------------------------------------------------------------------------------------------------
@@ -5170,7 +5126,6 @@ void routine_enterBaseFinalGetterWith_32_Arguments_26__26__3F_getterName_3F__3F_
   ioArgument_ioGetterMap.setter_insertOrReplace (GGS_lstring::init_21__21_ (constinArgument_inGetterName, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 284)), inCompiler COMMA_HERE), GGS_methodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 285)), var_argList_12063, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 287)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_12010, GGS_methodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 290)), GGS_string::makeEmptyString () COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 283)) ;
   }
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5214,7 +5169,6 @@ void routine_enterBaseFinalGetterWith_33_Arguments_26__26__3F__3F__3F__3F__3F__3
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine commonGetterMapForAllTypes&!
 //--------------------------------------------------------------------------------------------------
@@ -5232,7 +5186,7 @@ void routine_commonGetterMapForAllTypes_26__21_ (GGS_unifiedTypeMap & ioArgument
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputActualParameterForGeneration generateActualParameter'
+//   Overriding extension proc @outputActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputActualParameterForGeneration::method_generateActualParameter (GGS_stringset & ioArgument_ioInclusionSet,
@@ -5251,7 +5205,7 @@ void cPtr_outputActualParameterForGeneration::method_generateActualParameter (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputActualParameterForGeneration generateActualParameter'
+//   Overriding extension proc @outputInputActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputActualParameterForGeneration::method_generateActualParameter (GGS_stringset & ioArgument_ioInclusionSet,
@@ -5284,7 +5238,7 @@ void cPtr_outputInputActualParameterForGeneration::method_generateActualParamete
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualParameterForGeneration generateActualParameter'
+//   Overriding extension proc @inputActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualParameterForGeneration::method_generateActualParameter (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
@@ -5306,7 +5260,7 @@ void cPtr_inputActualParameterForGeneration::method_generateActualParameter (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputJokerParameterForGeneration generateActualParameter'
+//   Overriding extension proc @inputJokerParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerParameterForGeneration::method_generateActualParameter (GGS_stringset & ioArgument_ioInclusionSet,
@@ -5331,7 +5285,7 @@ void cPtr_inputJokerParameterForGeneration::method_generateActualParameter (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@semanticBlockInstructionForGeneration generateInstruction'
+//   Overriding extension proc @semanticBlockInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_semanticBlockInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -5350,7 +5304,7 @@ void cPtr_semanticBlockInstructionForGeneration::method_generateInstruction (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputInputActualParameterForGeneration generatePoisonedVariables'
+//   Overriding extension proc @outputInputActualParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputInputActualParameterForGeneration::method_generatePoisonedVariables (GGS_string & /* ioArgument__5F_ioImplementation */,
@@ -5360,7 +5314,7 @@ void cPtr_outputInputActualParameterForGeneration::method_generatePoisonedVariab
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@outputActualParameterForGeneration generatePoisonedVariables'
+//   Overriding extension proc @outputActualParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_outputActualParameterForGeneration::method_generatePoisonedVariables (GGS_string & /* ioArgument__5F_ioImplementation */,
@@ -5370,7 +5324,7 @@ void cPtr_outputActualParameterForGeneration::method_generatePoisonedVariables (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputJokerParameterForGeneration generatePoisonedVariables'
+//   Overriding extension proc @inputJokerParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputJokerParameterForGeneration::method_generatePoisonedVariables (GGS_string & ioArgument_ioImplementation,
@@ -5399,7 +5353,7 @@ void cPtr_inputJokerParameterForGeneration::method_generatePoisonedVariables (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@inputActualParameterForGeneration generatePoisonedVariables'
+//   Overriding extension proc @inputActualParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_inputActualParameterForGeneration::method_generatePoisonedVariables (GGS_string & ioArgument_ioImplementation,
@@ -5427,7 +5381,6 @@ void cPtr_inputActualParameterForGeneration::method_generatePoisonedVariables (G
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @u8PredefinedTypeAST.cppDeclarationString
 //--------------------------------------------------------------------------------------------------
@@ -5439,7 +5392,6 @@ GGS_string cPtr_u_38_PredefinedTypeAST::getter_cppDeclarationString (Compiler */
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5456,7 +5408,7 @@ GGS_typeFeatures cPtr_u_38_PredefinedTypeAST::getter_getSupportedOperatorFlags (
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u8PredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @u8PredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_38_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5470,7 +5422,7 @@ void cPtr_u_38_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u8PredefinedTypeAST getGetterMap'
+//   Overriding extension proc @u8PredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_38_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5528,7 +5480,7 @@ void cPtr_u_38_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioAr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u8PredefinedTypeAST getClassMethodMap'
+//   Overriding extension proc @u8PredefinedTypeAST.getClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_38_PredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap & /* ioArgument__5F_ioUnifiedTypeMap */,
@@ -5537,7 +5489,6 @@ void cPtr_u_38_PredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap &
                                                             COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outClassMethodMap = GGS_classMethodMap::init (inCompiler COMMA_HERE) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @binarysetPredefinedTypeAST.initializers
@@ -5554,7 +5505,6 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ cPtr_binarysetPredefinedTypeAST::get
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @binarysetPredefinedTypeAST.getSupportedOperatorFlags
 //--------------------------------------------------------------------------------------------------
@@ -5566,7 +5516,6 @@ GGS_typeFeatures cPtr_binarysetPredefinedTypeAST::getter_getSupportedOperatorFla
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5583,7 +5532,7 @@ GGS_string cPtr_binarysetPredefinedTypeAST::getter_cppDeclarationString (Compile
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@binarysetPredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @binarysetPredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_binarysetPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5642,7 +5591,7 @@ void cPtr_binarysetPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTyp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@binarysetPredefinedTypeAST getGetterMap'
+//   Overriding extension proc @binarysetPredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_binarysetPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5775,7 +5724,7 @@ void cPtr_binarysetPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@binarysetPredefinedTypeAST getClassMethodMap'
+//   Overriding extension proc @binarysetPredefinedTypeAST.getClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_binarysetPredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5790,7 +5739,6 @@ void cPtr_binarysetPredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeM
   routine_enterClassMethodWithInputArgument_26__26__3F_methodName_3F_argType_3F_argName_3F_compilerArgument (outArgument_outClassMethodMap, ioArgument_ioUnifiedTypeMap, GGS_string ("setAndTableSize"), GGS_string ("u32"), GGS_string ("inTableSize"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-binaryset.galgas4", 578)) ;
   }
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @timerPredefinedTypeAST.initializers
@@ -5807,7 +5755,6 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ cPtr_timerPredefinedTypeAST::getter_
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @timerPredefinedTypeAST.getSupportedOperatorFlags
 //--------------------------------------------------------------------------------------------------
@@ -5822,7 +5769,7 @@ GGS_typeFeatures cPtr_timerPredefinedTypeAST::getter_getSupportedOperatorFlags (
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@timerPredefinedTypeAST getSetterMap'
+//   Overriding extension proc @timerPredefinedTypeAST.getSetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_timerPredefinedTypeAST::method_getSetterMap (GGS_unifiedTypeMap & /* ioArgument__5F_ioUnifiedTypeMap */,
@@ -5839,7 +5786,7 @@ void cPtr_timerPredefinedTypeAST::method_getSetterMap (GGS_unifiedTypeMap & /* i
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@timerPredefinedTypeAST getGetterMap'
+//   Overriding extension proc @timerPredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_timerPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5861,7 +5808,7 @@ void cPtr_timerPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioAr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@timerPredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @timerPredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_timerPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5873,7 +5820,6 @@ void cPtr_timerPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap
   routine_enterClassFunctionWithoutArgument_26__26__3F_name_3F_resultTypeName_3F_hasLexiqueArg (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("start"), GGS_string ("timer"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-timer.galgas4", 89)) ;
   }
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @timerPredefinedTypeAST.cppDeclarationString
@@ -5889,7 +5835,7 @@ GGS_string cPtr_timerPredefinedTypeAST::getter_cppDeclarationString (Compiler */
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@stringPredefinedTypeAST addAssociatedElement'
+//   Overriding extension proc @stringPredefinedTypeAST.addAssociatedElement
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringPredefinedTypeAST::method_addAssociatedElement (GGS_galgasDeclarationAST & ioArgument_ioDeclarations,
@@ -5900,7 +5846,6 @@ void cPtr_stringPredefinedTypeAST::method_addAssociatedElement (GGS_galgasDeclar
   extensionSetter_getOptionalTypeName (ioArgument_ioDeclarations, joker_1661, GGS_lstring::init_21__21_ (GGS_string ("bigint"), GGS_location::class_func_nowhere (SOURCE_FILE ("declaration-predefined-type-string.galgas4", 30)), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-string.galgas4", 30)) ;
   }
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @stringPredefinedTypeAST.initializers
@@ -5922,7 +5867,7 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ cPtr_stringPredefinedTypeAST::getter
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@stringPredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @stringPredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -5987,7 +5932,7 @@ void cPtr_stringPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMa
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@stringPredefinedTypeAST getClassMethodMap'
+//   Overriding extension proc @stringPredefinedTypeAST.getClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringPredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6038,7 +5983,7 @@ void cPtr_stringPredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@stringPredefinedTypeAST getInstanceMethodMap'
+//   Overriding extension proc @stringPredefinedTypeAST.getInstanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringPredefinedTypeAST::method_getInstanceMethodMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6083,7 +6028,7 @@ void cPtr_stringPredefinedTypeAST::method_getInstanceMethodMap (GGS_unifiedTypeM
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@stringPredefinedTypeAST getSetterMap'
+//   Overriding extension proc @stringPredefinedTypeAST.getSetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringPredefinedTypeAST::method_getSetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6115,7 +6060,7 @@ void cPtr_stringPredefinedTypeAST::method_getSetterMap (GGS_unifiedTypeMap & ioA
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@stringPredefinedTypeAST getGetterMap'
+//   Overriding extension proc @stringPredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_stringPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6364,7 +6309,6 @@ void cPtr_stringPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioA
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @stringPredefinedTypeAST.getSupportedOperatorFlags
 //--------------------------------------------------------------------------------------------------
@@ -6376,7 +6320,6 @@ GGS_typeFeatures cPtr_stringPredefinedTypeAST::getter_getSupportedOperatorFlags 
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -6393,7 +6336,7 @@ GGS_string cPtr_stringPredefinedTypeAST::getter_cppDeclarationString (Compiler *
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@bigintPredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @bigintPredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_bigintPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6407,7 +6350,7 @@ void cPtr_bigintPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMa
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@bigintPredefinedTypeAST getInstanceMethodMap'
+//   Overriding extension proc @bigintPredefinedTypeAST.getInstanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_bigintPredefinedTypeAST::method_getInstanceMethodMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6429,7 +6372,7 @@ void cPtr_bigintPredefinedTypeAST::method_getInstanceMethodMap (GGS_unifiedTypeM
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@bigintPredefinedTypeAST getSetterMap'
+//   Overriding extension proc @bigintPredefinedTypeAST.getSetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_bigintPredefinedTypeAST::method_getSetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6446,7 +6389,7 @@ void cPtr_bigintPredefinedTypeAST::method_getSetterMap (GGS_unifiedTypeMap & ioA
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@bigintPredefinedTypeAST getGetterMap'
+//   Overriding extension proc @bigintPredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_bigintPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6536,7 +6479,6 @@ void cPtr_bigintPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioA
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @bigintPredefinedTypeAST.getSupportedOperatorFlags
 //--------------------------------------------------------------------------------------------------
@@ -6550,7 +6492,6 @@ GGS_typeFeatures cPtr_bigintPredefinedTypeAST::getter_getSupportedOperatorFlags 
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @bigintPredefinedTypeAST.cppDeclarationString
 //--------------------------------------------------------------------------------------------------
@@ -6562,7 +6503,6 @@ GGS_string cPtr_bigintPredefinedTypeAST::getter_cppDeclarationString (Compiler *
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -6579,7 +6519,7 @@ GGS_typeFeatures cPtr_locationPredefinedTypeAST::getter_getSupportedOperatorFlag
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@locationPredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @locationPredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_locationPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6602,7 +6542,7 @@ void cPtr_locationPredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedType
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@locationPredefinedTypeAST getGetterMap'
+//   Overriding extension proc @locationPredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_locationPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -6653,7 +6593,6 @@ void cPtr_locationPredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & i
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @locationPredefinedTypeAST.cppDeclarationString
 //--------------------------------------------------------------------------------------------------
@@ -6665,7 +6604,6 @@ GGS_string cPtr_locationPredefinedTypeAST::getter_cppDeclarationString (Compiler
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -6683,7 +6621,7 @@ GGS_string cPtr_buildOptionValueDeclarationAST::getter_keyRepresentation (Compil
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionValueDeclarationAST enterDeclarationInGraph'
+//   Overriding extension proc @buildOptionValueDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
@@ -6705,7 +6643,7 @@ void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInGraph (GGS_se
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionValueDeclarationAST enterDeclarationInSemanticContext'
+//   Overriding extension proc @buildOptionValueDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
@@ -6769,7 +6707,7 @@ void cPtr_buildOptionValueDeclarationAST::method_enterDeclarationInSemanticConte
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionValueDeclarationAST semanticAnalysis'
+//   Overriding extension proc @buildOptionValueDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
@@ -6801,7 +6739,7 @@ void cPtr_buildOptionValueDeclarationAST::method_semanticAnalysis (GGS__5B_lstri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionTypeForGeneration appendDeclaration1'
+//   Overriding extension proc @buildOptionTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
@@ -6818,7 +6756,7 @@ void cPtr_buildOptionTypeForGeneration::method_appendDeclaration_31_ (GGS_string
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionTypeForGeneration appendSpecificImplementation'
+//   Overriding extension proc @buildOptionTypeForGeneration.appendSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
@@ -6837,7 +6775,7 @@ void cPtr_buildOptionTypeForGeneration::method_appendSpecificImplementation (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionTypeForGeneration appendSpecificFiles'
+//   Overriding extension proc @buildOptionTypeForGeneration.appendSpecificFiles
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionTypeForGeneration::method_appendSpecificFiles (const GGS_string constinArgument_inProductDirectory,
@@ -6861,7 +6799,6 @@ void cPtr_buildOptionTypeForGeneration::method_appendSpecificFiles (const GGS_st
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function optionTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -6874,7 +6811,7 @@ GGS_string function_optionTypeHeader_31_ (const GGS_string & constinArgument_TYP
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//                               Bool options\n//--------------------------------------------------------------------------------------------------\n\n") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//                               Bool options\n//--------------------------------------------------------------------------------------------------\n\n") ;
   UpEnumerator__5B_projectBuildOption_5D_ enumerator_10873 (constinArgument_BOOL_5F_OPTION_5F_ARRAY) ;
   while (enumerator_10873.hasCurrentObject ()) {
   str0.appendCString ("extern BoolCommandLineOption gBuildOption_") ;
@@ -6909,7 +6846,6 @@ GGS_string function_optionTypeHeader_31_ (const GGS_string & constinArgument_TYP
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function optionTypeSpecificImplementation
 //--------------------------------------------------------------------------------------------------
@@ -6921,7 +6857,7 @@ GGS_string function_optionTypeSpecificImplementation (const GGS_string & constin
                                                       Compiler * inCompiler
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//                               Bool options\n") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//                               Bool options\n") ;
   UpEnumerator__5B_projectBuildOption_5D_ enumerator_12769 (constinArgument_BOOL_5F_OPTION_5F_ARRAY) ;
   while (enumerator_12769.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nBoolCommandLineOption gBuildOption_") ;
@@ -6994,7 +6930,6 @@ GGS_string function_optionTypeSpecificImplementation (const GGS_string & constin
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function optionImplementationSwiftUI
 //--------------------------------------------------------------------------------------------------
@@ -7005,7 +6940,7 @@ GGS_string function_optionImplementationSwiftUI (const GGS__5B_projectBuildOptio
                                                  Compiler * inCompiler
                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n\nimport SwiftUI\n\n//--------------------------------------------------------------------------------------------------\n\nfileprivate let SELECTED_COMPILER_TOOL_INDEX_PREFKEY = \"selected.compiler.tool.index\"\n") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n\nimport SwiftUI\n\n//--------------------------------------------------------------------------------------------------\n\nfileprivate let SELECTED_COMPILER_TOOL_INDEX_PREFKEY = \"selected.compiler.tool.index\"\n") ;
   UpEnumerator__5B_projectBuildOption_5D_ enumerator_16579 (constinArgument_BOOL_5F_OPTION_5F_ARRAY) ;
   while (enumerator_16579.hasCurrentObject ()) {
   str0.appendCString ("fileprivate let ") ;
@@ -7138,7 +7073,6 @@ GGS_string function_optionImplementationSwiftUI (const GGS__5B_projectBuildOptio
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @u16PredefinedTypeAST.cppDeclarationString
 //--------------------------------------------------------------------------------------------------
@@ -7150,7 +7084,6 @@ GGS_string cPtr_u_31__36_PredefinedTypeAST::getter_cppDeclarationString (Compile
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7167,7 +7100,7 @@ GGS_typeFeatures cPtr_u_31__36_PredefinedTypeAST::getter_getSupportedOperatorFla
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u16PredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @u16PredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_31__36_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -7181,7 +7114,7 @@ void cPtr_u_31__36_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTyp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u16PredefinedTypeAST getGetterMap'
+//   Overriding extension proc @u16PredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_31__36_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -7239,7 +7172,7 @@ void cPtr_u_31__36_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u16PredefinedTypeAST getClassMethodMap'
+//   Overriding extension proc @u16PredefinedTypeAST.getClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_31__36_PredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeMap & /* ioArgument__5F_ioUnifiedTypeMap */,
@@ -7248,7 +7181,6 @@ void cPtr_u_31__36_PredefinedTypeAST::method_getClassMethodMap (GGS_unifiedTypeM
                                                                 COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outClassMethodMap = GGS_classMethodMap::init (inCompiler COMMA_HERE) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @buildOptionInvocationStringDeclarationAST.keyRepresentation
@@ -7265,7 +7197,7 @@ GGS_string cPtr_buildOptionInvocationStringDeclarationAST::getter_keyRepresentat
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionInvocationStringDeclarationAST enterDeclarationInGraph'
+//   Overriding extension proc @buildOptionInvocationStringDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
@@ -7293,7 +7225,7 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInGr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionInvocationStringDeclarationAST enterDeclarationInSemanticContext'
+//   Overriding extension proc @buildOptionInvocationStringDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
@@ -7349,7 +7281,7 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_enterDeclarationInSe
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionInvocationStringDeclarationAST semanticAnalysis'
+//   Overriding extension proc @buildOptionInvocationStringDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionInvocationStringDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
@@ -7381,7 +7313,7 @@ void cPtr_buildOptionInvocationStringDeclarationAST::method_semanticAnalysis (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionStringTypeForGeneration appendDeclaration1'
+//   Overriding extension proc @buildOptionStringTypeForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionStringTypeForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
@@ -7395,7 +7327,7 @@ void cPtr_buildOptionStringTypeForGeneration::method_appendDeclaration_31_ (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@buildOptionStringTypeForGeneration appendSpecificImplementation'
+//   Overriding extension proc @buildOptionStringTypeForGeneration.appendSpecificImplementation
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_buildOptionStringTypeForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
@@ -7413,7 +7345,6 @@ void cPtr_buildOptionStringTypeForGeneration::method_appendSpecificImplementatio
   outArgument_outImplementation = function_buildOptionTypeSpecificImplementation (var_selfTypeDefinition_8709.readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 185)), temp_2.readProperty_boolBuildOptionArray (), temp_3.readProperty_u_33__32_BuildOptionArray (), temp_4.readProperty_stringBuildOptionArray (), inCompiler COMMA_SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 184)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function buildOptionTypeHeader1
 //--------------------------------------------------------------------------------------------------
@@ -7423,7 +7354,7 @@ GGS_string function_buildOptionTypeHeader_31_ (const GGS_string & constinArgumen
                                                Compiler * inCompiler
                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//   Package ") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   Package ") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
@@ -7432,7 +7363,6 @@ GGS_string function_buildOptionTypeHeader_31_ (const GGS_string & constinArgumen
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7446,7 +7376,7 @@ GGS_string function_buildOptionTypeSpecificImplementation (const GGS_string & co
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//                               Bool options\n") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//                               Bool options\n") ;
   UpEnumerator__5B_projectBuildOption_5D_ enumerator_10273 (constinArgument_BOOL_5F_OPTION_5F_ARRAY) ;
   while (enumerator_10273.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
@@ -7489,7 +7419,6 @@ GGS_string function_buildOptionTypeSpecificImplementation (const GGS_string & co
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @u64PredefinedTypeAST.cppDeclarationString
 //--------------------------------------------------------------------------------------------------
@@ -7501,7 +7430,6 @@ GGS_string cPtr_u_36__34_PredefinedTypeAST::getter_cppDeclarationString (Compile
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7518,7 +7446,7 @@ GGS_typeFeatures cPtr_u_36__34_PredefinedTypeAST::getter_getSupportedOperatorFla
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u64PredefinedTypeAST getClassFunctionMap'
+//   Overriding extension proc @u64PredefinedTypeAST.getClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_36__34_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -7541,7 +7469,7 @@ void cPtr_u_36__34_PredefinedTypeAST::method_getClassFunctionMap (GGS_unifiedTyp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@u64PredefinedTypeAST getGetterMap'
+//   Overriding extension proc @u64PredefinedTypeAST.getGetterMap
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_u_36__34_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
@@ -7594,7 +7522,6 @@ void cPtr_u_36__34_PredefinedTypeAST::method_getGetterMap (GGS_unifiedTypeMap & 
   routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_returnedTypeName_3F_hasCompilerArgument (outArgument_outMap, ioArgument_ioUnifiedTypeMap, GGS_string ("canDivide"), GGS_string ("u64"), GGS_string ("inOperand"), GGS_string ("bool"), GGS_bool (false), inCompiler  COMMA_SOURCE_FILE ("declaration-predefined-type-u64.galgas4", 206)) ;
   }
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine appendPredefinedTypesASTs&
@@ -7673,7 +7600,7 @@ void routine_appendPredefinedTypesASTs_26_ (GGS_galgasDeclarationAST & ioArgumen
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@predefinedTypeAST enterDeclarationInGraph'
+//   Overriding extension proc @predefinedTypeAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_predefinedTypeAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & ioArgument_ioSemanticTypePrecedenceGraph,
@@ -7694,7 +7621,7 @@ void cPtr_predefinedTypeAST::method_enterDeclarationInGraph (GGS_semanticTypePre
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@predefinedTypeAST enterDeclarationInSemanticContext'
+//   Overriding extension proc @predefinedTypeAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_predefinedTypeAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
@@ -7774,7 +7701,7 @@ void cPtr_predefinedTypeAST::method_enterDeclarationInSemanticContext (GGS_equat
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@predefinedTypeAST semanticAnalysis'
+//   Overriding extension proc @predefinedTypeAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_predefinedTypeAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
@@ -7811,7 +7738,6 @@ void cPtr_predefinedTypeAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioAr
   ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_primitiveTypeForGeneration::init_21_infoMessage_21__21__21__21_isPackage (GGS_string ("Predefined type ").add_operation (temp_3.readProperty_mPredefinedTypeName (), inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 218)), var_selfType_10107, temp_4.readProperty_mPredefinedTypeName (), callExtensionGetter_cppDeclarationString ((const cPtr_predefinedTypeAST *) temp_5.ptr (), inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 221)), GGS_bool (ComparisonKind::equal, callExtensionGetter_typeKind ((const cPtr_predefinedTypeAST *) temp_6.ptr (), inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 222)).objectCompare (GGS_typeKindEnum::class_func_packageType (SOURCE_FILE ("all-predefined-types.galgas4", 222)))), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 217)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine appendPredefinedArrayTypeAST&?
 //--------------------------------------------------------------------------------------------------
@@ -7824,7 +7750,6 @@ void routine_appendPredefinedArrayTypeAST_26__3F_ (GGS_galgasDeclarationAST & io
   ioArgument_ioDeclarations.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (var_arrayTypeName_13687  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 291)) ;
   ioArgument_ioDeclarations.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_arrayTypeDeclarationAST::init_21_isPredefined_21_arrayTypeName_21_elementTypeName_21_isUsefull (GGS_bool (true), var_arrayTypeName_13687.getter_nowhere (SOURCE_FILE ("all-predefined-types.galgas4", 294)), constinArgument_inElementTypeName.getter_nowhere (SOURCE_FILE ("all-predefined-types.galgas4", 295)), GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 292)) ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------

@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -8,51 +7,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-declarations-1.h"
-
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//Parser class 'projectComponentSyntax' declaration
-//
-//--------------------------------------------------------------------------------------------------
-
-class cParser_projectComponentSyntax {
-//--- Virtual destructor
-  public: virtual ~ cParser_projectComponentSyntax (void) { }
-
-//--- Non terminal declarations
-  protected: virtual void nt_project_5F_component_5F_start_5F_symbol_ (class GGS_projectSettings & outArgument0,
-                                                                       class Lexique_projectComponentScanner * inLexique) = 0 ;
-
-  protected: virtual void nt_project_5F_component_5F_start_5F_symbol_indexing (class Lexique_projectComponentScanner * inLexique) = 0 ;
-
-
-//--- Rule declarations
-  protected: void rule_projectComponentSyntax_project_5F_component_5F_start_5F_symbol_i0_ (GGS_projectSettings & outArgument0,
-                                                                                           Lexique_projectComponentScanner * inLexique) ;
-
-  protected: void rule_projectComponentSyntax_project_5F_component_5F_start_5F_symbol_i0_indexing (Lexique_projectComponentScanner * inLexique) ;
-
-
-
-//--- Select methods
-  protected: virtual int32_t select_projectComponentSyntax_0 (Lexique_projectComponentScanner *) = 0 ;
-
-  protected: virtual int32_t select_projectComponentSyntax_1 (Lexique_projectComponentScanner *) = 0 ;
-
-  protected: virtual int32_t select_projectComponentSyntax_2 (Lexique_projectComponentScanner *) = 0 ;
-
-  protected: virtual int32_t select_projectComponentSyntax_3 (Lexique_projectComponentScanner *) = 0 ;
-
-  protected: virtual int32_t select_projectComponentSyntax_4 (Lexique_projectComponentScanner *) = 0 ;
-
-  protected: virtual int32_t select_projectComponentSyntax_5 (Lexique_projectComponentScanner *) = 0 ;
-
-  protected: virtual int32_t select_projectComponentSyntax_6 (Lexique_projectComponentScanner *) = 0 ;
-
-
-} ;
 
 
 //--------------------------------------------------------------------------------------------------
@@ -137,7 +91,6 @@ class GGS__5B_formalParameterAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -238,7 +191,6 @@ class GGS__5B_formalParameterAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalParameterAST struct
 //--------------------------------------------------------------------------------------------------
@@ -314,7 +266,6 @@ class GGS_formalParameterAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_formalParameterAST & operator = (const GGS_formalParameterAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -350,7 +301,6 @@ class GGS_formalParameterAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalParameterAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalInputParameterAST] array
@@ -434,7 +384,6 @@ class GGS__5B_formalInputParameterAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -535,7 +484,6 @@ class GGS__5B_formalInputParameterAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalInputParameterAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalInputParameterAST struct
 //--------------------------------------------------------------------------------------------------
@@ -611,7 +559,6 @@ class GGS_formalInputParameterAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_formalInputParameterAST & operator = (const GGS_formalInputParameterAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -647,7 +594,6 @@ class GGS_formalInputParameterAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalInputParameterAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [typedProperty] array
@@ -731,7 +677,6 @@ class GGS__5B_typedProperty_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -832,7 +777,6 @@ class GGS__5B_typedProperty_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_typedProperty_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   enum propertyInCollectionInitializationAST
 //--------------------------------------------------------------------------------------------------
@@ -868,7 +812,6 @@ class GGS_propertyInCollectionInitializationAST final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -916,7 +859,6 @@ class GGS_propertyInCollectionInitializationAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionInitializationAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @typedProperty struct
@@ -993,7 +935,6 @@ class GGS_typedProperty final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_typedProperty & operator = (const GGS_typedProperty & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1029,7 +970,6 @@ class GGS_typedProperty final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typedProperty ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [enumerationDescriptor] array
@@ -1113,7 +1053,6 @@ class GGS__5B_enumerationDescriptor_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -1214,7 +1153,6 @@ class GGS__5B_enumerationDescriptor_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumerationDescriptor_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @enumerationDescriptor struct
 //--------------------------------------------------------------------------------------------------
@@ -1260,7 +1198,6 @@ class GGS_enumerationDescriptor final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_enumerationDescriptor & operator = (const GGS_enumerationDescriptor & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1293,7 +1230,6 @@ class GGS_enumerationDescriptor final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumerationDescriptor ;
-
 
 //--------------------------------------------------------------------------------------------------
 //   enum typeKindEnum
@@ -1333,7 +1269,6 @@ class GGS_typeKindEnum final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -1393,7 +1328,6 @@ class GGS_typeKindEnum final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @constantIndexMap map
@@ -1508,7 +1442,6 @@ class GGS_constantIndexMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1602,7 +1535,6 @@ class GGS_constantIndexMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @typeKindEnum.enumType struct
 //--------------------------------------------------------------------------------------------------
@@ -1638,7 +1570,6 @@ class GGS_typeKindEnum_2E_enumType final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_typeKindEnum_2E_enumType & operator = (const GGS_typeKindEnum_2E_enumType & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1672,7 +1603,6 @@ class GGS_typeKindEnum_2E_enumType final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: typeKindEnum.enumType? optional
@@ -1717,7 +1647,6 @@ class GGS_typeKindEnum_2E_enumType_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1745,7 +1674,6 @@ class GGS_typeKindEnum_2E_enumType_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyMap map
@@ -1860,7 +1788,6 @@ class GGS_propertyMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1965,7 +1892,6 @@ class GGS_propertyMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   enum AccessControl
 //--------------------------------------------------------------------------------------------------
@@ -2011,7 +1937,6 @@ class GGS_AccessControl final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -2113,7 +2038,6 @@ class GGS_AccessControl final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -2179,7 +2103,6 @@ class GGS_propertyMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_propertyMap_2E_element & operator = (const GGS_propertyMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2214,7 +2137,6 @@ class GGS_propertyMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: propertyMap.element? optional
@@ -2259,7 +2181,6 @@ class GGS_propertyMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2285,7 +2206,6 @@ class GGS_propertyMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @initializerMap map
@@ -2394,7 +2314,6 @@ class GGS_initializerMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2476,7 +2395,6 @@ class GGS_initializerMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [functionSignatureElement] array
@@ -2560,7 +2478,6 @@ class GGS__5B_functionSignatureElement_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -2661,7 +2578,6 @@ class GGS__5B_functionSignatureElement_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_functionSignatureElement_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @initializerMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -2707,7 +2623,6 @@ class GGS_initializerMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_initializerMap_2E_element & operator = (const GGS_initializerMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2740,7 +2655,6 @@ class GGS_initializerMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: initializerMap.element? optional
@@ -2785,7 +2699,6 @@ class GGS_initializerMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2811,7 +2724,6 @@ class GGS_initializerMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @classFunctionMap map
@@ -2926,7 +2838,6 @@ class GGS_classFunctionMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3037,7 +2948,6 @@ class GGS_classFunctionMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @classFunctionMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -3103,7 +3013,6 @@ class GGS_classFunctionMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_classFunctionMap_2E_element & operator = (const GGS_classFunctionMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3138,7 +3047,6 @@ class GGS_classFunctionMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: classFunctionMap.element? optional
@@ -3183,7 +3091,6 @@ class GGS_classFunctionMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3209,7 +3116,6 @@ class GGS_classFunctionMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @getterMap map
@@ -3335,7 +3241,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
-
 
 //-- Start of type generic part
 
@@ -3495,7 +3400,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   enum methodQualifier
 //--------------------------------------------------------------------------------------------------
@@ -3533,7 +3437,6 @@ class GGS_methodQualifier final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -3594,7 +3497,6 @@ class GGS_methodQualifier final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodQualifier ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @getterMap.element struct
@@ -3701,7 +3603,6 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_getterMap_2E_element & operator = (const GGS_getterMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3740,7 +3641,6 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: getterMap.element? optional
@@ -3785,7 +3685,6 @@ class GGS_getterMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3811,7 +3710,6 @@ class GGS_getterMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @setterMap map
@@ -3931,7 +3829,6 @@ class GGS_setterMap final : public AC_GALGAS_root {
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
-
 
 //-- Start of type generic part
 
@@ -4067,7 +3964,6 @@ class GGS_setterMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @setterMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -4153,7 +4049,6 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_setterMap_2E_element & operator = (const GGS_setterMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4190,7 +4085,6 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: setterMap.element? optional
@@ -4235,7 +4129,6 @@ class GGS_setterMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4261,7 +4154,6 @@ class GGS_setterMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @instanceMethodMap map
@@ -4384,7 +4276,6 @@ class GGS_instanceMethodMap final : public AC_GALGAS_root {
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
-
 
 //-- Start of type generic part
 
@@ -4533,7 +4424,6 @@ class GGS_instanceMethodMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @instanceMethodMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -4629,7 +4519,6 @@ class GGS_instanceMethodMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_instanceMethodMap_2E_element & operator = (const GGS_instanceMethodMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4667,7 +4556,6 @@ class GGS_instanceMethodMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: instanceMethodMap.element? optional
@@ -4712,7 +4600,6 @@ class GGS_instanceMethodMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4738,7 +4625,6 @@ class GGS_instanceMethodMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @classMethodMap map
@@ -4850,7 +4736,6 @@ class GGS_classMethodMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4949,7 +4834,6 @@ class GGS_classMethodMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @classMethodMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -5005,7 +4889,6 @@ class GGS_classMethodMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_classMethodMap_2E_element & operator = (const GGS_classMethodMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5039,7 +4922,6 @@ class GGS_classMethodMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: classMethodMap.element? optional
@@ -5084,7 +4966,6 @@ class GGS_classMethodMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5110,7 +4991,6 @@ class GGS_classMethodMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @readSubscriptMap map
@@ -5222,7 +5102,6 @@ class GGS_readSubscriptMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5316,7 +5195,6 @@ class GGS_readSubscriptMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @readSubscriptMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -5372,7 +5250,6 @@ class GGS_readSubscriptMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_readSubscriptMap_2E_element & operator = (const GGS_readSubscriptMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5406,7 +5283,6 @@ class GGS_readSubscriptMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: readSubscriptMap.element? optional
@@ -5451,7 +5327,6 @@ class GGS_readSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5477,7 +5352,6 @@ class GGS_readSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @writeSubscriptMap map
@@ -5589,7 +5463,6 @@ class GGS_writeSubscriptMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5683,7 +5556,6 @@ class GGS_writeSubscriptMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @writeSubscriptMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -5739,7 +5611,6 @@ class GGS_writeSubscriptMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_writeSubscriptMap_2E_element & operator = (const GGS_writeSubscriptMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5773,7 +5644,6 @@ class GGS_writeSubscriptMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: writeSubscriptMap.element? optional
@@ -5818,7 +5688,6 @@ class GGS_writeSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5845,7 +5714,6 @@ class GGS_writeSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element_3F_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: optionset @typeFeatures
 //--------------------------------------------------------------------------------------------------
@@ -5864,7 +5732,6 @@ class GGS_typeFeatures final : public AC_GALGAS_root {
 
 //--------------------------------- Private constructor
   private: GGS_typeFeatures (const uint64_t inFlags) ;
-
 
 //-- Start of type generic part
 
@@ -6009,7 +5876,6 @@ class GGS_typeFeatures final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeFeatures ;
 
-
 //--------------------------------------------------------------------------------------------------
 //   enum headerKind
 //--------------------------------------------------------------------------------------------------
@@ -6043,7 +5909,6 @@ class GGS_headerKind final : public AC_GALGAS_root {
   public: inline Enumeration enumValue (void) const {
     return mEnum ;
   }
-
 
 //-- Start of type generic part
 
@@ -6090,9 +5955,7 @@ class GGS_headerKind final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerKind ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@typeKindEnum string' (as function)
-//
+//  Extension func @typeKindEnum.string (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_string (const class GGS_typeKindEnum & inObject,
@@ -6100,15 +5963,12 @@ class GGS_string extensionGetter_string (const class GGS_typeKindEnum & inObject
                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@typeFeatures generateCppObjectComparison' (as function)
-//
+//  Extension func @typeFeatures.generateCppObjectComparison (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_bool extensionGetter_generateCppObjectComparison (const class GGS_typeFeatures & inObject,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @functionSignatureElement struct
@@ -6175,7 +6035,6 @@ class GGS_functionSignatureElement final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_functionSignatureElement & operator = (const GGS_functionSignatureElement & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6210,7 +6069,6 @@ class GGS_functionSignatureElement final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionSignatureElement ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [nonTerminalLabelAST] array
@@ -6294,7 +6152,6 @@ class GGS__5B_nonTerminalLabelAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -6395,7 +6252,6 @@ class GGS__5B_nonTerminalLabelAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_nonTerminalLabelAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonTerminalLabelAST struct
 //--------------------------------------------------------------------------------------------------
@@ -6451,7 +6307,6 @@ class GGS_nonTerminalLabelAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_nonTerminalLabelAST & operator = (const GGS_nonTerminalLabelAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6485,7 +6340,6 @@ class GGS_nonTerminalLabelAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalLabelAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [signatureElementForGrammarAnalysis] array
@@ -6569,7 +6423,6 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final : public AC_GALGAS_ro
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -6670,7 +6523,6 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final : public AC_GALGAS_ro
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_signatureElementForGrammarAnalysis_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @signatureElementForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
@@ -6716,7 +6568,6 @@ class GGS_signatureElementForGrammarAnalysis final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_signatureElementForGrammarAnalysis & operator = (const GGS_signatureElementForGrammarAnalysis & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6749,7 +6600,6 @@ class GGS_signatureElementForGrammarAnalysis final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_signatureElementForGrammarAnalysis ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [syntaxInstructionAST] array
@@ -6833,7 +6683,6 @@ class GGS__5B_syntaxInstructionAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -6934,7 +6783,6 @@ class GGS__5B_syntaxInstructionAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxInstructionAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [ruleDeclarationAST] array
 //--------------------------------------------------------------------------------------------------
@@ -7017,7 +6865,6 @@ class GGS__5B_ruleDeclarationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -7118,7 +6965,6 @@ class GGS__5B_ruleDeclarationAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleDeclarationAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [ruleLabelImplementationAST] array
 //--------------------------------------------------------------------------------------------------
@@ -7201,7 +7047,6 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -7302,7 +7147,6 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleLabelImplementationAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ruleDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
@@ -7358,7 +7202,6 @@ class GGS_ruleDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_ruleDeclarationAST & operator = (const GGS_ruleDeclarationAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7392,7 +7235,6 @@ class GGS_ruleDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleDeclarationAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalParameterForGeneration] array
@@ -7476,7 +7318,6 @@ class GGS__5B_formalParameterForGeneration_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -7577,7 +7418,6 @@ class GGS__5B_formalParameterForGeneration_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterForGeneration_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalParameterForGeneration struct
 //--------------------------------------------------------------------------------------------------
@@ -7653,7 +7493,6 @@ class GGS_formalParameterForGeneration final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_formalParameterForGeneration & operator = (const GGS_formalParameterForGeneration & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7689,7 +7528,6 @@ class GGS_formalParameterForGeneration final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalParameterForGeneration ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalMap map
@@ -7798,7 +7636,6 @@ class GGS_nonterminalMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7880,7 +7717,6 @@ class GGS_nonterminalMap final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalLabelMap map
@@ -7995,7 +7831,6 @@ class GGS_nonterminalLabelMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8100,7 +7935,6 @@ class GGS_nonterminalLabelMap final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalMap.element struct
 //--------------------------------------------------------------------------------------------------
@@ -8146,7 +7980,6 @@ class GGS_nonterminalMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_nonterminalMap_2E_element & operator = (const GGS_nonterminalMap_2E_element & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8179,7 +8012,6 @@ class GGS_nonterminalMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap_2E_element ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: nonterminalMap.element? optional
@@ -8224,7 +8056,6 @@ class GGS_nonterminalMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8250,7 +8081,6 @@ class GGS_nonterminalMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap_2E_element_3F_ ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [formalInputParameterForGeneration] array
@@ -8334,7 +8164,6 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final : public AC_GALGAS_roo
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -8435,7 +8264,6 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final : public AC_GALGAS_roo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalInputParameterForGeneration_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @formalInputParameterForGeneration struct
 //--------------------------------------------------------------------------------------------------
@@ -8511,7 +8339,6 @@ class GGS_formalInputParameterForGeneration final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_formalInputParameterForGeneration & operator = (const GGS_formalInputParameterForGeneration & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8548,125 +8375,6 @@ class GGS_formalInputParameterForGeneration final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalInputParameterForGeneration ;
 
-
-//--------------------------------------------------------------------------------------------------
-// Filewrapper semanticComponentGenerationTemplate
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_semanticComponentGenerationTemplate ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_semanticComponentGenerationTemplate final {
-
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_string class_func_abstractExtensionMethodDeclaration (const class GGS_string & inOperand0,
-                                                                                 const class GGS_string & inOperand1,
-                                                                                 const class GGS__5B_formalParameterForGeneration_5D_ & inOperand2,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionGetterAsFunctionDeclaration (const class GGS_string & inOperand0,
-                                                                                   const class GGS_string & inOperand1,
-                                                                                   const class GGS__5B_formalInputParameterForGeneration_5D_ & inOperand2,
-                                                                                   const class GGS_string & inOperand3,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionGetterAsFunctionImplementation (const class GGS_string & inOperand0,
-                                                                                      const class GGS_string & inOperand1,
-                                                                                      const class GGS_string & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionMethodAsFunctionDeclaration (const class GGS_string & inOperand0,
-                                                                                   const class GGS_string & inOperand1,
-                                                                                   const class GGS__5B_formalParameterForGeneration_5D_ & inOperand2,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionMethodAsFunctionImplementation (const class GGS_string & inOperand0,
-                                                                                      const class GGS_string & inOperand1,
-                                                                                      const class GGS_string & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionMethodDeclaration (const class GGS_string & inOperand0,
-                                                                         const class GGS_string & inOperand1,
-                                                                         const class GGS__5B_formalParameterForGeneration_5D_ & inOperand2,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionMethodImplementation (const class GGS_string & inOperand0,
-                                                                            const class GGS_string & inOperand1,
-                                                                            const class GGS__5B_formalParameterForGeneration_5D_ & inOperand2,
-                                                                            const class GGS_string & inOperand3,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extensionSetterAsFunctionDeclaration (const class GGS_string & inOperand0,
-                                                                                   const class GGS_string & inOperand1,
-                                                                                   const class GGS__5B_formalParameterForGeneration_5D_ & inOperand2,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_filewrapperTemplateDeclaration (const class GGS_string & inOperand0,
-                                                                             const class GGS_string & inOperand1,
-                                                                             const class GGS__5B_formalInputParameterForGeneration_5D_ & inOperand2,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_filewrapperTemplateImplementation (const class GGS_string & inOperand0,
-                                                                                const class GGS_string & inOperand1,
-                                                                                const class GGS__5B_formalInputParameterForGeneration_5D_ & inOperand2,
-                                                                                const class GGS_stringset & inOperand3,
-                                                                                const class GGS_bool & inOperand4,
-                                                                                const class GGS_string & inOperand5,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_overridingExtensionMethodImplementation (const class GGS_string & inOperand0,
-                                                                                      const class GGS_string & inOperand1,
-                                                                                      const class GGS_string & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-//  Function gCompilerCppName
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_gCompilerCppName (Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension func '@unifiedTypeMapEntry identifierRepresentation' (as function)
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string extensionGetter_identifierRepresentation (const class GGS_unifiedTypeMapEntry & inObject,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticDeclarationWithHeaderForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -8682,7 +8390,6 @@ class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclar
   public: class GGS_bool readProperty_generateHeader (void) const ;
 
   public: class GGS_string readProperty_implementationCppFileName (void) const ;
-
 
 
 
@@ -8719,7 +8426,6 @@ class GGS_semanticDeclarationWithHeaderForGeneration : public GGS_semanticDeclar
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticDeclarationWithHeaderForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticDeclarationWithHeaderForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -8750,7 +8456,6 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
   public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 
-
 //--- Properties
   public: GGS_bool mProperty_generateHeader ;
   public: GGS_string mProperty_implementationCppFileName ;
@@ -8777,7 +8482,6 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -8791,7 +8495,6 @@ class GGS_semanticTypeForGeneration : public GGS_semanticDeclarationForGeneratio
 
 //--------------------------------- Property access
   public: class GGS_unifiedTypeMapEntry readProperty_mSelfTypeEntry (void) const ;
-
 
 
 
@@ -8827,7 +8530,6 @@ class GGS_semanticTypeForGeneration : public GGS_semanticDeclarationForGeneratio
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticTypeForGeneration ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @semanticTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
@@ -8860,7 +8562,6 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
   public: virtual class GGS_bool getter_isPredefined (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 
-
 //--- Properties
   public: GGS_unifiedTypeMapEntry mProperty_mSelfTypeEntry ;
 
@@ -8883,7 +8584,6 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -8968,7 +8668,6 @@ class GGS__5B_actualInputParameterAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -9069,7 +8768,6 @@ class GGS__5B_actualInputParameterAST_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualInputParameterAST_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @abstractInputParameter reference class
 //--------------------------------------------------------------------------------------------------
@@ -9082,7 +8780,6 @@ class GGS_abstractInputParameter : public AC_GALGAS_reference_class {
   public: GGS_abstractInputParameter (const class cPtr_abstractInputParameter * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -9114,7 +8811,6 @@ class GGS_abstractInputParameter : public AC_GALGAS_reference_class {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractInputParameter ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @actualInputParameterAST struct
@@ -9161,7 +8857,6 @@ class GGS_actualInputParameterAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_actualInputParameterAST & operator = (const GGS_actualInputParameterAST & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9194,7 +8889,6 @@ class GGS_actualInputParameterAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualInputParameterAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [syntaxComponentForGrammarAnalysis] array
@@ -9278,7 +8972,6 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final : public AC_GALGAS_roo
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -9379,7 +9072,6 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final : public AC_GALGAS_roo
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxComponentForGrammarAnalysis_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [productionRuleForGrammarAnalysis] array
 //--------------------------------------------------------------------------------------------------
@@ -9462,7 +9154,6 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final : public AC_GALGAS_root
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -9563,7 +9254,6 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final : public AC_GALGAS_root
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_productionRuleForGrammarAnalysis_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @syntaxComponentForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
@@ -9609,7 +9299,6 @@ class GGS_syntaxComponentForGrammarAnalysis final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_syntaxComponentForGrammarAnalysis & operator = (const GGS_syntaxComponentForGrammarAnalysis & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9642,7 +9331,6 @@ class GGS_syntaxComponentForGrammarAnalysis final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentForGrammarAnalysis ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [row] array
@@ -9726,7 +9414,6 @@ class GGS__5B_row_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -9827,7 +9514,6 @@ class GGS__5B_row_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_row_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [2string] array
 //--------------------------------------------------------------------------------------------------
@@ -9910,7 +9596,6 @@ class GGS__5B__32_string_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
-
 
 //-- Start of type generic part
 
@@ -10011,7 +9696,6 @@ class GGS__5B__32_string_5D_ final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__32_string_5D_ ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @row struct
 //--------------------------------------------------------------------------------------------------
@@ -10047,7 +9731,6 @@ class GGS_row final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_row & operator = (const GGS_row & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -10079,7 +9762,6 @@ class GGS_row final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_row ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @productionRuleForGrammarAnalysis struct
@@ -10146,7 +9828,6 @@ class GGS_productionRuleForGrammarAnalysis final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_productionRuleForGrammarAnalysis & operator = (const GGS_productionRuleForGrammarAnalysis & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -10183,9 +9864,7 @@ class GGS_productionRuleForGrammarAnalysis final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_productionRuleForGrammarAnalysis ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@productionRuleForGrammarAnalysis displayRuleVertically'
-//
+//   Extension proc @productionRuleForGrammarAnalysis.displayRuleVertically
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_displayRuleVertically (const class GGS_productionRuleForGrammarAnalysis inObject,
@@ -10193,7 +9872,6 @@ void extensionMethod_displayRuleVertically (const class GGS_productionRuleForGra
                                             class GGS_string & io_ioGeneratedCode,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function escapeForTex
@@ -10204,9 +9882,7 @@ class GGS_string function_escapeForTex (const class GGS_string & constinArgument
                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@[row] appendRow'
-//
+//   Extension mutating proc @[row].appendRow
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_appendRow (class GGS__5B_row_5D_ & ioObject,
@@ -10218,9 +9894,7 @@ void extensionSetter_appendRow (class GGS__5B_row_5D_ & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@abstractSyntaxInstructionForGrammarAnalysis tikzNodeForSyntaxInstruction'
-//
+//   Abstract extension proc @abstractSyntaxInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_abstractSyntaxInstructionForGrammarAnalysis * inObject,
@@ -10234,7 +9908,6 @@ void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_abstractSyntax
                                                        const class GGS_bool constin_inDebug,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @2string struct
@@ -10281,7 +9954,6 @@ class GGS__32_string final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS__32_string & operator = (const GGS__32_string & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -10316,9 +9988,7 @@ class GGS__32_string final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__32_string ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@[abstractSyntaxInstructionForGrammarAnalysis] tikzNodeForSyntaxInstruction'
-//
+//   Extension proc @[abstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ inObject,
@@ -10332,4 +10002,1072 @@ void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_abstractS
                                                    const class GGS_bool constin_inDebug,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @[abstractSyntaxInstructionForGrammarAnalysis].displayVertically (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bool extensionGetter_displayVertically (const class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inObject,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension func @abstractSyntaxInstructionForGrammarAnalysis.isLinear
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bool callExtensionGetter_isLinear (const class cPtr_abstractSyntaxInstructionForGrammarAnalysis * inObject,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @uselessEntityLocationMap map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_uselessEntityLocationMap final {
+
+  public: DownEnumerator_uselessEntityLocationMap (const class GGS_uselessEntityLocationMap & inMap) ;
+
+  public: ~ DownEnumerator_uselessEntityLocationMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS_string current_mUnusedEntityName (LOCATION_ARGS) const ;
+
+  public: class GGS_location current_mLocation (LOCATION_ARGS) const ;
+
+  public: class GGS_uselessEntityLocationMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_uselessEntityLocationMap (const DownEnumerator_uselessEntityLocationMap &) = delete ;
+  private: DownEnumerator_uselessEntityLocationMap & operator = (const DownEnumerator_uselessEntityLocationMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_uselessEntityLocationMap final {
+  public: UpEnumerator_uselessEntityLocationMap (const class GGS_uselessEntityLocationMap & inMap)  ;
+
+  public: ~ UpEnumerator_uselessEntityLocationMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_string current_mUnusedEntityName (LOCATION_ARGS) const ;
+  public: class GGS_location current_mLocation (LOCATION_ARGS) const ;
+  public: class GGS_uselessEntityLocationMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_uselessEntityLocationMap (const UpEnumerator_uselessEntityLocationMap &) = delete ;
+  private: UpEnumerator_uselessEntityLocationMap & operator = (const UpEnumerator_uselessEntityLocationMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_uselessEntityLocationMap final : public AC_GALGAS_root {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_uselessEntityLocationMap_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_uselessEntityLocationMap (void) ;
+
+//--- Virtual destructor
+  public: virtual ~ GGS_uselessEntityLocationMap (void) ;
+
+//--- Handle copy
+  public: GGS_uselessEntityLocationMap (const GGS_uselessEntityLocationMap & inSource) ;
+  public: GGS_uselessEntityLocationMap & operator = (const GGS_uselessEntityLocationMap & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const override ;
+
+//--- Drop
+  public: void drop (void) override ;
+
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_uselessEntityLocationMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_uselessEntityLocationMap_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_uselessEntityLocationMap init (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+//--------------------------------- GALGAS class functions
+  public: static class GGS_uselessEntityLocationMap class_func_mapWithMapToOverride (const class GGS_uselessEntityLocationMap & inOperand0
+                                                                                     COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Setters
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 class GGS_string constinArgument1,
+                                 class GGS_location constinArgument2,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMLocationForKey (class GGS_location constinArgument0,
+                                          class GGS_string constinArgument1,
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMUnusedEntityNameForKey (class GGS_string constinArgument0,
+                                                  class GGS_string constinArgument1,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_mLocationForKey (const class GGS_string & constinOperand0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_string getter_mUnusedEntityNameForKey (const class GGS_string & constinOperand0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_uselessEntityLocationMap getter_overriddenMap (Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_uselessEntityLocationMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator_uselessEntityLocationMap ;
+  friend class DownEnumerator_uselessEntityLocationMap ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @uselessEntityLocationMap.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_uselessEntityLocationMap_2E_element final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+  public: GGS_string mProperty_mUnusedEntityName ;
+  public: inline GGS_string readProperty_mUnusedEntityName (void) const {
+    return mProperty_mUnusedEntityName ;
+  }
+
+  public: GGS_location mProperty_mLocation ;
+  public: inline GGS_location readProperty_mLocation (void) const {
+    return mProperty_mLocation ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_uselessEntityLocationMap_2E_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+  public: inline void setter_setMUnusedEntityName (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mUnusedEntityName = inValue ;
+  }
+
+  public: inline void setter_setMLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mLocation = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_uselessEntityLocationMap_2E_element (const GGS_lstring & in_lkey,
+                                                   const GGS_string & in_mUnusedEntityName,
+                                                   const GGS_location & in_mLocation) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_uselessEntityLocationMap_2E_element (const GGS_uselessEntityLocationMap_2E_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_uselessEntityLocationMap_2E_element & operator = (const GGS_uselessEntityLocationMap_2E_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_uselessEntityLocationMap_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                           const class GGS_string & inOperand1,
+                                                                           const class GGS_location & inOperand2,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap_2E_element ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: uselessEntityLocationMap.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_uselessEntityLocationMap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_uselessEntityLocationMap_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_uselessEntityLocationMap_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_uselessEntityLocationMap_2E_element_3F_ (const GGS_uselessEntityLocationMap_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_uselessEntityLocationMap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_uselessEntityLocationMap_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap_2E_element_3F_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @headerCompositionMap map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_headerCompositionMap final {
+
+  public: DownEnumerator_headerCompositionMap (const class GGS_headerCompositionMap & inMap) ;
+
+  public: ~ DownEnumerator_headerCompositionMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS_stringset current_mInclusion (LOCATION_ARGS) const ;
+
+  public: class GGS_string current_mHeaderString (LOCATION_ARGS) const ;
+
+  public: class GGS_headerCompositionMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_headerCompositionMap (const DownEnumerator_headerCompositionMap &) = delete ;
+  private: DownEnumerator_headerCompositionMap & operator = (const DownEnumerator_headerCompositionMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_headerCompositionMap final {
+  public: UpEnumerator_headerCompositionMap (const class GGS_headerCompositionMap & inMap)  ;
+
+  public: ~ UpEnumerator_headerCompositionMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_stringset current_mInclusion (LOCATION_ARGS) const ;
+  public: class GGS_string current_mHeaderString (LOCATION_ARGS) const ;
+  public: class GGS_headerCompositionMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_headerCompositionMap (const UpEnumerator_headerCompositionMap &) = delete ;
+  private: UpEnumerator_headerCompositionMap & operator = (const UpEnumerator_headerCompositionMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_headerCompositionMap final : public AC_GALGAS_root {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_headerCompositionMap_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_headerCompositionMap (void) ;
+
+//--- Virtual destructor
+  public: virtual ~ GGS_headerCompositionMap (void) ;
+
+//--- Handle copy
+  public: GGS_headerCompositionMap (const GGS_headerCompositionMap & inSource) ;
+  public: GGS_headerCompositionMap & operator = (const GGS_headerCompositionMap & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const override ;
+
+//--- Drop
+  public: void drop (void) override ;
+
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_headerCompositionMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerCompositionMap_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_headerCompositionMap init (Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+//--------------------------------- GALGAS class functions
+  public: static class GGS_headerCompositionMap class_func_mapWithMapToOverride (const class GGS_headerCompositionMap & inOperand0
+                                                                                 COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Setters
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 class GGS_stringset constinArgument1,
+                                 class GGS_string constinArgument2,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMHeaderStringForKey (class GGS_string constinArgument0,
+                                              class GGS_string constinArgument1,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMInclusionForKey (class GGS_stringset constinArgument0,
+                                           class GGS_string constinArgument1,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+  public: void method_searchKey (class GGS_lstring constinArgument0,
+                                 class GGS_stringset & outArgument1,
+                                 class GGS_string & outArgument2,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_string getter_mHeaderStringForKey (const class GGS_string & constinOperand0,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_mInclusionForKey (const class GGS_string & constinOperand0,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_headerCompositionMap getter_overriddenMap (Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_headerCompositionMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator_headerCompositionMap ;
+  friend class DownEnumerator_headerCompositionMap ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @headerCompositionMap.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_headerCompositionMap_2E_element final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+  public: GGS_stringset mProperty_mInclusion ;
+  public: inline GGS_stringset readProperty_mInclusion (void) const {
+    return mProperty_mInclusion ;
+  }
+
+  public: GGS_string mProperty_mHeaderString ;
+  public: inline GGS_string readProperty_mHeaderString (void) const {
+    return mProperty_mHeaderString ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_headerCompositionMap_2E_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+  public: inline void setter_setMInclusion (const GGS_stringset & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mInclusion = inValue ;
+  }
+
+  public: inline void setter_setMHeaderString (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mHeaderString = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_headerCompositionMap_2E_element (const GGS_lstring & in_lkey,
+                                               const GGS_stringset & in_mInclusion,
+                                               const GGS_string & in_mHeaderString) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_headerCompositionMap_2E_element (const GGS_headerCompositionMap_2E_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_headerCompositionMap_2E_element & operator = (const GGS_headerCompositionMap_2E_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_headerCompositionMap_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                       const class GGS_stringset & inOperand1,
+                                                                       const class GGS_string & inOperand2,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap_2E_element ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: headerCompositionMap.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_headerCompositionMap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_headerCompositionMap_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_headerCompositionMap_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_headerCompositionMap_2E_element_3F_ (const GGS_headerCompositionMap_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_headerCompositionMap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_headerCompositionMap_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap_2E_element_3F_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @headerRepartitionMap map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_headerRepartitionMap final {
+
+  public: DownEnumerator_headerRepartitionMap (const class GGS_headerRepartitionMap & inMap) ;
+
+  public: ~ DownEnumerator_headerRepartitionMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS_string current_mHeaderFileName (LOCATION_ARGS) const ;
+
+  public: class GGS_headerRepartitionMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_headerRepartitionMap (const DownEnumerator_headerRepartitionMap &) = delete ;
+  private: DownEnumerator_headerRepartitionMap & operator = (const DownEnumerator_headerRepartitionMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_headerRepartitionMap final {
+  public: UpEnumerator_headerRepartitionMap (const class GGS_headerRepartitionMap & inMap)  ;
+
+  public: ~ UpEnumerator_headerRepartitionMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_string current_mHeaderFileName (LOCATION_ARGS) const ;
+  public: class GGS_headerRepartitionMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_headerRepartitionMap (const UpEnumerator_headerRepartitionMap &) = delete ;
+  private: UpEnumerator_headerRepartitionMap & operator = (const UpEnumerator_headerRepartitionMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_headerRepartitionMap final : public AC_GALGAS_root {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_headerRepartitionMap_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_headerRepartitionMap (void) ;
+
+//--- Virtual destructor
+  public: virtual ~ GGS_headerRepartitionMap (void) ;
+
+//--- Handle copy
+  public: GGS_headerRepartitionMap (const GGS_headerRepartitionMap & inSource) ;
+  public: GGS_headerRepartitionMap & operator = (const GGS_headerRepartitionMap & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const override ;
+
+//--- Drop
+  public: void drop (void) override ;
+
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_headerRepartitionMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_headerRepartitionMap_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_headerRepartitionMap init (Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+//--------------------------------- GALGAS class functions
+  public: static class GGS_headerRepartitionMap class_func_mapWithMapToOverride (const class GGS_headerRepartitionMap & inOperand0
+                                                                                 COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Setters
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 class GGS_string constinArgument1,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMHeaderFileNameForKey (class GGS_string constinArgument0,
+                                                class GGS_string constinArgument1,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+  public: void method_searchKey (class GGS_lstring constinArgument0,
+                                 class GGS_string & outArgument1,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_string getter_mHeaderFileNameForKey (const class GGS_string & constinOperand0,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_headerRepartitionMap getter_overriddenMap (Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_headerRepartitionMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator_headerRepartitionMap ;
+  friend class DownEnumerator_headerRepartitionMap ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @headerRepartitionMap.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_headerRepartitionMap_2E_element final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+  public: GGS_string mProperty_mHeaderFileName ;
+  public: inline GGS_string readProperty_mHeaderFileName (void) const {
+    return mProperty_mHeaderFileName ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_headerRepartitionMap_2E_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+  public: inline void setter_setMHeaderFileName (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mHeaderFileName = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_headerRepartitionMap_2E_element (const GGS_lstring & in_lkey,
+                                               const GGS_string & in_mHeaderFileName) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_headerRepartitionMap_2E_element (const GGS_headerRepartitionMap_2E_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_headerRepartitionMap_2E_element & operator = (const GGS_headerRepartitionMap_2E_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_headerRepartitionMap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
+                                                                   const class GGS_string & inOperand1,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap_2E_element ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: headerRepartitionMap.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_headerRepartitionMap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_headerRepartitionMap_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_headerRepartitionMap_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_headerRepartitionMap_2E_element_3F_ (const GGS_headerRepartitionMap_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_headerRepartitionMap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_headerRepartitionMap_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap_2E_element_3F_ ;
 

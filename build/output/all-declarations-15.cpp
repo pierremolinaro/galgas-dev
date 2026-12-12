@@ -1,8 +1,6 @@
 #include "all-declarations-15.h"
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor addICNS_file'
-//
+//   Extension proc @XcodeProjectDescriptor.addICNS_file
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addICNS_5F_file (GGS_XcodeProjectDescriptor & ioObject,
@@ -16,7 +14,6 @@ void extensionSetter_addICNS_5F_file (GGS_XcodeProjectDescriptor & ioObject,
   }
   ioObject.mProperty_mICNS_5F_fileList.plusPlusAssignOperation (GGS__32_string::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 25)) ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -148,7 +145,6 @@ void GGS_semanticContext::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + semanticContext generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -163,9 +159,7 @@ const GALGAS_TypeDescriptor * GGS_semanticContext::staticTypeDescriptor (void) c
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@semanticContext removeAll'
-//
+//   Extension proc @semanticContext.removeAll
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_removeAll (GGS_semanticContext & ioObject,
@@ -178,7 +172,6 @@ void extensionSetter_removeAll (GGS_semanticContext & ioObject,
   ioObject.mProperty_mLexiqueComponentMapForSemanticAnalysis = GGS_lexiqueComponentMapForSemanticAnalysis::init (inCompiler COMMA_HERE) ;
   ioObject.mProperty_mSyntaxComponentMapForSemanticAnalysis = GGS_syntaxComponentMap::init (inCompiler COMMA_HERE) ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -246,7 +239,6 @@ void GGS_localVarManager::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + localVarManager generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -261,9 +253,7 @@ const GALGAS_TypeDescriptor * GGS_localVarManager::staticTypeDescriptor (void) c
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertDeclaredLocalVariable'
-//
+//   Extension proc @localVarManager.insertDeclaredLocalVariable
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertDeclaredLocalVariable (GGS_localVarManager & ioObject,
@@ -280,9 +270,7 @@ void extensionSetter_insertDeclaredLocalVariable (GGS_localVarManager & ioObject
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInitializedLocalVariable'
-//
+//   Extension proc @localVarManager.insertInitializedLocalVariable
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInitializedLocalVariable (GGS_localVarManager & ioObject,
@@ -307,9 +295,7 @@ void extensionSetter_insertInitializedLocalVariable (GGS_localVarManager & ioObj
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertUsedLocalConstant'
-//
+//   Extension proc @localVarManager.insertUsedLocalConstant
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertUsedLocalConstant (GGS_localVarManager & ioObject,
@@ -326,9 +312,7 @@ void extensionSetter_insertUsedLocalConstant (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInitializedLocalConstant'
-//
+//   Extension proc @localVarManager.insertInitializedLocalConstant
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInitializedLocalConstant (GGS_localVarManager & ioObject,
@@ -345,9 +329,7 @@ void extensionSetter_insertInitializedLocalConstant (GGS_localVarManager & ioObj
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertDeclaredLocalConstant'
-//
+//   Extension proc @localVarManager.insertDeclaredLocalConstant
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertDeclaredLocalConstant (GGS_localVarManager & ioObject,
@@ -364,9 +346,7 @@ void extensionSetter_insertDeclaredLocalConstant (GGS_localVarManager & ioObject
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInputFormalArgumentDeclaredAsUnused'
-//
+//   Extension proc @localVarManager.insertInputFormalArgumentDeclaredAsUnused
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputFormalArgumentDeclaredAsUnused (GGS_localVarManager & ioObject,
@@ -383,9 +363,7 @@ void extensionSetter_insertInputFormalArgumentDeclaredAsUnused (GGS_localVarMana
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInputFormalArgument'
-//
+//   Extension proc @localVarManager.insertInputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputFormalArgument (GGS_localVarManager & ioObject,
@@ -402,9 +380,7 @@ void extensionSetter_insertInputFormalArgument (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertConstantInputFormalArgumentDeclaredAsUnused'
-//
+//   Extension proc @localVarManager.insertConstantInputFormalArgumentDeclaredAsUnused
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertConstantInputFormalArgumentDeclaredAsUnused (GGS_localVarManager & ioObject,
@@ -421,9 +397,7 @@ void extensionSetter_insertConstantInputFormalArgumentDeclaredAsUnused (GGS_loca
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertConstantInputFormalArgument'
-//
+//   Extension proc @localVarManager.insertConstantInputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertConstantInputFormalArgument (GGS_localVarManager & ioObject,
@@ -440,9 +414,7 @@ void extensionSetter_insertConstantInputFormalArgument (GGS_localVarManager & io
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertOutputFormalArgument'
-//
+//   Extension proc @localVarManager.insertOutputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertOutputFormalArgument (GGS_localVarManager & ioObject,
@@ -459,9 +431,7 @@ void extensionSetter_insertOutputFormalArgument (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInputOutputFormalArgumentDeclaredAsUnused'
-//
+//   Extension proc @localVarManager.insertInputOutputFormalArgumentDeclaredAsUnused
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputOutputFormalArgumentDeclaredAsUnused (GGS_localVarManager & ioObject,
@@ -478,9 +448,7 @@ void extensionSetter_insertInputOutputFormalArgumentDeclaredAsUnused (GGS_localV
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInputOutputFormalArgument'
-//
+//   Extension proc @localVarManager.insertInputOutputFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInputOutputFormalArgument (GGS_localVarManager & ioObject,
@@ -497,9 +465,7 @@ void extensionSetter_insertInputOutputFormalArgument (GGS_localVarManager & ioOb
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertNonMutableProperty'
-//
+//   Extension proc @localVarManager.insertNonMutableProperty
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertNonMutableProperty (GGS_localVarManager & ioObject,
@@ -516,9 +482,7 @@ void extensionSetter_insertNonMutableProperty (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertMutableProperty'
-//
+//   Extension proc @localVarManager.insertMutableProperty
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertMutableProperty (GGS_localVarManager & ioObject,
@@ -535,9 +499,7 @@ void extensionSetter_insertMutableProperty (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager insertInitializerSelfProperty'
-//
+//   Extension proc @localVarManager.insertInitializerSelfProperty
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertInitializerSelfProperty (GGS_localVarManager & ioObject,
@@ -564,9 +526,7 @@ void extensionSetter_insertInitializerSelfProperty (GGS_localVarManager & ioObje
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager openOverrideForSelectBlock'
-//
+//   Extension proc @localVarManager.openOverrideForSelectBlock
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_openOverrideForSelectBlock (GGS_localVarManager & ioObject,
@@ -578,9 +538,7 @@ void extensionSetter_openOverrideForSelectBlock (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager openOverrideForRepeatBlock'
-//
+//   Extension proc @localVarManager.openOverrideForRepeatBlock
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_openOverrideForRepeatBlock (GGS_localVarManager & ioObject,
@@ -591,9 +549,7 @@ void extensionSetter_openOverrideForRepeatBlock (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager closeOverride'
-//
+//   Extension proc @localVarManager.closeOverride
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeOverride (GGS_localVarManager & ioObject,
@@ -631,9 +587,7 @@ void extensionSetter_closeOverride (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager openBranch'
-//
+//   Extension proc @localVarManager.openBranch
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_openBranch (GGS_localVarManager & ioObject,
@@ -646,9 +600,7 @@ void extensionSetter_openBranch (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager closeBranch'
-//
+//   Extension proc @localVarManager.closeBranch
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeBranch (GGS_localVarManager & ioObject,
@@ -705,9 +657,7 @@ void extensionSetter_closeBranch (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager checkSelfObjectIsFullyInitialized'
-//
+//   Extension proc @localVarManager.checkSelfObjectIsFullyInitialized
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_localVarManager inObject,
@@ -720,9 +670,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_localVarManage
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager neutralAccess'
-//
+//   Extension proc @localVarManager.neutralAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_neutralAccess (GGS_localVarManager & ioObject,
@@ -742,9 +690,7 @@ void extensionSetter_neutralAccess (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager searchForDropAccess'
-//
+//   Extension proc @localVarManager.searchForDropAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForDropAccess (GGS_localVarManager & ioObject,
@@ -758,9 +704,7 @@ void extensionSetter_searchForDropAccess (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager searchForWriteAccess'
-//
+//   Extension proc @localVarManager.searchForWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForWriteAccess (GGS_localVarManager & ioObject,
@@ -780,9 +724,7 @@ void extensionSetter_searchForWriteAccess (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager searchForReadAccess'
-//
+//   Extension proc @localVarManager.searchForReadAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadAccess (GGS_localVarManager & ioObject,
@@ -802,9 +744,7 @@ void extensionSetter_searchForReadAccess (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager searchForReadWriteAccess'
-//
+//   Extension proc @localVarManager.searchForReadWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadWriteAccess (GGS_localVarManager & ioObject,
@@ -824,9 +764,7 @@ void extensionSetter_searchForReadWriteAccess (GGS_localVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@localVarManager checkAutomatonStates'
-//
+//   Extension proc @localVarManager.checkAutomatonStates
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const GGS_localVarManager inObject,
@@ -2354,7 +2292,6 @@ void cParser_templateSyntax::rule_templateSyntax_switch_5F_case_i33_indexing (Le
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_templateAnalysisContext::GGS_templateAnalysisContext (void) :
@@ -2441,7 +2378,6 @@ void GGS_templateAnalysisContext::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + templateAnalysisContext generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -2454,7 +2390,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateAnalysisContext ("tem
 const GALGAS_TypeDescriptor * GGS_templateAnalysisContext::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateAnalysisContext ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2562,7 +2497,6 @@ void GGS_analysisContext::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 // @" + analysisContext generic code implementation
 //--------------------------------------------------------------------------------------------------
@@ -2575,7 +2509,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_analysisContext ("analysisCon
 const GALGAS_TypeDescriptor * GGS_analysisContext::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_analysisContext ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   INITIALIZER @localVarManager.init!
@@ -2595,7 +2528,6 @@ GGS_localVarManager GGS_localVarManager::init_21_ (const GGS_globalConstantMap &
   }
   return result ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //  Grammar templateGrammar: Unicode strings
@@ -7689,7 +7621,7 @@ int32_t cGrammar_templateGrammar::select_templateSyntax_32 (Lexique_galgasTempla
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@superMethodCallInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @superMethodCallInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_superMethodCallInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -7704,7 +7636,7 @@ void cPtr_superMethodCallInstructionAST::method_enterInstructionInSemanticContex
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@superMethodCallInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @superMethodCallInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_superMethodCallInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -7818,7 +7750,7 @@ void cPtr_superMethodCallInstructionAST::method_analyzeSemanticInstruction (cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@superMethodCallInstructionForGeneration generateInstruction'
+//   Overriding extension proc @superMethodCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_superMethodCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -7900,7 +7832,7 @@ void cPtr_superMethodCallInstructionForGeneration::method_generateInstruction (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@syntaxSendInstructionAST transformInstructionForGrammarAnalysis'
+//   Overriding extension proc @syntaxSendInstructionAST.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_syntaxSendInstructionAST::method_transformInstructionForGrammarAnalysis (GGS_terminalSymbolsMapForGrammarAnalysis & /* ioArgument__5F_ioActuallyUsedTerminalSymbolMap */,
@@ -7912,7 +7844,7 @@ void cPtr_syntaxSendInstructionAST::method_transformInstructionForGrammarAnalysi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@syntaxSendInstructionAST analyzeSyntaxInstruction'
+//   Overriding extension proc @syntaxSendInstructionAST.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_syntaxSendInstructionAST::method_analyzeSyntaxInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -7956,7 +7888,7 @@ void cPtr_syntaxSendInstructionAST::method_analyzeSyntaxInstruction (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@syntaxSendInstructionForGeneration generateInstruction'
+//   Overriding extension proc @syntaxSendInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_syntaxSendInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -7979,7 +7911,7 @@ void cPtr_syntaxSendInstructionForGeneration::method_generateInstruction (GGS_st
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@errorInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @errorInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_errorInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -7992,7 +7924,6 @@ void cPtr_errorInstructionAST::method_enterInstructionInSemanticContext (GGS_uni
   const GGS_errorInstructionAST temp_2 = this ;
   extensionMethod_enterFixItListInSemanticContext (temp_2.readProperty_mFixitListAST (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 125)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeErrorOrWarningInstruction?&?&?????&!!!
@@ -8137,7 +8068,7 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@errorInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @errorInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_errorInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8176,7 +8107,7 @@ void cPtr_errorInstructionAST::method_analyzeSemanticInstruction (const GGS_lstr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@errorInstructionForGeneration generateInstruction'
+//   Overriding extension proc @errorInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_errorInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -8212,7 +8143,7 @@ void cPtr_errorInstructionForGeneration::method_generateInstruction (GGS_strings
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@procCallInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @procCallInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_procCallInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8227,7 +8158,7 @@ void cPtr_procCallInstructionAST::method_enterInstructionInSemanticContext (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@procCallInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @procCallInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_procCallInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8274,7 +8205,7 @@ void cPtr_procCallInstructionAST::method_analyzeSemanticInstruction (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@procCallInstructionForGeneration generateInstruction'
+//   Overriding extension proc @procCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_procCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -8320,7 +8251,7 @@ void cPtr_procCallInstructionForGeneration::method_generateInstruction (GGS_stri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfDivEqualExpressionInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @selfDivEqualExpressionInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfDivEqualExpressionInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8331,7 +8262,7 @@ void cPtr_selfDivEqualExpressionInstructionAST::method_enterInstructionInSemanti
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfDivEqualExpressionInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @selfDivEqualExpressionInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfDivEqualExpressionInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8386,7 +8317,7 @@ void cPtr_selfDivEqualExpressionInstructionAST::method_analyzeSemanticInstructio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfPlusEqualExpressionInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @selfPlusEqualExpressionInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfPlusEqualExpressionInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8397,7 +8328,7 @@ void cPtr_selfPlusEqualExpressionInstructionAST::method_enterInstructionInSemant
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfPlusEqualExpressionInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @selfPlusEqualExpressionInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfPlusEqualExpressionInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8452,7 +8383,7 @@ void cPtr_selfPlusEqualExpressionInstructionAST::method_analyzeSemanticInstructi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfMinusEqualExpressionInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @selfMinusEqualExpressionInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfMinusEqualExpressionInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8463,7 +8394,7 @@ void cPtr_selfMinusEqualExpressionInstructionAST::method_enterInstructionInSeman
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfMinusEqualExpressionInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @selfMinusEqualExpressionInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfMinusEqualExpressionInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8518,7 +8449,7 @@ void cPtr_selfMinusEqualExpressionInstructionAST::method_analyzeSemanticInstruct
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfMulEqualExpressionInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @selfMulEqualExpressionInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfMulEqualExpressionInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8529,7 +8460,7 @@ void cPtr_selfMulEqualExpressionInstructionAST::method_enterInstructionInSemanti
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfMulEqualExpressionInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @selfMulEqualExpressionInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfMulEqualExpressionInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8584,7 +8515,7 @@ void cPtr_selfMulEqualExpressionInstructionAST::method_analyzeSemanticInstructio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@opAssignExpressionInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @opAssignExpressionInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_opAssignExpressionInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8595,7 +8526,7 @@ void cPtr_opAssignExpressionInstructionAST::method_enterInstructionInSemanticCon
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@opAssignExpressionInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @opAssignExpressionInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_opAssignExpressionInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8718,7 +8649,7 @@ void cPtr_opAssignExpressionInstructionAST::method_analyzeSemanticInstruction (c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@plusPlusEqualElementInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @plusPlusEqualElementInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_plusPlusEqualElementInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8729,7 +8660,7 @@ void cPtr_plusPlusEqualElementInstructionAST::method_enterInstructionInSemanticC
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@plusPlusEqualElementInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @plusPlusEqualElementInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_plusPlusEqualElementInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8840,7 +8771,7 @@ void cPtr_plusPlusEqualElementInstructionAST::method_analyzeSemanticInstruction 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@opAssignInstructionForGeneration generateInstruction'
+//   Overriding extension proc @opAssignInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_opAssignInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -8882,7 +8813,7 @@ void cPtr_opAssignInstructionForGeneration::method_generateInstruction (GGS_stri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@plusPlusAssignInstructionForGeneration generateInstruction'
+//   Overriding extension proc @plusPlusAssignInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_plusPlusAssignInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -8919,7 +8850,7 @@ void cPtr_plusPlusAssignInstructionForGeneration::method_generateInstruction (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@warningInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @warningInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_warningInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -8934,7 +8865,7 @@ void cPtr_warningInstructionAST::method_enterInstructionInSemanticContext (GGS_u
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@warningInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @warningInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_warningInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -8960,7 +8891,7 @@ void cPtr_warningInstructionAST::method_analyzeSemanticInstruction (const GGS_ls
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@warningInstructionForGeneration generateInstruction'
+//   Overriding extension proc @warningInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_warningInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -8987,7 +8918,7 @@ void cPtr_warningInstructionForGeneration::method_generateInstruction (GGS_strin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@grammarInFileInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @grammarInFileInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarInFileInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9004,7 +8935,7 @@ void cPtr_grammarInFileInstructionAST::method_enterInstructionInSemanticContext 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@grammarInStringInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @grammarInStringInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarInStringInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9021,7 +8952,7 @@ void cPtr_grammarInStringInstructionAST::method_enterInstructionInSemanticContex
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@grammarInFileInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @grammarInFileInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarInFileInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9074,7 +9005,7 @@ void cPtr_grammarInFileInstructionAST::method_analyzeSemanticInstruction (const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@grammarInStringInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @grammarInStringInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarInStringInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9139,7 +9070,7 @@ void cPtr_grammarInStringInstructionAST::method_analyzeSemanticInstruction (cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@grammarInstructionWithSourceFileForGeneration generateInstruction'
+//   Overriding extension proc @grammarInstructionWithSourceFileForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarInstructionWithSourceFileForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -9212,7 +9143,7 @@ void cPtr_grammarInstructionWithSourceFileForGeneration::method_generateInstruct
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@grammarInstructionWithSourceExpressionForGeneration generateInstruction'
+//   Overriding extension proc @grammarInstructionWithSourceExpressionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_grammarInstructionWithSourceExpressionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -9288,7 +9219,7 @@ void cPtr_grammarInstructionWithSourceExpressionForGeneration::method_generateIn
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@loopInstructionWithVariantAST enterInstructionInSemanticContext'
+//   Overriding extension proc @loopInstructionWithVariantAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_loopInstructionWithVariantAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9305,7 +9236,7 @@ void cPtr_loopInstructionWithVariantAST::method_enterInstructionInSemanticContex
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@loopInstructionWithVariantAST analyzeSemanticInstruction'
+//   Overriding extension proc @loopInstructionWithVariantAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_loopInstructionWithVariantAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9358,7 +9289,7 @@ void cPtr_loopInstructionWithVariantAST::method_analyzeSemanticInstruction (cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@loopInstructionWithVariantForGeneration generateInstruction'
+//   Overriding extension proc @loopInstructionWithVariantForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_loopInstructionWithVariantForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -9414,7 +9345,7 @@ void cPtr_loopInstructionWithVariantForGeneration::method_generateInstruction (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@methodCallInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @methodCallInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_methodCallInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9431,7 +9362,7 @@ void cPtr_methodCallInstructionAST::method_enterInstructionInSemanticContext (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@methodCallInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @methodCallInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_methodCallInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9527,7 +9458,7 @@ void cPtr_methodCallInstructionAST::method_analyzeSemanticInstruction (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@methodCallInstructionForGeneration generateInstruction'
+//   Overriding extension proc @methodCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -9640,7 +9571,7 @@ void cPtr_methodCallInstructionForGeneration::method_generateInstruction (GGS_st
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@ifInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @ifInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ifInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9655,7 +9586,7 @@ void cPtr_ifInstructionAST::method_enterInstructionInSemanticContext (GGS_unifie
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@ifInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @ifInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ifInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9711,7 +9642,7 @@ void cPtr_ifInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@ifInstructionForGeneration generateInstruction'
+//   Overriding extension proc @ifInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ifInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -9755,7 +9686,7 @@ void cPtr_ifInstructionForGeneration::method_generateInstruction (GGS_stringset 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@enumeratedCollectionVarInExpAST enterInSemanticContext'
+//   Overriding extension proc @enumeratedCollectionVarInExpAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_enumeratedCollectionVarInExpAST::method_enterInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9766,7 +9697,7 @@ void cPtr_enumeratedCollectionVarInExpAST::method_enterInSemanticContext (GGS_un
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@enumeratedCollectionVarInExpAST analyzeEnumeration'
+//   Overriding extension proc @enumeratedCollectionVarInExpAST.analyzeEnumeration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_enumeratedCollectionVarInExpAST::method_analyzeEnumeration (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9825,7 +9756,7 @@ void cPtr_enumeratedCollectionVarInExpAST::method_analyzeEnumeration (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@enumeratedCollectionCstListInExpAST enterInSemanticContext'
+//   Overriding extension proc @enumeratedCollectionCstListInExpAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_enumeratedCollectionCstListInExpAST::method_enterInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9836,7 +9767,7 @@ void cPtr_enumeratedCollectionCstListInExpAST::method_enterInSemanticContext (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@enumeratedCollectionCstListInExpAST analyzeEnumeration'
+//   Overriding extension proc @enumeratedCollectionCstListInExpAST.analyzeEnumeration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_enumeratedCollectionCstListInExpAST::method_analyzeEnumeration (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -9955,7 +9886,7 @@ void cPtr_enumeratedCollectionCstListInExpAST::method_analyzeEnumeration (const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@forInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @forInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_forInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -9980,7 +9911,7 @@ void cPtr_forInstructionAST::method_enterInstructionInSemanticContext (GGS_unifi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@forInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @forInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_forInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -10121,7 +10052,7 @@ void cPtr_forInstructionAST::method_analyzeSemanticInstruction (const GGS_lstrin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@forInstructionForGeneration generateInstruction'
+//   Overriding extension proc @forInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_forInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -10360,7 +10291,7 @@ void cPtr_forInstructionForGeneration::method_generateInstruction (GGS_stringset
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@switchInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @switchInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_switchInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -10377,7 +10308,7 @@ void cPtr_switchInstructionAST::method_enterInstructionInSemanticContext (GGS_un
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@switchInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @switchInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -10558,7 +10489,7 @@ void cPtr_switchInstructionAST::method_analyzeSemanticInstruction (const GGS_lst
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@switchInstructionForGeneration generateInstruction'
+//   Overriding extension proc @switchInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_switchInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,
@@ -10638,7 +10569,7 @@ void cPtr_switchInstructionForGeneration::method_generateInstruction (GGS_string
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@setterCallInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @setterCallInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_setterCallInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -10653,7 +10584,7 @@ void cPtr_setterCallInstructionAST::method_enterInstructionInSemanticContext (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfSetterCallInstructionAST enterInstructionInSemanticContext'
+//   Overriding extension proc @selfSetterCallInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfSetterCallInstructionAST::method_enterInstructionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -10668,7 +10599,7 @@ void cPtr_selfSetterCallInstructionAST::method_enterInstructionInSemanticContext
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@setterCallInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @setterCallInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -10858,7 +10789,7 @@ void cPtr_setterCallInstructionAST::method_analyzeSemanticInstruction (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfSetterCallInstructionAST analyzeSemanticInstruction'
+//   Overriding extension proc @selfSetterCallInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfSetterCallInstructionAST::method_analyzeSemanticInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -10911,7 +10842,7 @@ void cPtr_selfSetterCallInstructionAST::method_analyzeSemanticInstruction (const
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@setterCallInstructionForGeneration generateInstruction'
+//   Overriding extension proc @setterCallInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_setterCallInstructionForGeneration::method_generateInstruction (GGS_stringset & ioArgument_ioInclusionSet,

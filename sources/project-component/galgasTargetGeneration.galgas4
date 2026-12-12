@@ -146,29 +146,6 @@ private proc generateMakefileUnixTarget
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateMakefileMacTarget (
-  let @string inProjectDirectory,
-  ?buildDirName: let @string inBuildDirectoryName,
-  let @string inProjectName ) {
-  let @string dir = inProjectDirectory + "/makefile-macosx"
-  dir.makeDirectory ()
-  let s1 = @targetGalgas3GenerationFileWrapper.build_macosx (inProjectName, inBuildDirectoryName)
-  s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
-  let s2 = @targetGalgas3GenerationFileWrapper.build_release_macosx ()
-  s2.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?*)
-  let s3 = @targetGalgas3GenerationFileWrapper.build_lto_macosx ()
-  s3.writeToExecutableFileWhenDifferentContents (dir +"/build+lto.py", ?*)
-  let s4 = @targetGalgas3GenerationFileWrapper.build_debug_macosx ()
-  s4.writeToExecutableFileWhenDifferentContents (dir +"/build+debug.py", ?*)
-  let s5 = @targetGalgas3GenerationFileWrapper.build_verbose_macosx ()
-  s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?*)
-  let s6 = @targetGalgas3GenerationFileWrapper.clean_macosx (inProjectName)
-  s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
-  @string.deleteFileIfExists (dir + "/makefile")
-}
-
-//--------------------------------------------------------------------------------------------------
-
 private proc generateMakefileLinux32OnMacOSXTarget (
   let @string inProjectDirectory,
   ?buildDirName: let @string inBuildDirectoryName,
@@ -1381,12 +1358,12 @@ private filewrapper @targetGalgas3GenerationFileWrapper : "../+generation-templa
   #textFileExtension "rtf"
   #textFileExtension "py"
 
-  template clean_macosx : "makefile-macosx/clean.py.galgasTemplate" (?@string PROJECT_NAME)
-  template build_macosx : "makefile-macosx/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)
-  template build_verbose_macosx : "makefile-macosx/verbose-build.py.galgasTemplate" ()
-  template build_debug_macosx : "makefile-macosx/build+debug.py.galgasTemplate" ()
-  template build_release_macosx : "makefile-macosx/build+release.py.galgasTemplate" ()
-  template build_lto_macosx : "makefile-macosx/build+lto.py.galgasTemplate" ()
+//  template clean_macosx : "makefile-macosx/clean.py.galgasTemplate" (?@string PROJECT_NAME)
+//  template build_macosx : "makefile-macosx/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)
+//  template build_verbose_macosx : "makefile-macosx/verbose-build.py.galgasTemplate" ()
+//  template build_debug_macosx : "makefile-macosx/build+debug.py.galgasTemplate" ()
+//  template build_release_macosx : "makefile-macosx/build+release.py.galgasTemplate" ()
+//  template build_lto_macosx : "makefile-macosx/build+lto.py.galgasTemplate" ()
 
   template clean_unix : "makefile-unix/clean.py.galgasTemplate" (?@string PROJECT_NAME)
   template build_unix : "makefile-unix/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)

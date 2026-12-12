@@ -266,7 +266,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                       !@string outHeader) {
     if self.mImplementedAsFunction then
-      outHeader = @semanticComponentGenerationTemplate.extensionGetterAsFunctionDeclaration (
+      outHeader = extensionGetterAsFunctionDeclaration (
         self.mReceiverType.definition.typeName.string,
         self.mExtensionGetterName,
         self.mExtensionGetterFormalParameterList,
@@ -312,7 +312,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
         !const: false,
         ?let @string code
       )
-      outImplementation = @semanticComponentGenerationTemplate.extensionGetterAsFunctionImplementation (
+      outImplementation = extensionGetterAsFunctionImplementation (
         self.mReceiverType.definition.typeName.string,
         self.mExtensionGetterName,
         code
@@ -357,6 +357,33 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func extensionGetterAsFunctionDeclaration (@string TYPE_NAME,
+                                                   @string GETTER_NAME,
+                                                   [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
+                                                   @string RETURN_TYPE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Extension func @#(!TYPE_NAME)#.#(!GETTER_NAME)# (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!RETURN_TYPE_IDENTIFIER)# extensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const class GGS_#(!TYPE_NAME.identifierRepresentation)# & inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do (IDX)
+    )#,\n#(!^
+    if formalArg.mIsConstant then
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!IDX.string
+    else
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#(!IDX.string
+    end
+  end
+  )#,\n#(!^
+  )#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) ;
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -422,6 +449,21 @@ GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME
   }
   return result ;
 }
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func extensionGetterAsFunctionImplementation (@string TYPE_NAME,
+                                                      @string GETTER_NAME,
+                                                      @string FUNCTION_IMPLEMENTATION) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @#(!TYPE_NAME)#.#(!GETTER_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+#(!FUNCTION_IMPLEMENTATION)#
 
 """
 }

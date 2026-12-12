@@ -65,6 +65,12 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
                                            ?!@unifiedTypeMap ioTypeMap,
                                            ?!@localVarManager ioVariableMap,
                                            !@semanticExpressionForGeneration outExpression) {
+   let lines = self.mOpeningString.string.componentsSeparatedByString ('\n')
+   if lines.count < 2 then
+     error self.mOpeningString : "a template opening string should contain almost 2 lines" spoil outExpression
+   elsif lines [0] != "" then
+     error self.mOpeningString : "no character allowed after the opening \"\"\"" spoil outExpression
+   end
    var [@templateStringInstructionForGeneration] instructionListIR = []
    for instruction in self.mInstructionList do
      instruction.templateInstructionAnalysis (
@@ -76,34 +82,13 @@ final class @templateStringExpressionAST : @semanticExpressionAST {
         !?instructionListIR
       )
     end
-//    let lines = self.mString.string.componentsSeparatedByString ('\n')
-//    if lines.count < 2 then
-//      error self.mString : "a multi-line literal string should contain almost 2 lines" spoil outExpression
-//    elsif lines [0] != "" then
-//      error self.mString : "no character allowed after the opening \"\"\"" spoil outExpression
-//    elsif lines.last.trimmingSpaces != "" then
-//      error self.mString : "last line of a multi-line literal string should contain only spaces" spoil outExpression
-//    else
-//      let lastLineCount = lines.last.count
-//      let requiredPrefix = @string (!repeating: " ", !count: lastLineCount)
-//      var lineLocation = self.mString.location.advancing (!by: lines [0].count + 1 + 4) // 4 : """ + LF
-//      var [@string] resultingLineArray = []
-//      for line in lines.removingLast (1).removingFirst (1) do
-//        resultingLineArray ++= line.removingFirst (lastLineCount)
-//        if not line.hasPrefix (requiredPrefix) then
-//          let errorLocation = lineLocation.setting (!length: line.count)
-//          error errorLocation : "this line should begin with " + lastLineCount + " spaces"
-//        end
-//        lineLocation = lineLocation.advancing (!by: line.count + 1)
-//      end
-      outExpression = @templateStringExpressionForGeneration (
-        inAnalysisContext.predefinedTypes.mStringType,
-        self.mOpeningString.location,
-        self.mOpeningString.string,
-        instructionListIR,
-        self.mClosingString.string
-      )
-//    end
+    outExpression = @templateStringExpressionForGeneration (
+      inAnalysisContext.predefinedTypes.mStringType,
+      self.mOpeningString.location,
+      self.mOpeningString.string.removingFirst (1), // Remove heading '\n'
+      instructionListIR,
+      self.mClosingString.string
+    )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -1,4 +1,3 @@
-
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -8,7 +7,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-declarations-12.h"
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -160,7 +158,6 @@ class cParser_galgas_34_ParameterArgumentSyntax {
 
 
 } ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -700,7 +697,6 @@ class cParser_galgas_34_InstructionsSyntax {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @superMethodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
@@ -716,7 +712,6 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
-
 
 
 
@@ -753,7 +748,6 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superMethodCallInstructionAST ;
 
-
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @superMethodCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
@@ -785,7 +779,6 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
   public: GGS_lstring mProperty_mMethodName ;
   public: GGS__5B_actualParameterAST_5D_ mProperty_mActualParameterList ;
@@ -813,7 +806,6 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -1316,7 +1308,6 @@ class cParser_galgas_34_DeclarationsSyntax {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function makeArrayTypeLName
 //--------------------------------------------------------------------------------------------------
@@ -1324,7 +1315,6 @@ class cParser_galgas_34_DeclarationsSyntax {
 class GGS_lstring function_makeArrayTypeLName (const class GGS_lstring & constinArgument0,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function makeArrayTypeName
@@ -1335,16 +1325,13 @@ class GGS_string function_makeArrayTypeName (const class GGS_string & constinArg
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@AccessControlAST checkCompatibilityWithLet'
-//
+//   Extension proc @AccessControlAST.checkCompatibilityWithLet
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkCompatibilityWithLet (const class GGS_AccessControlAST inObject,
                                                 const class GGS_location constin_inLocation,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -1695,7 +1682,6 @@ class cParser_galgas_34_LexiqueComponentSyntax {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 //
 //Parser class 'galgas4GuiComponentSyntax' declaration
@@ -1758,7 +1744,6 @@ class cParser_galgas_34_GuiComponentSyntax {
 
 
 } ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -1959,9 +1944,7 @@ class cParser_galgas_34_SyntaxComponentSyntax {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@syntaxExtensions insertKey'
-//
+//   Extension mutating proc @syntaxExtensions.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (class GGS_syntaxExtensions & ioObject,
@@ -1971,7 +1954,6 @@ void extensionSetter_insertKey (class GGS_syntaxExtensions & ioObject,
                                 const class GGS__5B_syntaxRuleAST_5D_ constin_inRuleList,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -2111,7 +2093,6 @@ class cParser_galgas_34_GrammarComponentSyntax {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 //
 //Parser class 'galgas4ProgramDeclarations' declaration
@@ -2160,7 +2141,6 @@ class cParser_galgas_34_ProgramDeclarations {
 
 
 } ;
-
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -2227,7 +2207,6 @@ class cParser_galgas_34_TypeDefinitionSyntax {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 //  Function makeDictionaryTypeLName
 //--------------------------------------------------------------------------------------------------
@@ -2238,9 +2217,7 @@ class GGS_lstring function_makeDictionaryTypeLName (const class GGS_lstring & co
                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@galgasDeclarationAST getOptionalTypeName'
-//
+//   Extension mutating proc @galgasDeclarationAST.getOptionalTypeName
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getOptionalTypeName (class GGS_galgasDeclarationAST & ioObject,
@@ -2249,7 +2226,6 @@ void extensionSetter_getOptionalTypeName (class GGS_galgasDeclarationAST & ioObj
                                           const class GGS_bool constin_inPredefined,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @XcodeProjectDescriptor struct
@@ -2516,7 +2492,6 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_XcodeProjectDescriptor & operator = (const GGS_XcodeProjectDescriptor & inSource) ;
 
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2549,9 +2524,7 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_XcodeProjectDescriptor ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addTIFF_file'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addTIFF_file
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addTIFF_5F_file (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2561,9 +2534,7 @@ void extensionSetter_addTIFF_5F_file (class GGS_XcodeProjectDescriptor & ioObjec
                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor getReferenceKey'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.getReferenceKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getReferenceKey (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2572,9 +2543,7 @@ void extensionSetter_getReferenceKey (class GGS_XcodeProjectDescriptor & ioObjec
                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addInfoPlistFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addInfoPlistFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addInfoPlistFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2584,9 +2553,7 @@ void extensionSetter_addInfoPlistFile (class GGS_XcodeProjectDescriptor & ioObje
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addXIBFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addXIBFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addXIBFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2596,9 +2563,7 @@ void extensionSetter_addXIBFile (class GGS_XcodeProjectDescriptor & ioObject,
                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addFrameworkFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addFrameworkFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addFrameworkFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2608,9 +2573,7 @@ void extensionSetter_addFrameworkFile (class GGS_XcodeProjectDescriptor & ioObje
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addSwiftFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addSwiftFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSwiftFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2620,9 +2583,7 @@ void extensionSetter_addSwiftFile (class GGS_XcodeProjectDescriptor & ioObject,
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addMFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addMFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addMFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2632,9 +2593,7 @@ void extensionSetter_addMFile (class GGS_XcodeProjectDescriptor & ioObject,
                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addMMFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addMMFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addMMFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2644,9 +2603,7 @@ void extensionSetter_addMMFile (class GGS_XcodeProjectDescriptor & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addCppFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addCppFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCppFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2656,9 +2613,7 @@ void extensionSetter_addCppFile (class GGS_XcodeProjectDescriptor & ioObject,
                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addCFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addCFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2668,9 +2623,7 @@ void extensionSetter_addCFile (class GGS_XcodeProjectDescriptor & ioObject,
                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addHeaderFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addHeaderFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addHeaderFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2680,9 +2633,7 @@ void extensionSetter_addHeaderFile (class GGS_XcodeProjectDescriptor & ioObject,
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addBuildFile'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addBuildFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addBuildFile (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2693,9 +2644,7 @@ void extensionSetter_addBuildFile (class GGS_XcodeProjectDescriptor & ioObject,
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addToolTarget'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addToolTarget
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addToolTarget (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2710,9 +2659,7 @@ void extensionSetter_addToolTarget (class GGS_XcodeProjectDescriptor & ioObject,
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addAppTarget'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addAppTarget
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addAppTarget (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2729,9 +2676,7 @@ void extensionSetter_addAppTarget (class GGS_XcodeProjectDescriptor & ioObject,
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addGroup'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addGroup
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroup (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2743,9 +2688,7 @@ void extensionSetter_addGroup (class GGS_XcodeProjectDescriptor & ioObject,
                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addGroupWithFiles'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addGroupWithFiles
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroupWithFiles (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2762,9 +2705,7 @@ void extensionSetter_addGroupWithFiles (class GGS_XcodeProjectDescriptor & ioObj
                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addICNS_file'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addICNS_file
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addICNS_5F_file (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2774,9 +2715,7 @@ void extensionSetter_addICNS_5F_file (class GGS_XcodeProjectDescriptor & ioObjec
                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor placeGroupAsMainGroup'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.placeGroupAsMainGroup
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_placeGroupAsMainGroup (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2785,9 +2724,7 @@ void extensionSetter_placeGroupAsMainGroup (class GGS_XcodeProjectDescriptor & i
                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@XcodeProjectDescriptor addSettingsToDefaultConfiguration'
-//
+//   Extension mutating proc @XcodeProjectDescriptor.addSettingsToDefaultConfiguration
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSettingsToDefaultConfiguration (class GGS_XcodeProjectDescriptor & ioObject,
@@ -2796,9 +2733,7 @@ void extensionSetter_addSettingsToDefaultConfiguration (class GGS_XcodeProjectDe
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@XcodeProjectDescriptor generateAtPath'
-//
+//   Extension proc @XcodeProjectDescriptor.generateAtPath
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateAtPath (const class GGS_XcodeProjectDescriptor inObject,
@@ -2806,7 +2741,6 @@ void extensionMethod_generateAtPath (const class GGS_XcodeProjectDescriptor inOb
                                      const class GGS_string constin_inCacheFilePath,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 //  Function xcodeproj
@@ -2839,9 +2773,7 @@ class GGS_string function_xcodeproj (const class GGS_string & constinArgument0,
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@lexicalRoutineAST checkLexicalRule'
-//
+//   Extension proc @lexicalRoutineAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkLexicalRule (const class GGS_lexicalRoutineAST inObject,
@@ -2850,9 +2782,7 @@ void extensionMethod_checkLexicalRule (const class GGS_lexicalRoutineAST inObjec
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalRoutineAST generateSwiftCocoaCode' (as function)
-//
+//  Extension func @lexicalRoutineAST.generateSwiftCocoaCode (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_generateSwiftCocoaCode (const class GGS_lexicalRoutineAST & inObject,
@@ -2862,9 +2792,7 @@ class GGS_string extensionGetter_generateSwiftCocoaCode (const class GGS_lexical
                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalRoutineAST lexicalRuleUsesLoopLocalVar' (as function)
-//
+//  Extension func @lexicalRoutineAST.lexicalRuleUsesLoopLocalVar (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_lexicalRoutineAST & inObject,
@@ -2872,9 +2800,7 @@ class GGS_bool extensionGetter_lexicalRuleUsesLoopLocalVar (const class GGS_lexi
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@lexicalRoutineAST generateLexicalRuleCode' (as function)
-//
+//  Extension func @lexicalRoutineAST.generateLexicalRuleCode (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string extensionGetter_generateLexicalRuleCode (const class GGS_lexicalRoutineAST & inObject,
@@ -2882,7 +2808,6 @@ class GGS_string extensionGetter_generateLexicalRuleCode (const class GGS_lexica
                                                           const class GGS_lexiqueAnalysisContext & constinArgument1,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @u_38_PredefinedTypeAST reference class
@@ -2896,7 +2821,6 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_u_38_PredefinedTypeAST (const class cPtr_u_38_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-
 
 
 //-- Start of type generic part
@@ -2930,7 +2854,6 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_PredefinedTypeAST ;
-
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @u8PredefinedTypeAST class
@@ -2970,7 +2893,6 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 
-
 //--- Properties
 
 
@@ -2997,7 +2919,6 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 } ;
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Abstract extension func @lexicalSendDefaultActionAST.generateDefaultSendCode
 //--------------------------------------------------------------------------------------------------
@@ -3008,9 +2929,7 @@ class GGS_string callExtensionGetter_generateDefaultSendCode (const class cPtr_l
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension func '@selfMutability propertiesAreMutable' (as function)
-//
+//  Extension func @selfMutability.propertiesAreMutable (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_bool extensionGetter_propertiesAreMutable (const class GGS_selfMutability & inObject,
@@ -3018,9 +2937,7 @@ class GGS_bool extensionGetter_propertiesAreMutable (const class GGS_selfMutabil
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@lexicalExpressionAST checkLexicalExpression'
-//
+//   Abstract extension proc @lexicalExpressionAST.checkLexicalExpression
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalExpression (class cPtr_lexicalExpressionAST * inObject,
@@ -3029,9 +2946,7 @@ void callExtensionMethod_checkLexicalExpression (class cPtr_lexicalExpressionAST
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@abstractTemplateStringEnumeratedCollectionAST enterInSemanticContext'
-//
+//   Abstract extension proc @abstractTemplateStringEnumeratedCollectionAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInSemanticContext (class cPtr_abstractTemplateStringEnumeratedCollectionAST * inObject,

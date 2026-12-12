@@ -250,13 +250,13 @@ override func @extensionMethodForGeneration.headerKind () ->@headerKind {
 override proc @extensionMethodForGeneration.appendDeclaration1 (?!@stringset _ioInclusionSet,
                                                                   !@string outHeader) {
   if self.mImplementedAsFunction then
-    outHeader = @semanticComponentGenerationTemplate.extensionMethodAsFunctionDeclaration (
+    outHeader = extensionMethodAsFunctionDeclaration (
       self.mReceiverType.definition.typeName.string,
       self.mExtensionMethodName,
       self.mExtensionMethodFormalParameterList
     )
   else
-    outHeader = @semanticComponentGenerationTemplate.extensionMethodDeclaration (
+    outHeader = extensionMethodDeclaration (
       self.mReceiverType.definition.typeName.string,
       self.mExtensionMethodName,
       self.mExtensionMethodFormalParameterList
@@ -271,10 +271,6 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
                                                     !@string outImplementation) {
   if self.mImplementedAsFunction then
     var [@formalParameterForGeneration] extensionMethodFormalParameterList = self.mExtensionMethodFormalParameterList
-//    !?extensionMethodFormalParameterList.insertAtIndex (
-//      @("".nowhere, .argumentConstantIn, self.mReceiverType, "self".here, "inObject"),
-//      0
-//    )
     !?extensionMethodFormalParameterList.insert (
       @("".nowhere, .argumentConstantIn, self.mReceiverType, "self".here, "inObject"),
       !at: 0
@@ -293,7 +289,7 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
       false, // Do not generate syntaxDirectedTranslationString argument
       ?let @string code
     )
-    outImplementation = @semanticComponentGenerationTemplate.extensionMethodAsFunctionImplementation (
+    outImplementation = extensionMethodAsFunctionImplementation (
       self.mReceiverType.definition.typeName.string,
       self.mExtensionMethodName,
       code
@@ -327,7 +323,7 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
       self.mSemanticInstructionListForGeneration,
       ?let @string methodImplementation
     )
-    outImplementation = @semanticComponentGenerationTemplate.extensionMethodImplementation (
+    outImplementation = extensionMethodImplementation (
       self.mReceiverType.definition.typeName.string,
       self.mExtensionMethodName,
       self.mExtensionMethodFormalParameterList,
@@ -337,4 +333,135 @@ override proc @extensionMethodForGeneration.appendSpecificImplementation (let @u
 }
 
 //--------------------------------------------------------------------------------------------------
+
+private func extensionMethodDeclaration (@string CLASS_NAME,
+                                         @string METHOD_NAME,
+                                         [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+      )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else // argumentIn
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) ;
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func extensionMethodAsFunctionDeclaration (@string TYPE_NAME,
+                                                   @string METHOD_NAME,
+                                                   [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @#(!TYPE_NAME)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#const class GGS_#(!TYPE_NAME.identifierRepresentation)# inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+      )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else // argumentIn
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) ;
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func extensionMethodImplementation (@string CLASS_NAME,
+                                            @string METHOD_NAME,
+                                            [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST,
+                                            @string METHOD_IMPLEMENTATION) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+#(!METHOD_IMPLEMENTATION)#
+
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+      )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else // argumentIn
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) {
+#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    if formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#  out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#.drop () ;\n#(
+    end
+  end
+)#  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_#(!CLASS_NAME.identifierRepresentation)#) ;
+    inObject->method_#(!METHOD_NAME.identifierRepresentation)# (#(
+    for (formalArg) in FORMAL_ARGUMENT_LIST do
+      if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+        )#constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+        )#io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+        )#out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      else // argumentIn
+        )#in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      end
+      )#, #(
+    end
+    )#inCompiler COMMA_THERE) ;
+  }
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+func extensionMethodAsFunctionImplementation (@string TYPE_NAME,
+                                              @string METHOD_NAME,
+                                              @string METHOD_IMPLEMENTATION) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @#(!TYPE_NAME)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+#(!METHOD_IMPLEMENTATION)#
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
 

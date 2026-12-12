@@ -293,11 +293,26 @@ override proc @overridingExtensionMethodForGeneration.appendSpecificImplementati
     self.mSemanticInstructionListForGeneration,
     ?let @string methodImplementation
   )
-  outImplementation = @semanticComponentGenerationTemplate.overridingExtensionMethodImplementation (
+  outImplementation = overridingExtensionMethodImplementation (
     self.mReceiverType.definition.typeName.string,
     self.mExtensionMethodName,
     methodImplementation
   )
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func overridingExtensionMethodImplementation (@string CLASS_NAME,
+                                                      @string METHOD_NAME,
+                                                      @string METHOD_IMPLEMENTATION) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @#(!CLASS_NAME)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+#(!METHOD_IMPLEMENTATION)#
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -1,4 +1,194 @@
 #include "all-declarations-19.h"
+//--------------------------------------------------------------------------------------------------
+//   Routine buildLexicalFunctionMap!
+//--------------------------------------------------------------------------------------------------
+
+void routine_buildLexicalFunctionMap_21_ (GGS_lexicalFunctionMap & outArgument_outLexicalFunctionMap,
+                                          Compiler * inCompiler
+                                          COMMA_UNUSED_LOCATION_ARGS) {
+  outArgument_outLexicalFunctionMap.drop () ; // Release 'out' argument
+  outArgument_outLexicalFunctionMap = GGS_lexicalFunctionMap::init (inCompiler COMMA_HERE) ;
+  GGS__5B_lexicalFunctionFormalArgumentAST_5D_ var_lexicalTypeList_22646 = GGS__5B_lexicalFunctionFormalArgumentAST_5D_::init (inCompiler COMMA_HERE) ;
+  var_lexicalTypeList_22646.plusPlusAssignOperation (GGS_lexicalFunctionFormalArgumentAST::init_21__21_ (GGS_lexicalTypeEnum::class_func_lexicalType_5F_char (SOURCE_FILE ("lexical-predefined-routines.galgas4", 519)), GGS_string ("inCharacter"), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 519)) ;
+  {
+  outArgument_outLexicalFunctionMap.setter_insertKey (GGS_lstring::init_21__21_ (GGS_string ("toLower"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 521)), inCompiler COMMA_HERE), var_lexicalTypeList_22646, GGS_lexicalTypeEnum::class_func_lexicalType_5F_char (SOURCE_FILE ("lexical-predefined-routines.galgas4", 523)), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 520)) ;
+  }
+  var_lexicalTypeList_22646 = GGS__5B_lexicalFunctionFormalArgumentAST_5D_::init (inCompiler COMMA_HERE) ;
+  var_lexicalTypeList_22646.plusPlusAssignOperation (GGS_lexicalFunctionFormalArgumentAST::init_21__21_ (GGS_lexicalTypeEnum::class_func_lexicalType_5F_char (SOURCE_FILE ("lexical-predefined-routines.galgas4", 527)), GGS_string ("inCharacter"), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 527)) ;
+  {
+  outArgument_outLexicalFunctionMap.setter_insertKey (GGS_lstring::init_21__21_ (GGS_string ("toUpper"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 529)), inCompiler COMMA_HERE), var_lexicalTypeList_22646, GGS_lexicalTypeEnum::class_func_lexicalType_5F_char (SOURCE_FILE ("lexical-predefined-routines.galgas4", 531)), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 528)) ;
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Routine printPredefinedLexicalActions
+//--------------------------------------------------------------------------------------------------
+
+void routine_printPredefinedLexicalActions (Compiler * inCompiler
+                                            COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lexicalRoutineMap var_lexicalRoutineMap_23522 ;
+  {
+  routine_buildLexicalRoutineMap_21_ (var_lexicalRoutineMap_23522, inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 541)) ;
+  }
+  GGS_string var_s_23621 = GGS_string::makeEmptyString () ;
+  var_s_23621.plusAssignOperation(GGS_string ("**************** Prefined lexical routines  ****************\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 544)) ;
+  UpEnumerator_lexicalRoutineMap enumerator_23724 (var_lexicalRoutineMap_23522) ;
+  while (enumerator_23724.hasCurrentObject ()) {
+    var_s_23621.plusAssignOperation(enumerator_23724.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 546)) ;
+    UpEnumerator__5B_lexicalRoutineFormalArgumentAST_5D_ enumerator_23817 (enumerator_23724.current (HERE).readProperty_mLexicalRoutineFormalArgumentList ()) ;
+    while (enumerator_23817.hasCurrentObject ()) {
+      var_s_23621.plusAssignOperation(GGS_string (" ").add_operation (extensionGetter_lexicalFormalModeName (enumerator_23817.current (HERE).readProperty_mLexicalFormalArgumentMode (), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)).add_operation (GGS_string ("@"), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)).add_operation (extensionGetter_lexicalTypeBaseName (enumerator_23817.current (HERE).readProperty_mLexicalFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)).add_operation (enumerator_23817.current (HERE).readProperty_mArgumentNameForComment (), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 548)) ;
+      enumerator_23817.gotoNextObject () ;
+    }
+    UpEnumerator__5B_string_5D_ enumerator_24077 (enumerator_23724.current (HERE).readProperty_mErrorMessageList ()) ;
+    const bool bool_0 = true ;
+    if (enumerator_24077.hasCurrentObject () && bool_0) {
+      var_s_23621.plusAssignOperation(GGS_string (" error"), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 551)) ;
+      while (enumerator_24077.hasCurrentObject () && bool_0) {
+        var_s_23621.plusAssignOperation(GGS_string (" ").add_operation (enumerator_24077.current (HERE), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 552)), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 552)) ;
+        enumerator_24077.gotoNextObject () ;
+        if (enumerator_24077.hasCurrentObject () && bool_0) {
+          var_s_23621.plusAssignOperation(GGS_string (","), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 553)) ;
+        }
+      }
+    }
+    var_s_23621.plusAssignOperation(GGS_string (" ;\n\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 555)) ;
+    enumerator_23724.gotoNextObject () ;
+  }
+  GGS_lexicalFunctionMap var_lexicalFunctionMap_24297 ;
+  {
+  routine_buildLexicalFunctionMap_21_ (var_lexicalFunctionMap_24297, inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 558)) ;
+  }
+  var_s_23621.plusAssignOperation(GGS_string ("**************** Prefined lexical functions ****************\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 560)) ;
+  UpEnumerator_lexicalFunctionMap enumerator_24481 (var_lexicalFunctionMap_24297) ;
+  while (enumerator_24481.hasCurrentObject ()) {
+    var_s_23621.plusAssignOperation(enumerator_24481.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 562)) ;
+    UpEnumerator__5B_lexicalFunctionFormalArgumentAST_5D_ enumerator_24579 (enumerator_24481.current (HERE).readProperty_mLexicalTypeList ()) ;
+    while (enumerator_24579.hasCurrentObject ()) {
+      var_s_23621.plusAssignOperation(GGS_string (" \?@").add_operation (extensionGetter_lexicalTypeBaseName (enumerator_24579.current (HERE).readProperty_mLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 564)), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 564)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 564)).add_operation (enumerator_24579.current (HERE).readProperty_mArgumentNameForComment (), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 564)), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 564)) ;
+      enumerator_24579.gotoNextObject () ;
+    }
+    var_s_23621.plusAssignOperation(GGS_string (" -> @").add_operation (extensionGetter_lexicalTypeBaseName (enumerator_24481.current (HERE).readProperty_mReturnedLexicalType (), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 566)), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 566)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 566)), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 566)) ;
+    var_s_23621.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 567)) ;
+    enumerator_24481.gotoNextObject () ;
+  }
+  var_s_23621.plusAssignOperation(GGS_string ("************************************************************"), inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 570)) ;
+  {
+  routine_println_3F_ (var_s_23621, inCompiler  COMMA_SOURCE_FILE ("lexical-predefined-routines.galgas4", 571)) ;
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @grammarForGeneration.appendDeclaration1
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_grammarForGeneration::method_appendDeclaration_31_ (GGS_stringset & ioArgument_ioInclusionSet,
+                                                              GGS_string & outArgument_outHeader,
+                                                              Compiler * inCompiler
+                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_grammarForGeneration temp_0 = this ;
+  UpEnumerator__5B_lstring_5D_ enumerator_2319 (temp_0.readProperty_mSyntaxComponents ()) ;
+  while (enumerator_2319.hasCurrentObject ()) {
+    ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("syntax-").add_operation (enumerator_2319.current (HERE).readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 44)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 44))  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 44)) ;
+    enumerator_2319.gotoNextObject () ;
+  }
+  const GGS_grammarForGeneration temp_1 = this ;
+  const GGS_grammarForGeneration temp_2 = this ;
+  const GGS_grammarForGeneration temp_3 = this ;
+  const GGS_grammarForGeneration temp_4 = this ;
+  const GGS_grammarForGeneration temp_5 = this ;
+  const GGS_grammarForGeneration temp_6 = this ;
+  const GGS_grammarForGeneration temp_7 = this ;
+  outArgument_outHeader = function_grammarZone_33_HeaderGalgas_33_ (temp_1.readProperty_mLexiqueName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 47)), temp_2.readProperty_mNonTerminalMapForGrammarAnalysis (), temp_3.readProperty_mNonTerminalToAddList (), temp_4.readProperty_mStartSymbolName (), temp_5.readProperty_mHasTranslateFeature (), temp_6.readProperty_mGrammarName (), temp_7.readProperty_mSyntaxComponents (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 46)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @grammarForGeneration.appendSpecificImplementation
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_grammarForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap constinArgument_inUnifiedTypeMap,
+                                                                     GGS_stringset & ioArgument_ioInclusionSet,
+                                                                     GGS_string & outArgument_outImplementation,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_grammarForGeneration temp_0 = this ;
+  ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("grammar-").add_operation (temp_0.readProperty_mGrammarName ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 62)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 62))  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 62)) ;
+  const GGS_grammarForGeneration temp_1 = this ;
+  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_3164 (temp_1.readProperty_mNonTerminalMapForGrammarAnalysis ()) ;
+  while (enumerator_3164.hasCurrentObject ()) {
+    UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_3253 (enumerator_3164.current (HERE).readProperty_mNonterminalSymbolParametersMap ()) ;
+    while (enumerator_3253.hasCurrentObject ()) {
+      UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_3337 (enumerator_3253.current (HERE).readProperty_mFormalParametersList ()) ;
+      while (enumerator_3337.hasCurrentObject ()) {
+        switch (enumerator_3337.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().enumValue ()) {
+        case GGS_formalArgumentPassingModeAST::Enumeration::invalid:
+          break ;
+        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn:
+        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentVarIn:
+          {
+            GGS_unifiedTypeMapEntry var_t_3498 = extensionGetter_typeMapEntryForLKey (constinArgument_inUnifiedTypeMap, enumerator_3337.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 68)) ;
+            extensionMethod_addHeaderFileName (var_t_3498, ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 69)) ;
+          }
+          break ;
+        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentInOut:
+        case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentOut:
+          break ;
+        }
+        enumerator_3337.gotoNextObject () ;
+      }
+      enumerator_3253.gotoNextObject () ;
+    }
+    enumerator_3164.gotoNextObject () ;
+  }
+  const GGS_grammarForGeneration temp_2 = this ;
+  const GGS_grammarForGeneration temp_3 = this ;
+  const GGS_grammarForGeneration temp_4 = this ;
+  const GGS_grammarForGeneration temp_5 = this ;
+  const GGS_grammarForGeneration temp_6 = this ;
+  outArgument_outImplementation = function_grammarImplementation (temp_2.readProperty_mGrammarName (), temp_3.readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 79)), temp_4.readProperty_mTemplateUnicodeStringToGenerate (), temp_5.readProperty_mTemplateReplacementList (), temp_6.readProperty_mCppFileContents (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 77)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @grammarForGeneration.getImplementationCppFileName
+//--------------------------------------------------------------------------------------------------
+
+GGS_string cPtr_grammarForGeneration::getter_getImplementationCppFileName (Compiler * inCompiler
+                                                                           COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_string result ; // Returned variable
+  const GGS_grammarForGeneration temp_0 = this ;
+  result = GGS_string ("grammar-").add_operation (temp_0.readProperty_mGrammarName ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 89)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 89)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @grammarForGeneration.hasCppHeaderFile
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool cPtr_grammarForGeneration::getter_hasCppHeaderFile (Compiler */* inCompiler */
+                                                             COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ; // Returned variable
+  result = GGS_bool (false) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @grammarForGeneration.headerKind
+//--------------------------------------------------------------------------------------------------
+
+GGS_headerKind cPtr_grammarForGeneration::getter_headerKind (Compiler */* inCompiler */
+                                                             COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_headerKind result ; // Returned variable
+  result = GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 101)) ;
+//---
+  return result ;
+}
+
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @grammarForGeneration.isPredefined
@@ -11,7 +201,6 @@ GGS_bool cPtr_grammarForGeneration::getter_isPredefined (Compiler */* inCompiler
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -29,7 +218,7 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//  GRAMMAR ") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  GRAMMAR ") ;
   str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass cGrammar_") ;
   str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 130)), inCompiler COMMA_HERE) ;
@@ -323,7 +512,6 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function grammarImplementation
 //--------------------------------------------------------------------------------------------------
@@ -336,7 +524,7 @@ GGS_string function_grammarImplementation (const GGS_string & constinArgument_GR
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//  Grammar ") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Grammar ") ;
   str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString (": Unicode strings\n//--------------------------------------------------------------------------------------------------\n") ;
   UpEnumerator_stringset enumerator_12067 (constinArgument_UNICODE_5F_STRINGS_5F_SET) ;
@@ -413,7 +601,7 @@ GGS_string function_grammarImplementation (const GGS_string & constinArgument_GR
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalAttributeInputArgumentAST checkLexicalRoutineFormalArgument'
+//   Overriding extension proc @lexicalAttributeInputArgumentAST.checkLexicalRoutineFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalAttributeInputArgumentAST::method_checkLexicalRoutineFormalArgument (GGS_lexiqueAnalysisContext & ioArgument_ioLexiqueAnalysisContext,
@@ -435,7 +623,7 @@ void cPtr_lexicalAttributeInputArgumentAST::method_checkLexicalRoutineFormalArgu
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalAttributeInputArgumentAST checkLexicalFunctionFormalArgument'
+//   Overriding extension proc @lexicalAttributeInputArgumentAST.checkLexicalFunctionFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalAttributeInputArgumentAST::method_checkLexicalFunctionFormalArgument (GGS_lexiqueAnalysisContext & ioArgument_ioLexiqueAnalysisContext,
@@ -457,7 +645,7 @@ void cPtr_lexicalAttributeInputArgumentAST::method_checkLexicalFunctionFormalArg
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalCharacterInputArgumentAST checkLexicalRoutineFormalArgument'
+//   Overriding extension proc @lexicalCharacterInputArgumentAST.checkLexicalRoutineFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCharacterInputArgumentAST::method_checkLexicalRoutineFormalArgument (GGS_lexiqueAnalysisContext & /* ioArgument__5F_ioLexiqueAnalysisContext */,
@@ -476,7 +664,7 @@ void cPtr_lexicalCharacterInputArgumentAST::method_checkLexicalRoutineFormalArgu
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalCharacterInputArgumentAST checkLexicalFunctionFormalArgument'
+//   Overriding extension proc @lexicalCharacterInputArgumentAST.checkLexicalFunctionFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCharacterInputArgumentAST::method_checkLexicalFunctionFormalArgument (GGS_lexiqueAnalysisContext & /* ioArgument__5F_ioLexiqueAnalysisContext */,
@@ -495,7 +683,7 @@ void cPtr_lexicalCharacterInputArgumentAST::method_checkLexicalFunctionFormalArg
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalUnsignedInputArgumentAST checkLexicalRoutineFormalArgument'
+//   Overriding extension proc @lexicalUnsignedInputArgumentAST.checkLexicalRoutineFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalUnsignedInputArgumentAST::method_checkLexicalRoutineFormalArgument (GGS_lexiqueAnalysisContext & /* ioArgument__5F_ioLexiqueAnalysisContext */,
@@ -514,7 +702,7 @@ void cPtr_lexicalUnsignedInputArgumentAST::method_checkLexicalRoutineFormalArgum
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalUnsignedInputArgumentAST checkLexicalFunctionFormalArgument'
+//   Overriding extension proc @lexicalUnsignedInputArgumentAST.checkLexicalFunctionFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalUnsignedInputArgumentAST::method_checkLexicalFunctionFormalArgument (GGS_lexiqueAnalysisContext & /* ioArgument__5F_ioLexiqueAnalysisContext */,
@@ -533,7 +721,7 @@ void cPtr_lexicalUnsignedInputArgumentAST::method_checkLexicalFunctionFormalArgu
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalCurrentCharacterInputArgumentAST checkLexicalRoutineFormalArgument'
+//   Overriding extension proc @lexicalCurrentCharacterInputArgumentAST.checkLexicalRoutineFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCurrentCharacterInputArgumentAST::method_checkLexicalRoutineFormalArgument (GGS_lexiqueAnalysisContext & /* ioArgument__5F_ioLexiqueAnalysisContext */,
@@ -552,7 +740,7 @@ void cPtr_lexicalCurrentCharacterInputArgumentAST::method_checkLexicalRoutineFor
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalCurrentCharacterInputArgumentAST checkLexicalFunctionFormalArgument'
+//   Overriding extension proc @lexicalCurrentCharacterInputArgumentAST.checkLexicalFunctionFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCurrentCharacterInputArgumentAST::method_checkLexicalFunctionFormalArgument (GGS_lexiqueAnalysisContext & /* ioArgument__5F_ioLexiqueAnalysisContext */,
@@ -571,7 +759,7 @@ void cPtr_lexicalCurrentCharacterInputArgumentAST::method_checkLexicalFunctionFo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalFunctionInputArgumentAST checkLexicalRoutineFormalArgument'
+//   Overriding extension proc @lexicalFunctionInputArgumentAST.checkLexicalRoutineFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalFunctionInputArgumentAST::method_checkLexicalRoutineFormalArgument (GGS_lexiqueAnalysisContext & ioArgument_ioLexiqueAnalysisContext,
@@ -613,7 +801,7 @@ void cPtr_lexicalFunctionInputArgumentAST::method_checkLexicalRoutineFormalArgum
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@lexicalFunctionInputArgumentAST checkLexicalFunctionFormalArgument'
+//   Overriding extension proc @lexicalFunctionInputArgumentAST.checkLexicalFunctionFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalFunctionInputArgumentAST::method_checkLexicalFunctionFormalArgument (GGS_lexiqueAnalysisContext & ioArgument_ioLexiqueAnalysisContext,
@@ -654,7 +842,6 @@ void cPtr_lexicalFunctionInputArgumentAST::method_checkLexicalFunctionFormalArgu
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @lexicalAttributeInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
 //--------------------------------------------------------------------------------------------------
@@ -667,7 +854,6 @@ GGS_string cPtr_lexicalAttributeInputArgumentAST::getter_generateSwiftCocoaRouti
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -684,7 +870,6 @@ GGS_string cPtr_lexicalCharacterInputArgumentAST::getter_generateSwiftCocoaRouti
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @lexicalUnsignedInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
 //--------------------------------------------------------------------------------------------------
@@ -699,7 +884,6 @@ GGS_string cPtr_lexicalUnsignedInputArgumentAST::getter_generateSwiftCocoaRoutin
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @lexicalCurrentCharacterInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
 //--------------------------------------------------------------------------------------------------
@@ -711,7 +895,6 @@ GGS_string cPtr_lexicalCurrentCharacterInputArgumentAST::getter_generateSwiftCoc
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -738,7 +921,6 @@ GGS_string cPtr_lexicalFunctionInputArgumentAST::getter_generateSwiftCocoaRoutin
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @lexicalSendTerminalByDefaultAST.generateSwiftCocoaDefaultSendCode
 //--------------------------------------------------------------------------------------------------
@@ -752,7 +934,6 @@ GGS_string cPtr_lexicalSendTerminalByDefaultAST::getter_generateSwiftCocoaDefaul
 //---
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -770,7 +951,7 @@ GGS_string cPtr_lexicalErrorByDefaultAST::getter_generateSwiftCocoaDefaultSendCo
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionGetColumnLocationForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateInstructionGetColumnLocationForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionGetColumnLocationForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -785,7 +966,7 @@ void cPtr_templateInstructionGetColumnLocationForGeneration::method_templateCode
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionGotoColumnLocationForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateInstructionGotoColumnLocationForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionGotoColumnLocationForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -800,7 +981,7 @@ void cPtr_templateInstructionGotoColumnLocationForGeneration::method_templateCod
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionIfForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateInstructionIfForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionIfForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -855,7 +1036,7 @@ void cPtr_templateInstructionIfForGeneration::method_templateCodeGeneration (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateGetterCallInExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateGetterCallInExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateGetterCallInExpressionAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1092,7 +1273,7 @@ void cPtr_templateGetterCallInExpressionAST::method_templateExpressionAnalysis (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateClassFunctionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateClassFunctionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateClassFunctionAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1204,7 +1385,7 @@ void cPtr_templateClassFunctionAST::method_templateExpressionAnalysis (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateFileWrapperTemplateCallAST templateExpressionAnalysis'
+//   Overriding extension proc @templateFileWrapperTemplateCallAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateFileWrapperTemplateCallAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1221,7 +1402,7 @@ void cPtr_templateFileWrapperTemplateCallAST::method_templateExpressionAnalysis 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateAndOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateAndOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateAndOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1246,7 +1427,7 @@ void cPtr_templateAndOperationAST::method_templateExpressionAnalysis (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateOrOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateOrOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateOrOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1271,7 +1452,7 @@ void cPtr_templateOrOperationAST::method_templateExpressionAnalysis (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateXorOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateXorOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateXorOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1296,7 +1477,7 @@ void cPtr_templateXorOperationAST::method_templateExpressionAnalysis (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateTrueBoolAST templateExpressionAnalysis'
+//   Overriding extension proc @templateTrueBoolAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateTrueBoolAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1311,7 +1492,7 @@ void cPtr_templateTrueBoolAST::method_templateExpressionAnalysis (const GGS_lstr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateFalseBoolAST templateExpressionAnalysis'
+//   Overriding extension proc @templateFalseBoolAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateFalseBoolAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1326,7 +1507,7 @@ void cPtr_templateFalseBoolAST::method_templateExpressionAnalysis (const GGS_lst
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateLiteralStringExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateLiteralStringExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateLiteralStringExpressionAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1348,7 +1529,7 @@ void cPtr_templateLiteralStringExpressionAST::method_templateExpressionAnalysis 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateLiteralUIntExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateLiteralUIntExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateLiteralUIntExpressionAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1364,7 +1545,7 @@ void cPtr_templateLiteralUIntExpressionAST::method_templateExpressionAnalysis (c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateLiteralCharExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateLiteralCharExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateLiteralCharExpressionAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1380,7 +1561,7 @@ void cPtr_templateLiteralCharExpressionAST::method_templateExpressionAnalysis (c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateLiteralDoubleExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateLiteralDoubleExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateLiteralDoubleExpressionAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1396,7 +1577,7 @@ void cPtr_templateLiteralDoubleExpressionAST::method_templateExpressionAnalysis 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateNotOperatorAST templateExpressionAnalysis'
+//   Overriding extension proc @templateNotOperatorAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateNotOperatorAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1427,7 +1608,7 @@ void cPtr_templateNotOperatorAST::method_templateExpressionAnalysis (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateLogicalNegateAST templateExpressionAnalysis'
+//   Overriding extension proc @templateLogicalNegateAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateLogicalNegateAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1458,7 +1639,7 @@ void cPtr_templateLogicalNegateAST::method_templateExpressionAnalysis (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateTestDynamicClassAST templateExpressionAnalysis'
+//   Overriding extension proc @templateTestDynamicClassAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateTestDynamicClassAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1519,7 +1700,7 @@ void cPtr_templateTestDynamicClassAST::method_templateExpressionAnalysis (const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateFunctionCallAST templateExpressionAnalysis'
+//   Overriding extension proc @templateFunctionCallAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateFunctionCallAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1609,7 +1790,7 @@ void cPtr_templateFunctionCallAST::method_templateExpressionAnalysis (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateExtensionTemplateCallAST templateExpressionAnalysis'
+//   Overriding extension proc @templateExtensionTemplateCallAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateExtensionTemplateCallAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1626,7 +1807,7 @@ void cPtr_templateExtensionTemplateCallAST::method_templateExpressionAnalysis (c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateVarInExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @templateVarInExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateVarInExpressionAST::method_templateExpressionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -1660,7 +1841,7 @@ void cPtr_templateVarInExpressionAST::method_templateExpressionAnalysis (const G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateAddOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateAddOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateAddOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1685,7 +1866,7 @@ void cPtr_templateAddOperationAST::method_templateExpressionAnalysis (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateSubOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateSubOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateSubOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1710,7 +1891,7 @@ void cPtr_templateSubOperationAST::method_templateExpressionAnalysis (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateMultiplyOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateMultiplyOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateMultiplyOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1735,7 +1916,7 @@ void cPtr_templateMultiplyOperationAST::method_templateExpressionAnalysis (const
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateDivideOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateDivideOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateDivideOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1760,7 +1941,7 @@ void cPtr_templateDivideOperationAST::method_templateExpressionAnalysis (const G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateModuloOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateModuloOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateModuloOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1785,7 +1966,7 @@ void cPtr_templateModuloOperationAST::method_templateExpressionAnalysis (const G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateUnaryMinusOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateUnaryMinusOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateUnaryMinusOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1816,7 +1997,7 @@ void cPtr_templateUnaryMinusOperationAST::method_templateExpressionAnalysis (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@structFieldAccessTemplateExpressionAST templateExpressionAnalysis'
+//   Overriding extension proc @structFieldAccessTemplateExpressionAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_structFieldAccessTemplateExpressionAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1856,7 +2037,7 @@ void cPtr_structFieldAccessTemplateExpressionAST::method_templateExpressionAnaly
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateEqualTestAST templateExpressionAnalysis'
+//   Overriding extension proc @templateEqualTestAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateEqualTestAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1881,7 +2062,7 @@ void cPtr_templateEqualTestAST::method_templateExpressionAnalysis (const GGS_lst
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateNonEqualTestAST templateExpressionAnalysis'
+//   Overriding extension proc @templateNonEqualTestAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateNonEqualTestAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1906,7 +2087,7 @@ void cPtr_templateNonEqualTestAST::method_templateExpressionAnalysis (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateStrictInfTestAST templateExpressionAnalysis'
+//   Overriding extension proc @templateStrictInfTestAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateStrictInfTestAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1931,7 +2112,7 @@ void cPtr_templateStrictInfTestAST::method_templateExpressionAnalysis (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInfOrEqualTestAST templateExpressionAnalysis'
+//   Overriding extension proc @templateInfOrEqualTestAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInfOrEqualTestAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1956,7 +2137,7 @@ void cPtr_templateInfOrEqualTestAST::method_templateExpressionAnalysis (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateStrictSupTestAST templateExpressionAnalysis'
+//   Overriding extension proc @templateStrictSupTestAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateStrictSupTestAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -1981,7 +2162,7 @@ void cPtr_templateStrictSupTestAST::method_templateExpressionAnalysis (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateSupOrEqualTestAST templateExpressionAnalysis'
+//   Overriding extension proc @templateSupOrEqualTestAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateSupOrEqualTestAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2006,7 +2187,7 @@ void cPtr_templateSupOrEqualTestAST::method_templateExpressionAnalysis (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateLeftShiftOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateLeftShiftOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateLeftShiftOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2053,7 +2234,7 @@ void cPtr_templateLeftShiftOperationAST::method_templateExpressionAnalysis (cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateRightShiftOperationAST templateExpressionAnalysis'
+//   Overriding extension proc @templateRightShiftOperationAST.templateExpressionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateRightShiftOperationAST::method_templateExpressionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2100,7 +2281,7 @@ void cPtr_templateRightShiftOperationAST::method_templateExpressionAnalysis (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionStringAST_EX templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionStringAST_EX.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionStringAST_5F_EX::method_templateInstructionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2115,7 +2296,7 @@ void cPtr_templateInstructionStringAST_5F_EX::method_templateInstructionAnalysis
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionExpressionAST templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionExpressionAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionExpressionAST::method_templateInstructionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2141,7 +2322,7 @@ void cPtr_templateInstructionExpressionAST::method_templateInstructionAnalysis (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateBlockInstructionAST_EX templateInstructionAnalysis'
+//   Overriding extension proc @templateBlockInstructionAST_EX.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateBlockInstructionAST_5F_EX::method_templateInstructionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2183,7 +2364,7 @@ void cPtr_templateBlockInstructionAST_5F_EX::method_templateInstructionAnalysis 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionGetColumnLocationAST templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionGetColumnLocationAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionGetColumnLocationAST::method_templateInstructionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2197,7 +2378,7 @@ void cPtr_templateInstructionGetColumnLocationAST::method_templateInstructionAna
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionGotoColumnLocationAST templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionGotoColumnLocationAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionGotoColumnLocationAST::method_templateInstructionAnalysis (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -2211,7 +2392,7 @@ void cPtr_templateInstructionGotoColumnLocationAST::method_templateInstructionAn
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionIfAST templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionIfAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionIfAST::method_templateInstructionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2251,7 +2432,7 @@ void cPtr_templateInstructionIfAST::method_templateInstructionAnalysis (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateBlockInstructionForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateBlockInstructionForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateBlockInstructionForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -2277,7 +2458,7 @@ void cPtr_templateBlockInstructionForGeneration::method_templateCodeGeneration (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionForeachAST templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionForeachAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionForeachAST::method_templateInstructionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2371,7 +2552,7 @@ void cPtr_templateInstructionForeachAST::method_templateInstructionAnalysis (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionForeachForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateInstructionForeachForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionForeachForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -2512,7 +2693,7 @@ void cPtr_templateInstructionForeachForGeneration::method_templateCodeGeneration
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionExpressionForGeneration_EX templateCodeGeneration'
+//   Overriding extension proc @templateInstructionExpressionForGeneration_EX.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionExpressionForGeneration_5F_EX::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -2527,7 +2708,6 @@ void cPtr_templateInstructionExpressionForGeneration_5F_EX::method_templateCodeG
   callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_0.readProperty_mExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_cppName_2187, inCompiler COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 36)) ;
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("result.appendString (").add_operation (var_cppName_2187, inCompiler COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 43)).add_operation (GGS_string (".stringValue ()) ;\n"), inCompiler COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 43)), inCompiler  COMMA_SOURCE_FILE ("template-instruction-emit-expression.galgas4", 43)) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine templateCodeGenerationForListInstructionEx?&&&&&
@@ -2549,7 +2729,6 @@ void routine_templateCodeGenerationForListInstructionEx_3F__26__26__26__26__26_ 
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //   Routine enterTemplateStringEx&
 //--------------------------------------------------------------------------------------------------
@@ -2569,7 +2748,7 @@ void routine_enterTemplateStringEx_26_ (GGS__5B_templateInstructionAST_5F_EX_5D_
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionSwitchAST templateInstructionAnalysis'
+//   Overriding extension proc @templateInstructionSwitchAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionSwitchAST::method_templateInstructionAnalysis (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2725,7 +2904,7 @@ void cPtr_templateInstructionSwitchAST::method_templateInstructionAnalysis (cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionSwitchForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateInstructionSwitchForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionSwitchForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -2810,7 +2989,7 @@ void cPtr_templateInstructionSwitchForGeneration::method_templateCodeGeneration 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@templateInstructionStringForGeneration templateCodeGeneration'
+//   Overriding extension proc @templateInstructionStringForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_templateInstructionStringForGeneration::method_templateCodeGeneration (GGS_string & ioArgument_ioGeneratedCode,
@@ -2825,7 +3004,7 @@ void cPtr_templateInstructionStringForGeneration::method_templateCodeGeneration 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@classFuncExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @classFuncExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_classFuncExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -2848,7 +3027,7 @@ void cPtr_classFuncExpressionAST::method_enterExpressionInSemanticContext (GGS_u
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@classFuncExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @classFuncExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_classFuncExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -2885,7 +3064,6 @@ void cPtr_classFuncExpressionAST::method_analyzeSemanticExpression (const GGS_ls
   const GGS_classFuncExpressionAST temp_6 = this ;
   outArgument_outExpression = GGS_classFuncExpressionForGeneration::init_21__21__21__21__21__21__21_ (var_returnedType_4588, temp_5.readProperty_classFuncName ().readProperty_location (), var_classFuncType_4634, temp_6.readProperty_classFuncName ().readProperty_string (), var_constructorEffectiveParameterList_4695, var_hasCompilerArgument_4747, var_requiredTypes_4802, inCompiler COMMA_HERE) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeConstructorInvocation?&??&&???!!!!!
@@ -3013,7 +3191,7 @@ void routine_analyzeConstructorInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@classFuncExpressionForGeneration generateExpression'
+//   Overriding extension proc @classFuncExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_classFuncExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -3090,7 +3268,7 @@ void cPtr_classFuncExpressionForGeneration::method_generateExpression (GGS_strin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@collectionValueAST enterExpressionInSemanticContext'
+//   Overriding extension proc @collectionValueAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_collectionValueAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -3105,7 +3283,7 @@ void cPtr_collectionValueAST::method_enterExpressionInSemanticContext (GGS_unifi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@collectionValueAST analyzeSemanticExpression'
+//   Overriding extension proc @collectionValueAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_collectionValueAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -3192,7 +3370,7 @@ void cPtr_collectionValueAST::method_analyzeSemanticExpression (const GGS_lstrin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@expressionCollectionForGeneration generateExpression'
+//   Overriding extension proc @expressionCollectionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_expressionCollectionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -3228,7 +3406,7 @@ void cPtr_expressionCollectionForGeneration::method_generateExpression (GGS_stri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@varInExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @varInExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_varInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -3237,7 +3415,7 @@ void cPtr_varInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@varInExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @varInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_varInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -3272,7 +3450,7 @@ void cPtr_varInExpressionAST::method_analyzeSemanticExpression (const GGS_lstrin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@varInExpressionForGeneration generateExpression'
+//   Overriding extension proc @varInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_varInExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3306,7 +3484,7 @@ void cPtr_varInExpressionForGeneration::method_generateExpression (GGS_string & 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@globalConstantInExpressionForGeneration generateExpression'
+//   Overriding extension proc @globalConstantInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_globalConstantInExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3328,7 +3506,7 @@ void cPtr_globalConstantInExpressionForGeneration::method_generateExpression (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiLineLiteralStringExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @multiLineLiteralStringExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiLineLiteralStringExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -3337,7 +3515,7 @@ void cPtr_multiLineLiteralStringExpressionAST::method_enterExpressionInSemanticC
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiLineLiteralStringExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @multiLineLiteralStringExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiLineLiteralStringExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3350,70 +3528,70 @@ void cPtr_multiLineLiteralStringExpressionAST::method_analyzeSemanticExpression 
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_multiLineLiteralStringExpressionAST temp_0 = this ;
-  GGS__5B_string_5D_ var_lines_3222 = temp_0.readProperty_mString ().readProperty_string ().getter_componentsSeparatedByString (GGS_char (utf32 (10)).getter_string (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 65)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 65)) ;
+  GGS__5B_string_5D_ var_lines_3033 = temp_0.readProperty_mString ().readProperty_string ().getter_componentsSeparatedByString (GGS_char (utf32 (10)).getter_string (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 57)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 57)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::lowerThan, var_lines_3222.getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 66)).objectCompare (GGS_u_33__32_ (uint32_t (2U)))).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::lowerThan, var_lines_3033.getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 58)).objectCompare (GGS_u_33__32_ (uint32_t (2U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_multiLineLiteralStringExpressionAST temp_2 = this ;
       GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (temp_2.readProperty_mString ().readProperty_location (), GGS_string ("a multi-line literal string should contain almost 2 lines"), fixItArray3  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 67)) ;
+      inCompiler->emitSemanticError (temp_2.readProperty_mString ().readProperty_location (), GGS_string ("a multi-line literal string should contain almost 2 lines"), fixItArray3  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 59)) ;
       outArgument_outExpression.drop () ; // Release error dropped variable
     }
   }
   if (GalgasBool::boolFalse == test_1) {
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::notEqual, var_lines_3222.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE).objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+      test_4 = GGS_bool (ComparisonKind::notEqual, var_lines_3033.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE).objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         const GGS_multiLineLiteralStringExpressionAST temp_5 = this ;
         GenericArray <FixItDescription> fixItArray6 ;
-        inCompiler->emitSemanticError (temp_5.readProperty_mString ().readProperty_location (), GGS_string ("no character allowed after the opening \"\"\""), fixItArray6  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 69)) ;
+        inCompiler->emitSemanticError (temp_5.readProperty_mString ().readProperty_location (), GGS_string ("no character allowed after the opening \"\"\""), fixItArray6  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 61)) ;
         outArgument_outExpression.drop () ; // Release error dropped variable
       }
     }
     if (GalgasBool::boolFalse == test_4) {
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_bool (ComparisonKind::notEqual, var_lines_3222.getter_last (inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 70)).getter_trimmingSpaces (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 70)).objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        test_7 = GGS_bool (ComparisonKind::notEqual, var_lines_3033.getter_last (inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 62)).getter_trimmingSpaces (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 62)).objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           const GGS_multiLineLiteralStringExpressionAST temp_8 = this ;
           GenericArray <FixItDescription> fixItArray9 ;
-          inCompiler->emitSemanticError (temp_8.readProperty_mString ().readProperty_location (), GGS_string ("last line of a multi-line literal string should contain only spaces"), fixItArray9  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 71)) ;
+          inCompiler->emitSemanticError (temp_8.readProperty_mString ().readProperty_location (), GGS_string ("last line of a multi-line literal string should contain only spaces"), fixItArray9  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 63)) ;
           outArgument_outExpression.drop () ; // Release error dropped variable
         }
       }
       if (GalgasBool::boolFalse == test_7) {
-        GGS_u_33__32_ var_lastLineCount_3729 = var_lines_3222.getter_last (inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 73)).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 73)) ;
-        GGS_string var_requiredPrefix_3772 = GGS_string::init_21_repeating_21_count (GGS_string (" "), var_lastLineCount_3729, inCompiler COMMA_HERE) ;
+        GGS_u_33__32_ var_lastLineCount_3540 = var_lines_3033.getter_last (inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 65)).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 65)) ;
+        GGS_string var_requiredPrefix_3583 = GGS_string::init_21_repeating_21_count (GGS_string (" "), var_lastLineCount_3540, inCompiler COMMA_HERE) ;
         const GGS_multiLineLiteralStringExpressionAST temp_10 = this ;
-        GGS_location var_lineLocation_3848 = temp_10.readProperty_mString ().readProperty_location ().getter_advancing (var_lines_3222.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)).add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)) ;
-        GGS__5B_string_5D_ temp_11 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 76)) ;
-        GGS__5B_string_5D_ var_resultingLineArray_3962 = temp_11 ;
-        UpEnumerator__5B_string_5D_ enumerator_4043 (var_lines_3222.getter_removingLast (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 77)).getter_removingFirst (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 77))) ;
-        while (enumerator_4043.hasCurrentObject ()) {
-          var_resultingLineArray_3962.plusPlusAssignOperation (enumerator_4043.current (HERE).getter_removingFirst (var_lastLineCount_3729, inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 78))  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 78)) ;
+        GGS_location var_lineLocation_3659 = temp_10.readProperty_mString ().readProperty_location ().getter_advancing (var_lines_3033.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 67)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 67)).add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 67)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 67)) ;
+        GGS__5B_string_5D_ temp_11 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 68)) ;
+        GGS__5B_string_5D_ var_resultingLineArray_3773 = temp_11 ;
+        UpEnumerator__5B_string_5D_ enumerator_3854 (var_lines_3033.getter_removingLast (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 69)).getter_removingFirst (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 69))) ;
+        while (enumerator_3854.hasCurrentObject ()) {
+          var_resultingLineArray_3773.plusPlusAssignOperation (enumerator_3854.current (HERE).getter_removingFirst (var_lastLineCount_3540, inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 70))  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 70)) ;
           GalgasBool test_12 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_12) {
-            test_12 = enumerator_4043.current (HERE).getter_hasPrefix (var_requiredPrefix_3772 COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 79)).operator_not (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 79)).boolEnum () ;
+            test_12 = enumerator_3854.current (HERE).getter_hasPrefix (var_requiredPrefix_3583 COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 71)).operator_not (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 71)).boolEnum () ;
             if (GalgasBool::boolTrue == test_12) {
-              GGS_location var_errorLocation_4180 = var_lineLocation_3848.getter_setting (enumerator_4043.current (HERE).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 80)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 80)) ;
+              GGS_location var_errorLocation_3991 = var_lineLocation_3659.getter_setting (enumerator_3854.current (HERE).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 72)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 72)) ;
               GenericArray <FixItDescription> fixItArray13 ;
-              inCompiler->emitSemanticError (var_errorLocation_4180, GGS_string ("this line should begin with ").add_operation (var_lastLineCount_3729.getter_string (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 81)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 81)).add_operation (GGS_string (" spaces"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 81)), fixItArray13  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 81)) ;
+              inCompiler->emitSemanticError (var_errorLocation_3991, GGS_string ("this line should begin with ").add_operation (var_lastLineCount_3540.getter_string (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 73)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 73)).add_operation (GGS_string (" spaces"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 73)), fixItArray13  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 73)) ;
             }
           }
-          var_lineLocation_3848 = var_lineLocation_3848.getter_advancing (enumerator_4043.current (HERE).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 83)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 83)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 83)) ;
-          enumerator_4043.gotoNextObject () ;
+          var_lineLocation_3659 = var_lineLocation_3659.getter_advancing (enumerator_3854.current (HERE).getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)) COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 75)) ;
+          enumerator_3854.gotoNextObject () ;
         }
         const GGS_multiLineLiteralStringExpressionAST temp_14 = this ;
-        outArgument_outExpression = GGS_multiLineLiteralStringExpressionForGeneration::init_21__21__21_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mStringType (), temp_14.readProperty_mString ().readProperty_location (), var_resultingLineArray_3962, inCompiler COMMA_HERE) ;
+        outArgument_outExpression = GGS_multiLineLiteralStringExpressionForGeneration::init_21__21__21_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mStringType (), temp_14.readProperty_mString ().readProperty_location (), var_resultingLineArray_3773, inCompiler COMMA_HERE) ;
       }
     }
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiLineLiteralStringExpressionForGeneration generateExpression'
+//   Overriding extension proc @multiLineLiteralStringExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiLineLiteralStringExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3426,28 +3604,28 @@ void cPtr_multiLineLiteralStringExpressionForGeneration::method_generateExpressi
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_multiLineLiteralStringExpressionForGeneration temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mStringArray ().getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 111)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_0 = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mStringArray ().getter_count (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 103)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       outArgument_outCppExpression = GGS_string ("GGS_string::makeEmptyString ()") ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_string var_s_5650 = GGS_string::makeEmptyString () ;
+    GGS_string var_s_5461 = GGS_string::makeEmptyString () ;
     const GGS_multiLineLiteralStringExpressionForGeneration temp_2 = this ;
-    UpEnumerator__5B_string_5D_ enumerator_5679 (temp_2.readProperty_mStringArray ()) ;
-    while (enumerator_5679.hasCurrentObject ()) {
-      var_s_5650.plusAssignOperation(enumerator_5679.current (HERE), inCompiler  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 116)) ;
-      enumerator_5679.gotoNextObject () ;
-      if (enumerator_5679.hasCurrentObject ()) {
-        var_s_5650.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 117)) ;
+    UpEnumerator__5B_string_5D_ enumerator_5490 (temp_2.readProperty_mStringArray ()) ;
+    while (enumerator_5490.hasCurrentObject ()) {
+      var_s_5461.plusAssignOperation(enumerator_5490.current (HERE), inCompiler  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 108)) ;
+      enumerator_5490.gotoNextObject () ;
+      if (enumerator_5490.hasCurrentObject ()) {
+        var_s_5461.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 109)) ;
       }
     }
-    outArgument_outCppExpression = GGS_string ("GGS_string (").add_operation (var_s_5650.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 119)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 119)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 119)) ;
+    outArgument_outCppExpression = GGS_string ("GGS_string (").add_operation (var_s_5461.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 111)), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 111)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("expression-primary-literal-multi-line-string.galgas4", 111)) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalCharExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @literalCharExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalCharExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -3456,7 +3634,7 @@ void cPtr_literalCharExpressionAST::method_enterExpressionInSemanticContext (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalCharExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @literalCharExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalCharExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3474,7 +3652,7 @@ void cPtr_literalCharExpressionAST::method_analyzeSemanticExpression (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalCharExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalCharExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalCharExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3489,7 +3667,7 @@ void cPtr_literalCharExpressionForGeneration::method_generateExpression (GGS_str
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalBigIntExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @literalBigIntExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalBigIntExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -3498,7 +3676,7 @@ void cPtr_literalBigIntExpressionAST::method_enterExpressionInSemanticContext (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalBigIntExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @literalBigIntExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalBigIntExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3516,7 +3694,7 @@ void cPtr_literalBigIntExpressionAST::method_analyzeSemanticExpression (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalUIntExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalUIntExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalUIntExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3531,7 +3709,7 @@ void cPtr_literalUIntExpressionForGeneration::method_generateExpression (GGS_str
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalUInt64ExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalUInt64ExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalUInt_36__34_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3546,7 +3724,7 @@ void cPtr_literalUInt_36__34_ExpressionForGeneration::method_generateExpression 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalU8ExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalU8ExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalU_38_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3561,7 +3739,7 @@ void cPtr_literalU_38_ExpressionForGeneration::method_generateExpression (GGS_st
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalSIntExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalSIntExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalSIntExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3576,7 +3754,7 @@ void cPtr_literalSIntExpressionForGeneration::method_generateExpression (GGS_str
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalSInt64ExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalSInt64ExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalSInt_36__34_ExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3591,7 +3769,7 @@ void cPtr_literalSInt_36__34_ExpressionForGeneration::method_generateExpression 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalBigIntExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalBigIntExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalBigIntExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3612,7 +3790,7 @@ void cPtr_literalBigIntExpressionForGeneration::method_generateExpression (GGS_s
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalStringExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @literalStringExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalStringExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -3621,7 +3799,7 @@ void cPtr_literalStringExpressionAST::method_enterExpressionInSemanticContext (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalStringExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @literalStringExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalStringExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -3645,7 +3823,7 @@ void cPtr_literalStringExpressionAST::method_analyzeSemanticExpression (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalStringExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalStringExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalStringExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -3670,7 +3848,7 @@ void cPtr_literalStringExpressionForGeneration::method_generateExpression (GGS_s
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryMinusExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @unaryMinusExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryMinusExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -3681,7 +3859,7 @@ void cPtr_unaryMinusExpressionAST::method_enterExpressionInSemanticContext (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryMinusExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @unaryMinusExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryMinusExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -3726,7 +3904,7 @@ void cPtr_unaryMinusExpressionAST::method_analyzeSemanticExpression (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryMinusExpressionForGeneration generateExpression'
+//   Overriding extension proc @unaryMinusExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryMinusExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -3749,7 +3927,7 @@ void cPtr_unaryMinusExpressionForGeneration::method_generateExpression (GGS_stri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@notExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @notExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_notExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -3760,7 +3938,7 @@ void cPtr_notExpressionAST::method_enterExpressionInSemanticContext (GGS_unified
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@notExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @notExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_notExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -3813,7 +3991,7 @@ void cPtr_notExpressionAST::method_analyzeSemanticExpression (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@notExpressionForGeneration generateExpression'
+//   Overriding extension proc @notExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_notExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -3833,7 +4011,7 @@ void cPtr_notExpressionForGeneration::method_generateExpression (GGS_string & io
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryWrappingMinusExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @unaryWrappingMinusExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryWrappingMinusExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -3844,7 +4022,7 @@ void cPtr_unaryWrappingMinusExpressionAST::method_enterExpressionInSemanticConte
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryWrappingMinusExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @unaryWrappingMinusExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryWrappingMinusExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -3877,7 +4055,7 @@ void cPtr_unaryWrappingMinusExpressionAST::method_analyzeSemanticExpression (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryWrappingMinusExpressionForGeneration generateExpression'
+//   Overriding extension proc @unaryWrappingMinusExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryWrappingMinusExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -3896,7 +4074,7 @@ void cPtr_unaryWrappingMinusExpressionForGeneration::method_generateExpression (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@filewrapperInExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @filewrapperInExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_filewrapperInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -3905,7 +4083,7 @@ void cPtr_filewrapperInExpressionAST::method_enterExpressionInSemanticContext (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@filewrapperInExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @filewrapperInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_filewrapperInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -4051,7 +4229,7 @@ void cPtr_filewrapperInExpressionAST::method_analyzeSemanticExpression (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@filewrapperStaticPathInExpressionForGeneration generateExpression'
+//   Overriding extension proc @filewrapperStaticPathInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_filewrapperStaticPathInExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -4078,7 +4256,7 @@ void cPtr_filewrapperStaticPathInExpressionForGeneration::method_generateExpress
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@initializerCallAST enterExpressionInSemanticContext'
+//   Overriding extension proc @initializerCallAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_initializerCallAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4101,7 +4279,7 @@ void cPtr_initializerCallAST::method_enterExpressionInSemanticContext (GGS_unifi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@initializerCallAST analyzeSemanticExpression'
+//   Overriding extension proc @initializerCallAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_initializerCallAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4129,7 +4307,6 @@ void cPtr_initializerCallAST::method_analyzeSemanticExpression (const GGS_lstrin
   const GGS_initializerCallAST temp_3 = this ;
   outArgument_outExpression = GGS_initializerCallForGeneration::init_21__21__21__21_ (var_instanciedType_6748, temp_3.readProperty_mEndOfExpressions (), var_initializerName_6784.readProperty_string (), var_constructorEffectiveParameterList_6847, inCompiler COMMA_HERE) ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Routine analyzeInitializerInvocation?&??&&???!!!
@@ -4257,7 +4434,7 @@ void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@initializerCallForGeneration generateExpression'
+//   Overriding extension proc @initializerCallForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_initializerCallForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -4294,7 +4471,7 @@ void cPtr_initializerCallForGeneration::method_generateExpression (GGS_string & 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiplicationExpressionNoOverflowAST enterExpressionInSemanticContext'
+//   Overriding extension proc @multiplicationExpressionNoOverflowAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiplicationExpressionNoOverflowAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4307,7 +4484,7 @@ void cPtr_multiplicationExpressionNoOverflowAST::method_enterExpressionInSemanti
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiplicationExpressionNoOverflowAST analyzeSemanticExpression'
+//   Overriding extension proc @multiplicationExpressionNoOverflowAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiplicationExpressionNoOverflowAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4334,7 +4511,7 @@ void cPtr_multiplicationExpressionNoOverflowAST::method_analyzeSemanticExpressio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiplicationExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @multiplicationExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiplicationExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4347,7 +4524,7 @@ void cPtr_multiplicationExpressionAST::method_enterExpressionInSemanticContext (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@multiplicationExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @multiplicationExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_multiplicationExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4374,7 +4551,7 @@ void cPtr_multiplicationExpressionAST::method_analyzeSemanticExpression (const G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@divisionExpressionNoOverflowAST enterExpressionInSemanticContext'
+//   Overriding extension proc @divisionExpressionNoOverflowAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_divisionExpressionNoOverflowAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4387,7 +4564,7 @@ void cPtr_divisionExpressionNoOverflowAST::method_enterExpressionInSemanticConte
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@divisionExpressionNoOverflowAST analyzeSemanticExpression'
+//   Overriding extension proc @divisionExpressionNoOverflowAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_divisionExpressionNoOverflowAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4414,7 +4591,7 @@ void cPtr_divisionExpressionNoOverflowAST::method_analyzeSemanticExpression (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@divisionExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @divisionExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_divisionExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4427,7 +4604,7 @@ void cPtr_divisionExpressionAST::method_enterExpressionInSemanticContext (GGS_un
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@divisionExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @divisionExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_divisionExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4454,7 +4631,7 @@ void cPtr_divisionExpressionAST::method_analyzeSemanticExpression (const GGS_lst
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@moduloExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @moduloExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_moduloExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4467,7 +4644,7 @@ void cPtr_moduloExpressionAST::method_enterExpressionInSemanticContext (GGS_unif
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@moduloExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @moduloExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_moduloExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4494,7 +4671,7 @@ void cPtr_moduloExpressionAST::method_analyzeSemanticExpression (const GGS_lstri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfInExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @selfInExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -4503,7 +4680,7 @@ void cPtr_selfInExpressionAST::method_enterExpressionInSemanticContext (GGS_unif
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfInExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @selfInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -4536,7 +4713,7 @@ void cPtr_selfInExpressionAST::method_analyzeSemanticExpression (const GGS_lstri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@selfInExpressionForGeneration generateExpression'
+//   Overriding extension proc @selfInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_selfInExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -4558,7 +4735,7 @@ void cPtr_selfInExpressionForGeneration::method_generateExpression (GGS_string &
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@trueExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @trueExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_trueExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -4567,7 +4744,7 @@ void cPtr_trueExpressionAST::method_enterExpressionInSemanticContext (GGS_unifie
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@trueExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @trueExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_trueExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -4584,7 +4761,7 @@ void cPtr_trueExpressionAST::method_analyzeSemanticExpression (const GGS_lstring
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@falseExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @falseExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_falseExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -4593,7 +4770,7 @@ void cPtr_falseExpressionAST::method_enterExpressionInSemanticContext (GGS_unifi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@falseExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @falseExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_falseExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -4610,7 +4787,7 @@ void cPtr_falseExpressionAST::method_analyzeSemanticExpression (const GGS_lstrin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@trueExpressionForGeneration generateExpression'
+//   Overriding extension proc @trueExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_trueExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -4624,7 +4801,7 @@ void cPtr_trueExpressionForGeneration::method_generateExpression (GGS_string & /
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@falseExpressionForGeneration generateExpression'
+//   Overriding extension proc @falseExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_falseExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -4636,7 +4813,6 @@ void cPtr_falseExpressionForGeneration::method_generateExpression (GGS_string & 
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outCppExpression = GGS_string ("GGS_bool (false)") ;
 }
-
 
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @trueExpressionForGeneration.isTrueExpression
@@ -4652,7 +4828,7 @@ GGS_bool cPtr_trueExpressionForGeneration::getter_isTrueExpression (Compiler */*
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryPlusExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @unaryPlusExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryPlusExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4663,7 +4839,7 @@ void cPtr_unaryPlusExpressionAST::method_enterExpressionInSemanticContext (GGS_u
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@unaryPlusExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @unaryPlusExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_unaryPlusExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4691,7 +4867,7 @@ void cPtr_unaryPlusExpressionAST::method_analyzeSemanticExpression (const GGS_ls
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@asCastingInExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @asCastingInExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_asCastingInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4702,7 +4878,7 @@ void cPtr_asCastingInExpressionAST::method_enterExpressionInSemanticContext (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@asCastingInExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @asCastingInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_asCastingInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4766,7 +4942,7 @@ void cPtr_asCastingInExpressionAST::method_analyzeSemanticExpression (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@testDynamicClassInExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @testDynamicClassInExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_testDynamicClassInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4777,7 +4953,7 @@ void cPtr_testDynamicClassInExpressionAST::method_enterExpressionInSemanticConte
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@testDynamicClassInExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @testDynamicClassInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_testDynamicClassInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4840,7 +5016,7 @@ void cPtr_testDynamicClassInExpressionAST::method_analyzeSemanticExpression (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@testDynamicClassInExpressionForGeneration generateExpression'
+//   Overriding extension proc @testDynamicClassInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_testDynamicClassInExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -4861,7 +5037,7 @@ void cPtr_testDynamicClassInExpressionForGeneration::method_generateExpression (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@asCastingInExpressionForGeneration generateExpression'
+//   Overriding extension proc @asCastingInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_asCastingInExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -4906,7 +5082,7 @@ void cPtr_asCastingInExpressionForGeneration::method_generateExpression (GGS_str
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@rightShiftExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @rightShiftExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_rightShiftExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -4919,7 +5095,7 @@ void cPtr_rightShiftExpressionAST::method_enterExpressionInSemanticContext (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@rightShiftExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @rightShiftExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_rightShiftExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -4993,7 +5169,7 @@ void cPtr_rightShiftExpressionAST::method_analyzeSemanticExpression (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@leftShiftExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @leftShiftExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_leftShiftExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5006,7 +5182,7 @@ void cPtr_leftShiftExpressionAST::method_enterExpressionInSemanticContext (GGS_u
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@leftShiftExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @leftShiftExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_leftShiftExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5080,7 +5256,7 @@ void cPtr_leftShiftExpressionAST::method_analyzeSemanticExpression (const GGS_ls
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@addExpressionNoOverflowAST enterExpressionInSemanticContext'
+//   Overriding extension proc @addExpressionNoOverflowAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_addExpressionNoOverflowAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5093,7 +5269,7 @@ void cPtr_addExpressionNoOverflowAST::method_enterExpressionInSemanticContext (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@addExpressionNoOverflowAST analyzeSemanticExpression'
+//   Overriding extension proc @addExpressionNoOverflowAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_addExpressionNoOverflowAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5139,7 +5315,7 @@ void cPtr_addExpressionNoOverflowAST::method_analyzeSemanticExpression (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@addExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @addExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_addExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5152,7 +5328,7 @@ void cPtr_addExpressionAST::method_enterExpressionInSemanticContext (GGS_unified
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@addExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @addExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_addExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5198,7 +5374,7 @@ void cPtr_addExpressionAST::method_analyzeSemanticExpression (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subExpressionNoOverflowAST enterExpressionInSemanticContext'
+//   Overriding extension proc @subExpressionNoOverflowAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subExpressionNoOverflowAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5211,7 +5387,7 @@ void cPtr_subExpressionNoOverflowAST::method_enterExpressionInSemanticContext (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subExpressionNoOverflowAST analyzeSemanticExpression'
+//   Overriding extension proc @subExpressionNoOverflowAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subExpressionNoOverflowAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5257,7 +5433,7 @@ void cPtr_subExpressionNoOverflowAST::method_analyzeSemanticExpression (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @subExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5270,7 +5446,7 @@ void cPtr_subExpressionAST::method_enterExpressionInSemanticContext (GGS_unified
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @subExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5316,7 +5492,7 @@ void cPtr_subExpressionAST::method_analyzeSemanticExpression (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@binaryOperatorExpressionForGeneration generateExpression'
+//   Overriding extension proc @binaryOperatorExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_binaryOperatorExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -5442,7 +5618,7 @@ void cPtr_binaryOperatorExpressionForGeneration::method_generateExpression (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@orExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @orExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_orExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5455,7 +5631,7 @@ void cPtr_orExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedT
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@orExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @orExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_orExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5482,7 +5658,7 @@ void cPtr_orExpressionAST::method_analyzeSemanticExpression (const GGS_lstring c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@orShortExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @orShortExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_orShortExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5495,7 +5671,7 @@ void cPtr_orShortExpressionAST::method_enterExpressionInSemanticContext (GGS_uni
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@orShortExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @orShortExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_orShortExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5522,7 +5698,7 @@ void cPtr_orShortExpressionAST::method_analyzeSemanticExpression (const GGS_lstr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@xorExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @xorExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_xorExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5535,7 +5711,7 @@ void cPtr_xorExpressionAST::method_enterExpressionInSemanticContext (GGS_unified
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@xorExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @xorExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_xorExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5562,7 +5738,7 @@ void cPtr_xorExpressionAST::method_analyzeSemanticExpression (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@closedSliceExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @closedSliceExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_closedSliceExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5575,7 +5751,7 @@ void cPtr_closedSliceExpressionAST::method_enterExpressionInSemanticContext (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@closedSliceExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @closedSliceExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_closedSliceExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5616,7 +5792,7 @@ void cPtr_closedSliceExpressionAST::method_analyzeSemanticExpression (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@openedSliceExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @openedSliceExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_openedSliceExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5629,7 +5805,7 @@ void cPtr_openedSliceExpressionAST::method_enterExpressionInSemanticContext (GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@openedSliceExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @openedSliceExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_openedSliceExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5658,7 +5834,7 @@ void cPtr_openedSliceExpressionAST::method_analyzeSemanticExpression (const GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@orShortExpressionForGeneration generateExpression'
+//   Overriding extension proc @orShortExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_orShortExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -5692,7 +5868,7 @@ void cPtr_orShortExpressionForGeneration::method_generateExpression (GGS_string 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@closedSliceExpressionForGeneration generateExpression'
+//   Overriding extension proc @closedSliceExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_closedSliceExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -5716,7 +5892,7 @@ void cPtr_closedSliceExpressionForGeneration::method_generateExpression (GGS_str
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@openedSliceExpressionForGeneration generateExpression'
+//   Overriding extension proc @openedSliceExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_openedSliceExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -5742,7 +5918,7 @@ void cPtr_openedSliceExpressionForGeneration::method_generateExpression (GGS_str
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@structPropertyAccessExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @structPropertyAccessExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_structPropertyAccessExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -5751,7 +5927,7 @@ void cPtr_structPropertyAccessExpressionAST::method_enterExpressionInSemanticCon
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@structPropertyAccessExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @structPropertyAccessExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_structPropertyAccessExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5858,7 +6034,7 @@ void cPtr_structPropertyAccessExpressionAST::method_analyzeSemanticExpression (c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@propertyAccessExpressionForGeneration generateExpression'
+//   Overriding extension proc @propertyAccessExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_propertyAccessExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -5879,7 +6055,7 @@ void cPtr_propertyAccessExpressionForGeneration::method_generateExpression (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subcriptReadAccessExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @subcriptReadAccessExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subcriptReadAccessExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -5894,7 +6070,7 @@ void cPtr_subcriptReadAccessExpressionAST::method_enterExpressionInSemanticConte
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subcriptReadAccessExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @subcriptReadAccessExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subcriptReadAccessExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -5964,7 +6140,7 @@ void cPtr_subcriptReadAccessExpressionAST::method_analyzeSemanticExpression (con
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@subcriptReadAccessExpressionForGeneration generateExpression'
+//   Overriding extension proc @subcriptReadAccessExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_subcriptReadAccessExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -6006,7 +6182,7 @@ void cPtr_subcriptReadAccessExpressionForGeneration::method_generateExpression (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@tildeExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @tildeExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_tildeExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6017,7 +6193,7 @@ void cPtr_tildeExpressionAST::method_enterExpressionInSemanticContext (GGS_unifi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@tildeExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @tildeExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_tildeExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -6062,7 +6238,7 @@ void cPtr_tildeExpressionAST::method_analyzeSemanticExpression (const GGS_lstrin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@tildeExpressionForGeneration generateExpression'
+//   Overriding extension proc @tildeExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_tildeExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -6082,7 +6258,7 @@ void cPtr_tildeExpressionForGeneration::method_generateExpression (GGS_string & 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@comparisonExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @comparisonExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_comparisonExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6095,7 +6271,7 @@ void cPtr_comparisonExpressionAST::method_enterExpressionInSemanticContext (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@comparisonExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @comparisonExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_comparisonExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -6181,7 +6357,7 @@ void cPtr_comparisonExpressionAST::method_analyzeSemanticExpression (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@comparisonExpressionForGeneration generateExpression'
+//   Overriding extension proc @comparisonExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_comparisonExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -6241,7 +6417,7 @@ void cPtr_comparisonExpressionForGeneration::method_generateExpression (GGS_stri
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalDoubleExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @literalDoubleExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalDoubleExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -6250,7 +6426,7 @@ void cPtr_literalDoubleExpressionAST::method_enterExpressionInSemanticContext (G
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalDoubleExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @literalDoubleExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalDoubleExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -6268,7 +6444,7 @@ void cPtr_literalDoubleExpressionAST::method_analyzeSemanticExpression (const GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@literalDoubleExpressionForGeneration generateExpression'
+//   Overriding extension proc @literalDoubleExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalDoubleExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -6283,7 +6459,7 @@ void cPtr_literalDoubleExpressionForGeneration::method_generateExpression (GGS_s
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@functionCallExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @functionCallExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionCallExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6298,7 +6474,7 @@ void cPtr_functionCallExpressionAST::method_enterExpressionInSemanticContext (GG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@functionCallExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @functionCallExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionCallExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -6390,7 +6566,7 @@ void cPtr_functionCallExpressionAST::method_analyzeSemanticExpression (const GGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@functionCallExpressionForGeneration generateExpression'
+//   Overriding extension proc @functionCallExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionCallExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -6429,7 +6605,7 @@ void cPtr_functionCallExpressionForGeneration::method_generateExpression (GGS_st
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@andExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @andExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_andExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6442,7 +6618,7 @@ void cPtr_andExpressionAST::method_enterExpressionInSemanticContext (GGS_unified
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@andExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @andExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_andExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -6469,7 +6645,7 @@ void cPtr_andExpressionAST::method_analyzeSemanticExpression (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@andShortExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @andShortExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_andShortExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6482,7 +6658,7 @@ void cPtr_andShortExpressionAST::method_enterExpressionInSemanticContext (GGS_un
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@andShortExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @andShortExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_andShortExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -6509,7 +6685,7 @@ void cPtr_andShortExpressionAST::method_analyzeSemanticExpression (const GGS_lst
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@andShortExpressionForGeneration generateExpression'
+//   Overriding extension proc @andShortExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_andShortExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -6543,7 +6719,7 @@ void cPtr_andShortExpressionForGeneration::method_generateExpression (GGS_string
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@ifExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @ifExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ifExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6558,7 +6734,7 @@ void cPtr_ifExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedT
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@ifExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @ifExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ifExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -6608,7 +6784,7 @@ void cPtr_ifExpressionAST::method_analyzeSemanticExpression (const GGS_lstring c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@ifExpressionForGeneration generateExpression'
+//   Overriding extension proc @ifExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_ifExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -6654,7 +6830,7 @@ void cPtr_ifExpressionForGeneration::method_generateExpression (GGS_string & ioA
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nilExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @nilExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nilExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & /* ioArgument__5F_ioTypeMap */,
@@ -6663,7 +6839,7 @@ void cPtr_nilExpressionAST::method_enterExpressionInSemanticContext (GGS_unified
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nilExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @nilExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nilExpressionAST::method_analyzeSemanticExpression (const GGS_lstring /* constinArgument__5F_inUsefulnessCallerEntityName */,
@@ -6705,7 +6881,7 @@ void cPtr_nilExpressionAST::method_analyzeSemanticExpression (const GGS_lstring 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@nilExpressionForGeneration generateExpression'
+//   Overriding extension proc @nilExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_nilExpressionForGeneration::method_generateExpression (GGS_string & /* ioArgument__5F_ioGeneratedCode */,
@@ -6720,7 +6896,7 @@ void cPtr_nilExpressionForGeneration::method_generateExpression (GGS_string & /*
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@getterCallExpressionAST enterExpressionInSemanticContext'
+//   Overriding extension proc @getterCallExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_getterCallExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
@@ -6733,7 +6909,7 @@ void cPtr_getterCallExpressionAST::method_enterExpressionInSemanticContext (GGS_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@getterCallExpressionAST analyzeSemanticExpression'
+//   Overriding extension proc @getterCallExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_getterCallExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
@@ -7050,7 +7226,7 @@ void cPtr_getterCallExpressionAST::method_analyzeSemanticExpression (const GGS_l
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@getterCallExpressionForGeneration generateExpression'
+//   Overriding extension proc @getterCallExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_getterCallExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
@@ -7205,7 +7381,6 @@ void cPtr_getterCallExpressionForGeneration::method_generateExpression (GGS_stri
   outArgument_outCppExpression.plusAssignOperation(extensionGetter_sourceFile (temp_23.readProperty_mLocation (), inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 306)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 306)), inCompiler  COMMA_SOURCE_FILE ("expression-getter-call.galgas4", 306)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @externFunctionDeclarationAST.keyRepresentation
 //--------------------------------------------------------------------------------------------------
@@ -7221,7 +7396,7 @@ GGS_string cPtr_externFunctionDeclarationAST::getter_keyRepresentation (Compiler
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@externFunctionDeclarationAST enterDeclarationInGraph'
+//   Overriding extension proc @externFunctionDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_externFunctionDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & /* ioArgument__5F_ioSemanticTypePrecedenceGraph */,
@@ -7238,7 +7413,7 @@ void cPtr_externFunctionDeclarationAST::method_enterDeclarationInGraph (GGS_sema
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@externFunctionDeclarationAST enterDeclarationInSemanticContext'
+//   Overriding extension proc @externFunctionDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_externFunctionDeclarationAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
@@ -7274,7 +7449,7 @@ void cPtr_externFunctionDeclarationAST::method_enterDeclarationInSemanticContext
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@externFunctionDeclarationAST semanticAnalysis'
+//   Overriding extension proc @externFunctionDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_externFunctionDeclarationAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & ioArgument_ioUsefulnessRootEntities,
@@ -7313,7 +7488,6 @@ void cPtr_externFunctionDeclarationAST::method_semanticAnalysis (GGS__5B_lstring
   ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_functionPrototypeDeclarationForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (GGS_string ("extern func ").add_operation (temp_4.readProperty_mFunctionName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 139)), GGS_bool (true), GGS_string ("func-").add_operation (temp_5.readProperty_mFunctionName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("extern-function-declaration.galgas4", 141)), inCompiler COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 141)), temp_6.readProperty_mFunctionName ().readProperty_string (), var_formalArgumentList_6741, extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_7.readProperty_mResultTypeName (), inCompiler COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 144)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 138)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @functionPrototypeDeclarationForGeneration.headerKind
 //--------------------------------------------------------------------------------------------------
@@ -7328,7 +7502,7 @@ GGS_headerKind cPtr_functionPrototypeDeclarationForGeneration::getter_headerKind
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@functionPrototypeDeclarationForGeneration appendDeclaration1'
+//   Overriding extension proc @functionPrototypeDeclarationForGeneration.appendDeclaration1
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionPrototypeDeclarationForGeneration::method_appendDeclaration_31_ (GGS_stringset & /* ioArgument__5F_ioInclusionSet */,
@@ -7341,7 +7515,6 @@ void cPtr_functionPrototypeDeclarationForGeneration::method_appendDeclaration_31
   outArgument_outHeader = function_functionDeclarationGeneration (temp_0.readProperty_mFunctionName (), temp_1.readProperty_mFormalArgumentList (), extensionGetter_identifierRepresentation (temp_2.readProperty_mReturnType (), inCompiler COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 174)), inCompiler COMMA_SOURCE_FILE ("extern-function-declaration.galgas4", 171)) ;
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Function functionDeclarationGeneration
 //--------------------------------------------------------------------------------------------------
@@ -7353,7 +7526,7 @@ GGS_string function_functionDeclarationGeneration (const GGS_string & constinArg
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
-  GGS_string str0 ("\n//--------------------------------------------------------------------------------------------------\n//  Function ") ;
+  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  Function ") ;
   str0.plusAssignOperation (constinArgument_FUNCTION_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
   str0.plusAssignOperation (constinArgument_RETURN_5F_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
@@ -7397,7 +7570,7 @@ GGS_string function_functionDeclarationGeneration (const GGS_string & constinArg
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@overridingExtensionGetterAST enterDeclarationInGraph'
+//   Overriding extension proc @overridingExtensionGetterAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingExtensionGetterAST::method_enterDeclarationInGraph (GGS_semanticTypePrecedenceGraph & /* ioArgument__5F_ioSemanticTypePrecedenceGraph */,
@@ -7435,7 +7608,6 @@ void cPtr_overridingExtensionGetterAST::method_enterDeclarationInGraph (GGS_sema
   }
 }
 
-
 //--------------------------------------------------------------------------------------------------
 //   Overriding extension func @overridingExtensionGetterAST.keyRepresentation
 //--------------------------------------------------------------------------------------------------
@@ -7452,7 +7624,7 @@ GGS_string cPtr_overridingExtensionGetterAST::getter_keyRepresentation (Compiler
 
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@overridingExtensionGetterAST enterDeclarationInSemanticContext'
+//   Overriding extension proc @overridingExtensionGetterAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingExtensionGetterAST::method_enterDeclarationInSemanticContext (GGS_equatableExtensionMap & /* ioArgument__5F_ioEquatableExtensionMap */,
@@ -7467,7 +7639,7 @@ void cPtr_overridingExtensionGetterAST::method_enterDeclarationInSemanticContext
 }
 
 //--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@overridingExtensionGetterAST semanticAnalysis'
+//   Overriding extension proc @overridingExtensionGetterAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_overridingExtensionGetterAST::method_semanticAnalysis (GGS__5B_lstring_5D_ & /* ioArgument__5F_ioUsefulnessRootEntities */,
@@ -7580,70 +7752,5 @@ void cPtr_overridingExtensionGetterAST::method_semanticAnalysis (GGS__5B_lstring
   const GGS_overridingExtensionGetterAST temp_22 = this ;
   const GGS_overridingExtensionGetterAST temp_23 = this ;
   ioArgument_ioSemanticDeclarationListForGeneration.plusPlusAssignOperation (GGS_overrideExtensionGetterForGeneration::init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (GGS_string ("override extension func ").add_operation (temp_20.readProperty_mOverridingExtensionGetterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 236)), GGS_bool (false), GGS_string ("func-").add_operation (temp_21.readProperty_mTypeName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("extension-overriding-getter.galgas4", 238)), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 238)).add_operation (GGS_string ("-"), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 238)).add_operation (temp_22.readProperty_mOverridingExtensionGetterName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("extension-overriding-getter.galgas4", 238)), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 238)), var_selfType_7862, var_baseTypeName_8198, temp_23.readProperty_mOverridingExtensionGetterName ().readProperty_string (), var_returnType_9982, var_returnVariableCppName_10011, var_formalParameterListForGeneration_9918, extensionGetter_definition (var_selfType_7862, inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 245)).readProperty_allTypedPropertyList (), var_semanticInstructionListForGeneration_10079, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 235)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@overridingExtensionGetterAST buildExtensionListMaps'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_overridingExtensionGetterAST::method_buildExtensionListMaps (GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioAbstractExtensionSetterListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioExtensionSetterListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingExtensionSetterListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingAbstractExtensionSetterListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioAbstractExtensionMethodListMapAST */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioExtensionMethodListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingExtensionMethodListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingAbstractExtensionMethodListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioAbstractExtensionGetterListMap */,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioExtensionGetterListMap */,
-                                                                       GGS_genericExtensionMethodListMap & ioArgument_ioOverridingExtensionGetterListMap,
-                                                                       GGS_genericExtensionMethodListMap & /* ioArgument__5F_ioOverridingAbstractExtensionGetterListMap */,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_overridingExtensionGetterAST temp_0 = this ;
-  const GGS_overridingExtensionGetterAST temp_1 = this ;
-  extensionSetter_insertKey (ioArgument_ioOverridingExtensionGetterListMap, temp_0.readProperty_mTypeName ().readProperty_string (), temp_1.readProperty_mOverridingExtensionGetterName (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 267)) ;
-  }
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @overrideExtensionGetterForGeneration.headerKind
-//--------------------------------------------------------------------------------------------------
-
-GGS_headerKind cPtr_overrideExtensionGetterForGeneration::getter_headerKind (Compiler */* inCompiler */
-                                                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_headerKind result ; // Returned variable
-  result = GGS_headerKind::class_func_noHeader (SOURCE_FILE ("extension-overriding-getter.galgas4", 291)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//Overriding extension proc '@overrideExtensionGetterForGeneration appendSpecificImplementation'
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_overrideExtensionGetterForGeneration::method_appendSpecificImplementation (const GGS_unifiedTypeMap /* constinArgument__5F_inTypeMap */,
-                                                                                     GGS_stringset & ioArgument_ioInclusionSet,
-                                                                                     GGS_string & outArgument_outImplementation,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_overrideExtensionGetterForGeneration temp_0 = this ;
-  ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("class-").add_operation (extensionGetter_definition (temp_0.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 300)).readProperty_typeName ().readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("extension-overriding-getter.galgas4", 300)), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 300))  COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 300)) ;
-  GGS_string var_extensionGetterCode_14269 ;
-  {
-  const GGS_overrideExtensionGetterForGeneration temp_1 = this ;
-  const GGS_overrideExtensionGetterForGeneration temp_2 = this ;
-  const GGS_overrideExtensionGetterForGeneration temp_3 = this ;
-  const GGS_overrideExtensionGetterForGeneration temp_4 = this ;
-  const GGS_overrideExtensionGetterForGeneration temp_5 = this ;
-  const GGS_overrideExtensionGetterForGeneration temp_6 = this ;
-  routine_generateExtensionGetter_3F__26__3F__3F__3F__3F__3F__21_ (GGS_string ("cPtr_").add_operation (extensionGetter_definition (temp_1.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 302)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("extension-overriding-getter.galgas4", 302)), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 302)).add_operation (GGS_string ("::getter_"), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 302)).add_operation (temp_2.readProperty_mOverridingExtensionGetterName ().getter_identifierRepresentation (SOURCE_FILE ("extension-overriding-getter.galgas4", 302)), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 302)), ioArgument_ioInclusionSet, temp_3.readProperty_mOverridingExtensionGetterFormalParameterList (), temp_4.readProperty_mSemanticInstructionListForGeneration (), GGS_string ("Compiler"), temp_5.readProperty_mResultType (), temp_6.readProperty_mResultVarCppName (), var_extensionGetterCode_14269, inCompiler  COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 301)) ;
-  }
-  const GGS_overrideExtensionGetterForGeneration temp_7 = this ;
-  const GGS_overrideExtensionGetterForGeneration temp_8 = this ;
-  outArgument_outImplementation = function_overridingExtensionGetterImplementation (extensionGetter_definition (temp_7.readProperty_mReceiverType (), inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 312)).readProperty_typeName ().readProperty_string (), temp_8.readProperty_mOverridingExtensionGetterName (), var_extensionGetterCode_14269, inCompiler COMMA_SOURCE_FILE ("extension-overriding-getter.galgas4", 311)) ;
 }
 

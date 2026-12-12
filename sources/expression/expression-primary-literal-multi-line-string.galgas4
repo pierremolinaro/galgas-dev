@@ -27,14 +27,6 @@ syntax extension galgas4ExpressionSyntax {
                  !@semanticExpressionAST outExpression ) {
     $"""string"""$ (?let literalString)
     outExpression = @multiLineLiteralStringExpressionAST (literalString)
-//    let s0 = """
-//      tddtydtyddytduyfyttydy
-//      vhghfbfbfbfhfbfbfbfb\u{30}
-//    """
-//    let s1 = """
-//      tddtydtyddytduyfyttydy
-//      vhghfbfbfbfhfbfbfbfb\u{30}
-//    #(
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
