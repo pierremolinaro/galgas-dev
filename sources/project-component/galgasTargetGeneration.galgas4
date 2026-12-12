@@ -121,31 +121,6 @@ private proc generateMakefileMinGWOnMacOSXTarget
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateMakefileUnixTarget
-  (let @string inProjectDirectory,
-  ?buildDirName: let @string inBuildDirectoryName,
-  let @string inProjectName ) {
-  let @string dir = inProjectDirectory + "/makefile-unix"
-  dir.makeDirectory ()
-  let s1 = @targetGalgas3GenerationFileWrapper.build_unix (inProjectName, inBuildDirectoryName)
-  s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
-  let s2 = @targetGalgas3GenerationFileWrapper.build_release_unix ()
-  s2.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?*)
-  let s3 = @targetGalgas3GenerationFileWrapper.build_lto_unix ()
-  s3.writeToExecutableFileWhenDifferentContents (dir +"/build+lto.py", ?*)
-  let s4 = @targetGalgas3GenerationFileWrapper.build_debug_unix ()
-  s4.writeToExecutableFileWhenDifferentContents (dir +"/build+debug.py", ?*)
-  let s5 = @targetGalgas3GenerationFileWrapper.build_verbose_unix ()
-  s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?*)
-  let s6 = @targetGalgas3GenerationFileWrapper.install_unix ()
-  s6.writeToExecutableFileWhenDifferentContents (dir +"/install.py", ?*)
-  let s7 = @targetGalgas3GenerationFileWrapper.clean_unix (inProjectName)
-  s7.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
-  @string.deleteFileIfExists (dir + "/makefile")
-}
-
-//--------------------------------------------------------------------------------------------------
-
 private proc generateMakefileLinux32OnMacOSXTarget (
   let @string inProjectDirectory,
   ?buildDirName: let @string inBuildDirectoryName,
@@ -1358,21 +1333,6 @@ private filewrapper @targetGalgas3GenerationFileWrapper : "../+generation-templa
   #textFileExtension "rtf"
   #textFileExtension "py"
 
-//  template clean_macosx : "makefile-macosx/clean.py.galgasTemplate" (?@string PROJECT_NAME)
-//  template build_macosx : "makefile-macosx/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)
-//  template build_verbose_macosx : "makefile-macosx/verbose-build.py.galgasTemplate" ()
-//  template build_debug_macosx : "makefile-macosx/build+debug.py.galgasTemplate" ()
-//  template build_release_macosx : "makefile-macosx/build+release.py.galgasTemplate" ()
-//  template build_lto_macosx : "makefile-macosx/build+lto.py.galgasTemplate" ()
-
-  template clean_unix : "makefile-unix/clean.py.galgasTemplate" (?@string PROJECT_NAME)
-  template build_unix : "makefile-unix/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)
-  template build_verbose_unix : "makefile-unix/verbose-build.py.galgasTemplate" ()
-  template build_debug_unix : "makefile-unix/build+debug.py.galgasTemplate" ()
-  template build_release_unix : "makefile-unix/build+release.py.galgasTemplate" ()
-  template build_lto_unix : "makefile-unix/build+lto.py.galgasTemplate" ()
-  template install_unix : "makefile-unix/install.py.galgasTemplate" ()
-
   template clean_x86linux32_on_mac : "makefile-x86linux32-on-macosx/clean.py.galgasTemplate" (?@string PROJECT_NAME)
   template build_x86linux32_on_mac : "makefile-x86linux32-on-macosx/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)
   template build_verbose_x86linux32_on_mac : "makefile-x86linux32-on-macosx/verbose-build.py.galgasTemplate" ()
@@ -1391,7 +1351,6 @@ private filewrapper @targetGalgas3GenerationFileWrapper : "../+generation-templa
   template build_win32_on_mac : "makefile-win32-on-macosx/build.py.galgasTemplate" (?@string PROJECT_NAME, ?@string BUILD_DIR_NAME)
   template build_verbose_win32_on_mac : "makefile-win32-on-macosx/verbose-build.py.galgasTemplate" ()
   template build_debug_win32_on_mac : "makefile-win32-on-macosx/build+debug.py.galgasTemplate" ()
-
   template build_lto_win32_on_mac : "makefile-win32-on-macosx/build+lto.py.galgasTemplate" ()
 
   template clean_arm64_linux_on_mac : "makefile-arm64-linux-on-macosx/clean.py.galgasTemplate" (?@string PROJECT_NAME)

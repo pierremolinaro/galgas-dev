@@ -6885,7 +6885,6 @@ extern const DirectoryWrapper gWrapperDirectory_3_targetGalgas_33_GenerationFile
 extern const DirectoryWrapper gWrapperDirectory_4_targetGalgas_33_GenerationFileWrapper ;
 extern const DirectoryWrapper gWrapperDirectory_5_targetGalgas_33_GenerationFileWrapper ;
 extern const DirectoryWrapper gWrapperDirectory_6_targetGalgas_33_GenerationFileWrapper ;
-extern const DirectoryWrapper gWrapperDirectory_7_targetGalgas_33_GenerationFileWrapper ;
 
 //--------------------------------------------------------------------------------------------------
 
@@ -6901,9 +6900,6 @@ class GGS_targetGalgas_33_GenerationFileWrapper final {
   public: static class GGS_string class_func_build_5F_debug_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_build_5F_debug_5F_unix (Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_string class_func_build_5F_debug_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
 
@@ -6915,9 +6911,6 @@ class GGS_targetGalgas_33_GenerationFileWrapper final {
 
   public: static class GGS_string class_func_build_5F_lto_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_lto_5F_unix (Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_build_5F_lto_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) ;
@@ -6931,25 +6924,14 @@ class GGS_targetGalgas_33_GenerationFileWrapper final {
   public: static class GGS_string class_func_build_5F_release_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_build_5F_release_5F_unix (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_string class_func_build_5F_release_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                                       COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_build_5F_release_5F_x_38__36_linux_36__34__5F_on_5F_mac (Compiler * inCompiler
                                                                                                       COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_build_5F_unix (const class GGS_string & inOperand0,
-                                                            const class GGS_string & inOperand1,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_string class_func_build_5F_verbose_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_build_5F_verbose_5F_unix (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_build_5F_verbose_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) ;
@@ -6979,10 +6961,6 @@ class GGS_targetGalgas_33_GenerationFileWrapper final {
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_clean_5F_unix (const class GGS_string & inOperand0,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_string class_func_clean_5F_win_33__32__5F_on_5F_mac (const class GGS_string & inOperand0,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) ;
@@ -7007,9 +6985,6 @@ class GGS_targetGalgas_33_GenerationFileWrapper final {
                                                                     COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_install_5F_unix (Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_json_5F_file_5F_list (const class GGS_stringset & inOperand0,
                                                                    const class GGS__5B_string_5D_ & inOperand1,

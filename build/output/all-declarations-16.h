@@ -166,16 +166,6 @@ void routine_generateMakefileMinGWOnMacOSXTarget_3F__3F_buildDirName_3F_ (const 
                                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileUnixTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileUnixTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                 const class GGS_string constinArgument1,
-                                                                 const class GGS_string constinArgument2,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine generateMakefileLinux32OnMacOSXTarget??buildDirName?
 //--------------------------------------------------------------------------------------------------
 
@@ -243,6 +233,16 @@ void routine_generateMakefileMacTarget_3F__3F_buildDirName_3F_ (const class GGS_
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//   Routine generateMakefileUnixTarget??buildDirName?
+//--------------------------------------------------------------------------------------------------
+
+void routine_generateMakefileUnixTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
+                                                                 const class GGS_string constinArgument1,
+                                                                 const class GGS_string constinArgument2,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine updateLIBPMatPath?
 //--------------------------------------------------------------------------------------------------
 
@@ -269,6 +269,57 @@ void routine_transformInstructionListForGrammarAnalysis_3F__26_usedTerminalMap_3
                                                                                                                                   class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & ioArgument4,
                                                                                                                                   Compiler * inCompiler
                                                                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_debug_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_debug_5F_unix (Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_lto_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_lto_5F_unix (Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_release_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_release_5F_unix (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_unix (const class GGS_string & constinArgument0,
+                                         const class GGS_string & constinArgument1,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_verbose_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_verbose_5F_unix (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function clean_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_clean_5F_unix (Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function install_unix
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_install_5F_unix (Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine enterClassMethodWithInputArgument&&?methodName?argType?argName?compilerArgument
@@ -693,23 +744,4 @@ void routine_generateOneBigHeader_3F__3F__26__26_ (const class GGS_string consti
 class GGS_string function_semanticFileHeader (const class GGS__5B_string_5D_ & constinArgument0,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine buildHeader???&&
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildHeader_3F__3F__3F__26__26_ (const class GGS_headerCompositionMap constinArgument0,
-                                              const class GGS_string constinArgument1,
-                                              const class GGS_string constinArgument2,
-                                              class GGS_headerRepartitionMap & ioArgument3,
-                                              class GGS_string & ioArgument4,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function gGroupAmount
-//--------------------------------------------------------------------------------------------------
-
-class GGS_u_33__32_ function_gGroupAmount (Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
 

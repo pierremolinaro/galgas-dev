@@ -29,3 +29,4 @@ from unix_gcc_tools import buildForUnix
 buildForUnix (dictionary, jsonFilePath, "galgas4", "build", goal, maxParallelJobs, maxParallelJobs == 1)
 
 #---------------------------------------------------------------------------------------------------
+

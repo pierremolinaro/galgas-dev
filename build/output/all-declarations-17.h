@@ -10,6 +10,25 @@
 
 
 //--------------------------------------------------------------------------------------------------
+//   Routine buildHeader???&&
+//--------------------------------------------------------------------------------------------------
+
+void routine_buildHeader_3F__3F__3F__26__26_ (const class GGS_headerCompositionMap constinArgument0,
+                                              const class GGS_string constinArgument1,
+                                              const class GGS_string constinArgument2,
+                                              class GGS_headerRepartitionMap & ioArgument3,
+                                              class GGS_string & ioArgument4,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function gGroupAmount
+//--------------------------------------------------------------------------------------------------
+
+class GGS_u_33__32_ function_gGroupAmount (Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine checkBigInteger
 //--------------------------------------------------------------------------------------------------
 
