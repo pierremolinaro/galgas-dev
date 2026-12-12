@@ -1,0 +1,193 @@
+//--------------------------------------------------------------------------------------------------//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//--------------------------------------------------------------------------------------------------
+
+syntax extension galgas4InstructionsSyntax {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //    F U N C T I O N    D E C L A R A T I O N
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+    $func$
+    var isUsefull = false
+    repeat
+    while
+      $#usefull$
+      if isUsefull then
+        error .here : "duplicate attribute" fixit #remove
+      end
+      isUsefull = true
+    end
+    $identifier$ (?let functionName) indexing (functionDefinition)
+    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
+    $->$
+    <type_definition> (!?ioDeclarations, ?let resultTypeName)
+    ${$
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] functionInstructionList)
+    $}$
+    let endOfFunctionInstructionList = @location.here
+    ioDeclarations.mDeclarationList ++= @functionDeclarationAST (
+      !isPredefined: false,
+      functionName,
+      formalInputParameterList,
+      resultTypeName,
+      !usefullFunc: isUsefull,
+      !isPrivate: false,
+      functionInstructionList,
+      endOfFunctionInstructionList
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <declaration> (?!@galgasDeclarationAST ioDeclarations ) {
+    $private$
+    $func$
+    var isUsefull = false
+    repeat
+    while
+      $#usefull$
+      if isUsefull then
+        error .here : "duplicate attribute" fixit #remove
+      end
+      isUsefull = true
+    end
+    $identifier$ (?let functionName) indexing (functionDefinition)
+    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
+    $->$
+    <type_definition> (!?ioDeclarations, ?let resultTypeName)
+    ${$
+    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] functionInstructionList)
+    $}$
+    let endOfFunctionInstructionList = @location.here
+    ioDeclarations.mDeclarationList ++= @functionDeclarationAST (
+      !isPredefined: false,
+      functionName,
+      formalInputParameterList,
+      resultTypeName,
+      !usefullFunc: isUsefull,
+      !isPrivate: true,
+      functionInstructionList,
+      endOfFunctionInstructionList
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//! AST
+//--------------------------------------------------------------------------------------------------
+
+final class @functionDeclarationAST : @externFunctionDeclarationAST {
+  private let [@semanticInstructionAST] mFunctionInstructionList
+  private let @location mEndOfFunctionInstructionList
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  //--- Useful entities graph
+    let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mFunctionName)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    if self.usefullFunc then
+      ioUsefulnessRootEntities ++= nameForUsefulness
+    end
+  //--- Analyse function body
+    let analysisContext = @analysisContext (
+      inSemanticContext,
+      inPredefinedTypes,
+      !selfObjectCppName: "",
+      !selfAvailability: .none,
+      !selfObjectCppPrefixForAccessingProperty: ""
+    )
+    analyzeFunctionBody (
+      nameForUsefulness,
+      !?ioUsefulEntitiesGraph,
+      analysisContext,
+      !?ioTypeMap,
+      self.mFormalArgumentList,
+      self.mFunctionInstructionList,
+      self.mResultTypeName,
+      self.mEndOfFunctionInstructionList,
+      ?signatureIR: let formalInputParameterList,
+      ?let returnType,
+      ?let resultVariableCppName,
+      ?let semanticInstructionListForGeneration
+    )
+  //---
+    ioSemanticDeclarationListForGeneration ++= @functionImplementationForGeneration (
+      !infoMessage: "function " + self.mFunctionName,
+      !generateHeader: true,
+      !implementationCppFileName: "func-" + self.mFunctionName.string.fileNameRepresentation,
+      self.mFunctionName.string,
+      formalInputParameterList,
+      returnType,
+      resultVariableCppName,
+      semanticInstructionListForGeneration
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//! GENERATION
+//--------------------------------------------------------------------------------------------------
+
+final class @functionImplementationForGeneration : @functionPrototypeDeclarationForGeneration {
+  public let @string mResultVariableCppName
+  public let [@semanticInstructionForGeneration] mFunctionInstructionList
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+                                              ?!@stringset ioInclusionSet,
+                                              !@string outImplementation) {
+    ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
+    generateFunction (
+      "function_" + self.mFunctionName.identifierRepresentation,
+      !?ioInclusionSet,
+      self.mFormalArgumentList,
+      self.mFunctionInstructionList,
+      "Compiler",
+      self.mReturnType,
+      self.mResultVariableCppName,
+      !static: false,
+      !const: false,
+      ?let @string code
+    )
+    outImplementation = @semanticComponentGenerationTemplate.functionImplementation (
+      self.mFunctionName,
+      code
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------

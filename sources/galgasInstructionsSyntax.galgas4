@@ -94,75 +94,6 @@ syntax galgas4InstructionsSyntax : galgasScanner4 {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //    F U N C T I O N    D E C L A R A T I O N
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
-    $func$
-    var isUsefull = false
-    repeat
-    while
-      $#usefull$
-      if isUsefull then
-        error .here : "duplicate attribute" fixit #remove
-      end
-      isUsefull = true
-    end
-    $identifier$ (?let functionName) indexing (functionDefinition)
-    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
-    $->$
-    <type_definition> (!?ioDeclarations, ?let resultTypeName)
-    ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] functionInstructionList)
-    $}$
-    let endOfFunctionInstructionList = @location.here
-    ioDeclarations.mDeclarationList ++= @functionDeclarationAST (
-      !isPredefined: false,
-      functionName,
-      formalInputParameterList,
-      resultTypeName,
-      !usefullFunc: isUsefull,
-      functionInstructionList,
-      endOfFunctionInstructionList,
-      !isPrivate: false
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations ) {
-    $private$
-    $func$
-    var isUsefull = false
-    repeat
-    while
-      $#usefull$
-      if isUsefull then
-        error .here : "duplicate attribute" fixit #remove
-      end
-      isUsefull = true
-    end
-    $identifier$ (?let functionName) indexing (functionDefinition)
-    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
-    $->$
-    <type_definition> (!?ioDeclarations, ?let resultTypeName)
-    ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] functionInstructionList)
-    $}$
-    let endOfFunctionInstructionList = @location.here
-    ioDeclarations.mDeclarationList ++= @functionDeclarationAST (
-      !isPredefined: false,
-      functionName,
-      formalInputParameterList,
-      resultTypeName,
-      !usefullFunc: isUsefull,
-      functionInstructionList,
-      endOfFunctionInstructionList,
-      !isPrivate: true
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //    E X T E R N    F U N C T I O N    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -187,7 +118,8 @@ syntax galgas4InstructionsSyntax : galgasScanner4 {
       mActionName,
       formalInputParameterList,
       resultTypeName,
-      !usefullFunc: isUsefull
+      !usefullFunc: isUsefull,
+      !isPrivate: false
     )
   }
 

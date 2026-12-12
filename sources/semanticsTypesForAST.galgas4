@@ -263,18 +263,7 @@ class @externFunctionDeclarationAST : @semanticDeclarationAST {
   public let [@formalInputParameterAST] mFormalArgumentList
   public let @lstring mResultTypeName
   public let @bool usefullFunc #initArgLabel
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//    F U N C T I O N    D E C L A R A T I O N
-//
-//--------------------------------------------------------------------------------------------------
-
-final class @functionDeclarationAST : @externFunctionDeclarationAST {
-  public let [@semanticInstructionAST] mFunctionInstructionList
-  public let @location mEndOfFunctionInstructionList
-  public let @bool isPrivate #initArgLabel
+  private let @bool isPrivate #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

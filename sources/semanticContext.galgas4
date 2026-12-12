@@ -442,11 +442,11 @@ override proc @externFunctionDeclarationAST.enterDeclarationInSemanticContext //
 //--- Result type
   !?ioTypeMap.makeEntry  (self.mResultTypeName, ?let resultTypeIndex)
 //--- Enter function in routine map
-  !?ioSemanticContext.mFunctionMap.insertKey
-    (self.mFunctionName,
+  !?ioSemanticContext.mFunctionMap.insertKey (
+    self.mFunctionName,
     functionSignature,
     resultTypeIndex,
-    false // Is not internal
+    self.isPrivate
   )
 }
 

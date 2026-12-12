@@ -106,7 +106,7 @@ private func grammarRulesInTexDocumentTemplateDocument (?@string DOCUMENT_NAME,
 
 //--------------------------------------------------------------------------------------------------
 
-private func escapeForTex (let @string inString) -> @string {
+func escapeForTex (let @string inString) -> @string {
   result = ""
   for @u32 idx in 0 ..< inString.count do
     let c = inString.characterAtIndex (idx)

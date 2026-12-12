@@ -321,17 +321,6 @@ class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeade
 
 //--------------------------------------------------------------------------------------------------
 //
-//    F U N C T I O N    I M P L E M E N T A T I O N
-//
-//--------------------------------------------------------------------------------------------------
-
-final class @functionImplementationForGeneration : @functionPrototypeDeclarationForGeneration {
-  public let @string mResultVariableCppName
-  public let [@semanticInstructionForGeneration] mFunctionInstructionList
-}
-
-//--------------------------------------------------------------------------------------------------
-//
 //    O N C E    F U N C T I O N    D E C L A R A T I O N
 //
 //--------------------------------------------------------------------------------------------------

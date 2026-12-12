@@ -675,18 +675,3 @@ void routine_analyzeInitializerBody_3F__26__3F__26__3F__3F__3F__21__21_ (const c
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'generateInitializer??&??!'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateInitializer_3F__3F__26__3F__3F__21_ (const class GGS_unifiedTypeMapEntry constinArgument0,
-                                                          const class GGS_string constinArgument1,
-                                                          class GGS_stringset & ioArgument2,
-                                                          const class GGS__5B_formalInputParameterForGeneration_5D_ constinArgument3,
-                                                          const class GGS__5B_semanticInstructionForGeneration_5D_ constinArgument4,
-                                                          class GGS_string & outArgument5,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
