@@ -301,6 +301,19 @@ void routine_compileAfterClauseGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'programFileImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_programFileImplementation (const class GGS__5B_string_5D_ & constinArgument0,
+                                                     const class GGS_string & constinArgument1,
+                                                     const class GGS__5B_programRuleAST_5D_ & constinArgument2,
+                                                     const class GGS_string & constinArgument3,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'checkDiadicOperator?operatorIsHandled??&&'
 //
 //--------------------------------------------------------------------------------------------------

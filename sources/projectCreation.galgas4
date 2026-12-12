@@ -22,23 +22,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//
-//  F I L E W R A P P E R     T E M P L A T E S
-//
-//--------------------------------------------------------------------------------------------------
-
-filewrapper @projectCreationFileWrapper : "+generation-templates/project_creation" {
-//--- Project
-  template PROJECT_project : "+PROJECT.galgas4project.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_cocoa : "PROJECT-cocoa.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_grammar : "PROJECT-grammar.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_lexique : "PROJECT-lexique.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_program : "PROJECT-program.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_semantics : "PROJECT-semantics.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_syntax : "PROJECT-syntax.galgas.galgasTemplate" (?@string PROJECT_NAME)
-}
-
-//--------------------------------------------------------------------------------------------------
 
 proc performProjectCreation (let @string inProjectPath ) {
   let @string projectName = inProjectPath.lastPathComponent
@@ -97,6 +80,23 @@ proc projectCreation (let @string inProjectPath ) {
       performProjectCreation (inProjectPath )
     end
   end
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//  F I L E W R A P P E R     T E M P L A T E S
+//
+//--------------------------------------------------------------------------------------------------
+
+private filewrapper @projectCreationFileWrapper : "+generation-templates/project_creation" {
+//--- Project
+  template PROJECT_project : "+PROJECT.galgas4project.galgasTemplate" (?@string PROJECT_NAME)
+  template PROJECT_cocoa : "PROJECT-cocoa.galgas.galgasTemplate" (?@string PROJECT_NAME)
+  template PROJECT_grammar : "PROJECT-grammar.galgas.galgasTemplate" (?@string PROJECT_NAME)
+  template PROJECT_lexique : "PROJECT-lexique.galgas.galgasTemplate" (?@string PROJECT_NAME)
+  template PROJECT_program : "PROJECT-program.galgas.galgasTemplate" (?@string PROJECT_NAME)
+  template PROJECT_semantics : "PROJECT-semantics.galgas.galgasTemplate" (?@string PROJECT_NAME)
+  template PROJECT_syntax : "PROJECT-syntax.galgas.galgasTemplate" (?@string PROJECT_NAME)
 }
 
 //--------------------------------------------------------------------------------------------------

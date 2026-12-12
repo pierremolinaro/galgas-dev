@@ -34,6 +34,17 @@ class GGS_lstring function_equatableNameForUsefulEntitiesGraph (const class GGS_
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'grammarRulesInTexDocumentTemplateDocument'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_grammarRulesInTexDocumentTemplateDocument (const class GGS_string & constinArgument0,
+                                                                     const class GGS_string & constinArgument1,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'emitProductionRulesInTexFile?????'
 //
 //--------------------------------------------------------------------------------------------------
