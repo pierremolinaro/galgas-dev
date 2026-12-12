@@ -1646,16 +1646,16 @@ GGS_string function_programFileImplementation (const GGS__5B_string_5D_ & consti
       str0.appendCString (" (sourceFilePath, commonCompiler COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          case kExecutionModeLexicalAnalysisOnly :\n") ;
-      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \"--mode=lexical-only\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
+      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=lexical-only\\\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          case kExecutionModeSyntaxAnalysisOnly :\n") ;
-      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \"--mode=syntax-only\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
+      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=syntax-only\\\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          case kExecutionModeIndexing :\n") ;
-      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \"--mode=indexing\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
+      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=indexing\\\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          case kExecutionModeLatex :\n") ;
-      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \"--mode=latex\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
+      str0.appendCString ("            commonCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=latex\\\" option: no grammar in program RULE\" COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          }\n") ;
       }

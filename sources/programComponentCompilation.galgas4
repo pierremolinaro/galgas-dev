@@ -341,16 +341,16 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
             )#            routine_#(!("programRule_" + IDX.string).identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLexicalAnalysisOnly :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=lexical-only\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
+            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=lexical-only\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeSyntaxAnalysisOnly :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=syntax-only\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
+            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=syntax-only\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeIndexing :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=indexing\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
+            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=indexing\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLatex :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=latex\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
+            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=latex\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          }\n#(
             else
