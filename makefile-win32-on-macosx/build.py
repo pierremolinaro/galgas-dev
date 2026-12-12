@@ -29,3 +29,4 @@ from mingw32_on_macosx_gcc_tools import buildForWin32OnMacOSX
 buildForWin32OnMacOSX (dictionary, jsonFilePath, "galgas4", "build", goal, maxParallelJobs, maxParallelJobs == 1)
 
 #---------------------------------------------------------------------------------------------------
+

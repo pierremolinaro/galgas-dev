@@ -10,6 +10,38 @@
 
 
 //--------------------------------------------------------------------------------------------------
+//  Function kForbiddenKeysForStruct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_stringset function_kForbiddenKeysForStruct (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function structTypeHeader1
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_structTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                const class GGS_string & constinArgument1,
+                                                const class GGS__5B_typedProperty_5D_ & constinArgument2,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function structTypeSpecificImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_structTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                            const class GGS_string & constinArgument1,
+                                                            const class GGS__5B_typedProperty_5D_ & constinArgument2,
+                                                            const class GGS__5B_typedProperty_5D_ & constinArgument3,
+                                                            const class GGS_string & constinArgument4,
+                                                            const class GGS_bool & constinArgument5,
+                                                            const class GGS_bool & constinArgument6,
+                                                            const class GGS_bool & constinArgument7,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //  Function makeEmbeddedTypeName
 //--------------------------------------------------------------------------------------------------
 
@@ -322,41 +354,4 @@ class GGS_string function_generateClassInstanceMethodDeclaration (const class GG
                                                                   const class GGS_methodQualifier & constinArgument3,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function externTypeHeader1
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_externTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                const class GGS_string & constinArgument1,
-                                                const class GGS_string & constinArgument2,
-                                                const class GGS_string & constinArgument3,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine checkextensionSetterDefinitionForClass??????
-//--------------------------------------------------------------------------------------------------
-
-void routine_checkextensionSetterDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                             const class GGS_string constinArgument1,
-                                                                             const class GGS_lstring constinArgument2,
-                                                                             const class GGS_descendantClassListMap constinArgument3,
-                                                                             const class GGS_genericExtensionMethodListMap constinArgument4,
-                                                                             const class GGS_unifiedTypeMap constinArgument5,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine checkExtensionMethodDefinitionForClass??????
-//--------------------------------------------------------------------------------------------------
-
-void routine_checkExtensionMethodDefinitionForClass_3F__3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                             const class GGS_string constinArgument1,
-                                                                             const class GGS_lstring constinArgument2,
-                                                                             const class GGS_descendantClassListMap constinArgument3,
-                                                                             const class GGS_genericExtensionMethodListMap constinArgument4,
-                                                                             const class GGS_unifiedTypeMap constinArgument5,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
 

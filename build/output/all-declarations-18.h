@@ -10,26 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine addExtensions????&&??isClass&&&&?acceptSetters
-//--------------------------------------------------------------------------------------------------
-
-void routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (const class GGS_extensionInitializerForBuildingContext constinArgument0,
-                                                                                                    const class GGS_extensionMethodMapForBuildingContext constinArgument1,
-                                                                                                    const class GGS_extensionGetterMapForBuildingContext constinArgument2,
-                                                                                                    const class GGS_extensionSetterMapForBuildingContext constinArgument3,
-                                                                                                    class GGS_semanticContext & ioArgument4,
-                                                                                                    class GGS_unifiedTypeMap & ioArgument5,
-                                                                                                    const class GGS_lstring constinArgument6,
-                                                                                                    const class GGS_bool constinArgument7,
-                                                                                                    class GGS_initializerMap & ioArgument8,
-                                                                                                    class GGS_getterMap & ioArgument9,
-                                                                                                    class GGS_setterMap & ioArgument10,
-                                                                                                    class GGS_instanceMethodMap & ioArgument11,
-                                                                                                    const class GGS_bool constinArgument12,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine handleNonTerminalDeclarations&?
 //--------------------------------------------------------------------------------------------------
 
@@ -195,6 +175,50 @@ void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_loca
                                                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//  Function build_arm64_linux_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_arm_36__34__5F_linux_5F_on_5F_mac (const class GGS_string & constinArgument0,
+                                                                      const class GGS_string & constinArgument1,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_debug_arm64_linux_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_debug_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_lto_arm64_linux_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_lto_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+                                                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_release_arm64_linux_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_release_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_verbose_arm64_linux_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_verbose_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function clean_arm64_linux_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_clean_5F_arm_36__34__5F_linux_5F_on_5F_mac (Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine performProjectCreation?
 //--------------------------------------------------------------------------------------------------
 
@@ -308,4 +332,48 @@ class GGS_string function_build_5F_verbose_5F_macosx (Compiler * inCompiler
 
 class GGS_string function_clean_5F_macosx (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_debug_win32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_debug_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_lto_win32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_lto_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_release_win32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_release_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_verbose_win32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_verbose_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_win32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_win_33__32__5F_on_5F_mac (const class GGS_string & constinArgument0,
+                                                             const class GGS_string & constinArgument1,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function clean_win32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_clean_5F_win_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) ;
 

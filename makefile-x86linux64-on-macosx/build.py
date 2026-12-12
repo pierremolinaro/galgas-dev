@@ -29,3 +29,4 @@ from x86linux_on_macosx_gcc_tools_64 import buildForLinux64OnMacOSX
 buildForLinux64OnMacOSX (dictionary, jsonFilePath, "galgas4", "build", goal, maxParallelJobs, maxParallelJobs == 1)
 
 #---------------------------------------------------------------------------------------------------
+
