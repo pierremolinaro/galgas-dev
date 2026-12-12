@@ -274,7 +274,7 @@ class @externFunctionDeclarationAST : @semanticDeclarationAST {
 final class @functionDeclarationAST : @externFunctionDeclarationAST {
   public let [@semanticInstructionAST] mFunctionInstructionList
   public let @location mEndOfFunctionInstructionList
-  public let @bool mIsInternal
+  public let @bool isPrivate #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

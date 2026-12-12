@@ -323,6 +323,7 @@ void extensionMethod_checkAutomatonStates (const class GGS_localVarManager inObj
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
 //
 //Parser class 'templateSyntax' declaration
@@ -884,6 +885,15 @@ void routine_println_3F_ (const class GGS_string constinArgument0,
 void routine_print_3F_ (const class GGS_string constinArgument0,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'gSyntaxDirectedTranslationResultVarName'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_gSyntaxDirectedTranslationResultVarName (Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //

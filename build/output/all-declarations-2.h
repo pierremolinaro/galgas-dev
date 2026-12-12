@@ -109,6 +109,7 @@ class GGS_projectBuildOption final : public AC_GALGAS_root {
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_projectBuildOption ;
 
+
 //--------------------------------------------------------------------------------------------------
 //
 //Parser class 'projectComponentSyntax' declaration

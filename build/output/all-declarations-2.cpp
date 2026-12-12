@@ -728,8 +728,6 @@ const GALGAS_TypeDescriptor * GGS_projectSettings::staticTypeDescriptor (void) c
   return & kTypeDescriptor_GALGAS_projectSettings ;
 }
 
-
-
 //------------------------------------------------------------------------------------------------
 
 void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_component_5F_start_5F_symbol_i0_ (GGS_projectSettings & outArgument_outProject,

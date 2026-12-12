@@ -56,20 +56,18 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression
-    (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
-    ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-    ?inferenceType: let @unifiedTypeMapEntry _inType,
-    let @analysisContext inAnalysisContext,
-                                  ?!@unifiedTypeMap ioTypeMap,
-    ?!@localVarManager ioVariableMap,
-    !@semanticExpressionForGeneration outExpression
-  ) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap ioTypeMap,
+                                           ?!@localVarManager ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
     let usefulnessName = functionNameForUsefulEntitiesGraph (self.mFunctionName)
     !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: usefulnessName)
   //--- Retrieve function features
-    inAnalysisContext.semanticContext.mFunctionMap.searchKey
-      (self.mFunctionName,
+    inAnalysisContext.semanticContext.mFunctionMap.searchKey (
+      self.mFunctionName,
       ?let [@functionSignatureElement] functionSignature,
       ?let @unifiedTypeMapEntry resultType,
       ?let @bool isInternal
@@ -78,7 +76,7 @@ final class @functionCallExpressionAST : @semanticExpressionAST {
     if isInternal then
       let procDeclarationLocation = inAnalysisContext.semanticContext.mFunctionMap.locationForKey (self.mFunctionName.string)
       if self.mFunctionName.location.file != procDeclarationLocation.file then
-        error self.mFunctionName : "this proc is internal to '" + procDeclarationLocation.file + "' file"
+        error self.mFunctionName : "this function is private to '" + procDeclarationLocation.file + "' file"
       end
     end
   //--- Analyze effective parameters

@@ -31,6 +31,48 @@ void routine_analyzeInitializerInvocation_3F__26__3F__3F__26__26__3F__3F__3F__21
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'templateLexiqueCppHeader'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_templateLexiqueCppHeader (const class GGS_string & constinArgument0,
+                                                    const class GGS_string & constinArgument1,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'templateLexiqueCppImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_templateLexiqueCppImplementation (const class GGS_string & constinArgument0,
+                                                            const class GGS_string & constinArgument1,
+                                                            const class GGS_lexicalExplicitTokenListMapMap & constinArgument2,
+                                                            const class GGS_stringset & constinArgument3,
+                                                            const class GGS__5B_templateDelimitorAST_5D_ & constinArgument4,
+                                                            const class GGS__5B_terminalAST_5D_ & constinArgument5,
+                                                            const class GGS_string & constinArgument6,
+                                                            const class GGS__5B_templateReplacementAST_5D_ & constinArgument7,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'templateLexiqueSwiftuiImplementationZone'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_templateLexiqueSwiftuiImplementationZone (const class GGS_string & constinArgument0,
+                                                                    const class GGS_string & constinArgument1,
+                                                                    const class GGS__5B_terminalAST_5D_ & constinArgument2,
+                                                                    const class GGS__5B_templateDelimitorAST_5D_ & constinArgument3,
+                                                                    const class GGS__5B_templateReplacementAST_5D_ & constinArgument4,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'semanticAnalysisOfSyntaxComponent?&?????&?????!'
 //
 //--------------------------------------------------------------------------------------------------

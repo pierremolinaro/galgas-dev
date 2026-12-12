@@ -379,6 +379,22 @@ void routine_enterClassMethodWithStringInputArgument_26__26__3F_classMethod_3F_a
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'syntaxAnalyserClassDeclaration'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_syntaxAnalyserClassDeclaration (const class GGS_string & constinArgument0,
+                                                          const class GGS_string & constinArgument1,
+                                                          const class GGS_nonterminalMap & constinArgument2,
+                                                          const class GGS__5B_ruleDeclarationAST_5D_ & constinArgument3,
+                                                          const class GGS__5B_u_33__32__5D_ & constinArgument4,
+                                                          const class GGS_bool & constinArgument5,
+                                                          const class GGS_bool & constinArgument6,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Function 'syntaxSignatureOfInstructionList'
 //
 //--------------------------------------------------------------------------------------------------

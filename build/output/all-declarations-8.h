@@ -4318,23 +4318,23 @@ class GGS_functionDeclarationAST : public GGS_externFunctionDeclarationAST {
 
   public: class GGS_location readProperty_mEndOfFunctionInstructionList (void) const ;
 
-  public: class GGS_bool readProperty_mIsInternal (void) const ;
+  public: class GGS_bool readProperty_isPrivate (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_functionDeclarationAST init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_ (const class GGS_bool & inOperand0,
-                                                                                                         const class GGS_lstring & inOperand1,
-                                                                                                         const class GGS__5B_formalInputParameterAST_5D_ & inOperand2,
-                                                                                                         const class GGS_lstring & inOperand3,
-                                                                                                         const class GGS_bool & inOperand4,
-                                                                                                         const class GGS__5B_semanticInstructionAST_5D_ & inOperand5,
-                                                                                                         const class GGS_location & inOperand6,
-                                                                                                         const class GGS_bool & inOperand7,
-                                                                                                         Compiler * inCompiler
-                                                                                                         COMMA_LOCATION_ARGS) ;
+  public: static GGS_functionDeclarationAST init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_isPrivate (const class GGS_bool & inOperand0,
+                                                                                                                  const class GGS_lstring & inOperand1,
+                                                                                                                  const class GGS__5B_formalInputParameterAST_5D_ & inOperand2,
+                                                                                                                  const class GGS_lstring & inOperand3,
+                                                                                                                  const class GGS_bool & inOperand4,
+                                                                                                                  const class GGS__5B_semanticInstructionAST_5D_ & inOperand5,
+                                                                                                                  const class GGS_location & inOperand6,
+                                                                                                                  const class GGS_bool & inOperand7,
+                                                                                                                  Compiler * inCompiler
+                                                                                                                  COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_functionDeclarationAST & inOperand) const ;
 
@@ -4372,15 +4372,15 @@ class cPtr_functionDeclarationAST : public cPtr_externFunctionDeclarationAST {
   #endif
 
 //--------------------------------- Initializers
-  public: void functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_ (const class GGS_bool & inOperand0,
-                                                                                                   const class GGS_lstring & inOperand1,
-                                                                                                   const class GGS__5B_formalInputParameterAST_5D_ & inOperand2,
-                                                                                                   const class GGS_lstring & inOperand3,
-                                                                                                   const class GGS_bool & inOperand4,
-                                                                                                   const class GGS__5B_semanticInstructionAST_5D_ & inOperand5,
-                                                                                                   const class GGS_location & inOperand6,
-                                                                                                   const class GGS_bool & inOperand7,
-                                                                                                   Compiler * inCompiler) ;
+  public: void functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_isPrivate (const class GGS_bool & inOperand0,
+                                                                                                            const class GGS_lstring & inOperand1,
+                                                                                                            const class GGS__5B_formalInputParameterAST_5D_ & inOperand2,
+                                                                                                            const class GGS_lstring & inOperand3,
+                                                                                                            const class GGS_bool & inOperand4,
+                                                                                                            const class GGS__5B_semanticInstructionAST_5D_ & inOperand5,
+                                                                                                            const class GGS_location & inOperand6,
+                                                                                                            const class GGS_bool & inOperand7,
+                                                                                                            Compiler * inCompiler) ;
 
 
 //--- Extension proc semanticAnalysis
@@ -4398,7 +4398,7 @@ class cPtr_functionDeclarationAST : public cPtr_externFunctionDeclarationAST {
 //--- Properties
   public: GGS__5B_semanticInstructionAST_5D_ mProperty_mFunctionInstructionList ;
   public: GGS_location mProperty_mEndOfFunctionInstructionList ;
-  public: GGS_bool mProperty_mIsInternal ;
+  public: GGS_bool mProperty_isPrivate ;
 
 
 //--- Default constructor
@@ -4412,7 +4412,7 @@ class cPtr_functionDeclarationAST : public cPtr_externFunctionDeclarationAST {
                                        const GGS_bool & in_usefullFunc,
                                        const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                        const GGS_location & in_mEndOfFunctionInstructionList,
-                                       const GGS_bool & in_mIsInternal,
+                                       const GGS_bool & in_isPrivate,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 

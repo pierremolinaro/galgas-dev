@@ -124,7 +124,7 @@ syntax galgas4InstructionsSyntax : galgasScanner4 {
       !usefullFunc: isUsefull,
       functionInstructionList,
       endOfFunctionInstructionList,
-      false // private
+      !isPrivate: false
     )
   }
 
@@ -158,7 +158,7 @@ syntax galgas4InstructionsSyntax : galgasScanner4 {
       !usefullFunc: isUsefull,
       functionInstructionList,
       endOfFunctionInstructionList,
-      true // private
+      !isPrivate: true
     )
   }
 

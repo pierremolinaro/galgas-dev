@@ -202,59 +202,6 @@ class cPtr_templateLexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Filewrapper templateLexiqueGenerationTemplates
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_templateLexiqueGenerationTemplates ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_templateLexiqueGenerationTemplates final {
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_cppHeader (const class GGS_string & inOperand0,
-                                                        const class GGS_string & inOperand1,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_cppImplementation (const class GGS_string & inOperand0,
-                                                                const class GGS_string & inOperand1,
-                                                                const class GGS_lexicalExplicitTokenListMapMap & inOperand2,
-                                                                const class GGS_stringset & inOperand3,
-                                                                const class GGS__5B_templateDelimitorAST_5D_ & inOperand4,
-                                                                const class GGS__5B_terminalAST_5D_ & inOperand5,
-                                                                const class GGS_string & inOperand6,
-                                                                const class GGS__5B_templateReplacementAST_5D_ & inOperand7,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_swiftuiImplementationZone (const class GGS_string & inOperand0,
-                                                                        const class GGS_string & inOperand1,
-                                                                        const class GGS_string & inOperand2,
-                                                                        const class GGS__5B_terminalAST_5D_ & inOperand3,
-                                                                        const class GGS__5B_templateDelimitorAST_5D_ & inOperand4,
-                                                                        const class GGS__5B_templateReplacementAST_5D_ & inOperand5,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyIndexMap map
 //--------------------------------------------------------------------------------------------------
 
@@ -874,57 +821,6 @@ class GGS_ruleLabelImplementationAST final : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Filewrapper syntaxFileGenerationTemplate
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_syntaxFileGenerationTemplate ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_syntaxFileGenerationTemplate final {
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_syntaxAnalyserClassDeclaration (const class GGS_string & inOperand0,
-                                                                             const class GGS_string & inOperand1,
-                                                                             const class GGS_nonterminalMap & inOperand2,
-                                                                             const class GGS__5B_ruleDeclarationAST_5D_ & inOperand3,
-                                                                             const class GGS__5B_u_33__32__5D_ & inOperand4,
-                                                                             const class GGS_bool & inOperand5,
-                                                                             const class GGS_bool & inOperand6,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_syntaxFileImplementationGalgas_33_ (const class GGS_stringset & inOperand0,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'gSyntaxDirectedTranslationResultVarName'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_gSyntaxDirectedTranslationResultVarName (Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------------------------------------------------------------------------

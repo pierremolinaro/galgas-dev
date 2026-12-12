@@ -67,7 +67,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
       selectMethodList ++= idx
       idx += 1
     end
-    outHeader = @syntaxFileGenerationTemplate.syntaxAnalyserClassDeclaration (
+    outHeader = syntaxAnalyserClassDeclaration (
       self.mSyntaxComponentName,
       self.mLexiqueName.identifierRepresentation,
       self.mNonterminalDeclarationMap,
@@ -84,7 +84,7 @@ final class @syntaxDeclarationForGeneration : @semanticDeclarationForGeneration 
                                               ?!@stringset ioInclusionSet,
                                               !@string outImplementation ) {
     ioInclusionSet ++= "syntax-" + self.mSyntaxComponentName.fileNameRepresentation
-    outImplementation = @syntaxFileGenerationTemplate.syntaxFileImplementationGalgas3 (@())
+    outImplementation = ""
   //---
     let lexiqueCppName = "Lexique_" + self.mLexiqueName.identifierRepresentation
     for ruleDeclaration in self.mRuleDeclarationList do

@@ -20,6 +20,75 @@ void routine_performProjectCreation_3F_ (const class GGS_string constinArgument0
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'projectCreation_cocoa'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_cocoa (const class GGS_string & constinArgument0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'projectCreation_grammar'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_grammar (const class GGS_string & constinArgument0,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'projectCreation_lexique'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_lexique (const class GGS_string & constinArgument0,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'projectCreation_program'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_program (const class GGS_string & constinArgument0,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'projectCreation_project'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_project (const class GGS_string & constinArgument0,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'projectCreation_semantics'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_semantics (Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'projectCreation_syntax'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_projectCreation_5F_syntax (const class GGS_string & constinArgument0,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'projectCreation?'
 //
 //--------------------------------------------------------------------------------------------------

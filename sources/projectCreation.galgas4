@@ -25,22 +25,22 @@
 
 proc performProjectCreation (let @string inProjectPath ) {
   let @string projectName = inProjectPath.lastPathComponent
-  let s1 = @projectCreationFileWrapper.PROJECT_project (projectName)
+  let s1 = projectCreation_project (projectName)
   s1.writeToFile (inProjectPath +"/+" +projectName +".galgas4project")
 //--- galgas_sources
   let @string galgas_sources_DIR = inProjectPath + "/sources"
   galgas_sources_DIR.makeDirectory ()
-  let s2 = @projectCreationFileWrapper.PROJECT_cocoa (projectName)
+  let s2 = projectCreation_cocoa (projectName)
   s2.writeToFile (galgas_sources_DIR +"/" +projectName +"-cocoa.galgas4")
-  let s3 = @projectCreationFileWrapper.PROJECT_grammar (projectName)
+  let s3 = projectCreation_grammar (projectName)
   s3.writeToFile (galgas_sources_DIR +"/" +projectName +"-grammar.galgas4")
-  let s4 = @projectCreationFileWrapper.PROJECT_lexique (projectName)
+  let s4 = projectCreation_lexique (projectName)
   s4.writeToFile (galgas_sources_DIR +"/" +projectName +"-lexique.galgas4")
-  let s6 = @projectCreationFileWrapper.PROJECT_program (projectName)
+  let s6 = projectCreation_program (projectName)
   s6.writeToFile (galgas_sources_DIR +"/" +projectName +"-program.galgas")
-  let s7 = @projectCreationFileWrapper.PROJECT_semantics (projectName)
+  let s7 = projectCreation_semantics ()
   s7.writeToFile (galgas_sources_DIR +"/" +projectName +"-semantics.galgas4")
-  let s8 = @projectCreationFileWrapper.PROJECT_syntax (projectName)
+  let s8 = projectCreation_syntax (projectName)
   s8.writeToFile (galgas_sources_DIR +"/" +projectName +"-syntax.galgas4")
 //---
   if not @buildOptionValue.quiet then
@@ -84,20 +84,219 @@ proc projectCreation (let @string inProjectPath ) {
 
 //--------------------------------------------------------------------------------------------------
 //
-//  F I L E W R A P P E R     T E M P L A T E S
+//  T E M P L A T E S
 //
 //--------------------------------------------------------------------------------------------------
 
-private filewrapper @projectCreationFileWrapper : "+generation-templates/project_creation" {
-//--- Project
-  template PROJECT_project : "+PROJECT.galgas4project.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_cocoa : "PROJECT-cocoa.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_grammar : "PROJECT-grammar.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_lexique : "PROJECT-lexique.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_program : "PROJECT-program.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_semantics : "PROJECT-semantics.galgas.galgasTemplate" (?@string PROJECT_NAME)
-  template PROJECT_syntax : "PROJECT-syntax.galgas.galgasTemplate" (?@string PROJECT_NAME)
+private func projectCreation_project (@string PROJECT_NAME) -> @string {
+  result = """
+#productName : #(!PROJECT_NAME.utf8RepresentationEscapingQuestionMark)#
+#version : 0.0.1
+
+#makefile-unix
+#makefile-macosx
+#makefile-x86linux32-on-macosx
+#makefile-x86linux64-on-macosx
+#makefile-arm64-linux-on-macosx
+#makefile-win32-on-macosx
+
+#codeblocks-windows
+#codeblocks-linux32
+#codeblocks-linux64
+
+#macSwiftApp
+#macAppBundleBaseName : "fr.unknown"
+
+#lexical-style keywordsStyle : "Keywords"
+#lexical-style integerStyle : "Integer Constants"
+#lexical-style stringStyle : "String Constants"
+#lexical-style delimitersStyle : "Delimiters"
+#lexical-style commentStyle : "Comments"
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
 
+private func projectCreation_cocoa (@string PROJECT_NAME) -> @string {
+  result = """
+gui cocoa {
+
+  with lexique #(!PROJECT_NAME)#_lexique {
+    fileExtension: "#(!PROJECT_NAME)#"
+    title: "Source"
+    blockComment : "#"
+  }
+
+}
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func projectCreation_grammar (@string PROJECT_NAME) -> @string {
+  result = """
+grammar #(!PROJECT_NAME)#_grammar "LL1" {
+  syntax #(!PROJECT_NAME)#_syntax
+  <start_symbol> ()
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func projectCreation_lexique (@string PROJECT_NAME) -> @string {
+  result = """
+lexique #(!PROJECT_NAME)#_lexique {
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Identifiers and keywords
+//-----------------------------------------------------------------------------------------------------------------------
+
+var @string tokenString
+
+case $identifier$ ! tokenString #errorMessage "an identifier"
+
+//--- This is the keyword list
+list keyWordList style keywordsStyle #errorMessage "the '%K' keyword" {
+  "begin",
+  "end"
+}
+
+rule 'a'->'z' |  'A'->'Z' {
+  repeat
+    enterCharacterIntoString (!?tokenString !*)
+  while 'a'->'z' | 'A'->'Z' | '_' | '0'->'9' :
+  end
+  send #searchString tokenString in keyWordList default $identifier$
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Literal decimal integers
+//-----------------------------------------------------------------------------------------------------------------------
+
+var @u32 uint32value
+case $integer$ !uint32value style integerStyle #errorMessage "a 32-bit unsigned decimal number"
+
+#errorMessage decimalNumberTooLarge : "decimal number too large"
+#errorMessage internalError : "internal error"
+
+rule '0'->'9' {
+  enterCharacterIntoString (!?tokenString !*)
+  repeat
+  while '0'->'9' :
+    enterCharacterIntoString (!?tokenString !*)
+  while '_' :
+  end
+  convertDecimalStringToU32 (!tokenString !?uint32value error decimalNumberTooLarge, internalError)
+  send $integer$
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Literal character strings
+//-----------------------------------------------------------------------------------------------------------------------
+
+case $"string"$ ! tokenString style stringStyle #nonAtomicSelection #errorMessage "a character string constant \\"...\\""
+
+#errorMessage incorrectStringEnd : "string does not end with '\\"'"
+
+rule '"' {
+  repeat
+   while ' ' | '!' | '#'-> '\\u{FFFD}' :
+    enterCharacterIntoString (!?tokenString !*)
+  end
+  select
+  case '"' :
+    send $"string"$
+  default
+    error incorrectStringEnd
+  end
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Delimiters
+//-----------------------------------------------------------------------------------------------------------------------
+
+list delimitorsList style delimitersStyle #errorMessage "the '%K' delimitor" {
+  ":",    ",",    ";",   "!",  "{",  "}", "->", "@", "*", "-"
+}
+
+rule list delimitorsList
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Comments
+//-----------------------------------------------------------------------------------------------------------------------
+
+case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
+rule "//" {
+  repeat
+  while '\\u{1}' -> '\\u{9}' | '\\u{B}' | '\\u{C}' | '\\u{E}' -> '\\u{FFFD}' :
+  end
+  drop $comment$
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+//   Separators
+//-----------------------------------------------------------------------------------------------------------------------
+
+rule '\\u{1}' -> ' ' {
+}
+
+//-----------------------------------------------------------------------------------------------------------------------
+
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func projectCreation_program (@string PROJECT_NAME) -> @string {
+  result = """
+//--- Prologue routine
+before {
+}
+
+//--- 'when' clauses
+case . "#(!PROJECT_NAME)#"
+message "a source text file with the .#(!PROJECT_NAME)# extension"
+grammar #(!PROJECT_NAME)#_grammar
+?sourceFilePath:@lstring inSourceFile {
+  grammar #(!PROJECT_NAME)#_grammar () in inSourceFile
+}
+
+//--- Epilogue routine
+after {
+}
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func projectCreation_semantics () -> @string {
+  result = """
+
+// ADD YOUR CODE
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func projectCreation_syntax (@string PROJECT_NAME) -> @string {
+  result = """
+syntax #(!PROJECT_NAME)#_syntax : #(!PROJECT_NAME)#_lexique {
+
+rule <start_symbol> () {
+  // ADD YOUR SYNTAX INSTRUCTIONS
+}
+
+// ADD OTHER RULES
+
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

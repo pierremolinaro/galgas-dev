@@ -7518,19 +7518,19 @@ GGS_externFunctionDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_functionDeclarationAST GGS_functionDeclarationAST::
-init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_ (const GGS_bool & in_isPredefined,
-                                                             const GGS_lstring & in_mFunctionName,
-                                                             const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                             const GGS_lstring & in_mResultTypeName,
-                                                             const GGS_bool & in_usefullFunc,
-                                                             const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                                             const GGS_location & in_mEndOfFunctionInstructionList,
-                                                             const GGS_bool & in_mIsInternal,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) {
+init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_isPrivate (const GGS_bool & in_isPredefined,
+                                                                      const GGS_lstring & in_mFunctionName,
+                                                                      const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
+                                                                      const GGS_lstring & in_mResultTypeName,
+                                                                      const GGS_bool & in_usefullFunc,
+                                                                      const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
+                                                                      const GGS_location & in_mEndOfFunctionInstructionList,
+                                                                      const GGS_bool & in_isPrivate,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) {
   cPtr_functionDeclarationAST * object = nullptr ;
   macroMyNew (object, cPtr_functionDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_ (in_isPredefined, in_mFunctionName, in_mFormalArgumentList, in_mResultTypeName, in_usefullFunc, in_mFunctionInstructionList, in_mEndOfFunctionInstructionList, in_mIsInternal, inCompiler) ;
+  object->functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_isPrivate (in_isPredefined, in_mFunctionName, in_mFormalArgumentList, in_mResultTypeName, in_usefullFunc, in_mFunctionInstructionList, in_mEndOfFunctionInstructionList, in_isPrivate, inCompiler) ;
   const GGS_functionDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -7539,15 +7539,15 @@ init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_ (const GGS_bool & in
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_functionDeclarationAST::
-functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_ (const GGS_bool & in_isPredefined,
-                                                                                    const GGS_lstring & in_mFunctionName,
-                                                                                    const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                                    const GGS_lstring & in_mResultTypeName,
-                                                                                    const GGS_bool & in_usefullFunc,
-                                                                                    const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                                                                    const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                                    const GGS_bool & in_mIsInternal,
-                                                                                    Compiler * /* inCompiler */) {
+functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__21_isPrivate (const GGS_bool & in_isPredefined,
+                                                                                             const GGS_lstring & in_mFunctionName,
+                                                                                             const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
+                                                                                             const GGS_lstring & in_mResultTypeName,
+                                                                                             const GGS_bool & in_usefullFunc,
+                                                                                             const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
+                                                                                             const GGS_location & in_mEndOfFunctionInstructionList,
+                                                                                             const GGS_bool & in_isPrivate,
+                                                                                             Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mFunctionName = in_mFunctionName ;
   mProperty_mFormalArgumentList = in_mFormalArgumentList ;
@@ -7555,7 +7555,7 @@ functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21__21__2
   mProperty_usefullFunc = in_usefullFunc ;
   mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
   mProperty_mEndOfFunctionInstructionList = in_mEndOfFunctionInstructionList ;
-  mProperty_mIsInternal = in_mIsInternal ;
+  mProperty_isPrivate = in_isPrivate ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7590,13 +7590,13 @@ GGS_location GGS_functionDeclarationAST::readProperty_mEndOfFunctionInstructionL
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_functionDeclarationAST::readProperty_mIsInternal (void) const {
+GGS_bool GGS_functionDeclarationAST::readProperty_isPrivate (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_bool () ;
   }else{
     cPtr_functionDeclarationAST * p = (cPtr_functionDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_functionDeclarationAST) ;
-    return p->mProperty_mIsInternal ;
+    return p->mProperty_isPrivate ;
   }
 }
 
@@ -7608,7 +7608,7 @@ cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (Compiler * inCompiler 
 cPtr_externFunctionDeclarationAST (inCompiler COMMA_THERE),
 mProperty_mFunctionInstructionList (),
 mProperty_mEndOfFunctionInstructionList (),
-mProperty_mIsInternal () {
+mProperty_isPrivate () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7620,13 +7620,13 @@ cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (const GGS_bool & in_is
                                                           const GGS_bool & in_usefullFunc,
                                                           const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                           const GGS_location & in_mEndOfFunctionInstructionList,
-                                                          const GGS_bool & in_mIsInternal,
+                                                          const GGS_bool & in_isPrivate,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) :
 cPtr_externFunctionDeclarationAST (in_isPredefined, in_mFunctionName, in_mFormalArgumentList, in_mResultTypeName, in_usefullFunc, inCompiler COMMA_THERE),
 mProperty_mFunctionInstructionList (),
 mProperty_mEndOfFunctionInstructionList (),
-mProperty_mIsInternal () {
+mProperty_isPrivate () {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mFunctionName = in_mFunctionName ;
   mProperty_mFormalArgumentList = in_mFormalArgumentList ;
@@ -7634,7 +7634,7 @@ mProperty_mIsInternal () {
   mProperty_usefullFunc = in_usefullFunc ;
   mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
   mProperty_mEndOfFunctionInstructionList = in_mEndOfFunctionInstructionList ;
-  mProperty_mIsInternal = in_mIsInternal ;
+  mProperty_isPrivate = in_isPrivate ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7660,7 +7660,7 @@ void cPtr_functionDeclarationAST::description (String & ioString,
   ioString.appendCString (", ") ;
   mProperty_mEndOfFunctionInstructionList.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
-  mProperty_mIsInternal.description (ioString, inIndentation+1) ;
+  mProperty_isPrivate.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
 }
 
@@ -7668,7 +7668,7 @@ void cPtr_functionDeclarationAST::description (String & ioString,
 
 AbstractPtrClass * cPtr_functionDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_functionDeclarationAST (mProperty_isPredefined, mProperty_mFunctionName, mProperty_mFormalArgumentList, mProperty_mResultTypeName, mProperty_usefullFunc, mProperty_mFunctionInstructionList, mProperty_mEndOfFunctionInstructionList, mProperty_mIsInternal, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_functionDeclarationAST (mProperty_isPredefined, mProperty_mFunctionName, mProperty_mFormalArgumentList, mProperty_mResultTypeName, mProperty_usefullFunc, mProperty_mFunctionInstructionList, mProperty_mEndOfFunctionInstructionList, mProperty_isPrivate, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -7680,7 +7680,7 @@ AbstractPtrClass * cPtr_functionDeclarationAST::duplicate (Compiler * inCompiler
     cPtr_externFunctionDeclarationAST::printNonNullClassInstanceProperties () ;
     mProperty_mFunctionInstructionList.printNonNullClassInstanceProperties ("mFunctionInstructionList") ;
     mProperty_mEndOfFunctionInstructionList.printNonNullClassInstanceProperties ("mEndOfFunctionInstructionList") ;
-    mProperty_mIsInternal.printNonNullClassInstanceProperties ("mIsInternal") ;
+    mProperty_isPrivate.printNonNullClassInstanceProperties ("isPrivate") ;
   }
 #endif
 

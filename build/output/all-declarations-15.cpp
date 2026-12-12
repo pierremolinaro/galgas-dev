@@ -836,8 +836,6 @@ void extensionMethod_checkAutomatonStates (const GGS_localVarManager inObject,
 }
 
 
-
-
 //------------------------------------------------------------------------------------------------
 
 void cParser_templateSyntax::rule_templateSyntax_expression_5F_template_i0_ (GGS_templateExpressionAST & outArgument_outExpression,

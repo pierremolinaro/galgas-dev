@@ -1,4 +1,0 @@
-% for (key) in INCLUSION_SET do
-    %#include "%!key%.h"\n%
-  end%
-

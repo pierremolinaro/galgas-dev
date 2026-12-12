@@ -292,12 +292,12 @@ override proc @templateLexiqueComponentAST.semanticAnalysis
 //-------------------------------------- Build header and Cpp contents
   if @application.errorCount == 0 then
   //--- Header
-    let headerContents = @templateLexiqueGenerationTemplates.cppHeader (
+    let headerContents = templateLexiqueCppHeader (
        self.mLexiqueComponentName.string.identifierRepresentation,
        self.mLexiqueSuperComponentName.string.identifierRepresentation
     )
   //--- Cpp
-    let cppContents = @templateLexiqueGenerationTemplates.cppImplementation (
+    let cppContents = templateLexiqueCppImplementation (
       self.mLexiqueComponentName.string.identifierRepresentation,
       self.mLexiqueSuperComponentName.string.identifierRepresentation,
       lexiqueAnalysisContext.mLexicalTokenListMap,
@@ -308,8 +308,7 @@ override proc @templateLexiqueComponentAST.semanticAnalysis
       self.mTemplateReplacementList
     )
   //--- SwiftUI implementation
-    let swiftuiImplementation = @templateLexiqueGenerationTemplates.swiftuiImplementationZone (
-      "lexique-" + self.mLexiqueComponentName.string.fileNameRepresentation + "-swiftui",
+    let swiftuiImplementation = templateLexiqueSwiftuiImplementationZone (
       self.mLexiqueComponentName.string,
       self.mLexiqueSuperComponentName.string,
       terminalList,
@@ -334,31 +333,390 @@ override proc @templateLexiqueComponentAST.semanticAnalysis
 //         G E N E R A T I O N    T E M P L A T E S
 //--------------------------------------------------------------------------------------------------
 
-private filewrapper @templateLexiqueGenerationTemplates : "+generation-templates/lexique_generation" {
-  template cppHeader : "template_lexique_header_template_zone_2.h.galgasTemplate" (
-    ?@string LEXIQUE_IDENTIFIER,
-    ?@string SUPER_LEXIQUE_IDENTIFIER
-  )
+private func templateLexiqueCppHeader (@string LEXIQUE_IDENTIFIER,
+                                       @string SUPER_LEXIQUE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//
+//#(!"LEXIQUE " + LEXIQUE_IDENTIFIER)#
+//
+//--------------------------------------------------------------------------------------------------
+//                       T O K E N    C L A S S
+//--------------------------------------------------------------------------------------------------
 
-  template cppImplementation : "template_lexique_implementation-galgas3.cpp.galgasTemplate" (
-    ?@string LEXIQUE_IDENTIFIER,
-    ?@string SUPER_LEXIQUE_IDENTIFIER,
-    ?@lexicalExplicitTokenListMapMap LEXICAL_TOKEN_LIST_MAP,
-    ?@stringset STRINGS_IN_EXPLICIT_RULES,
-    ?[@templateDelimitorAST] TEMPLATE_DELIMITOR_LIST,
-    ?[@terminalAST] TERMINAL_LIST,
-    ?@string LEXIQUE_COMPONENT_NAME,
-    ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST
-  )
+typedef cTokenFor_#(!SUPER_LEXIQUE_IDENTIFIER)# cTokenFor_#(!LEXIQUE_IDENTIFIER)# ;
 
-  template swiftuiImplementationZone : "template_lexique_swiftui_implementation.swift.galgasTemplate" (
-    ?@string LEXIQUE_HEADER_FILE_NAME,
-    ?@string LEXIQUE_CLASS_NAME,
-    ?@string SUPER_LEXIQUE_CLASS_NAME,
-    ?[@terminalAST] TERMINAL_LIST,
-    ?[@templateDelimitorAST] TEMPLATE_DELIMITOR_LIST,
-    ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST
-  )
+//--------------------------------------------------------------------------------------------------
+//                     S C A N N E R    C L A S S
+//--------------------------------------------------------------------------------------------------
+
+class Lexique_#(!LEXIQUE_IDENTIFIER)# : public Lexique_#(!SUPER_LEXIQUE_IDENTIFIER)# {
+
+//--- Scanner mode for template scanner
+  private: int32_t mMatchedTemplateDelimiterIndex ;
+
+//--- Constructors
+  public: Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceFileName,
+              #(!^)#const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+              #(!^)#const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+              #(!^)#const TemplateDelimiter inTemplateReplacementArray [],
+              #(!^)#const int32_t inTemplateReplacementArrayCount
+              #(!^)#COMMA_LOCATION_ARGS) ;
+
+  public: Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceString,
+              #(!^)#const String & inStringForError,
+              #(!^)#const std::initializer_list <utf32> & inOpenTemplateDelimiter,
+              #(!^)#const std::initializer_list <utf32> & inCloseTemplateDelimiter,
+              #(!^)#const TemplateDelimiter inTemplateReplacementArray [],
+              #(!^)#const int32_t inTemplateReplacementArrayCount
+              #(!^)#COMMA_LOCATION_ARGS) ;
+
+//--- Instrospection
+  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
+
+//--- Declaring a protected virtual destructor enables the compiler to raise
+//    an error if a direct delete is performed; only the static proc
+//    SharedObject::detachPointer may invoke delete.
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    protected: virtual ~ Lexique_#(!LEXIQUE_IDENTIFIER)# (void) { }
+  #endif
+
+//--- Parse lexical token
+  protected: virtual bool parseLexicalToken (void) override ;
+} ;
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------
+
+private func templateLexiqueCppImplementation (@string LEXIQUE_IDENTIFIER,
+                                               ?@string SUPER_LEXIQUE_IDENTIFIER,
+                                               ?@lexicalExplicitTokenListMapMap LEXICAL_TOKEN_LIST_MAP,
+                                               ?@stringset STRINGS_IN_EXPLICIT_RULES,
+                                               ?[@templateDelimitorAST] TEMPLATE_DELIMITOR_LIST,
+                                               ?[@terminalAST] TERMINAL_LIST,
+                                               ?@string LEXIQUE_COMPONENT_NAME,
+                                               ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//     L E X I Q U E
+//--------------------------------------------------------------------------------------------------
+
+#include "utf32.h"
+#include "LexiqueIntrospection.h"
+
+//--------------------------------------------------------------------------------------------------
+
+Lexique_#(!LEXIQUE_IDENTIFIER)#::Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceFileName,
+              #(!^)#const std::initializer_list <utf32> & /* inOpenTemplateDelimiter */,
+              #(!^)#const std::initializer_list <utf32> & /* inCloseTemplateDelimiter */,
+              #(!^)#const TemplateDelimiter /* inTemplateReplacementArray*/ [],
+              #(!^)#const int32_t /* inTemplateReplacementArrayCount */
+              #(!^)#COMMA_LOCATION_ARGS) :
+Lexique_#(!SUPER_LEXIQUE_IDENTIFIER)# (inCallerCompiler, inSourceFileName, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_THERE),
+mMatchedTemplateDelimiterIndex (-1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+Lexique_#(!LEXIQUE_IDENTIFIER)#::Lexique_#(!LEXIQUE_IDENTIFIER)# (#(?^)#Compiler * inCallerCompiler,
+              #(!^)#const String & inSourceString,
+              #(!^)#const String & inStringForError,
+              #(!^)#const std::initializer_list <utf32> & /* inOpenTemplateDelimiter */,
+              #(!^)#const std::initializer_list <utf32> & /* inCloseTemplateDelimiter */,
+              #(!^)#const TemplateDelimiter /* inTemplateReplacementArray*/ [],
+              #(!^)#const int32_t /* inTemplateReplacementArrayCount */
+              #(!^)#COMMA_LOCATION_ARGS) :
+Lexique_#(!SUPER_LEXIQUE_IDENTIFIER)# (inCallerCompiler, inSourceString, inStringForError, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_THERE),
+mMatchedTemplateDelimiterIndex (-1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+//                      U N I C O D E    S T R I N G S
+//--------------------------------------------------------------------------------------------------
+#(
+  for (key) in STRINGS_IN_EXPLICIT_RULES do
+   if key.count > 0 then
+   )#\n//--- Unicode string for '$#(!key.utf8RepresentationWithoutDelimiters)#$'\n#(
+   )#static const std::initializer_list <utf32> kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!key.identifierRepresentation)# = #( !key.utf32Representation (!withZeroTerminator: false))# ;\n#(
+   end
+  end
+)#
+//--------------------------------------------------------------------------------------------------
+//                           Template Delimiters
+//--------------------------------------------------------------------------------------------------
+
+#( for (delimitor) in TEMPLATE_DELIMITOR_LIST
+    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray [#(!TEMPLATE_DELIMITOR_LIST.count.string)#] = {\n#(
+    do )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!delimitor.mStartString.string.identifierRepresentation)#, #(!delimitor.mStartString.string.count.string)#, #(
+      if delimitor.mEndString.string.count == 0 then
+        )#{}, 0,#(
+      else
+        )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!delimitor.mEndString.string.identifierRepresentation)#, #(!delimitor.mEndString.string.count.string)#,#(
+      end
+      )# nullptr, #(
+      !(not delimitor.mPreservesStartDelimiter).cString
+      )#)#(
+    between )#,\n#(
+    after )#\n} ;\n#(
+  end
+)#
+//--------------------------------------------------------------------------------------------------
+//                           Template Replacements
+//--------------------------------------------------------------------------------------------------
+
+#( for (rep) in TEMPLATE_REPLACEMENT_LIST
+    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [#(!TEMPLATE_REPLACEMENT_LIST.count.string)#] = {\n#(
+    do
+      )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!rep.mMatchString.string.identifierRepresentation)#, #(!rep.mMatchString.string.count.string)#, #(
+      )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!rep.mReplacementString.string.identifierRepresentation)#, #(!rep.mReplacementString.string.count.string)#, #(
+      if rep.mReplacementFunction.string.count == 0 then
+        )#nullptr#(
+      else
+        )#scanner_routine_#(!rep.mReplacementFunction.string
+      end
+      )#, true)#(
+    between )#,\n#(
+    after )#\n} ;\n#(
+  end
+)#
+//--------------------------------------------------------------------------------------------------
+//            Terminal Symbols as end of script in template mark
+//--------------------------------------------------------------------------------------------------
+
+#( for (terminal) in TERMINAL_LIST
+    before )#static const bool #(!LEXIQUE_IDENTIFIER)#_kEndOfScriptInTemplateArray [#(!TERMINAL_LIST.count.string)#] = {\n#(
+    do )#  #(!terminal.isEndOfTemplateMark.cString)# /* #(!terminal.mTerminalName.string)# */#(
+    between )#,\n#(
+    after )#\n} ;\n#(
+  end
+)#
+//--------------------------------------------------------------------------------------------------
+//               P A R S E    L E X I C A L    T O K E N
+//--------------------------------------------------------------------------------------------------
+
+bool Lexique_#(!LEXIQUE_IDENTIFIER)#::parseLexicalToken (void) {
+  cTokenFor_#(!LEXIQUE_IDENTIFIER)# token ;
+  token.mTokenCode = -1 ;
+  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\\0')) {
+    if ((mMatchedTemplateDelimiterIndex >= 0)
+        && (#(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray [mMatchedTemplateDelimiterIndex].mEndStringLength > 0)
+        && (mCurrentChar.u32 () != '\\0')) {
+      const bool foundEndDelimitor = testForInputUTF32String (#(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray [mMatchedTemplateDelimiterIndex].mEndString,
+                                                               true) ;
+      if (foundEndDelimitor) {
+        mMatchedTemplateDelimiterIndex = -1 ;
+      }
+    }
+    while ((mMatchedTemplateDelimiterIndex < 0) && (mCurrentChar.u32 () != '\\0')) {
+      int32_t replacementIndex = 0 ;
+      while (replacementIndex >= 0) {
+        replacementIndex = findTemplateDelimiterIndex (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray, #(!TEMPLATE_REPLACEMENT_LIST.count.string)#) ;
+        if (replacementIndex >= 0) {
+          if (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [replacementIndex].mReplacementFunction == nullptr) {
+            token.mTemplateStringBeforeToken.appendString (#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [replacementIndex].mEndString) ;
+          }else{
+            String s ;
+            while (notTestForInputUTF32String (
+              {#(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [replacementIndex].mEndString},
+              true,
+               kEndOfSourceLexicalErrorMessage
+               COMMA_HERE
+            )) {
+              s.appendChar (previousChar ()) ;
+            }
+            #(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [replacementIndex].mReplacementFunction (*this, s, token.mTemplateStringBeforeToken) ;
+          }
+        }
+      }
+      mMatchedTemplateDelimiterIndex = findTemplateDelimiterIndex (#(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray, #(!TEMPLATE_DELIMITOR_LIST.count.string)#) ;
+      if (mMatchedTemplateDelimiterIndex < 0) {
+        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;
+        advance () ;
+      }
+    }
+    if ((mMatchedTemplateDelimiterIndex >= 0) && (mCurrentChar.u32 () != '\\0')) {
+      internalParseLexicalToken (token) ;
+    }
+    if ((token.mTokenCode > 0) && #(!LEXIQUE_IDENTIFIER)#_kEndOfScriptInTemplateArray [token.mTokenCode - 1]) {
+      mMatchedTemplateDelimiterIndex = -1 ;
+    }
+  }
+  if (mCurrentChar.u32 () == '\\0') {
+    token.mTokenCode = 0 ;
+    enterToken (token) ;
+  }
+  return token.mTokenCode > 0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//                         I N T R O S P E C T I O N
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_string_5D_ Lexique_#(!LEXIQUE_IDENTIFIER)#::symbols (LOCATION_ARGS) {
+  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+#(for (terminal) in TERMINAL_LIST
+  do )#  result.plusPlusAssignOperation (GGS_string (#(!terminal.mTerminalName.string.utf8RepresentationEscapingQuestionMark)#) COMMA_HERE) ;\n#(
+  end
+)#  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void getKeywordLists_#(!LEXIQUE_IDENTIFIER)# (GenericUniqueArray <String> & #(
+if LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* ioList */#( else )#ioList#( end
+)#) {
+#(
+for (lkey, *, *, *) in LEXICAL_TOKEN_LIST_MAP do
+  )#  ioList.appendObject (#(!LEXIQUE_COMPONENT_NAME + ":" + lkey.string.utf8RepresentationEscapingQuestionMark)#) ;\n#(
+end
+)#}
+
+//--------------------------------------------------------------------------------------------------
+
+static void getKeywordsForIdentifier_#(!LEXIQUE_IDENTIFIER)# (#(?^)#const String & #(if LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* inIdentifier */#( else )#inIdentifier#( end)#,
+     #(!^)#bool & #(if LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* ioFound */#( else )#ioFound#( end)#,
+     #(!^)#GenericUniqueArray <String> & #(if LEXICAL_TOKEN_LIST_MAP.count == 0 then )#/* ioList */#( else )#ioList#( end
+)#) {
+#(
+for (lkey, *, mTokenSortedList, *) in LEXICAL_TOKEN_LIST_MAP do
+  )#  if (inIdentifier == #(!LEXIQUE_COMPONENT_NAME + ":" + lkey.string.utf8RepresentationEscapingQuestionMark)#) {\n#(
+  )#    ioFound = true ;\n#(
+  for (token) in mTokenSortedList do
+    )#    ioList.appendObject (#(!token.mName.utf8RepresentationEscapingQuestionMark)#) ;\n#(
+  end
+  )#    ioList.sortArrayUsingCompareMethod() ;\n#(
+  )#  }\n#(
+end
+)#}
+
+//--------------------------------------------------------------------------------------------------
+
+static LexiqueIntrospection lexiqueIntrospection_#(!LEXIQUE_IDENTIFIER)#
+__attribute__ ((used))
+__attribute__ ((unused)) (getKeywordLists_#(!LEXIQUE_IDENTIFIER)#, getKeywordsForIdentifier_#(!LEXIQUE_IDENTIFIER)#) ;
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func templateLexiqueSwiftuiImplementationZone (?@string LEXIQUE_CLASS_NAME,
+                                                       ?@string SUPER_LEXIQUE_CLASS_NAME,
+                                                       ?[@terminalAST] TERMINAL_LIST,
+                                                       ?[@templateDelimitorAST] TEMPLATE_DELIMITOR_LIST,
+                                                       ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST) -> @string {
+  result = """
+import SwiftUI
+
+//--------------------------------------------------------------------------------------------------
+//                           Template Replacements
+//--------------------------------------------------------------------------------------------------
+
+#(if TEMPLATE_REPLACEMENT_LIST.count > 0 then
+)#fileprivate let kTemplateReplacementArray_#(!LEXIQUE_CLASS_NAME.identifierRepresentation)# : [String] = [
+#(
+for (rep) in TEMPLATE_REPLACEMENT_LIST
+  do )#  #(!rep.mMatchString.string.utf8RepresentationEscapingQuestionMark
+  between )#,\n#(
+end)#
+]
+#(end)#
+//--------------------------------------------------------------------------------------------------
+//                           Template Delimiters
+//--------------------------------------------------------------------------------------------------
+
+#(if TEMPLATE_DELIMITOR_LIST.count > 0 then
+)#fileprivate let kTemplateDefinitionArray_#(!LEXIQUE_CLASS_NAME.identifierRepresentation)# : [TemplateDelimiter] = [
+#(
+for (delimitor) in TEMPLATE_DELIMITOR_LIST
+  do  )#  TemplateDelimiter (startString: #(!delimitor.mStartString.string.utf8RepresentationEscapingQuestionMark)#, endString: #(
+      if delimitor.mEndString.string.count == 0 then
+        )#nil#(
+      else
+        !delimitor.mEndString.string.utf8RepresentationEscapingQuestionMark
+      end
+      )#, discardStartString: #(
+      !(not delimitor.mPreservesStartDelimiter).cString
+      )#)#(
+  between )#,\n#(
+end)#
+]
+#(end)#
+//--------------------------------------------------------------------------------------------------
+//            Terminal Symbols as end of script in template mark
+//--------------------------------------------------------------------------------------------------
+
+#( for (terminal) in TERMINAL_LIST
+    before )#fileprivate let kEndOfScriptInTemplateArray_#(!LEXIQUE_CLASS_NAME.identifierRepresentation)# : [Bool] = [\n#(
+    do )#  #(!terminal.isEndOfTemplateMark.cString)# /* #(!terminal.mTerminalName.string)# */#(
+    between )#,\n#(
+    after )#\n]\n#(
+  end
+)#
+
+//--------------------------------------------------------------------------------------------------
+
+/* func #(!LEXIQUE_CLASS_NAME)#_lexiqueIdentifier () -> String {
+  return "#(!LEXIQUE_CLASS_NAME)#"
+} */
+
+//--------------------------------------------------------------------------------------------------
+//   Template Scanner Class
+//--------------------------------------------------------------------------------------------------
+
+class ScannerFor_#(!LEXIQUE_CLASS_NAME)# : ScannerFor_#(!SUPER_LEXIQUE_CLASS_NAME)# {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func isTemplateLexique () -> Bool { true }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //   Lexical analysis
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func parseLexicalTokenForLexicalColoring () -> LexicalToken {
+    let startLocation = self.currentLocation
+    if let idx = self.mEndTemplateDelimiterIndex,
+       self.testForInputString (kTemplateDefinitionArray_galgasTemplateScanner [idx].endString, advance: true) {
+      self.mEndTemplateDelimiterIndex = nil
+    }
+    if self.mEndTemplateDelimiterIndex != nil {
+      return super.parseLexicalTokenForLexicalColoring ()
+    }else{ // In template string, find code start string
+      while self.mEndTemplateDelimiterIndex == nil, self.currentChar != 0 {
+        var idx = 0
+        while self.mEndTemplateDelimiterIndex == nil, idx < kTemplateDefinitionArray_galgasTemplateScanner.count {
+          if self.testForInputString (kTemplateDefinitionArray_galgasTemplateScanner [idx].startString, advance: true) {
+            self.mEndTemplateDelimiterIndex = idx
+          }
+          idx += 1
+        }
+        if self.mEndTemplateDelimiterIndex == nil {
+          self.advance ()
+        }
+      }
+      return LexicalToken (
+        range: NSRange (location: startLocation, length: self.currentLocation - startLocation),
+        tokenCode: #(!SUPER_LEXIQUE_CLASS_NAME)#_2_TEMPLATE,
+        templateDelimiterIndex: self.mEndTemplateDelimiterIndex
+      )
+    }
+  }
+  
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+

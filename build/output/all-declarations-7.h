@@ -5877,62 +5877,6 @@ class cPtr_lexicalErrorInstructionAST : public cPtr_lexicalInstructionAST {
 } ;
 
 
-
-//--------------------------------------------------------------------------------------------------
-// Filewrapper projectCreationFileWrapper
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-
-//--------------------------------------------------------------------------------------------------
-
-extern const DirectoryWrapper gWrapperDirectory_0_projectCreationFileWrapper ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_projectCreationFileWrapper final {
-//-- Start of package generic part
-
-//--------------------------------- GALGAS class getters
-  public: static class GGS_string class_func_PROJECT_5F_cocoa (const class GGS_string & inOperand0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_PROJECT_5F_grammar (const class GGS_string & inOperand0,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_PROJECT_5F_lexique (const class GGS_string & inOperand0,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_PROJECT_5F_program (const class GGS_string & inOperand0,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_PROJECT_5F_project (const class GGS_string & inOperand0,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_PROJECT_5F_semantics (const class GGS_string & inOperand0,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_PROJECT_5F_syntax (const class GGS_string & inOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
-
-//--------------------------------- Class Methods
-
-} ;
-
 //--------------------------------------------------------------------------------------------------
 //
 //Extension func '@location sourceFile' (as function)
