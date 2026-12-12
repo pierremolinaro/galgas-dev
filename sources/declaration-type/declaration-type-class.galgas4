@@ -522,10 +522,8 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
       if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
       self.mCurrentTypedAttributeList
     )
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
-      selfTypeDefinition.typeName.string,
+    outHeader += unifiedClassBodyForType (
       self.mSelfTypeEntry.identifierRepresentation,
-      selfTypeDefinition.isConcrete,
       selfTypeDefinition.initializerMap,
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.getterMap,

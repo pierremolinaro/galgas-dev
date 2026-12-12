@@ -775,10 +775,8 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
       self.mElementTypeEntry.identifierRepresentation,
       selfTypeDefinition.features.generateCppObjectComparison
     )
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
-      selfTypeDefinition.typeName.string,
+    outHeader += unifiedClassBodyForType (
       self.mSelfTypeEntry.identifierRepresentation,
-      selfTypeDefinition.isConcrete,
       selfTypeDefinition.initializerMap,
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.getterMap,

@@ -445,10 +445,8 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
       self.constantList,
       hasAssociatedValues
     )
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
-      selfTypeDefinition.typeName.string,
+    outHeader += unifiedClassBodyForType (
       selfTypeDefinition.typeName.string.identifierRepresentation,
-      selfTypeDefinition.isConcrete,
       selfTypeDefinition.initializerMap,
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.getterMap,

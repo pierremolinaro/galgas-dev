@@ -170,9 +170,7 @@ final class @buildOptionTypeForGeneration : @semanticTypeForGeneration {
       self.u32BuildOptionArray,
       self.stringBuildOptionArray
     )
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForPackage (
-      selfTypeDefinition.typeName.string,
-      self.mSelfTypeEntry.identifierRepresentation,
+    outHeader += unifiedClassBodyForPackage (
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.classMethodMap
     )

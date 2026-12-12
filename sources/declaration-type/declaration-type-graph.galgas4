@@ -561,10 +561,8 @@ final class @graphDeclarationForGeneration : @semanticTypeForGeneration {
       self.mLStringArrayType,
       self.mStringArrayType
     )
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
-      selfTypeDefinition.typeName.string,
+    outHeader += unifiedClassBodyForType (
       self.mSelfTypeEntry.identifierRepresentation,
-      selfTypeDefinition.isConcrete,
       selfTypeDefinition.initializerMap,
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.getterMap,

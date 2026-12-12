@@ -415,8 +415,9 @@ GGS_actualParameterAST UpEnumerator__5B_actualParameterAST_5D_::current_entry (L
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[actualParameterAST] generic code implementation
+// @" + [actualParameterAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualParameterAST_5D_ ("[actualParameterAST]",
@@ -487,8 +488,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @actualParameterAST generic code implementation
+// @" + actualParameterAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterAST ("actualParameterAST",
@@ -916,8 +918,9 @@ GGS_semanticInstructionForGeneration UpEnumerator__5B_semanticInstructionForGene
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[semanticInstructionForGeneration] generic code implementation
+// @" + [semanticInstructionForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticInstructionForGeneration_5D_ ("[semanticInstructionForGeneration]",
@@ -988,8 +991,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @semanticInstructionForGeneration generic code implementation
+// @" + semanticInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticInstructionForGeneration ("semanticInstructionForGeneration",
@@ -1417,8 +1421,9 @@ GGS_actualParameterForGeneration UpEnumerator__5B_actualParameterForGeneration_5
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[actualParameterForGeneration] generic code implementation
+// @" + [actualParameterForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualParameterForGeneration_5D_ ("[actualParameterForGeneration]",
@@ -1555,8 +1560,9 @@ ComparisonResult GGS_unifiedTypeMapEntry::objectCompare (const GGS_unifiedTypeMa
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unifiedTypeMapEntry generic code implementation
+// @" + unifiedTypeMapEntry generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry ("unifiedTypeMapEntry",
@@ -1984,8 +1990,9 @@ GGS_abstractSyntaxInstructionForGrammarAnalysis UpEnumerator__5B_abstractSyntaxI
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[abstractSyntaxInstructionForGrammarAnalysis] generic code implementation
+// @" + [abstractSyntaxInstructionForGrammarAnalysis] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ("[abstractSyntaxInstructionForGrammarAnalysis]",
@@ -2078,8 +2085,9 @@ mProperty_mStartLocation () {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @abstractSyntaxInstructionForGrammarAnalysis generic code implementation
+// @" + abstractSyntaxInstructionForGrammarAnalysis generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractSyntaxInstructionForGrammarAnalysis ("abstractSyntaxInstructionForGrammarAnalysis",
@@ -2172,8 +2180,9 @@ mProperty_mInstructionLocation () {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @syntaxInstructionAST generic code implementation
+// @" + syntaxInstructionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxInstructionAST ("syntaxInstructionAST",
@@ -2244,8 +2253,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @semanticExpressionAST generic code implementation
+// @" + semanticExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionAST ("semanticExpressionAST",
@@ -2338,8 +2348,9 @@ mProperty_mInstructionLocation () {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @syntaxInstructionForGeneration generic code implementation
+// @" + syntaxInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxInstructionForGeneration ("syntaxInstructionForGeneration",
@@ -2451,8 +2462,9 @@ mProperty_mLocation () {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @semanticExpressionForGeneration generic code implementation
+// @" + semanticExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionForGeneration ("semanticExpressionForGeneration",
@@ -2695,8 +2707,9 @@ void GGS_fixitElementAST::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST generic code implementation
+// @" + fixitElementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST ("fixitElementAST",
@@ -3124,8 +3137,9 @@ GGS_fixitElementAST UpEnumerator__5B_fixitElementAST_5D_::current_entry (LOCATIO
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[fixitElementAST] generic code implementation
+// @" + [fixitElementAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_fixitElementAST_5D_ ("[fixitElementAST]",
@@ -3398,8 +3412,9 @@ void GGS_fixitElementForGeneration::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration generic code implementation
+// @" + fixitElementForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration ("fixitElementForGeneration",
@@ -3827,8 +3842,9 @@ GGS_fixitElementForGeneration UpEnumerator__5B_fixitElementForGeneration_5D_::cu
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[fixitElementForGeneration] generic code implementation
+// @" + [fixitElementForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_fixitElementForGeneration_5D_ ("[fixitElementForGeneration]",
@@ -4108,8 +4124,9 @@ AbstractPtrClass * cPtr_errorInstructionForGeneration::duplicate (Compiler * inC
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @errorInstructionForGeneration generic code implementation
+// @" + errorInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_errorInstructionForGeneration ("errorInstructionForGeneration",
@@ -4537,8 +4554,9 @@ GGS_formalParameterSignatureElement UpEnumerator__5B_formalParameterSignatureEle
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[formalParameterSignatureElement] generic code implementation
+// @" + [formalParameterSignatureElement] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterSignatureElement_5D_ ("[formalParameterSignatureElement]",
@@ -4689,8 +4707,9 @@ AbstractPtrClass * cPtr_procCallInstructionForGeneration::duplicate (Compiler * 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @procCallInstructionForGeneration generic code implementation
+// @" + procCallInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_procCallInstructionForGeneration ("procCallInstructionForGeneration",
@@ -4847,8 +4866,9 @@ void GGS_opAssignmentOperator::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @opAssignmentOperator generic code implementation
+// @" + opAssignmentOperator generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_opAssignmentOperator ("opAssignmentOperator",
@@ -5219,8 +5239,9 @@ AbstractPtrClass * cPtr_opAssignInstructionForGeneration::duplicate (Compiler * 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @opAssignInstructionForGeneration generic code implementation
+// @" + opAssignInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_opAssignInstructionForGeneration ("opAssignInstructionForGeneration",
@@ -5459,8 +5480,9 @@ AbstractPtrClass * cPtr_plusPlusAssignInstructionForGeneration::duplicate (Compi
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @plusPlusAssignInstructionForGeneration generic code implementation
+// @" + plusPlusAssignInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_plusPlusAssignInstructionForGeneration ("plusPlusAssignInstructionForGeneration",
@@ -5655,8 +5677,9 @@ AbstractPtrClass * cPtr_warningInstructionForGeneration::duplicate (Compiler * i
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @warningInstructionForGeneration generic code implementation
+// @" + warningInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_warningInstructionForGeneration ("warningInstructionForGeneration",
@@ -5727,8 +5750,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @abstractGrammarInstructionSyntaxDirectedTranslationResult generic code implementation
+// @" + abstractGrammarInstructionSyntaxDirectedTranslationResult generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractGrammarInstructionSyntaxDirectedTranslationResult ("abstractGrammarInstructionSyntaxDirectedTranslationResult",
@@ -5874,8 +5898,9 @@ AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationResultNone::d
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionSyntaxDirectedTranslationResultNone generic code implementation
+// @" + grammarInstructionSyntaxDirectedTranslationResultNone generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultNone ("grammarInstructionSyntaxDirectedTranslationResultNone",
@@ -6004,8 +6029,9 @@ AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationDropResult::d
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionSyntaxDirectedTranslationDropResult generic code implementation
+// @" + grammarInstructionSyntaxDirectedTranslationDropResult generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationDropResult ("grammarInstructionSyntaxDirectedTranslationDropResult",
@@ -6134,8 +6160,9 @@ AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar::
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionSyntaxDirectedTranslationResultInVar generic code implementation
+// @" + grammarInstructionSyntaxDirectedTranslationResultInVar generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInVar ("grammarInstructionSyntaxDirectedTranslationResultInVar",
@@ -6286,8 +6313,9 @@ AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationResultInDecla
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar generic code implementation
+// @" + grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar ("grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar",
@@ -6438,8 +6466,9 @@ AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationResultInDecla
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst generic code implementation
+// @" + grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst ("grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst",
@@ -6722,8 +6751,9 @@ AbstractPtrClass * cPtr_grammarInstructionWithSourceFileForGeneration::duplicate
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionWithSourceFileForGeneration generic code implementation
+// @" + grammarInstructionWithSourceFileForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionWithSourceFileForGeneration ("grammarInstructionWithSourceFileForGeneration",
@@ -7028,8 +7058,9 @@ AbstractPtrClass * cPtr_grammarInstructionWithSourceExpressionForGeneration::dup
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarInstructionWithSourceExpressionForGeneration generic code implementation
+// @" + grammarInstructionWithSourceExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarInstructionWithSourceExpressionForGeneration ("grammarInstructionWithSourceExpressionForGeneration",
@@ -7457,8 +7488,9 @@ GGS_semanticInstructionAST UpEnumerator__5B_semanticInstructionAST_5D_::current_
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[semanticInstructionAST] generic code implementation
+// @" + [semanticInstructionAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticInstructionAST_5D_ ("[semanticInstructionAST]",
@@ -7675,8 +7707,9 @@ AbstractPtrClass * cPtr_loopInstructionWithVariantForGeneration::duplicate (Comp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @loopInstructionWithVariantForGeneration generic code implementation
+// @" + loopInstructionWithVariantForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithVariantForGeneration ("loopInstructionWithVariantForGeneration",
@@ -7763,8 +7796,9 @@ ComparisonResult GGS_methodKind::objectCompare (const GGS_methodKind & inOperand
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @methodKind generic code implementation
+// @" + methodKind generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_methodKind ("methodKind",
@@ -8192,8 +8226,9 @@ GGS_CommaSeparatedExpressionElement UpEnumerator__5B_CommaSeparatedExpressionEle
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[CommaSeparatedExpressionElement] generic code implementation
+// @" + [CommaSeparatedExpressionElement] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionElement_5D_ ("[CommaSeparatedExpressionElement]",
@@ -8621,8 +8656,9 @@ GGS_ifTestForGeneration UpEnumerator__5B_ifTestForGeneration_5D_::current_entry 
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[ifTestForGeneration] generic code implementation
+// @" + [ifTestForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ifTestForGeneration_5D_ ("[ifTestForGeneration]",
@@ -8866,8 +8902,9 @@ void GGS_ifTestForGeneration::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ifTestForGeneration generic code implementation
+// @" + ifTestForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration ("ifTestForGeneration",
@@ -9062,8 +9099,9 @@ AbstractPtrClass * cPtr_ifInstructionForGeneration::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ifInstructionForGeneration generic code implementation
+// @" + ifInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifInstructionForGeneration ("ifInstructionForGeneration",
@@ -9491,8 +9529,9 @@ GGS_forInstructionEnumeratedObjectElementAST UpEnumerator__5B_forInstructionEnum
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[forInstructionEnumeratedObjectElementAST] generic code implementation
+// @" + [forInstructionEnumeratedObjectElementAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectElementAST_5D_ ("[forInstructionEnumeratedObjectElementAST]",
@@ -9591,8 +9630,9 @@ void GGS_forInstructionEnumeratedObjectElementAST::description (String & ioStrin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @forInstructionEnumeratedObjectElementAST generic code implementation
+// @" + forInstructionEnumeratedObjectElementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectElementAST ("forInstructionEnumeratedObjectElementAST",
@@ -10020,8 +10060,9 @@ GGS_forInstructionEnumeratedObjectAST UpEnumerator__5B_forInstructionEnumeratedO
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[forInstructionEnumeratedObjectAST] generic code implementation
+// @" + [forInstructionEnumeratedObjectAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectAST_5D_ ("[forInstructionEnumeratedObjectAST]",
@@ -10092,8 +10133,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @abstractEnumeratedCollectionAST generic code implementation
+// @" + abstractEnumeratedCollectionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractEnumeratedCollectionAST ("abstractEnumeratedCollectionAST",
@@ -10521,8 +10563,9 @@ GGS_localConstant UpEnumerator__5B_localConstant_5D_::current_entry (LOCATION_AR
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[localConstant] generic code implementation
+// @" + [localConstant] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_localConstant_5D_ ("[localConstant]",
@@ -10631,8 +10674,9 @@ void GGS_localConstant::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @localConstant generic code implementation
+// @" + localConstant generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localConstant ("localConstant",
@@ -10853,8 +10897,9 @@ AbstractPtrClass * cPtr_enumeratedCollectionVarInExpAST::duplicate (Compiler * i
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @enumeratedCollectionVarInExpAST generic code implementation
+// @" + enumeratedCollectionVarInExpAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumeratedCollectionVarInExpAST ("enumeratedCollectionVarInExpAST",
@@ -11027,8 +11072,9 @@ AbstractPtrClass * cPtr_enumeratedCollectionCstListInExpAST::duplicate (Compiler
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @enumeratedCollectionCstListInExpAST generic code implementation
+// @" + enumeratedCollectionCstListInExpAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumeratedCollectionCstListInExpAST ("enumeratedCollectionCstListInExpAST",
@@ -11456,8 +11502,9 @@ GGS_forInstructionEnumeratedObjectForGeneration UpEnumerator__5B_forInstructionE
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[forInstructionEnumeratedObjectForGeneration] generic code implementation
+// @" + [forInstructionEnumeratedObjectForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_forInstructionEnumeratedObjectForGeneration_5D_ ("[forInstructionEnumeratedObjectForGeneration]",
@@ -11556,8 +11603,9 @@ void GGS_forInstructionEnumeratedObjectForGeneration::description (String & ioSt
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @forInstructionEnumeratedObjectForGeneration generic code implementation
+// @" + forInstructionEnumeratedObjectForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionEnumeratedObjectForGeneration ("forInstructionEnumeratedObjectForGeneration",
@@ -11840,8 +11888,9 @@ AbstractPtrClass * cPtr_forInstructionForGeneration::duplicate (Compiler * inCom
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @forInstructionForGeneration generic code implementation
+// @" + forInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_forInstructionForGeneration ("forInstructionForGeneration",
@@ -12269,8 +12318,9 @@ GGS_switchBranchAST UpEnumerator__5B_switchBranchAST_5D_::current_entry (LOCATIO
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[switchBranchAST] generic code implementation
+// @" + [switchBranchAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchBranchAST_5D_ ("[switchBranchAST]",
@@ -12698,8 +12748,9 @@ GGS_switchExtractedValuesAST UpEnumerator__5B_switchExtractedValuesAST_5D_::curr
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[switchExtractedValuesAST] generic code implementation
+// @" + [switchExtractedValuesAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchExtractedValuesAST_5D_ ("[switchExtractedValuesAST]",
@@ -12798,8 +12849,9 @@ void GGS_switchExtractedValuesAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @switchExtractedValuesAST generic code implementation
+// @" + switchExtractedValuesAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchExtractedValuesAST ("switchExtractedValuesAST",
@@ -13227,8 +13279,9 @@ GGS_switchBranchForGeneration UpEnumerator__5B_switchBranchForGeneration_5D_::cu
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[switchBranchForGeneration] generic code implementation
+// @" + [switchBranchForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_switchBranchForGeneration_5D_ ("[switchBranchForGeneration]",
@@ -13656,8 +13709,9 @@ GGS_extractedAssociatedValueForGeneration UpEnumerator__5B_extractedAssociatedVa
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[extractedAssociatedValueForGeneration] generic code implementation
+// @" + [extractedAssociatedValueForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_extractedAssociatedValueForGeneration_5D_ ("[extractedAssociatedValueForGeneration]",
@@ -13756,8 +13810,9 @@ void GGS_extractedAssociatedValueForGeneration::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extractedAssociatedValueForGeneration generic code implementation
+// @" + extractedAssociatedValueForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extractedAssociatedValueForGeneration ("extractedAssociatedValueForGeneration",
@@ -13930,8 +13985,9 @@ AbstractPtrClass * cPtr_switchInstructionForGeneration::duplicate (Compiler * in
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @switchInstructionForGeneration generic code implementation
+// @" + switchInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_switchInstructionForGeneration ("switchInstructionForGeneration",
@@ -14258,8 +14314,9 @@ AbstractPtrClass * cPtr_setterCallInstructionForGeneration::duplicate (Compiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @setterCallInstructionForGeneration generic code implementation
+// @" + setterCallInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterCallInstructionForGeneration ("setterCallInstructionForGeneration",
@@ -14498,8 +14555,9 @@ AbstractPtrClass * cPtr_selfSetterCallInstructionForGeneration::duplicate (Compi
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @selfSetterCallInstructionForGeneration generic code implementation
+// @" + selfSetterCallInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfSetterCallInstructionForGeneration ("selfSetterCallInstructionForGeneration",
@@ -14694,8 +14752,9 @@ AbstractPtrClass * cPtr_loopInstructionWithoutVariantForGeneration::duplicate (C
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @loopInstructionWithoutVariantForGeneration generic code implementation
+// @" + loopInstructionWithoutVariantForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithoutVariantForGeneration ("loopInstructionWithoutVariantForGeneration",
@@ -14846,8 +14905,9 @@ AbstractPtrClass * cPtr_undefinedLocalConstantDeclarationForGeneration::duplicat
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @undefinedLocalConstantDeclarationForGeneration generic code implementation
+// @" + undefinedLocalConstantDeclarationForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_undefinedLocalConstantDeclarationForGeneration ("undefinedLocalConstantDeclarationForGeneration",
@@ -15042,8 +15102,9 @@ AbstractPtrClass * cPtr_localVariableOrConstantDeclarationWithSourceExpressionFo
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @localVariableOrConstantDeclarationWithSourceExpressionForGeneration generic code implementation
+// @" + localVariableOrConstantDeclarationWithSourceExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration ("localVariableOrConstantDeclarationWithSourceExpressionForGeneration",
@@ -15194,8 +15255,9 @@ AbstractPtrClass * cPtr_localVariableDeclarationForGeneration::duplicate (Compil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @localVariableDeclarationForGeneration generic code implementation
+// @" + localVariableDeclarationForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableDeclarationForGeneration ("localVariableDeclarationForGeneration",
@@ -15370,8 +15432,9 @@ void GGS_assignmentSupplementAST::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementAST generic code implementation
+// @" + assignmentSupplementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST ("assignmentSupplementAST",
@@ -15799,8 +15862,9 @@ GGS_actualOutputArgumentAST UpEnumerator__5B_actualOutputArgumentAST_5D_::curren
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[actualOutputArgumentAST] generic code implementation
+// @" + [actualOutputArgumentAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualOutputArgumentAST_5D_ ("[actualOutputArgumentAST]",

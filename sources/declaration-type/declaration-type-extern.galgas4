@@ -439,16 +439,14 @@ override proc @externTypeDeclarationForGeneration.appendDeclaration1
   (?!@stringset _ioInclusionSet,
   !@string outHeader) {
   let selfTypeDefinition = self.mSelfTypeEntry.definition
-  outHeader = @typeGenerationTemplate.externTypeHeader1 (
+  outHeader = externTypeHeader1 (
     selfTypeDefinition.typeName.string,
     self.mSelfTypeEntry.identifierRepresentation,
     self.mCppPreDeclarationCode,
     self.mCppClassCode
   )
-  outHeader += @typeGenerationTemplate.unifiedClassBodyForType (
-    selfTypeDefinition.typeName.string,
+  outHeader += unifiedClassBodyForType (
     self.mSelfTypeEntry.identifierRepresentation,
-    selfTypeDefinition.isConcrete,
     selfTypeDefinition.initializerMap,
     selfTypeDefinition.classFunctionMap,
     selfTypeDefinition.getterMap,
@@ -462,6 +460,38 @@ override proc @externTypeDeclarationForGeneration.appendDeclaration1
     selfTypeDefinition.typeForEnumeratedElement,
     selfTypeDefinition.supportArrayLiteral
   )
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func externTypeHeader1 (@string TYPE_NAME,
+                                ?@string TYPE_IDENTIFIER,
+                                ?@string PRE_DECLARATION,
+                                ?@string CODE) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Phase 1: @#(!TYPE_NAME)# extern type
+//--------------------------------------------------------------------------------------------------
+
+#(!PRE_DECLARATION)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
+//--------------------------------- Default constructor
+  public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
+
+//---
+  public: virtual bool isValid (void) const override ;
+  public: virtual void drop (void) override ;
+
+//--- For log instruction
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Code (from GALGAS extern type declaration)
+#(!CODE)#
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

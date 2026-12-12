@@ -77,6 +77,7 @@ class GGS_templateLexiqueComponentAST : public GGS_semanticDeclarationAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -308,6 +309,7 @@ class GGS_propertyIndexMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -436,6 +438,7 @@ class GGS_propertyIndexMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_propertyIndexMap_2E_element & operator = (const GGS_propertyIndexMap_2E_element & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -512,6 +515,7 @@ class GGS_propertyIndexMap_2E_element_3F_ : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -605,6 +609,7 @@ class GGS_nonterminalLabelMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_nonterminalLabelMap_2E_element & operator = (const GGS_nonterminalLabelMap_2E_element & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -683,6 +688,7 @@ class GGS_nonterminalLabelMap_2E_element_3F_ : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -786,6 +792,7 @@ class GGS_ruleLabelImplementationAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_ruleLabelImplementationAST & operator = (const GGS_ruleLabelImplementationAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -865,6 +872,7 @@ class GGS__5B_lstring_5D__3F_ : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -982,6 +990,7 @@ class GGS__5B_string_3A__5B_lstring_5D__5D_ final : public GenericDictionary <GG
   public: VIRTUAL_IN_DEBUG void description (String & ioString,
                                              const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1080,6 +1089,7 @@ class GGS_genericExtensionMethodListMap final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_genericExtensionMethodListMap & operator = (const GGS_genericExtensionMethodListMap & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -1188,6 +1198,7 @@ class GGS__5B_unifiedTypeMapEntry_5D__3F_ : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -1305,6 +1316,7 @@ class GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ final : public GenericDi
   public: VIRTUAL_IN_DEBUG void description (String & ioString,
                                              const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1403,6 +1415,7 @@ class GGS_descendantClassListMap final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_descendantClassListMap & operator = (const GGS_descendantClassListMap & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -1551,6 +1564,7 @@ class GGS_extensionMethodMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1654,6 +1668,7 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------- Assignment operator
   public: GGS_extensionMethodMapForGlobalCheckings_2E_element & operator = (const GGS_extensionMethodMapForGlobalCheckings_2E_element & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1729,6 +1744,7 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -1861,6 +1877,7 @@ class GGS_extensionSetterMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1964,6 +1981,7 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------- Assignment operator
   public: GGS_extensionSetterMapForGlobalCheckings_2E_element & operator = (const GGS_extensionSetterMapForGlobalCheckings_2E_element & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2039,6 +2057,7 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -2171,6 +2190,7 @@ class GGS_extensionGetterMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2274,6 +2294,7 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element final : public AC_GALG
 //--------------------------------- Assignment operator
   public: GGS_extensionGetterMapForGlobalCheckings_2E_element & operator = (const GGS_extensionGetterMapForGlobalCheckings_2E_element & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2350,6 +2371,7 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2405,6 +2427,7 @@ class GGS_semanticBlockInstructionForGeneration : public GGS_semanticInstruction
 
 //--------------------------------- Property access
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mInstructionList (void) const ;
+
 
 
 
@@ -2562,6 +2585,7 @@ class GGS_functionPrototypeDeclarationForGeneration : public GGS_semanticDeclara
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2678,6 +2702,7 @@ class GGS_functionImplementationForGeneration : public GGS_functionPrototypeDecl
   public: class GGS_string readProperty_mResultVariableCppName (void) const ;
 
   public: class GGS__5B_semanticInstructionForGeneration_5D_ readProperty_mFunctionInstructionList (void) const ;
+
 
 
 
@@ -2807,6 +2832,7 @@ class GGS_onceFunctionDeclarationForGeneration : public GGS_semanticDeclarationW
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2933,6 +2959,7 @@ class GGS_programComponentForGeneration : public GGS_semanticDeclarationWithHead
   public: class GGS_stringset readProperty_mInclusionSet (void) const ;
 
   public: class GGS_string readProperty_mImplementationString (void) const ;
+
 
 
 

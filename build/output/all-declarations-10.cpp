@@ -1,446 +1,6 @@
 #include "all-declarations-10.h"
 
 //--------------------------------------------------------------------------------------------------
-// @notExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_notExpressionForGeneration::objectCompare (const GGS_notExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_notExpressionForGeneration::GGS_notExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_notExpressionForGeneration GGS_notExpressionForGeneration::
-init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                  const GGS_location & in_mLocation,
-                  const GGS_semanticExpressionForGeneration & in_mExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_notExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_notExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->notExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mExpression, inCompiler) ;
-  const GGS_notExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_notExpressionForGeneration::
-notExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                             const GGS_location & in_mLocation,
-                                             const GGS_semanticExpressionForGeneration & in_mExpression,
-                                             Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_notExpressionForGeneration::GGS_notExpressionForGeneration (const cPtr_notExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_notExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionForGeneration GGS_notExpressionForGeneration::readProperty_mExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionForGeneration () ;
-  }else{
-    cPtr_notExpressionForGeneration * p = (cPtr_notExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_notExpressionForGeneration) ;
-    return p->mProperty_mExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @notExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_notExpressionForGeneration::cPtr_notExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_mExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_notExpressionForGeneration::cPtr_notExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                  const GGS_location & in_mLocation,
-                                                                  const GGS_semanticExpressionForGeneration & in_mExpression,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_mExpression () {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_notExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_notExpressionForGeneration ;
-}
-
-void cPtr_notExpressionForGeneration::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@notExpressionForGeneration:") ;
-  mProperty_mResultType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_notExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_notExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_notExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mExpression.printNonNullClassInstanceProperties ("mExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-//     @notExpressionForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_notExpressionForGeneration ("notExpressionForGeneration",
-                                                                               & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_notExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_notExpressionForGeneration ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-// @unaryWrappingMinusExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_unaryWrappingMinusExpressionAST::objectCompare (const GGS_unaryWrappingMinusExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unaryWrappingMinusExpressionAST::GGS_unaryWrappingMinusExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_unaryWrappingMinusExpressionAST GGS_unaryWrappingMinusExpressionAST::
-init_21__21_ (const GGS_location & in_mOperatorLocation,
-              const GGS_semanticExpressionAST & in_mExpression,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_unaryWrappingMinusExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_unaryWrappingMinusExpressionAST (inCompiler COMMA_THERE)) ;
-  object->unaryWrappingMinusExpressionAST_init_21__21_ (in_mOperatorLocation, in_mExpression, inCompiler) ;
-  const GGS_unaryWrappingMinusExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_unaryWrappingMinusExpressionAST::
-unaryWrappingMinusExpressionAST_init_21__21_ (const GGS_location & in_mOperatorLocation,
-                                              const GGS_semanticExpressionAST & in_mExpression,
-                                              Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unaryWrappingMinusExpressionAST::GGS_unaryWrappingMinusExpressionAST (const cPtr_unaryWrappingMinusExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_unaryWrappingMinusExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_unaryWrappingMinusExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_unaryWrappingMinusExpressionAST * p = (cPtr_unaryWrappingMinusExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_unaryWrappingMinusExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_unaryWrappingMinusExpressionAST::readProperty_mExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_unaryWrappingMinusExpressionAST * p = (cPtr_unaryWrappingMinusExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_unaryWrappingMinusExpressionAST) ;
-    return p->mProperty_mExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @unaryWrappingMinusExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_unaryWrappingMinusExpressionAST::cPtr_unaryWrappingMinusExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_unaryWrappingMinusExpressionAST::cPtr_unaryWrappingMinusExpressionAST (const GGS_location & in_mOperatorLocation,
-                                                                            const GGS_semanticExpressionAST & in_mExpression,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_unaryWrappingMinusExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionAST ;
-}
-
-void cPtr_unaryWrappingMinusExpressionAST::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("[@unaryWrappingMinusExpressionAST:") ;
-  mProperty_mOperatorLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_unaryWrappingMinusExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_unaryWrappingMinusExpressionAST (mProperty_mOperatorLocation, mProperty_mExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_unaryWrappingMinusExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mOperatorLocation.printNonNullClassInstanceProperties ("mOperatorLocation") ;
-    mProperty_mExpression.printNonNullClassInstanceProperties ("mExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-//     @unaryWrappingMinusExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionAST ("unaryWrappingMinusExpressionAST",
-                                                                                    & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_unaryWrappingMinusExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionAST ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-// @unaryWrappingMinusExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_unaryWrappingMinusExpressionForGeneration::objectCompare (const GGS_unaryWrappingMinusExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unaryWrappingMinusExpressionForGeneration::GGS_unaryWrappingMinusExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_unaryWrappingMinusExpressionForGeneration GGS_unaryWrappingMinusExpressionForGeneration::
-init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                  const GGS_location & in_mLocation,
-                  const GGS_semanticExpressionForGeneration & in_mExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_unaryWrappingMinusExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_unaryWrappingMinusExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->unaryWrappingMinusExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mExpression, inCompiler) ;
-  const GGS_unaryWrappingMinusExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_unaryWrappingMinusExpressionForGeneration::
-unaryWrappingMinusExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                            const GGS_location & in_mLocation,
-                                                            const GGS_semanticExpressionForGeneration & in_mExpression,
-                                                            Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unaryWrappingMinusExpressionForGeneration::GGS_unaryWrappingMinusExpressionForGeneration (const cPtr_unaryWrappingMinusExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_unaryWrappingMinusExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionForGeneration GGS_unaryWrappingMinusExpressionForGeneration::readProperty_mExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionForGeneration () ;
-  }else{
-    cPtr_unaryWrappingMinusExpressionForGeneration * p = (cPtr_unaryWrappingMinusExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_unaryWrappingMinusExpressionForGeneration) ;
-    return p->mProperty_mExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @unaryWrappingMinusExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_unaryWrappingMinusExpressionForGeneration::cPtr_unaryWrappingMinusExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_mExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_unaryWrappingMinusExpressionForGeneration::cPtr_unaryWrappingMinusExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                const GGS_location & in_mLocation,
-                                                                                                const GGS_semanticExpressionForGeneration & in_mExpression,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_mExpression () {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_unaryWrappingMinusExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionForGeneration ;
-}
-
-void cPtr_unaryWrappingMinusExpressionForGeneration::description (String & ioString,
-                                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("[@unaryWrappingMinusExpressionForGeneration:") ;
-  mProperty_mResultType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_unaryWrappingMinusExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_unaryWrappingMinusExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_unaryWrappingMinusExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mExpression.printNonNullClassInstanceProperties ("mExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-//     @unaryWrappingMinusExpressionForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionForGeneration ("unaryWrappingMinusExpressionForGeneration",
-                                                                                              & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_unaryWrappingMinusExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionForGeneration ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
 // @filewrapperInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -578,8 +138,9 @@ AbstractPtrClass * cPtr_filewrapperInExpressionAST::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @filewrapperInExpressionAST generic code implementation
+// @" + filewrapperInExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperInExpressionAST ("filewrapperInExpressionAST",
@@ -788,8 +349,9 @@ AbstractPtrClass * cPtr_filewrapperStaticPathInExpressionForGeneration::duplicat
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @filewrapperStaticPathInExpressionForGeneration generic code implementation
+// @" + filewrapperStaticPathInExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperStaticPathInExpressionForGeneration ("filewrapperStaticPathInExpressionForGeneration",
@@ -962,8 +524,9 @@ AbstractPtrClass * cPtr_initializerCallAST::duplicate (Compiler * inCompiler COM
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @initializerCallAST generic code implementation
+// @" + initializerCallAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerCallAST ("initializerCallAST",
@@ -1128,8 +691,9 @@ AbstractPtrClass * cPtr_initializerCallForGeneration::duplicate (Compiler * inCo
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @initializerCallForGeneration generic code implementation
+// @" + initializerCallForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerCallForGeneration ("initializerCallForGeneration",
@@ -1302,8 +866,9 @@ AbstractPtrClass * cPtr_multiplicationExpressionAST::duplicate (Compiler * inCom
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @multiplicationExpressionAST generic code implementation
+// @" + multiplicationExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_multiplicationExpressionAST ("multiplicationExpressionAST",
@@ -1476,8 +1041,9 @@ AbstractPtrClass * cPtr_multiplicationExpressionNoOverflowAST::duplicate (Compil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @multiplicationExpressionNoOverflowAST generic code implementation
+// @" + multiplicationExpressionNoOverflowAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_multiplicationExpressionNoOverflowAST ("multiplicationExpressionNoOverflowAST",
@@ -1650,8 +1216,9 @@ AbstractPtrClass * cPtr_divisionExpressionAST::duplicate (Compiler * inCompiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @divisionExpressionAST generic code implementation
+// @" + divisionExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_divisionExpressionAST ("divisionExpressionAST",
@@ -1824,8 +1391,9 @@ AbstractPtrClass * cPtr_divisionExpressionNoOverflowAST::duplicate (Compiler * i
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @divisionExpressionNoOverflowAST generic code implementation
+// @" + divisionExpressionNoOverflowAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_divisionExpressionNoOverflowAST ("divisionExpressionNoOverflowAST",
@@ -1998,8 +1566,9 @@ AbstractPtrClass * cPtr_moduloExpressionAST::duplicate (Compiler * inCompiler CO
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @moduloExpressionAST generic code implementation
+// @" + moduloExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_moduloExpressionAST ("moduloExpressionAST",
@@ -2128,8 +1697,9 @@ AbstractPtrClass * cPtr_selfInExpressionAST::duplicate (Compiler * inCompiler CO
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @selfInExpressionAST generic code implementation
+// @" + selfInExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfInExpressionAST ("selfInExpressionAST",
@@ -2272,8 +1842,9 @@ AbstractPtrClass * cPtr_selfInExpressionForGeneration::duplicate (Compiler * inC
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @selfInExpressionForGeneration generic code implementation
+// @" + selfInExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfInExpressionForGeneration ("selfInExpressionForGeneration",
@@ -2402,8 +1973,9 @@ AbstractPtrClass * cPtr_trueExpressionAST::duplicate (Compiler * inCompiler COMM
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @trueExpressionAST generic code implementation
+// @" + trueExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_trueExpressionAST ("trueExpressionAST",
@@ -2532,8 +2104,9 @@ AbstractPtrClass * cPtr_falseExpressionAST::duplicate (Compiler * inCompiler COM
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @falseExpressionAST generic code implementation
+// @" + falseExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_falseExpressionAST ("falseExpressionAST",
@@ -2654,8 +2227,9 @@ AbstractPtrClass * cPtr_trueExpressionForGeneration::duplicate (Compiler * inCom
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @trueExpressionForGeneration generic code implementation
+// @" + trueExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_trueExpressionForGeneration ("trueExpressionForGeneration",
@@ -2776,8 +2350,9 @@ AbstractPtrClass * cPtr_falseExpressionForGeneration::duplicate (Compiler * inCo
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @falseExpressionForGeneration generic code implementation
+// @" + falseExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_falseExpressionForGeneration ("falseExpressionForGeneration",
@@ -2956,8 +2531,9 @@ AbstractPtrClass * cPtr_unaryPlusExpressionAST::duplicate (Compiler * inCompiler
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unaryPlusExpressionAST generic code implementation
+// @" + unaryPlusExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unaryPlusExpressionAST ("unaryPlusExpressionAST",
@@ -3130,8 +2706,9 @@ AbstractPtrClass * cPtr_asCastingInExpressionAST::duplicate (Compiler * inCompil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @asCastingInExpressionAST generic code implementation
+// @" + asCastingInExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_asCastingInExpressionAST ("asCastingInExpressionAST",
@@ -3304,8 +2881,9 @@ AbstractPtrClass * cPtr_testDynamicClassInExpressionAST::duplicate (Compiler * i
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @testDynamicClassInExpressionAST generic code implementation
+// @" + testDynamicClassInExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_testDynamicClassInExpressionAST ("testDynamicClassInExpressionAST",
@@ -3470,8 +3048,9 @@ AbstractPtrClass * cPtr_testDynamicClassInExpressionForGeneration::duplicate (Co
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @testDynamicClassInExpressionForGeneration generic code implementation
+// @" + testDynamicClassInExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_testDynamicClassInExpressionForGeneration ("testDynamicClassInExpressionForGeneration",
@@ -3658,8 +3237,9 @@ AbstractPtrClass * cPtr_asCastingInExpressionForGeneration::duplicate (Compiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @asCastingInExpressionForGeneration generic code implementation
+// @" + asCastingInExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_asCastingInExpressionForGeneration ("asCastingInExpressionForGeneration",
@@ -3832,8 +3412,9 @@ AbstractPtrClass * cPtr_rightShiftExpressionAST::duplicate (Compiler * inCompile
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @rightShiftExpressionAST generic code implementation
+// @" + rightShiftExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_rightShiftExpressionAST ("rightShiftExpressionAST",
@@ -4006,8 +3587,9 @@ AbstractPtrClass * cPtr_leftShiftExpressionAST::duplicate (Compiler * inCompiler
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @leftShiftExpressionAST generic code implementation
+// @" + leftShiftExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_leftShiftExpressionAST ("leftShiftExpressionAST",
@@ -4180,8 +3762,9 @@ AbstractPtrClass * cPtr_addExpressionAST::duplicate (Compiler * inCompiler COMMA
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @addExpressionAST generic code implementation
+// @" + addExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_addExpressionAST ("addExpressionAST",
@@ -4354,8 +3937,9 @@ AbstractPtrClass * cPtr_addExpressionNoOverflowAST::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @addExpressionNoOverflowAST generic code implementation
+// @" + addExpressionNoOverflowAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_addExpressionNoOverflowAST ("addExpressionNoOverflowAST",
@@ -4528,8 +4112,9 @@ AbstractPtrClass * cPtr_subExpressionAST::duplicate (Compiler * inCompiler COMMA
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @subExpressionAST generic code implementation
+// @" + subExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_subExpressionAST ("subExpressionAST",
@@ -4702,8 +4287,9 @@ AbstractPtrClass * cPtr_subExpressionNoOverflowAST::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @subExpressionNoOverflowAST generic code implementation
+// @" + subExpressionNoOverflowAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_subExpressionNoOverflowAST ("subExpressionNoOverflowAST",
@@ -4979,8 +4565,9 @@ void GGS_binaryOperator::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @binaryOperator generic code implementation
+// @" + binaryOperator generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryOperator ("binaryOperator",
@@ -5167,8 +4754,9 @@ AbstractPtrClass * cPtr_binaryOperatorExpressionForGeneration::duplicate (Compil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @binaryOperatorExpressionForGeneration generic code implementation
+// @" + binaryOperatorExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryOperatorExpressionForGeneration ("binaryOperatorExpressionForGeneration",
@@ -5341,8 +4929,9 @@ AbstractPtrClass * cPtr_orExpressionAST::duplicate (Compiler * inCompiler COMMA_
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @orExpressionAST generic code implementation
+// @" + orExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_orExpressionAST ("orExpressionAST",
@@ -5515,8 +5104,9 @@ AbstractPtrClass * cPtr_orShortExpressionAST::duplicate (Compiler * inCompiler C
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @orShortExpressionAST generic code implementation
+// @" + orShortExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_orShortExpressionAST ("orShortExpressionAST",
@@ -5689,8 +5279,9 @@ AbstractPtrClass * cPtr_xorExpressionAST::duplicate (Compiler * inCompiler COMMA
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @xorExpressionAST generic code implementation
+// @" + xorExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_xorExpressionAST ("xorExpressionAST",
@@ -5863,8 +5454,9 @@ AbstractPtrClass * cPtr_closedSliceExpressionAST::duplicate (Compiler * inCompil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @closedSliceExpressionAST generic code implementation
+// @" + closedSliceExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_closedSliceExpressionAST ("closedSliceExpressionAST",
@@ -6037,8 +5629,9 @@ AbstractPtrClass * cPtr_openedSliceExpressionAST::duplicate (Compiler * inCompil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @openedSliceExpressionAST generic code implementation
+// @" + openedSliceExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_openedSliceExpressionAST ("openedSliceExpressionAST",
@@ -6203,8 +5796,9 @@ AbstractPtrClass * cPtr_orShortExpressionForGeneration::duplicate (Compiler * in
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @orShortExpressionForGeneration generic code implementation
+// @" + orShortExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_orShortExpressionForGeneration ("orShortExpressionForGeneration",
@@ -6369,8 +5963,9 @@ AbstractPtrClass * cPtr_openedSliceExpressionForGeneration::duplicate (Compiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @openedSliceExpressionForGeneration generic code implementation
+// @" + openedSliceExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_openedSliceExpressionForGeneration ("openedSliceExpressionForGeneration",
@@ -6535,8 +6130,9 @@ AbstractPtrClass * cPtr_closedSliceExpressionForGeneration::duplicate (Compiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @closedSliceExpressionForGeneration generic code implementation
+// @" + closedSliceExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_closedSliceExpressionForGeneration ("closedSliceExpressionForGeneration",
@@ -6709,8 +6305,9 @@ AbstractPtrClass * cPtr_structPropertyAccessExpressionAST::duplicate (Compiler *
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @structPropertyAccessExpressionAST generic code implementation
+// @" + structPropertyAccessExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structPropertyAccessExpressionAST ("structPropertyAccessExpressionAST",
@@ -6875,8 +6472,9 @@ AbstractPtrClass * cPtr_propertyAccessExpressionForGeneration::duplicate (Compil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyAccessExpressionForGeneration generic code implementation
+// @" + propertyAccessExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyAccessExpressionForGeneration ("propertyAccessExpressionForGeneration",
@@ -7049,8 +6647,9 @@ AbstractPtrClass * cPtr_subcriptReadAccessExpressionAST::duplicate (Compiler * i
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @subcriptReadAccessExpressionAST generic code implementation
+// @" + subcriptReadAccessExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_subcriptReadAccessExpressionAST ("subcriptReadAccessExpressionAST",
@@ -7237,8 +6836,9 @@ AbstractPtrClass * cPtr_subcriptReadAccessExpressionForGeneration::duplicate (Co
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @subcriptReadAccessExpressionForGeneration generic code implementation
+// @" + subcriptReadAccessExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_subcriptReadAccessExpressionForGeneration ("subcriptReadAccessExpressionForGeneration",
@@ -7389,8 +6989,9 @@ AbstractPtrClass * cPtr_tildeExpressionAST::duplicate (Compiler * inCompiler COM
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @tildeExpressionAST generic code implementation
+// @" + tildeExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_tildeExpressionAST ("tildeExpressionAST",
@@ -7533,8 +7134,9 @@ AbstractPtrClass * cPtr_tildeExpressionForGeneration::duplicate (Compiler * inCo
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @tildeExpressionForGeneration generic code implementation
+// @" + tildeExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_tildeExpressionForGeneration ("tildeExpressionForGeneration",
@@ -7708,8 +7310,9 @@ void GGS_comparison::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @comparison generic code implementation
+// @" + comparison generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_comparison ("comparison",
@@ -7904,8 +7507,9 @@ AbstractPtrClass * cPtr_comparisonExpressionAST::duplicate (Compiler * inCompile
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @comparisonExpressionAST generic code implementation
+// @" + comparisonExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_comparisonExpressionAST ("comparisonExpressionAST",
@@ -8092,8 +7696,9 @@ AbstractPtrClass * cPtr_comparisonExpressionForGeneration::duplicate (Compiler *
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @comparisonExpressionForGeneration generic code implementation
+// @" + comparisonExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_comparisonExpressionForGeneration ("comparisonExpressionForGeneration",
@@ -8222,8 +7827,9 @@ AbstractPtrClass * cPtr_literalDoubleExpressionAST::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @literalDoubleExpressionAST generic code implementation
+// @" + literalDoubleExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalDoubleExpressionAST ("literalDoubleExpressionAST",
@@ -8366,8 +7972,9 @@ AbstractPtrClass * cPtr_literalDoubleExpressionForGeneration::duplicate (Compile
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @literalDoubleExpressionForGeneration generic code implementation
+// @" + literalDoubleExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalDoubleExpressionForGeneration ("literalDoubleExpressionForGeneration",
@@ -8518,8 +8125,9 @@ AbstractPtrClass * cPtr_functionCallExpressionAST::duplicate (Compiler * inCompi
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @functionCallExpressionAST generic code implementation
+// @" + functionCallExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionCallExpressionAST ("functionCallExpressionAST",
@@ -8684,8 +8292,9 @@ AbstractPtrClass * cPtr_functionCallExpressionForGeneration::duplicate (Compiler
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @functionCallExpressionForGeneration generic code implementation
+// @" + functionCallExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionCallExpressionForGeneration ("functionCallExpressionForGeneration",
@@ -8858,8 +8467,9 @@ AbstractPtrClass * cPtr_andShortExpressionAST::duplicate (Compiler * inCompiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @andShortExpressionAST generic code implementation
+// @" + andShortExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_andShortExpressionAST ("andShortExpressionAST",
@@ -9032,8 +8642,9 @@ AbstractPtrClass * cPtr_andExpressionAST::duplicate (Compiler * inCompiler COMMA
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @andExpressionAST generic code implementation
+// @" + andExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_andExpressionAST ("andExpressionAST",
@@ -9198,8 +8809,9 @@ AbstractPtrClass * cPtr_andShortExpressionForGeneration::duplicate (Compiler * i
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @andShortExpressionForGeneration generic code implementation
+// @" + andShortExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_andShortExpressionForGeneration ("andShortExpressionForGeneration",
@@ -9394,8 +9006,9 @@ AbstractPtrClass * cPtr_ifExpressionAST::duplicate (Compiler * inCompiler COMMA_
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ifExpressionAST generic code implementation
+// @" + ifExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionAST ("ifExpressionAST",
@@ -9582,8 +9195,9 @@ AbstractPtrClass * cPtr_ifExpressionForGeneration::duplicate (Compiler * inCompi
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ifExpressionForGeneration generic code implementation
+// @" + ifExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionForGeneration ("ifExpressionForGeneration",
@@ -9712,8 +9326,9 @@ AbstractPtrClass * cPtr_nilExpressionAST::duplicate (Compiler * inCompiler COMMA
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @nilExpressionAST generic code implementation
+// @" + nilExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nilExpressionAST ("nilExpressionAST",
@@ -9834,8 +9449,9 @@ AbstractPtrClass * cPtr_nilExpressionForGeneration::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @nilExpressionForGeneration generic code implementation
+// @" + nilExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nilExpressionForGeneration ("nilExpressionForGeneration",
@@ -10030,8 +9646,9 @@ AbstractPtrClass * cPtr_getterCallExpressionAST::duplicate (Compiler * inCompile
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @getterCallExpressionAST generic code implementation
+// @" + getterCallExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterCallExpressionAST ("getterCallExpressionAST",
@@ -10284,8 +9901,9 @@ AbstractPtrClass * cPtr_getterCallExpressionForGeneration::duplicate (Compiler *
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @getterCallExpressionForGeneration generic code implementation
+// @" + getterCallExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterCallExpressionForGeneration ("getterCallExpressionForGeneration",

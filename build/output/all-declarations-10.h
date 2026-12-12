@@ -10,330 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @notExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_notExpressionForGeneration : public GGS_semanticExpressionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_notExpressionForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_notExpressionForGeneration (const class cPtr_notExpressionForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_notExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                  const class GGS_location & inOperand1,
-                                                                  const class GGS_semanticExpressionForGeneration & inOperand2,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_notExpressionForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_notExpressionForGeneration ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @notExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_notExpressionForGeneration : public cPtr_semanticExpressionForGeneration {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void notExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                            const class GGS_location & inOperand1,
-                                                            const class GGS_semanticExpressionForGeneration & inOperand2,
-                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc generateExpression
-  public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           class GGS_string & arg_outCppExpression,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-
-//--- Properties
-  public: GGS_semanticExpressionForGeneration mProperty_mExpression ;
-
-
-//--- Default constructor
-  public: cPtr_notExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_notExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                           const GGS_location & in_mLocation,
-                                           const GGS_semanticExpressionForGeneration & in_mExpression,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @unaryWrappingMinusExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
-//--------------------------------- Default constructor
-  public: GGS_unaryWrappingMinusExpressionAST (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_unaryWrappingMinusExpressionAST (const class cPtr_unaryWrappingMinusExpressionAST * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_location readProperty_mOperatorLocation (void) const ;
-
-  public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_unaryWrappingMinusExpressionAST init_21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_semanticExpressionAST & inOperand1,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_unaryWrappingMinusExpressionAST & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionAST ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @unaryWrappingMinusExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_unaryWrappingMinusExpressionAST : public cPtr_semanticExpressionAST {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void unaryWrappingMinusExpressionAST_init_21__21_ (const class GGS_location & inOperand0,
-                                                             const class GGS_semanticExpressionAST & inOperand1,
-                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc analyzeSemanticExpression
-  public: virtual void method_analyzeSemanticExpression (const class GGS_lstring arg_inUsefulnessCallerEntityName,
-           class GGS_usefulEntitiesGraph & arg_ioUsefulEntitiesGraph,
-           const class GGS_unifiedTypeMapEntry arg_inType,
-           const class GGS_analysisContext arg_inAnalysisContext,
-           class GGS_unifiedTypeMap & arg_ioTypeMap,
-           class GGS_localVarManager & arg_ioVariableMap,
-           class GGS_semanticExpressionForGeneration & arg_outExpression,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc enterExpressionInSemanticContext
-  public: virtual void method_enterExpressionInSemanticContext (class GGS_unifiedTypeMap & arg_ioTypeMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-
-//--- Properties
-  public: GGS_location mProperty_mOperatorLocation ;
-  public: GGS_semanticExpressionAST mProperty_mExpression ;
-
-
-//--- Default constructor
-  public: cPtr_unaryWrappingMinusExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_unaryWrappingMinusExpressionAST (const GGS_location & in_mOperatorLocation,
-                                                const GGS_semanticExpressionAST & in_mExpression,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @unaryWrappingMinusExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_unaryWrappingMinusExpressionForGeneration : public GGS_semanticExpressionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_unaryWrappingMinusExpressionForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_unaryWrappingMinusExpressionForGeneration (const class cPtr_unaryWrappingMinusExpressionForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_unaryWrappingMinusExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                                 const class GGS_location & inOperand1,
-                                                                                 const class GGS_semanticExpressionForGeneration & inOperand2,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_unaryWrappingMinusExpressionForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unaryWrappingMinusExpressionForGeneration ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @unaryWrappingMinusExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_unaryWrappingMinusExpressionForGeneration : public cPtr_semanticExpressionForGeneration {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void unaryWrappingMinusExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                           const class GGS_location & inOperand1,
-                                                                           const class GGS_semanticExpressionForGeneration & inOperand2,
-                                                                           Compiler * inCompiler) ;
-
-
-//--- Extension proc generateExpression
-  public: virtual void method_generateExpression (class GGS_string & arg_ioGeneratedCode,
-           class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           class GGS_string & arg_outCppExpression,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-
-//--- Properties
-  public: GGS_semanticExpressionForGeneration mProperty_mExpression ;
-
-
-//--- Default constructor
-  public: cPtr_unaryWrappingMinusExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_unaryWrappingMinusExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                          const GGS_location & in_mLocation,
-                                                          const GGS_semanticExpressionForGeneration & in_mExpression,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @filewrapperInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -348,6 +24,7 @@ class GGS_filewrapperInExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_lstring readProperty_mFilewrapperName (void) const ;
 
   public: class GGS_lstring readProperty_mFilewrapperPath (void) const ;
+
 
 
 
@@ -464,6 +141,7 @@ class GGS_filewrapperStaticPathInExpressionForGeneration : public GGS_semanticEx
   public: class GGS_u_33__32_ readProperty_mFilewrapperFileIndex (void) const ;
 
   public: class GGS_bool readProperty_mIsTextFile (void) const ;
+
 
 
 
@@ -589,6 +267,7 @@ class GGS_initializerCallAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -705,6 +384,7 @@ class GGS_initializerCallForGeneration : public GGS_semanticExpressionForGenerat
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -816,6 +496,7 @@ class GGS_multiplicationExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -937,6 +618,7 @@ class GGS_multiplicationExpressionNoOverflowAST : public GGS_semanticExpressionA
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1052,6 +734,7 @@ class GGS_divisionExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -1173,6 +856,7 @@ class GGS_divisionExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1291,6 +975,7 @@ class GGS_moduloExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1405,6 +1090,7 @@ class GGS_selfInExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1508,6 +1194,7 @@ class GGS_selfInExpressionForGeneration : public GGS_semanticExpressionForGenera
 
 //--------------------------------- Property access
   public: class GGS_string readProperty_mSelfCppName (void) const ;
+
 
 
 
@@ -1617,6 +1304,7 @@ class GGS_trueExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1720,6 +1408,7 @@ class GGS_falseExpressionAST : public GGS_semanticExpressionAST {
 
 //--------------------------------- Property access
   public: class GGS_location readProperty_mLocation (void) const ;
+
 
 
 
@@ -1827,6 +1516,7 @@ class GGS_trueExpressionForGeneration : public GGS_semanticExpressionForGenerati
 //--------------------------------- Property access
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1928,6 +1618,7 @@ class GGS_falseExpressionForGeneration : public GGS_semanticExpressionForGenerat
   public: GGS_falseExpressionForGeneration (const class cPtr_falseExpressionForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
+
 
 
 //-- Start of type generic part
@@ -2044,6 +1735,7 @@ class GGS_unaryPlusExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2155,6 +1847,7 @@ class GGS_asCastingInExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_location readProperty_mEndOfReceiverExpression (void) const ;
 
   public: class GGS_lstring readProperty_mTypeName (void) const ;
+
 
 
 
@@ -2276,6 +1969,7 @@ class GGS_testDynamicClassInExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2392,6 +2086,7 @@ class GGS_testDynamicClassInExpressionForGeneration : public GGS_semanticExpress
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2503,6 +2198,7 @@ class GGS_asCastingInExpressionForGeneration : public GGS_semanticExpressionForG
   public: class GGS_string readProperty_mTypeName (void) const ;
 
   public: class GGS_unifiedTypeMapEntry readProperty_mCastType (void) const ;
+
 
 
 
@@ -2624,6 +2320,7 @@ class GGS_rightShiftExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2739,6 +2436,7 @@ class GGS_leftShiftExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -2860,6 +2558,7 @@ class GGS_addExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2975,6 +2674,7 @@ class GGS_addExpressionNoOverflowAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -3096,6 +2796,7 @@ class GGS_subExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3211,6 +2912,7 @@ class GGS_subExpressionNoOverflowAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -3357,6 +3059,7 @@ class GGS_binaryOperator final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3461,6 +3164,7 @@ class GGS_binaryOperatorExpressionForGeneration : public GGS_semanticExpressionF
   public: class GGS_binaryOperator readProperty_mOperator (void) const ;
 
   public: class GGS_semanticExpressionForGeneration readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -3582,6 +3286,7 @@ class GGS_orExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3697,6 +3402,7 @@ class GGS_orShortExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -3818,6 +3524,7 @@ class GGS_xorExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3933,6 +3640,7 @@ class GGS_closedSliceExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -4054,6 +3762,7 @@ class GGS_openedSliceExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4170,6 +3879,7 @@ class GGS_orShortExpressionForGeneration : public GGS_semanticExpressionForGener
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4279,6 +3989,7 @@ class GGS_openedSliceExpressionForGeneration : public GGS_semanticExpressionForG
   public: class GGS_semanticExpressionForGeneration readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionForGeneration readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -4394,6 +4105,7 @@ class GGS_closedSliceExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4505,6 +4217,7 @@ class GGS_structPropertyAccessExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
 
   public: class GGS_lstring readProperty_propertyName (void) const ;
+
 
 
 
@@ -4624,6 +4337,7 @@ class GGS_propertyAccessExpressionForGeneration : public GGS_semanticExpressionF
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4735,6 +4449,7 @@ class GGS_subcriptReadAccessExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS__5B_actualOutputArgumentAST_5D_ readProperty_actualArgumentList (void) const ;
 
   public: class GGS_location readProperty_endOfArgsLocation (void) const ;
+
 
 
 
@@ -4856,6 +4571,7 @@ class GGS_subcriptReadAccessExpressionForGeneration : public GGS_semanticExpress
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4972,6 +4688,7 @@ class GGS_tildeExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5079,6 +4796,7 @@ class GGS_tildeExpressionForGeneration : public GGS_semanticExpressionForGenerat
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionForGeneration readProperty_mExpression (void) const ;
+
 
 
 
@@ -5211,6 +4929,7 @@ class GGS_comparison final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5293,6 +5012,7 @@ class GGS_comparisonExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_comparison readProperty_mComparison (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -5418,6 +5138,7 @@ class GGS_comparisonExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5532,6 +5253,7 @@ class GGS_literalDoubleExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5635,6 +5357,7 @@ class GGS_literalDoubleExpressionForGeneration : public GGS_semanticExpressionFo
 
 //--------------------------------- Property access
   public: class GGS_f_36__34_ readProperty_mValue (void) const ;
+
 
 
 
@@ -5743,6 +5466,7 @@ class GGS_functionCallExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_lstring readProperty_mFunctionName (void) const ;
 
   public: class GGS__5B_actualOutputArgumentAST_5D_ readProperty_mExpressionList (void) const ;
+
 
 
 
@@ -5858,6 +5582,7 @@ class GGS_functionCallExpressionForGeneration : public GGS_semanticExpressionFor
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5969,6 +5694,7 @@ class GGS_andShortExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mLeftExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mRightExpression (void) const ;
+
 
 
 
@@ -6090,6 +5816,7 @@ class GGS_andExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6206,6 +5933,7 @@ class GGS_andShortExpressionForGeneration : public GGS_semanticExpressionForGene
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6319,6 +6047,7 @@ class GGS_ifExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS_semanticExpressionAST readProperty_mThenExpression (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mElseExpression (void) const ;
+
 
 
 
@@ -6444,6 +6173,7 @@ class GGS_ifExpressionForGeneration : public GGS_semanticExpressionForGeneration
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6558,6 +6288,7 @@ class GGS_nilExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6660,6 +6391,7 @@ class GGS_nilExpressionForGeneration : public GGS_semanticExpressionForGeneratio
   public: GGS_nilExpressionForGeneration (const class cPtr_nilExpressionForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
+
 
 
 //-- Start of type generic part
@@ -6767,6 +6499,7 @@ class GGS_getterCallExpressionAST : public GGS_semanticExpressionAST {
   public: class GGS__5B_actualOutputArgumentAST_5D_ readProperty_mActualArgumentList (void) const ;
 
   public: class GGS_location readProperty_mExpressionLocation (void) const ;
+
 
 
 
@@ -6895,6 +6628,7 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
   public: class GGS__5B_semanticExpressionForGeneration_5D_ readProperty_mActualArgumentList (void) const ;
 
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
+
 
 
 
@@ -7518,6 +7252,7 @@ extern const DirectoryWrapper gWrapperDirectory_16_libpmFileWrapper ;
 //--------------------------------------------------------------------------------------------------
 
 class GGS_libpmFileWrapper final {
+
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters

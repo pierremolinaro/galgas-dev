@@ -54,6 +54,7 @@ class GGS_u_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_u_36__34_ (const uint64_t inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -262,6 +263,7 @@ class GGS_string final : public AC_GALGAS_root {
   public: uint32_t currentColumn (void) const ;
   public: void appendSpacesUntilColumn (const uint32_t inColumn) ;
   public: void incIndentation (const int32_t inIndendation) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -688,6 +690,7 @@ class GGS_u_38_ final : public AC_GALGAS_root {
 //--------------------------------- Native constructor
   public: GGS_u_38_ (const uint8_t inValue) ;
   public: GGS_u_38_ (const bool inValid, const uint8_t inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -867,6 +870,7 @@ class GGS_u_31__36_ final : public AC_GALGAS_root {
 //--------------------------------- Native constructor
   public: GGS_u_31__36_ (const uint16_t inValue) ;
   public: GGS_u_31__36_ (const bool inValid, const uint16_t inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1049,6 +1053,7 @@ class GGS_bigint final : public AC_GALGAS_root {
 
 //--------------------------------- Destructor
   public: virtual ~ GGS_bigint (void) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1262,6 +1267,7 @@ class GGS_binaryset final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_binaryset (const BinaryDecisionDiagram & inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1587,6 +1593,7 @@ class GGS_bool final : public AC_GALGAS_root {
 //--------------------------------- Constructor for comparison result
   public: GGS_bool (const ComparisonKind inComparisonKind,
                     const ComparisonResult inComparisonResult) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1666,6 +1673,7 @@ class GGS_char final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_char (const utf32 inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1819,6 +1827,7 @@ class GGS_data final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_data (const U8Data & inData) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1919,6 +1928,7 @@ class GGS_f_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_f_36__34_ (const double inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2076,6 +2086,7 @@ class GGS_filewrapper final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS_filewrapper (const GGS_filewrapper & inSource) ;
   public: GGS_filewrapper & operator = (const GGS_filewrapper & inSource) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2187,6 +2198,7 @@ class GGS_location : public AC_GALGAS_root {
   public: GGS_location (const LocationInSource & inStartLocationInSource,
                         const LocationInSource & inEndLocationInSource,
                         const SourceTextInString & inSourceText) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2288,6 +2300,7 @@ class GGS_s_33__32_ final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_s_33__32_ (const int32_t inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2474,6 +2487,7 @@ class GGS_s_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_s_36__34_ (const int64_t inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2663,6 +2677,7 @@ class GGS_u_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Native constructors
   public: GGS_u_33__32_ (const uint32_t inValue) ;
   public: GGS_u_33__32_ (const bool inValid, const uint32_t inValue) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3002,6 +3017,7 @@ class GGS_stringset final : public AC_GALGAS_root {
 
 //--------------------------------- Virtual constructor
   public: virtual ~ GGS_stringset (void) = default ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3113,6 +3129,7 @@ class GGS_timer final : public AC_GALGAS_root {
 
 //--------------------------------- Default constructor
   public: GGS_timer (void) ;
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3162,6 +3179,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_timer ;
 //--------------------------------------------------------------------------------------------------
 
 class GGS_application final {
+
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -3276,6 +3294,7 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -3460,6 +3479,7 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3643,6 +3663,7 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3788,6 +3809,7 @@ class GGS_lstring final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lstring & operator = (const GGS_lstring & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3906,6 +3928,7 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -4090,6 +4113,7 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4235,6 +4259,7 @@ class GGS_lbool final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lbool & operator = (const GGS_lbool & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4315,6 +4340,7 @@ class GGS_lbigint final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_lbigint & operator = (const GGS_lbigint & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -4397,6 +4423,7 @@ class GGS_lchar final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lchar & operator = (const GGS_lchar & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4477,6 +4504,7 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_lf_36__34_ & operator = (const GGS_lf_36__34_ & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -4559,6 +4587,7 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_ls_33__32_ & operator = (const GGS_ls_33__32_ & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4639,6 +4668,7 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_ls_36__34_ & operator = (const GGS_ls_36__34_ & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -4721,6 +4751,7 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lu_33__32_ & operator = (const GGS_lu_33__32_ & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4802,6 +4833,7 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lu_36__34_ & operator = (const GGS_lu_36__34_ & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4882,6 +4914,7 @@ class GGS_range final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_range & operator = (const GGS_range & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -4991,6 +5024,7 @@ extern StringCommandLineOption gBuildOption_extractLIBPMOption ;
 
 class GGS_buildOptionValue  {
 
+
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -5058,6 +5092,7 @@ class GGS_buildOptionValue  {
 //--------------------------------------------------------------------------------------------------
 
 class GGS_buildOptionInvocationString  {
+
 
 //-- Start of package generic part
 
@@ -5164,6 +5199,7 @@ class GGS_bigint_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5237,6 +5273,7 @@ class GGS_stringString final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_stringString & operator = (const GGS_stringString & inSource) ;
+
 
 //-- Start of type generic part
 

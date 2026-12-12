@@ -92,6 +92,7 @@ class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_r
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -237,6 +238,7 @@ class GGS_collectionValueElementForGeneration final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_collectionValueElementForGeneration & operator = (const GGS_collectionValueElementForGeneration & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -353,6 +355,7 @@ class GGS__5B_semanticExpressionForGeneration_5D_ final : public AC_GALGAS_root 
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -476,6 +479,7 @@ class GGS_superInitInstructionForGeneration : public GGS_semanticInstructionForG
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -591,6 +595,7 @@ class GGS_typeMethodCallInstructionForGeneration : public GGS_semanticInstructio
   public: class GGS__5B_actualParameterForGeneration_5D_ readProperty_mActualParameterList (void) const ;
 
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
+
 
 
 
@@ -729,6 +734,7 @@ class GGS_assignmentSupplementIR final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -823,6 +829,7 @@ class GGS_assignmentSupplementIR_2E_property final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_assignmentSupplementIR_2E_property & operator = (const GGS_assignmentSupplementIR_2E_property & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -899,6 +906,7 @@ class GGS_assignmentSupplementIR_2E_property_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -970,6 +978,7 @@ class GGS_assignmentSupplementIR_2E_subcript final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_assignmentSupplementIR_2E_subcript & operator = (const GGS_assignmentSupplementIR_2E_subcript & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -1048,6 +1057,7 @@ class GGS_assignmentSupplementIR_2E_subcript_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1100,6 +1110,7 @@ class GGS_assignmentInstructionForGeneration : public GGS_semanticInstructionFor
   public: class GGS_semanticExpressionForGeneration readProperty_mSourceExpression (void) const ;
 
   public: class GGS_location readProperty_mSourceLocation (void) const ;
+
 
 
 
@@ -1294,6 +1305,7 @@ class GGS__5B_templateDelimitor_32_AST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1469,6 +1481,7 @@ class GGS_templateDelimitor_32_AST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_templateDelimitor_32_AST & operator = (const GGS_templateDelimitor_32_AST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1588,6 +1601,7 @@ class GGS__5B_templateReplacementAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -1744,6 +1758,7 @@ class GGS_templateReplacementAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_templateReplacementAST & operator = (const GGS_templateReplacementAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1861,6 +1876,7 @@ class GGS__5B_lexicalAttributeAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -2007,6 +2023,7 @@ class GGS_lexicalAttributeAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lexicalAttributeAST & operator = (const GGS_lexicalAttributeAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2123,6 +2140,7 @@ class GGS__5B_terminalDeclarationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -2306,6 +2324,7 @@ class GGS__5B_sentLexicalAttributeAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -2492,6 +2511,7 @@ class GGS_terminalDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_terminalDeclarationAST & operator = (const GGS_terminalDeclarationAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2612,6 +2632,7 @@ class GGS__5B_lexicalMessageDeclarationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -2758,6 +2779,7 @@ class GGS_lexicalMessageDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lexicalMessageDeclarationAST & operator = (const GGS_lexicalMessageDeclarationAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2874,6 +2896,7 @@ class GGS__5B_lexicalListDeclarationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -3058,6 +3081,7 @@ class GGS__5B_lexicalListEntryAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3233,6 +3257,7 @@ class GGS_lexicalListDeclarationAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lexicalListDeclarationAST & operator = (const GGS_lexicalListDeclarationAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3353,6 +3378,7 @@ class GGS__5B_abstractLexicalRuleAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3465,6 +3491,7 @@ class GGS_abstractLexicalRuleAST : public AC_GALGAS_reference_class {
   public: GGS_abstractLexicalRuleAST (const class cPtr_abstractLexicalRuleAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
 
 
 //-- Start of type generic part
@@ -3634,6 +3661,7 @@ class GGS__5B_indexingAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3779,6 +3807,7 @@ class GGS_indexingAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_indexingAST & operator = (const GGS_indexingAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3895,6 +3924,7 @@ class GGS__5B_lexicalRoutineAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -4079,6 +4109,7 @@ class GGS__5B_lexicalInstructionAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4224,6 +4255,7 @@ class GGS_lexicalRoutineAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lexicalRoutineAST & operator = (const GGS_lexicalRoutineAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4270,6 +4302,7 @@ class GGS_lexicalInstructionAST : public AC_GALGAS_reference_class {
   public: GGS_lexicalInstructionAST (const class cPtr_lexicalInstructionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
 
 
 //-- Start of type generic part
@@ -4440,6 +4473,7 @@ class GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ final : public 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4552,6 +4586,7 @@ class GGS_lexicalRoutineOrFunctionFormalInputArgumentAST : public AC_GALGAS_refe
   public: GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (const class cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
 
 
 //-- Start of type generic part
@@ -4682,6 +4717,7 @@ class GGS_sentLexicalAttributeAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_sentLexicalAttributeAST & operator = (const GGS_sentLexicalAttributeAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4780,6 +4816,7 @@ class GGS_lexicalListEntryAST final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_lexicalListEntryAST & operator = (const GGS_lexicalListEntryAST & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -4900,6 +4937,7 @@ class GGS__5B_semanticDeclarationAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5013,6 +5051,7 @@ class GGS_semanticDeclarationAST : public AC_GALGAS_reference_class {
 
 //--------------------------------- Property access
   public: class GGS_bool readProperty_isPredefined (void) const ;
+
 
 
 
@@ -5224,6 +5263,7 @@ class GGS__5B_lexicalSentValue_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5363,6 +5403,7 @@ class GGS_lexicalTypeEnum final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5483,6 +5524,7 @@ class GGS_lexicalSentValue final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lexicalSentValue & operator = (const GGS_lexicalSentValue & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5601,6 +5643,7 @@ class GGS__5B_semanticDeclarationForGeneration_5D_ final : public AC_GALGAS_root
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5714,6 +5757,7 @@ class GGS_semanticDeclarationForGeneration : public AC_GALGAS_reference_class {
 
 //--------------------------------- Property access
   public: class GGS_string readProperty_infoMessage (void) const ;
+
 
 
 
@@ -5914,6 +5958,7 @@ class GGS__5B_terminalAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6099,6 +6144,7 @@ class GGS_terminalAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_terminalAST & operator = (const GGS_terminalAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6219,6 +6265,7 @@ class GGS__5B_templateDelimitorAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -6375,6 +6422,7 @@ class GGS_templateDelimitorAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_templateDelimitorAST & operator = (const GGS_templateDelimitorAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6443,6 +6491,7 @@ class GGS_lexiqueComponentAST : public GGS_semanticDeclarationAST {
   public: class GGS__5B_lexicalRoutineAST_5D_ readProperty_mLexicalRoutineListAST (void) const ;
 
   public: class GGS__5B_indexingAST_5D_ readProperty_mIndexingListAST (void) const ;
+
 
 
 
@@ -6681,6 +6730,7 @@ class GGS__5B_formalInputParameterAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6856,6 +6906,7 @@ class GGS_formalInputParameterAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_formalInputParameterAST & operator = (const GGS_formalInputParameterAST & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6916,6 +6967,7 @@ class GGS_onceFunctionDeclarationAST : public GGS_semanticDeclarationAST {
   public: class GGS_bool readProperty_mIsPrivate (void) const ;
 
   public: class GGS_bool readProperty_mIsUsefull (void) const ;
+
 
 
 
@@ -7084,6 +7136,7 @@ class GGS_xcodeProject final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7179,6 +7232,7 @@ class GGS_sortedLexicalStyle final : public AC_GALGAS_root {
 
 //--------------------------------- Assignment operator
   public: GGS_sortedLexicalStyle & operator = (const GGS_sortedLexicalStyle & inSource) ;
+
 
 //-- Start of type generic part
 
@@ -7298,6 +7352,7 @@ class GGS_sortedLexicalStyleArray final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7414,6 +7469,7 @@ extern const DirectoryWrapper gWrapperDirectory_8_targetGalgas_33_GenerationFile
 //--------------------------------------------------------------------------------------------------
 
 class GGS_targetGalgas_33_GenerationFileWrapper final {
+
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
@@ -7774,6 +7830,7 @@ class GGS_lexicalStyleMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_lexicalStyleMap_2E_element & operator = (const GGS_lexicalStyleMap_2E_element & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -7851,6 +7908,7 @@ class GGS_lexicalStyleMap_2E_element_3F_ : public AC_GALGAS_root {
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 

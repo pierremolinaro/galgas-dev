@@ -32,8 +32,9 @@ String styleNameForIndex (const uint32_t inStyleIndex) {
   return (inStyleIndex < 15) ? array [inStyleIndex] : "" ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @u64 generic code implementation
+// @" + u64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_36__34_ ("u64",
@@ -45,8 +46,9 @@ const GALGAS_TypeDescriptor * GGS_u_36__34_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_u_36__34_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[u64] generic code implementation
+// @" + [u64] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ("[u64]",
@@ -474,8 +476,9 @@ GGS_u_36__34_ UpEnumerator__5B_u_36__34__5D_::current_entry (LOCATION_ARGS) cons
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @string generic code implementation
+// @" + string generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_string ("string",
@@ -487,8 +490,9 @@ const GALGAS_TypeDescriptor * GGS_string::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_string ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[stringString] generic code implementation
+// @" + [stringString] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_stringString_5D_ ("[stringString]",
@@ -916,8 +920,9 @@ GGS_stringString UpEnumerator__5B_stringString_5D_::current_entry (LOCATION_ARGS
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @u8 generic code implementation
+// @" + u8 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_ ("u8",
@@ -929,8 +934,9 @@ const GALGAS_TypeDescriptor * GGS_u_38_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_u_38_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @u16 generic code implementation
+// @" + u16 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_ ("u16",
@@ -942,8 +948,9 @@ const GALGAS_TypeDescriptor * GGS_u_31__36_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_u_31__36_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @bigint generic code implementation
+// @" + bigint generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ("bigint",
@@ -955,8 +962,9 @@ const GALGAS_TypeDescriptor * GGS_bigint::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_bigint ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @binaryset generic code implementation
+// @" + binaryset generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryset ("binaryset",
@@ -968,8 +976,9 @@ const GALGAS_TypeDescriptor * GGS_binaryset::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_binaryset ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @bool generic code implementation
+// @" + bool generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bool ("bool",
@@ -981,8 +990,9 @@ const GALGAS_TypeDescriptor * GGS_bool::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_bool ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @char generic code implementation
+// @" + char generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_char ("char",
@@ -994,8 +1004,9 @@ const GALGAS_TypeDescriptor * GGS_char::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_char ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @data generic code implementation
+// @" + data generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_data ("data",
@@ -1007,8 +1018,9 @@ const GALGAS_TypeDescriptor * GGS_data::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_data ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @f64 generic code implementation
+// @" + f64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_f_36__34_ ("f64",
@@ -1020,8 +1032,9 @@ const GALGAS_TypeDescriptor * GGS_f_36__34_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_f_36__34_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @filewrapper generic code implementation
+// @" + filewrapper generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ("filewrapper",
@@ -1033,8 +1046,9 @@ const GALGAS_TypeDescriptor * GGS_filewrapper::staticTypeDescriptor (void) const
   return & kTypeDescriptor_GALGAS_filewrapper ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @location generic code implementation
+// @" + location generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_location ("location",
@@ -1046,8 +1060,9 @@ const GALGAS_TypeDescriptor * GGS_location::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_location ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @s32 generic code implementation
+// @" + s32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_ ("s32",
@@ -1059,8 +1074,9 @@ const GALGAS_TypeDescriptor * GGS_s_33__32_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_s_33__32_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @s64 generic code implementation
+// @" + s64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_36__34_ ("s64",
@@ -1072,8 +1088,9 @@ const GALGAS_TypeDescriptor * GGS_s_36__34_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_s_36__34_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[string] generic code implementation
+// @" + [string] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D_ ("[string]",
@@ -1501,8 +1518,9 @@ GGS_string UpEnumerator__5B_string_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lstring generic code implementation
+// @" + lstring generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lstring ("lstring",
@@ -1604,8 +1622,9 @@ void GGS_lstring::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lstring] generic code implementation
+// @" + [lstring] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D_ ("[lstring]",
@@ -2033,8 +2052,9 @@ GGS_lstring UpEnumerator__5B_lstring_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @u32 generic code implementation
+// @" + u32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_33__32_ ("u32",
@@ -2046,8 +2066,9 @@ const GALGAS_TypeDescriptor * GGS_u_33__32_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_u_33__32_ ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[u32] generic code implementation
+// @" + [u32] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ("[u32]",
@@ -2475,8 +2496,9 @@ GGS_u_33__32_ UpEnumerator__5B_u_33__32__5D_::current_entry (LOCATION_ARGS) cons
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @stringset generic code implementation
+// @" + stringset generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringset ("stringset",
@@ -2488,8 +2510,9 @@ const GALGAS_TypeDescriptor * GGS_stringset::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_stringset ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @timer generic code implementation
+// @" + timer generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_timer ("timer",
@@ -2501,8 +2524,9 @@ const GALGAS_TypeDescriptor * GGS_timer::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_timer ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lbool generic code implementation
+// @" + lbool generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbool ("lbool",
@@ -2604,8 +2628,9 @@ void GGS_lbool::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lbigint generic code implementation
+// @" + lbigint generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ("lbigint",
@@ -2707,8 +2732,9 @@ void GGS_lbigint::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lchar generic code implementation
+// @" + lchar generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lchar ("lchar",
@@ -2810,8 +2836,9 @@ void GGS_lchar::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lf64 generic code implementation
+// @" + lf64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ("lf64",
@@ -2913,8 +2940,9 @@ void GGS_lf_36__34_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ls32 generic code implementation
+// @" + ls32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_33__32_ ("ls32",
@@ -3016,8 +3044,9 @@ void GGS_ls_33__32_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ls64 generic code implementation
+// @" + ls64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ("ls64",
@@ -3119,8 +3148,9 @@ void GGS_ls_36__34_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lu32 generic code implementation
+// @" + lu32 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_33__32_ ("lu32",
@@ -3222,8 +3252,9 @@ void GGS_lu_33__32_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lu64 generic code implementation
+// @" + lu64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_36__34_ ("lu64",
@@ -3325,8 +3356,9 @@ void GGS_lu_36__34_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @range generic code implementation
+// @" + range generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_range ("range",
@@ -4037,8 +4069,9 @@ GGS_string GGS_buildOptionInvocationString::class_func_extractLIBPMOption (UNUSE
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @bigint? generic code implementation
+// @" + bigint? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint_3F_ ("bigint?",
@@ -4145,8 +4178,9 @@ void GGS_bigint_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @stringString generic code implementation
+// @" + stringString generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringString ("stringString",

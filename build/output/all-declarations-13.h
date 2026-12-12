@@ -717,6 +717,7 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2505,6 +2506,7 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_XcodeProjectDescriptor & operator = (const GGS_XcodeProjectDescriptor & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2885,6 +2887,7 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
   public: GGS_u_38_PredefinedTypeAST (const class cPtr_u_38_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
+
 
 
 //-- Start of type generic part

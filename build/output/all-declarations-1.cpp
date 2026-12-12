@@ -86,8 +86,9 @@ void GGS_actualOutputArgumentAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @actualOutputArgumentAST generic code implementation
+// @" + actualOutputArgumentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualOutputArgumentAST ("actualOutputArgumentAST",
@@ -515,8 +516,9 @@ GGS_collectionValueElementForGeneration UpEnumerator__5B_collectionValueElementF
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[collectionValueElementForGeneration] generic code implementation
+// @" + [collectionValueElementForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_collectionValueElementForGeneration_5D_ ("[collectionValueElementForGeneration]",
@@ -605,8 +607,9 @@ void GGS_collectionValueElementForGeneration::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @collectionValueElementForGeneration generic code implementation
+// @" + collectionValueElementForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_collectionValueElementForGeneration ("collectionValueElementForGeneration",
@@ -1034,8 +1037,9 @@ GGS_semanticExpressionForGeneration UpEnumerator__5B_semanticExpressionForGenera
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[semanticExpressionForGeneration] generic code implementation
+// @" + [semanticExpressionForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticExpressionForGeneration_5D_ ("[semanticExpressionForGeneration]",
@@ -1230,8 +1234,9 @@ AbstractPtrClass * cPtr_superInitInstructionForGeneration::duplicate (Compiler *
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @superInitInstructionForGeneration generic code implementation
+// @" + superInitInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superInitInstructionForGeneration ("superInitInstructionForGeneration",
@@ -1426,8 +1431,9 @@ AbstractPtrClass * cPtr_typeMethodCallInstructionForGeneration::duplicate (Compi
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @typeMethodCallInstructionForGeneration generic code implementation
+// @" + typeMethodCallInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeMethodCallInstructionForGeneration ("typeMethodCallInstructionForGeneration",
@@ -1602,8 +1608,9 @@ void GGS_assignmentSupplementIR::description (String & ioString,
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementIR generic code implementation
+// @" + assignmentSupplementIR generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR ("assignmentSupplementIR",
@@ -1864,8 +1871,9 @@ AbstractPtrClass * cPtr_assignmentInstructionForGeneration::duplicate (Compiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentInstructionForGeneration generic code implementation
+// @" + assignmentInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentInstructionForGeneration ("assignmentInstructionForGeneration",
@@ -2293,8 +2301,9 @@ GGS_templateDelimitor_32_AST UpEnumerator__5B_templateDelimitor_32_AST_5D_::curr
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[templateDelimitor2AST] generic code implementation
+// @" + [templateDelimitor2AST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateDelimitor_32_AST_5D_ ("[templateDelimitor2AST]",
@@ -2413,8 +2422,9 @@ void GGS_templateDelimitor_32_AST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateDelimitor2AST generic code implementation
+// @" + templateDelimitor2AST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateDelimitor_32_AST ("templateDelimitor2AST",
@@ -2842,8 +2852,9 @@ GGS_templateReplacementAST UpEnumerator__5B_templateReplacementAST_5D_::current_
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[templateReplacementAST] generic code implementation
+// @" + [templateReplacementAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateReplacementAST_5D_ ("[templateReplacementAST]",
@@ -2942,8 +2953,9 @@ void GGS_templateReplacementAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateReplacementAST generic code implementation
+// @" + templateReplacementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateReplacementAST ("templateReplacementAST",
@@ -3371,8 +3383,9 @@ GGS_lexicalAttributeAST UpEnumerator__5B_lexicalAttributeAST_5D_::current_entry 
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalAttributeAST] generic code implementation
+// @" + [lexicalAttributeAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalAttributeAST_5D_ ("[lexicalAttributeAST]",
@@ -3461,8 +3474,9 @@ void GGS_lexicalAttributeAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalAttributeAST generic code implementation
+// @" + lexicalAttributeAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalAttributeAST ("lexicalAttributeAST",
@@ -3890,8 +3904,9 @@ GGS_terminalDeclarationAST UpEnumerator__5B_terminalDeclarationAST_5D_::current_
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[terminalDeclarationAST] generic code implementation
+// @" + [terminalDeclarationAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_terminalDeclarationAST_5D_ ("[terminalDeclarationAST]",
@@ -4319,8 +4334,9 @@ GGS_lexicalMessageDeclarationAST UpEnumerator__5B_lexicalMessageDeclarationAST_5
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalMessageDeclarationAST] generic code implementation
+// @" + [lexicalMessageDeclarationAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalMessageDeclarationAST_5D_ ("[lexicalMessageDeclarationAST]",
@@ -4409,8 +4425,9 @@ void GGS_lexicalMessageDeclarationAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalMessageDeclarationAST generic code implementation
+// @" + lexicalMessageDeclarationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageDeclarationAST ("lexicalMessageDeclarationAST",
@@ -4838,8 +4855,9 @@ GGS_lexicalListDeclarationAST UpEnumerator__5B_lexicalListDeclarationAST_5D_::cu
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalListDeclarationAST] generic code implementation
+// @" + [lexicalListDeclarationAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalListDeclarationAST_5D_ ("[lexicalListDeclarationAST]",
@@ -5267,8 +5285,9 @@ GGS_abstractLexicalRuleAST UpEnumerator__5B_abstractLexicalRuleAST_5D_::current_
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[abstractLexicalRuleAST] generic code implementation
+// @" + [abstractLexicalRuleAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_abstractLexicalRuleAST_5D_ ("[abstractLexicalRuleAST]",
@@ -5339,8 +5358,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @abstractLexicalRuleAST generic code implementation
+// @" + abstractLexicalRuleAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractLexicalRuleAST ("abstractLexicalRuleAST",
@@ -5768,8 +5788,9 @@ GGS_indexingAST UpEnumerator__5B_indexingAST_5D_::current_entry (LOCATION_ARGS) 
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[indexingAST] generic code implementation
+// @" + [indexingAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_indexingAST_5D_ ("[indexingAST]",
@@ -5858,8 +5879,9 @@ void GGS_indexingAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @indexingAST generic code implementation
+// @" + indexingAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_indexingAST ("indexingAST",
@@ -6287,8 +6309,9 @@ GGS_lexicalRoutineAST UpEnumerator__5B_lexicalRoutineAST_5D_::current_entry (LOC
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalRoutineAST] generic code implementation
+// @" + [lexicalRoutineAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalRoutineAST_5D_ ("[lexicalRoutineAST]",
@@ -6716,8 +6739,9 @@ GGS_lexicalInstructionAST UpEnumerator__5B_lexicalInstructionAST_5D_::current_en
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalInstructionAST] generic code implementation
+// @" + [lexicalInstructionAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalInstructionAST_5D_ ("[lexicalInstructionAST]",
@@ -6788,8 +6812,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalInstructionAST generic code implementation
+// @" + lexicalInstructionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalInstructionAST ("lexicalInstructionAST",
@@ -7217,8 +7242,9 @@ GGS_lexicalRoutineOrFunctionFormalInputArgumentAST UpEnumerator__5B_lexicalRouti
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalRoutineOrFunctionFormalInputArgumentAST] generic code implementation
+// @" + [lexicalRoutineOrFunctionFormalInputArgumentAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ ("[lexicalRoutineOrFunctionFormalInputArgumentAST]",
@@ -7289,8 +7315,9 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalRoutineOrFunctionFormalInputArgumentAST generic code implementation
+// @" + lexicalRoutineOrFunctionFormalInputArgumentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineOrFunctionFormalInputArgumentAST ("lexicalRoutineOrFunctionFormalInputArgumentAST",
@@ -7718,8 +7745,9 @@ GGS_sentLexicalAttributeAST UpEnumerator__5B_sentLexicalAttributeAST_5D_::curren
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[sentLexicalAttributeAST] generic code implementation
+// @" + [sentLexicalAttributeAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_sentLexicalAttributeAST_5D_ ("[sentLexicalAttributeAST]",
@@ -7808,8 +7836,9 @@ void GGS_sentLexicalAttributeAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @sentLexicalAttributeAST generic code implementation
+// @" + sentLexicalAttributeAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sentLexicalAttributeAST ("sentLexicalAttributeAST",
@@ -8237,8 +8266,9 @@ GGS_lexicalListEntryAST UpEnumerator__5B_lexicalListEntryAST_5D_::current_entry 
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalListEntryAST] generic code implementation
+// @" + [lexicalListEntryAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalListEntryAST_5D_ ("[lexicalListEntryAST]",
@@ -8347,8 +8377,9 @@ void GGS_lexicalListEntryAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalListEntryAST generic code implementation
+// @" + lexicalListEntryAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalListEntryAST ("lexicalListEntryAST",
@@ -8776,8 +8807,9 @@ GGS_semanticDeclarationAST UpEnumerator__5B_semanticDeclarationAST_5D_::current_
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[semanticDeclarationAST] generic code implementation
+// @" + [semanticDeclarationAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticDeclarationAST_5D_ ("[semanticDeclarationAST]",
@@ -8870,8 +8902,9 @@ mProperty_isPredefined () {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @semanticDeclarationAST generic code implementation
+// @" + semanticDeclarationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticDeclarationAST ("semanticDeclarationAST",
@@ -9299,8 +9332,9 @@ GGS_lexicalSentValue UpEnumerator__5B_lexicalSentValue_5D_::current_entry (LOCAT
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[lexicalSentValue] generic code implementation
+// @" + [lexicalSentValue] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalSentValue_5D_ ("[lexicalSentValue]",
@@ -9728,8 +9762,9 @@ GGS_semanticDeclarationForGeneration UpEnumerator__5B_semanticDeclarationForGene
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[semanticDeclarationForGeneration] generic code implementation
+// @" + [semanticDeclarationForGeneration] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticDeclarationForGeneration_5D_ ("[semanticDeclarationForGeneration]",
@@ -9822,8 +9857,9 @@ mProperty_infoMessage () {
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @semanticDeclarationForGeneration generic code implementation
+// @" + semanticDeclarationForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticDeclarationForGeneration ("semanticDeclarationForGeneration",
@@ -10251,8 +10287,9 @@ GGS_terminalAST UpEnumerator__5B_terminalAST_5D_::current_entry (LOCATION_ARGS) 
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[terminalAST] generic code implementation
+// @" + [terminalAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_terminalAST_5D_ ("[terminalAST]",
@@ -10381,8 +10418,9 @@ void GGS_terminalAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @terminalAST generic code implementation
+// @" + terminalAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalAST ("terminalAST",
@@ -10810,8 +10848,9 @@ GGS_templateDelimitorAST UpEnumerator__5B_templateDelimitorAST_5D_::current_entr
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[templateDelimitorAST] generic code implementation
+// @" + [templateDelimitorAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateDelimitorAST_5D_ ("[templateDelimitorAST]",
@@ -10910,8 +10949,9 @@ void GGS_templateDelimitorAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateDelimitorAST generic code implementation
+// @" + templateDelimitorAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateDelimitorAST ("templateDelimitorAST",
@@ -11267,8 +11307,9 @@ AbstractPtrClass * cPtr_lexiqueComponentAST::duplicate (Compiler * inCompiler CO
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexiqueComponentAST generic code implementation
+// @" + lexiqueComponentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentAST ("lexiqueComponentAST",
@@ -11696,8 +11737,9 @@ GGS_formalInputParameterAST UpEnumerator__5B_formalInputParameterAST_5D_::curren
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[formalInputParameterAST] generic code implementation
+// @" + [formalInputParameterAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalInputParameterAST_5D_ ("[formalInputParameterAST]",
@@ -11816,8 +11858,9 @@ void GGS_formalInputParameterAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @formalInputParameterAST generic code implementation
+// @" + formalInputParameterAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalInputParameterAST ("formalInputParameterAST",
@@ -12063,8 +12106,9 @@ AbstractPtrClass * cPtr_onceFunctionDeclarationAST::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @onceFunctionDeclarationAST generic code implementation
+// @" + onceFunctionDeclarationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_onceFunctionDeclarationAST ("onceFunctionDeclarationAST",
@@ -12151,8 +12195,9 @@ ComparisonResult GGS_xcodeProject::objectCompare (const GGS_xcodeProject & inOpe
 }
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @xcodeProject generic code implementation
+// @" + xcodeProject generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_xcodeProject ("xcodeProject",
@@ -12251,8 +12296,9 @@ void GGS_sortedLexicalStyle::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @sortedLexicalStyle generic code implementation
+// @" + sortedLexicalStyle generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyle ("sortedLexicalStyle",
@@ -12621,8 +12667,9 @@ GGS_sortedLexicalStyle UpEnumerator_sortedLexicalStyleArray::current_entry (LOCA
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @sortedLexicalStyleArray generic code implementation
+// @" + sortedLexicalStyleArray generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedLexicalStyleArray ("sortedLexicalStyleArray",
@@ -15389,8 +15436,9 @@ void GGS_projectTargets::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @projectTargets generic code implementation
+// @" + projectTargets generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_projectTargets ("projectTargets",
@@ -15908,8 +15956,9 @@ GGS_u_33__32_ UpEnumerator_lexicalStyleMap::current_mStyleIndex (LOCATION_ARGS) 
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalStyleMap generic code implementation
+// @" + lexicalStyleMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap ("lexicalStyleMap",

@@ -168,9 +168,7 @@ final class @buildOptionStringTypeForGeneration : @semanticTypeForGeneration {
       selfTypeDefinition.typeName.string,
       selfTypeDefinition.typeName.string.identifierRepresentation
     )
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForPackage (
-      selfTypeDefinition.typeName.string,
-      self.mSelfTypeEntry.identifierRepresentation,
+    outHeader += unifiedClassBodyForPackage (
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.classMethodMap
     )

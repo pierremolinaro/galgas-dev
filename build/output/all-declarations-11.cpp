@@ -625,8 +625,9 @@ AbstractPtrClass * cPtr_templateLexiqueComponentAST::duplicate (Compiler * inCom
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateLexiqueComponentAST generic code implementation
+// @" + templateLexiqueComponentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateLexiqueComponentAST ("templateLexiqueComponentAST",
@@ -1083,8 +1084,9 @@ GGS_unifiedTypeMapEntry UpEnumerator_propertyIndexMap::current_mPropertyTypeInde
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyIndexMap generic code implementation
+// @" + propertyIndexMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap ("propertyIndexMap",
@@ -1663,8 +1665,9 @@ GGS_location UpEnumerator_nonterminalLabelMap::current_mEndOfArgumentLocation (L
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @nonterminalLabelMap generic code implementation
+// @" + nonterminalLabelMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap ("nonterminalLabelMap",
@@ -1783,8 +1786,9 @@ void GGS_ruleLabelImplementationAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @ruleLabelImplementationAST generic code implementation
+// @" + ruleLabelImplementationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ("ruleLabelImplementationAST",
@@ -2212,8 +2216,9 @@ GGS_ruleLabelImplementationAST UpEnumerator__5B_ruleLabelImplementationAST_5D_::
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[ruleLabelImplementationAST] generic code implementation
+// @" + [ruleLabelImplementationAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleLabelImplementationAST_5D_ ("[ruleLabelImplementationAST]",
@@ -2428,8 +2433,9 @@ GGS__5B_lstring_5D_ DownEnumerator__5B_string_3A__5B_lstring_5D__5D_::current_va
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[string:[lstring]] generic code implementation
+// @" + [string:[lstring]] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_lstring_5D__5D_ ("[string:[lstring]]",
@@ -2507,8 +2513,9 @@ void GGS_genericExtensionMethodListMap::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @genericExtensionMethodListMap generic code implementation
+// @" + genericExtensionMethodListMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_genericExtensionMethodListMap ("genericExtensionMethodListMap",
@@ -2785,8 +2792,9 @@ GGS__5B_unifiedTypeMapEntry_5D_ DownEnumerator__5B_string_3A__5B_unifiedTypeMapE
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @[string:[unifiedTypeMapEntry]] generic code implementation
+// @" + [string:[unifiedTypeMapEntry]] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ ("[string:[unifiedTypeMapEntry]]",
@@ -2864,8 +2872,9 @@ void GGS_descendantClassListMap::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @descendantClassListMap generic code implementation
+// @" + descendantClassListMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_descendantClassListMap ("descendantClassListMap",
@@ -3259,8 +3268,9 @@ GGS_lstring UpEnumerator_extensionMethodMapForGlobalCheckings::current_lkey (LOC
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMethodMapForGlobalCheckings generic code implementation
+// @" + extensionMethodMapForGlobalCheckings generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings ("extensionMethodMapForGlobalCheckings",
@@ -3636,8 +3646,9 @@ GGS_lstring UpEnumerator_extensionSetterMapForGlobalCheckings::current_lkey (LOC
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionSetterMapForGlobalCheckings generic code implementation
+// @" + extensionSetterMapForGlobalCheckings generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForGlobalCheckings ("extensionSetterMapForGlobalCheckings",
@@ -4013,8 +4024,9 @@ GGS_lstring UpEnumerator_extensionGetterMapForGlobalCheckings::current_lkey (LOC
 
 
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionGetterMapForGlobalCheckings generic code implementation
+// @" + extensionGetterMapForGlobalCheckings generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForGlobalCheckings ("extensionGetterMapForGlobalCheckings",
@@ -4207,8 +4219,9 @@ AbstractPtrClass * cPtr_semanticBlockInstructionForGeneration::duplicate (Compil
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @semanticBlockInstructionForGeneration generic code implementation
+// @" + semanticBlockInstructionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticBlockInstructionForGeneration ("semanticBlockInstructionForGeneration",
@@ -4494,8 +4507,9 @@ AbstractPtrClass * cPtr_functionPrototypeDeclarationForGeneration::duplicate (Co
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @functionPrototypeDeclarationForGeneration generic code implementation
+// @" + functionPrototypeDeclarationForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionPrototypeDeclarationForGeneration ("functionPrototypeDeclarationForGeneration",
@@ -4688,8 +4702,9 @@ AbstractPtrClass * cPtr_functionImplementationForGeneration::duplicate (Compiler
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @functionImplementationForGeneration generic code implementation
+// @" + functionImplementationForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionImplementationForGeneration ("functionImplementationForGeneration",
@@ -4905,8 +4920,9 @@ AbstractPtrClass * cPtr_onceFunctionDeclarationForGeneration::duplicate (Compile
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @onceFunctionDeclarationForGeneration generic code implementation
+// @" + onceFunctionDeclarationForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_onceFunctionDeclarationForGeneration ("onceFunctionDeclarationForGeneration",
@@ -5078,8 +5094,9 @@ AbstractPtrClass * cPtr_programComponentForGeneration::duplicate (Compiler * inC
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @programComponentForGeneration generic code implementation
+// @" + programComponentForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_programComponentForGeneration ("programComponentForGeneration",
@@ -5300,8 +5317,9 @@ void GGS_fixitElementAST_2E_fixItReplace::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST.fixItReplace generic code implementation
+// @" + fixitElementAST.fixItReplace generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItReplace ("fixitElementAST.fixItReplace",
@@ -5391,8 +5409,9 @@ void GGS_fixitElementAST_2E_fixItReplace_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST.fixItReplace? generic code implementation
+// @" + fixitElementAST.fixItReplace? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItReplace_3F_ ("fixitElementAST.fixItReplace?",
@@ -5481,8 +5500,9 @@ void GGS_fixitElementAST_2E_fixItInsertAfter::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST.fixItInsertAfter generic code implementation
+// @" + fixitElementAST.fixItInsertAfter generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertAfter ("fixitElementAST.fixItInsertAfter",
@@ -5572,8 +5592,9 @@ void GGS_fixitElementAST_2E_fixItInsertAfter_3F_::description (String & ioString
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST.fixItInsertAfter? generic code implementation
+// @" + fixitElementAST.fixItInsertAfter? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertAfter_3F_ ("fixitElementAST.fixItInsertAfter?",
@@ -5662,8 +5683,9 @@ void GGS_fixitElementAST_2E_fixItInsertBefore::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST.fixItInsertBefore generic code implementation
+// @" + fixitElementAST.fixItInsertBefore generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertBefore ("fixitElementAST.fixItInsertBefore",
@@ -5753,8 +5775,9 @@ void GGS_fixitElementAST_2E_fixItInsertBefore_3F_::description (String & ioStrin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementAST.fixItInsertBefore? generic code implementation
+// @" + fixitElementAST.fixItInsertBefore? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInsertBefore_3F_ ("fixitElementAST.fixItInsertBefore?",
@@ -5833,8 +5856,9 @@ void GGS_fixitElementForGeneration_2E_fixItReplace::description (String & ioStri
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration.fixItReplace generic code implementation
+// @" + fixitElementForGeneration.fixItReplace generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItReplace ("fixitElementForGeneration.fixItReplace",
@@ -5924,8 +5948,9 @@ void GGS_fixitElementForGeneration_2E_fixItReplace_3F_::description (String & io
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration.fixItReplace? generic code implementation
+// @" + fixitElementForGeneration.fixItReplace? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItReplace_3F_ ("fixitElementForGeneration.fixItReplace?",
@@ -6004,8 +6029,9 @@ void GGS_fixitElementForGeneration_2E_fixItInsertBefore::description (String & i
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration.fixItInsertBefore generic code implementation
+// @" + fixitElementForGeneration.fixItInsertBefore generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertBefore ("fixitElementForGeneration.fixItInsertBefore",
@@ -6095,8 +6121,9 @@ void GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::description (String
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration.fixItInsertBefore? generic code implementation
+// @" + fixitElementForGeneration.fixItInsertBefore? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ ("fixitElementForGeneration.fixItInsertBefore?",
@@ -6175,8 +6202,9 @@ void GGS_fixitElementForGeneration_2E_fixItInsertAfter::description (String & io
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration.fixItInsertAfter generic code implementation
+// @" + fixitElementForGeneration.fixItInsertAfter generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertAfter ("fixitElementForGeneration.fixItInsertAfter",
@@ -6266,8 +6294,9 @@ void GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::description (String 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @fixitElementForGeneration.fixItInsertAfter? generic code implementation
+// @" + fixitElementForGeneration.fixItInsertAfter? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ ("fixitElementForGeneration.fixItInsertAfter?",
@@ -6346,8 +6375,9 @@ void GGS_assignmentSupplementAST_2E_property::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementAST.property generic code implementation
+// @" + assignmentSupplementAST.property generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_property ("assignmentSupplementAST.property",
@@ -6437,8 +6467,9 @@ void GGS_assignmentSupplementAST_2E_property_3F_::description (String & ioString
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementAST.property? generic code implementation
+// @" + assignmentSupplementAST.property? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_property_3F_ ("assignmentSupplementAST.property?",
@@ -6527,8 +6558,9 @@ void GGS_assignmentSupplementAST_2E_subcript::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementAST.subcript generic code implementation
+// @" + assignmentSupplementAST.subcript generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_subcript ("assignmentSupplementAST.subcript",
@@ -6618,8 +6650,9 @@ void GGS_assignmentSupplementAST_2E_subcript_3F_::description (String & ioString
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementAST.subcript? generic code implementation
+// @" + assignmentSupplementAST.subcript? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_subcript_3F_ ("assignmentSupplementAST.subcript?",
@@ -6698,8 +6731,9 @@ void GGS_assignmentSupplementIR_2E_property::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementIR.property generic code implementation
+// @" + assignmentSupplementIR.property generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_property ("assignmentSupplementIR.property",
@@ -6789,8 +6823,9 @@ void GGS_assignmentSupplementIR_2E_property_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementIR.property? generic code implementation
+// @" + assignmentSupplementIR.property? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_property_3F_ ("assignmentSupplementIR.property?",
@@ -6879,8 +6914,9 @@ void GGS_assignmentSupplementIR_2E_subcript::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementIR.subcript generic code implementation
+// @" + assignmentSupplementIR.subcript generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_subcript ("assignmentSupplementIR.subcript",
@@ -6970,8 +7006,9 @@ void GGS_assignmentSupplementIR_2E_subcript_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @assignmentSupplementIR.subcript? generic code implementation
+// @" + assignmentSupplementIR.subcript? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_subcript_3F_ ("assignmentSupplementIR.subcript?",
@@ -7070,8 +7107,9 @@ void GGS_lexicalStyleMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalStyleMap.element generic code implementation
+// @" + lexicalStyleMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap_2E_element ("lexicalStyleMap.element",
@@ -7161,8 +7199,9 @@ void GGS_lexicalStyleMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalStyleMap.element? generic code implementation
+// @" + lexicalStyleMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap_2E_element_3F_ ("lexicalStyleMap.element?",
@@ -7251,8 +7290,9 @@ void GGS_typeKindEnum_2E_enumType::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @typeKindEnum.enumType generic code implementation
+// @" + typeKindEnum.enumType generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType ("typeKindEnum.enumType",
@@ -7359,8 +7399,9 @@ void GGS_typeKindEnum_2E_enumType_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @typeKindEnum.enumType? generic code implementation
+// @" + typeKindEnum.enumType? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType_3F_ ("typeKindEnum.enumType?",
@@ -7459,8 +7500,9 @@ void GGS_readSubscriptMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @readSubscriptMap.element generic code implementation
+// @" + readSubscriptMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element ("readSubscriptMap.element",
@@ -7550,8 +7592,9 @@ void GGS_readSubscriptMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @readSubscriptMap.element? generic code implementation
+// @" + readSubscriptMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element_3F_ ("readSubscriptMap.element?",
@@ -7650,8 +7693,9 @@ void GGS_writeSubscriptMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @writeSubscriptMap.element generic code implementation
+// @" + writeSubscriptMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element ("writeSubscriptMap.element",
@@ -7741,8 +7785,9 @@ void GGS_writeSubscriptMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @writeSubscriptMap.element? generic code implementation
+// @" + writeSubscriptMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element_3F_ ("writeSubscriptMap.element?",
@@ -7831,8 +7876,9 @@ void GGS_equatableExtensionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @equatableExtensionMap.element generic code implementation
+// @" + equatableExtensionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element ("equatableExtensionMap.element",
@@ -7922,8 +7968,9 @@ void GGS_equatableExtensionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @equatableExtensionMap.element? generic code implementation
+// @" + equatableExtensionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element_3F_ ("equatableExtensionMap.element?",
@@ -8022,8 +8069,9 @@ void GGS_uselessEntityLocationMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @uselessEntityLocationMap.element generic code implementation
+// @" + uselessEntityLocationMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap_2E_element ("uselessEntityLocationMap.element",
@@ -8113,8 +8161,9 @@ void GGS_uselessEntityLocationMap_2E_element_3F_::description (String & ioString
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @uselessEntityLocationMap.element? generic code implementation
+// @" + uselessEntityLocationMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap_2E_element_3F_ ("uselessEntityLocationMap.element?",
@@ -8213,8 +8262,9 @@ void GGS_headerCompositionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @headerCompositionMap.element generic code implementation
+// @" + headerCompositionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap_2E_element ("headerCompositionMap.element",
@@ -8304,8 +8354,9 @@ void GGS_headerCompositionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @headerCompositionMap.element? generic code implementation
+// @" + headerCompositionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap_2E_element_3F_ ("headerCompositionMap.element?",
@@ -8394,8 +8445,9 @@ void GGS_headerRepartitionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @headerRepartitionMap.element generic code implementation
+// @" + headerRepartitionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap_2E_element ("headerRepartitionMap.element",
@@ -8485,8 +8537,9 @@ void GGS_headerRepartitionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @headerRepartitionMap.element? generic code implementation
+// @" + headerRepartitionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap_2E_element_3F_ ("headerRepartitionMap.element?",
@@ -8595,8 +8648,9 @@ void GGS_lexicalExplicitTokenListMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalExplicitTokenListMap.element generic code implementation
+// @" + lexicalExplicitTokenListMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMap_2E_element ("lexicalExplicitTokenListMap.element",
@@ -8686,8 +8740,9 @@ void GGS_lexicalExplicitTokenListMap_2E_element_3F_::description (String & ioStr
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalExplicitTokenListMap.element? generic code implementation
+// @" + lexicalExplicitTokenListMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMap_2E_element_3F_ ("lexicalExplicitTokenListMap.element?",
@@ -8796,8 +8851,9 @@ void GGS_lexicalExplicitTokenListMapMap_2E_element::description (String & ioStri
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalExplicitTokenListMapMap.element generic code implementation
+// @" + lexicalExplicitTokenListMapMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMapMap_2E_element ("lexicalExplicitTokenListMapMap.element",
@@ -8887,8 +8943,9 @@ void GGS_lexicalExplicitTokenListMapMap_2E_element_3F_::description (String & io
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalExplicitTokenListMapMap.element? generic code implementation
+// @" + lexicalExplicitTokenListMapMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMapMap_2E_element_3F_ ("lexicalExplicitTokenListMapMap.element?",
@@ -8987,8 +9044,9 @@ void GGS_lexicalMessageMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalMessageMap.element generic code implementation
+// @" + lexicalMessageMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap_2E_element ("lexicalMessageMap.element",
@@ -9078,8 +9136,9 @@ void GGS_lexicalMessageMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalMessageMap.element? generic code implementation
+// @" + lexicalMessageMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap_2E_element_3F_ ("lexicalMessageMap.element?",
@@ -9178,8 +9237,9 @@ void GGS_lexicalFunctionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalFunctionMap.element generic code implementation
+// @" + lexicalFunctionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionMap_2E_element ("lexicalFunctionMap.element",
@@ -9269,8 +9329,9 @@ void GGS_lexicalFunctionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalFunctionMap.element? generic code implementation
+// @" + lexicalFunctionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionMap_2E_element_3F_ ("lexicalFunctionMap.element?",
@@ -9349,8 +9410,9 @@ void GGS_lexicalTagMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalTagMap.element generic code implementation
+// @" + lexicalTagMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTagMap_2E_element ("lexicalTagMap.element",
@@ -9440,8 +9502,9 @@ void GGS_lexicalTagMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalTagMap.element? generic code implementation
+// @" + lexicalTagMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTagMap_2E_element_3F_ ("lexicalTagMap.element?",
@@ -9540,8 +9603,9 @@ void GGS_extensionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMap.element generic code implementation
+// @" + extensionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMap_2E_element ("extensionMap.element",
@@ -9631,8 +9695,9 @@ void GGS_extensionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMap.element? generic code implementation
+// @" + extensionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMap_2E_element_3F_ ("extensionMap.element?",
@@ -9721,8 +9786,9 @@ void GGS_optionComponentMapForGeneration_2E_element::description (String & ioStr
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @optionComponentMapForGeneration.element generic code implementation
+// @" + optionComponentMapForGeneration.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionComponentMapForGeneration_2E_element ("optionComponentMapForGeneration.element",
@@ -9812,8 +9878,9 @@ void GGS_optionComponentMapForGeneration_2E_element_3F_::description (String & i
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @optionComponentMapForGeneration.element? generic code implementation
+// @" + optionComponentMapForGeneration.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionComponentMapForGeneration_2E_element_3F_ ("optionComponentMapForGeneration.element?",
@@ -9915,8 +9982,9 @@ void GGS_selfAvailability_2E_available::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @selfAvailability.available generic code implementation
+// @" + selfAvailability.available generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAvailability_2E_available ("selfAvailability.available",
@@ -10023,8 +10091,9 @@ void GGS_selfAvailability_2E_available_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @selfAvailability.available? generic code implementation
+// @" + selfAvailability.available? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAvailability_2E_available_3F_ ("selfAvailability.available?",
@@ -10113,8 +10182,9 @@ void GGS_propertyInCollectionInitializationAST_2E_some::description (String & io
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyInCollectionInitializationAST.some generic code implementation
+// @" + propertyInCollectionInitializationAST.some generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionInitializationAST_2E_some ("propertyInCollectionInitializationAST.some",
@@ -10221,8 +10291,9 @@ void GGS_propertyInCollectionInitializationAST_2E_some_3F_::description (String 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyInCollectionInitializationAST.some? generic code implementation
+// @" + propertyInCollectionInitializationAST.some? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionInitializationAST_2E_some_3F_ ("propertyInCollectionInitializationAST.some?",
@@ -10301,8 +10372,9 @@ void GGS_insertMethodMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @insertMethodMap.element generic code implementation
+// @" + insertMethodMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap_2E_element ("insertMethodMap.element",
@@ -10392,8 +10464,9 @@ void GGS_insertMethodMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @insertMethodMap.element? generic code implementation
+// @" + insertMethodMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap_2E_element_3F_ ("insertMethodMap.element?",
@@ -10472,8 +10545,9 @@ void GGS_searchMethodMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @searchMethodMap.element generic code implementation
+// @" + searchMethodMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap_2E_element ("searchMethodMap.element",
@@ -10563,8 +10637,9 @@ void GGS_searchMethodMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @searchMethodMap.element? generic code implementation
+// @" + searchMethodMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap_2E_element_3F_ ("searchMethodMap.element?",
@@ -10693,8 +10768,9 @@ void GGS_filewrapperMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @filewrapperMap.element generic code implementation
+// @" + filewrapperMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap_2E_element ("filewrapperMap.element",
@@ -10784,8 +10860,9 @@ void GGS_filewrapperMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @filewrapperMap.element? generic code implementation
+// @" + filewrapperMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap_2E_element_3F_ ("filewrapperMap.element?",
@@ -10864,8 +10941,9 @@ void GGS_wrapperExtensionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @wrapperExtensionMap.element generic code implementation
+// @" + wrapperExtensionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_element ("wrapperExtensionMap.element",
@@ -10955,8 +11033,9 @@ void GGS_wrapperExtensionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @wrapperExtensionMap.element? generic code implementation
+// @" + wrapperExtensionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_element_3F_ ("wrapperExtensionMap.element?",
@@ -11075,8 +11154,9 @@ void GGS_wrapperFileMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @wrapperFileMap.element generic code implementation
+// @" + wrapperFileMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element ("wrapperFileMap.element",
@@ -11166,8 +11246,9 @@ void GGS_wrapperFileMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @wrapperFileMap.element? generic code implementation
+// @" + wrapperFileMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element_3F_ ("wrapperFileMap.element?",
@@ -11276,8 +11357,9 @@ void GGS_wrapperDirectoryMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @wrapperDirectoryMap.element generic code implementation
+// @" + wrapperDirectoryMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperDirectoryMap_2E_element ("wrapperDirectoryMap.element",
@@ -11367,8 +11449,9 @@ void GGS_wrapperDirectoryMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @wrapperDirectoryMap.element? generic code implementation
+// @" + wrapperDirectoryMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperDirectoryMap_2E_element_3F_ ("wrapperDirectoryMap.element?",
@@ -11477,8 +11560,9 @@ void GGS_classFunctionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @classFunctionMap.element generic code implementation
+// @" + classFunctionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element ("classFunctionMap.element",
@@ -11568,8 +11652,9 @@ void GGS_classFunctionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @classFunctionMap.element? generic code implementation
+// @" + classFunctionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element_3F_ ("classFunctionMap.element?",
@@ -11658,8 +11743,9 @@ void GGS_initializerMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @initializerMap.element generic code implementation
+// @" + initializerMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element ("initializerMap.element",
@@ -11749,8 +11835,9 @@ void GGS_initializerMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @initializerMap.element? generic code implementation
+// @" + initializerMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element_3F_ ("initializerMap.element?",
@@ -11899,8 +11986,9 @@ void GGS_getterMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @getterMap.element generic code implementation
+// @" + getterMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element ("getterMap.element",
@@ -11990,8 +12078,9 @@ void GGS_getterMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @getterMap.element? generic code implementation
+// @" + getterMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element_3F_ ("getterMap.element?",
@@ -12120,8 +12209,9 @@ void GGS_setterMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @setterMap.element generic code implementation
+// @" + setterMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element ("setterMap.element",
@@ -12211,8 +12301,9 @@ void GGS_setterMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @setterMap.element? generic code implementation
+// @" + setterMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element_3F_ ("setterMap.element?",
@@ -12351,8 +12442,9 @@ void GGS_instanceMethodMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @instanceMethodMap.element generic code implementation
+// @" + instanceMethodMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element ("instanceMethodMap.element",
@@ -12442,8 +12534,9 @@ void GGS_instanceMethodMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @instanceMethodMap.element? generic code implementation
+// @" + instanceMethodMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element_3F_ ("instanceMethodMap.element?",
@@ -12542,8 +12635,9 @@ void GGS_classMethodMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @classMethodMap.element generic code implementation
+// @" + classMethodMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element ("classMethodMap.element",
@@ -12633,8 +12727,9 @@ void GGS_classMethodMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @classMethodMap.element? generic code implementation
+// @" + classMethodMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element_3F_ ("classMethodMap.element?",
@@ -12743,8 +12838,9 @@ void GGS_propertyMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyMap.element generic code implementation
+// @" + propertyMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element ("propertyMap.element",
@@ -12834,8 +12930,9 @@ void GGS_propertyMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyMap.element? generic code implementation
+// @" + propertyMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element_3F_ ("propertyMap.element?",
@@ -12950,8 +13047,9 @@ void GGS_constantIndexMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @constantIndexMap.element generic code implementation
+// @" + constantIndexMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap_2E_element ("constantIndexMap.element",
@@ -13058,8 +13156,9 @@ void GGS_constantIndexMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @constantIndexMap.element? generic code implementation
+// @" + constantIndexMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap_2E_element_3F_ ("constantIndexMap.element?",
@@ -13148,8 +13247,9 @@ void GGS_terminalMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @terminalMap.element generic code implementation
+// @" + terminalMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap_2E_element ("terminalMap.element",
@@ -13239,8 +13339,9 @@ void GGS_terminalMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @terminalMap.element? generic code implementation
+// @" + terminalMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap_2E_element_3F_ ("terminalMap.element?",
@@ -13329,8 +13430,9 @@ void GGS_lexicalTypeMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalTypeMap.element generic code implementation
+// @" + lexicalTypeMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTypeMap_2E_element ("lexicalTypeMap.element",
@@ -13420,8 +13522,9 @@ void GGS_lexicalTypeMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalTypeMap.element? generic code implementation
+// @" + lexicalTypeMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTypeMap_2E_element_3F_ ("lexicalTypeMap.element?",
@@ -13510,8 +13613,9 @@ void GGS_lexicalAttributeMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalAttributeMap.element generic code implementation
+// @" + lexicalAttributeMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalAttributeMap_2E_element ("lexicalAttributeMap.element",
@@ -13601,8 +13705,9 @@ void GGS_lexicalAttributeMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalAttributeMap.element? generic code implementation
+// @" + lexicalAttributeMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalAttributeMap_2E_element_3F_ ("lexicalAttributeMap.element?",
@@ -13691,8 +13796,9 @@ void GGS_grammarLabelMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarLabelMap.element generic code implementation
+// @" + grammarLabelMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarLabelMap_2E_element ("grammarLabelMap.element",
@@ -13782,8 +13888,9 @@ void GGS_grammarLabelMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarLabelMap.element? generic code implementation
+// @" + grammarLabelMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarLabelMap_2E_element_3F_ ("grammarLabelMap.element?",
@@ -13892,8 +13999,9 @@ void GGS_grammarMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarMap.element generic code implementation
+// @" + grammarMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarMap_2E_element ("grammarMap.element",
@@ -13983,8 +14091,9 @@ void GGS_grammarMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarMap.element? generic code implementation
+// @" + grammarMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarMap_2E_element_3F_ ("grammarMap.element?",
@@ -14093,8 +14202,9 @@ void GGS_functionMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @functionMap.element generic code implementation
+// @" + functionMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionMap_2E_element ("functionMap.element",
@@ -14184,8 +14294,9 @@ void GGS_functionMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @functionMap.element? generic code implementation
+// @" + functionMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionMap_2E_element_3F_ ("functionMap.element?",
@@ -14324,8 +14435,9 @@ void GGS_lexiqueComponentMapForSemanticAnalysis_2E_element::description (String 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexiqueComponentMapForSemanticAnalysis.element generic code implementation
+// @" + lexiqueComponentMapForSemanticAnalysis.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentMapForSemanticAnalysis_2E_element ("lexiqueComponentMapForSemanticAnalysis.element",
@@ -14415,8 +14527,9 @@ void GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::description (Str
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexiqueComponentMapForSemanticAnalysis.element? generic code implementation
+// @" + lexiqueComponentMapForSemanticAnalysis.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ ("lexiqueComponentMapForSemanticAnalysis.element?",
@@ -14535,8 +14648,9 @@ void GGS_syntaxComponentMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @syntaxComponentMap.element generic code implementation
+// @" + syntaxComponentMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentMap_2E_element ("syntaxComponentMap.element",
@@ -14626,8 +14740,9 @@ void GGS_syntaxComponentMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @syntaxComponentMap.element? generic code implementation
+// @" + syntaxComponentMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentMap_2E_element_3F_ ("syntaxComponentMap.element?",
@@ -14726,8 +14841,9 @@ void GGS_globalConstantMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @globalConstantMap.element generic code implementation
+// @" + globalConstantMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_globalConstantMap_2E_element ("globalConstantMap.element",
@@ -14817,8 +14933,9 @@ void GGS_globalConstantMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @globalConstantMap.element? generic code implementation
+// @" + globalConstantMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_globalConstantMap_2E_element_3F_ ("globalConstantMap.element?",
@@ -14907,8 +15024,9 @@ void GGS_extensionInitializerMapForType_2E_element::description (String & ioStri
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionInitializerMapForType.element generic code implementation
+// @" + extensionInitializerMapForType.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerMapForType_2E_element ("extensionInitializerMapForType.element",
@@ -14998,8 +15116,9 @@ void GGS_extensionInitializerMapForType_2E_element_3F_::description (String & io
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionInitializerMapForType.element? generic code implementation
+// @" + extensionInitializerMapForType.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerMapForType_2E_element_3F_ ("extensionInitializerMapForType.element?",
@@ -15088,8 +15207,9 @@ void GGS_extensionInitializerForBuildingContext_2E_element::description (String 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionInitializerForBuildingContext.element generic code implementation
+// @" + extensionInitializerForBuildingContext.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForBuildingContext_2E_element ("extensionInitializerForBuildingContext.element",
@@ -15179,8 +15299,9 @@ void GGS_extensionInitializerForBuildingContext_2E_element_3F_::description (Str
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionInitializerForBuildingContext.element? generic code implementation
+// @" + extensionInitializerForBuildingContext.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForBuildingContext_2E_element_3F_ ("extensionInitializerForBuildingContext.element?",
@@ -15279,8 +15400,9 @@ void GGS_extensionMethodMapForType_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMethodMapForType.element generic code implementation
+// @" + extensionMethodMapForType.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForType_2E_element ("extensionMethodMapForType.element",
@@ -15370,8 +15492,9 @@ void GGS_extensionMethodMapForType_2E_element_3F_::description (String & ioStrin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMethodMapForType.element? generic code implementation
+// @" + extensionMethodMapForType.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForType_2E_element_3F_ ("extensionMethodMapForType.element?",
@@ -15460,8 +15583,9 @@ void GGS_extensionMethodMapForBuildingContext_2E_element::description (String & 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMethodMapForBuildingContext.element generic code implementation
+// @" + extensionMethodMapForBuildingContext.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForBuildingContext_2E_element ("extensionMethodMapForBuildingContext.element",
@@ -15551,8 +15675,9 @@ void GGS_extensionMethodMapForBuildingContext_2E_element_3F_::description (Strin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionMethodMapForBuildingContext.element? generic code implementation
+// @" + extensionMethodMapForBuildingContext.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForBuildingContext_2E_element_3F_ ("extensionMethodMapForBuildingContext.element?",
@@ -15641,8 +15766,9 @@ void GGS_extensionSetterMapForType_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionSetterMapForType.element generic code implementation
+// @" + extensionSetterMapForType.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForType_2E_element ("extensionSetterMapForType.element",
@@ -15732,8 +15858,9 @@ void GGS_extensionSetterMapForType_2E_element_3F_::description (String & ioStrin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionSetterMapForType.element? generic code implementation
+// @" + extensionSetterMapForType.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForType_2E_element_3F_ ("extensionSetterMapForType.element?",
@@ -15822,8 +15949,9 @@ void GGS_extensionSetterMapForBuildingContext_2E_element::description (String & 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionSetterMapForBuildingContext.element generic code implementation
+// @" + extensionSetterMapForBuildingContext.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForBuildingContext_2E_element ("extensionSetterMapForBuildingContext.element",
@@ -15913,8 +16041,9 @@ void GGS_extensionSetterMapForBuildingContext_2E_element_3F_::description (Strin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionSetterMapForBuildingContext.element? generic code implementation
+// @" + extensionSetterMapForBuildingContext.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForBuildingContext_2E_element_3F_ ("extensionSetterMapForBuildingContext.element?",
@@ -16023,8 +16152,9 @@ void GGS_extensionGetterMapForType_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionGetterMapForType.element generic code implementation
+// @" + extensionGetterMapForType.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForType_2E_element ("extensionGetterMapForType.element",
@@ -16114,8 +16244,9 @@ void GGS_extensionGetterMapForType_2E_element_3F_::description (String & ioStrin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionGetterMapForType.element? generic code implementation
+// @" + extensionGetterMapForType.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForType_2E_element_3F_ ("extensionGetterMapForType.element?",
@@ -16204,8 +16335,9 @@ void GGS_extensionGetterMapForBuildingContext_2E_element::description (String & 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionGetterMapForBuildingContext.element generic code implementation
+// @" + extensionGetterMapForBuildingContext.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForBuildingContext_2E_element ("extensionGetterMapForBuildingContext.element",
@@ -16295,8 +16427,9 @@ void GGS_extensionGetterMapForBuildingContext_2E_element_3F_::description (Strin
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @extensionGetterMapForBuildingContext.element? generic code implementation
+// @" + extensionGetterMapForBuildingContext.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForBuildingContext_2E_element_3F_ ("extensionGetterMapForBuildingContext.element?",
@@ -16385,8 +16518,9 @@ void GGS_localVarValuation_2E_declared::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @localVarValuation.declared generic code implementation
+// @" + localVarValuation.declared generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVarValuation_2E_declared ("localVarValuation.declared",
@@ -16493,8 +16627,9 @@ void GGS_localVarValuation_2E_declared_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @localVarValuation.declared? generic code implementation
+// @" + localVarValuation.declared? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVarValuation_2E_declared_3F_ ("localVarValuation.declared?",
@@ -16623,8 +16758,9 @@ void GGS_scopeLocalVarMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @scopeLocalVarMap.element generic code implementation
+// @" + scopeLocalVarMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element ("scopeLocalVarMap.element",
@@ -16714,8 +16850,9 @@ void GGS_scopeLocalVarMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @scopeLocalVarMap.element? generic code implementation
+// @" + scopeLocalVarMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element_3F_ ("scopeLocalVarMap.element?",
@@ -16804,8 +16941,9 @@ void GGS_internalRoutineMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @internalRoutineMap.element generic code implementation
+// @" + internalRoutineMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap_2E_element ("internalRoutineMap.element",
@@ -16895,8 +17033,9 @@ void GGS_internalRoutineMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @internalRoutineMap.element? generic code implementation
+// @" + internalRoutineMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap_2E_element_3F_ ("internalRoutineMap.element?",
@@ -16995,8 +17134,9 @@ void GGS_routineArgumentMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @routineArgumentMap.element generic code implementation
+// @" + routineArgumentMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap_2E_element ("routineArgumentMap.element",

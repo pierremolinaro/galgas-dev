@@ -82,8 +82,9 @@ void GGS_routineMap::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @routineMap generic code implementation
+// @" + routineMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineMap ("routineMap",
@@ -170,8 +171,9 @@ void GGS_currentVarManager::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @currentVarManager generic code implementation
+// @" + currentVarManager generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_currentVarManager ("currentVarManager",
@@ -767,8 +769,9 @@ AbstractPtrClass * cPtr_unifiedTypeMapElementClass::duplicate (Compiler * inComp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unifiedTypeMapElementClass generic code implementation
+// @" + unifiedTypeMapElementClass generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapElementClass ("unifiedTypeMapElementClass",
@@ -1460,8 +1463,9 @@ AbstractPtrClass * cPtr_grammarForGeneration::duplicate (Compiler * inCompiler C
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @grammarForGeneration generic code implementation
+// @" + grammarForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarForGeneration ("grammarForGeneration",
@@ -1560,8 +1564,9 @@ void GGS_templateExpressionElementAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateExpressionElementAST generic code implementation
+// @" + templateExpressionElementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateExpressionElementAST ("templateExpressionElementAST",
@@ -1756,8 +1761,9 @@ AbstractPtrClass * cPtr_templateGetterCallInExpressionAST::duplicate (Compiler *
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateGetterCallInExpressionAST generic code implementation
+// @" + templateGetterCallInExpressionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateGetterCallInExpressionAST ("templateGetterCallInExpressionAST",
@@ -2392,8 +2398,9 @@ void GGS_sortedNonTerminalSymbolForGrammarAnalysis::description (String & ioStri
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @sortedNonTerminalSymbolForGrammarAnalysis generic code implementation
+// @" + sortedNonTerminalSymbolForGrammarAnalysis generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedNonTerminalSymbolForGrammarAnalysis ("sortedNonTerminalSymbolForGrammarAnalysis",
@@ -2762,8 +2769,9 @@ GGS_sortedNonTerminalSymbolForGrammarAnalysis UpEnumerator_nonTerminalSymbolSort
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @nonTerminalSymbolSortedArrayForGrammarAnalysis generic code implementation
+// @" + nonTerminalSymbolSortedArrayForGrammarAnalysis generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalSymbolSortedArrayForGrammarAnalysis ("nonTerminalSymbolSortedArrayForGrammarAnalysis",
@@ -2978,8 +2986,9 @@ AbstractPtrClass * cPtr_outputActualParameterForGeneration::duplicate (Compiler 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @outputActualParameterForGeneration generic code implementation
+// @" + outputActualParameterForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputActualParameterForGeneration ("outputActualParameterForGeneration",
@@ -3159,8 +3168,9 @@ AbstractPtrClass * cPtr_outputInputActualParameterForGeneration::duplicate (Comp
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @outputInputActualParameterForGeneration generic code implementation
+// @" + outputInputActualParameterForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputInputActualParameterForGeneration ("outputInputActualParameterForGeneration",
@@ -3318,8 +3328,9 @@ AbstractPtrClass * cPtr_inputActualParameterForGeneration::duplicate (Compiler *
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @inputActualParameterForGeneration generic code implementation
+// @" + inputActualParameterForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputActualParameterForGeneration ("inputActualParameterForGeneration",
@@ -3477,8 +3488,9 @@ AbstractPtrClass * cPtr_inputJokerParameterForGeneration::duplicate (Compiler * 
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @inputJokerParameterForGeneration generic code implementation
+// @" + inputJokerParameterForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputJokerParameterForGeneration ("inputJokerParameterForGeneration",
@@ -3557,8 +3569,9 @@ void GGS_overrideKind_2E_selectOverrideFirstBranch::description (String & ioStri
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @overrideKind.selectOverrideFirstBranch generic code implementation
+// @" + overrideKind.selectOverrideFirstBranch generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_selectOverrideFirstBranch ("overrideKind.selectOverrideFirstBranch",
@@ -3648,8 +3661,9 @@ void GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::description (String & io
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @overrideKind.selectOverrideFirstBranch? generic code implementation
+// @" + overrideKind.selectOverrideFirstBranch? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_selectOverrideFirstBranch_3F_ ("overrideKind.selectOverrideFirstBranch?",
@@ -3738,8 +3752,9 @@ void GGS_overrideKind_2E_selectOverrideNextBranches::description (String & ioStr
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @overrideKind.selectOverrideNextBranches generic code implementation
+// @" + overrideKind.selectOverrideNextBranches generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_selectOverrideNextBranches ("overrideKind.selectOverrideNextBranches",
@@ -3829,8 +3844,9 @@ void GGS_overrideKind_2E_selectOverrideNextBranches_3F_::description (String & i
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @overrideKind.selectOverrideNextBranches? generic code implementation
+// @" + overrideKind.selectOverrideNextBranches? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_selectOverrideNextBranches_3F_ ("overrideKind.selectOverrideNextBranches?",
@@ -3919,8 +3935,9 @@ void GGS_unifiedTypeMap_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unifiedTypeMap.element generic code implementation
+// @" + unifiedTypeMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMap_2E_element ("unifiedTypeMap.element",
@@ -4010,8 +4027,9 @@ void GGS_unifiedTypeMap_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unifiedTypeMap.element? generic code implementation
+// @" + unifiedTypeMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMap_2E_element_3F_ ("unifiedTypeMap.element?",
@@ -4090,8 +4108,9 @@ void GGS_typeDefinition_2E_solved::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @typeDefinition.solved generic code implementation
+// @" + typeDefinition.solved generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDefinition_2E_solved ("typeDefinition.solved",
@@ -4181,8 +4200,9 @@ void GGS_typeDefinition_2E_solved_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @typeDefinition.solved? generic code implementation
+// @" + typeDefinition.solved? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDefinition_2E_solved_3F_ ("typeDefinition.solved?",
@@ -4271,8 +4291,9 @@ void GGS_unifiedTypeMapEntry_2E_element::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unifiedTypeMapEntry.element generic code implementation
+// @" + unifiedTypeMapEntry.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_element ("unifiedTypeMapEntry.element",
@@ -4379,8 +4400,9 @@ void GGS_unifiedTypeMapEntry_2E_element_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @unifiedTypeMapEntry.element? generic code implementation
+// @" + unifiedTypeMapEntry.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_element_3F_ ("unifiedTypeMapEntry.element?",
@@ -4538,8 +4560,9 @@ AbstractPtrClass * cPtr_superMethodCallInstructionAST::duplicate (Compiler * inC
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @superMethodCallInstructionAST generic code implementation
+// @" + superMethodCallInstructionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superMethodCallInstructionAST ("superMethodCallInstructionAST",

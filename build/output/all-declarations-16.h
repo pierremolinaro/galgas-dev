@@ -477,6 +477,51 @@ void routine_generateExtensionMethodNew_3F__26__3F__3F__3F__21_ (const class GGS
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'unifiedClassBodyForType'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_unifiedClassBodyForType (const class GGS_string & constinArgument0,
+                                                   const class GGS_initializerMap & constinArgument1,
+                                                   const class GGS_classFunctionMap & constinArgument2,
+                                                   const class GGS_getterMap & constinArgument3,
+                                                   const class GGS_setterMap & constinArgument4,
+                                                   const class GGS_instanceMethodMap & constinArgument5,
+                                                   const class GGS_classMethodMap & constinArgument6,
+                                                   const class GGS_readSubscriptMap & constinArgument7,
+                                                   const class GGS_writeSubscriptMap & constinArgument8,
+                                                   const class GGS__5B_enumerationDescriptor_5D_ & constinArgument9,
+                                                   const class GGS_typeFeatures & constinArgument10,
+                                                   const class GGS_unifiedTypeMapEntry & constinArgument11,
+                                                   const class GGS_bool & constinArgument12,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'unifiedClassBodyForPackage'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_unifiedClassBodyForPackage (const class GGS_classFunctionMap & constinArgument0,
+                                                      const class GGS_classMethodMap & constinArgument1,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'genericTypeImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_genericTypeImplementation (const class GGS_string & constinArgument0,
+                                                     const class GGS_string & constinArgument1,
+                                                     const class GGS_unifiedTypeMapEntry & constinArgument2,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Routine 'generatePredefinedTypeFiles???&&&'
 //
 //--------------------------------------------------------------------------------------------------
@@ -644,15 +689,4 @@ void routine_generateInitializer_3F__3F__26__3F__3F__21_ (const class GGS_unifie
                                                           class GGS_string & outArgument5,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Function 'methodNameForUsefulEntitiesGraph'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_methodNameForUsefulEntitiesGraph (const class GGS_string & constinArgument0,
-                                                             const class GGS_lstring & constinArgument1,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
 

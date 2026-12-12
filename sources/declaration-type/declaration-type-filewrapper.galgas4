@@ -495,9 +495,7 @@ final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
 
 class GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)# final {
 """
-    outHeader += @typeGenerationTemplate.unifiedClassBodyForPackage (
-      selfTypeDefinition.typeName.string,
-      selfTypeDefinition.typeName.string.identifierRepresentation,
+    outHeader += unifiedClassBodyForPackage (
       selfTypeDefinition.classFunctionMap,
       selfTypeDefinition.classMethodMap
     )

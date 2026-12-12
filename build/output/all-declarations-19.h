@@ -10,6 +10,53 @@
 
 //--------------------------------------------------------------------------------------------------
 //
+//Function 'makeEmbeddedTypeName'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_makeEmbeddedTypeName (const class GGS_string & constinArgument0,
+                                                const class GGS_string & constinArgument1,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'makeOptionalTypeName'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_makeOptionalTypeName (const class GGS_string & constinArgument0,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'enumTypeHeader1'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_enumTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                              const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument1,
+                                              const class GGS_bool & constinArgument2,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'enumTypeSpecificImplementation'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_enumTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                          const class GGS_string & constinArgument1,
+                                                          const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
+                                                          const class GGS_bool & constinArgument3,
+                                                          const class GGS_bool & constinArgument4,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Function 'optionSetTypeHeader1'
 //
 //--------------------------------------------------------------------------------------------------
@@ -363,18 +410,14 @@ class GGS_string function_generateClassInstanceMethodDeclaration (const class GG
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'analyzeTemplateInstructionListWithoutBranch?&?&?localConstantList?&!'
+//Function 'externTypeHeader1'
 //
 //--------------------------------------------------------------------------------------------------
 
-void routine_analyzeTemplateInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,
-                                                                                                           class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                                                           const class GGS_analysisContext constinArgument2,
-                                                                                                           class GGS_unifiedTypeMap & ioArgument3,
-                                                                                                           const class GGS__5B_localConstant_5D_ constinArgument4,
-                                                                                                           const class GGS__5B_templateStringAbstractInstructionAST_5D_ constinArgument5,
-                                                                                                           class GGS_localVarManager & ioArgument6,
-                                                                                                           class GGS__5B_templateStringInstructionForGeneration_5D_ & outArgument7,
-                                                                                                           Compiler * inCompiler
-                                                                                                           COMMA_LOCATION_ARGS) ;
+class GGS_string function_externTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                const class GGS_string & constinArgument1,
+                                                const class GGS_string & constinArgument2,
+                                                const class GGS_string & constinArgument3,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
 

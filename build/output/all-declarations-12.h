@@ -33,6 +33,7 @@ class GGS_superMethodCallInstructionForGeneration : public GGS_semanticInstructi
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -146,6 +147,7 @@ class GGS_syntaxSendInstructionAST : public GGS_syntaxInstructionAST {
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
+
 
 
 
@@ -267,6 +269,7 @@ class GGS_syntaxSendInstructionForGeneration : public GGS_syntaxInstructionForGe
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -373,6 +376,7 @@ class GGS_errorInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_lstring_5D_ readProperty_mBuiltVariableList (void) const ;
 
   public: class GGS__5B_fixitElementAST_5D_ readProperty_mFixitListAST (void) const ;
+
 
 
 
@@ -498,6 +502,7 @@ class GGS_procCallInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -610,6 +615,7 @@ class GGS_selfDivEqualExpressionInstructionAST : public GGS_semanticInstructionA
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -715,6 +721,7 @@ class GGS_selfPlusEqualExpressionInstructionAST : public GGS_semanticInstruction
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
+
 
 
 
@@ -826,6 +833,7 @@ class GGS_selfMinusEqualExpressionInstructionAST : public GGS_semanticInstructio
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -931,6 +939,7 @@ class GGS_selfMulEqualExpressionInstructionAST : public GGS_semanticInstructionA
 
 //--------------------------------- Property access
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
+
 
 
 
@@ -1057,6 +1066,7 @@ class GGS_opAssignExpressionInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_opAssignmentOperator readProperty_mOperator (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mExpression (void) const ;
+
 
 
 
@@ -1190,6 +1200,7 @@ class GGS_plusPlusEqualElementInstructionAST : public GGS_semanticInstructionAST
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1311,6 +1322,7 @@ class GGS_warningInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_semanticExpressionAST readProperty_mMessageExpression (void) const ;
 
   public: class GGS__5B_fixitElementAST_5D_ readProperty_mFixitListAST (void) const ;
+
 
 
 
@@ -1454,6 +1466,7 @@ class GGS_grammarInFileInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1593,6 +1606,7 @@ class GGS_grammarInStringInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
 
   public: class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult readProperty_mAbstractGrammarInstructionSyntaxDirectedTranslationResult (void) const ;
+
 
 
 
@@ -1748,6 +1762,7 @@ class GGS_loopInstructionWithVariantAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1892,6 +1907,7 @@ class GGS_methodCallInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2019,6 +2035,7 @@ class GGS_methodCallInstructionForGeneration : public GGS_semanticInstructionFor
   public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
 
   public: class GGS_unifiedTypeMapEntry readProperty_mMethodBaseType (void) const ;
+
 
 
 
@@ -2155,6 +2172,7 @@ class GGS_ifInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS__5B_semanticInstructionAST_5D_ readProperty_m_5F_else_5F_instructionList (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_if_5F_instruction (void) const ;
+
 
 
 
@@ -2314,6 +2332,7 @@ class GGS_forInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_location readProperty_mEndOf_5F_after_5F_branch (void) const ;
 
   public: class GGS_location readProperty_mEndOf_5F_foreach_5F_instruction (void) const ;
+
 
 
 
@@ -2479,6 +2498,7 @@ class GGS_switchInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2604,6 +2624,7 @@ class GGS_setterCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mSetterName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
+
 
 
 
@@ -2733,6 +2754,7 @@ class GGS_selfSetterCallInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -2854,6 +2876,7 @@ class GGS_loopInstructionWithoutVariantAST : public GGS_semanticInstructionAST {
   public: class GGS_location readProperty_mEndOfSecondInstructions (void) const ;
 
   public: class GGS_location readProperty_mEndOfLoopInstruction (void) const ;
+
 
 
 
@@ -2995,6 +3018,7 @@ class GGS_localVariableOrConstantDeclarationWithAssignmentAST : public GGS_seman
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3117,6 +3141,7 @@ class GGS_undefinedLocalConstantDeclarationAST : public GGS_semanticInstructionA
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3228,6 +3253,7 @@ class GGS_localConstantDeclarationWithAssignmentAST : public GGS_semanticInstruc
   public: class GGS_lstring readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
+
 
 
 
@@ -3343,6 +3369,7 @@ class GGS_dropInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3450,6 +3477,7 @@ class GGS_localVariableDeclarationWithAssignmentAST : public GGS_semanticInstruc
   public: class GGS_lstring readProperty_mVariableName (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
+
 
 
 
@@ -3567,6 +3595,7 @@ class GGS_localVariableDeclarationNoAssignmentAST : public GGS_semanticInstructi
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3678,6 +3707,7 @@ class GGS_selfAssignmentInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
+
 
 
 
@@ -3793,6 +3823,7 @@ class GGS_superInitInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3902,6 +3933,7 @@ class GGS_typeMethodCallInstructionAST : public GGS_semanticInstructionAST {
   public: class GGS_lstring readProperty_mMethodName (void) const ;
 
   public: class GGS__5B_actualParameterAST_5D_ readProperty_mActualParameterList (void) const ;
+
 
 
 
@@ -4025,6 +4057,7 @@ class GGS_assignmentInstructionAST : public GGS_semanticInstructionAST {
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4142,6 +4175,7 @@ class GGS_selfPropertyAssignmentInstructionAST : public GGS_semanticInstructionA
   public: class GGS_assignmentSupplementAST readProperty_mSupplement (void) const ;
 
   public: class GGS_semanticExpressionAST readProperty_mSourceExpression (void) const ;
+
 
 
 
@@ -4328,6 +4362,7 @@ class GGS_syntaxDeclarationForGeneration : public GGS_semanticDeclarationForGene
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4478,6 +4513,7 @@ class GGS_lexiqueDeclarationForGeneration : public GGS_semanticDeclarationWithHe
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4616,6 +4652,7 @@ class GGS_primitiveTypeForGeneration : public GGS_semanticTypeForGeneration {
   public: class GGS_string readProperty_mCppDeclarationString (void) const ;
 
   public: class GGS_bool readProperty_isPackage (void) const ;
+
 
 
 

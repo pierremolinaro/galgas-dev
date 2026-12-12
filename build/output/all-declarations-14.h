@@ -314,6 +314,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -477,6 +478,7 @@ class GGS_templateGetterCallInExpressionAST : public GGS_templateExpressionAST {
   public: class GGS__5B_templateExpressionElementAST_5D_ readProperty_mExpressionList (void) const ;
 
   public: class GGS_location readProperty_mExpressionLocation (void) const ;
+
 
 
 
@@ -683,6 +685,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final : public AC_GALGAS_roo
 //--------------------------------- Assignment operator
   public: GGS_sortedNonTerminalSymbolForGrammarAnalysis & operator = (const GGS_sortedNonTerminalSymbolForGrammarAnalysis & inSource) ;
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -800,6 +803,7 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
+
 
 //-- Start of type generic part
 
@@ -956,6 +960,7 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1067,6 +1072,7 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
   public: class GGS__5B_lstring_5D_ readProperty_mStructAttributeList (void) const ;
 
   public: class GGS__5B_unifiedTypeMapEntry_5D_ readProperty_mTypeList (void) const ;
+
 
 
 
@@ -1190,6 +1196,7 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 
 
 
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1303,6 +1310,7 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
   public: class GGS_string readProperty_mInputActualCppName (void) const ;
 
   public: class GGS__5B__32_string_5D_ readProperty_mPoisonedVarNameList (void) const ;
+
 
 
 

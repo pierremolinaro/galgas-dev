@@ -9354,8 +9354,9 @@ void GGS_lexicalRoutineFormalArgumentAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexicalRoutineFormalArgumentAST generic code implementation
+// @" + lexicalRoutineFormalArgumentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineFormalArgumentAST ("lexicalRoutineFormalArgumentAST",
@@ -9534,8 +9535,9 @@ void GGS_lexiqueAnalysisContext::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @lexiqueAnalysisContext generic code implementation
+// @" + lexiqueAnalysisContext generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueAnalysisContext ("lexiqueAnalysisContext",
@@ -9820,8 +9822,9 @@ void GGS_XcodeProjectDescriptor::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @XcodeProjectDescriptor generic code implementation
+// @" + XcodeProjectDescriptor generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_XcodeProjectDescriptor ("XcodeProjectDescriptor",
@@ -10773,8 +10776,9 @@ AbstractPtrClass * cPtr_u_38_PredefinedTypeAST::duplicate (Compiler * inCompiler
   }
 #endif
 
+
 //--------------------------------------------------------------------------------------------------
-//     @u8PredefinedTypeAST generic code implementation
+// @" + u8PredefinedTypeAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_PredefinedTypeAST ("u8PredefinedTypeAST",
@@ -10903,8 +10907,9 @@ void GGS_propertyInCollectionAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @propertyInCollectionAST generic code implementation
+// @" + propertyInCollectionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionAST ("propertyInCollectionAST",
@@ -10993,8 +10998,9 @@ void GGS_syntaxRuleAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @syntaxRuleAST generic code implementation
+// @" + syntaxRuleAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleAST ("syntaxRuleAST",
@@ -11133,8 +11139,9 @@ void GGS_templateDelimiterDescriptorAST_3F_::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateDelimiterDescriptorAST? generic code implementation
+// @" + templateDelimiterDescriptorAST? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateDelimiterDescriptorAST_3F_ ("templateDelimiterDescriptorAST?",
@@ -11223,8 +11230,9 @@ void GGS_enumConstant::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @enumConstant generic code implementation
+// @" + enumConstant generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumConstant ("enumConstant",
@@ -11323,8 +11331,9 @@ void GGS_filewrapperTemplateAST::description (String & ioString,
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @filewrapperTemplateAST generic code implementation
+// @" + filewrapperTemplateAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperTemplateAST ("filewrapperTemplateAST",
@@ -11430,8 +11439,9 @@ void GGS_templateStringForInstructionEnumeratedObjectAST::description (String & 
   ioString.appendCString (">") ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//     @templateStringForInstructionEnumeratedObjectAST generic code implementation
+// @" + templateStringForInstructionEnumeratedObjectAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_templateStringForInstructionEnumeratedObjectAST ("templateStringForInstructionEnumeratedObjectAST",
