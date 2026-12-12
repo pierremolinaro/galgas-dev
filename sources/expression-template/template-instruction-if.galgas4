@@ -125,6 +125,7 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
      ?let [@ifTestForGeneration] testListForGeneration
    )
   //--- Then branch
+    !?ioVariableMap.openOverrideForSelectBlock ()
     analyzeTemplateInstructionListWithoutBranch (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -135,14 +136,9 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
       !?ioVariableMap,
       ?let then_instructionList
     )
-    var expressions = self.mExpressions
-    !?expressions.removeLast (?*)
-    for * in expressions do
-      !?ioVariableMap.closeBranch (self.mEndOf_then_branch)
-      !?ioVariableMap.closeOverride (self.mEndOf_then_branch)
-    end
     !?ioVariableMap.closeBranch (self.mEndOf_then_branch)
   //--- else branch
+    !?ioVariableMap.openOverrideForSelectBlock ()
     analyzeTemplateInstructionListWithoutBranch (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,

@@ -93,7 +93,7 @@ syntax logo_syntax : logo_lexique {
     end
   //--- Output file
     let @string sourceFilePath = @string.stringWithSourceFilePath
-    let @string code = @generationTemplate.svg (
+    let @string code = svgGeneration (
       sourceFilePath.lastPathComponent,
       SVG
     )
