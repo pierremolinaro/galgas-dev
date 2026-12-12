@@ -46,7 +46,6 @@ syntax extension galgas4DeclarationsSyntax {
     $"string"$ (?let @lstring filewrapperPath)
     var [@lstring] filewrapperTextFileExtensionList = []
     var [@lstring] filewrapperBinaryFileExtensionList = []
-    var [@filewrapperTemplateAST] filewrapperTemplateListEX = []
     ${$
     repeat
     while
@@ -57,40 +56,6 @@ syntax extension galgas4DeclarationsSyntax {
       $#binaryFileExtension$
       $"string"$ (?let @lstring pathExtension)
       filewrapperBinaryFileExtensionList ++= pathExtension
-    while
-      $template$
-      $identifier$ (?let filewrapperTemplateName)
-      warning filewrapperTemplateName : "DEPRECATED"
-      $:$
-      $"string"$ (?let filewrapperTemplatePath)
-      var [@formalTemplateInputParameterAST] filewrapperTemplateFormalInputParameters = @()
-      $($
-      select
-      or
-        repeat
-          let @lstring selector
-          select
-            selector = "".nowhere
-          or
-            $?$
-            selector = "".nowhere
-          or
-            $?selector:$ (?selector)
-          end
-          <type_definition> (!?ioDeclarations, ?let typeName)
-          $identifier$ (?let argumentName)
-          let isUnused = argumentName.hasPrefix ("_")
-          filewrapperTemplateFormalInputParameters ++= @(selector, typeName, argumentName, isUnused)
-        while
-          $,$
-        end
-      end
-      $)$
-      filewrapperTemplateListEX ++= @(
-        filewrapperTemplateName,
-        filewrapperTemplatePath,
-        filewrapperTemplateFormalInputParameters
-      )
     end
     $}$
     ioDeclarations.mDeclarationList ++= @filewrapperDeclarationAST (
@@ -100,8 +65,7 @@ syntax extension galgas4DeclarationsSyntax {
       filewrapperName,
       filewrapperPath,
       filewrapperTextFileExtensionList,
-      filewrapperBinaryFileExtensionList,
-      filewrapperTemplateListEX
+      filewrapperBinaryFileExtensionList
     )
   }
 
@@ -111,23 +75,6 @@ syntax extension galgas4DeclarationsSyntax {
 
 //--------------------------------------------------------------------------------------------------
 //  AST
-//--------------------------------------------------------------------------------------------------
-
-struct @formalTemplateInputParameterAST {
-  public let @lstring mFormalTemplateSelector
-  public let @lstring mFormalArgumentTypeName
-  public let @lstring mFormalArgumentName
-  public let @bool mIsUnused
-}
-
-//--------------------------------------------------------------------------------------------------
-
-struct @filewrapperTemplateAST {
-  public let @lstring mFilewrapperTemplateName
-  public let @lstring mFilewrapperTemplatePath
-  public let [@formalTemplateInputParameterAST] mFilewrapperTemplateFormalInputParameters
-}
-
 //--------------------------------------------------------------------------------------------------
 
 map @filewrapperMap {
@@ -148,14 +95,6 @@ map @wrapperExtensionMap {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @filewrapperTemplateForGeneration {
-  public let @string mFilewrapperTemplateName
-  public let [@formalInputParameterForGeneration] mFilewrapperTemplateFormalInputParameters
-  public let [@templateInstructionForGeneration] mTemplateInstructionListForGeneration
-}
-
-//--------------------------------------------------------------------------------------------------
-
 final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   private let @bool mIsInternal
   private let @string mSourceFileAbsolutePath
@@ -163,7 +102,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   private let @lstring mFilewrapperPath
   private let [@lstring] mFilewrapperTextFileExtensionList
   private let [@lstring] mFilewrapperBinaryFileExtensionList
-  private let [@filewrapperTemplateAST] mFilewrapperTemplateListEX
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -183,12 +121,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
                      ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @lstring ("@" + self.mFilewrapperName, self.mFilewrapperName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    for templ in self.mFilewrapperTemplateListEX do
-      for formal in templ.mFilewrapperTemplateFormalInputParameters do
-        let argKey = @lstring ("@" + formal.mFormalArgumentTypeName, formal.mFormalArgumentTypeName.location)
-        !?ioSemanticTypePrecedenceGraph.noteNode (argKey)
-      end
-    end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -256,26 +188,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
        !hasCompilerArgument: false,
        !returnedType: filewrapperType
     )
-  //--- Templates are class functions
-    !?ioTypeMap.makeEntryFromString ("string", ?let stringType)
-    for aTemplate in self.mFilewrapperTemplateListEX do
-      var formalArgumentList = [@functionSignatureElement] ()
-      for formalInputArgument in aTemplate.mFilewrapperTemplateFormalInputParameters do
-        !?ioTypeMap.makeEntry (formalInputArgument.mFormalArgumentTypeName, ?let typeIndex)
-        formalArgumentList ++= @(
-          formalInputArgument.mFormalTemplateSelector,
-          typeIndex,
-          formalInputArgument.mFormalArgumentName.string,
-          true
-        )
-      end
-      !?classFunctionMap.insertKey (
-         aTemplate.mFilewrapperTemplateName,
-         !argumentTypeList: formalArgumentList,
-         !hasCompilerArgument: true,
-         !returnedType: stringType
-      )
-    end
   //--- Add extensions
     var @setterMap setterMap = @()
     var @instanceMethodMap instanceMethodMap = @()
@@ -332,9 +244,9 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
   override proc semanticAnalysis (?![@lstring] _ioUsefulnessRootEntities,
                                   ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                   let @string _inProductDirectory,
-                                  let @semanticContext inSemanticContext,
+                                  let @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-                                  let @predefinedTypes inPredefinedTypes,
+                                  let @predefinedTypes _inPredefinedTypes,
                                   ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let filewrapperNameForUsefulness = typeNameForUsefulEntitiesGraph (self.mFilewrapperName)
@@ -380,53 +292,10 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
          !?wrapperDirectoryIndex
        )
       end
-    //-------------------------------- Analyze filewrapper templates (EX)
-      var [@filewrapperTemplateForGeneration] filewrapperTemplateListForGeneration = []
-      for filewrapperTemplate in self.mFilewrapperTemplateListEX do
-        if filewrapperTemplate.mFilewrapperTemplatePath.string.firstCharacterOrNul == '/' then
-          error filewrapperTemplate.mFilewrapperTemplatePath
-           : "the path should not begin with a '/'; it is relative to filewrapper path '" + absoluteSourcePath + "'"
-        end
-        let absoluteTemplatePath = absoluteSourcePath + "/" + filewrapperTemplate.mFilewrapperTemplatePath
-      //--- Parse template
-        grammar templateGrammar (?let [@templateInstructionAST_EX] resultingInstructionList)
-           in @lstring (absoluteTemplatePath, filewrapperTemplate.mFilewrapperTemplatePath.location)
-      //--- Build template variable map
-        var @templateVariableMap templateVariableMap = @()
-        var [@formalInputParameterForGeneration] filewrapperTemplateFormalInputParameters = @()
-        for formal in filewrapperTemplate.mFilewrapperTemplateFormalInputParameters do
-          let type = ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName)
-          let @string cppVarName = "in_" + formal.mFormalArgumentName.string.identifierRepresentation
-          !?templateVariableMap.insertKey (formal.mFormalArgumentName, type, cppVarName)
-          filewrapperTemplateFormalInputParameters ++= @(formal.mFormalTemplateSelector, type, cppVarName, formal.mFormalArgumentName, true)
-        end
-      //--- Analyze template
-        var templateInstructionListForGeneration = [@templateInstructionForGeneration] ()
-        let templateAnalysisContext = @templateAnalysisContext (
-          inSemanticContext,
-          inPredefinedTypes,
-          templateVariableMap
-        )
-        templateInstructionListAnalysis_EX (
-          filewrapperNameForUsefulness,
-          !?ioUsefulEntitiesGraph,
-          templateAnalysisContext,
-          !?ioTypeMap,
-          resultingInstructionList,
-          !?templateInstructionListForGeneration
-        )
-      //--- Enter in generation list
-        filewrapperTemplateListForGeneration ++= @(
-          filewrapperTemplate.mFilewrapperTemplateName.string,
-          filewrapperTemplateFormalInputParameters,
-          templateInstructionListForGeneration
-        )
-      end
     //---
       ioSemanticDeclarationListForGeneration ++= @filewrapperTypeForGeneration (
         !infoMessage: "filewrapper " + self.mFilewrapperName,
         ioTypeMap.typeMapEntryForLKey (self.mFilewrapperName),
-        filewrapperTemplateListForGeneration,
         regularRootFileMap,
         wrapperDirectoryMap
       )
@@ -442,7 +311,6 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @filewrapperTypeForGeneration : @semanticTypeForGeneration {
-  private let [@filewrapperTemplateForGeneration] filewrapperTemplateListForGeneration
   private let @wrapperFileMap regularRootFileMap
   private let @wrapperDirectoryMap wrapperDirectoryMap
 
@@ -533,63 +401,6 @@ GGS_filewrapper GGS_#(!TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_A
   return GGS_filewrapper (gWrapperDirectory_0_#(!TYPE_IDENTIFIER)#) ;
 }
 """
-  //--- template generation
-    for filewrapperTemplate in self.filewrapperTemplateListForGeneration do
-    //--- Build generated code for instruction list
-      var @string generatedCodeForInstructionList = ""
-      var @u32 temporaryVariableIndex = 0
-      var @stringset unusedVariableCppNameSet = @()
-      unusedVariableCppNameSet ++= gCompilerCppName
-      for entry in filewrapperTemplate.mFilewrapperTemplateFormalInputParameters do
-        unusedVariableCppNameSet ++= entry.mFormalArgumentCppName
-      end
-      var @bool useColumnMarker = false
-      templateCodeGenerationForListInstructionEx (
-        filewrapperTemplate.mTemplateInstructionListForGeneration,
-        !?generatedCodeForInstructionList,
-        !?ioInclusionSet,
-        !?temporaryVariableIndex,
-        !?unusedVariableCppNameSet,
-        !?useColumnMarker
-      )
-   //---
-      let TEMPLATE_NAME = filewrapperTemplate.mFilewrapperTemplateName
-      let FORMAL_ARGUMENT_LIST = filewrapperTemplate.mFilewrapperTemplateFormalInputParameters
-      let UNUSED_VAR_SET = unusedVariableCppNameSet
-      let USES_COLUMN_MARKER = useColumnMarker
-      let GENERATED_INSTRUCTION_STRING = generatedCodeForInstructionList
-      outImplementation += """
-//--------------------------------------------------------------------------------------------------
-//Filewrapper @#(!FILEWRAPPER_NAME)#, template #(!TEMPLATE_NAME)#
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)#::class_func_#(!TEMPLATE_NAME.identifierRepresentation)# (#(?^
-  for formalArg in FORMAL_ARGUMENT_LIST do
-    )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & #(
-    if UNUSED_VAR_SET.contains (formalArg.mFormalArgumentCppName) then
-      )#/* #(!formalArg.mFormalArgumentCppName)# */#(
-    else
-      !formalArg.mFormalArgumentCppName
-    end
-    )#,\n#(!^
-  end
-  )#Compiler * #(
-  if UNUSED_VAR_SET.contains (gCompilerCppName) then
-    )#/* #(!gCompilerCppName)# */#(
-  else
-    !gCompilerCppName
-  end
-  )#
-  #(!^)#COMMA_UNUSED_LOCATION_ARGS) {
-  String result ;
-#(if USES_COLUMN_MARKER then)#  uint32_t columnMarker = 0 ;
-#(
- end
- block 2 : !GENERATED_INSTRUCTION_STRING end
-)#  return GGS_string (result) ;
-}
-"""
-    end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
