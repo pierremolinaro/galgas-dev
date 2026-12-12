@@ -10,6 +10,60 @@
 
 
 //--------------------------------------------------------------------------------------------------
+//   Routine generateMakefileLinux32OnMacOSXTarget??buildDirName?
+//--------------------------------------------------------------------------------------------------
+
+void routine_generateMakefileLinux_33__32_OnMacOSXTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
+                                                                                  const class GGS_string constinArgument1,
+                                                                                  const class GGS_string constinArgument2,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_debug_x86linux32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_debug_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_lto_x86linux32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_lto_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_release_x86linux32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_release_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_verbose_x86linux32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_verbose_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function build_x86linux32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_build_5F_x_38__36_linux_33__32__5F_on_5F_mac (const class GGS_string & constinArgument0,
+                                                                        const class GGS_string & constinArgument1,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function clean_x86linux32_on_mac
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_clean_5F_x_38__36_linux_33__32__5F_on_5F_mac (Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine lexicalUnicodeTestFunctionAnalysis!
 //--------------------------------------------------------------------------------------------------
 
@@ -164,16 +218,6 @@ void routine_generateMakefileMinGWOnMacOSXTarget_3F__3F_buildDirName_3F_ (const 
                                                                           const class GGS_string constinArgument2,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine generateMakefileLinux32OnMacOSXTarget??buildDirName?
-//--------------------------------------------------------------------------------------------------
-
-void routine_generateMakefileLinux_33__32_OnMacOSXTarget_3F__3F_buildDirName_3F_ (const class GGS_string constinArgument0,
-                                                                                  const class GGS_string constinArgument1,
-                                                                                  const class GGS_string constinArgument2,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine generateMakefileLinux64OnMacOSXTarget??buildDirName?

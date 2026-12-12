@@ -606,23 +606,3 @@ void routine_append_5F_stringString_5F_StructAST_26_ (class GGS__5B_semanticDecl
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
-//--------------------------------------------------------------------------------------------------
-//   Routine addExtensions????&&??isClass&&&&?acceptSetters
-//--------------------------------------------------------------------------------------------------
-
-void routine_addExtensions_3F__3F__3F__3F__26__26__3F__3F_isClass_26__26__26__26__3F_acceptSetters (const class GGS_extensionInitializerForBuildingContext constinArgument0,
-                                                                                                    const class GGS_extensionMethodMapForBuildingContext constinArgument1,
-                                                                                                    const class GGS_extensionGetterMapForBuildingContext constinArgument2,
-                                                                                                    const class GGS_extensionSetterMapForBuildingContext constinArgument3,
-                                                                                                    class GGS_semanticContext & ioArgument4,
-                                                                                                    class GGS_unifiedTypeMap & ioArgument5,
-                                                                                                    const class GGS_lstring constinArgument6,
-                                                                                                    const class GGS_bool constinArgument7,
-                                                                                                    class GGS_initializerMap & ioArgument8,
-                                                                                                    class GGS_getterMap & ioArgument9,
-                                                                                                    class GGS_setterMap & ioArgument10,
-                                                                                                    class GGS_instanceMethodMap & ioArgument11,
-                                                                                                    const class GGS_bool constinArgument12,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-

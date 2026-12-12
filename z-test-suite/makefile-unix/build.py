@@ -29,3 +29,4 @@ from unix_gcc_tools import buildForUnix
 buildForUnix (dictionary, jsonFilePath, "testsuite", "build", goal, maxParallelJobs, maxParallelJobs == 1)
 
 #---------------------------------------------------------------------------------------------------
+

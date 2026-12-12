@@ -29,3 +29,4 @@ from unix_gcc_tools import buildForUnix
 buildForUnix (dictionary, jsonFilePath, "LR1Grammar", "build", goal, maxParallelJobs, maxParallelJobs == 1)
 
 #---------------------------------------------------------------------------------------------------
+
