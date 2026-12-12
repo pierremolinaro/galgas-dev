@@ -178,12 +178,19 @@ final class @functionImplementationForGeneration : @functionPrototypeDeclaration
       self.mResultVariableCppName,
       !static: false,
       !const: false,
-      ?let @string code
+      ?let @string implementationCode
     )
-    outImplementation = @semanticComponentGenerationTemplate.functionImplementation (
-      self.mFunctionName,
-      code
-    )
+//    outImplementation = @semanticComponentGenerationTemplate.functionImplementation (
+//      self.mFunctionName,
+//      code
+//    )
+    outImplementation = """
+//--------------------------------------------------------------------------------------------------
+//   Function #(!self.mFunctionName)#
+//--------------------------------------------------------------------------------------------------
+
+#(!implementationCode)#
+"""
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

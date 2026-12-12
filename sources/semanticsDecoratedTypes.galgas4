@@ -309,31 +309,6 @@ struct @nonTerminalToAdd {
 
 //--------------------------------------------------------------------------------------------------
 //
-//    F U N C T I O N    D E C L A R A T I O N
-//
-//--------------------------------------------------------------------------------------------------
-
-class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  public let @string mFunctionName
-  public let [@formalInputParameterForGeneration] mFormalArgumentList
-  public let @unifiedTypeMapEntry mReturnType
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//    O N C E    F U N C T I O N    D E C L A R A T I O N
-//
-//--------------------------------------------------------------------------------------------------
-
-final class @onceFunctionDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  public let @string mFunctionName
-  public let @unifiedTypeMapEntry mReturnType
-  public let @string mResultVariableCppName
-  public let [@semanticInstructionForGeneration] mFunctionInstructionList
-}
-
-//--------------------------------------------------------------------------------------------------
-//
 //  T E R M I N A L    C H E C K    I N S T R U C T I O N
 //
 //--------------------------------------------------------------------------------------------------

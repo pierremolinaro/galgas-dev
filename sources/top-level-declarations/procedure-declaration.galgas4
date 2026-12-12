@@ -93,8 +93,8 @@ syntax extension galgas4InstructionsSyntax {
 //--------------------------------------------------------------------------------------------------
 
 final class @procDeclarationAST : @externProcedureDeclarationAST {
-  public let [@semanticInstructionAST] mRoutineInstructionList
-  public let @location mEndOfRoutineInstructionList
+  private let [@semanticInstructionAST] mRoutineInstructionList
+  private let @location mEndOfRoutineInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -187,14 +187,12 @@ final class @procDeclarationAST : @externProcedureDeclarationAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//    R O U T I N E    I M P L E M E N T A T I O N
-//
+//! GENERATION
 //--------------------------------------------------------------------------------------------------
 
 final class @routineImplementationForGeneration : @routinePrototypeDeclarationForGeneration {
-  public let @bool mGenerateStatic
-  public let [@semanticInstructionForGeneration] mRoutineInstructionList
+  private let @bool mGenerateStatic
+  private let [@semanticInstructionForGeneration] mRoutineInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -219,7 +217,7 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
       false, // Do not generate syntaxDirectedTranslationString argument
       ?let @string code
     )
-    outImplementation = @semanticComponentGenerationTemplate.routineImplementation (
+    outImplementation = routineImplementation (
       self.routineMangledName,
       code
     )
@@ -227,6 +225,19 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func routineImplementation (?@string ROUTINE_NAME,
+                                    ?@string ROUTINE_IMPLEMENTATION) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Routine #(!ROUTINE_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+#(!ROUTINE_IMPLEMENTATION)#
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

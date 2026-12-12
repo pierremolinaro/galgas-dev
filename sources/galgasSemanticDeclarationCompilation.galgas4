@@ -330,8 +330,7 @@ private proc generateManyHeaders
     end
   end
 //------------------------------------- all-declarations.h
-  let headerString = @semanticFileGenerationTemplate.semanticFileHeader (
-    "all-declarations",
+  let headerString = semanticFileHeader (
     headerInclusionList1 + headerInclusionList2
   )
   ioAllProductFileSet ++= "all-declarations.h"
@@ -350,10 +349,7 @@ private proc generateOneBigHeader
   let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
   ?!@stringset ioAllProductFileSet,
   ?![@string] ioToolHeaderFileList ) {
-  var headerString = @semanticFileGenerationTemplate.semanticFileHeader (
-    "all-declarations",
-    @()
-  )
+  var headerString = semanticFileHeader ([])
 //--- Declaration 1
   for declaration in inSemanticDeclarationSortedListForGeneration do
     if not declaration.isPredefined then
@@ -580,8 +576,7 @@ private proc generateFewImplementationFilesWithFewHeaders
       //---
         ioAllProductFileSet ++= headerFileName + ".h"
         ioToolHeaderFileList ++= headerFileName + ".h"
-        let startOfHeader = @semanticFileGenerationTemplate.semanticFileHeader (
-          headerFileName,
+        let startOfHeader = semanticFileHeader (
           if fileIdx == 0 then @() else ["all-declarations-" + (fileIdx-1)] end
         )
         @string.generateFile (
@@ -617,8 +612,7 @@ private proc generateFewImplementationFilesWithFewHeaders
   //---
     ioAllProductFileSet ++= headerFileName + ".h"
     ioToolHeaderFileList ++= headerFileName + ".h"
-    let startOfHeader = @semanticFileGenerationTemplate.semanticFileHeader (
-      headerFileName,
+    let startOfHeader = semanticFileHeader (
       if fileIdx == 0 then @() else ["all-declarations-" + (fileIdx-1)] end
     )
     @string.generateFile (
@@ -630,8 +624,7 @@ private proc generateFewImplementationFilesWithFewHeaders
 //--- all declarations header
   ioAllProductFileSet ++= "all-declarations.h"
   ioToolHeaderFileList ++= "all-declarations.h"
-  let startOfAllDeclarationsHeader = @semanticFileGenerationTemplate.semanticFileHeader (
-    "all-declarations",
+  let startOfAllDeclarationsHeader = semanticFileHeader (
     ["all-declarations-" + fileIdx]
   )
   @string.generateFile (
@@ -684,3 +677,19 @@ private proc generateManyImplementationFiles
 
 //--------------------------------------------------------------------------------------------------
 
+private func semanticFileHeader ([@string] IMPORTED_COMPONENT_LIST) -> @string {
+  result = """
+#pragma once
+
+//--------------------------------------------------------------------------------------------------
+
+#include "all-predefined-types.h"
+
+//--------------------------------------------------------------------------------------------------
+
+#(for value in IMPORTED_COMPONENT_LIST do)##include "#(!value)#.h"\n#(end)#
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

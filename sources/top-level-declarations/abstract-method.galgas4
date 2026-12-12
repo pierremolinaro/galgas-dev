@@ -210,7 +210,7 @@ final class @abstractExtensionMethodForGeneration : @semanticDeclarationWithHead
     for entry in self.mAbstractExtensionMethodFormalParameterList do
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end
-    outImplementation = @semanticComponentGenerationTemplate.abstractExtensionMethodImplementation (
+    outImplementation = abstractExtensionMethodImplementation (
       self.mReceiverType,
       self.mAbstractExtensionMethodName,
       self.mAbstractExtensionMethodFormalParameterList
@@ -223,3 +223,57 @@ final class @abstractExtensionMethodForGeneration : @semanticDeclarationWithHead
 
 //--------------------------------------------------------------------------------------------------
 
+private func abstractExtensionMethodImplementation (@unifiedTypeMapEntry RECEIVER_TYPE,
+                                                    @string METHOD_NAME,
+                                                    [@formalParameterForGeneration] FORMAL_ARGUMENT_LIST) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Abstract extension proc @#(!RECEIVER_TYPE.definition.typeName.string)#.#(!METHOD_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#(!RECEIVER_TYPE.definition.typeName.string.identifierRepresentation)# * inObject#(
+  for formalArg in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+      )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# & out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else // argumentIn
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) {
+//--- Drop output arguments
+#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    if formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#  out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#.drop () ;\n#(
+    end
+  end
+)#//--- Find proc
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_#(!RECEIVER_TYPE.definition.typeName.string.identifierRepresentation)#) ;
+    inObject->method_#(!METHOD_NAME.identifierRepresentation)# (#(
+    for (formalArg) in FORMAL_ARGUMENT_LIST do
+      if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+        )#constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+        )#io_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+        )#out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      else // argumentIn
+        )#in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+      end
+      )#, #(
+    end
+    )#inCompiler COMMA_THERE) ;
+  }
+}
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

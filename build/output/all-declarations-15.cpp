@@ -2576,8 +2576,9 @@ const GALGAS_TypeDescriptor * GGS_analysisContext::staticTypeDescriptor (void) c
   return & kTypeDescriptor_GALGAS_analysisContext ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//   INITIALIZER @localVarManager init!
+//   INITIALIZER @localVarManager.init!
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarManager GGS_localVarManager::init_21_ (const GGS_globalConstantMap & constinArgument_inGlobalConstantMap,
@@ -2594,7 +2595,6 @@ GGS_localVarManager GGS_localVarManager::init_21_ (const GGS_globalConstantMap &
   }
   return result ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -7993,10 +7993,9 @@ void cPtr_errorInstructionAST::method_enterInstructionInSemanticContext (GGS_uni
   extensionMethod_enterFixItListInSemanticContext (temp_2.readProperty_mFixitListAST (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 125)) ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'analyzeErrorOrWarningInstruction?&?&?????&!!!'
-//
+//   Routine analyzeErrorOrWarningInstruction?&?&?????&!!!
 //--------------------------------------------------------------------------------------------------
 
 void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F__26__21__21__21_ (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,

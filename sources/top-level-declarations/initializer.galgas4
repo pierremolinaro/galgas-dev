@@ -276,14 +276,22 @@ final class @extensionInitializerForGeneration : @semanticDeclarationWithHeaderF
       !?ioInclusionSet,
       self.formalParameterList,
       self.semanticInstructionListForGeneration,
-      ?let @string methodImplementation
+      ?let @string initializerImplementation
     )
-    outImplementation = @semanticComponentGenerationTemplate.initializerImplementation (
-      self.mReceiverType.definition.typeName.string,
-      self.initializerName,
-      self.formalParameterList,
-      methodImplementation
-    )
+//    outImplementation = @semanticComponentGenerationTemplate.initializerImplementation (
+//      self.mReceiverType.definition.typeName.string,
+//      self.initializerName,
+//      self.formalParameterList,
+//      initializerImplementation
+//    )
+    outImplementation = """
+//--------------------------------------------------------------------------------------------------
+//   INITIALIZER @#(!self.mReceiverType.definition.typeName.string)#.#(!self.initializerName)#
+//--------------------------------------------------------------------------------------------------
+
+#(!initializerImplementation)#
+
+"""
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

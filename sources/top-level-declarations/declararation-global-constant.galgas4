@@ -44,7 +44,7 @@ syntax extension galgas4InstructionsSyntax {
       $}$
     end
     let endOfFunctionInstructionList = @location.here
-    ioDeclarations.mDeclarationList ++= @onceFunctionDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @globalConstantDeclarationAST (
       !isPredefined: false,
       functionName,
       resultTypeName,
@@ -79,7 +79,7 @@ syntax extension galgas4InstructionsSyntax {
       $}$
     end
     let endOfFunctionInstructionList = @location.here
-    ioDeclarations.mDeclarationList ++= @onceFunctionDeclarationAST (
+    ioDeclarations.mDeclarationList ++= @globalConstantDeclarationAST (
       !isPredefined: false,
       functionName,
       resultTypeName,
@@ -98,7 +98,7 @@ syntax extension galgas4InstructionsSyntax {
 // AST
 //--------------------------------------------------------------------------------------------------
 
-final class @onceFunctionDeclarationAST : @semanticDeclarationAST {
+final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   private let @lstring mGlobalConstanteName
   private let @lstring mResultTypeName
   private let [@semanticInstructionAST] mFunctionInstructionList
@@ -109,7 +109,7 @@ final class @onceFunctionDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> @string {
-    result = "once function " + self.mGlobalConstanteName
+    result = "global constant " + self.mGlobalConstanteName
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -124,7 +124,6 @@ final class @onceFunctionDeclarationAST : @semanticDeclarationAST {
   //--- Result type
     !?ioTypeMap.makeEntry (self.mResultTypeName, ?let @unifiedTypeMapEntry resultType)
   //--- Enter constant in global constant map
-//    !?ioSemanticContext.mFunctionMap.insertKey (self.mGlobalConstanteName, @(), resultType, self.mIsPrivate)
     !?ioSemanticContext.mGlobalConstantMap.insert (self.mGlobalConstanteName, resultType, self.mIsPrivate)
   }
   
@@ -180,7 +179,7 @@ final class @onceFunctionDeclarationAST : @semanticDeclarationAST {
       ?let semanticInstructionListForGeneration
     )
   //---
-    ioSemanticDeclarationListForGeneration ++= @onceFunctionDeclarationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= @globalConstantDeclarationForGeneration (
       !infoMessage: "global constant " + self.mGlobalConstanteName,
       !generateHeader: true,
       !implementationCppFileName: "func-" + self.mGlobalConstanteName.string.fileNameRepresentation,
@@ -193,6 +192,108 @@ final class @onceFunctionDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+}
+
+//--------------------------------------------------------------------------------------------------
+//! GENERATION
+//--------------------------------------------------------------------------------------------------
+
+final class @globalConstantDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
+  private let @string mFunctionName
+  private let @unifiedTypeMapEntry mReturnType
+  private let @string mResultVariableCppName
+  private let [@semanticInstructionForGeneration] mFunctionInstructionList
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func headerKind () -> @headerKind {
+    result = .oneHeader
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+                                   !@string outHeader) {
+    outHeader = functionDeclarationGeneration (
+      self.mFunctionName,
+      [@formalInputParameterForGeneration] (),
+      self.mReturnType.identifierRepresentation
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+                                              ?!@stringset ioInclusionSet,
+                                              !@string outImplementation) {
+    ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
+    generateFunction (
+      "onceFunction_" + self.mFunctionName.identifierRepresentation,
+      !?ioInclusionSet,
+      [@formalInputParameterForGeneration] (),
+      self.mFunctionInstructionList,
+      "Compiler",
+      self.mReturnType,
+      self.mResultVariableCppName,
+      !static: true,
+      !const: false,
+      ?let @string code
+    )
+    outImplementation = onceFunctionImplementation (
+      self.mFunctionName,
+      code,
+      self.mReturnType.identifierRepresentation
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func onceFunctionImplementation (?@string FUNCTION_NAME,
+                                         ?@string FUNCTION_IMPLEMENTATION,
+                                         ?@string RETURN_TYPE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//
+// Once function #(!FUNCTION_NAME)#
+//
+//--------------------------------------------------------------------------------------------------
+
+#(!FUNCTION_IMPLEMENTATION)#
+
+//--------------------------------------------------------------------------------------------------
+//  Function implementation                                                                      
+//--------------------------------------------------------------------------------------------------
+
+static bool gOnceFunctionResultAvailable_#(!FUNCTION_NAME.identifierRepresentation)# = false ;
+static GGS_#(!RETURN_TYPE_IDENTIFIER)# gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!RETURN_TYPE_IDENTIFIER)# function_#(!FUNCTION_NAME.identifierRepresentation)# (#(!^)#Compiler * inCompiler
+              #(!^)#COMMA_LOCATION_ARGS) {
+  if (! gOnceFunctionResultAvailable_#(!FUNCTION_NAME.identifierRepresentation)#) {
+    gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# = onceFunction_#(!FUNCTION_NAME.identifierRepresentation)# (inCompiler COMMA_THERE) ;
+    gOnceFunctionResultAvailable_#(!FUNCTION_NAME.identifierRepresentation)# = true ;
+  }
+  return gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void releaseOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)# (void) {
+  gOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)#.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+PrologueEpilogue gEpilogueForOnceFunction_#(!FUNCTION_NAME.identifierRepresentation)# (#(?^)#nullptr,
+        #(!^)#releaseOnceFunctionResult_#(!FUNCTION_NAME.identifierRepresentation)#) ;
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

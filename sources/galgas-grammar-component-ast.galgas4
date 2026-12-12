@@ -27,7 +27,6 @@ syntax galgas4GrammarComponentSyntax : galgasScanner4 {
   rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
                           !@lstring outTypeName)
 
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   G R A M M A R    C O M P O N E N T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

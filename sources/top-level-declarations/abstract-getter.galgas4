@@ -90,14 +90,6 @@ final class @abstractExtensionGetterAST : @semanticDeclarationAST {
       .isVirtualAbstract
     )
     !?ioExtensionGetterMapForBuildingContext.replaceKey (!with: entry)
-//   with %aliasOf ioExtensionGetterMapForBuildingContext [!searchKey: self.mTypeName] do
-//      !?mExtensionGetterMapForType insertKey
-//        !self.mAbstractExtensionGetterName
-//        !self.mAbstractExtensionGetterReturnedTypeName
-//        !self.mAbstractExtensionGetterFormalInputParameterList
-//        !.isVirtualAbstract
-//      ]
-//    end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -198,7 +190,7 @@ final class @abstractExtensionGetterForGeneration : @semanticDeclarationWithHead
 
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                       !@string outHeader) {
-    outHeader = @semanticComponentGenerationTemplate.abstractExtensionGetterDeclaration (
+    outHeader = abstractExtensionGetterDeclaration (
       self.mReceiverType.definition.typeName.string,
       self.mAbstractExtensionGetterName,
       self.mAbstractExtensionGetterFormalParameterList,
@@ -219,7 +211,7 @@ final class @abstractExtensionGetterForGeneration : @semanticDeclarationWithHead
     for entry in self.mAbstractExtensionGetterFormalParameterList do
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end
-    outImplementation = @semanticComponentGenerationTemplate.abstractExtensionGetterImplementation (
+    outImplementation = abstractExtensionGetterImplementation (
       self.mReceiverType.definition.typeName.string,
       self.mAbstractExtensionGetterName,
       self.mAbstractExtensionGetterFormalParameterList,
@@ -229,6 +221,68 @@ final class @abstractExtensionGetterForGeneration : @semanticDeclarationWithHead
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func abstractExtensionGetterDeclaration (@string CLASS_NAME,
+                                                 @string GETTER_NAME,
+                                                 [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
+                                                 @unifiedTypeMapEntry RETURN_TYPE) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension func @#(!CLASS_NAME)#.#(!GETTER_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const class cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mIsConstant then
+      )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else
+      )#class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) ;
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private func abstractExtensionGetterImplementation (@string CLASS_NAME,
+                                                    @string GETTER_NAME,
+                                                    [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
+                                                    @unifiedTypeMapEntry RETURN_TYPE) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Abstract extension func @"#(!CLASS_NAME)#.#(!GETTER_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#,\n#(!^
+    if formalArg.mIsConstant then
+      )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    else
+      )#GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
+    end
+  end
+  )#,\n#(!^)#Compiler * inCompiler#(
+  )#\n#(!^)#COMMA_LOCATION_ARGS) {
+  GGS_#(!RETURN_TYPE.identifierRepresentation)# result ;
+  if (nullptr != inObject) {
+    result = inObject->getter_#(!GETTER_NAME.identifierRepresentation)# (#(
+  for (formalArg) in FORMAL_ARGUMENT_LIST do
+    )#in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#, #(
+  end
+  )#inCompiler COMMA_THERE) ;
+  }
+  return result ;
+}
+
+"""
 }
 
 //--------------------------------------------------------------------------------------------------

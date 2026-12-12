@@ -243,41 +243,6 @@ proc analyzeRoutineBody (let @lstring inUsefulnessCallerEntityName,
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @externFunctionDeclarationAST.semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
-                                              ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-                                              let @string _inProductDirectory,
-                                              let @semanticContext _inSemanticContext,
-                                              ?!@unifiedTypeMap ioTypeMap,
-                                              let @predefinedTypes _inPredefinedTypes,
-                                              ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
-//--- Useful entities graph
-  let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mFunctionName)
-  !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
-  if self.usefullFunc then
-    ioUsefulnessRootEntities ++= nameForUsefulness
-  end
-//---
-  var formalArgumentList = [@formalInputParameterForGeneration] ()
-  for formal in self.mFormalArgumentList do
-    formalArgumentList ++= @(
-      formal.mFormalSelector,
-      ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName),
-      formal.mFormalArgumentName.string,
-      formal.mFormalArgumentName,
-      formal.mIsConstant)
-  end
-  ioSemanticDeclarationListForGeneration ++= @functionPrototypeDeclarationForGeneration (
-    !infoMessage: "extern func " + self.mFunctionName,
-    !generateHeader: true,
-    !implementationCppFileName: "func-" + self.mFunctionName.string.fileNameRepresentation,
-    self.mFunctionName.string,
-    formalArgumentList,
-    ioTypeMap.typeMapEntryForLKey (self.mResultTypeName)
-  )
-}
-
-//--------------------------------------------------------------------------------------------------
-
 proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                           let @analysisContext inAnalysisContext,

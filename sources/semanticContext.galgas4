@@ -263,12 +263,6 @@ override func @predefinedTypeAST.keyRepresentation () -> @string {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-override func @externFunctionDeclarationAST.keyRepresentation () -> @string {
-  result = "extern function " + self.mFunctionName
-}
-
-//--------------------------------------------------------------------------------------------------
 //
 //    E N T E R    T Y P E S
 //
@@ -422,35 +416,6 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
 }
 
 //--------------------------------------------------------------------------------------------------
-//! enterInSemanticContext
-//--------------------------------------------------------------------------------------------------
-
-override proc @externFunctionDeclarationAST.enterDeclarationInSemanticContext // Handles also function declaration
-  (?!@equatableExtensionMap _ioEquatableExtensionMap,
-  let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-  let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-  let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-  let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  ?!@semanticContext ioSemanticContext ) {
-//--- Build signature
-  var functionSignature = [@functionSignatureElement] ()
-  for formal in self.mFormalArgumentList do
-    !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let parameterTypeIndex)
-    functionSignature ++= @(formal.mFormalSelector, parameterTypeIndex, formal.mFormalArgumentTypeName.string, formal.mIsConstant)
-  end
-//--- Result type
-  !?ioTypeMap.makeEntry  (self.mResultTypeName, ?let resultTypeIndex)
-//--- Enter function in routine map
-  !?ioSemanticContext.mFunctionMap.insertKey (
-    self.mFunctionName,
-    functionSignature,
-    resultTypeIndex,
-    self.isPrivate
-  )
-}
-
-//--------------------------------------------------------------------------------------------------
 
 override proc @galgas3SyntaxComponentAST.enterDeclarationInSemanticContext
   (?!@equatableExtensionMap _ioEquatableExtensionMap,
@@ -520,19 +485,6 @@ override proc @galgas3GrammarComponentAST.enterDeclarationInSemanticContext
 
 graph @semanticTypePrecedenceGraph : @semanticDeclarationAST {
   #insertSetter addNode #errorMessage "the '%K' type is already declared at %L"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @externFunctionDeclarationAST.enterDeclarationInGraph
-  (?!@semanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
-  ?!@equatableExtensionMap _ioEquatableExtensionMap,
-  ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-  ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-  ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-  ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-  ?![@semanticDeclarationAST] ioExtensionOverrideDefinitionList ) {
-  ioExtensionOverrideDefinitionList ++= self
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -53,10 +53,10 @@ syntax extension galgas4InstructionsSyntax {
 //--------------------------------------------------------------------------------------------------
 
 class @externProcedureDeclarationAST : @semanticDeclarationAST {
-  public let @bool isFilePrivate #initArgLabel
-  public let @lstring mRoutineName
-  public let [@formalParameterAST] mFormalArgumentListAST
-  public let @bool usefullProcedure #initArgLabel
+  protected let @bool isFilePrivate #initArgLabel
+  protected let @lstring mRoutineName
+  protected let [@formalParameterAST] mFormalArgumentListAST
+  protected let @bool usefullProcedure #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -159,8 +159,8 @@ class @externProcedureDeclarationAST : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
-  public let @string routineMangledName #initArgLabel
-  public let [@formalParameterForGeneration] mFormalArgumentList
+  protected let @string routineMangledName #initArgLabel
+  protected let [@formalParameterForGeneration] mFormalArgumentList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -172,10 +172,33 @@ class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeader
 
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                     !@string outHeader) {
-    outHeader = @semanticComponentGenerationTemplate.routineDeclaration (
-      self.routineMangledName,
-      self.mFormalArgumentList
-    )
+//    outHeader = @semanticComponentGenerationTemplate.routineDeclaration (
+//      self.routineMangledName,
+//      self.mFormalArgumentList
+//    )
+    let ROUTINE_NAME = self.routineMangledName
+    outHeader = """
+//--------------------------------------------------------------------------------------------------
+//   Routine #(!ROUTINE_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+void routine_#(!ROUTINE_NAME.identifierRepresentation)# (#(?^
+  for (formalArg) in self.mFormalArgumentList do (IDX)
+    if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
+    elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & ioArgument#( !IDX.string
+    elsif formalArg.mFormalArgumentPassingMode == .argumentOut then
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & outArgument#( !IDX.string
+    else // argumentIn
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#( !IDX.string
+    end
+    )#,\n#(!^
+  end
+  )#Compiler * inCompiler#(
+  )#\n #(!^)#COMMA_LOCATION_ARGS) ;
+
+"""
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -1,0 +1,206 @@
+//--------------------------------------------------------------------------------------------------//
+//  MIT License
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+// and associated documentation files (the "Software"), to deal in the Software without
+// restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+// BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//--------------------------------------------------------------------------------------------------
+
+syntax extension galgas4InstructionsSyntax {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //    E X T E R N    F U N C T I O N    D E C L A R A T I O N
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <declaration> (?!@galgasDeclarationAST ioDeclarations ) {
+    $extern$
+    $func$
+    var isUsefull = false
+    repeat
+    while
+      $#usefull$
+      if isUsefull then
+        error .here : "duplicate attribute" fixit #remove
+      end
+      isUsefull = true
+    end
+    $identifier$ (?let mActionName) indexing (functionDefinition)
+    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
+    $->$
+    <type_definition> (!?ioDeclarations, ?let resultTypeName)
+    ioDeclarations.mDeclarationList ++= @externFunctionDeclarationAST (
+      !isPredefined: false,
+      mActionName,
+      formalInputParameterList,
+      resultTypeName,
+      !usefullFunc: isUsefull,
+      !isPrivate: false
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//! AST
+//--------------------------------------------------------------------------------------------------
+
+class @externFunctionDeclarationAST : @semanticDeclarationAST {
+  public let @lstring mFunctionName
+  public let [@formalInputParameterAST] mFormalArgumentList
+  public let @lstring mResultTypeName
+  public let @bool usefullFunc #initArgLabel
+  private let @bool isPrivate #initArgLabel
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func keyRepresentation () -> @string {
+    result = "function " + self.mFunctionName
+  }
+  
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
+                                         ?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                         ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                                         ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                                         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                                         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                                         ?![@semanticDeclarationAST] ioExtensionOverrideDefinitionList) {
+    ioExtensionOverrideDefinitionList ++= self
+  }
+  
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // Handles also function declaration
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                                   @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+                                                   @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+                                                   @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+                                                   @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+                                                  ?!@unifiedTypeMap ioTypeMap,
+                                                  ?!@semanticContext ioSemanticContext) {
+  //--- Build signature
+    var functionSignature = [@functionSignatureElement] ()
+    for formal in self.mFormalArgumentList do
+      !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let parameterTypeIndex)
+      functionSignature ++= @(formal.mFormalSelector, parameterTypeIndex, formal.mFormalArgumentTypeName.string, formal.mIsConstant)
+    end
+  //--- Result type
+    !?ioTypeMap.makeEntry  (self.mResultTypeName, ?let resultTypeIndex)
+  //--- Enter function in routine map
+    !?ioSemanticContext.mFunctionMap.insertKey (
+      self.mFunctionName,
+      functionSignature,
+      resultTypeIndex,
+      self.isPrivate
+    )
+  }
+  
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  @string _inProductDirectory,
+                                  @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  //--- Useful entities graph
+    let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mFunctionName)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    if self.usefullFunc then
+      ioUsefulnessRootEntities ++= nameForUsefulness
+    end
+  //---
+    var formalArgumentList = [@formalInputParameterForGeneration] ()
+    for formal in self.mFormalArgumentList do
+      formalArgumentList ++= @(
+        formal.mFormalSelector,
+        ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName),
+        formal.mFormalArgumentName.string,
+        formal.mFormalArgumentName,
+        formal.mIsConstant)
+    end
+    ioSemanticDeclarationListForGeneration ++= @functionPrototypeDeclarationForGeneration (
+      !infoMessage: "extern func " + self.mFunctionName,
+      !generateHeader: true,
+      !implementationCppFileName: "func-" + self.mFunctionName.string.fileNameRepresentation,
+      self.mFunctionName.string,
+      formalArgumentList,
+      ioTypeMap.typeMapEntryForLKey (self.mResultTypeName)
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//! GENERATION
+//--------------------------------------------------------------------------------------------------
+
+class @functionPrototypeDeclarationForGeneration : @semanticDeclarationWithHeaderForGeneration {
+  protected let @string mFunctionName
+  protected let [@formalInputParameterForGeneration] mFormalArgumentList
+  protected let @unifiedTypeMapEntry mReturnType
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func headerKind () ->@headerKind {
+    result = @headerKind.oneHeader
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+                                    !@string outHeader) {
+    outHeader = functionDeclarationGeneration (
+      self.mFunctionName,
+      self.mFormalArgumentList,
+      self.mReturnType.identifierRepresentation
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+func functionDeclarationGeneration (@string FUNCTION_NAME,
+                                    [@formalInputParameterForGeneration] FORMAL_ARGUMENT_LIST,
+                                    @string RETURN_TYPE_IDENTIFIER) -> @string {
+  result = """
+//--------------------------------------------------------------------------------------------------
+//  Function #(!FUNCTION_NAME)#
+//--------------------------------------------------------------------------------------------------
+
+class GGS_#(!RETURN_TYPE_IDENTIFIER)# function_#(!FUNCTION_NAME.identifierRepresentation)# (#(?^
+  for (formalArg) in FORMAL_ARGUMENT_LIST do (IDX)
+    if formalArg.mIsConstant then
+      )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!IDX.string)#,\n#(!^
+    else
+      )#class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# inArgument#(!IDX.string)#,\n#(!^
+    end
+  end
+  )#Compiler * inCompiler\n#(
+  !^)#COMMA_LOCATION_ARGS) ;
+
+"""
+}
+
+//--------------------------------------------------------------------------------------------------

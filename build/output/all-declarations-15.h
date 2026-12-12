@@ -1,3 +1,4 @@
+
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
@@ -7,6 +8,7 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "all-declarations-14.h"
+
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -650,10 +652,9 @@ class cParser_templateSyntax {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'enterTemplateStringEx&'
-//
+//   Routine enterTemplateStringEx&
 //--------------------------------------------------------------------------------------------------
 
 void routine_enterTemplateStringEx_26_ (class GGS__5B_templateInstructionAST_5F_EX_5D_ & ioArgument0,
@@ -866,39 +867,35 @@ class cGrammar_templateGrammar : public cParser_templateSyntax {
 
 //--------------------------------------------------------------------------------------------------
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'println?'
-//
+//   Routine println?
 //--------------------------------------------------------------------------------------------------
 
 void routine_println_3F_ (const class GGS_string constinArgument0,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'print?'
-//
+//   Routine print?
 //--------------------------------------------------------------------------------------------------
 
 void routine_print_3F_ (const class GGS_string constinArgument0,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Function 'gSyntaxDirectedTranslationResultVarName'
-//
+//  Function gSyntaxDirectedTranslationResultVarName
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string function_gSyntaxDirectedTranslationResultVarName (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'analyzeErrorOrWarningInstruction?&?&?????&!!!'
-//
+//   Routine analyzeErrorOrWarningInstruction?&?&?????&!!!
 //--------------------------------------------------------------------------------------------------
 
 void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F__26__21__21__21_ (const class GGS_lstring constinArgument0,
@@ -917,30 +914,27 @@ void routine_analyzeErrorOrWarningInstruction_3F__26__3F__26__3F__3F__3F__3F__3F
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Function 'procedureNameForUsefulEntitiesGraph'
-//
+//  Function procedureNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lstring function_procedureNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Function 'grammarNameForUsefulEntitiesGraph'
-//
+//  Function grammarNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lstring function_grammarNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'analyzeSemanticInstructionList?&?&?localConstantList??&!'
-//
+//   Routine analyzeSemanticInstructionList?&?&?localConstantList??&!
 //--------------------------------------------------------------------------------------------------
 
 void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList_3F__3F__26__21_ (const class GGS_lstring constinArgument0,
@@ -955,10 +949,9 @@ void routine_analyzeSemanticInstructionList_3F__26__3F__26__3F_localConstantList
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'generateInstructionList&?&&?&'
-//
+//   Routine generateInstructionList&?&&?&
 //--------------------------------------------------------------------------------------------------
 
 void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_stringset & ioArgument0,
@@ -970,10 +963,9 @@ void routine_generateInstructionList_26__3F__26__26__3F__26_ (class GGS_stringse
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------------------------------------------------------------------------
-//
-//Routine 'analyzeSemanticInstructionListWithoutBranch?&?&?localConstantList?&!'
-//
+//   Routine analyzeSemanticInstructionListWithoutBranch?&?&?localConstantList?&!
 //--------------------------------------------------------------------------------------------------
 
 void routine_analyzeSemanticInstructionListWithoutBranch_3F__26__3F__26__3F_localConstantList_3F__26__21_ (const class GGS_lstring constinArgument0,

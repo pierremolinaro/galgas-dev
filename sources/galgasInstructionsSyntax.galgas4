@@ -94,36 +94,6 @@ syntax galgas4InstructionsSyntax : galgasScanner4 {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //    E X T E R N    F U N C T I O N    D E C L A R A T I O N
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations ) {
-    $extern$
-    $func$
-    var isUsefull = false
-    repeat
-    while
-      $#usefull$
-      if isUsefull then
-        error .here : "duplicate attribute" fixit #remove
-      end
-      isUsefull = true
-    end
-    $identifier$ (?let mActionName) indexing (functionDefinition)
-    <formal_input_parameter_list> (!?ioDeclarations, ?let [@formalInputParameterAST] formalInputParameterList)
-    $->$
-    <type_definition> (!?ioDeclarations, ?let resultTypeName)
-    ioDeclarations.mDeclarationList ++= @externFunctionDeclarationAST (
-      !isPredefined: false,
-      mActionName,
-      formalInputParameterList,
-      resultTypeName,
-      !usefullFunc: isUsefull,
-      !isPrivate: false
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //    M E T H O D    C A L L    I N S T R U C T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

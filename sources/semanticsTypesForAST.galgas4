@@ -254,20 +254,6 @@ abstract class @semanticInstructionAST : @syntaxInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 //
-//    E X T E R N    F U N C T I O N    D E C L A R A T I O N
-//
-//--------------------------------------------------------------------------------------------------
-
-class @externFunctionDeclarationAST : @semanticDeclarationAST {
-  public let @lstring mFunctionName
-  public let [@formalInputParameterAST] mFormalArgumentList
-  public let @lstring mResultTypeName
-  public let @bool usefullFunc #initArgLabel
-  private let @bool isPrivate #initArgLabel
-}
-
-//--------------------------------------------------------------------------------------------------
-//
 //    F I L E W R A P P E R    D E C L A R A T I O N
 //
 //--------------------------------------------------------------------------------------------------
