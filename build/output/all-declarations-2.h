@@ -433,8 +433,6 @@ class DownEnumerator_getterMap final {
 
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
 
-  public: class GGS_string current_mGetterNameThatObsoletesInvokationName (LOCATION_ARGS) const ;
-
   public: class GGS_getterMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_getterMap_2E_element>> mInfoArray ;
@@ -464,7 +462,6 @@ class UpEnumerator_getterMap final {
   public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_unifiedTypeMapEntry current_mReturnedType (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
-  public: class GGS_string current_mGetterNameThatObsoletesInvokationName (LOCATION_ARGS) const ;
   public: class GGS_getterMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_getterMap_2E_element>> mInfoArray ;
@@ -544,7 +541,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
                                  class GGS_bool constinArgument4,
                                  class GGS_unifiedTypeMapEntry constinArgument5,
                                  class GGS_methodQualifier constinArgument6,
-                                 class GGS_string constinArgument7,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -554,8 +550,7 @@ class GGS_getterMap final : public AC_GALGAS_root {
                                        class GGS_location constinArgument3,
                                        class GGS_bool constinArgument4,
                                        class GGS_unifiedTypeMapEntry constinArgument5,
-                                       class GGS_methodQualifier constinArgument6,
-                                       class GGS_string constinArgument7
+                                       class GGS_methodQualifier constinArgument6
                                        COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMArgumentTypeListForKey (class GGS__5B_functionSignatureElement_5D_ constinArgument0,
@@ -567,11 +562,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
                                                      class GGS_string constinArgument1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMGetterNameThatObsoletesInvokationNameForKey (class GGS_string constinArgument0,
-                                                                       class GGS_string constinArgument1,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMHasCompilerArgumentForKey (class GGS_bool constinArgument0,
                                                      class GGS_string constinArgument1,
@@ -602,7 +592,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
                                  class GGS_bool & outArgument4,
                                  class GGS_unifiedTypeMapEntry & outArgument5,
                                  class GGS_methodQualifier & outArgument6,
-                                 class GGS_string & outArgument7,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -637,10 +626,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
   public: class GGS_location getter_mDeclarationLocationForKey (const class GGS_string & constinOperand0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_string getter_mGetterNameThatObsoletesInvokationNameForKey (const class GGS_string & constinOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_mHasCompilerArgumentForKey (const class GGS_string & constinOperand0,
                                                             Compiler * inCompiler
@@ -823,11 +808,6 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
     return mProperty_mQualifier ;
   }
 
-  public: GGS_string mProperty_mGetterNameThatObsoletesInvokationName ;
-  public: inline GGS_string readProperty_mGetterNameThatObsoletesInvokationName (void) const {
-    return mProperty_mGetterNameThatObsoletesInvokationName ;
-  }
-
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -864,10 +844,6 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
     mProperty_mQualifier = inValue ;
   }
 
-  public: inline void setter_setMGetterNameThatObsoletesInvokationName (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mGetterNameThatObsoletesInvokationName = inValue ;
-  }
-
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
@@ -878,8 +854,7 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
                                     const GGS_location & in_mDeclarationLocation,
                                     const GGS_bool & in_mHasCompilerArgument,
                                     const GGS_unifiedTypeMapEntry & in_mReturnedType,
-                                    const GGS_methodQualifier & in_mQualifier,
-                                    const GGS_string & in_mGetterNameThatObsoletesInvokationName) ;
+                                    const GGS_methodQualifier & in_mQualifier) ;
 
 //--------------------------------- Copy constructor
   public: GGS_getterMap_2E_element (const GGS_getterMap_2E_element & inSource) ;
@@ -890,16 +865,15 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_getterMap_2E_element init_21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                const class GGS_methodKind & inOperand1,
-                                                                                const class GGS__5B_functionSignatureElement_5D_ & inOperand2,
-                                                                                const class GGS_location & inOperand3,
-                                                                                const class GGS_bool & inOperand4,
-                                                                                const class GGS_unifiedTypeMapEntry & inOperand5,
-                                                                                const class GGS_methodQualifier & inOperand6,
-                                                                                const class GGS_string & inOperand7,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
+  public: static GGS_getterMap_2E_element init_21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                            const class GGS_methodKind & inOperand1,
+                                                                            const class GGS__5B_functionSignatureElement_5D_ & inOperand2,
+                                                                            const class GGS_location & inOperand3,
+                                                                            const class GGS_bool & inOperand4,
+                                                                            const class GGS_unifiedTypeMapEntry & inOperand5,
+                                                                            const class GGS_methodQualifier & inOperand6,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;

@@ -416,7 +416,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     }else if scanningOk && (self.testForInputString ("//", advance: true)) {
       if scanningOk && (self.testForInputChar (33)) {
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:13)) {
+          if scanningOk && (self.notTestForInputString (["\n"], advanceOnMatch: true, error: &scanningOk)) {
           }else{
             loop = false
           }
@@ -425,7 +425,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
         tokenCode = projectComponentScanner_1_commentMark
       }else{
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:1114111)) {
+          if scanningOk && (self.notTestForInputString (["\n"], advanceOnMatch: true, error: &scanningOk)) {
           }else{
             loop = false
           }
@@ -433,6 +433,15 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
         loop = true
         tokenCode = projectComponentScanner_1_comment
       }
+    }else if scanningOk && (self.testForInputString ("/*", advance: true)) {
+      while (loop && scanningOk) {
+        if scanningOk && (self.notTestForInputString (["*/"], advanceOnMatch: true, error: &scanningOk)) {
+        }else{
+          loop = false
+        }
+      }
+      loop = true
+      tokenCode = projectComponentScanner_1_comment
     }else if scanningOk && self.testForInputString ("->", advance: true) {
       tokenCode = projectComponentScanner_1__2D__3E_
     }else if scanningOk && self.testForInputString (":", advance: true) {

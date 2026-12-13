@@ -10150,6 +10150,10 @@ static const char * gLexicalMessage_projectComponentScanner_incorrectCharConstan
 
 static const char * gLexicalMessage_projectComponentScanner_incorrectStringEnd = "string does not end with '\"'" ;
 
+static const char * gLexicalMessage_projectComponentScanner_incorrect_block_comment = "incorrect block comment" ;
+
+static const char * gLexicalMessage_projectComponentScanner_incorrect_line_comment = "incorrect line comment" ;
+
 static const char * gLexicalMessage_projectComponentScanner_internalError = "internal error" ;
 
 static const char * gLexicalMessage_projectComponentScanner_invalideUnicodeDefinition = "\\u{...} should contain hexadecimal digits" ;
@@ -10204,6 +10208,17 @@ String Lexique_projectComponentScanner::getMessageForTerminal (const int32_t inT
 //                      U N I C O D E    S T R I N G S
 //--------------------------------------------------------------------------------------------------
 
+//--- Unicode string for '$\n$'
+static const std::initializer_list <utf32> kUnicodeString_projectComponentScanner__A_ = {
+  utf32 (10),
+} ;
+
+//--- Unicode string for '$*/$'
+static const std::initializer_list <utf32> kUnicodeString_projectComponentScanner__2A__2F_ = {
+  utf32 ('*'),
+  utf32 ('/'),
+} ;
+
 //--- Unicode string for '$->$'
 static const std::initializer_list <utf32> kUnicodeString_projectComponentScanner__2D__3E_ = {
   utf32 ('-'),
@@ -10213,6 +10228,12 @@ static const std::initializer_list <utf32> kUnicodeString_projectComponentScanne
 //--- Unicode string for '$.$'
 static const std::initializer_list <utf32> kUnicodeString_projectComponentScanner__2E_ = {
   utf32 ('.'),
+} ;
+
+//--- Unicode string for '$/*$'
+static const std::initializer_list <utf32> kUnicodeString_projectComponentScanner__2F__2A_ = {
+  utf32 ('/'),
+  utf32 ('*'),
 } ;
 
 //--- Unicode string for '$//$'
@@ -10934,7 +10955,7 @@ void Lexique_projectComponentScanner::internalParseLexicalToken (cTokenFor_proje
     }else if (testForInputUTF32String (kUnicodeString_projectComponentScanner__2F__2F_, true)) {
       if (testForInputUTF32Char (utf32 ('!'))) {
         do {
-          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 ('\r'))) {
+          if (notTestForInputUTF32String ({kUnicodeString_projectComponentScanner__A_}, true, gLexicalMessage_projectComponentScanner_incorrect_line_comment COMMA_LINE_AND_SOURCE_FILE)) {
           }else{
             loop = false ;
           }
@@ -10943,7 +10964,7 @@ void Lexique_projectComponentScanner::internalParseLexicalToken (cTokenFor_proje
         enterDroppedTerminal (kToken_commentMark) ;
       }else{
         do {
-          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (1114111))) {
+          if (notTestForInputUTF32String ({kUnicodeString_projectComponentScanner__A_}, true, gLexicalMessage_projectComponentScanner_incorrect_line_comment COMMA_LINE_AND_SOURCE_FILE)) {
           }else{
             loop = false ;
           }
@@ -10951,6 +10972,15 @@ void Lexique_projectComponentScanner::internalParseLexicalToken (cTokenFor_proje
         loop = true ;
         enterDroppedTerminal (kToken_comment) ;
       }
+    }else if (testForInputUTF32String (kUnicodeString_projectComponentScanner__2F__2A_, true)) {
+      do {
+        if (notTestForInputUTF32String ({kUnicodeString_projectComponentScanner__2A__2F_}, true, gLexicalMessage_projectComponentScanner_incorrect_block_comment COMMA_LINE_AND_SOURCE_FILE)) {
+        }else{
+          loop = false ;
+        }
+      }while (loop) ;
+      loop = true ;
+      enterDroppedTerminal (kToken_comment) ;
     }else if (testForInputUTF32String (kUnicodeString_projectComponentScanner__2D__3E_, true)) {
       token.mTokenCode = kToken__2D__3E_ ;
       enterToken (token) ;

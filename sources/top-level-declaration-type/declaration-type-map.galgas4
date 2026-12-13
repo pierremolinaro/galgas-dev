@@ -471,8 +471,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         .here,
         true,
         attributeTypeIndex,
-        .isBasic,
-        "" // func name is not obsolete, no replacement func
+        .isBasic
       )
     end
   //--------- Handle "insertOrReplace" mutating proc

@@ -824,7 +824,6 @@ GGS_getterMap_2E_element_3F_ GGS_getterMap::readSubscript__3F_ (const class GGS_
       element.mProperty_mHasCompilerArgument = info->mProperty_mHasCompilerArgument ;
       element.mProperty_mReturnedType = info->mProperty_mReturnedType ;
       element.mProperty_mQualifier = info->mProperty_mQualifier ;
-      element.mProperty_mGetterNameThatObsoletesInvokationName = info->mProperty_mGetterNameThatObsoletesInvokationName ;
       result = element ;
     }
   }
@@ -865,10 +864,9 @@ void GGS_getterMap::setter_insertKey (GGS_lstring inLKey,
                                       GGS_bool inArgument3,
                                       GGS_unifiedTypeMapEntry inArgument4,
                                       GGS_methodQualifier inArgument5,
-                                      GGS_string inArgument6,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
-  const GGS_getterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5, inArgument6) ;
+  const GGS_getterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
   const char * kInsertErrorMessage = "the '%K' func is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -883,7 +881,6 @@ void GGS_getterMap::method_searchKey (GGS_lstring inLKey,
                                       GGS_bool & outArgument3,
                                       GGS_unifiedTypeMapEntry & outArgument4,
                                       GGS_methodQualifier & outArgument5,
-                                      GGS_string & outArgument6,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_getterMap_2E_element> info ;
@@ -904,7 +901,6 @@ void GGS_getterMap::method_searchKey (GGS_lstring inLKey,
     outArgument3.drop () ;
     outArgument4.drop () ;
     outArgument5.drop () ;
-    outArgument6.drop () ;
   }else{
     outArgument0 = info->mProperty_mKind ;
     outArgument1 = info->mProperty_mArgumentTypeList ;
@@ -912,7 +908,6 @@ void GGS_getterMap::method_searchKey (GGS_lstring inLKey,
     outArgument3 = info->mProperty_mHasCompilerArgument ;
     outArgument4 = info->mProperty_mReturnedType ;
     outArgument5 = info->mProperty_mQualifier ;
-    outArgument6 = info->mProperty_mGetterNameThatObsoletesInvokationName ;
   }
 }
 //--------------------------------------------------------------------------------------------------
@@ -923,10 +918,9 @@ void GGS_getterMap::setter_insertOrReplace (GGS_lstring inLKey,
                                             GGS_location inArgument2,
                                             GGS_bool inArgument3,
                                             GGS_unifiedTypeMapEntry inArgument4,
-                                            GGS_methodQualifier inArgument5,
-                                            GGS_string inArgument6
+                                            GGS_methodQualifier inArgument5
                                             COMMA_LOCATION_ARGS) {
-  const GGS_getterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5, inArgument6) ;
+  const GGS_getterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
   OptionalSharedRef <GenericMapNode <GGS_getterMap_2E_element>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
@@ -1055,26 +1049,6 @@ GGS_methodQualifier GGS_getterMap::getter_mQualifierForKey (const GGS_string & i
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_getterMap::getter_mGetterNameThatObsoletesInvokationNameForKey (const GGS_string & inKey,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_getterMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mGetterNameThatObsoletesInvokationName ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
 void GGS_getterMap::setter_setMKindForKey (GGS_methodKind inValue,
                                            GGS_string inKey,
                                            Compiler * inCompiler
@@ -1195,26 +1169,6 @@ void GGS_getterMap::setter_setMQualifierForKey (GGS_methodQualifier inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_getterMap::setter_setMGetterNameThatObsoletesInvokationNameForKey (GGS_string inValue,
-                                                                            GGS_string inKey,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_getterMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mGetterNameThatObsoletesInvokationName = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
-
 static void GGS_getterMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_getterMap_2E_element>> & inArray,
                                                         String & ioString,
                                                         const int32_t inIndentation) {
@@ -1258,10 +1212,6 @@ static void GGS_getterMap_internalDescription (const GenericArray <SharedGeneric
     ioString.appendStringMultiple ("| ", inIndentation + 2) ;
     ioString.appendString ("mQualifier:") ;
     inArray (i COMMA_HERE)->mProperty_mQualifier.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mGetterNameThatObsoletesInvokationName:") ;
-    inArray (i COMMA_HERE)->mProperty_mGetterNameThatObsoletesInvokationName.description (ioString, inIndentation + 1) ;
   }
 }
 
@@ -1350,12 +1300,6 @@ GGS_methodQualifier DownEnumerator_getterMap::current_mQualifier (LOCATION_ARGS)
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_string DownEnumerator_getterMap::current_mGetterNameThatObsoletesInvokationName (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mGetterNameThatObsoletesInvokationName ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //  Up Enumerator for @getterMap
 //--------------------------------------------------------------------------------------------------
 
@@ -1410,12 +1354,6 @@ GGS_unifiedTypeMapEntry UpEnumerator_getterMap::current_mReturnedType (LOCATION_
 
 GGS_methodQualifier UpEnumerator_getterMap::current_mQualifier (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mQualifier ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string UpEnumerator_getterMap::current_mGetterNameThatObsoletesInvokationName (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mGetterNameThatObsoletesInvokationName ;
 }
 
 

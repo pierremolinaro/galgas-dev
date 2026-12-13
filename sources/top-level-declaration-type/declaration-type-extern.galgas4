@@ -297,8 +297,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
         @location.here,
         true, //inHasLexiqueAndLocationArguments
         returnedTypeEntry,
-        @methodQualifier.isBasicFinal,
-        "" // func name is not obsolete, no replacement func
+        @methodQualifier.isBasicFinal
       )
     end
   //--- Modifiers

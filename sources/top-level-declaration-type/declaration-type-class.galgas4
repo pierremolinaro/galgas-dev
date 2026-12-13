@@ -203,15 +203,14 @@ final class @classDeclarationAST : @semanticDeclarationAST {
     //--- Mark all getters as inherited
       getterMap = @()
       for theGetter in superTypeDefinition.getterMap do
-        !?getterMap.insertKey
-          (theGetter.lkey,
+        !?getterMap.insertKey (
+          theGetter.lkey,
           theGetter.mKind,
           theGetter.mArgumentTypeList,
           theGetter.mDeclarationLocation,
           theGetter.mHasCompilerArgument,
           theGetter.mReturnedType,
-          .isInherited,
-          theGetter.mGetterNameThatObsoletesInvokationName
+          .isInherited
         )
       end
     //--- Mark all methods as inherited
@@ -799,10 +798,8 @@ class cPtr_#(!TYPE_IDENTIFIER)# : public #(if SUPER_TYPE_IDENTIFIER == "" then )
 #(end)#
 
 #(
-for (lkey, *, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier, replacementGetter) in GETTER_MAP do
-  if replacementGetter == "" then
-    !generateClassGetterDeclaration (lkey, argumentTypeList, hasCompilerArgument, returnedType, qualifier)
-  end
+for (lkey, *, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier) in GETTER_MAP do
+  !generateClassGetterDeclaration (lkey, argumentTypeList, hasCompilerArgument, returnedType, qualifier)
 end
 for (lkey, *, argumentTypeList, *, hasCompilerArgument, qualifier, *) in INSTANCE_METHOD_MAP do
   !generateClassInstanceMethodDeclaration (lkey, argumentTypeList, hasCompilerArgument, qualifier)

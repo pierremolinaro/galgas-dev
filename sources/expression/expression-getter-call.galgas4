@@ -58,11 +58,6 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
     let @unifiedTypeMapEntry receiverType = receiverExpression.mResultType
   //-------------------------------------- Search func
     if let aGetter = receiverType.definition.getterMap [self.mGetterName] then
-      if aGetter.mGetterNameThatObsoletesInvokationName != "" then
-        error self.mGetterName : "obsolete func" fixit
-          #replaceBy aGetter.mGetterNameThatObsoletesInvokationName
-        
-      end
       if receiverType.definition.propertyMap.contains (self.mGetterName.string)
         && (self.mActualArgumentList.count == 0) then
         error self.mExpressionLocation : "use dot notation, instead of func call"
@@ -98,7 +93,7 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
           aGetter.mKind,
           receiverExpression,
           @(),
-          if aGetter.mGetterNameThatObsoletesInvokationName == "" then self.mGetterName.string else aGetter.mGetterNameThatObsoletesInvokationName end,
+          self.mGetterName.string,
           constructorEffectiveParameterList,
           aGetter.mHasCompilerArgument
         )
@@ -118,7 +113,6 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
         var returnedType = @unifiedTypeMapEntry.null
         var kind = @methodKind.definedAsExtension
         let [@string] fieldList = @()
-        var obsoletedByGetter = ""
         for property in receiverType.definition.currentTypedPropertyList do
           let propertyType = ioTypeMap.typeMapEntryForLKey (@(property.typeEntry.definition.typeName.string, .here))
           let aMap = propertyType.definition.getterMap
@@ -135,7 +129,6 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
                 property.name.string
               )
               kind = entry.mKind
-              obsoletedByGetter = entry.mGetterNameThatObsoletesInvokationName
             end
           end
         end
@@ -180,16 +173,13 @@ final class @getterCallExpressionAST : @semanticExpressionAST {
             checkAssignmentTypeWithImplicitGetterCall (formal.mFormalArgumentType, exp.mResultType, actual.mEndOfExpressionLocation, !?exp)
             constructorEffectiveParameterList ++= exp
           end
-          if obsoletedByGetter != "" then
-            error self.mGetterName : "obsolete func" fixit #replaceBy obsoletedByGetter
-          end
           outExpression = @getterCallExpressionForGeneration (
             returnedType,
             self.mGetterName.location,
             kind,
             receiverExpression,
             fieldList,
-            if obsoletedByGetter == "" then self.mGetterName.string else obsoletedByGetter end,
+            self.mGetterName.string,
             constructorEffectiveParameterList,
             hasCompilerArgument
           )

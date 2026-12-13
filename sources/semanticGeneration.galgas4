@@ -868,32 +868,30 @@ end
 )#
 //--------------------------------- Getters
 #(
-for (lkey, kind, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier, replacementGetter) in GETTER_MAP do
-  if replacementGetter == "" then
-    switch kind
-    case definedAsExtension :
-    case definedAsMember :
-      if (qualifier == .isVirtualAbstract) | (qualifier == .isBasic) | (qualifier == .isBasicFinal) then
-        )#  public: class GGS_#( !returnedType.identifierRepresentation )# getter_#( !lkey.string.identifierRepresentation )# (#(?^
-        for (formal) in argumentTypeList
-          do (IDX) )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & constinOperand#( !IDX.string
-          between )#,\n#( !^
-        end
-        if argumentTypeList.count == 0 then
-          if hasCompilerArgument then
-            )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
-          else
-            )#LOCATION_ARGS#(
-          end
-        else
-          if hasCompilerArgument then
-            )#,\n#( !^ )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
-          else
-            )#\n#( !^ )#COMMA_LOCATION_ARGS#(
-          end
-        end
-        )#) const ;\n\n#(
+for (lkey, kind, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier) in GETTER_MAP do
+  switch kind
+  case definedAsExtension :
+  case definedAsMember :
+    if (qualifier == .isVirtualAbstract) | (qualifier == .isBasic) | (qualifier == .isBasicFinal) then
+      )#  public: class GGS_#( !returnedType.identifierRepresentation )# getter_#( !lkey.string.identifierRepresentation )# (#(?^
+      for (formal) in argumentTypeList
+        do (IDX) )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & constinOperand#( !IDX.string
+        between )#,\n#( !^
       end
+      if argumentTypeList.count == 0 then
+        if hasCompilerArgument then
+          )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
+        else
+          )#LOCATION_ARGS#(
+        end
+      else
+        if hasCompilerArgument then
+          )#,\n#( !^ )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
+        else
+          )#\n#( !^ )#COMMA_LOCATION_ARGS#(
+        end
+      end
+      )#) const ;\n\n#(
     end
   end
 end

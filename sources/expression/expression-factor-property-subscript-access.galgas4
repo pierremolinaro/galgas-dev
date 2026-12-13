@@ -136,10 +136,7 @@ final class @structPropertyAccessExpressionAST : @semanticExpressionAST {
             theGetter.mKind,
             exprGeneration,
             @(),
-            if theGetter.mGetterNameThatObsoletesInvokationName == ""
-               then self.propertyName.string
-               else theGetter.mGetterNameThatObsoletesInvokationName
-             end,
+            self.propertyName.string,
             @(),
             theGetter.mHasCompilerArgument
           )

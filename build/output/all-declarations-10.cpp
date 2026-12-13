@@ -11973,8 +11973,7 @@ mProperty_mArgumentTypeList (),
 mProperty_mDeclarationLocation (),
 mProperty_mHasCompilerArgument (),
 mProperty_mReturnedType (),
-mProperty_mQualifier (),
-mProperty_mGetterNameThatObsoletesInvokationName () {
+mProperty_mQualifier () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11986,8 +11985,7 @@ mProperty_mArgumentTypeList (inSource.mProperty_mArgumentTypeList),
 mProperty_mDeclarationLocation (inSource.mProperty_mDeclarationLocation),
 mProperty_mHasCompilerArgument (inSource.mProperty_mHasCompilerArgument),
 mProperty_mReturnedType (inSource.mProperty_mReturnedType),
-mProperty_mQualifier (inSource.mProperty_mQualifier),
-mProperty_mGetterNameThatObsoletesInvokationName (inSource.mProperty_mGetterNameThatObsoletesInvokationName) {
+mProperty_mQualifier (inSource.mProperty_mQualifier) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12000,22 +11998,20 @@ GGS_getterMap_2E_element & GGS_getterMap_2E_element::operator = (const GGS_gette
   mProperty_mHasCompilerArgument = inSource.mProperty_mHasCompilerArgument ;
   mProperty_mReturnedType = inSource.mProperty_mReturnedType ;
   mProperty_mQualifier = inSource.mProperty_mQualifier ;
-  mProperty_mGetterNameThatObsoletesInvokationName = inSource.mProperty_mGetterNameThatObsoletesInvokationName ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_getterMap_2E_element GGS_getterMap_2E_element::init_21__21__21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                         const GGS_methodKind & in_mKind,
-                                                                                         const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
-                                                                                         const GGS_location & in_mDeclarationLocation,
-                                                                                         const GGS_bool & in_mHasCompilerArgument,
-                                                                                         const GGS_unifiedTypeMapEntry & in_mReturnedType,
-                                                                                         const GGS_methodQualifier & in_mQualifier,
-                                                                                         const GGS_string & in_mGetterNameThatObsoletesInvokationName,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+GGS_getterMap_2E_element GGS_getterMap_2E_element::init_21__21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
+                                                                                     const GGS_methodKind & in_mKind,
+                                                                                     const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
+                                                                                     const GGS_location & in_mDeclarationLocation,
+                                                                                     const GGS_bool & in_mHasCompilerArgument,
+                                                                                     const GGS_unifiedTypeMapEntry & in_mReturnedType,
+                                                                                     const GGS_methodQualifier & in_mQualifier,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
   GGS_getterMap_2E_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
@@ -12025,7 +12021,6 @@ GGS_getterMap_2E_element GGS_getterMap_2E_element::init_21__21__21__21__21__21__
   result.mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
   result.mProperty_mReturnedType = in_mReturnedType ;
   result.mProperty_mQualifier = in_mQualifier ;
-  result.mProperty_mGetterNameThatObsoletesInvokationName = in_mGetterNameThatObsoletesInvokationName ;
   return result ;
 }
 
@@ -12042,22 +12037,20 @@ GGS_getterMap_2E_element::GGS_getterMap_2E_element (const GGS_lstring & inOperan
                                                     const GGS_location & inOperand3,
                                                     const GGS_bool & inOperand4,
                                                     const GGS_unifiedTypeMapEntry & inOperand5,
-                                                    const GGS_methodQualifier & inOperand6,
-                                                    const GGS_string & inOperand7) :
+                                                    const GGS_methodQualifier & inOperand6) :
 mProperty_lkey (inOperand0),
 mProperty_mKind (inOperand1),
 mProperty_mArgumentTypeList (inOperand2),
 mProperty_mDeclarationLocation (inOperand3),
 mProperty_mHasCompilerArgument (inOperand4),
 mProperty_mReturnedType (inOperand5),
-mProperty_mQualifier (inOperand6),
-mProperty_mGetterNameThatObsoletesInvokationName (inOperand7) {
+mProperty_mQualifier (inOperand6) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_getterMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mArgumentTypeList.isValid () && mProperty_mDeclarationLocation.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mReturnedType.isValid () && mProperty_mQualifier.isValid () && mProperty_mGetterNameThatObsoletesInvokationName.isValid () ;
+  return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mArgumentTypeList.isValid () && mProperty_mDeclarationLocation.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mReturnedType.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12070,7 +12063,6 @@ void GGS_getterMap_2E_element::drop (void) {
   mProperty_mHasCompilerArgument.drop () ;
   mProperty_mReturnedType.drop () ;
   mProperty_mQualifier.drop () ;
-  mProperty_mGetterNameThatObsoletesInvokationName.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12094,8 +12086,6 @@ void GGS_getterMap_2E_element::description (String & ioString,
     mProperty_mReturnedType.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mQualifier.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mGetterNameThatObsoletesInvokationName.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }

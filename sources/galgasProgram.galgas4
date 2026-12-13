@@ -593,7 +593,7 @@ end
 //--- Readers
 if element.definition.getterMap.count > 0 then
   )#<tr class="result_line"><td>Getters</td><td>#(
-  for (lkey, mKind, mArgumentTypeList, *, *, mReturnedType, mQualifier, *) in element.definition.getterMap do
+  for (lkey, mKind, mArgumentTypeList, *, *, mReturnedType, mQualifier) in element.definition.getterMap do
     switch mKind
     case definedAsMember :
     case definedAsExtension : )#(extension) #(

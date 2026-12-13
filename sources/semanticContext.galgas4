@@ -310,8 +310,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
           extensionGetter.lkey.location,
           true,
           returnedType,
-          .isVirtual,
-          "" // func name is not obsolete, no replacement func
+          .isVirtual
         )
       else
         !?ioGetterMap.insertKey (
@@ -321,8 +320,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
           extensionGetter.lkey.location,
           true,
           returnedType,
-          extensionGetter.mQualifier,
-          "" // func name is not obsolete, no replacement func
+          extensionGetter.mQualifier
         )
       end
     end

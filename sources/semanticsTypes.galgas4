@@ -115,7 +115,6 @@ map @getterMap {
   public let @bool mHasCompilerArgument
   public let @unifiedTypeMapEntry mReturnedType
   public let @methodQualifier mQualifier
-  public let @string mGetterNameThatObsoletesInvokationName // If not empty, this func is the one actually called
 
   #insertSetter insertKey #errorMessage "the '%K' func is already declared"
   #searchMethod searchKey #errorMessage "the '%K' func is not declared"

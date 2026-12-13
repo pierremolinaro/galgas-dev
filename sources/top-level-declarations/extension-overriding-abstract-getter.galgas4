@@ -171,8 +171,7 @@ override proc @overridingAbstractExtensionGetterAST.semanticAnalysis (
         ?inheritedDeclarationLocation,
         ?*,
         ?inheritedReturnType,
-        ?let qualifier,
-        ?*
+        ?let qualifier
       )
       if qualifier <= @methodQualifier. isBasicFinal then
         baseTypeName = superType.definition.typeName.string
