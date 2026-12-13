@@ -82,15 +82,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func lexiqueIdentifier () -> String {
-    return projectComponentScanner_lexiqueIdentifier ()
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func isTemplateLexique () -> Bool {
-    return false // §§
-  }
+  func lexiqueIdentifier () -> String { "projectComponentScanner" }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -131,8 +123,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       4, // 26 : projectComponentScanner_1__2E_
       4, // 27 : projectComponentScanner_1__3A_
       4, // 28 : projectComponentScanner_1__2D__3E_
-      13, // 29 : projectComponentScanner_2_ERROR
-      14  // 30 : projectComponentScanner_2_TEMPLATE
+      13 // 29 : projectComponentScanner_2_ERROR
     ]
     return kTerminalSymbolStyles [Int (inTokenIndex)]
   }
@@ -170,8 +161,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       true, // 26 : projectComponentScanner_1__2E_
       true, // 27 : projectComponentScanner_1__3A_
       true, // 28 : projectComponentScanner_1__2D__3E_
-      false, // 29 : projectComponentScanner_2_ERROR
-      false  // 30 : projectComponentScanner_2_TEMPLATE
+      false // 29 : projectComponentScanner_2_ERROR
     ]
     return kTerminalAtomicSelection [Int (inTokenIndex)]
   }
@@ -212,7 +202,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     //--- Apply styles
       for token in self.mTokenArray {
         let idx = Int (self.styleIndexFor (token: token.tokenCode))
-        if idx > 0, idx < (self.mLexicalStyleSnapShot.mAttributeArray.count - 1),
+        if idx > 0, idx < self.mLexicalStyleSnapShot.mAttributeArray.count, // §
            let attributes = self.mLexicalStyleSnapShot.mAttributeArray [idx - 1] {
           inTextStorage.addAttributes (attributes, range: token.range)
         }
@@ -254,8 +244,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
       let token = self.mTokenArray [i]
       let newToken = LexicalToken (
         range: NSRange (location: token.range.location + inDelta, length: token.range.length),
-        tokenCode: token.tokenCode,
-        templateDelimiterIndex: token.templateDelimiterIndex
+        tokenCode: token.tokenCode
       )
       self.mTokenArray [i] = newToken
       i += 1
@@ -273,8 +262,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     }else{
       self.resetScanner (
         withString: nsString,
-        location: self.mTokenArray [savedTokenCount-1].range.upperBound,
-        templateDelimiterIndex : self.mTokenArray [savedTokenCount-1].templateDelimiterIndex
+        location: self.mTokenArray [savedTokenCount-1].range.upperBound
       )
     }
     if self.mDebug { Swift.print ("  Scanning start location: \(self.currentLocation)") }
@@ -344,7 +332,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
           stop = true
         }else if token.range.upperBound > modifiedRange.lowerBound {
           let styleIndex = Int (self.styleIndexFor (token: token.tokenCode))
-          if styleIndex > 0, styleIndex < (self.mLexicalStyleSnapShot.mAttributeArray.count - 1),
+          if styleIndex > 0, styleIndex < self.mLexicalStyleSnapShot.mAttributeArray.count, // §
              let attributes = self.mLexicalStyleSnapShot.mAttributeArray [styleIndex - 1] {
             inTextStorage.addAttributes (attributes, range: token.range)
           }
@@ -472,13 +460,11 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
     }else if self.testForInputChar (0) { // End of source text ?
       tokenCode = projectComponentScanner_1_ ; // Empty string code
     }else{ // Unknown input character
-      tokenCode = projectComponentScanner_2_TEMPLATE
-      self.advance ()
+       self.advance () // ... go throught unknown character §
     }
     return LexicalToken (
       range: NSRange (location: startLocation, length: self.currentLocation - startLocation),
-      tokenCode: tokenCode,
-      templateDelimiterIndex: self.mEndTemplateDelimiterIndex
+      tokenCode: tokenCode
     )
   }
 
@@ -570,29 +556,6 @@ fileprivate func search_into_projectComponentScanner_attributeKeyWordList (_ inS
 
 
 //--------------------------------------------------------------------------------------------------
-
-func projectComponentScanner_lexiqueIdentifier () -> String {
-  return "projectComponentScanner"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-func projectComponentScanner_styleNameFor (styleIndex inIndex : UInt8) -> String {
-  let kStyleArray : [String] = [
-    "", // 0 (default style is denoted by an empty string)
-  ]
-  return kStyleArray [Int (inIndex)]
-}
-
-//--------------------------------------------------------------------------------------------------
-
-func projectComponentScanner_styleIdentifierForEx (styleIndex inIndex : UInt8) -> String {
-  let kStyleArray : [String] = [
-  ]
-  return kStyleArray [Int (inIndex)]
-}
-
-//--------------------------------------------------------------------------------------------------
 //         T E R M I N A L    S Y M B O L    E N U M E R A T I O N
 //--------------------------------------------------------------------------------------------------
 
@@ -626,7 +589,6 @@ let projectComponentScanner_1__2E_ : UInt16 = 26
 let projectComponentScanner_1__3A_ : UInt16 = 27
 let projectComponentScanner_1__2D__3E_ : UInt16 = 28
 let projectComponentScanner_2_ERROR : UInt16 = 29
-let projectComponentScanner_2_TEMPLATE : UInt16 = 30
 
 //--------------------------------------------------------------------------------------------------
 

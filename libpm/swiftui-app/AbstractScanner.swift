@@ -34,7 +34,6 @@ class AbstractScanner {
   private final var mCurrentLocation = 0
   private final var mCurrentChar : UInt32 = 0
   private final var mPreviousChar : UInt32 = 0
-  final var mEndTemplateDelimiterIndex : Int? = nil
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -49,17 +48,14 @@ class AbstractScanner {
     self.mCurrentLocation = 0
     self.mCurrentChar = (inString.length > 0) ? UInt32 (inString.character (at: 0)) : 0
     self.mPreviousChar = 0
-    self.mEndTemplateDelimiterIndex = nil
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   final func resetScanner (withString inString : NSString,
-                           location inStartLocation : Int,
-                           templateDelimiterIndex inIndex : Int?) {
+                           location inStartLocation : Int) {
     self.mSourceString = inString
     self.mCurrentLocation = inStartLocation
-    self.mEndTemplateDelimiterIndex = inIndex
     if self.mCurrentLocation < self.mSourceString.length {
       self.mCurrentChar = UInt32 (self.mSourceString.character (at: self.mCurrentLocation))
     }else{
@@ -187,47 +183,6 @@ class AbstractScanner {
       self.mCurrentLocation = self.mSourceString.length
       self.mPreviousChar = self.mCurrentChar
       self.mCurrentChar = 0
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  final func searchForReplacementPattern (_ inReplacementPatternArray : [String]) {
-    var found = false
-    var idx = 0
-    while (idx < inReplacementPatternArray.count) && !found {
-      let s = inReplacementPatternArray [idx] as NSString
-      var stringMatch = true
-      var i = 0
-      while (i < s.length) && stringMatch {
-        stringMatch = s.character (at: i) == self.mSourceString.character (at: self.mCurrentLocation + i)
-        i += 1
-      }
-      if stringMatch {
-        found = true
-        self.mCurrentLocation += s.length
-        self.mPreviousChar = UInt32 (mSourceString.character (at: self.mCurrentLocation - 1))
-        self.mCurrentChar = UInt32 (mSourceString.character (at: mCurrentLocation))
-      }
-      idx += 1
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  final func findTemplateDelimiterIndex (_ inTemplateDelimiterArray : [TemplateDelimiter]) -> Int? {
-    var templateIndex = 0
-    var found = false
-    while templateIndex < inTemplateDelimiterArray.count, !found {
-      let td : TemplateDelimiter = inTemplateDelimiterArray [templateIndex]
-      found = self.testForInputString (td.startString, advance: td.discardStartString)
-      templateIndex += 1
-    }
-    templateIndex -= 1
-    if found {
-      return templateIndex
-    }else{
-      return nil
     }
   }
 

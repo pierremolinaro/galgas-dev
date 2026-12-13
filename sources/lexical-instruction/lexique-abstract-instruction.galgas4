@@ -36,8 +36,8 @@ abstract class @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-   abstract func generateSwiftCocoaInstructionCode (?let @string inScannerClassName,
-                                                    ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string
+   abstract func generateSwiftInstructionCode (?let @string inScannerClassName,
+                                               ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

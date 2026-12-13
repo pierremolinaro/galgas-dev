@@ -11244,7 +11244,7 @@ __attribute__ ((unused)) (getKeywordLists_projectComponentScanner, getKeywordsFo
 //   S T Y L E   I N D E X    F O R    T E R M I N A L
 //--------------------------------------------------------------------------------------------------
 
-uint32_t Lexique_projectComponentScanner::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§
+uint32_t Lexique_projectComponentScanner::styleIndexForTerminal (const int32_t inTerminalIndex) const {
   static const uint32_t kTerminalSymbolStyles [29] = {0,
     0 /* projectComponentScanner_1_identifier */,
     8 /* projectComponentScanner_1_literalInt */,

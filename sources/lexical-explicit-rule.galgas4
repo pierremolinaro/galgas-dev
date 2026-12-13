@@ -47,7 +47,7 @@ final class @lexicalExplicitRuleAST : @abstractLexicalRuleAST {
     result += ") {\n"
     !?result.incIndentation (2)
     for instruction in self.mInstructionList do
-      result += instruction.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
+      result += instruction.generateSwiftInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end
     !?result.decIndentation (2)
     result += "}else "

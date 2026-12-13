@@ -48,8 +48,8 @@ final class @lexicalTagInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftCocoaInstructionCode (?let @string _inScannerClassName,
-                                  ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @string _inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
     result = "let locationForTag_" + self.mLexicalTagName + " = self.savedScanningPoint ()\n"
   }
   

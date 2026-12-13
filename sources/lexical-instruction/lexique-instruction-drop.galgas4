@@ -48,8 +48,8 @@ final class @lexicalDropInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaInstructionCode (?let @string inScannerClassName,
-                     ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @string inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
     result = "tokenCode = " + inScannerClassName + "_1_" + self.mTerminalName.string.identifierRepresentation + "\n"
   }
 
@@ -62,7 +62,7 @@ final class @lexicalDropInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func generateLexicalInstructionCode (?let @string _inScannerClassName,
-                                 ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
     result = "enterDroppedTerminal (kToken_" + self.mTerminalName.string.identifierRepresentation + ") ;\n"
   }
 

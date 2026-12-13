@@ -48,8 +48,8 @@ final class @lexicalWarningInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftCocoaInstructionCode (?let @string _inScannerClassName,
-                                  ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @string _inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
     result = "" // No generated code
   }
   

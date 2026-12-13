@@ -470,7 +470,6 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "String+LineAndColumn.swift",
         "String+LineRangeForLineNumber.swift",
         "String+LineStartAndEndLocations.swift",
-        "TemplateDelimiter.swift",
         "TextSyntaxColoringView.swift",
         "UInt64+displayString.swift",
         "UserInterfaceSetting.swift"
@@ -919,18 +918,6 @@ struct EditorSettingView : View {
   @AppStorage("ItalicForSource_lexical_error")
   private var mItalicFor_lexical_error : Bool = false
 
-  @AppStorage("ColorForSourceForSource_template")
-  private var mColorFor_template : Color = .gray
-
-  @AppStorage("BackColorForSourceForSource_template")
-  private var mBackColorFor_template : Color = .white
-
-  @AppStorage("BoldForSource_template")
-  private var mBoldFor_template : Bool = false
-
-  @AppStorage("ItalicForSource_template")
-  private var mItalicFor_template : Bool = false
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var body : some View {
@@ -968,14 +955,6 @@ struct EditorSettingView : View {
           ColorPicker ("", selection: self.$mBackColorFor_lexical_error).labelsHidden ()
         }
       }
-      LabeledContent ("Template") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_template).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_template)
-          Toggle ("Italic", isOn: self.$mItalicFor_template)
-          ColorPicker ("", selection: self.$mBackColorFor_template).labelsHidden ()
-        }
-      }
     }.padding (20)
   }
 
@@ -999,10 +978,6 @@ struct LexicalStyleSnapShot {
   fileprivate var mBackColorFor_lexical_error : Color = .white
   fileprivate var mBoldFor_lexical_error : Bool = false
   fileprivate var mItalicFor_lexical_error : Bool = false
-  fileprivate var mColorFor_template : Color = .gray
-  fileprivate var mBackColorFor_template : Color = .white
-  fileprivate var mBoldFor_template : Bool = false
-  fileprivate var mItalicFor_template : Bool = false
   fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]?] ()
 }
 
@@ -1083,32 +1058,6 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
       didChange = true
     }
   }
-  if let s = ud.string (forKey: "ColorFor_template"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_template != v {
-      ioLexicalStyleSnapShot.mColorFor_template = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorFor_template"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_template != v {
-      ioLexicalStyleSnapShot.mBackColorFor_template = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldFor_template") != nil {
-    let v = ud.bool (forKey: "BoldFor_template")
-    if ioLexicalStyleSnapShot.mBoldFor_template != v {
-      ioLexicalStyleSnapShot.mBoldFor_template = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicFor_template") != nil {
-    let v = ud.bool (forKey: "ItalicFor_template")
-    if ioLexicalStyleSnapShot.mItalicFor_template != v {
-      ioLexicalStyleSnapShot.mItalicFor_template = v
-      didChange = true
-    }
-  }
 //--- Update mAttributeArray ?
   if didChange {
     let fontManager = NSFontManager.shared
@@ -1143,20 +1092,6 @@ func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> 
     }else if ioLexicalStyleSnapShot.mBoldFor_lexical_error {
       attributes [.font] = boldFont
     }else if ioLexicalStyleSnapShot.mItalicFor_lexical_error {
-      attributes [.font] = italicFont
-    }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
-    attributes.removeAll (keepingCapacity: true)
-  //--- Template
-    if ioLexicalStyleSnapShot.mColorFor_template != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_template)
-    }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_template)
-    if ioLexicalStyleSnapShot.mBoldFor_template && ioLexicalStyleSnapShot.mItalicFor_template {
-      attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_template {
-      attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_template {
       attributes [.font] = italicFont
     }
     ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)

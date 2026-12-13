@@ -9,7 +9,6 @@ import Foundation
 struct LexicalToken : Equatable {
   let range : NSRange
   let tokenCode : UInt16
-  let templateDelimiterIndex : Int?
 }
 
 //--------------------------------------------------------------------------------------------------

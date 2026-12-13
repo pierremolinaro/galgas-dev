@@ -91,13 +91,13 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaInstructionCode (?let @string inScannerClassName,
-                                                   ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @string inScannerClassName,
+                                              ?let @lexiqueAnalysisContext inLexiqueAnalysisContext) -> @string {
     result = "while (loop && scanningOk) {\n"
     !?result.incIndentation (2)
   //--- Repeated instruction
     for entry in self.mRepeatedInstructionList do
-      result += entry.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
+      result += entry.generateSwiftInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end
   //---
     for lexicalWhileBranch in self.mLexicalWhileBranchList
@@ -107,7 +107,7 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
       result += ") {\n"
       !?result.incIndentation (2)
       for entry in lexicalWhileBranch.mWhileInstructionList do
-        result += entry.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
+        result += entry.generateSwiftInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
       end
       !?result.decIndentation (2)
     between

@@ -51,7 +51,7 @@ struct @lexicalRoutineAST {
       result += "var loop = true\n"
     end
     for instruction in self.mInstructionList do
-      result += instruction.generateSwiftCocoaInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
+      result += instruction.generateSwiftInstructionCode (inScannerClassName, inLexiqueAnalysisContext)
     end
     !?result.decIndentation (4)
   }

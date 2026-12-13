@@ -18,6 +18,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 //! SYNTAX
+//--------------------------------------------------------------------------------------------------
 
 syntax extension galgas4LexiqueComponentSyntax {
 
@@ -48,8 +49,8 @@ final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftCocoaInstructionCode (?let @string inScannerClassName,
-                                  ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+  override func generateSwiftInstructionCode (?let @string inScannerClassName,
+                                              ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
     result = "tokenCode = " + inScannerClassName + "_1_" + self.mSentTerminal.string.identifierRepresentation + "\n"
   }
   
@@ -62,7 +63,7 @@ final class @lexicalSimpleSendInstructionAST : @lexicalInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override func generateLexicalInstructionCode (?let @string _inScannerClassName,
-                                  ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
+                                                ?let @lexiqueAnalysisContext _inLexiqueAnalysisContext) -> @string {
     result  = "token.mTokenCode = kToken_" + self.mSentTerminal.string.identifierRepresentation + " ;\n"
     result += "enterToken (token) ;\n"
   }

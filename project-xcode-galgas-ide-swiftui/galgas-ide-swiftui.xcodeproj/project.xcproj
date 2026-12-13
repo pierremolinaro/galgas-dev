@@ -1222,7 +1222,6 @@
             { "path": "String+LineAndColumn.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "String+LineRangeForLineNumber.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "String+LineStartAndEndLocations.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
-            { "path": "TemplateDelimiter.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "TextSyntaxColoringView.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "UInt64+displayString.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },
             { "path": "UserInterfaceSetting.swift", "target-membership": [ "GalgasIDE/compile-sources" ] },

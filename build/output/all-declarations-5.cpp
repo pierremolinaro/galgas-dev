@@ -6642,17 +6642,17 @@ GGS_bool callExtensionGetter_lexicalInstructionUsesLoopLocalVariable (const cPtr
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"lexicalInstructionAST.generateSwiftCocoaInstructionCode
+//  Abstract extension func @"lexicalInstructionAST.generateSwiftInstructionCode
 //--------------------------------------------------------------------------------------------------
 
-GGS_string callExtensionGetter_generateSwiftCocoaInstructionCode (const cPtr_lexicalInstructionAST * inObject,
-                                                                  const GGS_string in_inScannerClassName,
-                                                                  const GGS_lexiqueAnalysisContext in_inLexiqueAnalysisContext,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) {
+GGS_string callExtensionGetter_generateSwiftInstructionCode (const cPtr_lexicalInstructionAST * inObject,
+                                                             const GGS_string in_inScannerClassName,
+                                                             const GGS_lexiqueAnalysisContext in_inLexiqueAnalysisContext,
+                                                             Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) {
   GGS_string result ;
   if (nullptr != inObject) {
-    result = inObject->getter_generateSwiftCocoaInstructionCode (in_inScannerClassName, in_inLexiqueAnalysisContext, inCompiler COMMA_THERE) ;
+    result = inObject->getter_generateSwiftInstructionCode (in_inScannerClassName, in_inLexiqueAnalysisContext, inCompiler COMMA_THERE) ;
   }
   return result ;
 }
