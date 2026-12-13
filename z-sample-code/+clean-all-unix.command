@@ -28,7 +28,7 @@ ${DIR}/LR1_grammar/makefile-unix/clean.py &&
 rm -fr ${DIR}/LR1_grammar/build &&
 cd ${DIR}/LR1_grammar/xcode-project && rm -fr build
 #----------------- XML Parsing
-${DIR}/xml_parsing/makefile-unix/clean.py &&
-rm -fr ${DIR}/xml_parsing/build &&
-cd ${DIR}/xml_parsing/xcode-project && rm -fr build
+# ${DIR}/xml_parsing/makefile-unix/clean.py &&
+# rm -fr ${DIR}/xml_parsing/build &&
+# cd ${DIR}/xml_parsing/xcode-project && rm -fr build
 echo "------------ SUCCESS ----------------------------"

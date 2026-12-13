@@ -39,6 +39,7 @@ syntax extension galgas4LexiqueComponentSyntax {
     $lexique$
   //--- Lexique Component Name
     $identifier$ (?let @lstring lexiqueComponentName)
+    warning lexiqueComponentName : "OBSOLETE"
     $:$
     $identifier$ (?let @lstring lexiqueSuperComponentName)
   //--- Parse lexique body

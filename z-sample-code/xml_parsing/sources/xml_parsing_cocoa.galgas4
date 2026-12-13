@@ -1,7 +1,0 @@
-gui cocoa {
-
-with lexique xml_parsing_lexique {
-  fileExtension : "XMLParsing"
-  title: "XML File"
-}
-}

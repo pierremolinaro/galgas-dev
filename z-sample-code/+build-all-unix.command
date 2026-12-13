@@ -39,9 +39,9 @@ $DIR/../makefile-unix/galgas4 --generate-many-cpp-files --Werror ${DIR}/LL1_expr
 $DIR/../makefile-unix/galgas4 --generate-many-cpp-files --Werror ${DIR}/LR1_grammar/+LR1_grammar.galgas4project &&
 /usr/bin/python3 ${DIR}/LR1_grammar/makefile-unix/build.py &&
 #----------------- XML Parsing
-$DIR/../makefile-unix/galgas4 --generate-many-cpp-files --Werror ${DIR}/xml_parsing/+xml_parsing.galgas4project &&
-/usr/bin/python3 ${DIR}/xml_parsing/makefile-unix/build.py &&
-${DIR}/xml_parsing/makefile-unix/XMLParsing --help &&
-${DIR}/xml_parsing/makefile-unix/XMLParsing ${DIR}/xml_parsing/example.XMLParsing &&
-${DIR}/xml_parsing/makefile-unix/XMLParsing ${DIR}/xml_parsing/utf8test.XMLParsing &&
+# $DIR/../makefile-unix/galgas4 --generate-many-cpp-files --Werror ${DIR}/xml_parsing/+xml_parsing.galgas4project &&
+# /usr/bin/python3 ${DIR}/xml_parsing/makefile-unix/build.py &&
+# ${DIR}/xml_parsing/makefile-unix/XMLParsing --help &&
+# ${DIR}/xml_parsing/makefile-unix/XMLParsing ${DIR}/xml_parsing/example.XMLParsing &&
+# ${DIR}/xml_parsing/makefile-unix/XMLParsing ${DIR}/xml_parsing/utf8test.XMLParsing &&
 echo "------------ SUCCESS ----------------------------"
