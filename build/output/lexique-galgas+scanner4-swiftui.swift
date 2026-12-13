@@ -90,13 +90,13 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func isTemplateLexique () -> Bool {
-    return false
+    return false // §§
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func terminalVocabularyCount () -> Int {
-    return 177
+    return 176
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -196,93 +196,92 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       1, // 90 : galgasScanner4_1_switch
       1, // 91 : galgasScanner4_1_syntax
       1, // 92 : galgasScanner4_1_tag
-      1, // 93 : galgasScanner4_1_template
-      1, // 94 : galgasScanner4_1_then
-      1, // 95 : galgasScanner4_1_true
-      1, // 96 : galgasScanner4_1_var
-      1, // 97 : galgasScanner4_1_warning
-      1, // 98 : galgasScanner4_1_while
-      1, // 99 : galgasScanner4_1_with
-      2, // 100 : galgasScanner4_1__23_binaryFileExtension
-      2, // 101 : galgasScanner4_1__23_clonable
-      2, // 102 : galgasScanner4_1__23_comparable
-      2, // 103 : galgasScanner4_1__23_equatable
-      2, // 104 : galgasScanner4_1__23_errorMessage
-      2, // 105 : galgasScanner4_1__23_from
-      2, // 106 : galgasScanner4_1__23_generatedInSeparateFile
-      2, // 107 : galgasScanner4_1__23_initArgLabel
-      2, // 108 : galgasScanner4_1__23_insertAfter
-      2, // 109 : galgasScanner4_1__23_insertBefore
-      2, // 110 : galgasScanner4_1__23_insertOrReplaceSetter
-      2, // 111 : galgasScanner4_1__23_insertSetter
-      2, // 112 : galgasScanner4_1__23_noAdvanceOnMatch
-      2, // 113 : galgasScanner4_1__23_nonAtomicSelection
-      2, // 114 : galgasScanner4_1__23_preserved
-      2, // 115 : galgasScanner4_1__23_replaceBy
-      2, // 116 : galgasScanner4_1__23_remove
-      2, // 117 : galgasScanner4_1__23_removeSetter
-      2, // 118 : galgasScanner4_1__23_replaceSetter
-      2, // 119 : galgasScanner4_1__23_searchMethod
-      2, // 120 : galgasScanner4_1__23_searchSubscript
-      2, // 121 : galgasScanner4_1__23_searchString
-      2, // 122 : galgasScanner4_1__23_template
-      2, // 123 : galgasScanner4_1__23_templateEndMark
-      2, // 124 : galgasScanner4_1__23_templateReplacement
-      2, // 125 : galgasScanner4_1__23_textFileExtension
-      2, // 126 : galgasScanner4_1__23_translatable
-      2, // 127 : galgasScanner4_1__23_unused
-      2, // 128 : galgasScanner4_1__23_usefull
-      4, // 129 : galgasScanner4_1__2A_
-      4, // 130 : galgasScanner4_1__2C_
-      4, // 131 : galgasScanner4_1__2B_
-      4, // 132 : galgasScanner4_1__26__2B_
-      4, // 133 : galgasScanner4_1__26__2D_
-      4, // 134 : galgasScanner4_1__26__2A_
-      4, // 135 : galgasScanner4_1__26__2F_
-      4, // 136 : galgasScanner4_1__3E_
-      4, // 137 : galgasScanner4_1__3B_
-      4, // 138 : galgasScanner4_1__3A_
-      4, // 139 : galgasScanner4_1__3A__3E_
-      4, // 140 : galgasScanner4_1__2D_
-      4, // 141 : galgasScanner4_1__28_
-      4, // 142 : galgasScanner4_1__29_
-      4, // 143 : galgasScanner4_1__2D__3E_
-      4, // 144 : galgasScanner4_1__3D__3D_
-      4, // 145 : galgasScanner4_1__3D_
-      4, // 146 : galgasScanner4_1__26__26_
-      4, // 147 : galgasScanner4_1__25_
-      4, // 148 : galgasScanner4_1__5B_
-      4, // 149 : galgasScanner4_1__5D_
-      4, // 150 : galgasScanner4_1__2B__2B__3D_
-      4, // 151 : galgasScanner4_1__2E_
-      4, // 152 : galgasScanner4_1__40__28_
-      4, // 153 : galgasScanner4_1__2E__2E__2E_
-      4, // 154 : galgasScanner4_1__2E__2E__3C_
-      4, // 155 : galgasScanner4_1__2B__3D_
-      4, // 156 : galgasScanner4_1__2D__3D_
-      4, // 157 : galgasScanner4_1__2A__3D_
-      4, // 158 : galgasScanner4_1__2F__3D_
-      4, // 159 : galgasScanner4_1__26__3D_
-      4, // 160 : galgasScanner4_1__7C__3D_
-      4, // 161 : galgasScanner4_1__5E__3D_
-      4, // 162 : galgasScanner4_1__2F_
-      4, // 163 : galgasScanner4_1__21__3D_
-      4, // 164 : galgasScanner4_1__3E__3D_
-      4, // 165 : galgasScanner4_1__26_
-      4, // 166 : galgasScanner4_1__7B_
-      4, // 167 : galgasScanner4_1__7D_
-      4, // 168 : galgasScanner4_1__7C__7C_
-      4, // 169 : galgasScanner4_1__7C_
-      4, // 170 : galgasScanner4_1__5E_
-      4, // 171 : galgasScanner4_1__3E__3E_
-      4, // 172 : galgasScanner4_1__7E_
-      4, // 173 : galgasScanner4_1__3D__3D__3D_
-      4, // 174 : galgasScanner4_1__21__3D__3D_
-      4, // 175 : galgasScanner4_1__3F__5E_
-      4, // 176 : galgasScanner4_1__21__5E_
-      4, // 177 : galgasScanner4_1__2D__5E_
-      13, // 178 : galgasScanner4_2_ERROR
-      14  // 179 : galgasScanner4_2_TEMPLATE
+      1, // 93 : galgasScanner4_1_then
+      1, // 94 : galgasScanner4_1_true
+      1, // 95 : galgasScanner4_1_var
+      1, // 96 : galgasScanner4_1_warning
+      1, // 97 : galgasScanner4_1_while
+      1, // 98 : galgasScanner4_1_with
+      2, // 99 : galgasScanner4_1__23_binaryFileExtension
+      2, // 100 : galgasScanner4_1__23_clonable
+      2, // 101 : galgasScanner4_1__23_comparable
+      2, // 102 : galgasScanner4_1__23_equatable
+      2, // 103 : galgasScanner4_1__23_errorMessage
+      2, // 104 : galgasScanner4_1__23_from
+      2, // 105 : galgasScanner4_1__23_generatedInSeparateFile
+      2, // 106 : galgasScanner4_1__23_initArgLabel
+      2, // 107 : galgasScanner4_1__23_insertAfter
+      2, // 108 : galgasScanner4_1__23_insertBefore
+      2, // 109 : galgasScanner4_1__23_insertOrReplaceSetter
+      2, // 110 : galgasScanner4_1__23_insertSetter
+      2, // 111 : galgasScanner4_1__23_noAdvanceOnMatch
+      2, // 112 : galgasScanner4_1__23_nonAtomicSelection
+      2, // 113 : galgasScanner4_1__23_preserved
+      2, // 114 : galgasScanner4_1__23_replaceBy
+      2, // 115 : galgasScanner4_1__23_remove
+      2, // 116 : galgasScanner4_1__23_removeSetter
+      2, // 117 : galgasScanner4_1__23_replaceSetter
+      2, // 118 : galgasScanner4_1__23_searchMethod
+      2, // 119 : galgasScanner4_1__23_searchSubscript
+      2, // 120 : galgasScanner4_1__23_searchString
+      2, // 121 : galgasScanner4_1__23_template
+      2, // 122 : galgasScanner4_1__23_templateEndMark
+      2, // 123 : galgasScanner4_1__23_templateReplacement
+      2, // 124 : galgasScanner4_1__23_textFileExtension
+      2, // 125 : galgasScanner4_1__23_translatable
+      2, // 126 : galgasScanner4_1__23_unused
+      2, // 127 : galgasScanner4_1__23_usefull
+      4, // 128 : galgasScanner4_1__2A_
+      4, // 129 : galgasScanner4_1__2C_
+      4, // 130 : galgasScanner4_1__2B_
+      4, // 131 : galgasScanner4_1__26__2B_
+      4, // 132 : galgasScanner4_1__26__2D_
+      4, // 133 : galgasScanner4_1__26__2A_
+      4, // 134 : galgasScanner4_1__26__2F_
+      4, // 135 : galgasScanner4_1__3E_
+      4, // 136 : galgasScanner4_1__3B_
+      4, // 137 : galgasScanner4_1__3A_
+      4, // 138 : galgasScanner4_1__3A__3E_
+      4, // 139 : galgasScanner4_1__2D_
+      4, // 140 : galgasScanner4_1__28_
+      4, // 141 : galgasScanner4_1__29_
+      4, // 142 : galgasScanner4_1__2D__3E_
+      4, // 143 : galgasScanner4_1__3D__3D_
+      4, // 144 : galgasScanner4_1__3D_
+      4, // 145 : galgasScanner4_1__26__26_
+      4, // 146 : galgasScanner4_1__25_
+      4, // 147 : galgasScanner4_1__5B_
+      4, // 148 : galgasScanner4_1__5D_
+      4, // 149 : galgasScanner4_1__2B__2B__3D_
+      4, // 150 : galgasScanner4_1__2E_
+      4, // 151 : galgasScanner4_1__40__28_
+      4, // 152 : galgasScanner4_1__2E__2E__2E_
+      4, // 153 : galgasScanner4_1__2E__2E__3C_
+      4, // 154 : galgasScanner4_1__2B__3D_
+      4, // 155 : galgasScanner4_1__2D__3D_
+      4, // 156 : galgasScanner4_1__2A__3D_
+      4, // 157 : galgasScanner4_1__2F__3D_
+      4, // 158 : galgasScanner4_1__26__3D_
+      4, // 159 : galgasScanner4_1__7C__3D_
+      4, // 160 : galgasScanner4_1__5E__3D_
+      4, // 161 : galgasScanner4_1__2F_
+      4, // 162 : galgasScanner4_1__21__3D_
+      4, // 163 : galgasScanner4_1__3E__3D_
+      4, // 164 : galgasScanner4_1__26_
+      4, // 165 : galgasScanner4_1__7B_
+      4, // 166 : galgasScanner4_1__7D_
+      4, // 167 : galgasScanner4_1__7C__7C_
+      4, // 168 : galgasScanner4_1__7C_
+      4, // 169 : galgasScanner4_1__5E_
+      4, // 170 : galgasScanner4_1__3E__3E_
+      4, // 171 : galgasScanner4_1__7E_
+      4, // 172 : galgasScanner4_1__3D__3D__3D_
+      4, // 173 : galgasScanner4_1__21__3D__3D_
+      4, // 174 : galgasScanner4_1__3F__5E_
+      4, // 175 : galgasScanner4_1__21__5E_
+      4, // 176 : galgasScanner4_1__2D__5E_
+      13, // 177 : galgasScanner4_2_ERROR
+      14  // 178 : galgasScanner4_2_TEMPLATE
     ]
     return kTerminalSymbolStyles [Int (inTokenIndex)]
   }
@@ -384,93 +383,92 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       true, // 90 : galgasScanner4_1_switch
       true, // 91 : galgasScanner4_1_syntax
       true, // 92 : galgasScanner4_1_tag
-      true, // 93 : galgasScanner4_1_template
-      true, // 94 : galgasScanner4_1_then
-      true, // 95 : galgasScanner4_1_true
-      true, // 96 : galgasScanner4_1_var
-      true, // 97 : galgasScanner4_1_warning
-      true, // 98 : galgasScanner4_1_while
-      true, // 99 : galgasScanner4_1_with
-      true, // 100 : galgasScanner4_1__23_binaryFileExtension
-      true, // 101 : galgasScanner4_1__23_clonable
-      true, // 102 : galgasScanner4_1__23_comparable
-      true, // 103 : galgasScanner4_1__23_equatable
-      true, // 104 : galgasScanner4_1__23_errorMessage
-      true, // 105 : galgasScanner4_1__23_from
-      true, // 106 : galgasScanner4_1__23_generatedInSeparateFile
-      true, // 107 : galgasScanner4_1__23_initArgLabel
-      true, // 108 : galgasScanner4_1__23_insertAfter
-      true, // 109 : galgasScanner4_1__23_insertBefore
-      true, // 110 : galgasScanner4_1__23_insertOrReplaceSetter
-      true, // 111 : galgasScanner4_1__23_insertSetter
-      true, // 112 : galgasScanner4_1__23_noAdvanceOnMatch
-      true, // 113 : galgasScanner4_1__23_nonAtomicSelection
-      true, // 114 : galgasScanner4_1__23_preserved
-      true, // 115 : galgasScanner4_1__23_replaceBy
-      true, // 116 : galgasScanner4_1__23_remove
-      true, // 117 : galgasScanner4_1__23_removeSetter
-      true, // 118 : galgasScanner4_1__23_replaceSetter
-      true, // 119 : galgasScanner4_1__23_searchMethod
-      true, // 120 : galgasScanner4_1__23_searchSubscript
-      true, // 121 : galgasScanner4_1__23_searchString
-      true, // 122 : galgasScanner4_1__23_template
-      true, // 123 : galgasScanner4_1__23_templateEndMark
-      true, // 124 : galgasScanner4_1__23_templateReplacement
-      true, // 125 : galgasScanner4_1__23_textFileExtension
-      true, // 126 : galgasScanner4_1__23_translatable
-      true, // 127 : galgasScanner4_1__23_unused
-      true, // 128 : galgasScanner4_1__23_usefull
-      true, // 129 : galgasScanner4_1__2A_
-      true, // 130 : galgasScanner4_1__2C_
-      true, // 131 : galgasScanner4_1__2B_
-      true, // 132 : galgasScanner4_1__26__2B_
-      true, // 133 : galgasScanner4_1__26__2D_
-      true, // 134 : galgasScanner4_1__26__2A_
-      true, // 135 : galgasScanner4_1__26__2F_
-      true, // 136 : galgasScanner4_1__3E_
-      true, // 137 : galgasScanner4_1__3B_
-      true, // 138 : galgasScanner4_1__3A_
-      true, // 139 : galgasScanner4_1__3A__3E_
-      true, // 140 : galgasScanner4_1__2D_
-      true, // 141 : galgasScanner4_1__28_
-      true, // 142 : galgasScanner4_1__29_
-      true, // 143 : galgasScanner4_1__2D__3E_
-      true, // 144 : galgasScanner4_1__3D__3D_
-      true, // 145 : galgasScanner4_1__3D_
-      true, // 146 : galgasScanner4_1__26__26_
-      true, // 147 : galgasScanner4_1__25_
-      true, // 148 : galgasScanner4_1__5B_
-      true, // 149 : galgasScanner4_1__5D_
-      true, // 150 : galgasScanner4_1__2B__2B__3D_
-      true, // 151 : galgasScanner4_1__2E_
-      true, // 152 : galgasScanner4_1__40__28_
-      true, // 153 : galgasScanner4_1__2E__2E__2E_
-      true, // 154 : galgasScanner4_1__2E__2E__3C_
-      true, // 155 : galgasScanner4_1__2B__3D_
-      true, // 156 : galgasScanner4_1__2D__3D_
-      true, // 157 : galgasScanner4_1__2A__3D_
-      true, // 158 : galgasScanner4_1__2F__3D_
-      true, // 159 : galgasScanner4_1__26__3D_
-      true, // 160 : galgasScanner4_1__7C__3D_
-      true, // 161 : galgasScanner4_1__5E__3D_
-      true, // 162 : galgasScanner4_1__2F_
-      true, // 163 : galgasScanner4_1__21__3D_
-      true, // 164 : galgasScanner4_1__3E__3D_
-      true, // 165 : galgasScanner4_1__26_
-      true, // 166 : galgasScanner4_1__7B_
-      true, // 167 : galgasScanner4_1__7D_
-      true, // 168 : galgasScanner4_1__7C__7C_
-      true, // 169 : galgasScanner4_1__7C_
-      true, // 170 : galgasScanner4_1__5E_
-      true, // 171 : galgasScanner4_1__3E__3E_
-      true, // 172 : galgasScanner4_1__7E_
-      true, // 173 : galgasScanner4_1__3D__3D__3D_
-      true, // 174 : galgasScanner4_1__21__3D__3D_
-      true, // 175 : galgasScanner4_1__3F__5E_
-      true, // 176 : galgasScanner4_1__21__5E_
-      true, // 177 : galgasScanner4_1__2D__5E_
-      false, // 178 : galgasScanner4_2_ERROR
-      false  // 179 : galgasScanner4_2_TEMPLATE
+      true, // 93 : galgasScanner4_1_then
+      true, // 94 : galgasScanner4_1_true
+      true, // 95 : galgasScanner4_1_var
+      true, // 96 : galgasScanner4_1_warning
+      true, // 97 : galgasScanner4_1_while
+      true, // 98 : galgasScanner4_1_with
+      true, // 99 : galgasScanner4_1__23_binaryFileExtension
+      true, // 100 : galgasScanner4_1__23_clonable
+      true, // 101 : galgasScanner4_1__23_comparable
+      true, // 102 : galgasScanner4_1__23_equatable
+      true, // 103 : galgasScanner4_1__23_errorMessage
+      true, // 104 : galgasScanner4_1__23_from
+      true, // 105 : galgasScanner4_1__23_generatedInSeparateFile
+      true, // 106 : galgasScanner4_1__23_initArgLabel
+      true, // 107 : galgasScanner4_1__23_insertAfter
+      true, // 108 : galgasScanner4_1__23_insertBefore
+      true, // 109 : galgasScanner4_1__23_insertOrReplaceSetter
+      true, // 110 : galgasScanner4_1__23_insertSetter
+      true, // 111 : galgasScanner4_1__23_noAdvanceOnMatch
+      true, // 112 : galgasScanner4_1__23_nonAtomicSelection
+      true, // 113 : galgasScanner4_1__23_preserved
+      true, // 114 : galgasScanner4_1__23_replaceBy
+      true, // 115 : galgasScanner4_1__23_remove
+      true, // 116 : galgasScanner4_1__23_removeSetter
+      true, // 117 : galgasScanner4_1__23_replaceSetter
+      true, // 118 : galgasScanner4_1__23_searchMethod
+      true, // 119 : galgasScanner4_1__23_searchSubscript
+      true, // 120 : galgasScanner4_1__23_searchString
+      true, // 121 : galgasScanner4_1__23_template
+      true, // 122 : galgasScanner4_1__23_templateEndMark
+      true, // 123 : galgasScanner4_1__23_templateReplacement
+      true, // 124 : galgasScanner4_1__23_textFileExtension
+      true, // 125 : galgasScanner4_1__23_translatable
+      true, // 126 : galgasScanner4_1__23_unused
+      true, // 127 : galgasScanner4_1__23_usefull
+      true, // 128 : galgasScanner4_1__2A_
+      true, // 129 : galgasScanner4_1__2C_
+      true, // 130 : galgasScanner4_1__2B_
+      true, // 131 : galgasScanner4_1__26__2B_
+      true, // 132 : galgasScanner4_1__26__2D_
+      true, // 133 : galgasScanner4_1__26__2A_
+      true, // 134 : galgasScanner4_1__26__2F_
+      true, // 135 : galgasScanner4_1__3E_
+      true, // 136 : galgasScanner4_1__3B_
+      true, // 137 : galgasScanner4_1__3A_
+      true, // 138 : galgasScanner4_1__3A__3E_
+      true, // 139 : galgasScanner4_1__2D_
+      true, // 140 : galgasScanner4_1__28_
+      true, // 141 : galgasScanner4_1__29_
+      true, // 142 : galgasScanner4_1__2D__3E_
+      true, // 143 : galgasScanner4_1__3D__3D_
+      true, // 144 : galgasScanner4_1__3D_
+      true, // 145 : galgasScanner4_1__26__26_
+      true, // 146 : galgasScanner4_1__25_
+      true, // 147 : galgasScanner4_1__5B_
+      true, // 148 : galgasScanner4_1__5D_
+      true, // 149 : galgasScanner4_1__2B__2B__3D_
+      true, // 150 : galgasScanner4_1__2E_
+      true, // 151 : galgasScanner4_1__40__28_
+      true, // 152 : galgasScanner4_1__2E__2E__2E_
+      true, // 153 : galgasScanner4_1__2E__2E__3C_
+      true, // 154 : galgasScanner4_1__2B__3D_
+      true, // 155 : galgasScanner4_1__2D__3D_
+      true, // 156 : galgasScanner4_1__2A__3D_
+      true, // 157 : galgasScanner4_1__2F__3D_
+      true, // 158 : galgasScanner4_1__26__3D_
+      true, // 159 : galgasScanner4_1__7C__3D_
+      true, // 160 : galgasScanner4_1__5E__3D_
+      true, // 161 : galgasScanner4_1__2F_
+      true, // 162 : galgasScanner4_1__21__3D_
+      true, // 163 : galgasScanner4_1__3E__3D_
+      true, // 164 : galgasScanner4_1__26_
+      true, // 165 : galgasScanner4_1__7B_
+      true, // 166 : galgasScanner4_1__7D_
+      true, // 167 : galgasScanner4_1__7C__7C_
+      true, // 168 : galgasScanner4_1__7C_
+      true, // 169 : galgasScanner4_1__5E_
+      true, // 170 : galgasScanner4_1__3E__3E_
+      true, // 171 : galgasScanner4_1__7E_
+      true, // 172 : galgasScanner4_1__3D__3D__3D_
+      true, // 173 : galgasScanner4_1__21__3D__3D_
+      true, // 174 : galgasScanner4_1__3F__5E_
+      true, // 175 : galgasScanner4_1__21__5E_
+      true, // 176 : galgasScanner4_1__2D__5E_
+      false, // 177 : galgasScanner4_2_ERROR
+      false  // 178 : galgasScanner4_2_TEMPLATE
     ]
     return kTerminalAtomicSelection [Int (inTokenIndex)]
   }
@@ -1355,7 +1353,6 @@ fileprivate let kDictionary_galgasScanner_34__galgasKeyWordList : [String : UInt
   "indexing" : galgasScanner4_1_indexing,
   "mutating" : galgasScanner4_1_mutating,
   "override" : galgasScanner4_1_override,
-  "template" : galgasScanner4_1_template,
   "extension" : galgasScanner4_1_extension,
   "optionset" : galgasScanner4_1_optionset,
   "protected" : galgasScanner4_1_protected,
@@ -1392,18 +1389,6 @@ func galgasScanner4_styleIdentifierForEx (styleIndex inIndex : UInt8) -> String 
   ]
   return kStyleArray [Int (inIndex)]
 }
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Replacements
-//--------------------------------------------------------------------------------------------------
-
-
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Delimiters
-//--------------------------------------------------------------------------------------------------
-
-
 
 //--------------------------------------------------------------------------------------------------
 //         T E R M I N A L    S Y M B O L    E N U M E R A T I O N
@@ -1502,93 +1487,92 @@ let galgasScanner4_1_style : UInt16 = 89
 let galgasScanner4_1_switch : UInt16 = 90
 let galgasScanner4_1_syntax : UInt16 = 91
 let galgasScanner4_1_tag : UInt16 = 92
-let galgasScanner4_1_template : UInt16 = 93
-let galgasScanner4_1_then : UInt16 = 94
-let galgasScanner4_1_true : UInt16 = 95
-let galgasScanner4_1_var : UInt16 = 96
-let galgasScanner4_1_warning : UInt16 = 97
-let galgasScanner4_1_while : UInt16 = 98
-let galgasScanner4_1_with : UInt16 = 99
-let galgasScanner4_1__23_binaryFileExtension : UInt16 = 100
-let galgasScanner4_1__23_clonable : UInt16 = 101
-let galgasScanner4_1__23_comparable : UInt16 = 102
-let galgasScanner4_1__23_equatable : UInt16 = 103
-let galgasScanner4_1__23_errorMessage : UInt16 = 104
-let galgasScanner4_1__23_from : UInt16 = 105
-let galgasScanner4_1__23_generatedInSeparateFile : UInt16 = 106
-let galgasScanner4_1__23_initArgLabel : UInt16 = 107
-let galgasScanner4_1__23_insertAfter : UInt16 = 108
-let galgasScanner4_1__23_insertBefore : UInt16 = 109
-let galgasScanner4_1__23_insertOrReplaceSetter : UInt16 = 110
-let galgasScanner4_1__23_insertSetter : UInt16 = 111
-let galgasScanner4_1__23_noAdvanceOnMatch : UInt16 = 112
-let galgasScanner4_1__23_nonAtomicSelection : UInt16 = 113
-let galgasScanner4_1__23_preserved : UInt16 = 114
-let galgasScanner4_1__23_replaceBy : UInt16 = 115
-let galgasScanner4_1__23_remove : UInt16 = 116
-let galgasScanner4_1__23_removeSetter : UInt16 = 117
-let galgasScanner4_1__23_replaceSetter : UInt16 = 118
-let galgasScanner4_1__23_searchMethod : UInt16 = 119
-let galgasScanner4_1__23_searchSubscript : UInt16 = 120
-let galgasScanner4_1__23_searchString : UInt16 = 121
-let galgasScanner4_1__23_template : UInt16 = 122
-let galgasScanner4_1__23_templateEndMark : UInt16 = 123
-let galgasScanner4_1__23_templateReplacement : UInt16 = 124
-let galgasScanner4_1__23_textFileExtension : UInt16 = 125
-let galgasScanner4_1__23_translatable : UInt16 = 126
-let galgasScanner4_1__23_unused : UInt16 = 127
-let galgasScanner4_1__23_usefull : UInt16 = 128
-let galgasScanner4_1__2A_ : UInt16 = 129
-let galgasScanner4_1__2C_ : UInt16 = 130
-let galgasScanner4_1__2B_ : UInt16 = 131
-let galgasScanner4_1__26__2B_ : UInt16 = 132
-let galgasScanner4_1__26__2D_ : UInt16 = 133
-let galgasScanner4_1__26__2A_ : UInt16 = 134
-let galgasScanner4_1__26__2F_ : UInt16 = 135
-let galgasScanner4_1__3E_ : UInt16 = 136
-let galgasScanner4_1__3B_ : UInt16 = 137
-let galgasScanner4_1__3A_ : UInt16 = 138
-let galgasScanner4_1__3A__3E_ : UInt16 = 139
-let galgasScanner4_1__2D_ : UInt16 = 140
-let galgasScanner4_1__28_ : UInt16 = 141
-let galgasScanner4_1__29_ : UInt16 = 142
-let galgasScanner4_1__2D__3E_ : UInt16 = 143
-let galgasScanner4_1__3D__3D_ : UInt16 = 144
-let galgasScanner4_1__3D_ : UInt16 = 145
-let galgasScanner4_1__26__26_ : UInt16 = 146
-let galgasScanner4_1__25_ : UInt16 = 147
-let galgasScanner4_1__5B_ : UInt16 = 148
-let galgasScanner4_1__5D_ : UInt16 = 149
-let galgasScanner4_1__2B__2B__3D_ : UInt16 = 150
-let galgasScanner4_1__2E_ : UInt16 = 151
-let galgasScanner4_1__40__28_ : UInt16 = 152
-let galgasScanner4_1__2E__2E__2E_ : UInt16 = 153
-let galgasScanner4_1__2E__2E__3C_ : UInt16 = 154
-let galgasScanner4_1__2B__3D_ : UInt16 = 155
-let galgasScanner4_1__2D__3D_ : UInt16 = 156
-let galgasScanner4_1__2A__3D_ : UInt16 = 157
-let galgasScanner4_1__2F__3D_ : UInt16 = 158
-let galgasScanner4_1__26__3D_ : UInt16 = 159
-let galgasScanner4_1__7C__3D_ : UInt16 = 160
-let galgasScanner4_1__5E__3D_ : UInt16 = 161
-let galgasScanner4_1__2F_ : UInt16 = 162
-let galgasScanner4_1__21__3D_ : UInt16 = 163
-let galgasScanner4_1__3E__3D_ : UInt16 = 164
-let galgasScanner4_1__26_ : UInt16 = 165
-let galgasScanner4_1__7B_ : UInt16 = 166
-let galgasScanner4_1__7D_ : UInt16 = 167
-let galgasScanner4_1__7C__7C_ : UInt16 = 168
-let galgasScanner4_1__7C_ : UInt16 = 169
-let galgasScanner4_1__5E_ : UInt16 = 170
-let galgasScanner4_1__3E__3E_ : UInt16 = 171
-let galgasScanner4_1__7E_ : UInt16 = 172
-let galgasScanner4_1__3D__3D__3D_ : UInt16 = 173
-let galgasScanner4_1__21__3D__3D_ : UInt16 = 174
-let galgasScanner4_1__3F__5E_ : UInt16 = 175
-let galgasScanner4_1__21__5E_ : UInt16 = 176
-let galgasScanner4_1__2D__5E_ : UInt16 = 177
-let galgasScanner4_2_ERROR : UInt16 = 178
-let galgasScanner4_2_TEMPLATE : UInt16 = 179
+let galgasScanner4_1_then : UInt16 = 93
+let galgasScanner4_1_true : UInt16 = 94
+let galgasScanner4_1_var : UInt16 = 95
+let galgasScanner4_1_warning : UInt16 = 96
+let galgasScanner4_1_while : UInt16 = 97
+let galgasScanner4_1_with : UInt16 = 98
+let galgasScanner4_1__23_binaryFileExtension : UInt16 = 99
+let galgasScanner4_1__23_clonable : UInt16 = 100
+let galgasScanner4_1__23_comparable : UInt16 = 101
+let galgasScanner4_1__23_equatable : UInt16 = 102
+let galgasScanner4_1__23_errorMessage : UInt16 = 103
+let galgasScanner4_1__23_from : UInt16 = 104
+let galgasScanner4_1__23_generatedInSeparateFile : UInt16 = 105
+let galgasScanner4_1__23_initArgLabel : UInt16 = 106
+let galgasScanner4_1__23_insertAfter : UInt16 = 107
+let galgasScanner4_1__23_insertBefore : UInt16 = 108
+let galgasScanner4_1__23_insertOrReplaceSetter : UInt16 = 109
+let galgasScanner4_1__23_insertSetter : UInt16 = 110
+let galgasScanner4_1__23_noAdvanceOnMatch : UInt16 = 111
+let galgasScanner4_1__23_nonAtomicSelection : UInt16 = 112
+let galgasScanner4_1__23_preserved : UInt16 = 113
+let galgasScanner4_1__23_replaceBy : UInt16 = 114
+let galgasScanner4_1__23_remove : UInt16 = 115
+let galgasScanner4_1__23_removeSetter : UInt16 = 116
+let galgasScanner4_1__23_replaceSetter : UInt16 = 117
+let galgasScanner4_1__23_searchMethod : UInt16 = 118
+let galgasScanner4_1__23_searchSubscript : UInt16 = 119
+let galgasScanner4_1__23_searchString : UInt16 = 120
+let galgasScanner4_1__23_template : UInt16 = 121
+let galgasScanner4_1__23_templateEndMark : UInt16 = 122
+let galgasScanner4_1__23_templateReplacement : UInt16 = 123
+let galgasScanner4_1__23_textFileExtension : UInt16 = 124
+let galgasScanner4_1__23_translatable : UInt16 = 125
+let galgasScanner4_1__23_unused : UInt16 = 126
+let galgasScanner4_1__23_usefull : UInt16 = 127
+let galgasScanner4_1__2A_ : UInt16 = 128
+let galgasScanner4_1__2C_ : UInt16 = 129
+let galgasScanner4_1__2B_ : UInt16 = 130
+let galgasScanner4_1__26__2B_ : UInt16 = 131
+let galgasScanner4_1__26__2D_ : UInt16 = 132
+let galgasScanner4_1__26__2A_ : UInt16 = 133
+let galgasScanner4_1__26__2F_ : UInt16 = 134
+let galgasScanner4_1__3E_ : UInt16 = 135
+let galgasScanner4_1__3B_ : UInt16 = 136
+let galgasScanner4_1__3A_ : UInt16 = 137
+let galgasScanner4_1__3A__3E_ : UInt16 = 138
+let galgasScanner4_1__2D_ : UInt16 = 139
+let galgasScanner4_1__28_ : UInt16 = 140
+let galgasScanner4_1__29_ : UInt16 = 141
+let galgasScanner4_1__2D__3E_ : UInt16 = 142
+let galgasScanner4_1__3D__3D_ : UInt16 = 143
+let galgasScanner4_1__3D_ : UInt16 = 144
+let galgasScanner4_1__26__26_ : UInt16 = 145
+let galgasScanner4_1__25_ : UInt16 = 146
+let galgasScanner4_1__5B_ : UInt16 = 147
+let galgasScanner4_1__5D_ : UInt16 = 148
+let galgasScanner4_1__2B__2B__3D_ : UInt16 = 149
+let galgasScanner4_1__2E_ : UInt16 = 150
+let galgasScanner4_1__40__28_ : UInt16 = 151
+let galgasScanner4_1__2E__2E__2E_ : UInt16 = 152
+let galgasScanner4_1__2E__2E__3C_ : UInt16 = 153
+let galgasScanner4_1__2B__3D_ : UInt16 = 154
+let galgasScanner4_1__2D__3D_ : UInt16 = 155
+let galgasScanner4_1__2A__3D_ : UInt16 = 156
+let galgasScanner4_1__2F__3D_ : UInt16 = 157
+let galgasScanner4_1__26__3D_ : UInt16 = 158
+let galgasScanner4_1__7C__3D_ : UInt16 = 159
+let galgasScanner4_1__5E__3D_ : UInt16 = 160
+let galgasScanner4_1__2F_ : UInt16 = 161
+let galgasScanner4_1__21__3D_ : UInt16 = 162
+let galgasScanner4_1__3E__3D_ : UInt16 = 163
+let galgasScanner4_1__26_ : UInt16 = 164
+let galgasScanner4_1__7B_ : UInt16 = 165
+let galgasScanner4_1__7D_ : UInt16 = 166
+let galgasScanner4_1__7C__7C_ : UInt16 = 167
+let galgasScanner4_1__7C_ : UInt16 = 168
+let galgasScanner4_1__5E_ : UInt16 = 169
+let galgasScanner4_1__3E__3E_ : UInt16 = 170
+let galgasScanner4_1__7E_ : UInt16 = 171
+let galgasScanner4_1__3D__3D__3D_ : UInt16 = 172
+let galgasScanner4_1__21__3D__3D_ : UInt16 = 173
+let galgasScanner4_1__3F__5E_ : UInt16 = 174
+let galgasScanner4_1__21__5E_ : UInt16 = 175
+let galgasScanner4_1__2D__5E_ : UInt16 = 176
+let galgasScanner4_2_ERROR : UInt16 = 177
+let galgasScanner4_2_TEMPLATE : UInt16 = 178
 
 //--------------------------------------------------------------------------------------------------
 

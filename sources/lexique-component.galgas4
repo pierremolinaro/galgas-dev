@@ -31,8 +31,6 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
     $identifier$ (?let @lstring lexiqueComponentName)
     ${$
   //--- Parse lexique body
-    var [@templateDelimitor2AST] templateDelimitorList = @()
-    var [@templateReplacementAST] templateReplacementList = @()
     var [@lexicalAttributeAST] lexicalAttributeList = @()
     var [@terminalDeclarationAST] terminalDeclarationList = @()
     var [@lexicalMessageDeclarationAST] lexicalMessageDeclarationList = @()
@@ -41,10 +39,6 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
     var [@indexingAST] indexingListAST = @()
     var [@lexicalRoutineAST] lexicalRoutineAST = []
     repeat
-    while
-      <template_delimitor> (!? templateDelimitorList)
-    while
-      <template_replacement> (!? templateReplacementList)
     while
       <lexical_property_declaration> (!? lexicalAttributeList)
     while
@@ -66,9 +60,6 @@ syntax galgas4LexiqueComponentSyntax : galgasScanner4 {
     ioDeclarations.mDeclarationList ++= @lexiqueComponentAST (
       !isPredefined: false, // Is not predefined
       lexiqueComponentName,
-      false, // isTemplate
-      templateDelimitorList,
-      templateReplacementList,
       lexicalAttributeList,
       terminalDeclarationList,
       lexicalMessageDeclarationList,
@@ -401,9 +392,6 @@ proc lexicalUnicodeTestFunctionAnalysis (!@stringset outUnicodeTestFunctions) {
 
 final class @lexiqueComponentAST : @semanticDeclarationAST {
   private let @lstring mLexiqueComponentName
-  private let @bool mIsTemplate
-  private let [@templateDelimitor2AST] mTemplateDelimitorListAST
-  private let [@templateReplacementAST] mTemplateReplacementListAST
   private let [@lexicalAttributeAST] mLexicalPropertyListAST
   private let [@terminalDeclarationAST] mTerminalDeclarationListAST
   private let [@lexicalMessageDeclarationAST] mLexicalMessageDeclarationListAST
@@ -420,14 +408,13 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph (
-    ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                                         ?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                         ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                                         ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                                         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                                         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                                         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @lstring ("lexique " + self.mLexiqueComponentName, self.mLexiqueComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
@@ -435,12 +422,12 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap _ioEquatableExtensionMap,
-    let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@unifiedTypeMap _ioTypeMap,
-    ?!@semanticContext ioSemanticContext) {
+                                                   let @extensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+                                                   let @extensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+                                                   let @extensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+                                                   let @extensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+                                                   ?!@unifiedTypeMap _ioTypeMap,
+                                                   ?!@semanticContext ioSemanticContext) {
   //-------------------------------------- Build lexical attribute map
     let @lexicalTypeMap lexicalTypeMap = gLexicalTypeMap
     var @lexicalAttributeMap lexicalAttributeMap = @()
@@ -473,7 +460,6 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
   //---
     !?ioSemanticContext.mLexiqueComponentMapForSemanticAnalysis.insertKey (
        self.mLexiqueComponentName,
-       self.mIsTemplate,
        terminalMap,
        self.mIndexingListAST,
        self.mTerminalDeclarationListAST,
@@ -513,7 +499,6 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       @lexicalAttributeMap (),
       @lexicalExplicitTokenListMapMap (),
       @(),
-      [@templateDelimitorAST] (),
       unicodeTestFunctions
     )
   //-------------------------------------- Build lexical property map
@@ -596,24 +581,24 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
       end
     end
   //-------------------------------------- Template delimiters
-    for templateDelimitor in self.mTemplateDelimitorListAST do
-     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= templateDelimitor.mStartString.string
-     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= templateDelimitor.mEndString.string
-     lexiqueAnalysisContext.mTemplateDelimitorList ++= @(templateDelimitor.mStartString, templateDelimitor.mEndString, templateDelimitor.mPreserved)
-    end
-    var @stringset indexNameSet = @()
-    for entry in self.mIndexingListAST do
-      if indexNameSet.contains (entry.mIndexName.string) then
-        error entry.mIndexName : "the '" + entry.mIndexName + "' index is already declared"
-      end
-      indexNameSet ++= entry.mIndexName.string
-    end
-  //-------------------------------------- Template replacements
-    for entry in self.mTemplateReplacementListAST do
-     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= entry.mMatchString.string
-     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= entry.mReplacementString.string
-     // § TODO Check replacement function
-    end
+//    for templateDelimitor in self.mTemplateDelimitorListAST do
+//     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= templateDelimitor.mStartString.string
+//     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= templateDelimitor.mEndString.string
+//     lexiqueAnalysisContext.mTemplateDelimitorList ++= @(templateDelimitor.mStartString, templateDelimitor.mEndString, templateDelimitor.mPreserved)
+//    end
+//    var @stringset indexNameSet = @()
+//    for entry in self.mIndexingListAST do
+//      if indexNameSet.contains (entry.mIndexName.string) then
+//        error entry.mIndexName : "the '" + entry.mIndexName + "' index is already declared"
+//      end
+//      indexNameSet ++= entry.mIndexName.string
+//    end
+//  //-------------------------------------- Template replacements
+//    for entry in self.mTemplateReplacementListAST do
+//     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= entry.mMatchString.string
+//     lexiqueAnalysisContext.mUnicodeStringToGenerate ++= entry.mReplacementString.string
+//     // § TODO Check replacement function
+//    end
   //-------------------------------------- Build header and Cpp contents
     if @application.errorCount == 0 then
     //--- Header
@@ -636,9 +621,7 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
         self.mLexicalRuleListAST,
         self.mLexicalRoutineListAST,
         lexiqueAnalysisContext,
-        self.mTemplateDelimitorListAST,
-        self.mLexiqueComponentName.string,
-        self.mTemplateReplacementListAST
+        self.mLexiqueComponentName.string
       )
     //--- SwiftUI implementation 
       let swiftUIImplementation = lexiqueSwiftUIImplementationZone2 (
@@ -647,26 +630,9 @@ final class @lexiqueComponentAST : @semanticDeclarationAST {
         self.mLexicalRuleListAST,
         self.mLexicalRoutineListAST,
         lexiqueAnalysisContext,
-        self.mTemplateReplacementListAST,
         self.mIndexingListAST,
-        self.mTemplateDelimitorListAST,
         inSemanticContext.projectSettings.lexicalStyleMap.count
       )
-//      let swiftUIImplementation = @lexiqueGenerationTemplates.swiftUIImplementationZone2 (
-//        "lexique-" + self.mLexiqueComponentName.string.fileNameRepresentation + "-swiftui",
-//        self.mLexiqueComponentName.string,
-//        lexiqueAnalysisContext.mLexicalAttributeMap,
-//        lexiqueAnalysisContext.mLexicalMessageMap,
-//        lexiqueAnalysisContext.mTerminalList,
-//        lexiqueAnalysisContext.mUnicodeStringToGenerate,
-//        self.mLexicalRuleListAST,
-//        self.mLexicalRoutineListAST,
-//        lexiqueAnalysisContext,
-//        self.mTemplateReplacementListAST,
-//        self.mIndexingListAST,
-//        self.mTemplateDelimitorListAST,
-//        inSemanticContext.projectSettings.lexicalStyleMap.count
-//      )
     //---
       ioSemanticDeclarationListForGeneration ++= @lexiqueDeclarationForGeneration (
         !infoMessage: "",
@@ -817,9 +783,7 @@ private func implementationZone2Galgas3 (?@string LEXIQUE_IDENTIFIER,
                                          ?[@abstractLexicalRuleAST] LEXICAL_RULE_LIST,
                                          ?[@lexicalRoutineAST] LEXICAL_ROUTINE_LIST,
                                          ?@lexiqueAnalysisContext LEXIQUE_ANALYSIS_CONTEXT,
-                                         ?[@templateDelimitor2AST] TEMPLATE_DELIMITOR_LIST,
-                                         ?@string LEXIQUE_COMPONENT_NAME,
-                                         ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST) -> @string {
+                                         ?@string LEXIQUE_COMPONENT_NAME) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   Lexique #(!LEXIQUE_COMPONENT_NAME)#
@@ -957,44 +921,6 @@ end
   return s ;
 }
 
-//--------------------------------------------------------------------------------------------------
-//                           Template Delimiters
-//--------------------------------------------------------------------------------------------------
-
-#( for delimitor in LEXIQUE_ANALYSIS_CONTEXT.mTemplateDelimitorList
-    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateDefinitionArray [#(!TEMPLATE_DELIMITOR_LIST.count.string)#] = {\n#(
-    do )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!delimitor.mStartString.string.identifierRepresentation)#, #(!delimitor.mStartString.string.count.string)#, #(
-      if delimitor.mEndString.string.count == 0 then
-        )#{}, 0,#(
-      else
-        )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!delimitor.mEndString.string.identifierRepresentation)#, #(!delimitor.mEndString.string.count.string)#,#(
-      end
-      )# nullptr, #(
-      !(not delimitor.mPreservesStartDelimiter).cString
-      )#)#(
-    between )#,\n#(
-    after )#\n} ;\n#(
-  end
-)#
-//--------------------------------------------------------------------------------------------------
-//                           Template Replacements
-//--------------------------------------------------------------------------------------------------
-
-#( for (rep) in TEMPLATE_REPLACEMENT_LIST
-    before )#static const TemplateDelimiter #(!LEXIQUE_IDENTIFIER)#_kTemplateReplacementArray [#(!TEMPLATE_REPLACEMENT_LIST.count.string)#] = {\n#(
-    do
-      )#  TemplateDelimiter (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!rep.mMatchString.string.identifierRepresentation)#, #(!rep.mMatchString.string.count.string)#, #(
-      )#kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!rep.mReplacementString.string.identifierRepresentation)#, #(!rep.mReplacementString.string.count.string)#, #(
-      if rep.mReplacementFunction.string.count == 0 then
-        )#nullptr#(
-      else
-        )#scanner_routine_#(!rep.mReplacementFunction.string
-      end
-      )#, true)#(
-    between )#,\n#(
-    after )#\n} ;\n#(
-  end
-)#
 //--------------------------------------------------------------------------------------------------
 //               INTERNAL PARSE LEXICAL TOKEN
 //--------------------------------------------------------------------------------------------------
@@ -1208,9 +1134,7 @@ end)#\n  } ;
                                           ?[@abstractLexicalRuleAST] LEXICAL_RULE_LIST,
                                           ?[@lexicalRoutineAST] LEXICAL_ROUTINE_LIST,
                                           ?@lexiqueAnalysisContext LEXIQUE_ANALYSIS_CONTEXT,
-                                          ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST,
                                           ?[@indexingAST] INDEXING_LIST,
-                                          ?[@templateDelimitor2AST] TEMPLATE_DELIMITOR_LIST,
                                           ?@u32 LEXICAL_STYLE_COUNT) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
@@ -1300,7 +1224,7 @@ class ScannerFor_#(!LEXIQUE_CLASS_NAME)# : AbstractScanner {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func isTemplateLexique () -> Bool {
-    return #(!(TEMPLATE_DELIMITOR_LIST.count > 0).cString)#
+    return false // §§
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1615,36 +1539,6 @@ func #(!LEXIQUE_CLASS_NAME)#_styleIdentifierForEx (styleIndex inIndex : UInt8) -
   ]
   return kStyleArray [Int (inIndex)]
 }
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Replacements
-//--------------------------------------------------------------------------------------------------
-
-#(if TEMPLATE_REPLACEMENT_LIST.count > 0 then
-)#fileprivate let kTemplateReplacementArray_#(!LEXIQUE_CLASS_NAME.identifierRepresentation)# : [String] = [
-#(
-for rep in TEMPLATE_REPLACEMENT_LIST
-  do )#  #(!rep.mMatchString.string.utf8RepresentationEscapingQuestionMark
-  between )#,\n#(
-end)#
-]
-#(end)#
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Delimiters
-//--------------------------------------------------------------------------------------------------
-
-#(if LEXIQUE_ANALYSIS_CONTEXT.mTemplateDelimitorList.count > 0 then
-)#fileprivate let kTemplateDefinitionArray_#(!LEXIQUE_CLASS_NAME.identifierRepresentation)# : [SWIFT_TemplateDelimiter] = [
-#(
-for delimitor in LEXIQUE_ANALYSIS_CONTEXT.mTemplateDelimitorList
-  do  )#  SWIFT_TemplateDelimiter (startString: #(!delimitor.mStartString.string.utf8RepresentationEscapingQuestionMark)#, endString: #(!delimitor.mEndString.string.utf8RepresentationEscapingQuestionMark)#, discardStartString: #(
-      !(not delimitor.mPreservesStartDelimiter).cString
-      )#)#(
-  between )#,\n#(
-end)#
-]
-#(end)#
 
 //--------------------------------------------------------------------------------------------------
 //         T E R M I N A L    S Y M B O L    E N U M E R A T I O N

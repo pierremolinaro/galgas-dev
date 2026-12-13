@@ -100,7 +100,6 @@ lexique galgasScanner4 {
 
   case $identifier$ !tokenString #errorMessage "an identifier"
   
-  // let galgasKeyWordList = .array (!style: keywordsStyle, !syntaxErrorMessage: "the '%K' keyword", !contents: [xxx, xxx])
   list galgasKeyWordList style keywordsStyle #errorMessage "the '%K' keyword" {
     "abstract",
     "after",
@@ -136,7 +135,6 @@ lexique galgasScanner4 {
     "indexing",
     "init",
     "is",
-  //  "json",
     "label",
     "let",
     "lexique",
@@ -170,10 +168,8 @@ lexique galgasScanner4 {
     "switch",
     "syntax",
     "tag",
-    "template",
     "then",
     "true",
-  //  "typealias",
     "var",
     "warning",
     "while",

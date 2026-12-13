@@ -308,7 +308,6 @@ private proc guiComponentSemanticAnalysis (let @galgasGUIComponentAST inGUICompo
   //--- Check lexique
     inSemanticContext.mLexiqueComponentMapForSemanticAnalysis.searchKey (
       withLexiqueEntry.mLexiqueFileName,
-      ?*,
       ?let @terminalMap terminalMap,
       ?3*,
       ?*

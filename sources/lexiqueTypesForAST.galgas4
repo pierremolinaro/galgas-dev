@@ -23,13 +23,13 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @templateDelimitor2AST {
-  public let @lstring mStartString
-  public let @bool nonAtomicSelection #initArgLabel
-  public let @bool mTemplateEndMark
-  public let @bool mPreserved
-  public let @lstring mEndString
-}
+//struct @templateDelimitor2AST {
+//  public let @lstring mStartString
+//  public let @bool nonAtomicSelection #initArgLabel
+//  public let @bool mTemplateEndMark
+//  public let @bool mPreserved
+//  public let @lstring mEndString
+//}
 
 //--------------------------------------------------------------------------------------------------
 

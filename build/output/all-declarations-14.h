@@ -430,9 +430,7 @@ class GGS_string function_implementationZone_32_Galgas_33_ (const class GGS_stri
                                                             const class GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument7,
                                                             const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument8,
                                                             const class GGS_lexiqueAnalysisContext & constinArgument9,
-                                                            const class GGS__5B_templateDelimitor_32_AST_5D_ & constinArgument10,
-                                                            const class GGS_string & constinArgument11,
-                                                            const class GGS__5B_templateReplacementAST_5D_ & constinArgument12,
+                                                            const class GGS_string & constinArgument10,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
@@ -453,10 +451,8 @@ class GGS_string function_lexiqueSwiftUIImplementationZone_32_ (const class GGS_
                                                                 const class GGS__5B_abstractLexicalRuleAST_5D_ & constinArgument2,
                                                                 const class GGS__5B_lexicalRoutineAST_5D_ & constinArgument3,
                                                                 const class GGS_lexiqueAnalysisContext & constinArgument4,
-                                                                const class GGS__5B_templateReplacementAST_5D_ & constinArgument5,
-                                                                const class GGS__5B_indexingAST_5D_ & constinArgument6,
-                                                                const class GGS__5B_templateDelimitor_32_AST_5D_ & constinArgument7,
-                                                                const class GGS_u_33__32_ & constinArgument8,
+                                                                const class GGS__5B_indexingAST_5D_ & constinArgument5,
+                                                                const class GGS_u_33__32_ & constinArgument6,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 

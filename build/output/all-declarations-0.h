@@ -5881,8 +5881,6 @@ class DownEnumerator_lexiqueComponentMapForSemanticAnalysis final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mIsTemplate (LOCATION_ARGS) const ;
-
   public: class GGS_terminalMap current_mTerminalMap (LOCATION_ARGS) const ;
 
   public: class GGS__5B_indexingAST_5D_ current_mIndexingListAST (LOCATION_ARGS) const ;
@@ -5916,7 +5914,6 @@ class UpEnumerator_lexiqueComponentMapForSemanticAnalysis final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mIsTemplate (LOCATION_ARGS) const ;
   public: class GGS_terminalMap current_mTerminalMap (LOCATION_ARGS) const ;
   public: class GGS__5B_indexingAST_5D_ current_mIndexingListAST (LOCATION_ARGS) const ;
   public: class GGS__5B_terminalDeclarationAST_5D_ current_mTerminalListAST (LOCATION_ARGS) const ;
@@ -5995,12 +5992,11 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_bool constinArgument1,
-                                 class GGS_terminalMap constinArgument2,
-                                 class GGS__5B_indexingAST_5D_ constinArgument3,
-                                 class GGS__5B_terminalDeclarationAST_5D_ constinArgument4,
-                                 class GGS__5B_lexicalAttributeAST_5D_ constinArgument5,
-                                 class GGS__5B_lexicalListDeclarationAST_5D_ constinArgument6,
+                                 class GGS_terminalMap constinArgument1,
+                                 class GGS__5B_indexingAST_5D_ constinArgument2,
+                                 class GGS__5B_terminalDeclarationAST_5D_ constinArgument3,
+                                 class GGS__5B_lexicalAttributeAST_5D_ constinArgument4,
+                                 class GGS__5B_lexicalListDeclarationAST_5D_ constinArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -6008,11 +6004,6 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
                                                  class GGS_string constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMIsTemplateForKey (class GGS_bool constinArgument0,
-                                            class GGS_string constinArgument1,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMLexicalAttributeListASTForKey (class GGS__5B_lexicalAttributeAST_5D_ constinArgument0,
                                                          class GGS_string constinArgument1,
@@ -6037,12 +6028,11 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_bool & outArgument1,
-                                 class GGS_terminalMap & outArgument2,
-                                 class GGS__5B_indexingAST_5D_ & outArgument3,
-                                 class GGS__5B_terminalDeclarationAST_5D_ & outArgument4,
-                                 class GGS__5B_lexicalAttributeAST_5D_ & outArgument5,
-                                 class GGS__5B_lexicalListDeclarationAST_5D_ & outArgument6,
+                                 class GGS_terminalMap & outArgument1,
+                                 class GGS__5B_indexingAST_5D_ & outArgument2,
+                                 class GGS__5B_terminalDeclarationAST_5D_ & outArgument3,
+                                 class GGS__5B_lexicalAttributeAST_5D_ & outArgument4,
+                                 class GGS__5B_lexicalListDeclarationAST_5D_ & outArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -6073,10 +6063,6 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
   public: class GGS__5B_indexingAST_5D_ getter_mIndexingListASTForKey (const class GGS_string & constinOperand0,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_mIsTemplateForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lexicalAttributeAST_5D_ getter_mLexicalAttributeListASTForKey (const class GGS_string & constinOperand0,
                                                                                        Compiler * inCompiler

@@ -338,7 +338,6 @@ override proc @galgas3SyntaxComponentAST.semanticAnalysis
 //-------------------------------------- Build terminal map
   inSemanticContext.mLexiqueComponentMapForSemanticAnalysis.searchKey (
     self.mLexiqueName,
-    ?*,
     ?let @terminalMap terminalMap,
     ?let [@indexingAST] indexingListAST,
     ?3*

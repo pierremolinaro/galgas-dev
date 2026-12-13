@@ -10,28 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Function sortedArrayTypeHeader1
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_sortedArrayTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                     const class GGS_string & constinArgument1,
-                                                     const class GGS_string & constinArgument2,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function sortedArrayTypeSpecificImplementation
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_sortedArrayTypeSpecificImplementation (const class GGS_string & constinArgument0,
-                                                                 const class GGS_string & constinArgument1,
-                                                                 const class GGS_string & constinArgument2,
-                                                                 const class GGS_bool & constinArgument3,
-                                                                 const class GGS__5B_sortedArraySortProperty_5D_ & constinArgument4,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function referenceClassTypeHeader1
 //--------------------------------------------------------------------------------------------------
 

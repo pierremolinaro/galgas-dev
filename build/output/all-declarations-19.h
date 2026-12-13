@@ -10,41 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine buildNonterminalDeclarationsMap??&!
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildNonterminalDeclarationsMap_3F__3F__26__21_ (const class GGS__5B_nonterminalDeclarationAST_5D_ constinArgument0,
-                                                              const class GGS_semanticContext constinArgument1,
-                                                              class GGS_unifiedTypeMap & ioArgument2,
-                                                              class GGS_nonterminalMap & outArgument3,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine semanticAnalysisOfRuleLabel?&???&???????&!!!
-//--------------------------------------------------------------------------------------------------
-
-void routine_semanticAnalysisOfRuleLabel_3F__26__3F__3F__3F__26__3F__3F__3F__3F__3F__3F__3F__26__21__21__21_ (const class GGS_lstring constinArgument0,
-                                                                                                              class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                                                              const class GGS__5B_formalParameterAST_5D_ constinArgument2,
-                                                                                                              const class GGS__5B_syntaxInstructionAST_5D_ constinArgument3,
-                                                                                                              const class GGS_analysisContext constinArgument4,
-                                                                                                              class GGS_unifiedTypeMap & ioArgument5,
-                                                                                                              const class GGS_terminalMap constinArgument6,
-                                                                                                              const class GGS_bool constinArgument7,
-                                                                                                              const class GGS_string constinArgument8,
-                                                                                                              const class GGS_nonterminalMap constinArgument9,
-                                                                                                              const class GGS_string constinArgument10,
-                                                                                                              const class GGS_location constinArgument11,
-                                                                                                              const class GGS_stringset constinArgument12,
-                                                                                                              class GGS_u_33__32_ & ioArgument13,
-                                                                                                              class GGS__5B_formalParameterForGeneration_5D_ & outArgument14,
-                                                                                                              class GGS__5B_formalParameterSignatureElement_5D_ & outArgument15,
-                                                                                                              class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument16,
-                                                                                                              Compiler * inCompiler
-                                                                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function arrayTypeHeader1
 //--------------------------------------------------------------------------------------------------
 
@@ -344,4 +309,26 @@ void routine_generateWrapperContents_3F__3F__3F__3F__3F__26_ (const class GGS_st
                                                               class GGS_string & ioArgument5,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function sortedArrayTypeHeader1
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_sortedArrayTypeHeader_31_ (const class GGS_string & constinArgument0,
+                                                     const class GGS_string & constinArgument1,
+                                                     const class GGS_string & constinArgument2,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function sortedArrayTypeSpecificImplementation
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_sortedArrayTypeSpecificImplementation (const class GGS_string & constinArgument0,
+                                                                 const class GGS_string & constinArgument1,
+                                                                 const class GGS_string & constinArgument2,
+                                                                 const class GGS_bool & constinArgument3,
+                                                                 const class GGS__5B_sortedArraySortProperty_5D_ & constinArgument4,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
 

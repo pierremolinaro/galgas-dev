@@ -99,7 +99,6 @@ map @functionMap {
 //--------------------------------------------------------------------------------------------------
 
 map @lexiqueComponentMapForSemanticAnalysis {
-  public let @bool mIsTemplate
   public let @terminalMap mTerminalMap
   public let [@indexingAST] mIndexingListAST
   public let [@terminalDeclarationAST] mTerminalListAST
