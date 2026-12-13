@@ -2974,6 +2974,8 @@ static const char * gLexicalMessage_galgasScanner_34__incorrectTypeNameError = "
 
 static const char * gLexicalMessage_galgasScanner_34__incorrect_block_comment = "incorrect block comment" ;
 
+static const char * gLexicalMessage_galgasScanner_34__incorrect_line_comment = "incorrect line comment" ;
+
 static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_end = "terminal does not end with '$'" ;
 
 static const char * gLexicalMessage_galgasScanner_34__incorrect_terminal_start = "incorrect terminal start" ;
@@ -3175,6 +3177,11 @@ String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTermina
 //--------------------------------------------------------------------------------------------------
 //                      U N I C O D E    S T R I N G S
 //--------------------------------------------------------------------------------------------------
+
+//--- Unicode string for '$\n$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___A_ = {
+  utf32 (10),
+} ;
 
 //--- Unicode string for '$!=$'
 static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___21__3D_ = {
@@ -5878,7 +5885,7 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
     }else if (testForInputUTF32String (kUnicodeString_galgasScanner_34___2F__2F_, true)) {
       if (testForInputUTF32Char (utf32 ('!'))) {
         do {
-          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (65533))) {
+          if (notTestForInputUTF32String ({kUnicodeString_galgasScanner_34___A_}, true, gLexicalMessage_galgasScanner_34__incorrect_line_comment COMMA_LINE_AND_SOURCE_FILE)) {
           }else{
             loop = false ;
           }
@@ -5887,7 +5894,7 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
         enterDroppedTerminal (kToken_commentMark) ;
       }else{
         do {
-          if (testForInputUTF32CharRange (utf32 (1), utf32 ('\t')) || testForInputUTF32Char (utf32 ('\v')) || testForInputUTF32Char (utf32 ('\f')) || testForInputUTF32CharRange (utf32 (14), utf32 (1114111))) {
+          if (notTestForInputUTF32String ({kUnicodeString_galgasScanner_34___A_}, true, gLexicalMessage_galgasScanner_34__incorrect_line_comment COMMA_LINE_AND_SOURCE_FILE)) {
           }else{
             loop = false ;
           }

@@ -13372,18 +13372,18 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_globalConstantDeclarationAST GGS_globalConstantDeclarationAST::
-init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                              const GGS_lstring & in_mGlobalConstanteName,
-                                              const GGS_lstring & in_mResultTypeName,
-                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                              const GGS_location & in_mEndOfFunctionInstructionList,
-                                              const GGS_bool & in_mIsPrivate,
-                                              const GGS_bool & in_mIsUsefull,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) {
+init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_bool & in_isPredefined,
+                                                       const GGS_lstring & in_mGlobalConstanteName,
+                                                       const GGS_lstring & in_mResultTypeName,
+                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
+                                                       const GGS_location & in_mEndOfFunctionInstructionList,
+                                                       const GGS_bool & in_isPrivate,
+                                                       const GGS_bool & in_mIsUsefull,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) {
   cPtr_globalConstantDeclarationAST * object = nullptr ;
   macroMyNew (object, cPtr_globalConstantDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21__21_ (in_isPredefined, in_mGlobalConstanteName, in_mResultTypeName, in_mFunctionInstructionList, in_mEndOfFunctionInstructionList, in_mIsPrivate, in_mIsUsefull, inCompiler) ;
+  object->globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (in_isPredefined, in_mGlobalConstanteName, in_mResultTypeName, in_mFunctionInstructionList, in_mEndOfFunctionInstructionList, in_isPrivate, in_mIsUsefull, inCompiler) ;
   const GGS_globalConstantDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -13392,20 +13392,20 @@ init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_globalConstantDeclarationAST::
-globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                                           const GGS_lstring & in_mGlobalConstanteName,
-                                                                           const GGS_lstring & in_mResultTypeName,
-                                                                           const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                                                           const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                           const GGS_bool & in_mIsPrivate,
-                                                                           const GGS_bool & in_mIsUsefull,
-                                                                           Compiler * /* inCompiler */) {
+globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const GGS_bool & in_isPredefined,
+                                                                                    const GGS_lstring & in_mGlobalConstanteName,
+                                                                                    const GGS_lstring & in_mResultTypeName,
+                                                                                    const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
+                                                                                    const GGS_location & in_mEndOfFunctionInstructionList,
+                                                                                    const GGS_bool & in_isPrivate,
+                                                                                    const GGS_bool & in_mIsUsefull,
+                                                                                    Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mGlobalConstanteName = in_mGlobalConstanteName ;
   mProperty_mResultTypeName = in_mResultTypeName ;
   mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
   mProperty_mEndOfFunctionInstructionList = in_mEndOfFunctionInstructionList ;
-  mProperty_mIsPrivate = in_mIsPrivate ;
+  mProperty_isPrivate = in_isPrivate ;
   mProperty_mIsUsefull = in_mIsUsefull ;
 }
 
@@ -13465,13 +13465,13 @@ GGS_location GGS_globalConstantDeclarationAST::readProperty_mEndOfFunctionInstru
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_globalConstantDeclarationAST::readProperty_mIsPrivate (void) const {
+GGS_bool GGS_globalConstantDeclarationAST::readProperty_isPrivate (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_bool () ;
   }else{
     cPtr_globalConstantDeclarationAST * p = (cPtr_globalConstantDeclarationAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_globalConstantDeclarationAST) ;
-    return p->mProperty_mIsPrivate ;
+    return p->mProperty_isPrivate ;
   }
 }
 
@@ -13497,7 +13497,7 @@ mProperty_mGlobalConstanteName (),
 mProperty_mResultTypeName (),
 mProperty_mFunctionInstructionList (),
 mProperty_mEndOfFunctionInstructionList (),
-mProperty_mIsPrivate (),
+mProperty_isPrivate (),
 mProperty_mIsUsefull () {
 }
 
@@ -13508,7 +13508,7 @@ cPtr_globalConstantDeclarationAST::cPtr_globalConstantDeclarationAST (const GGS_
                                                                       const GGS_lstring & in_mResultTypeName,
                                                                       const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                                                       const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                      const GGS_bool & in_mIsPrivate,
+                                                                      const GGS_bool & in_isPrivate,
                                                                       const GGS_bool & in_mIsUsefull,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
@@ -13517,14 +13517,14 @@ mProperty_mGlobalConstanteName (),
 mProperty_mResultTypeName (),
 mProperty_mFunctionInstructionList (),
 mProperty_mEndOfFunctionInstructionList (),
-mProperty_mIsPrivate (),
+mProperty_isPrivate (),
 mProperty_mIsUsefull () {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mGlobalConstanteName = in_mGlobalConstanteName ;
   mProperty_mResultTypeName = in_mResultTypeName ;
   mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
   mProperty_mEndOfFunctionInstructionList = in_mEndOfFunctionInstructionList ;
-  mProperty_mIsPrivate = in_mIsPrivate ;
+  mProperty_isPrivate = in_isPrivate ;
   mProperty_mIsUsefull = in_mIsUsefull ;
 }
 
@@ -13547,7 +13547,7 @@ void cPtr_globalConstantDeclarationAST::description (String & ioString,
   ioString.appendCString (", ") ;
   mProperty_mEndOfFunctionInstructionList.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
-  mProperty_mIsPrivate.description (ioString, inIndentation+1) ;
+  mProperty_isPrivate.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mIsUsefull.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
@@ -13557,7 +13557,7 @@ void cPtr_globalConstantDeclarationAST::description (String & ioString,
 
 AbstractPtrClass * cPtr_globalConstantDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_globalConstantDeclarationAST (mProperty_isPredefined, mProperty_mGlobalConstanteName, mProperty_mResultTypeName, mProperty_mFunctionInstructionList, mProperty_mEndOfFunctionInstructionList, mProperty_mIsPrivate, mProperty_mIsUsefull, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_globalConstantDeclarationAST (mProperty_isPredefined, mProperty_mGlobalConstanteName, mProperty_mResultTypeName, mProperty_mFunctionInstructionList, mProperty_mEndOfFunctionInstructionList, mProperty_isPrivate, mProperty_mIsUsefull, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -13571,7 +13571,7 @@ AbstractPtrClass * cPtr_globalConstantDeclarationAST::duplicate (Compiler * inCo
     mProperty_mResultTypeName.printNonNullClassInstanceProperties ("mResultTypeName") ;
     mProperty_mFunctionInstructionList.printNonNullClassInstanceProperties ("mFunctionInstructionList") ;
     mProperty_mEndOfFunctionInstructionList.printNonNullClassInstanceProperties ("mEndOfFunctionInstructionList") ;
-    mProperty_mIsPrivate.printNonNullClassInstanceProperties ("mIsPrivate") ;
+    mProperty_isPrivate.printNonNullClassInstanceProperties ("isPrivate") ;
     mProperty_mIsUsefull.printNonNullClassInstanceProperties ("mIsUsefull") ;
   }
 #endif

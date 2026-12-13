@@ -8996,7 +8996,7 @@ class GGS_globalConstantDeclarationAST : public GGS_semanticDeclarationAST {
 
   public: class GGS_location readProperty_mEndOfFunctionInstructionList (void) const ;
 
-  public: class GGS_bool readProperty_mIsPrivate (void) const ;
+  public: class GGS_bool readProperty_isPrivate (void) const ;
 
   public: class GGS_bool readProperty_mIsUsefull (void) const ;
 
@@ -9005,15 +9005,15 @@ class GGS_globalConstantDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_globalConstantDeclarationAST init_21_isPredefined_21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
-                                                                                                const class GGS_lstring & inOperand1,
-                                                                                                const class GGS_lstring & inOperand2,
-                                                                                                const class GGS__5B_semanticInstructionAST_5D_ & inOperand3,
-                                                                                                const class GGS_location & inOperand4,
-                                                                                                const class GGS_bool & inOperand5,
-                                                                                                const class GGS_bool & inOperand6,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) ;
+  public: static GGS_globalConstantDeclarationAST init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const class GGS_bool & inOperand0,
+                                                                                                         const class GGS_lstring & inOperand1,
+                                                                                                         const class GGS_lstring & inOperand2,
+                                                                                                         const class GGS__5B_semanticInstructionAST_5D_ & inOperand3,
+                                                                                                         const class GGS_location & inOperand4,
+                                                                                                         const class GGS_bool & inOperand5,
+                                                                                                         const class GGS_bool & inOperand6,
+                                                                                                         Compiler * inCompiler
+                                                                                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_globalConstantDeclarationAST & inOperand) const ;
 
@@ -9050,14 +9050,14 @@ class cPtr_globalConstantDeclarationAST : public cPtr_semanticDeclarationAST {
   #endif
 
 //--------------------------------- Initializers
-  public: void globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
-                                                                                          const class GGS_lstring & inOperand1,
-                                                                                          const class GGS_lstring & inOperand2,
-                                                                                          const class GGS__5B_semanticInstructionAST_5D_ & inOperand3,
-                                                                                          const class GGS_location & inOperand4,
-                                                                                          const class GGS_bool & inOperand5,
-                                                                                          const class GGS_bool & inOperand6,
-                                                                                          Compiler * inCompiler) ;
+  public: void globalConstantDeclarationAST_init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const class GGS_bool & inOperand0,
+                                                                                                   const class GGS_lstring & inOperand1,
+                                                                                                   const class GGS_lstring & inOperand2,
+                                                                                                   const class GGS__5B_semanticInstructionAST_5D_ & inOperand3,
+                                                                                                   const class GGS_location & inOperand4,
+                                                                                                   const class GGS_bool & inOperand5,
+                                                                                                   const class GGS_bool & inOperand6,
+                                                                                                   Compiler * inCompiler) ;
 
 
 //--- Extension func keyRepresentation
@@ -9099,7 +9099,7 @@ class cPtr_globalConstantDeclarationAST : public cPtr_semanticDeclarationAST {
   public: GGS_lstring mProperty_mResultTypeName ;
   public: GGS__5B_semanticInstructionAST_5D_ mProperty_mFunctionInstructionList ;
   public: GGS_location mProperty_mEndOfFunctionInstructionList ;
-  public: GGS_bool mProperty_mIsPrivate ;
+  public: GGS_bool mProperty_isPrivate ;
   public: GGS_bool mProperty_mIsUsefull ;
 
 
@@ -9112,7 +9112,7 @@ class cPtr_globalConstantDeclarationAST : public cPtr_semanticDeclarationAST {
                                              const GGS_lstring & in_mResultTypeName,
                                              const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
                                              const GGS_location & in_mEndOfFunctionInstructionList,
-                                             const GGS_bool & in_mIsPrivate,
+                                             const GGS_bool & in_isPrivate,
                                              const GGS_bool & in_mIsUsefull,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;

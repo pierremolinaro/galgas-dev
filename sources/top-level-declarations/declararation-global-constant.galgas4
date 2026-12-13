@@ -1,4 +1,5 @@
-//--------------------------------------------------------------------------------------------------//
+//--------------------------------------------------------------------------------------------------
+//
 //  MIT License
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software
@@ -50,7 +51,7 @@ syntax extension galgas4InstructionsSyntax {
       resultTypeName,
       functionInstructionList,
       endOfFunctionInstructionList,
-      false, // Private
+      !isPrivate: false,
       false
     )
   }
@@ -85,7 +86,7 @@ syntax extension galgas4InstructionsSyntax {
       resultTypeName,
       functionInstructionList,
       endOfFunctionInstructionList,
-      true, // Private
+      !isPrivate: true,
       false
     )
   }
@@ -103,7 +104,7 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   private let @lstring mResultTypeName
   private let [@semanticInstructionAST] mFunctionInstructionList
   private let @location mEndOfFunctionInstructionList
-  private let @bool mIsPrivate
+  private let @bool isPrivate #initArgLabel
   private let @bool mIsUsefull
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -124,7 +125,7 @@ final class @globalConstantDeclarationAST : @semanticDeclarationAST {
   //--- Result type
     !?ioTypeMap.makeEntry (self.mResultTypeName, ?let @unifiedTypeMapEntry resultType)
   //--- Enter constant in global constant map
-    !?ioSemanticContext.mGlobalConstantMap.insert (self.mGlobalConstanteName, resultType, self.mIsPrivate)
+    !?ioSemanticContext.mGlobalConstantMap.insert (self.mGlobalConstanteName, resultType, self.isPrivate)
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

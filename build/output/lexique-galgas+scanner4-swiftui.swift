@@ -851,7 +851,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
     }else if scanningOk && (self.testForInputString ("//", advance: true)) {
       if scanningOk && (self.testForInputChar (33)) {
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:65533)) {
+          if scanningOk && (self.notTestForInputString (["\n"], advanceOnMatch: true, error: &scanningOk)) {
           }else{
             loop = false
           }
@@ -860,7 +860,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         tokenCode = galgasScanner4_1_commentMark
       }else{
         while (loop && scanningOk) {
-          if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:1114111)) {
+          if scanningOk && (self.notTestForInputString (["\n"], advanceOnMatch: true, error: &scanningOk)) {
           }else{
             loop = false
           }

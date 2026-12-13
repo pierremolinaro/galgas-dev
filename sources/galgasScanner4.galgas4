@@ -213,6 +213,8 @@ lexique galgasScanner4 {
       error hexDigitError
     end
   }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   rule '0'->'9' {
     enterCharacterIntoString (!?tokenString !* )
@@ -422,17 +424,19 @@ lexique galgasScanner4 {
 
   case $comment$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
   case $commentMark$ style commentStyle #nonAtomicSelection #errorMessage "a comment"
-  
+ 
+  #errorMessage incorrect_line_comment : "incorrect line comment"
+ 
   rule "//" {
     select
     case '!' :
       repeat
-      while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{FFFD}' :
+      while ~ ("\n") error incorrect_line_comment :
       end
       drop $commentMark$
     default
       repeat
-      while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{10FFFF}' :
+      while ~ ("\n") error incorrect_line_comment :
       end
       drop $comment$
     end
