@@ -55,19 +55,10 @@ mDiscardStartString (inOperand.mDiscardStartString) {
 //--------------------------------------------------------------------------------------------------
 
 Lexique::Lexique (Compiler * inCallerCompiler,
-                  const String & inSourceFileName,
-                  const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                  const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                  const TemplateDelimiter inTemplateReplacementArray [],
-                  const int32_t inTemplateReplacementArrayCount
+                  const String & inSourceFileName
                   COMMA_LOCATION_ARGS) :
 Compiler (inCallerCompiler COMMA_THERE),
 mIndexingDictionary (nullptr),
-mTemplateTextMode (false),
-mEnterCodeModeString (inOpenTemplateDelimiter),
-mExitCodeModeString (inCloseTemplateDelimiter),
-mTemplateReplacementArray (inTemplateReplacementArray),
-mTemplateReplacementArrayCount (inTemplateReplacementArrayCount),
 mFirstToken (nullptr),
 mLastToken (nullptr),
 mCurrentTokenPtr (nullptr),
@@ -109,19 +100,10 @@ mLatexNextCharacterToEnterIndex (0) {
 
 Lexique::Lexique (Compiler * inCallerCompiler,
                   const String & inSourceString,
-                  const String & inStringForError,
-                  const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                  const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                  const TemplateDelimiter inTemplateReplacementArray [],
-                  const int32_t inTemplateReplacementArrayCount
+                  const String & inStringForError
                   COMMA_LOCATION_ARGS) :
 Compiler (inCallerCompiler COMMA_THERE),
 mIndexingDictionary (nullptr),
-mTemplateTextMode (false),
-mEnterCodeModeString (inOpenTemplateDelimiter),
-mExitCodeModeString (inCloseTemplateDelimiter),
-mTemplateReplacementArray (inTemplateReplacementArray),
-mTemplateReplacementArrayCount (inTemplateReplacementArrayCount),
 mFirstToken (nullptr),
 mLastToken (nullptr),
 mCurrentTokenPtr (nullptr),
@@ -252,9 +234,7 @@ void Lexique::enterTokenFromPointer (cToken * inToken) {
 //--------------------------------------------------------------------------------------------------
 
 void Lexique::resetForSecondPass (void) {
-//  mTemplateTextMode = mExitCodeModeString.size () > 0 ;
   mCurrentLocation.resetWithSourceText (sourceText ()) ;
-  mTemplateTextMode = mExitCodeModeString.size () > 0 ;
   mCurrentChar = sourceText ().readCharOrNul (0 COMMA_HERE) ;
   mPreviousChar = utf32 ('\0') ;
   mCurrentTokenPtr = mFirstToken ;
@@ -266,31 +246,6 @@ void Lexique::resetForSecondPass (void) {
     mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;
     mCurrentLocation = mCurrentTokenPtr->mEndLocation ;
   }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Template Delimiter Scanning
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
-int32_t Lexique::findTemplateDelimiterIndex (const TemplateDelimiter * inTemplateDelimiterArray,
-                                             const int32_t inTemplateDelimiterArrayLength) {
-  int32_t templateIndex = 0 ;
-  bool found = false ;
-
-  while ((templateIndex < inTemplateDelimiterArrayLength) && ! found) {
-    found = testForInputUTF32String (inTemplateDelimiterArray [templateIndex].mStartString,
-                                     inTemplateDelimiterArray [templateIndex].mDiscardStartString) ;
-    templateIndex += 1 ;
-  }
-  templateIndex -= 1 ;
-  if (! found) {
-    templateIndex = -1 ;
-  }
-  return templateIndex ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -309,7 +264,6 @@ void Lexique::performLexicalAnalysis (void) {
   if (executionModeIsLexicalAnalysisOnly ()) {
     gCout.appendCString ("*** PERFORM LEXICAL ANALYSIS ONLY (--mode=lexical-only option) ***\n") ;
   }
-  mTemplateTextMode = mExitCodeModeString.size () > 0 ;
   bool loop = true ;
   while (loop) {
     loop = parseLexicalToken () ;

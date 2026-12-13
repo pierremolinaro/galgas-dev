@@ -8800,8 +8800,6 @@ class DownEnumerator_lexicalExplicitTokenListMap final {
 
   public: class GGS_bool current_atomicSelection (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_isEndOfTemplateMark (LOCATION_ARGS) const ;
-
   public: class GGS_lexicalExplicitTokenListMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2E_element>> mInfoArray ;
@@ -8827,7 +8825,6 @@ class UpEnumerator_lexicalExplicitTokenListMap final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_lstring current_mTerminal (LOCATION_ARGS) const ;
   public: class GGS_bool current_atomicSelection (LOCATION_ARGS) const ;
-  public: class GGS_bool current_isEndOfTemplateMark (LOCATION_ARGS) const ;
   public: class GGS_lexicalExplicitTokenListMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_lexicalExplicitTokenListMap_2E_element>> mInfoArray ;
@@ -8903,7 +8900,6 @@ class GGS_lexicalExplicitTokenListMap final : public AC_GALGAS_root {
   public: void setter_insertKey (class GGS_lstring constinArgument0,
                                  class GGS_lstring constinArgument1,
                                  class GGS_bool constinArgument2,
-                                 class GGS_bool constinArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -8911,11 +8907,6 @@ class GGS_lexicalExplicitTokenListMap final : public AC_GALGAS_root {
                                                 class GGS_string constinArgument1,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setIsEndOfTemplateMarkForKey (class GGS_bool constinArgument0,
-                                                    class GGS_string constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMTerminalForKey (class GGS_lstring constinArgument0,
                                           class GGS_string constinArgument1,
@@ -8927,7 +8918,6 @@ class GGS_lexicalExplicitTokenListMap final : public AC_GALGAS_root {
   public: void method_searchKey (class GGS_lstring constinArgument0,
                                  class GGS_lstring & outArgument1,
                                  class GGS_bool & outArgument2,
-                                 class GGS_bool & outArgument3,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -8946,10 +8936,6 @@ class GGS_lexicalExplicitTokenListMap final : public AC_GALGAS_root {
   public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
                                                const class GGS_u_33__32_ & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isEndOfTemplateMarkForKey (const class GGS_string & constinOperand0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
@@ -9014,11 +9000,6 @@ class GGS_lexicalExplicitTokenListMap_2E_element final : public AC_GALGAS_root {
     return mProperty_atomicSelection ;
   }
 
-  public: GGS_bool mProperty_isEndOfTemplateMark ;
-  public: inline GGS_bool readProperty_isEndOfTemplateMark (void) const {
-    return mProperty_isEndOfTemplateMark ;
-  }
-
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -9039,18 +9020,13 @@ class GGS_lexicalExplicitTokenListMap_2E_element final : public AC_GALGAS_root {
     mProperty_atomicSelection = inValue ;
   }
 
-  public: inline void setter_setIsEndOfTemplateMark (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_isEndOfTemplateMark = inValue ;
-  }
-
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
   public: GGS_lexicalExplicitTokenListMap_2E_element (const GGS_lstring & in_lkey,
                                                       const GGS_lstring & in_mTerminal,
-                                                      const GGS_bool & in_atomicSelection,
-                                                      const GGS_bool & in_isEndOfTemplateMark) ;
+                                                      const GGS_bool & in_atomicSelection) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lexicalExplicitTokenListMap_2E_element (const GGS_lexicalExplicitTokenListMap_2E_element & inSource) ;
@@ -9061,12 +9037,11 @@ class GGS_lexicalExplicitTokenListMap_2E_element final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalExplicitTokenListMap_2E_element init_21__21__21_atomicSelection_21_isEndOfTemplateMark (const class GGS_lstring & inOperand0,
-                                                                                                                    const class GGS_lstring & inOperand1,
-                                                                                                                    const class GGS_bool & inOperand2,
-                                                                                                                    const class GGS_bool & inOperand3,
-                                                                                                                    Compiler * inCompiler
-                                                                                                                    COMMA_LOCATION_ARGS) ;
+  public: static GGS_lexicalExplicitTokenListMap_2E_element init_21__21__21_atomicSelection (const class GGS_lstring & inOperand0,
+                                                                                             const class GGS_lstring & inOperand1,
+                                                                                             const class GGS_bool & inOperand2,
+                                                                                             Compiler * inCompiler
+                                                                                             COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;

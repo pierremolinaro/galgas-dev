@@ -33,8 +33,6 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
   private let @string mStartSymbolName
   private let @bool mHasTranslateFeature
   private let @string mCppFileContents
-  private let @stringset mTemplateUnicodeStringToGenerate
-  private let [@templateReplacementAST] mTemplateReplacementList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -73,12 +71,8 @@ final class @grammarForGeneration : @semanticDeclarationWithHeaderForGeneration 
       end
     end
   //---
-//    outImplementation = self.mCppFileContents
     outImplementation = grammarImplementation (
       self.mGrammarName,
-      self.mGrammarName.identifierRepresentation,
-      self.mTemplateUnicodeStringToGenerate,
-      self.mTemplateReplacementList,
       self.mCppFileContents
     )
   }
@@ -231,41 +225,13 @@ end
 //--------------------------------------------------------------------------------------------------
 
 private func grammarImplementation (@string GRAMMAR_NAME,
-                                    ?@string GRAMMAR_IDENTIFIER,
-                                    ?@stringset UNICODE_STRINGS_SET,
-                                    ?[@templateReplacementAST] TEMPLATE_REPLACEMENT_LIST,
                                     ?@string CPP_IMPLEMENTATION_STRING) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Grammar #(!GRAMMAR_NAME)#: Unicode strings
 //--------------------------------------------------------------------------------------------------
-#(
-  for (key) in UNICODE_STRINGS_SET do
-   if key.count > 0 then
-   )#\n//--- Unicode string for '$#(!key.utf8RepresentationWithoutDelimiters)#$'\n#(
-   )#static const std::initializer_list <utf32> kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!key.identifierRepresentation)# = #( !key.utf32Representation (!withZeroTerminator: false))# ;\n#(
-   end
-  end
-)#
-//--------------------------------------------------------------------------------------------------
-//   Grammar #(!GRAMMAR_NAME)#: template Replacements
-//--------------------------------------------------------------------------------------------------
 
-#( for (rep) in TEMPLATE_REPLACEMENT_LIST
-    before )#static const TemplateDelimiter #(!GRAMMAR_IDENTIFIER)#_kTemplateReplacementArray [#(!TEMPLATE_REPLACEMENT_LIST.count.string)#] = {\n#(
-    do
-      )#  TemplateDelimiter (kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!rep.mMatchString.string.identifierRepresentation)#, #(!rep.mMatchString.string.count.string)#, #(
-      )#kUnicodeString_#(!GRAMMAR_IDENTIFIER)#_#(!rep.mReplacementString.string.identifierRepresentation)#, #(!rep.mReplacementString.string.count.string)#, #(
-      if rep.mReplacementFunction.string.count == 0 then
-        )#nullptr#(
-      else
-        )#scanner_routine_#(!rep.mReplacementFunction.string
-      end
-      )#, true)#(
-    between )#,\n#(
-    after )#\n} ;\n#(
-  end
-!CPP_IMPLEMENTATION_STRING)#
+#(!CPP_IMPLEMENTATION_STRING)#
 """
 }
 

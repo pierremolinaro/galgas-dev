@@ -239,9 +239,6 @@ class GGS_string function_grammarZone_33_HeaderGalgas_33_ (const class GGS_strin
 
 class GGS_string function_grammarImplementation (const class GGS_string & constinArgument0,
                                                  const class GGS_string & constinArgument1,
-                                                 const class GGS_stringset & constinArgument2,
-                                                 const class GGS__5B_templateReplacementAST_5D_ & constinArgument3,
-                                                 const class GGS_string & constinArgument4,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 

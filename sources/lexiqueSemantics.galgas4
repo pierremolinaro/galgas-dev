@@ -22,7 +22,6 @@ struct @terminalAST {
   public let @lstring mTerminalName
   public let [@lexicalSentValue] mSentAttributeList
   public let @string mSyntaxErrorMessage
-  public let @bool isEndOfTemplateMark #initArgLabel
   public let @bool atomicSelection #initArgLabel // True if atomic selection in source editor
   public let @u32 mStyleIndex // 0 if default style
 }
@@ -32,7 +31,6 @@ struct @terminalAST {
 map @lexicalExplicitTokenListMap {
   public let @lstring mTerminal
   public let @bool atomicSelection #initArgLabel // True if atomic selection in source editor
-  public let @bool isEndOfTemplateMark #initArgLabel
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in the list"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
 }

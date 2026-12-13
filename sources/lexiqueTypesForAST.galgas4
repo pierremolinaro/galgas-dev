@@ -23,24 +23,6 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-//struct @templateDelimitor2AST {
-//  public let @lstring mStartString
-//  public let @bool nonAtomicSelection #initArgLabel
-//  public let @bool mTemplateEndMark
-//  public let @bool mPreserved
-//  public let @lstring mEndString
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-struct @templateReplacementAST {
-  public let @lstring mMatchString
-  public let @lstring mReplacementString
-  public let @lstring mReplacementFunction
-}
-
-//--------------------------------------------------------------------------------------------------
-
 struct @lexicalMessageDeclarationAST {
   public let @lstring mMessageName
   public let @lstring mMessageValue
@@ -61,7 +43,6 @@ struct @terminalDeclarationAST {
   public let @lstring mSyntaxErrorMessage
   public let @lstring mStyle // Empty string if no style
   public let @bool nonAtomicSelection #initArgLabel
-  public let @bool isEndOfTemplateMark #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -70,7 +51,6 @@ struct @lexicalListEntryAST {
   public let @lstring mEntrySpelling
   public let @lstring mTerminalSpelling
   public let @bool nonAtomicSelection #initArgLabel
-  public let @bool isEndOfTemplateMark #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

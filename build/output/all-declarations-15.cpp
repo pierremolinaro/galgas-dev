@@ -1,75 +1,5 @@
 #include "all-declarations-15.h"
 //--------------------------------------------------------------------------------------------------
-//   Function project_header
-//--------------------------------------------------------------------------------------------------
-
-GGS_string function_project_5F_header (const GGS_string & constinArgument_VERSION_5F_STRING,
-                                       Compiler * inCompiler
-                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//     Project common header file                                                                \n//--------------------------------------------------------------------------------------------------\n\n#pragma once\n\n//--------------------------------------------------------------------------------------------------\n\n#define PROJECT_VERSION_STRING \"") ;
-  str0.plusAssignOperation (constinArgument_VERSION_5F_STRING, inCompiler COMMA_HERE) ;
-  str0.appendCString ("\"\n\n//--------------------------------------------------------------------------------------------------\n\n") ;
-  result = str0 ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Function makefile_info_plist
-//--------------------------------------------------------------------------------------------------
-
-GGS_string function_makefile_5F_info_5F_plist (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                               const GGS_string & constinArgument_APPLICATION_5F_BUNDLE_5F_BASE,
-                                               const GGS_string & constinArgument_VERSION_5F_STRING,
-                                               const GGS_stringset & constinArgument_HANDLED_5F_EXTENSION_5F_SET,
-                                               const GGS_string & constinArgument_MACOSX_5F_DEPLOYMENT_5F_TARGET,
-                                               Compiler * inCompiler
-                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
-  GGS_string str0 ("<\?xml version=\"1.0\" encoding=\"UTF-8\"\?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n <key>CFBundleDevelopmentRegion</key>\n <string>English</string>\n <key>CFBundleExecutable</key>\n <string>${EXECUTABLE_NAME}</string>\n <key>CFBundleIconFile</key>\n <string>application_icns</string>\n <key>CFBundleIdentifier</key>\n <string>") ;
-  str0.plusAssignOperation (constinArgument_APPLICATION_5F_BUNDLE_5F_BASE, inCompiler COMMA_HERE) ;
-  str0.appendCString (".") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n <key>CFBundleInfoDictionaryVersion</key>\n <string>6.0</string>\n <key>CFBundleName</key>\n <string>${PRODUCT_NAME}</string>\n <key>CFBundlePackageType</key>\n <string>APPL</string>\n <key>LSMinimumSystemVersion</key>\n <string>") ;
-  str0.plusAssignOperation (constinArgument_MACOSX_5F_DEPLOYMENT_5F_TARGET, inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n <key>CFBundleShortVersionString</key>\n <string>") ;
-  str0.plusAssignOperation (constinArgument_VERSION_5F_STRING, inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n <key>NSMainNibFile</key>\n <string>MainMenu</string>\n <key>NSPrincipalClass</key>\n <string>NSApplication</string>\n <key>CFBundleDocumentTypes</key>\n <array>\n") ;
-  UpEnumerator_stringset enumerator_48902 (constinArgument_HANDLED_5F_EXTENSION_5F_SET) ;
-  while (enumerator_48902.hasCurrentObject ()) {
-  str0.appendCString ("  <dict>\n			<key>CFBundleTypeIconFile</key>\n			<string>") ;
-  str0.plusAssignOperation (enumerator_48902.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString ("_icns</string>\n      <key>CFBundleTypeIconSystemGenerated</key>\n      <integer>0</integer>\n      <key>CFBundleTypeName</key>\n      <string>") ;
-  str0.plusAssignOperation (enumerator_48902.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString (" Source</string>\n      <key>CFBundleTypeRole</key>\n      <string>Editor</string>\n      <key>LSHandlerRank</key>\n      <string>Default</string>\n      <key>LSItemContentTypes</key>\n      <array>\n        <string>$(PRODUCT_BUNDLE_IDENTIFIER).") ;
-  str0.plusAssignOperation (enumerator_48902.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n      </array>\n  </dict>\n") ;
-    enumerator_48902.gotoNextObject () ;
-  }
-  str0.appendCString ("\n </array>\n <key>UTExportedTypeDeclarations</key>\n <array>\n") ;
-  UpEnumerator_stringset enumerator_49499 (constinArgument_HANDLED_5F_EXTENSION_5F_SET) ;
-  while (enumerator_49499.hasCurrentObject ()) {
-  str0.appendCString ("  <dict>\n    <key>UTTypeConformsTo</key>\n    <array>\n      <string>public.text</string>\n    </array>\n    <key>UTTypeDescription</key>\n    <string>") ;
-  str0.plusAssignOperation (enumerator_49499.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n    <key>UTTypeIcons</key>\n    <dict>\n      <key>UTTypeIconBadgeName</key>\n      <string>") ;
-  str0.plusAssignOperation (enumerator_49499.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString ("_icns</string>\n    </dict>\n    <key>UTTypeIdentifier</key>\n    <string>$(PRODUCT_BUNDLE_IDENTIFIER).") ;
-  str0.plusAssignOperation (enumerator_49499.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n    <key>UTTypeTagSpecification</key>\n    <dict>\n      <key>public.filename-extension</key>\n      <array>\n        <string>") ;
-  str0.plusAssignOperation (enumerator_49499.current (HERE), inCompiler COMMA_HERE) ;
-  str0.appendCString ("</string>\n      </array>\n    </dict>\n  </dict>\n") ;
-    enumerator_49499.gotoNextObject () ;
-  }
-  str0.appendCString ("\n </array>\n</dict>\n</plist>\n") ;
-  result = str0 ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
 //   Function json_file_list
 //--------------------------------------------------------------------------------------------------
 
@@ -8851,5 +8781,30 @@ void cPtr_terminalCheckInstructionAST::method_analyzeSyntaxInstruction (const GG
   const GGS_terminalCheckInstructionAST temp_26 = this ;
   const GGS_terminalCheckInstructionAST temp_27 = this ;
   ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_terminalCheckInstructionForGeneration::init_21__21__21__21__21__21__21_ (temp_23.readProperty_mInstructionLocation (), temp_24.readProperty_mTerminalName (), constinArgument_inLexiqueName, var_terminalCheckAssignementList_6599, temp_25.readProperty_mIndexingKeyList (), temp_26.readProperty_mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor (), temp_27.readProperty_mGrammarInstructionSyntaxDirectedTranslationToken (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 173)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @terminalInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_terminalInstructionForGrammarAnalysis::method_tikzNodeForSyntaxInstruction (GGS__5B_row_5D_ & ioArgument_ioRowList,
+                                                                                      const GGS_u_33__32_ constinArgument_inRow,
+                                                                                      GGS_u_33__32_ & ioArgument_ioColumn,
+                                                                                      GGS_string & ioArgument_ioCurrentNode,
+                                                                                      GGS_string & ioArgument_ioArrowShape,
+                                                                                      GGS_string & ioArgument_ioArrows,
+                                                                                      GGS_u_33__32_ & /* ioArgument__5F_ioMaxUsedRowIndex */,
+                                                                                      const GGS_bool /* constinArgument__5F_inDebug */,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string var_nodeName_9861 ;
+  {
+  const GGS_terminalInstructionForGrammarAnalysis temp_0 = this ;
+  extensionSetter_appendRow (ioArgument_ioRowList, GGS_string ("[terminal] {").add_operation (function_escapeForTex (temp_0.readProperty_mTerminalSymbolName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 207)), inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 207)).add_operation (GGS_string ("}"), inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 207)), constinArgument_inRow, ioArgument_ioColumn, var_nodeName_9861, inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 206)) ;
+  }
+  ioArgument_ioArrows.plusAssignOperation(GGS_string ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)).add_operation (GGS_string (") "), inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)).add_operation (var_nodeName_9861, inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)).add_operation (GGS_string (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)), inCompiler  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 212)) ;
+  ioArgument_ioCurrentNode = var_nodeName_9861 ;
+  ioArgument_ioArrowShape = GGS_string ("--") ;
+  ioArgument_ioColumn.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-terminal.galgas4", 215)) ;
 }
 

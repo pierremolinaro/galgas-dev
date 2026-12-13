@@ -7151,8 +7151,7 @@ const GALGAS_TypeDescriptor * GGS__5B_lexicalListEntryAST_5D_::staticTypeDescrip
 GGS_lexicalListEntryAST::GGS_lexicalListEntryAST (void) :
 mProperty_mEntrySpelling (),
 mProperty_mTerminalSpelling (),
-mProperty_nonAtomicSelection (),
-mProperty_isEndOfTemplateMark () {
+mProperty_nonAtomicSelection () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7160,8 +7159,7 @@ mProperty_isEndOfTemplateMark () {
 GGS_lexicalListEntryAST::GGS_lexicalListEntryAST (const GGS_lexicalListEntryAST & inSource) :
 mProperty_mEntrySpelling (inSource.mProperty_mEntrySpelling),
 mProperty_mTerminalSpelling (inSource.mProperty_mTerminalSpelling),
-mProperty_nonAtomicSelection (inSource.mProperty_nonAtomicSelection),
-mProperty_isEndOfTemplateMark (inSource.mProperty_isEndOfTemplateMark) {
+mProperty_nonAtomicSelection (inSource.mProperty_nonAtomicSelection) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7170,24 +7168,21 @@ GGS_lexicalListEntryAST & GGS_lexicalListEntryAST::operator = (const GGS_lexical
   mProperty_mEntrySpelling = inSource.mProperty_mEntrySpelling ;
   mProperty_mTerminalSpelling = inSource.mProperty_mTerminalSpelling ;
   mProperty_nonAtomicSelection = inSource.mProperty_nonAtomicSelection ;
-  mProperty_isEndOfTemplateMark = inSource.mProperty_isEndOfTemplateMark ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lexicalListEntryAST GGS_lexicalListEntryAST::init_21__21__21_nonAtomicSelection_21_isEndOfTemplateMark (const GGS_lstring & in_mEntrySpelling,
-                                                                                                            const GGS_lstring & in_mTerminalSpelling,
-                                                                                                            const GGS_bool & in_nonAtomicSelection,
-                                                                                                            const GGS_bool & in_isEndOfTemplateMark,
-                                                                                                            Compiler * inCompiler
-                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+GGS_lexicalListEntryAST GGS_lexicalListEntryAST::init_21__21__21_nonAtomicSelection (const GGS_lstring & in_mEntrySpelling,
+                                                                                     const GGS_lstring & in_mTerminalSpelling,
+                                                                                     const GGS_bool & in_nonAtomicSelection,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalListEntryAST result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mEntrySpelling = in_mEntrySpelling ;
   result.mProperty_mTerminalSpelling = in_mTerminalSpelling ;
   result.mProperty_nonAtomicSelection = in_nonAtomicSelection ;
-  result.mProperty_isEndOfTemplateMark = in_isEndOfTemplateMark ;
   return result ;
 }
 
@@ -7200,18 +7195,16 @@ void GGS_lexicalListEntryAST::setInitializedProperties (Compiler * /* inCompiler
 
 GGS_lexicalListEntryAST::GGS_lexicalListEntryAST (const GGS_lstring & inOperand0,
                                                   const GGS_lstring & inOperand1,
-                                                  const GGS_bool & inOperand2,
-                                                  const GGS_bool & inOperand3) :
+                                                  const GGS_bool & inOperand2) :
 mProperty_mEntrySpelling (inOperand0),
 mProperty_mTerminalSpelling (inOperand1),
-mProperty_nonAtomicSelection (inOperand2),
-mProperty_isEndOfTemplateMark (inOperand3) {
+mProperty_nonAtomicSelection (inOperand2) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_lexicalListEntryAST::isValid (void) const {
-  return mProperty_mEntrySpelling.isValid () && mProperty_mTerminalSpelling.isValid () && mProperty_nonAtomicSelection.isValid () && mProperty_isEndOfTemplateMark.isValid () ;
+  return mProperty_mEntrySpelling.isValid () && mProperty_mTerminalSpelling.isValid () && mProperty_nonAtomicSelection.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7220,7 +7213,6 @@ void GGS_lexicalListEntryAST::drop (void) {
   mProperty_mEntrySpelling.drop () ;
   mProperty_mTerminalSpelling.drop () ;
   mProperty_nonAtomicSelection.drop () ;
-  mProperty_isEndOfTemplateMark.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7236,8 +7228,6 @@ void GGS_lexicalListEntryAST::description (String & ioString,
     mProperty_mTerminalSpelling.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_nonAtomicSelection.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_isEndOfTemplateMark.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }
@@ -9159,7 +9149,6 @@ GGS_terminalAST::GGS_terminalAST (void) :
 mProperty_mTerminalName (),
 mProperty_mSentAttributeList (),
 mProperty_mSyntaxErrorMessage (),
-mProperty_isEndOfTemplateMark (),
 mProperty_atomicSelection (),
 mProperty_mStyleIndex () {
 }
@@ -9170,7 +9159,6 @@ GGS_terminalAST::GGS_terminalAST (const GGS_terminalAST & inSource) :
 mProperty_mTerminalName (inSource.mProperty_mTerminalName),
 mProperty_mSentAttributeList (inSource.mProperty_mSentAttributeList),
 mProperty_mSyntaxErrorMessage (inSource.mProperty_mSyntaxErrorMessage),
-mProperty_isEndOfTemplateMark (inSource.mProperty_isEndOfTemplateMark),
 mProperty_atomicSelection (inSource.mProperty_atomicSelection),
 mProperty_mStyleIndex (inSource.mProperty_mStyleIndex) {
 }
@@ -9181,7 +9169,6 @@ GGS_terminalAST & GGS_terminalAST::operator = (const GGS_terminalAST & inSource)
   mProperty_mTerminalName = inSource.mProperty_mTerminalName ;
   mProperty_mSentAttributeList = inSource.mProperty_mSentAttributeList ;
   mProperty_mSyntaxErrorMessage = inSource.mProperty_mSyntaxErrorMessage ;
-  mProperty_isEndOfTemplateMark = inSource.mProperty_isEndOfTemplateMark ;
   mProperty_atomicSelection = inSource.mProperty_atomicSelection ;
   mProperty_mStyleIndex = inSource.mProperty_mStyleIndex ;
   return *this ;
@@ -9189,20 +9176,18 @@ GGS_terminalAST & GGS_terminalAST::operator = (const GGS_terminalAST & inSource)
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_terminalAST GGS_terminalAST::init_21__21__21__21_isEndOfTemplateMark_21_atomicSelection_21_ (const GGS_lstring & in_mTerminalName,
-                                                                                                 const GGS__5B_lexicalSentValue_5D_ & in_mSentAttributeList,
-                                                                                                 const GGS_string & in_mSyntaxErrorMessage,
-                                                                                                 const GGS_bool & in_isEndOfTemplateMark,
-                                                                                                 const GGS_bool & in_atomicSelection,
-                                                                                                 const GGS_u_33__32_ & in_mStyleIndex,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+GGS_terminalAST GGS_terminalAST::init_21__21__21__21_atomicSelection_21_ (const GGS_lstring & in_mTerminalName,
+                                                                          const GGS__5B_lexicalSentValue_5D_ & in_mSentAttributeList,
+                                                                          const GGS_string & in_mSyntaxErrorMessage,
+                                                                          const GGS_bool & in_atomicSelection,
+                                                                          const GGS_u_33__32_ & in_mStyleIndex,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_terminalAST result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mTerminalName = in_mTerminalName ;
   result.mProperty_mSentAttributeList = in_mSentAttributeList ;
   result.mProperty_mSyntaxErrorMessage = in_mSyntaxErrorMessage ;
-  result.mProperty_isEndOfTemplateMark = in_isEndOfTemplateMark ;
   result.mProperty_atomicSelection = in_atomicSelection ;
   result.mProperty_mStyleIndex = in_mStyleIndex ;
   return result ;
@@ -9219,20 +9204,18 @@ GGS_terminalAST::GGS_terminalAST (const GGS_lstring & inOperand0,
                                   const GGS__5B_lexicalSentValue_5D_ & inOperand1,
                                   const GGS_string & inOperand2,
                                   const GGS_bool & inOperand3,
-                                  const GGS_bool & inOperand4,
-                                  const GGS_u_33__32_ & inOperand5) :
+                                  const GGS_u_33__32_ & inOperand4) :
 mProperty_mTerminalName (inOperand0),
 mProperty_mSentAttributeList (inOperand1),
 mProperty_mSyntaxErrorMessage (inOperand2),
-mProperty_isEndOfTemplateMark (inOperand3),
-mProperty_atomicSelection (inOperand4),
-mProperty_mStyleIndex (inOperand5) {
+mProperty_atomicSelection (inOperand3),
+mProperty_mStyleIndex (inOperand4) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_terminalAST::isValid (void) const {
-  return mProperty_mTerminalName.isValid () && mProperty_mSentAttributeList.isValid () && mProperty_mSyntaxErrorMessage.isValid () && mProperty_isEndOfTemplateMark.isValid () && mProperty_atomicSelection.isValid () && mProperty_mStyleIndex.isValid () ;
+  return mProperty_mTerminalName.isValid () && mProperty_mSentAttributeList.isValid () && mProperty_mSyntaxErrorMessage.isValid () && mProperty_atomicSelection.isValid () && mProperty_mStyleIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9241,7 +9224,6 @@ void GGS_terminalAST::drop (void) {
   mProperty_mTerminalName.drop () ;
   mProperty_mSentAttributeList.drop () ;
   mProperty_mSyntaxErrorMessage.drop () ;
-  mProperty_isEndOfTemplateMark.drop () ;
   mProperty_atomicSelection.drop () ;
   mProperty_mStyleIndex.drop () ;
 }
@@ -9259,8 +9241,6 @@ void GGS_terminalAST::description (String & ioString,
     mProperty_mSentAttributeList.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mSyntaxErrorMessage.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_isEndOfTemplateMark.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_atomicSelection.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
@@ -10146,34 +10126,18 @@ mLexicalAttribute_uint_33__32_value () {
 //--------------------------------------------------------------------------------------------------
 
 Lexique_projectComponentScanner::Lexique_projectComponentScanner (Compiler * inCallerCompiler,
-                                                                  const String & inSourceFileName,
-                                                                  const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                                                  const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                                                  const TemplateDelimiter inTemplateReplacementArray [],
-                                                                  const int32_t inTemplateReplacementArrayCount
+                                                                  const String & inSourceFileName
                                                                   COMMA_LOCATION_ARGS) :
-Lexique (
-  inCallerCompiler, inSourceFileName,
-  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
-  inTemplateReplacementArray, inTemplateReplacementArrayCount
-  COMMA_THERE) {
+Lexique (inCallerCompiler, inSourceFileName COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 Lexique_projectComponentScanner::Lexique_projectComponentScanner (Compiler * inCallerCompiler,
                                                                   const String & inSourceString,
-                                                                  const String & inStringForError,
-                                                                  const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                                                  const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                                                  const TemplateDelimiter inTemplateReplacementArray [],
-                                                                  const int32_t inTemplateReplacementArrayCount
+                                                                  const String & inStringForError
                                                                   COMMA_LOCATION_ARGS) :
-Lexique (
-  inCallerCompiler, inSourceString, inStringForError,
-  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
-  inTemplateReplacementArray, inTemplateReplacementArrayCount
-  COMMA_THERE) {
+Lexique (inCallerCompiler, inSourceString, inStringForError COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11033,51 +10997,6 @@ void Lexique_projectComponentScanner::internalParseLexicalToken (cTokenFor_proje
 bool Lexique_projectComponentScanner::parseLexicalToken (void) {
   cTokenFor_projectComponentScanner token ;
   token.mTokenCode = -1 ;
-//--- Loop until found token or reached end of text
-  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
-  //--- Reached open delimiter in text mode ?
-    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      const bool foundEnterCodeModeString = testForInputUTF32String (mEnterCodeModeString, true) ;
-      if (foundEnterCodeModeString) {
-        mTemplateTextMode = false ; // Go to code mode
-      }
-    }
-  //--- In text mode perform replacement if needed
-    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      bool found = false ;
-      for (int32_t i=0 ; (i<mTemplateReplacementArrayCount) && !found ; i++) {
-        found = testForInputUTF32String (mTemplateReplacementArray [i].mStartString, true) ;
-        if (found) {
-          token.mTemplateStringBeforeToken.appendString (mTemplateReplacementArray [i].mEndString) ;
-        }
-      }
-      if (!found) {
-        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;
-        advance () ;
-      }
-    }
-  //--- In code mode, parse token
-    if (!mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      const bool foundExitCodeModeString = (mExitCodeModeString.size () > 0) && testForInputUTF32String (mExitCodeModeString, true) ;
-      if (foundExitCodeModeString) {
-        token.mTokenCode = -1 ; // No token found
-        mTemplateTextMode = true ; // Go to text mode
-      }else{
-        internalParseLexicalToken (token) ;
-      }
-    }
-  }
-//--- If reached end of text, return token code 0
-  if (mCurrentChar.u32 () == '\0') {
-    token.mTokenCode = kToken_ ; // Reached end of text
-    enterToken (token) ;
-  }
-  return token.mTokenCode > 0 ;
-}
-
-/* bool Lexique_projectComponentScanner::parseLexicalToken (void) {
-  cTokenFor_projectComponentScanner token ;
-  token.mTokenCode = -1 ;
   while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
     internalParseLexicalToken (token) ;
   }
@@ -11086,7 +11005,7 @@ bool Lexique_projectComponentScanner::parseLexicalToken (void) {
     enterToken (token) ;
   }
   return token.mTokenCode > 0 ;
-} */
+}
 
 //--------------------------------------------------------------------------------------------------
 //   ROUTINES

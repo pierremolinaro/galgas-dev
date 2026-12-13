@@ -1,94 +1,5 @@
 #include "all-declarations-11.h"
 //--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (void) :
-mProperty_lkey (),
-mProperty_mTerminalIndex () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mTerminalIndex (inSource.mProperty_mTerminalIndex) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::operator = (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mTerminalIndex = inSource.mProperty_mTerminalIndex ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                                                                       const GGS_u_33__32_ & in_mTerminalIndex,
-                                                                                                                       Compiler * inCompiler
-                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_terminalSymbolsMapForGrammarAnalysis_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mTerminalIndex = in_mTerminalIndex ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (const GGS_lstring & inOperand0,
-                                                                                                          const GGS_u_33__32_ & inOperand1) :
-mProperty_lkey (inOperand0),
-mProperty_mTerminalIndex (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mTerminalIndex.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mTerminalIndex.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::description (String & ioString,
-                                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @terminalSymbolsMapForGrammarAnalysis.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTerminalIndex.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + terminalSymbolsMapForGrammarAnalysis.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element ("terminalSymbolsMapForGrammarAnalysis.element",
-                                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Optional @terminalSymbolsMapForGrammarAnalysis.element?
 //--------------------------------------------------------------------------------------------------
 
@@ -12958,8 +12869,7 @@ mProperty_mName (),
 mProperty_mSentAttributeList (),
 mProperty_mSyntaxErrorMessage (),
 mProperty_mStyle (),
-mProperty_nonAtomicSelection (),
-mProperty_isEndOfTemplateMark () {
+mProperty_nonAtomicSelection () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12969,8 +12879,7 @@ mProperty_mName (inSource.mProperty_mName),
 mProperty_mSentAttributeList (inSource.mProperty_mSentAttributeList),
 mProperty_mSyntaxErrorMessage (inSource.mProperty_mSyntaxErrorMessage),
 mProperty_mStyle (inSource.mProperty_mStyle),
-mProperty_nonAtomicSelection (inSource.mProperty_nonAtomicSelection),
-mProperty_isEndOfTemplateMark (inSource.mProperty_isEndOfTemplateMark) {
+mProperty_nonAtomicSelection (inSource.mProperty_nonAtomicSelection) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12981,20 +12890,18 @@ GGS_terminalDeclarationAST & GGS_terminalDeclarationAST::operator = (const GGS_t
   mProperty_mSyntaxErrorMessage = inSource.mProperty_mSyntaxErrorMessage ;
   mProperty_mStyle = inSource.mProperty_mStyle ;
   mProperty_nonAtomicSelection = inSource.mProperty_nonAtomicSelection ;
-  mProperty_isEndOfTemplateMark = inSource.mProperty_isEndOfTemplateMark ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_terminalDeclarationAST GGS_terminalDeclarationAST::init_21__21__21__21__21_nonAtomicSelection_21_isEndOfTemplateMark (const GGS_lstring & in_mName,
-                                                                                                                          const GGS__5B_sentLexicalAttributeAST_5D_ & in_mSentAttributeList,
-                                                                                                                          const GGS_lstring & in_mSyntaxErrorMessage,
-                                                                                                                          const GGS_lstring & in_mStyle,
-                                                                                                                          const GGS_bool & in_nonAtomicSelection,
-                                                                                                                          const GGS_bool & in_isEndOfTemplateMark,
-                                                                                                                          Compiler * inCompiler
-                                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
+GGS_terminalDeclarationAST GGS_terminalDeclarationAST::init_21__21__21__21__21_nonAtomicSelection (const GGS_lstring & in_mName,
+                                                                                                   const GGS__5B_sentLexicalAttributeAST_5D_ & in_mSentAttributeList,
+                                                                                                   const GGS_lstring & in_mSyntaxErrorMessage,
+                                                                                                   const GGS_lstring & in_mStyle,
+                                                                                                   const GGS_bool & in_nonAtomicSelection,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_terminalDeclarationAST result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mName = in_mName ;
@@ -13002,7 +12909,6 @@ GGS_terminalDeclarationAST GGS_terminalDeclarationAST::init_21__21__21__21__21_n
   result.mProperty_mSyntaxErrorMessage = in_mSyntaxErrorMessage ;
   result.mProperty_mStyle = in_mStyle ;
   result.mProperty_nonAtomicSelection = in_nonAtomicSelection ;
-  result.mProperty_isEndOfTemplateMark = in_isEndOfTemplateMark ;
   return result ;
 }
 
@@ -13017,20 +12923,18 @@ GGS_terminalDeclarationAST::GGS_terminalDeclarationAST (const GGS_lstring & inOp
                                                         const GGS__5B_sentLexicalAttributeAST_5D_ & inOperand1,
                                                         const GGS_lstring & inOperand2,
                                                         const GGS_lstring & inOperand3,
-                                                        const GGS_bool & inOperand4,
-                                                        const GGS_bool & inOperand5) :
+                                                        const GGS_bool & inOperand4) :
 mProperty_mName (inOperand0),
 mProperty_mSentAttributeList (inOperand1),
 mProperty_mSyntaxErrorMessage (inOperand2),
 mProperty_mStyle (inOperand3),
-mProperty_nonAtomicSelection (inOperand4),
-mProperty_isEndOfTemplateMark (inOperand5) {
+mProperty_nonAtomicSelection (inOperand4) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_terminalDeclarationAST::isValid (void) const {
-  return mProperty_mName.isValid () && mProperty_mSentAttributeList.isValid () && mProperty_mSyntaxErrorMessage.isValid () && mProperty_mStyle.isValid () && mProperty_nonAtomicSelection.isValid () && mProperty_isEndOfTemplateMark.isValid () ;
+  return mProperty_mName.isValid () && mProperty_mSentAttributeList.isValid () && mProperty_mSyntaxErrorMessage.isValid () && mProperty_mStyle.isValid () && mProperty_nonAtomicSelection.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13041,7 +12945,6 @@ void GGS_terminalDeclarationAST::drop (void) {
   mProperty_mSyntaxErrorMessage.drop () ;
   mProperty_mStyle.drop () ;
   mProperty_nonAtomicSelection.drop () ;
-  mProperty_isEndOfTemplateMark.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13061,8 +12964,6 @@ void GGS_terminalDeclarationAST::description (String & ioString,
     mProperty_mStyle.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_nonAtomicSelection.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_isEndOfTemplateMark.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }
@@ -13389,10 +13290,6 @@ const GALGAS_TypeDescriptor * GGS_lexicalSentValue::staticTypeDescriptor (void) 
 
 //--------------------------------------------------------------------------------------------------
 //  Grammar projectComponentGrammar: Unicode strings
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-//   Grammar projectComponentGrammar: template Replacements
 //--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
@@ -13754,7 +13651,7 @@ void cGrammar_projectComponentGrammar::nt_project_5F_component_5F_start_5F_symbo
 void cGrammar_projectComponentGrammar::performIndexing (Compiler * inCompiler,
              const String & inSourceFilePath) {
   Lexique_projectComponentScanner * scanner = nullptr ;
-  macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_HERE)) ;
+  macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
   scanner->enableIndexing () ;
   if (scanner->sourceText ().isValid ()) {
     const bool ok = scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
@@ -13771,7 +13668,7 @@ void cGrammar_projectComponentGrammar::performIndexing (Compiler * inCompiler,
 void cGrammar_projectComponentGrammar::performOnlyLexicalAnalysis (Compiler * inCompiler,
              const String & inSourceFilePath) {
   Lexique_projectComponentScanner * scanner = nullptr ;
-  macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_HERE)) ;
+  macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
   if (scanner->sourceText ().isValid ()) {
     scanner->performLexicalAnalysis () ;
   }
@@ -13781,7 +13678,7 @@ void cGrammar_projectComponentGrammar::performOnlyLexicalAnalysis (Compiler * in
 void cGrammar_projectComponentGrammar::performOnlySyntaxAnalysis (Compiler * inCompiler,
              const String & inSourceFilePath) {
   Lexique_projectComponentScanner * scanner = nullptr ;
-  macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_HERE)) ;
+  macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
   if (scanner->sourceText ().isValid ()) {
     scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
                                     gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 113) ;
@@ -13807,7 +13704,7 @@ void cGrammar_projectComponentGrammar::_performSourceFileParsing_ (Compiler * in
     }
     if (FileManager::fileExistsAtPath (filePath)) {
     Lexique_projectComponentScanner * scanner = nullptr ;
-    macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, filePath, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_HERE)) ;
+    macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, filePath COMMA_HERE)) ;
     if (scanner->sourceText ().isValid ()) {
       const bool ok = scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
                                                       gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 113) ;
@@ -13846,7 +13743,7 @@ void cGrammar_projectComponentGrammar::_performSourceStringParsing_ (Compiler * 
     const String sourceString = inSourceString.stringValue () ;
     const String nameString = inNameString.stringValue () ;
     Lexique_projectComponentScanner * scanner = nullptr ;
-    macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, sourceString, nameString, std::initializer_list <utf32> (), std::initializer_list <utf32> (), nullptr, 0 COMMA_HERE)) ;
+    macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, sourceString, nameString COMMA_HERE)) ;
     const bool ok = scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
                                                     gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 113) ;
     if (ok && ! executionModeIsSyntaxAnalysisOnly ()) {
@@ -15486,4 +15383,132 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_primitiveTypeForGeneration ("
 const GALGAS_TypeDescriptor * GGS_primitiveTypeForGeneration::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_primitiveTypeForGeneration ;
 }
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_actualInputParameterAST::GGS_actualInputParameterAST (void) :
+mProperty_mActualSelector (),
+mProperty_mInputParameter () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_actualInputParameterAST::GGS_actualInputParameterAST (const GGS_actualInputParameterAST & inSource) :
+mProperty_mActualSelector (inSource.mProperty_mActualSelector),
+mProperty_mInputParameter (inSource.mProperty_mInputParameter) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_actualInputParameterAST & GGS_actualInputParameterAST::operator = (const GGS_actualInputParameterAST & inSource) {
+  mProperty_mActualSelector = inSource.mProperty_mActualSelector ;
+  mProperty_mInputParameter = inSource.mProperty_mInputParameter ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_actualInputParameterAST GGS_actualInputParameterAST::init_21__21_ (const GGS_lstring & in_mActualSelector,
+                                                                       const GGS_abstractInputParameter & in_mInputParameter,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_actualInputParameterAST result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_mActualSelector = in_mActualSelector ;
+  result.mProperty_mInputParameter = in_mInputParameter ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_actualInputParameterAST::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_actualInputParameterAST::GGS_actualInputParameterAST (const GGS_lstring & inOperand0,
+                                                          const GGS_abstractInputParameter & inOperand1) :
+mProperty_mActualSelector (inOperand0),
+mProperty_mInputParameter (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_actualInputParameterAST::isValid (void) const {
+  return mProperty_mActualSelector.isValid () && mProperty_mInputParameter.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_actualInputParameterAST::drop (void) {
+  mProperty_mActualSelector.drop () ;
+  mProperty_mInputParameter.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_actualInputParameterAST::description (String & ioString,
+                                               const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @actualInputParameterAST:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_mActualSelector.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mInputParameter.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + actualInputParameterAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualInputParameterAST ("actualInputParameterAST",
+                                                                            nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_actualInputParameterAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_actualInputParameterAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @formalArgumentPassingModeAST.correspondingEffectiveParameterString
+//--------------------------------------------------------------------------------------------------
+
+GGS_string extensionGetter_correspondingEffectiveParameterString (const GGS_formalArgumentPassingModeAST & inObject,
+                                                                  Compiler * /* inCompiler */
+                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string result ; // Returned variable
+  const GGS_formalArgumentPassingModeAST temp_0 = inObject ;
+  switch (temp_0.enumValue ()) {
+  case GGS_formalArgumentPassingModeAST::Enumeration::invalid:
+    break ;
+  case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn:
+    {
+      result = GGS_string ("!") ;
+    }
+    break ;
+  case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentVarIn:
+    {
+      result = GGS_string ("!") ;
+    }
+    break ;
+  case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentOut:
+    {
+      result = GGS_string ("\?") ;
+    }
+    break ;
+  case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentInOut:
+    {
+      result = GGS_string ("!\?") ;
+    }
+    break ;
+  }
+//---
+  return result ;
+}
+
+
 

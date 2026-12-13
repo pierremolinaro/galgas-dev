@@ -58,20 +58,12 @@ static const int32_t BOTTOM_UP_END = -1 ;
 class Lexique : public Compiler {
 //--- Constructors and destructor
   public: Lexique (Compiler * inCallerCompiler,
-                   const String & inSourceFileName,
-                   const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                   const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                   const TemplateDelimiter inTemplateReplacementArray [],
-                   const int32_t inTemplateReplacementArrayCount
+                   const String & inSourceFileName
                    COMMA_LOCATION_ARGS) ;
 
   public: Lexique (Compiler * inCallerCompiler,
                    const String & inSourceString,
-                   const String & inStringForError,
-                   const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                   const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                   const TemplateDelimiter inTemplateReplacementArray [],
-                   const int32_t inTemplateReplacementArrayCount
+                   const String & inStringForError
                    COMMA_LOCATION_ARGS) ;
 
   public: virtual ~Lexique (void) ;
@@ -88,18 +80,6 @@ class Lexique : public Compiler {
   public: void enableIndexing (void) ;
   public: void generateIndexFile (void) ;
   protected: IndexingDictionary * mIndexingDictionary ;
-
-//--- Scanner mode for template scanner
-  protected: bool mTemplateTextMode ;
-  protected: const std::initializer_list <utf32> mEnterCodeModeString ;
-  protected: const std::initializer_list <utf32> mExitCodeModeString ;
-  protected: const TemplateDelimiter * mTemplateReplacementArray ;
-  protected: const int32_t mTemplateReplacementArrayCount ;
-
-
-//--- Template String
-  protected: int32_t findTemplateDelimiterIndex (const TemplateDelimiter * inTemplateDelimiterArray,
-                                                 const int32_t inTemplateDelimiterArrayLength) ;
 
 //--- Token list
   private: cToken * mFirstToken ;

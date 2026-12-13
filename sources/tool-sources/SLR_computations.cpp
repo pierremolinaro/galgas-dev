@@ -669,7 +669,6 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
                                const uint32_t inOriginalGrammarStartSymbol,
                                const String & inLexiqueName,
                                const String & inTargetFileName,
-                               const String & inTemplateDescriptorString,
                                String & ioCppFileContents,
                                const String & inSyntaxDirectedTranslationVarName) {
 //--- Print non-terminal symbols --------------------------------------
@@ -1002,9 +1001,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
       ioCppFileContents.appendCString (" * scanner = nullptr ;\n"
                            "  macroMyNew (scanner, Lexique_") ;
       ioCppFileContents.appendString (inLexiqueName.identifierRepresentation ()) ;
-      ioCppFileContents.appendCString (" (inCompiler, inSourceFilePath") ;
-      ioCppFileContents.appendString (inTemplateDescriptorString) ;
-      ioCppFileContents.appendCString (" COMMA_HERE)) ;\n"
+      ioCppFileContents.appendCString (" (inCompiler, inSourceFilePath COMMA_HERE)) ;\n"
                            "  scanner->enableIndexing () ;\n"
                            "  if (scanner->sourceText ().isValid ()) {\n"
                            "    const bool ok = scanner->performBottomUpParsing (gActionTable_") ;
@@ -1040,9 +1037,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
       ioCppFileContents.appendCString (" * scanner = nullptr ;\n"
                            "  macroMyNew (scanner, Lexique_") ;
       ioCppFileContents.appendString (inLexiqueName.identifierRepresentation ()) ;
-      ioCppFileContents.appendCString (" (inCompiler, inSourceFilePath") ;
-      ioCppFileContents.appendString (inTemplateDescriptorString) ;
-      ioCppFileContents.appendCString (" COMMA_HERE)) ;\n"
+      ioCppFileContents.appendCString (" (inCompiler, inSourceFilePath COMMA_HERE)) ;\n"
                            "  if (scanner->sourceText ().isValid ()) {\n"
                            "    scanner->performLexicalAnalysis () ;\n"
                            "  }\n"
@@ -1057,9 +1052,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
       ioCppFileContents.appendCString (" * scanner = nullptr ;\n"
                            "  macroMyNew (scanner, Lexique_") ;
       ioCppFileContents.appendString (inLexiqueName.identifierRepresentation ()) ;
-      ioCppFileContents.appendCString (" (inCompiler, inSourceFilePath") ;
-      ioCppFileContents.appendString (inTemplateDescriptorString) ;
-      ioCppFileContents.appendCString (" COMMA_HERE)) ;\n"
+      ioCppFileContents.appendCString (" (inCompiler, inSourceFilePath COMMA_HERE)) ;\n"
                            "  if (scanner->sourceText ().isValid ()) {\n"
                            "    scanner->performBottomUpParsing (gActionTable_") ;
       ioCppFileContents.appendString (inTargetFileName) ;
@@ -1133,9 +1126,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
       ioCppFileContents.appendCString (" * scanner = nullptr ;\n"
                              "      macroMyNew (scanner, Lexique_") ;
       ioCppFileContents.appendString (inLexiqueName.identifierRepresentation ()) ;
-      ioCppFileContents.appendCString (" (inCompiler, filePath") ;
-      ioCppFileContents.appendString (inTemplateDescriptorString) ;
-      ioCppFileContents.appendCString (" COMMA_HERE)) ;\n"
+      ioCppFileContents.appendCString (" (inCompiler, filePath COMMA_HERE)) ;\n"
                              "      if (scanner->sourceText ().isValid ()) {\n"
                              "        const bool ok = scanner->performBottomUpParsing (gActionTable_") ;
       ioCppFileContents.appendString (inTargetFileName) ;
@@ -1244,9 +1235,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
         ioCppFileContents.appendCString (" * scanner = nullptr ;\n"
                                      "    macroMyNew (scanner, Lexique_") ;
         ioCppFileContents.appendString (inLexiqueName.identifierRepresentation ()) ;
-        ioCppFileContents.appendCString (" (inCompiler, sourceString, nameString") ;
-        ioCppFileContents.appendString (inTemplateDescriptorString) ;
-        ioCppFileContents.appendCString (" COMMA_HERE)) ;\n"
+        ioCppFileContents.appendCString (" (inCompiler, sourceString, nameString COMMA_HERE)) ;\n"
                                      "    if (scanner->sourceText ().isValid ()) {\n"
                                      "      const bool ok = scanner->performBottomUpParsing (gActionTable_") ;
         ioCppFileContents.appendString (inTargetFileName) ;
@@ -1387,7 +1376,6 @@ SLR_computations (const PureBNFproductionsList & inProductionRules,
                   const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inNonTerminalSymbolSortedListForGrammarAnalysis,
                   const uint32_t inOriginalGrammarStartSymbol,
                   const String & inTargetFileName,
-                  const String & inTemplateDescriptorString,
                   String & ioCppFileContents,
                   const String & inLexiqueName,
                   bool & outOk,
@@ -1621,7 +1609,6 @@ SLR_computations (const PureBNFproductionsList & inProductionRules,
                                    inOriginalGrammarStartSymbol,
                                    inLexiqueName,
                                    inTargetFileName,
-                                   inTemplateDescriptorString,
                                    ioCppFileContents,
                                    inSyntaxDirectedTranslationVarName) ;
   }

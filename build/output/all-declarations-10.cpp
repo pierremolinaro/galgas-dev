@@ -2940,34 +2940,18 @@ mLexicalAttribute_uint_33__32_value () {
 //--------------------------------------------------------------------------------------------------
 
 Lexique_galgasScanner_34_::Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
-                                                      const String & inSourceFileName,
-                                                      const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                                      const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                                      const TemplateDelimiter inTemplateReplacementArray [],
-                                                      const int32_t inTemplateReplacementArrayCount
+                                                      const String & inSourceFileName
                                                       COMMA_LOCATION_ARGS) :
-Lexique (
-  inCallerCompiler, inSourceFileName,
-  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
-  inTemplateReplacementArray, inTemplateReplacementArrayCount
-  COMMA_THERE) {
+Lexique (inCallerCompiler, inSourceFileName COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 Lexique_galgasScanner_34_::Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
                                                       const String & inSourceString,
-                                                      const String & inStringForError,
-                                                      const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                                      const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                                      const TemplateDelimiter inTemplateReplacementArray [],
-                                                      const int32_t inTemplateReplacementArrayCount
+                                                      const String & inStringForError
                                                       COMMA_LOCATION_ARGS) :
-Lexique (
-  inCallerCompiler, inSourceString, inStringForError,
-  inOpenTemplateDelimiter, inCloseTemplateDelimiter,
-  inTemplateReplacementArray, inTemplateReplacementArrayCount
-  COMMA_THERE) {
+Lexique (inCallerCompiler, inSourceString, inStringForError COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3008,8 +2992,8 @@ static const char * gLexicalMessage_galgasScanner_34__undefinedAttribute = "unde
 
 String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTerminalIndex) const {
   String result = "<unknown>" ;
-  if ((inTerminalIndex >= 0) && (inTerminalIndex < 177)) {
-    static const char * syntaxErrorMessageArray [177] = {kEndOfSourceLexicalErrorMessage,
+  if ((inTerminalIndex >= 0) && (inTerminalIndex < 174)) {
+    static const char * syntaxErrorMessageArray [174] = {kEndOfSourceLexicalErrorMessage,
         "an identifier",
         "a float number",
         "a literal integer",
@@ -3130,9 +3114,6 @@ String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTermina
         "the '#searchMethod' keyword",
         "the '#searchSubscript' keyword",
         "the '#searchString' keyword",
-        "the '#template' keyword",
-        "the '#templateEndMark' keyword",
-        "the '#templateReplacement' keyword",
         "the '#textFileExtension' keyword",
         "the '#translatable' keyword",
         "the '#unused' keyword",
@@ -4491,60 +4472,6 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__tag 
   utf32 ('g'),
 } ;
 
-//--- Unicode string for '$template$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__template = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-} ;
-
-//--- Unicode string for '$templateEndMark$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__templateEndMark = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('E'),
-  utf32 ('n'),
-  utf32 ('d'),
-  utf32 ('M'),
-  utf32 ('a'),
-  utf32 ('r'),
-  utf32 ('k'),
-} ;
-
-//--- Unicode string for '$templateReplacement$'
-static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__templateReplacement = {
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('t'),
-  utf32 ('e'),
-  utf32 ('R'),
-  utf32 ('e'),
-  utf32 ('p'),
-  utf32 ('l'),
-  utf32 ('a'),
-  utf32 ('c'),
-  utf32 ('e'),
-  utf32 ('m'),
-  utf32 ('e'),
-  utf32 ('n'),
-  utf32 ('t'),
-} ;
-
 //--- Unicode string for '$textFileExtension$'
 static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__textFileExtension = {
   utf32 ('t'),
@@ -4696,7 +4623,7 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7E_
 //             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
-static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 29 ;
+static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 26 ;
 
 static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attributeKeyWordList [ktable_size_galgasScanner_34__attributeKeyWordList] = {
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__from, Lexique_galgasScanner_34_::kToken__23_from),
@@ -4704,7 +4631,6 @@ static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attribut
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__unused, Lexique_galgasScanner_34_::kToken__23_unused),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__usefull, Lexique_galgasScanner_34_::kToken__23_usefull),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__clonable, Lexique_galgasScanner_34_::kToken__23_clonable),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__template, Lexique_galgasScanner_34_::kToken__23_template),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__equatable, Lexique_galgasScanner_34_::kToken__23_equatable),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__preserved, Lexique_galgasScanner_34_::kToken__23_preserved),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceBy, Lexique_galgasScanner_34_::kToken__23_replaceBy),
@@ -4720,12 +4646,10 @@ static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attribut
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__translatable, Lexique_galgasScanner_34_::kToken__23_translatable),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceSetter, Lexique_galgasScanner_34_::kToken__23_replaceSetter),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__searchSubscript, Lexique_galgasScanner_34_::kToken__23_searchSubscript),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__templateEndMark, Lexique_galgasScanner_34_::kToken__23_templateEndMark),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__noAdvanceOnMatch, Lexique_galgasScanner_34_::kToken__23_noAdvanceOnMatch),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__textFileExtension, Lexique_galgasScanner_34_::kToken__23_textFileExtension),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__nonAtomicSelection, Lexique_galgasScanner_34_::kToken__23_nonAtomicSelection),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__binaryFileExtension, Lexique_galgasScanner_34_::kToken__23_binaryFileExtension),
-  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__templateReplacement, Lexique_galgasScanner_34_::kToken__23_templateReplacement),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertOrReplaceSetter, Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__generatedInSeparateFile, Lexique_galgasScanner_34_::kToken__23_generatedInSeparateFile)
 } ;
@@ -5527,21 +5451,6 @@ String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenP
     case kToken__23_searchString:
       s.appendChar (utf32 ('$')) ;
       s.appendCString ("#searchString") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_template:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#template") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_templateEndMark:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#templateEndMark") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_templateReplacement:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#templateReplacement") ;
       s.appendChar (utf32 ('$')) ;
       break ;
     case kToken__23_textFileExtension:
@@ -6401,51 +6310,6 @@ void Lexique_galgasScanner_34_::internalParseLexicalToken (cTokenFor_galgasScann
 bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
   cTokenFor_galgasScanner_34_ token ;
   token.mTokenCode = -1 ;
-//--- Loop until found token or reached end of text
-  while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
-  //--- Reached open delimiter in text mode ?
-    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      const bool foundEnterCodeModeString = testForInputUTF32String (mEnterCodeModeString, true) ;
-      if (foundEnterCodeModeString) {
-        mTemplateTextMode = false ; // Go to code mode
-      }
-    }
-  //--- In text mode perform replacement if needed
-    if (mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      bool found = false ;
-      for (int32_t i=0 ; (i<mTemplateReplacementArrayCount) && !found ; i++) {
-        found = testForInputUTF32String (mTemplateReplacementArray [i].mStartString, true) ;
-        if (found) {
-          token.mTemplateStringBeforeToken.appendString (mTemplateReplacementArray [i].mEndString) ;
-        }
-      }
-      if (!found) {
-        token.mTemplateStringBeforeToken.appendChar (mCurrentChar) ;
-        advance () ;
-      }
-    }
-  //--- In code mode, parse token
-    if (!mTemplateTextMode && (mCurrentChar.u32 () != '\0')) {
-      const bool foundExitCodeModeString = (mExitCodeModeString.size () > 0) && testForInputUTF32String (mExitCodeModeString, true) ;
-      if (foundExitCodeModeString) {
-        token.mTokenCode = -1 ; // No token found
-        mTemplateTextMode = true ; // Go to text mode
-      }else{
-        internalParseLexicalToken (token) ;
-      }
-    }
-  }
-//--- If reached end of text, return token code 0
-  if (mCurrentChar.u32 () == '\0') {
-    token.mTokenCode = kToken_ ; // Reached end of text
-    enterToken (token) ;
-  }
-  return token.mTokenCode > 0 ;
-}
-
-/* bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
-  cTokenFor_galgasScanner_34_ token ;
-  token.mTokenCode = -1 ;
   while ((token.mTokenCode < 0) && (mCurrentChar.u32 () != '\0')) {
     internalParseLexicalToken (token) ;
   }
@@ -6454,7 +6318,7 @@ bool Lexique_galgasScanner_34_::parseLexicalToken (void) {
     enterToken (token) ;
   }
   return token.mTokenCode > 0 ;
-} */
+}
 
 //--------------------------------------------------------------------------------------------------
 //   ROUTINES
@@ -6747,9 +6611,6 @@ GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value
   result.plusPlusAssignOperation (GGS_string ("#searchMethod") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#searchSubscript") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#searchString") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#template") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#templateEndMark") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#templateReplacement") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#textFileExtension") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#translatable") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#unused") COMMA_HERE) ;
@@ -6826,7 +6687,6 @@ static void getKeywordsForIdentifier_galgasScanner_34_ (const String & inIdentif
     ioList.appendObject ("unused") ;
     ioList.appendObject ("usefull") ;
     ioList.appendObject ("clonable") ;
-    ioList.appendObject ("template") ;
     ioList.appendObject ("equatable") ;
     ioList.appendObject ("preserved") ;
     ioList.appendObject ("replaceBy") ;
@@ -6842,12 +6702,10 @@ static void getKeywordsForIdentifier_galgasScanner_34_ (const String & inIdentif
     ioList.appendObject ("translatable") ;
     ioList.appendObject ("replaceSetter") ;
     ioList.appendObject ("searchSubscript") ;
-    ioList.appendObject ("templateEndMark") ;
     ioList.appendObject ("noAdvanceOnMatch") ;
     ioList.appendObject ("textFileExtension") ;
     ioList.appendObject ("nonAtomicSelection") ;
     ioList.appendObject ("binaryFileExtension") ;
-    ioList.appendObject ("templateReplacement") ;
     ioList.appendObject ("insertOrReplaceSetter") ;
     ioList.appendObject ("generatedInSeparateFile") ;
     ioList.sortArrayUsingCompareMethod() ;
@@ -6995,7 +6853,7 @@ __attribute__ ((unused)) (getKeywordLists_galgasScanner_34_, getKeywordsForIdent
 //--------------------------------------------------------------------------------------------------
 
 uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTerminalIndex) const { // §§
-  static const uint32_t kTerminalSymbolStyles [177] = {0,
+  static const uint32_t kTerminalSymbolStyles [174] = {0,
     0 /* galgasScanner4_1_identifier */,
     9 /* galgasScanner4_1_literalDouble */,
     8 /* galgasScanner4_1_literalInt */,
@@ -7116,9 +6974,6 @@ uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTermi
     2 /* galgasScanner4_1__23_searchMethod */,
     2 /* galgasScanner4_1__23_searchSubscript */,
     2 /* galgasScanner4_1__23_searchString */,
-    2 /* galgasScanner4_1__23_template */,
-    2 /* galgasScanner4_1__23_templateEndMark */,
-    2 /* galgasScanner4_1__23_templateReplacement */,
     2 /* galgasScanner4_1__23_textFileExtension */,
     2 /* galgasScanner4_1__23_translatable */,
     2 /* galgasScanner4_1__23_unused */,
@@ -10240,8 +10095,7 @@ const GALGAS_TypeDescriptor * GGS_headerRepartitionMap_2E_element_3F_::staticTyp
 GGS_lexicalExplicitTokenListMap_2E_element::GGS_lexicalExplicitTokenListMap_2E_element (void) :
 mProperty_lkey (),
 mProperty_mTerminal (),
-mProperty_atomicSelection (),
-mProperty_isEndOfTemplateMark () {
+mProperty_atomicSelection () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10249,8 +10103,7 @@ mProperty_isEndOfTemplateMark () {
 GGS_lexicalExplicitTokenListMap_2E_element::GGS_lexicalExplicitTokenListMap_2E_element (const GGS_lexicalExplicitTokenListMap_2E_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mTerminal (inSource.mProperty_mTerminal),
-mProperty_atomicSelection (inSource.mProperty_atomicSelection),
-mProperty_isEndOfTemplateMark (inSource.mProperty_isEndOfTemplateMark) {
+mProperty_atomicSelection (inSource.mProperty_atomicSelection) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10259,24 +10112,21 @@ GGS_lexicalExplicitTokenListMap_2E_element & GGS_lexicalExplicitTokenListMap_2E_
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mTerminal = inSource.mProperty_mTerminal ;
   mProperty_atomicSelection = inSource.mProperty_atomicSelection ;
-  mProperty_isEndOfTemplateMark = inSource.mProperty_isEndOfTemplateMark ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_lexicalExplicitTokenListMap_2E_element GGS_lexicalExplicitTokenListMap_2E_element::init_21__21__21_atomicSelection_21_isEndOfTemplateMark (const GGS_lstring & in_lkey,
-                                                                                                                                               const GGS_lstring & in_mTerminal,
-                                                                                                                                               const GGS_bool & in_atomicSelection,
-                                                                                                                                               const GGS_bool & in_isEndOfTemplateMark,
-                                                                                                                                               Compiler * inCompiler
-                                                                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+GGS_lexicalExplicitTokenListMap_2E_element GGS_lexicalExplicitTokenListMap_2E_element::init_21__21__21_atomicSelection (const GGS_lstring & in_lkey,
+                                                                                                                        const GGS_lstring & in_mTerminal,
+                                                                                                                        const GGS_bool & in_atomicSelection,
+                                                                                                                        Compiler * inCompiler
+                                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_lexicalExplicitTokenListMap_2E_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mTerminal = in_mTerminal ;
   result.mProperty_atomicSelection = in_atomicSelection ;
-  result.mProperty_isEndOfTemplateMark = in_isEndOfTemplateMark ;
   return result ;
 }
 
@@ -10289,18 +10139,16 @@ void GGS_lexicalExplicitTokenListMap_2E_element::setInitializedProperties (Compi
 
 GGS_lexicalExplicitTokenListMap_2E_element::GGS_lexicalExplicitTokenListMap_2E_element (const GGS_lstring & inOperand0,
                                                                                         const GGS_lstring & inOperand1,
-                                                                                        const GGS_bool & inOperand2,
-                                                                                        const GGS_bool & inOperand3) :
+                                                                                        const GGS_bool & inOperand2) :
 mProperty_lkey (inOperand0),
 mProperty_mTerminal (inOperand1),
-mProperty_atomicSelection (inOperand2),
-mProperty_isEndOfTemplateMark (inOperand3) {
+mProperty_atomicSelection (inOperand2) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_lexicalExplicitTokenListMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mTerminal.isValid () && mProperty_atomicSelection.isValid () && mProperty_isEndOfTemplateMark.isValid () ;
+  return mProperty_lkey.isValid () && mProperty_mTerminal.isValid () && mProperty_atomicSelection.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10309,7 +10157,6 @@ void GGS_lexicalExplicitTokenListMap_2E_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mTerminal.drop () ;
   mProperty_atomicSelection.drop () ;
-  mProperty_isEndOfTemplateMark.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10325,8 +10172,6 @@ void GGS_lexicalExplicitTokenListMap_2E_element::description (String & ioString,
     mProperty_mTerminal.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_atomicSelection.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_isEndOfTemplateMark.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }
@@ -17874,5 +17719,94 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapFor
 
 const GALGAS_TypeDescriptor * GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (void) :
+mProperty_lkey (),
+mProperty_mTerminalIndex () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) :
+mProperty_lkey (inSource.mProperty_lkey),
+mProperty_mTerminalIndex (inSource.mProperty_mTerminalIndex) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::operator = (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) {
+  mProperty_lkey = inSource.mProperty_lkey ;
+  mProperty_mTerminalIndex = inSource.mProperty_mTerminalIndex ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_terminalSymbolsMapForGrammarAnalysis_2E_element GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+                                                                                                                       const GGS_u_33__32_ & in_mTerminalIndex,
+                                                                                                                       Compiler * inCompiler
+                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_terminalSymbolsMapForGrammarAnalysis_2E_element result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_lkey = in_lkey ;
+  result.mProperty_mTerminalIndex = in_mTerminalIndex ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (const GGS_lstring & inOperand0,
+                                                                                                          const GGS_u_33__32_ & inOperand1) :
+mProperty_lkey (inOperand0),
+mProperty_mTerminalIndex (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::isValid (void) const {
+  return mProperty_lkey.isValid () && mProperty_mTerminalIndex.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::drop (void) {
+  mProperty_lkey.drop () ;
+  mProperty_mTerminalIndex.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::description (String & ioString,
+                                                                       const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @terminalSymbolsMapForGrammarAnalysis.element:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_lkey.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mTerminalIndex.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + terminalSymbolsMapForGrammarAnalysis.element generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element ("terminalSymbolsMapForGrammarAnalysis.element",
+                                                                                                    nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element ;
 }
 

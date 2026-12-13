@@ -1116,30 +1116,24 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 
   public: class GGS_string readProperty_mCppFileContents (void) const ;
 
-  public: class GGS_stringset readProperty_mTemplateUnicodeStringToGenerate (void) const ;
-
-  public: class GGS__5B_templateReplacementAST_5D_ readProperty_mTemplateReplacementList (void) const ;
-
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_grammarForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                                                                      const class GGS_bool & inOperand1,
-                                                                                                                                                      const class GGS_string & inOperand2,
-                                                                                                                                                      const class GGS_string & inOperand3,
-                                                                                                                                                      const class GGS_string & inOperand4,
-                                                                                                                                                      const class GGS_nonTerminalSymbolMapForGrammarAnalysis & inOperand5,
-                                                                                                                                                      const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
-                                                                                                                                                      const class GGS__5B_lstring_5D_ & inOperand7,
-                                                                                                                                                      const class GGS_string & inOperand8,
-                                                                                                                                                      const class GGS_bool & inOperand9,
-                                                                                                                                                      const class GGS_string & inOperand10,
-                                                                                                                                                      const class GGS_stringset & inOperand11,
-                                                                                                                                                      const class GGS__5B_templateReplacementAST_5D_ & inOperand12,
-                                                                                                                                                      Compiler * inCompiler
-                                                                                                                                                      COMMA_LOCATION_ARGS) ;
+  public: static GGS_grammarForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
+                                                                                                                                              const class GGS_bool & inOperand1,
+                                                                                                                                              const class GGS_string & inOperand2,
+                                                                                                                                              const class GGS_string & inOperand3,
+                                                                                                                                              const class GGS_string & inOperand4,
+                                                                                                                                              const class GGS_nonTerminalSymbolMapForGrammarAnalysis & inOperand5,
+                                                                                                                                              const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
+                                                                                                                                              const class GGS__5B_lstring_5D_ & inOperand7,
+                                                                                                                                              const class GGS_string & inOperand8,
+                                                                                                                                              const class GGS_bool & inOperand9,
+                                                                                                                                              const class GGS_string & inOperand10,
+                                                                                                                                              Compiler * inCompiler
+                                                                                                                                              COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_grammarForGeneration & inOperand) const ;
 
@@ -1176,20 +1170,18 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   #endif
 
 //--------------------------------- Initializers
-  public: void grammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                                                                const class GGS_bool & inOperand1,
-                                                                                                                                                const class GGS_string & inOperand2,
-                                                                                                                                                const class GGS_string & inOperand3,
-                                                                                                                                                const class GGS_string & inOperand4,
-                                                                                                                                                const class GGS_nonTerminalSymbolMapForGrammarAnalysis & inOperand5,
-                                                                                                                                                const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
-                                                                                                                                                const class GGS__5B_lstring_5D_ & inOperand7,
-                                                                                                                                                const class GGS_string & inOperand8,
-                                                                                                                                                const class GGS_bool & inOperand9,
-                                                                                                                                                const class GGS_string & inOperand10,
-                                                                                                                                                const class GGS_stringset & inOperand11,
-                                                                                                                                                const class GGS__5B_templateReplacementAST_5D_ & inOperand12,
-                                                                                                                                                Compiler * inCompiler) ;
+  public: void grammarForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
+                                                                                                                                        const class GGS_bool & inOperand1,
+                                                                                                                                        const class GGS_string & inOperand2,
+                                                                                                                                        const class GGS_string & inOperand3,
+                                                                                                                                        const class GGS_string & inOperand4,
+                                                                                                                                        const class GGS_nonTerminalSymbolMapForGrammarAnalysis & inOperand5,
+                                                                                                                                        const class GGS__5B_nonTerminalToAdd_5D_ & inOperand6,
+                                                                                                                                        const class GGS__5B_lstring_5D_ & inOperand7,
+                                                                                                                                        const class GGS_string & inOperand8,
+                                                                                                                                        const class GGS_bool & inOperand9,
+                                                                                                                                        const class GGS_string & inOperand10,
+                                                                                                                                        Compiler * inCompiler) ;
 
 
 //--- Extension func getImplementationCppFileName
@@ -1225,8 +1217,6 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: GGS_string mProperty_mStartSymbolName ;
   public: GGS_bool mProperty_mHasTranslateFeature ;
   public: GGS_string mProperty_mCppFileContents ;
-  public: GGS_stringset mProperty_mTemplateUnicodeStringToGenerate ;
-  public: GGS__5B_templateReplacementAST_5D_ mProperty_mTemplateReplacementList ;
 
 
 //--- Default constructor
@@ -1244,8 +1234,6 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
                                      const GGS_string & in_mStartSymbolName,
                                      const GGS_bool & in_mHasTranslateFeature,
                                      const GGS_string & in_mCppFileContents,
-                                     const GGS_stringset & in_mTemplateUnicodeStringToGenerate,
-                                     const GGS__5B_templateReplacementAST_5D_ & in_mTemplateReplacementList,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
@@ -2238,14 +2226,6 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
                                                                 const GGS_lstring inArgument1,
                                                                 GGS__5B_nonTerminalLabelAST_5D_ & ioArgument2,
                                                                 Lexique_galgasScanner_34_ * inCompiler) ;
-
-//------------------------------------- 'grammar_template_replacement' non terminal
-//--- indexing
-  public: virtual void nt_grammar_5F_template_5F_replacement_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_grammar_5F_template_5F_replacement_ (GGS__5B_templateReplacementAST_5D_ & ioArgument0,
-                                                               Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'gui_attributes' non terminal
 //--- indexing
@@ -3259,10 +3239,6 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual int32_t select_galgas_34_GrammarComponentSyntax_4 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_GrammarComponentSyntax_5 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_GrammarComponentSyntax_6 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_GrammarComponentSyntax_7 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_ProgramDeclarations_0 (Lexique_galgasScanner_34_ *) ;
 

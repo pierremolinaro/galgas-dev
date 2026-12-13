@@ -4594,3 +4594,11 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
 } ;
 
 
+//--------------------------------------------------------------------------------------------------
+//  Extension func @formalArgumentPassingModeAST.correspondingEffectiveParameterString (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_correspondingEffectiveParameterString (const class GGS_formalArgumentPassingModeAST & inObject,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
+

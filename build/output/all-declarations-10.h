@@ -2161,20 +2161,12 @@ class Lexique_galgasScanner_34_ : public Lexique {
 
 //--- Constructors
   public: Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
-                                     const String & inSourceFileName,
-                                     const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                     const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                     const TemplateDelimiter inTemplateReplacementArray [],
-                                     const int32_t inTemplateReplacementArrayCount
+                                     const String & inSourceFileName
                                      COMMA_LOCATION_ARGS) ;
 
   public: Lexique_galgasScanner_34_ (Compiler * inCallerCompiler,
                                      const String & inSourceString,
-                                     const String & inStringForError,
-                                     const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                     const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                     const TemplateDelimiter inTemplateReplacementArray [],
-                                     const int32_t inTemplateReplacementArrayCount
+                                     const String & inStringForError
                                      COMMA_LOCATION_ARGS) ;
 
 //--- Instrospection
@@ -2310,62 +2302,59 @@ class Lexique_galgasScanner_34_ : public Lexique {
   public: static const int32_t kToken__23_searchMethod = 118 ;
   public: static const int32_t kToken__23_searchSubscript = 119 ;
   public: static const int32_t kToken__23_searchString = 120 ;
-  public: static const int32_t kToken__23_template = 121 ;
-  public: static const int32_t kToken__23_templateEndMark = 122 ;
-  public: static const int32_t kToken__23_templateReplacement = 123 ;
-  public: static const int32_t kToken__23_textFileExtension = 124 ;
-  public: static const int32_t kToken__23_translatable = 125 ;
-  public: static const int32_t kToken__23_unused = 126 ;
-  public: static const int32_t kToken__23_usefull = 127 ;
-  public: static const int32_t kToken__2A_ = 128 ;
-  public: static const int32_t kToken__2C_ = 129 ;
-  public: static const int32_t kToken__2B_ = 130 ;
-  public: static const int32_t kToken__26__2B_ = 131 ;
-  public: static const int32_t kToken__26__2D_ = 132 ;
-  public: static const int32_t kToken__26__2A_ = 133 ;
-  public: static const int32_t kToken__26__2F_ = 134 ;
-  public: static const int32_t kToken__3E_ = 135 ;
-  public: static const int32_t kToken__3B_ = 136 ;
-  public: static const int32_t kToken__3A_ = 137 ;
-  public: static const int32_t kToken__3A__3E_ = 138 ;
-  public: static const int32_t kToken__2D_ = 139 ;
-  public: static const int32_t kToken__28_ = 140 ;
-  public: static const int32_t kToken__29_ = 141 ;
-  public: static const int32_t kToken__2D__3E_ = 142 ;
-  public: static const int32_t kToken__3D__3D_ = 143 ;
-  public: static const int32_t kToken__3D_ = 144 ;
-  public: static const int32_t kToken__26__26_ = 145 ;
-  public: static const int32_t kToken__25_ = 146 ;
-  public: static const int32_t kToken__5B_ = 147 ;
-  public: static const int32_t kToken__5D_ = 148 ;
-  public: static const int32_t kToken__2B__2B__3D_ = 149 ;
-  public: static const int32_t kToken__2E_ = 150 ;
-  public: static const int32_t kToken__40__28_ = 151 ;
-  public: static const int32_t kToken__2E__2E__2E_ = 152 ;
-  public: static const int32_t kToken__2E__2E__3C_ = 153 ;
-  public: static const int32_t kToken__2B__3D_ = 154 ;
-  public: static const int32_t kToken__2D__3D_ = 155 ;
-  public: static const int32_t kToken__2A__3D_ = 156 ;
-  public: static const int32_t kToken__2F__3D_ = 157 ;
-  public: static const int32_t kToken__26__3D_ = 158 ;
-  public: static const int32_t kToken__7C__3D_ = 159 ;
-  public: static const int32_t kToken__5E__3D_ = 160 ;
-  public: static const int32_t kToken__2F_ = 161 ;
-  public: static const int32_t kToken__21__3D_ = 162 ;
-  public: static const int32_t kToken__3E__3D_ = 163 ;
-  public: static const int32_t kToken__26_ = 164 ;
-  public: static const int32_t kToken__7B_ = 165 ;
-  public: static const int32_t kToken__7D_ = 166 ;
-  public: static const int32_t kToken__7C__7C_ = 167 ;
-  public: static const int32_t kToken__7C_ = 168 ;
-  public: static const int32_t kToken__5E_ = 169 ;
-  public: static const int32_t kToken__3E__3E_ = 170 ;
-  public: static const int32_t kToken__7E_ = 171 ;
-  public: static const int32_t kToken__3D__3D__3D_ = 172 ;
-  public: static const int32_t kToken__21__3D__3D_ = 173 ;
-  public: static const int32_t kToken__3F__5E_ = 174 ;
-  public: static const int32_t kToken__21__5E_ = 175 ;
-  public: static const int32_t kToken__2D__5E_ = 176 ;
+  public: static const int32_t kToken__23_textFileExtension = 121 ;
+  public: static const int32_t kToken__23_translatable = 122 ;
+  public: static const int32_t kToken__23_unused = 123 ;
+  public: static const int32_t kToken__23_usefull = 124 ;
+  public: static const int32_t kToken__2A_ = 125 ;
+  public: static const int32_t kToken__2C_ = 126 ;
+  public: static const int32_t kToken__2B_ = 127 ;
+  public: static const int32_t kToken__26__2B_ = 128 ;
+  public: static const int32_t kToken__26__2D_ = 129 ;
+  public: static const int32_t kToken__26__2A_ = 130 ;
+  public: static const int32_t kToken__26__2F_ = 131 ;
+  public: static const int32_t kToken__3E_ = 132 ;
+  public: static const int32_t kToken__3B_ = 133 ;
+  public: static const int32_t kToken__3A_ = 134 ;
+  public: static const int32_t kToken__3A__3E_ = 135 ;
+  public: static const int32_t kToken__2D_ = 136 ;
+  public: static const int32_t kToken__28_ = 137 ;
+  public: static const int32_t kToken__29_ = 138 ;
+  public: static const int32_t kToken__2D__3E_ = 139 ;
+  public: static const int32_t kToken__3D__3D_ = 140 ;
+  public: static const int32_t kToken__3D_ = 141 ;
+  public: static const int32_t kToken__26__26_ = 142 ;
+  public: static const int32_t kToken__25_ = 143 ;
+  public: static const int32_t kToken__5B_ = 144 ;
+  public: static const int32_t kToken__5D_ = 145 ;
+  public: static const int32_t kToken__2B__2B__3D_ = 146 ;
+  public: static const int32_t kToken__2E_ = 147 ;
+  public: static const int32_t kToken__40__28_ = 148 ;
+  public: static const int32_t kToken__2E__2E__2E_ = 149 ;
+  public: static const int32_t kToken__2E__2E__3C_ = 150 ;
+  public: static const int32_t kToken__2B__3D_ = 151 ;
+  public: static const int32_t kToken__2D__3D_ = 152 ;
+  public: static const int32_t kToken__2A__3D_ = 153 ;
+  public: static const int32_t kToken__2F__3D_ = 154 ;
+  public: static const int32_t kToken__26__3D_ = 155 ;
+  public: static const int32_t kToken__7C__3D_ = 156 ;
+  public: static const int32_t kToken__5E__3D_ = 157 ;
+  public: static const int32_t kToken__2F_ = 158 ;
+  public: static const int32_t kToken__21__3D_ = 159 ;
+  public: static const int32_t kToken__3E__3D_ = 160 ;
+  public: static const int32_t kToken__26_ = 161 ;
+  public: static const int32_t kToken__7B_ = 162 ;
+  public: static const int32_t kToken__7D_ = 163 ;
+  public: static const int32_t kToken__7C__7C_ = 164 ;
+  public: static const int32_t kToken__7C_ = 165 ;
+  public: static const int32_t kToken__5E_ = 166 ;
+  public: static const int32_t kToken__3E__3E_ = 167 ;
+  public: static const int32_t kToken__7E_ = 168 ;
+  public: static const int32_t kToken__3D__3D__3D_ = 169 ;
+  public: static const int32_t kToken__21__3D__3D_ = 170 ;
+  public: static const int32_t kToken__3F__5E_ = 171 ;
+  public: static const int32_t kToken__21__5E_ = 172 ;
+  public: static const int32_t kToken__2D__5E_ = 173 ;
 
 //--- Key words table 'galgasKeyWordList'
   public: static int32_t search_into_galgasKeyWordList (const String & inSearchedString) ;
@@ -2457,7 +2446,7 @@ class Lexique_galgasScanner_34_ : public Lexique {
   protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
 
 //--- Get terminal count
-  public: virtual int32_t terminalVocabularyCount (void) const override { return 176 ; }
+  public: virtual int32_t terminalVocabularyCount (void) const override { return 173 ; }
 
 //--- Get Token String
   public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;

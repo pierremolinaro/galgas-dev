@@ -1849,11 +1849,6 @@ class GGS_terminalDeclarationAST final : public AC_GALGAS_root {
     return mProperty_nonAtomicSelection ;
   }
 
-  public: GGS_bool mProperty_isEndOfTemplateMark ;
-  public: inline GGS_bool readProperty_isEndOfTemplateMark (void) const {
-    return mProperty_isEndOfTemplateMark ;
-  }
-
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -1882,10 +1877,6 @@ class GGS_terminalDeclarationAST final : public AC_GALGAS_root {
     mProperty_nonAtomicSelection = inValue ;
   }
 
-  public: inline void setter_setIsEndOfTemplateMark (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_isEndOfTemplateMark = inValue ;
-  }
-
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
@@ -1894,8 +1885,7 @@ class GGS_terminalDeclarationAST final : public AC_GALGAS_root {
                                       const GGS__5B_sentLexicalAttributeAST_5D_ & in_mSentAttributeList,
                                       const GGS_lstring & in_mSyntaxErrorMessage,
                                       const GGS_lstring & in_mStyle,
-                                      const GGS_bool & in_nonAtomicSelection,
-                                      const GGS_bool & in_isEndOfTemplateMark) ;
+                                      const GGS_bool & in_nonAtomicSelection) ;
 
 //--------------------------------- Copy constructor
   public: GGS_terminalDeclarationAST (const GGS_terminalDeclarationAST & inSource) ;
@@ -1906,14 +1896,13 @@ class GGS_terminalDeclarationAST final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_terminalDeclarationAST init_21__21__21__21__21_nonAtomicSelection_21_isEndOfTemplateMark (const class GGS_lstring & inOperand0,
-                                                                                                               const class GGS__5B_sentLexicalAttributeAST_5D_ & inOperand1,
-                                                                                                               const class GGS_lstring & inOperand2,
-                                                                                                               const class GGS_lstring & inOperand3,
-                                                                                                               const class GGS_bool & inOperand4,
-                                                                                                               const class GGS_bool & inOperand5,
-                                                                                                               Compiler * inCompiler
-                                                                                                               COMMA_LOCATION_ARGS) ;
+  public: static GGS_terminalDeclarationAST init_21__21__21__21__21_nonAtomicSelection (const class GGS_lstring & inOperand0,
+                                                                                        const class GGS__5B_sentLexicalAttributeAST_5D_ & inOperand1,
+                                                                                        const class GGS_lstring & inOperand2,
+                                                                                        const class GGS_lstring & inOperand3,
+                                                                                        const class GGS_bool & inOperand4,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -4125,11 +4114,6 @@ class GGS_lexicalListEntryAST final : public AC_GALGAS_root {
     return mProperty_nonAtomicSelection ;
   }
 
-  public: GGS_bool mProperty_isEndOfTemplateMark ;
-  public: inline GGS_bool readProperty_isEndOfTemplateMark (void) const {
-    return mProperty_isEndOfTemplateMark ;
-  }
-
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -4150,18 +4134,13 @@ class GGS_lexicalListEntryAST final : public AC_GALGAS_root {
     mProperty_nonAtomicSelection = inValue ;
   }
 
-  public: inline void setter_setIsEndOfTemplateMark (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_isEndOfTemplateMark = inValue ;
-  }
-
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
   public: GGS_lexicalListEntryAST (const GGS_lstring & in_mEntrySpelling,
                                    const GGS_lstring & in_mTerminalSpelling,
-                                   const GGS_bool & in_nonAtomicSelection,
-                                   const GGS_bool & in_isEndOfTemplateMark) ;
+                                   const GGS_bool & in_nonAtomicSelection) ;
 
 //--------------------------------- Copy constructor
   public: GGS_lexicalListEntryAST (const GGS_lexicalListEntryAST & inSource) ;
@@ -4172,12 +4151,11 @@ class GGS_lexicalListEntryAST final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalListEntryAST init_21__21__21_nonAtomicSelection_21_isEndOfTemplateMark (const class GGS_lstring & inOperand0,
-                                                                                                    const class GGS_lstring & inOperand1,
-                                                                                                    const class GGS_bool & inOperand2,
-                                                                                                    const class GGS_bool & inOperand3,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
+  public: static GGS_lexicalListEntryAST init_21__21__21_nonAtomicSelection (const class GGS_lstring & inOperand0,
+                                                                             const class GGS_lstring & inOperand1,
+                                                                             const class GGS_bool & inOperand2,
+                                                                             Compiler * inCompiler
+                                                                             COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5410,11 +5388,6 @@ class GGS_terminalAST final : public AC_GALGAS_root {
     return mProperty_mSyntaxErrorMessage ;
   }
 
-  public: GGS_bool mProperty_isEndOfTemplateMark ;
-  public: inline GGS_bool readProperty_isEndOfTemplateMark (void) const {
-    return mProperty_isEndOfTemplateMark ;
-  }
-
   public: GGS_bool mProperty_atomicSelection ;
   public: inline GGS_bool readProperty_atomicSelection (void) const {
     return mProperty_atomicSelection ;
@@ -5445,10 +5418,6 @@ class GGS_terminalAST final : public AC_GALGAS_root {
     mProperty_mSyntaxErrorMessage = inValue ;
   }
 
-  public: inline void setter_setIsEndOfTemplateMark (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_isEndOfTemplateMark = inValue ;
-  }
-
   public: inline void setter_setAtomicSelection (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_atomicSelection = inValue ;
   }
@@ -5464,7 +5433,6 @@ class GGS_terminalAST final : public AC_GALGAS_root {
   public: GGS_terminalAST (const GGS_lstring & in_mTerminalName,
                            const GGS__5B_lexicalSentValue_5D_ & in_mSentAttributeList,
                            const GGS_string & in_mSyntaxErrorMessage,
-                           const GGS_bool & in_isEndOfTemplateMark,
                            const GGS_bool & in_atomicSelection,
                            const GGS_u_33__32_ & in_mStyleIndex) ;
 
@@ -5477,14 +5445,13 @@ class GGS_terminalAST final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_terminalAST init_21__21__21__21_isEndOfTemplateMark_21_atomicSelection_21_ (const class GGS_lstring & inOperand0,
-                                                                                                 const class GGS__5B_lexicalSentValue_5D_ & inOperand1,
-                                                                                                 const class GGS_string & inOperand2,
-                                                                                                 const class GGS_bool & inOperand3,
-                                                                                                 const class GGS_bool & inOperand4,
-                                                                                                 const class GGS_u_33__32_ & inOperand5,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS_terminalAST init_21__21__21__21_atomicSelection_21_ (const class GGS_lstring & inOperand0,
+                                                                          const class GGS__5B_lexicalSentValue_5D_ & inOperand1,
+                                                                          const class GGS_string & inOperand2,
+                                                                          const class GGS_bool & inOperand3,
+                                                                          const class GGS_u_33__32_ & inOperand4,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6031,20 +5998,12 @@ class Lexique_projectComponentScanner : public Lexique {
 
 //--- Constructors
   public: Lexique_projectComponentScanner (Compiler * inCallerCompiler,
-                                           const String & inSourceFileName,
-                                           const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                           const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                           const TemplateDelimiter inTemplateReplacementArray [],
-                                           const int32_t inTemplateReplacementArrayCount
+                                           const String & inSourceFileName
                                            COMMA_LOCATION_ARGS) ;
 
   public: Lexique_projectComponentScanner (Compiler * inCallerCompiler,
                                            const String & inSourceString,
-                                           const String & inStringForError,
-                                           const std::initializer_list <utf32> & inOpenTemplateDelimiter,
-                                           const std::initializer_list <utf32> & inCloseTemplateDelimiter,
-                                           const TemplateDelimiter inTemplateReplacementArray [],
-                                           const int32_t inTemplateReplacementArrayCount
+                                           const String & inStringForError
                                            COMMA_LOCATION_ARGS) ;
 
 //--- Instrospection
