@@ -10,7 +10,7 @@ import SwiftUI
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var mProjectURL : URL
+  var mProjectURL : URL?
   var mChildren : [SourceFileNode]
   var mSelectedFileNodeID : SourceFileNodeID? = nil
   private var mStream : FSEventStreamRef? = nil
@@ -19,7 +19,7 @@ import SwiftUI
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  init (url inURL : URL,
+  init (url inURL : URL?,
         issues inIssues : [CompilationIssue]) {
     self.mProjectURL = inURL
     self.mChildren = []
@@ -39,9 +39,10 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   fileprivate func loadChildren () {
+    guard let projectURL = self.mProjectURL else { return }
     let fm = FileManager ()
     if let contents = try? fm.contentsOfDirectory (
-        at: self.mProjectURL,
+        at: projectURL,
         includingPropertiesForKeys: nil,
         options: [.skipsHiddenFiles]
       ) {
@@ -90,8 +91,9 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func startMonitoring () {
+    guard let projectURL = self.mProjectURL else { return }
   //--- Use an FSEvent for tracking Canari System Library changes
-    let pathsToWatch : [String] = [self.mProjectURL.path]
+    let pathsToWatch : [String] = [projectURL.path]
   //--- Latency
     let latency : CFTimeInterval = 0.25 // Latency in seconds
     var context = FSEventStreamContext ()
@@ -172,9 +174,9 @@ import SwiftUI
       let stm = SharedTextModel (
         scanner: scannerFor (extension: fileURL.pathExtension),
         initialString: str,
-        fileURL: fileURL,
         issues: self.mIssues
       )
+      stm.setFileURLGetter { fileURL }
       stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
       self.mSourceTextDictionary [inID] = stm
       return stm

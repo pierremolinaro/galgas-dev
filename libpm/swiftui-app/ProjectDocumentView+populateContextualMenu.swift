@@ -80,27 +80,36 @@ extension ProjectDocumentView {
   @MainActor func buildIndexingDictionaryArray () -> [[String : [String]]] {
     let fm = FileManager ()
     var result = [[String : [String]]] ()
-  //--- Create indexing directory
-    let indexingDirURL = self.mProjectFileURL.deletingLastPathComponent().appending (path: "build/indexes")
-    try? fm.createDirectory (
-      at: indexingDirURL,
-      withIntermediateDirectories: true,
-      attributes: nil
-    )
-  //--- Project file path directory
-    let sourceDirectoryURL = self.mProjectFileURL.deletingLastPathComponent ().appending (path: "sources")
-    if let subpaths = try? fm.subpathsOfDirectory (atPath: sourceDirectoryURL.path()) {
-      let commandLineToolInvocation : CommandLineToolInvocation = commandLineToolInvocation ()
-      let compilerToolURL = commandLineToolInvocation.tool
-      var availableDictionaryURLArray = [URL] ()
-      let opq = OperationQueue ()
-      for subpath in subpaths {
-        let sourceFileURL = sourceDirectoryURL.appending (path: subpath)
-        if projectFileExtensions.contains (sourceFileURL.pathExtension.lowercased()) {
-          let indexFileURL = indexingDirURL.appending (path: subpath).appendingPathExtension ("plist")
-          if let indexDate = modificationDate (of: indexFileURL) {
-            let sourceDate = modificationDate (of: sourceFileURL)!
-            if sourceDate > indexDate {
+    if let projectFileURL = self.mProjectDocument.mConfiguration.fileURL {
+    //--- Create indexing directory
+      let indexingDirURL = projectFileURL.deletingLastPathComponent().appending (path: "build/indexes")
+      try? fm.createDirectory (
+        at: indexingDirURL,
+        withIntermediateDirectories: true,
+        attributes: nil
+      )
+    //--- Project file path directory
+      let sourceDirectoryURL = projectFileURL.deletingLastPathComponent ().appending (path: "sources")
+      if let subpaths = try? fm.subpathsOfDirectory (atPath: sourceDirectoryURL.path()) {
+        let commandLineToolInvocation : CommandLineToolInvocation = commandLineToolInvocation ()
+        let compilerToolURL = commandLineToolInvocation.tool
+        var availableDictionaryURLArray = [URL] ()
+        let opq = OperationQueue ()
+        for subpath in subpaths {
+          let sourceFileURL = sourceDirectoryURL.appending (path: subpath)
+          if projectFileExtensions.contains (sourceFileURL.pathExtension.lowercased()) {
+            let indexFileURL = indexingDirURL.appending (path: subpath).appendingPathExtension ("plist")
+            if let indexDate = modificationDate (of: indexFileURL) {
+              let sourceDate = modificationDate (of: sourceFileURL)!
+              if sourceDate > indexDate {
+                let op = IndexingOperation (
+                  sourceURL: sourceFileURL,
+                  compilerToolURL: compilerToolURL,
+                  indexFileURL: indexFileURL
+                )
+                opq.addOperation (op)
+              }
+            }else{
               let op = IndexingOperation (
                 sourceURL: sourceFileURL,
                 compilerToolURL: compilerToolURL,
@@ -108,22 +117,15 @@ extension ProjectDocumentView {
               )
               opq.addOperation (op)
             }
-          }else{
-            let op = IndexingOperation (
-              sourceURL: sourceFileURL,
-              compilerToolURL: compilerToolURL,
-              indexFileURL: indexFileURL
-            )
-            opq.addOperation (op)
+            availableDictionaryURLArray.append (indexFileURL)
           }
-          availableDictionaryURLArray.append (indexFileURL)
         }
-      }
-      opq.waitUntilAllOperationsAreFinished ()
-    //--- Parse available dictionaries
-      for url in availableDictionaryURLArray {
-        if let dict = NSDictionary (contentsOf: url) as? [String : [String]] {
-          result.append (dict)
+        opq.waitUntilAllOperationsAreFinished ()
+      //--- Parse available dictionaries
+        for url in availableDictionaryURLArray {
+          if let dict = NSDictionary (contentsOf: url) as? [String : [String]] {
+            result.append (dict)
+          }
         }
       }
     }

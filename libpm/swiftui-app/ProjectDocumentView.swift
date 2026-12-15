@@ -9,29 +9,11 @@ struct ProjectDocumentView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  enum SidebarSelectedItem : CaseIterable {
-    case fileList, compileLog, issues, search
-
-    var systemImageName : String {
-      switch self {
-      case .fileList: return "folder"
-      case .compileLog: return "hammer"
-      case .issues: return "exclamationmark.triangle"
-      case .search: return "magnifyingglass"
-      }
-    }
-
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  let mProjectFileURL : URL
-
   @State var mSidebarSelectedItem = SidebarSelectedItem.fileList
   @State var mSharedTextModel : SharedTextModel
   @State var mProjectCompiler = ProjectCompiler ()
 
-  @Binding private var mDocument : ProjectDocument
+  @Bindable private(set) var mProjectDocument : ProjectDocument
   @State var mRootDirectoryNode : RootDirectoryNode
 
   @State private var mSelectedIssue : UUID? = nil
@@ -61,21 +43,19 @@ struct ProjectDocumentView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  init (document inDocumentBinding : Binding <ProjectDocument>,
-        projectFileURL inProjectFileURL : URL,
+  init (projectDocument inDocument : ProjectDocument,
         issues inIssues : [CompilationIssue]) {
-    self._mDocument = inDocumentBinding
-    self.mProjectFileURL = inProjectFileURL
+    self.mProjectDocument = inDocument
+    let projectURL : URL? = inDocument.mConfiguration.fileURL
     self.mIssues = inIssues
     let projectSharedTextModel = SharedTextModel (
-      scanner: scannerFor (extension: inProjectFileURL.pathExtension),
-      initialString: inDocumentBinding.mString.wrappedValue,
-      fileURL: inProjectFileURL,
+      scanner: scannerFor (extension: projectURL?.pathExtension ?? ""),
+      initialString: inDocument.string,
       issues: inIssues
     )
     self.mSharedTextModel = projectSharedTextModel
     let rootDirectoryNode = RootDirectoryNode (
-      url: inProjectFileURL.deletingLastPathComponent ().appendingPathComponent ("sources"),
+      url: projectURL?.deletingLastPathComponent ().appendingPathComponent ("sources"),
       issues: inIssues
     )
     self.mRootDirectoryNode = rootDirectoryNode
@@ -85,7 +65,7 @@ struct ProjectDocumentView : View {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func projectDocumentStringDidChange (_ inString : String) {
-    self.mDocument.mString = inString
+    self.mProjectDocument.setString (inString)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -109,7 +89,7 @@ struct ProjectDocumentView : View {
     }
   //--- Compile project
     .onReceive (NotificationCenter.default.publisher (for: Notification.Name.myCompileProjectCommand)) {
-      if let projectURL : URL = $0.object as? URL, projectURL == self.mProjectFileURL {
+      if let projectURL : URL = $0.object as? URL, projectURL == self.mProjectDocument.mConfiguration.fileURL {
         self.compileProject ()
       }
     }
@@ -134,7 +114,7 @@ struct ProjectDocumentView : View {
       HStack {
         Picker("", selection: self.$mSidebarSelectedItem) {
           ForEach (SidebarSelectedItem.allCases, id: \.self) {
-            Image (systemName: $0.systemImageName).tag($0)
+            Image (systemName: $0.systemImageName).tag ($0)
           }
         }.pickerStyle (.segmented)
         Spacer ().frame (width: 6)
@@ -145,7 +125,10 @@ struct ProjectDocumentView : View {
           Text ("Source files").font (.caption)
           HStack {
             Spacer ().frame (width: 8)
-            Button ("Project \(self.mProjectFileURL.lastPathComponent)") { self.mRootDirectoryNode.mSelectedFileNodeID = nil }
+            Button ("Project \(self.mProjectDocument.mConfiguration.fileURL?.lastPathComponent, default: "<nil>")") { self.mRootDirectoryNode.mSelectedFileNodeID = nil }
+            if self.mProjectDocument.mEdited {
+              Text ("●")
+            }
             Spacer ()
           }
           ScrollViewReader { (proxy : ScrollViewProxy) in
@@ -197,7 +180,7 @@ struct ProjectDocumentView : View {
       if let selectedIssueID = self.mSelectedIssue,
         let idx = self.mIssues.firstIndex (where: { $0.id == selectedIssueID }) {
         let fileURL = self.mIssues [idx].fileURL
-        if fileURL == self.mProjectFileURL {
+        if fileURL == self.mProjectDocument.mConfiguration.fileURL {
           self.mRootDirectoryNode.mSelectedFileNodeID = nil // Affiche le projet
         }else{
           self.mRootDirectoryNode.mSelectedFileNodeID = SourceFileNodeID (url: fileURL)
@@ -246,7 +229,7 @@ struct ProjectDocumentView : View {
       TextSyntaxColoringView (
         model: self.mSharedTextModel,
         issueArray: self.mIssues,
-        url: self.mProjectFileURL,
+        url: self.mProjectDocument.mConfiguration.fileURL,
         populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }
       )
     }
@@ -258,6 +241,22 @@ struct ProjectDocumentView : View {
     if let selectedID = self.mRootDirectoryNode.mSelectedFileNodeID {
       DispatchQueue.main.async { inProxy.scrollTo (selectedID, anchor: nil) }
     }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  enum SidebarSelectedItem : CaseIterable {
+    case fileList, compileLog, issues, search
+
+    var systemImageName : String {
+      switch self {
+      case .fileList: return "folder"
+      case .compileLog: return "hammer"
+      case .issues: return "exclamationmark.triangle"
+      case .search: return "magnifyingglass"
+      }
+    }
+
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

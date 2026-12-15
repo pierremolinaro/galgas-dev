@@ -32,17 +32,14 @@ extension UTType {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var body : some Scene {
-    DocumentGroup (newDocument: ProjectDocument ()) { file in
-      ProjectWindowManagerView (document: file.$document, projectFileURL: file.fileURL!)
+    DocumentGroup { document in
+      ProjectWindowManagerView (projectDocument: document)
+    } makeDocument: { (configuration : URLDocumentConfiguration, context : DocumentCreationContext) in
+      ProjectDocument (configuration: configuration)
     }
     Settings {
       SettingsView ()
     }
-//    WindowGroup (id: "AllocationDebug") {
-//      AllocationDebugView ()
-//      .navigationTitle ("Allocation Debug")
-//      .frame (minWidth: 800, minHeight: 400)
-//    }
   //--- Undo / Redo commands
     .commands { UndoRedoCommands () }
   //--- Quit COMMAND

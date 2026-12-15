@@ -12,12 +12,18 @@ extension ProjectDocumentView {
 
   func compileProject () {
     self.mRootDirectoryNode.saveAllEditedFiles ()
+    self.mProjectDocument.saveNow ()
     self.mSidebarSelectedItem = SidebarSelectedItem.compileLog
     self.mIssues.removeAll ()
-    self.mProjectCompiler.compile (
-      projectURL: self.mProjectFileURL,
-      appendIssueCallBack: { self.mIssues.append ($0) }
-    )
+    if let projectFileURL = self.mProjectDocument.mConfiguration.fileURL {
+      Task { @MainActor in
+        try? await Task.sleep (for: .seconds (0.1)) // Pour laisser le temps au projet d'être sauvegardé
+        self.mProjectCompiler.compile (
+          projectURL: projectFileURL,
+          appendIssueCallBack: { self.mIssues.append ($0) }
+        )
+      }
+    }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

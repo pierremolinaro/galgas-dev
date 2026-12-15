@@ -57,7 +57,7 @@ extension ProjectDocumentView {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func performSearch () {
-    if !self.mSearchString.isEmpty {
+    if !self.mSearchString.isEmpty, let projectFileURL = self.mProjectDocument.mConfiguration.fileURL {
     //--- Update messages
       self.mSearchMessage = "Searching…"
       self.mSelectedSearchResultID = nil
@@ -75,10 +75,10 @@ extension ProjectDocumentView {
       }
       self.mRecentSearchData = (try? JSONEncoder ().encode (recentSearches)) ?? Data()
     //--- Search in project file
-      self.search (inFileURL: self.mProjectFileURL, fileNodeID: nil)
+      self.search (inFileURL: projectFileURL, fileNodeID: nil)
     //---
       let fm = FileManager ()
-      let directoryURL = self.mProjectFileURL.deletingLastPathComponent ().appending (path: "sources")
+      let directoryURL = projectFileURL.deletingLastPathComponent ().appending (path: "sources")
       if let subpaths = try? fm.subpathsOfDirectory (atPath: directoryURL.path()) {
         for subpath in subpaths.sorted () {
           let url = directoryURL.appendingPathComponent (subpath)

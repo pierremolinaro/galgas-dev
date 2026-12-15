@@ -15,7 +15,6 @@ let ISSUE_MARK_WIDTH = 5.0
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private var mScanner : AbstractScanner?
-  let mFileURL : URL
   private let mTextStorage = NSTextStorage ()
 
   var documentString : String { self.mTextStorage.string }
@@ -32,24 +31,20 @@ let ISSUE_MARK_WIDTH = 5.0
 
   var mBottomViewIsVisible = false
   private var mWriteFileCallback : ((String) -> Void)? = nil
+  private(set) var mFileURLGetter : (() -> URL?)? = nil
   private var mPopUpMenuItems = [IdentifiableAttributedString] ()
+  var mIssues : [CompilationIssue]
 
   var mTopViewSelection = NSRange ()
   var mBottomViewSelection = NSRange ()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var mIssues : [CompilationIssue]
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   init (scanner inScanner : AbstractScanner?,
         initialString inString : String,
-        fileURL inFileURL : URL,
         issues inIssues : [CompilationIssue]) {
     self.mScanner = inScanner
     self.mIssues = inIssues
-    self.mFileURL = inFileURL
     super.init ()
     noteObjectAllocation (self)
  //--- Add UndoManager observers
@@ -124,6 +119,12 @@ let ISSUE_MARK_WIDTH = 5.0
 
   func setWriteFileCallback (_ inWriteFileCallback : ((String) -> Void)?) {
     self.mWriteFileCallback = inWriteFileCallback
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  func setFileURLGetter (_ inFileURLGetter : @escaping (() -> URL?)) {
+    self.mFileURLGetter = inFileURLGetter
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -425,17 +426,6 @@ let ISSUE_MARK_WIDTH = 5.0
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  fileprivate func textViewIsDeiniting (_ inTextView : InternalNSTextView) {
-    if let lm = inTextView.layoutManager {
-      while lm.textContainers.count > 0 {
-        lm.removeTextContainer (at: 0)
-      }
-      self.mTextStorage.removeLayoutManager (lm)
-    }
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //  Undo / Redo
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -510,7 +500,7 @@ let ISSUE_MARK_WIDTH = 5.0
       Task { @MainActor in
         for idx in 0 ..< self.mIssues.count {
           let issue = self.mIssues [idx]
-          if issue.mIsValid, issue.fileURL == self.mFileURL {
+          if issue.mIsValid, issue.fileURL == self.mFileURLGetter? () {
             self.mIssues [idx].updateLocationForPreviousRange (
               editedRange: inEditedRange,
               changeInLength: inDelta,
@@ -751,7 +741,6 @@ fileprivate final class InternalNSTextView : NSTextView, NSTextFinderClient {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @MainActor deinit {
-    self.mSharedTextModel?.textViewIsDeiniting (self)
     noteObjectDeallocation (self)
   }
 
@@ -823,7 +812,7 @@ fileprivate final class InternalNSTextView : NSTextView, NSTextFinderClient {
    }
   //--- Underline issues
     for issue in self.mSharedTextModel?.mIssues ?? [] {
-      if issue.mIsValid, issue.fileURL == self.mSharedTextModel?.mFileURL {
+      if issue.mIsValid, issue.fileURL == self.mSharedTextModel?.mFileURLGetter? () {
         let startIndex = issue.mStartLocation
         let endIndex = startIndex + issue.length
         if let startRect = self.rectForCharacter (atIndex: startIndex),
