@@ -33,7 +33,7 @@ import UniformTypeIdentifiers
   private(set) var mConfiguration : URLDocumentConfiguration
   @ObservationIgnored private var mSavingTask : Task<Void, Never>? = nil
   private(set) var mEdited = false
-//  var mIssues : [CompilationIssue] = []
+  var mIssues : [CompilationIssue] = []
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

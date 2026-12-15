@@ -14,13 +14,13 @@ extension ProjectDocumentView {
     self.mRootDirectoryNode.saveAllEditedFiles ()
     self.mProjectDocument.saveNow ()
     self.mSidebarSelectedItem = SidebarSelectedItem.compileLog
-    self.mIssues.removeAll ()
+    self.mProjectDocument.mIssues.removeAll ()
     if let projectFileURL = self.mProjectDocument.mConfiguration.fileURL {
       Task { @MainActor in
         try? await Task.sleep (for: .seconds (0.1)) // Pour laisser le temps au projet d'être sauvegardé
         self.mProjectCompiler.compile (
           projectURL: projectFileURL,
-          appendIssueCallBack: { self.mIssues.append ($0) }
+          appendIssueCallBack: { self.mProjectDocument.mIssues.append ($0) }
         )
       }
     }

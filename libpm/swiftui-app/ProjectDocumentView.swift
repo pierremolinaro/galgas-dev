@@ -17,7 +17,6 @@ struct ProjectDocumentView : View {
   @State var mRootDirectoryNode : RootDirectoryNode
 
   @State private var mSelectedIssue : UUID? = nil
-  @State var mIssues : [CompilationIssue]
 
   @AppStorage("compile.log.auto.scroll") private var mCompileLogAutoScroll = true
 
@@ -43,20 +42,18 @@ struct ProjectDocumentView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  init (projectDocument inDocument : ProjectDocument,
-        issues inIssues : [CompilationIssue]) {
+  init (projectDocument inDocument : ProjectDocument) {
     self.mProjectDocument = inDocument
     let projectURL : URL? = inDocument.mConfiguration.fileURL
-    self.mIssues = inIssues
     let projectSharedTextModel = SharedTextModel (
       scanner: scannerFor (extension: projectURL?.pathExtension ?? ""),
       initialString: inDocument.string,
-      issues: inIssues
+      issues: inDocument.mIssues
     )
     self.mSharedTextModel = projectSharedTextModel
     let rootDirectoryNode = RootDirectoryNode (
       url: projectURL?.deletingLastPathComponent ().appendingPathComponent ("sources"),
-      issues: inIssues
+      issues: inDocument.mIssues
     )
     self.mRootDirectoryNode = rootDirectoryNode
     projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)
@@ -152,10 +149,10 @@ struct ProjectDocumentView : View {
         )
       case .issues:
         Text ("Issues").font (.caption)
-        if self.mIssues.isEmpty {
+        if self.mProjectDocument.mIssues.isEmpty {
           Text ("No Issue").frame (maxHeight: .infinity).foregroundStyle (.secondary)
         }else{
-          List (self.mIssues, id: \.id, selection: self.$mSelectedIssue) { issue in
+          List (self.mProjectDocument.mIssues, id: \.id, selection: self.$mSelectedIssue) { issue in
             Button {
               self.mSelectedIssue = issue.id
               self.showSelectedIssueInSource ()
@@ -178,14 +175,14 @@ struct ProjectDocumentView : View {
   private func showSelectedIssueInSource () {
     DispatchQueue.main.async {
       if let selectedIssueID = self.mSelectedIssue,
-        let idx = self.mIssues.firstIndex (where: { $0.id == selectedIssueID }) {
-        let fileURL = self.mIssues [idx].fileURL
+        let idx = self.mProjectDocument.mIssues.firstIndex (where: { $0.id == selectedIssueID }) {
+        let fileURL = self.mProjectDocument.mIssues [idx].fileURL
         if fileURL == self.mProjectDocument.mConfiguration.fileURL {
           self.mRootDirectoryNode.mSelectedFileNodeID = nil // Affiche le projet
         }else{
           self.mRootDirectoryNode.mSelectedFileNodeID = SourceFileNodeID (url: fileURL)
         }
-        ScrollSourceToLineNotification.notify (location: self.mIssues [idx].mStartLocation)
+        ScrollSourceToLineNotification.notify (location: self.mProjectDocument.mIssues [idx].mStartLocation)
       }
     }
   }
@@ -217,7 +214,7 @@ struct ProjectDocumentView : View {
       if let stm = self.mRootDirectoryNode.findOrAddSourceText (forNodeID: fileNodeID) {
         TextSyntaxColoringView (
           model: stm,
-          issueArray: self.mIssues,
+          issueArray: self.mProjectDocument.mIssues,
           url: self.mRootDirectoryNode.fileURL (forID: fileNodeID),
           populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }
         )
@@ -228,7 +225,7 @@ struct ProjectDocumentView : View {
     }else{ // Edit project file
       TextSyntaxColoringView (
         model: self.mSharedTextModel,
-        issueArray: self.mIssues,
+        issueArray: self.mProjectDocument.mIssues,
         url: self.mProjectDocument.mConfiguration.fileURL,
         populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }
       )

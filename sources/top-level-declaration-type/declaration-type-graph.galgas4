@@ -608,7 +608,8 @@ private func graphTypeHeader1 (@string TYPE_NAME,
                                ?@unifiedTypeMapEntry ASSOCIATED_ELEMENT_TYPE,
                                ?@unifiedTypeMapEntry LSTRING_ARRAY_TYPE,
                                ?@unifiedTypeMapEntry STRING_ARRAY_TYPE) -> @string {
-  result = """
+  result =
+ """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + TYPE_NAME + " graph")#
 //--------------------------------------------------------------------------------------------------

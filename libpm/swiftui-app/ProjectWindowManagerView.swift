@@ -11,7 +11,6 @@ struct ProjectWindowManagerView : View {
  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @Bindable private var mProjectDocument : ProjectDocument
-  @State private var mIssues : [CompilationIssue] = []
   @State private var mInitialResizingDone = false
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -23,10 +22,7 @@ struct ProjectWindowManagerView : View {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   var body : some View {
-    ProjectDocumentView (
-      projectDocument: self.mProjectDocument,
-      issues: self.mIssues
-    )
+    ProjectDocumentView (projectDocument: self.mProjectDocument)
     .focusedSceneValue (
       \.activeDocument,
       ActiveDocumentFocusedValue (projectURL: self.mProjectDocument.mConfiguration.fileURL)

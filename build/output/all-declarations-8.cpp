@@ -197435,16 +197435,6 @@ const char * gWrapperFileContent_50_libpmFileWrapper =
   "  // MODEL\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "//  var mString : String {\n"
-  "//    didSet {\n"
-  "//      if self.mString != oldValue {\n"
-  "//        self.scheduleAutoSave ()\n"
-  "//      }\n"
-  "//    }\n"
-  "//  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
   "  private var mString = \"Hello, world!\"\n"
   "\n"
   "  var string : String { self.mString }\n"
@@ -197465,6 +197455,7 @@ const char * gWrapperFileContent_50_libpmFileWrapper =
   "  private(set) var mConfiguration : URLDocumentConfiguration\n"
   "  @ObservationIgnored private var mSavingTask : Task<Void, Never>\? = nil\n"
   "  private(set) var mEdited = false\n"
+  "  var mIssues : [CompilationIssue] = []\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
@@ -197543,7 +197534,7 @@ const RegularFileWrapper gWrapperFile_50_libpmFileWrapper (
   "ProjectDocument.swift",
   "swift",
   true, // Text file
- 4067, // Text length
+ 3865, // Text length
   gWrapperFileContent_50_libpmFileWrapper
 ) ;
 
@@ -197566,13 +197557,13 @@ const char * gWrapperFileContent_37_libpmFileWrapper =
   "    self.mRootDirectoryNode.saveAllEditedFiles ()\n"
   "    self.mProjectDocument.saveNow ()\n"
   "    self.mSidebarSelectedItem = SidebarSelectedItem.compileLog\n"
-  "    self.mIssues.removeAll ()\n"
+  "    self.mProjectDocument.mIssues.removeAll ()\n"
   "    if let projectFileURL = self.mProjectDocument.mConfiguration.fileURL {\n"
   "      Task { @MainActor in\n"
-  "        try\? await Task.sleep (for: .seconds (0.1))\n"
+  "        try\? await Task.sleep (for: .seconds (0.1)) // Pour laisser le temps au projet d'être sauvegardé\n"
   "        self.mProjectCompiler.compile (\n"
   "          projectURL: projectFileURL,\n"
-  "          appendIssueCallBack: { self.mIssues.append ($0) }\n"
+  "          appendIssueCallBack: { self.mProjectDocument.mIssues.append ($0) }\n"
   "        )\n"
   "      }\n"
   "    }\n"
@@ -197589,7 +197580,7 @@ const RegularFileWrapper gWrapperFile_37_libpmFileWrapper (
   "ProjectDocumentView+compile.swift",
   "swift",
   true, // Text file
- 1236, // Text length
+ 1323, // Text length
   gWrapperFileContent_37_libpmFileWrapper
 ) ;
 
@@ -197954,7 +197945,6 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "  @State var mRootDirectoryNode : RootDirectoryNode\n"
   "\n"
   "  @State private var mSelectedIssue : UUID\? = nil\n"
-  "  @State var mIssues : [CompilationIssue]\n"
   "\n"
   "  @AppStorage(\"compile.log.auto.scroll\") private var mCompileLogAutoScroll = true\n"
   "\n"
@@ -197980,20 +197970,18 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  init (projectDocument inDocument : ProjectDocument,\n"
-  "        issues inIssues : [CompilationIssue]) {\n"
+  "  init (projectDocument inDocument : ProjectDocument) {\n"
   "    self.mProjectDocument = inDocument\n"
   "    let projectURL : URL\? = inDocument.mConfiguration.fileURL\n"
-  "    self.mIssues = inIssues\n"
   "    let projectSharedTextModel = SharedTextModel (\n"
   "      scanner: scannerFor (extension: projectURL\?.pathExtension \?\? \"\"),\n"
   "      initialString: inDocument.string,\n"
-  "      issues: inIssues\n"
+  "      issues: inDocument.mIssues\n"
   "    )\n"
   "    self.mSharedTextModel = projectSharedTextModel\n"
   "    let rootDirectoryNode = RootDirectoryNode (\n"
   "      url: projectURL\?.deletingLastPathComponent ().appendingPathComponent (\"sources\"),\n"
-  "      issues: inIssues\n"
+  "      issues: inDocument.mIssues\n"
   "    )\n"
   "    self.mRootDirectoryNode = rootDirectoryNode\n"
   "    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)\n"
@@ -198089,10 +198077,10 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "        )\n"
   "      case .issues:\n"
   "        Text (\"Issues\").font (.caption)\n"
-  "        if self.mIssues.isEmpty {\n"
+  "        if self.mProjectDocument.mIssues.isEmpty {\n"
   "          Text (\"No Issue\").frame (maxHeight: .infinity).foregroundStyle (.secondary)\n"
   "        }else{\n"
-  "          List (self.mIssues, id: \\.id, selection: self.$mSelectedIssue) { issue in\n"
+  "          List (self.mProjectDocument.mIssues, id: \\.id, selection: self.$mSelectedIssue) { issue in\n"
   "            Button {\n"
   "              self.mSelectedIssue = issue.id\n"
   "              self.showSelectedIssueInSource ()\n"
@@ -198115,14 +198103,14 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "  private func showSelectedIssueInSource () {\n"
   "    DispatchQueue.main.async {\n"
   "      if let selectedIssueID = self.mSelectedIssue,\n"
-  "        let idx = self.mIssues.firstIndex (where: { $0.id == selectedIssueID }) {\n"
-  "        let fileURL = self.mIssues [idx].fileURL\n"
+  "        let idx = self.mProjectDocument.mIssues.firstIndex (where: { $0.id == selectedIssueID }) {\n"
+  "        let fileURL = self.mProjectDocument.mIssues [idx].fileURL\n"
   "        if fileURL == self.mProjectDocument.mConfiguration.fileURL {\n"
   "          self.mRootDirectoryNode.mSelectedFileNodeID = nil // Affiche le projet\n"
   "        }else{\n"
   "          self.mRootDirectoryNode.mSelectedFileNodeID = SourceFileNodeID (url: fileURL)\n"
   "        }\n"
-  "        ScrollSourceToLineNotification.notify (location: self.mIssues [idx].mStartLocation)\n"
+  "        ScrollSourceToLineNotification.notify (location: self.mProjectDocument.mIssues [idx].mStartLocation)\n"
   "      }\n"
   "    }\n"
   "  }\n"
@@ -198154,7 +198142,7 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "      if let stm = self.mRootDirectoryNode.findOrAddSourceText (forNodeID: fileNodeID) {\n"
   "        TextSyntaxColoringView (\n"
   "          model: stm,\n"
-  "          issueArray: self.mIssues,\n"
+  "          issueArray: self.mProjectDocument.mIssues,\n"
   "          url: self.mRootDirectoryNode.fileURL (forID: fileNodeID),\n"
   "          populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }\n"
   "        )\n"
@@ -198165,7 +198153,7 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "    }else{ // Edit project file\n"
   "      TextSyntaxColoringView (\n"
   "        model: self.mSharedTextModel,\n"
-  "        issueArray: self.mIssues,\n"
+  "        issueArray: self.mProjectDocument.mIssues,\n"
   "        url: self.mProjectDocument.mConfiguration.fileURL,\n"
   "        populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }\n"
   "      )\n"
@@ -198207,7 +198195,7 @@ const RegularFileWrapper gWrapperFile_43_libpmFileWrapper (
   "ProjectDocumentView.swift",
   "swift",
   true, // Text file
- 10709, // Text length
+ 10732, // Text length
   gWrapperFileContent_43_libpmFileWrapper
 ) ;
 
@@ -198227,7 +198215,6 @@ const char * gWrapperFileContent_64_libpmFileWrapper =
   " // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  @Bindable private var mProjectDocument : ProjectDocument\n"
-  "  @State private var mIssues : [CompilationIssue] = []\n"
   "  @State private var mInitialResizingDone = false\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -198239,10 +198226,7 @@ const char * gWrapperFileContent_64_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  var body : some View {\n"
-  "    ProjectDocumentView (\n"
-  "      projectDocument: self.mProjectDocument,\n"
-  "      issues: self.mIssues\n"
-  "    )\n"
+  "    ProjectDocumentView (projectDocument: self.mProjectDocument)\n"
   "    .focusedSceneValue (\n"
   "      \\.activeDocument,\n"
   "      ActiveDocumentFocusedValue (projectURL: self.mProjectDocument.mConfiguration.fileURL)\n"
@@ -198306,7 +198290,7 @@ const RegularFileWrapper gWrapperFile_64_libpmFileWrapper (
   "ProjectWindowManagerView.swift",
   "swift",
   true, // Text file
- 3395, // Text length
+ 3300, // Text length
   gWrapperFileContent_64_libpmFileWrapper
 ) ;
 
@@ -199380,6 +199364,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "                    didProcessEditing inEditedMask : NSTextStorageEditActions,\n"
   "                    range inEditedRange : NSRange,\n"
   "                    changeInLength inDelta : Int) { // NSTextStorageDelegate\n"
+  "    let start = Date ()\n"
   "    if inEditedMask.contains (.editedCharacters) {\n"
   "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
   "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
@@ -199414,6 +199399,8 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "        }\n"
   "      }\n"
   "    }\n"
+  "    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)\n"
+  "    print (\"\\(durationMS) ms\")\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -200040,7 +200027,7 @@ const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
- 46299, // Text length
+ 46424, // Text length
   gWrapperFileContent_61_libpmFileWrapper
 ) ;
 

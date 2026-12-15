@@ -476,6 +476,7 @@ let ISSUE_MARK_WIDTH = 5.0
                     didProcessEditing inEditedMask : NSTextStorageEditActions,
                     range inEditedRange : NSRange,
                     changeInLength inDelta : Int) { // NSTextStorageDelegate
+//    let start = Date ()
     if inEditedMask.contains (.editedCharacters) {
       self.mWriteFileCallback? (self.mTextStorage.string)
       self.mScanner?.performLexicalAnalysisAndColoring (
@@ -484,10 +485,6 @@ let ISSUE_MARK_WIDTH = 5.0
         changeInLength: inDelta,
         popMenuItems: &self.mPopUpMenuItems
       )
-
-//      if self.mDocumentString != self.mTextStorage.string {
-//        self.mDocumentString = self.mTextStorage.string
-//      }
     //--- Update pop up menu items
       for layoutManager in self.mTextStorage.layoutManagers {
         for textContainer in layoutManager.textContainers {
@@ -510,6 +507,8 @@ let ISSUE_MARK_WIDTH = 5.0
         }
       }
     }
+//    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)
+//    print ("\(durationMS) ms")
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

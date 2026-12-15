@@ -64,14 +64,12 @@ struct SourceFileNodeView : View {
     }
     .onTapGesture (count: 1) {
       if self.mSelectionBinding != self.mNode.id {
-//        self.mNode.mIsRenaming = true
         self.mSelectionBinding = self.mNode.id
-//        self.mTemporaryNameForRenaming = self.mNode.mURL.lastPathComponent
       }
     }
     .contextMenu { self.contextMenuItems () }
     .onDrag { // encode the item ID
-      return NSItemProvider (item: self.mNode.mURL as NSURL, typeIdentifier: UTType.fileURL.identifier)
+      return NSItemProvider (object: self.mNode.mURL as NSURL)
     }
     .onDrop (of: [.fileURL], isTargeted: nil) { providers in
       self.handleDrop (providers: providers)
@@ -337,3 +335,4 @@ struct SourceFileNodeView : View {
 }
 
 //--------------------------------------------------------------------------------------------------
+
