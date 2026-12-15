@@ -2083,15 +2083,6 @@ static void routine_before (Compiler * inCompiler
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine after
-//--------------------------------------------------------------------------------------------------
-
-static void routine_after (Compiler * /* inCompiler */
-                           COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-
-//--------------------------------------------------------------------------------------------------
 //   Routine programRule_0
 //--------------------------------------------------------------------------------------------------
 
@@ -2239,8 +2230,6 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
           }
         }
       }
-    //--- Epilogue
-      routine_after (commonCompiler COMMA_HERE) ;
     //--- Emit JSON issue file ?
       if (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value () != "") {
         commonCompiler->writeIssueJSONFile (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;

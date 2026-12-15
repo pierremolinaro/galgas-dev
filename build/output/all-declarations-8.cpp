@@ -199364,7 +199364,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "                    didProcessEditing inEditedMask : NSTextStorageEditActions,\n"
   "                    range inEditedRange : NSRange,\n"
   "                    changeInLength inDelta : Int) { // NSTextStorageDelegate\n"
-  "    let start = Date ()\n"
+  "//    let start = Date ()\n"
   "    if inEditedMask.contains (.editedCharacters) {\n"
   "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
   "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
@@ -199373,10 +199373,6 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "        changeInLength: inDelta,\n"
   "        popMenuItems: &self.mPopUpMenuItems\n"
   "      )\n"
-  "\n"
-  "//      if self.mDocumentString != self.mTextStorage.string {\n"
-  "//        self.mDocumentString = self.mTextStorage.string\n"
-  "//      }\n"
   "    //--- Update pop up menu items\n"
   "      for layoutManager in self.mTextStorage.layoutManagers {\n"
   "        for textContainer in layoutManager.textContainers {\n"
@@ -199399,8 +199395,8 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "        }\n"
   "      }\n"
   "    }\n"
-  "    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)\n"
-  "    print (\"\\(durationMS) ms\")\n"
+  "//    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)\n"
+  "//    print (\"\\(durationMS) ms\")\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -200027,7 +200023,7 @@ const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
- 46424, // Text length
+ 46299, // Text length
   gWrapperFileContent_61_libpmFileWrapper
 ) ;
 
@@ -200291,14 +200287,12 @@ const char * gWrapperFileContent_54_libpmFileWrapper =
   "    }\n"
   "    .onTapGesture (count: 1) {\n"
   "      if self.mSelectionBinding != self.mNode.id {\n"
-  "//        self.mNode.mIsRenaming = true\n"
   "        self.mSelectionBinding = self.mNode.id\n"
-  "//        self.mTemporaryNameForRenaming = self.mNode.mURL.lastPathComponent\n"
   "      }\n"
   "    }\n"
   "    .contextMenu { self.contextMenuItems () }\n"
   "    .onDrag { // encode the item ID\n"
-  "      return NSItemProvider (item: self.mNode.mURL as NSURL, typeIdentifier: UTType.fileURL.identifier)\n"
+  "      return NSItemProvider (object: self.mNode.mURL as NSURL)\n"
   "    }\n"
   "    .onDrop (of: [.fileURL], isTargeted: nil) { providers in\n"
   "      self.handleDrop (providers: providers)\n"
@@ -200388,7 +200382,8 @@ const char * gWrapperFileContent_54_libpmFileWrapper =
   "    for provider in inItemProviders {\n"
   "      if provider.hasItemConformingToTypeIdentifier (UTType.fileURL.identifier) {\n"
   "        found = true\n"
-  "        provider.loadItem (forTypeIdentifier: UTType.fileURL.identifier, options: nil) { (item, error) in\n"
+  "//        provider.loadItem (forTypeIdentifier: UTType.fileURL.identifier, options: nil) { (item, error) in\n"
+  "        provider.loadObject (ofClass: NSURL.self) { (item, error) in\n"
   "          let optDroppedURL : URL\?\n"
   "          if let data = item as\? Data,\n"
   "            let url = NSURL(absoluteURLWithDataRepresentation: data, relativeTo: nil) as URL\? {\n"
@@ -200564,13 +200559,14 @@ const char * gWrapperFileContent_54_libpmFileWrapper =
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
    ;
 
 const RegularFileWrapper gWrapperFile_54_libpmFileWrapper (
   "SourceFileNodeView.swift",
   "swift",
   true, // Text file
- 12960, // Text length
+ 12874, // Text length
   gWrapperFileContent_54_libpmFileWrapper
 ) ;
 

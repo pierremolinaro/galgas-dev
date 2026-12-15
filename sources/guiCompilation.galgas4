@@ -58,16 +58,6 @@ struct @withLexiqueAST {
 
 //--------------------------------------------------------------------------------------------------
 
-//struct @guiCommandLineOptionAST {
-//  public let @string mOptionComponent
-//  public let @string mOptionIdentifier
-//  public let @char mOptionChar
-//  public let @string mOptionString
-//  public let @string mComment
-//}
-
-//--------------------------------------------------------------------------------------------------
-
 map @extensionMap {
   public let @string mLexiqueName
   public let @u32 mIndex

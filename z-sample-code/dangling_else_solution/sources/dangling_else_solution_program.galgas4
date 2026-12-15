@@ -1,8 +1,3 @@
-
-
-before {
-}
-
 case . "dangling_else_solution"
 #errorMessage "an '.dangling_else_solution' source file"
 grammar dangling_else_solution_grammar
@@ -10,5 +5,3 @@ grammar dangling_else_solution_grammar
   grammar dangling_else_solution_grammar () in inSourceFile
 }
 
-after {
-}

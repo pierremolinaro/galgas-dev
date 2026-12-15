@@ -119,44 +119,44 @@ private proc compileProgramRulesGalgas3
 //
 //--------------------------------------------------------------------------------------------------
 
-proc compileAfterClauseGalgas3
-  (?![@lstring] ioUsefulnessRootEntities,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  let [@prologueEpilogueAST] inEpilogueList,
-  ?![@semanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
-) {
-  let usefulnessName = afterNameForUsefulEntitiesGraph (.here)
-  !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
-  ioUsefulnessRootEntities ++= usefulnessName
-//--- Compile 'after' routines
-  var [@semanticInstructionForGeneration] semanticInstructionListForGeneration = @()
-  for epilogue in inEpilogueList do
-    analyzeRoutineBody (
-      usefulnessName,
-      !?ioUsefulEntitiesGraph,
-      inAnalysisContext,
-      !?ioTypeMap,
-      [@formalParameterAST] (), // Routine signature : no argument
-      epilogue.mInstructionList,
-      epilogue.mEndOfInstructionList,
-      ?let [@semanticInstructionForGeneration] blockSemanticInstructionListForGeneration,
-      ?*
-    )
-    semanticInstructionListForGeneration ++= @semanticBlockInstructionForGeneration (blockSemanticInstructionListForGeneration)
-  end
-//---
-  ioDecoratedDeclarationListForGeneration ++= @routineImplementationForGeneration (
-    !infoMessage: "routine-implementation",
-    !generateHeader: false,
-    !implementationCppFileName: "proc-after",
-    !routineMangledName: "after",
-    [@formalParameterForGeneration] (),
-    true, // Generate static
-    semanticInstructionListForGeneration
-  )
-}
+//proc compileAfterClauseGalgas3
+//  (?![@lstring] ioUsefulnessRootEntities,
+//  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+//  let @analysisContext inAnalysisContext,
+//                                ?!@unifiedTypeMap ioTypeMap,
+//  let [@prologueEpilogueAST] inEpilogueList,
+//  ?![@semanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
+//) {
+//  let usefulnessName = afterNameForUsefulEntitiesGraph (.here)
+//  !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
+//  ioUsefulnessRootEntities ++= usefulnessName
+////--- Compile 'after' routines
+//  var [@semanticInstructionForGeneration] semanticInstructionListForGeneration = @()
+//  for epilogue in inEpilogueList do
+//    analyzeRoutineBody (
+//      usefulnessName,
+//      !?ioUsefulEntitiesGraph,
+//      inAnalysisContext,
+//      !?ioTypeMap,
+//      [@formalParameterAST] (), // Routine signature : no argument
+//      epilogue.mInstructionList,
+//      epilogue.mEndOfInstructionList,
+//      ?let [@semanticInstructionForGeneration] blockSemanticInstructionListForGeneration,
+//      ?*
+//    )
+//    semanticInstructionListForGeneration ++= @semanticBlockInstructionForGeneration (blockSemanticInstructionListForGeneration)
+//  end
+////---
+//  ioDecoratedDeclarationListForGeneration ++= @routineImplementationForGeneration (
+//    !infoMessage: "routine-implementation",
+//    !generateHeader: false,
+//    !implementationCppFileName: "proc-after",
+//    !routineMangledName: "after",
+//    [@formalParameterForGeneration] (),
+//    true, // Generate static
+//    semanticInstructionListForGeneration
+//  )
+//}
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -164,17 +164,14 @@ proc compileAfterClauseGalgas3
 //
 //--------------------------------------------------------------------------------------------------
 
-proc compileProgramComponentGalgas3
-  (?![@lstring] ioUsefulnessRootEntities,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let [@prologueEpilogueAST] inPrologueList,
-  let [@programRuleAST] inProgramRules,
-  let [@prologueEpilogueAST] inEpilogueList,
-  let @semanticContext inSemanticContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  let @string inProjectVersionString,
-  !@programComponentForGeneration outProgramComponentForGeneration
-) {
+proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
+                                     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                     let [@prologueEpilogueAST] inPrologueList,
+                                     let [@programRuleAST] inProgramRules,
+                                     let @semanticContext inSemanticContext,
+                                     ?!@unifiedTypeMap ioTypeMap,
+                                     let @string inProjectVersionString,
+                                     !@programComponentForGeneration outProgramComponentForGeneration) {
 //--- Analysis context
   let analysisContext = @analysisContext (
     inSemanticContext,
@@ -191,15 +188,6 @@ proc compileProgramComponentGalgas3
     analysisContext,
      !?ioTypeMap,
     inPrologueList,
-    !?decoratedDeclarationListForGeneration
-  )
-//--- Analyse 'after' instructions
-  compileAfterClauseGalgas3 (
-    !?ioUsefulnessRootEntities,
-    !?ioUsefulEntitiesGraph,
-    analysisContext,
-    !?ioTypeMap,
-    inEpilogueList,
     !?decoratedDeclarationListForGeneration
   )
 //--- Analyse program rules
@@ -394,8 +382,6 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
           }
         }
       }
-    //--- Epilogue
-      routine_after (commonCompiler COMMA_HERE) ;
     //--- Emit JSON issue file ?
       if (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value () != "") {
         commonCompiler->writeIssueJSONFile (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;

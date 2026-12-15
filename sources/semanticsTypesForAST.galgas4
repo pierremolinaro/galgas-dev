@@ -384,13 +384,12 @@ struct @galgasDeclarationAST {
   public var [@galgasGUIComponentAST] mGUIComponentList = @()
   public var [@prologueEpilogueAST] mPrologueDeclarationList = @()
   public var [@programRuleAST] mSourceRuleList = @()
-  public var [@prologueEpilogueAST] mEpilogueDeclarationList =  @()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc getOptionalTypeName (!@lstring outOptionalTypeName,
-                              ?forTypeNamed: @lstring inTypeName,
-                              ?isPredefined: let @bool inPredefined) {
+                                     ?forTypeNamed: @lstring inTypeName,
+                                     ?isPredefined: let @bool inPredefined) {
     outOptionalTypeName = makeOptionalTypeLName (!forTypeNamed: inTypeName)
     if not self.implicitTypeDeclarationSet.contains (outOptionalTypeName.string) then
       self.implicitTypeDeclarationSet ++= outOptionalTypeName.string

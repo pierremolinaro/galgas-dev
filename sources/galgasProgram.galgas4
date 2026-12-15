@@ -175,7 +175,6 @@ extern proc #usefull print (let @string inString)
     println ("  GUI components: " + declarationAST.mGUIComponentList.count)
     println ("  Source rules: " + declarationAST.mSourceRuleList.count) ;
     println ("  Prologue procs: " + declarationAST.mPrologueDeclarationList.count)
-    println ("  Epilogue procs: " + declarationAST.mEpilogueDeclarationList.count)
   end
 //--------------------------------- Group syntax components and their extensions
   groupSyntaxComponentsGalgas3 (
@@ -230,7 +229,6 @@ extern proc #usefull print (let @string inString)
       !?usefulEntitiesGraph,
       declarationAST.mPrologueDeclarationList,
       declarationAST.mSourceRuleList,
-      declarationAST.mEpilogueDeclarationList,
       semanticContext,
       !?typeMap,
       projectVersionString,

@@ -39,22 +39,8 @@ syntax galgas4ProgramDeclarations : galgasScanner4 {
     $}$
     ioDeclarations.mPrologueDeclarationList ++= @(
       prologueInstructionList,
-      endOfPrologue)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   E P I L O G U E
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
-    $after$
-    ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] prologueInstructionList)
-    let endOfPrologue = @location.here
-    $}$
-    ioDeclarations.mEpilogueDeclarationList ++= @(
-      prologueInstructionList,
-      endOfPrologue)
+      endOfPrologue
+    )
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

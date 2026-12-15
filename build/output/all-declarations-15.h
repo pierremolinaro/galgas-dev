@@ -358,14 +358,6 @@ class GGS_lstring function_typeNameForUsefulEntitiesGraph (const class GGS_lstri
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function afterNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_afterNameForUsefulEntitiesGraph (const class GGS_location & constinArgument0,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function beforeNameForUsefulEntitiesGraph
 //--------------------------------------------------------------------------------------------------
 
@@ -638,20 +630,19 @@ void routine_compileAllGuiComponentFromASTGalgas_33__3F__3F__21_ (const class GG
                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine compileProgramComponentGalgas3&&????&?!
+//   Routine compileProgramComponentGalgas3&&???&?!
 //--------------------------------------------------------------------------------------------------
 
-void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__3F__26__3F__21_ (class GGS__5B_lstring_5D_ & ioArgument0,
-                                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                                    const class GGS__5B_prologueEpilogueAST_5D_ constinArgument2,
-                                                                                    const class GGS__5B_programRuleAST_5D_ constinArgument3,
-                                                                                    const class GGS__5B_prologueEpilogueAST_5D_ constinArgument4,
-                                                                                    const class GGS_semanticContext constinArgument5,
-                                                                                    class GGS_unifiedTypeMap & ioArgument6,
-                                                                                    const class GGS_string constinArgument7,
-                                                                                    class GGS_programComponentForGeneration & outArgument8,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
+void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__26__3F__21_ (class GGS__5B_lstring_5D_ & ioArgument0,
+                                                                                class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                                const class GGS__5B_prologueEpilogueAST_5D_ constinArgument2,
+                                                                                const class GGS__5B_programRuleAST_5D_ constinArgument3,
+                                                                                const class GGS_semanticContext constinArgument4,
+                                                                                class GGS_unifiedTypeMap & ioArgument5,
+                                                                                const class GGS_string constinArgument6,
+                                                                                class GGS_programComponentForGeneration & outArgument7,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine groupSyntaxComponentsGalgas3??&

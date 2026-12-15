@@ -536,11 +536,6 @@ class GGS_galgasDeclarationAST final : public AC_GALGAS_root {
     return mProperty_mSourceRuleList ;
   }
 
-  public: GGS__5B_prologueEpilogueAST_5D_ mProperty_mEpilogueDeclarationList ;
-  public: inline GGS__5B_prologueEpilogueAST_5D_ readProperty_mEpilogueDeclarationList (void) const {
-    return mProperty_mEpilogueDeclarationList ;
-  }
-
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -577,10 +572,6 @@ class GGS_galgasDeclarationAST final : public AC_GALGAS_root {
     mProperty_mSourceRuleList = inValue ;
   }
 
-  public: inline void setter_setMEpilogueDeclarationList (const GGS__5B_prologueEpilogueAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEpilogueDeclarationList = inValue ;
-  }
-
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
@@ -591,8 +582,7 @@ class GGS_galgasDeclarationAST final : public AC_GALGAS_root {
                                     const GGS_syntaxExtensions & in_mSyntaxExtensions,
                                     const GGS__5B_galgasGUIComponentAST_5D_ & in_mGUIComponentList,
                                     const GGS__5B_prologueEpilogueAST_5D_ & in_mPrologueDeclarationList,
-                                    const GGS__5B_programRuleAST_5D_ & in_mSourceRuleList,
-                                    const GGS__5B_prologueEpilogueAST_5D_ & in_mEpilogueDeclarationList) ;
+                                    const GGS__5B_programRuleAST_5D_ & in_mSourceRuleList) ;
 
 //--------------------------------- Copy constructor
   public: GGS_galgasDeclarationAST (const GGS_galgasDeclarationAST & inSource) ;

@@ -9540,8 +9540,7 @@ mProperty_mSyntaxComponentList (),
 mProperty_mSyntaxExtensions (),
 mProperty_mGUIComponentList (),
 mProperty_mPrologueDeclarationList (),
-mProperty_mSourceRuleList (),
-mProperty_mEpilogueDeclarationList () {
+mProperty_mSourceRuleList () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9553,8 +9552,7 @@ mProperty_mSyntaxComponentList (inSource.mProperty_mSyntaxComponentList),
 mProperty_mSyntaxExtensions (inSource.mProperty_mSyntaxExtensions),
 mProperty_mGUIComponentList (inSource.mProperty_mGUIComponentList),
 mProperty_mPrologueDeclarationList (inSource.mProperty_mPrologueDeclarationList),
-mProperty_mSourceRuleList (inSource.mProperty_mSourceRuleList),
-mProperty_mEpilogueDeclarationList (inSource.mProperty_mEpilogueDeclarationList) {
+mProperty_mSourceRuleList (inSource.mProperty_mSourceRuleList) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9567,7 +9565,6 @@ GGS_galgasDeclarationAST & GGS_galgasDeclarationAST::operator = (const GGS_galga
   mProperty_mGUIComponentList = inSource.mProperty_mGUIComponentList ;
   mProperty_mPrologueDeclarationList = inSource.mProperty_mPrologueDeclarationList ;
   mProperty_mSourceRuleList = inSource.mProperty_mSourceRuleList ;
-  mProperty_mEpilogueDeclarationList = inSource.mProperty_mEpilogueDeclarationList ;
   return *this ;
 }
 
@@ -9590,7 +9587,6 @@ void GGS_galgasDeclarationAST::setInitializedProperties (Compiler * inCompiler) 
   mProperty_mGUIComponentList = GGS__5B_galgasGUIComponentAST_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mPrologueDeclarationList = GGS__5B_prologueEpilogueAST_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mSourceRuleList = GGS__5B_programRuleAST_5D_::init (inCompiler COMMA_HERE) ;
-  mProperty_mEpilogueDeclarationList = GGS__5B_prologueEpilogueAST_5D_::init (inCompiler COMMA_HERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9601,22 +9597,20 @@ GGS_galgasDeclarationAST::GGS_galgasDeclarationAST (const GGS__5B_semanticDeclar
                                                     const GGS_syntaxExtensions & inOperand3,
                                                     const GGS__5B_galgasGUIComponentAST_5D_ & inOperand4,
                                                     const GGS__5B_prologueEpilogueAST_5D_ & inOperand5,
-                                                    const GGS__5B_programRuleAST_5D_ & inOperand6,
-                                                    const GGS__5B_prologueEpilogueAST_5D_ & inOperand7) :
+                                                    const GGS__5B_programRuleAST_5D_ & inOperand6) :
 mProperty_mDeclarationList (inOperand0),
 mProperty_implicitTypeDeclarationSet (inOperand1),
 mProperty_mSyntaxComponentList (inOperand2),
 mProperty_mSyntaxExtensions (inOperand3),
 mProperty_mGUIComponentList (inOperand4),
 mProperty_mPrologueDeclarationList (inOperand5),
-mProperty_mSourceRuleList (inOperand6),
-mProperty_mEpilogueDeclarationList (inOperand7) {
+mProperty_mSourceRuleList (inOperand6) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_galgasDeclarationAST::isValid (void) const {
-  return mProperty_mDeclarationList.isValid () && mProperty_implicitTypeDeclarationSet.isValid () && mProperty_mSyntaxComponentList.isValid () && mProperty_mSyntaxExtensions.isValid () && mProperty_mGUIComponentList.isValid () && mProperty_mPrologueDeclarationList.isValid () && mProperty_mSourceRuleList.isValid () && mProperty_mEpilogueDeclarationList.isValid () ;
+  return mProperty_mDeclarationList.isValid () && mProperty_implicitTypeDeclarationSet.isValid () && mProperty_mSyntaxComponentList.isValid () && mProperty_mSyntaxExtensions.isValid () && mProperty_mGUIComponentList.isValid () && mProperty_mPrologueDeclarationList.isValid () && mProperty_mSourceRuleList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9629,7 +9623,6 @@ void GGS_galgasDeclarationAST::drop (void) {
   mProperty_mGUIComponentList.drop () ;
   mProperty_mPrologueDeclarationList.drop () ;
   mProperty_mSourceRuleList.drop () ;
-  mProperty_mEpilogueDeclarationList.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9653,8 +9646,6 @@ void GGS_galgasDeclarationAST::description (String & ioString,
     mProperty_mPrologueDeclarationList.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mSourceRuleList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mEpilogueDeclarationList.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }

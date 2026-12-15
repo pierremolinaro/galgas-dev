@@ -159,7 +159,8 @@ struct SourceFileNodeView : View {
     for provider in inItemProviders {
       if provider.hasItemConformingToTypeIdentifier (UTType.fileURL.identifier) {
         found = true
-        provider.loadItem (forTypeIdentifier: UTType.fileURL.identifier, options: nil) { (item, error) in
+//        provider.loadItem (forTypeIdentifier: UTType.fileURL.identifier, options: nil) { (item, error) in
+        provider.loadObject (ofClass: NSURL.self) { (item, error) in
           let optDroppedURL : URL?
           if let data = item as? Data,
             let url = NSURL(absoluteURLWithDataRepresentation: data, relativeTo: nil) as URL? {

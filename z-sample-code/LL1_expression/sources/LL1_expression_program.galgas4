@@ -1,8 +1,3 @@
-
-
-before {
-}
-
 case . "LL1_expression"
 #errorMessage "an '.LL1_expression' source file"
 ?sourceFilePath:@lstring inSourceFile {
@@ -10,5 +5,3 @@ case . "LL1_expression"
   println (s)
 }
 
-after {
-}

@@ -541,19 +541,6 @@ void routine_compileProgramRulesGalgas_33__26__26__3F__26__3F__26_ (class GGS__5
                                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine compileAfterClauseGalgas3&&?&?&
-//--------------------------------------------------------------------------------------------------
-
-void routine_compileAfterClauseGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B_lstring_5D_ & ioArgument0,
-                                                                   class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                   const class GGS_analysisContext constinArgument2,
-                                                                   class GGS_unifiedTypeMap & ioArgument3,
-                                                                   const class GGS__5B_prologueEpilogueAST_5D_ constinArgument4,
-                                                                   class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function programFileImplementation
 //--------------------------------------------------------------------------------------------------
 

@@ -30,7 +30,3 @@ case ."testsuite"
 ?sourceFilePath:@lstring inSourceFile {
   grammar testsuite_grammar () in inSourceFile
 }
-
-//--- Epilogue routine
-after {
-}

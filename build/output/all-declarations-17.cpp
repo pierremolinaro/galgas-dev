@@ -2522,7 +2522,7 @@ GGS_string function_projectCreation_5F_program (const GGS_string & constinArgume
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("//--- Prologue routine\nbefore {\n}\n\n//--- 'when' clauses\ncase . \"") ;
+  GGS_string str0 ("//--- 'when' clauses\ncase . \"") ;
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("\"\nmessage \"a source text file with the .") ;
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
@@ -2530,7 +2530,7 @@ GGS_string function_projectCreation_5F_program (const GGS_string & constinArgume
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("_grammar\n?sourceFilePath:@lstring inSourceFile {\n  grammar ") ;
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString ("_grammar () in inSourceFile\n}\n\n//--- Epilogue routine\nafter {\n}\n") ;
+  str0.appendCString ("_grammar () in inSourceFile\n}\n\n") ;
   result = str0 ;
 //---
   return result ;
