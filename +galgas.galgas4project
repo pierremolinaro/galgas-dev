@@ -29,6 +29,7 @@
 #lexical-style stringStyle      : "String Constants"
 #lexical-style commentStyle     : "Comments"
 
+// #build-source-with-extension "galgas4project" #grammar xxx #proc xxx #error-message "xxxx"
 #bool-build-option outputHTMLgrammarFile : "output-html-grammar-file"
         -> "Output a HTML file for every grammar component"
 
@@ -42,8 +43,6 @@
 
 #bool-build-option printPredefinedLexicalActions: "print-predefined-lexical-actions"
       -> "Print the list of predefined lexical routines and functions"
-
-#string-build-option extractLIBPMOption: "extract-libpm" -> "Extract embedded LIBPM at given path"
 
 #bool-build-option generateOneHeader : "generate-one-cpp-header"
     -> "Generate one C++ header file for all declarations"

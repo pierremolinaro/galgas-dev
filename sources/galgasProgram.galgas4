@@ -37,17 +37,17 @@ before { //--- Print predefined lexical action
 
 //--------------------------------------------------------------------------------------------------
 
-before { //--- Extract LIBPM
-  if @buildOptionValue.extractLIBPMOption != "" then
-    updateLIBPMatPath (@buildOptionValue.extractLIBPMOption)
-  end
-}
+//before { //--- Extract LIBPM
+//  if @buildOptionValue.extractLIBPMOption != "" then
+//    updateLIBPMatPath (@buildOptionValue.extractLIBPMOption)
+//  end
+//}
 
 //--------------------------------------------------------------------------------------------------
 
 extern proc checkBigInteger ()
 
-before { //--- Extract LIBPM
+before { //--- Check Big Int
   if @buildOptionValue.check_big_int then
     checkBigInteger ()
   end

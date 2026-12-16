@@ -4943,26 +4943,26 @@ GGS_string function_programFileImplementation (const GGS__5B_string_5D_ & consti
   str0.plusAssignOperation (constinArgument_PROJECT_5F_VERSION_5F_STRING.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 281)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n}\n\n") ;
   str0.plusAssignOperation (constinArgument_BEFORE_5F_AFTER_5F_RULE_5F_IMPLEMENTATION_5F_STRING, inCompiler COMMA_HERE) ;
-  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//\n//                      M A I N    F O R    L I B P M                                            \n//\n//--------------------------------------------------------------------------------------------------\n\nint mainForLIBPM (int inArgc, const char * inArgv []) {\n//--- Analyze Command Line Options\n  GenericUniqueArray <String> sourceFilesArray ;\n  analyzeCommandLineOptions (inArgc, inArgv,\n                             sourceFilesArray,\n                             kSourceFileExtensions,\n                             kSourceFileHelpMessages,\n                             print_tool_help_message) ;\n//---\n  int returnCode = 0 ; // No error\n//--- Set Execution mode\n  String executionModeOptionErrorMessage ;\n  setExecutionMode (executionModeOptionErrorMessage) ;\n  if (executionModeOptionErrorMessage.length () > 0) {\n    gCout.appendString (executionModeOptionErrorMessage) ;\n    returnCode = 1 ;\n  }else{\n  //--- Common lexique object\n    Compiler * commonCompiler = nullptr ;\n    macroMyNew (commonCompiler, Compiler (nullptr COMMA_HERE)) ;\n    try{\n      routine_before (commonCompiler COMMA_HERE) ;\n      LexiqueIntrospection::handleGetKeywordListOption (commonCompiler) ;\n      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n      for (int32_t i=0 ; i<sourceFilesArray.count () ; i++) {\n        const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;\n        const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;\n        const GGS_location location = commonCompiler->here () ;\n        const GGS_lstring sourceFilePath (sfp, location) ;\n") ;
+  str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//\n//                      M A I N    F O R    L I B P M                                            \n//\n//--------------------------------------------------------------------------------------------------\n\nint mainForLIBPM (int inArgc, const char * inArgv []) {\n//--- Analyze Command Line Options\n  GenericUniqueArray <String> sourceFilesArray ;\n  analyzeCommandLineOptions (\n    inArgc, inArgv,\n    sourceFilesArray,\n    kSourceFileExtensions,\n    kSourceFileHelpMessages,\n    print_tool_help_message\n  ) ;\n//---\n  int returnCode = 0 ; // No error\n//--- Set Execution mode\n  String executionModeOptionErrorMessage ;\n  setExecutionMode (executionModeOptionErrorMessage) ;\n  if (executionModeOptionErrorMessage.length () > 0) {\n    gCout.appendString (executionModeOptionErrorMessage) ;\n    returnCode = 1 ;\n  }else{\n  //--- Common lexique object\n    Compiler * commonCompiler = nullptr ;\n    macroMyNew (commonCompiler, Compiler (nullptr COMMA_HERE)) ;\n    try{\n      routine_before (commonCompiler COMMA_HERE) ;\n      LexiqueIntrospection::handleGetKeywordListOption (commonCompiler) ;\n      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n      for (int32_t i=0 ; i<sourceFilesArray.count () ; i++) {\n        const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;\n        const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;\n        const GGS_location location = commonCompiler->here () ;\n        const GGS_lstring sourceFilePath (sfp, location) ;\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::greaterThan, constinArgument_PROGRAM_5F_RULE_5F_LIST.getter_count (SOURCE_FILE ("programComponentCompilation.galgas4", 320)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::greaterThan, constinArgument_PROGRAM_5F_RULE_5F_LIST.getter_count (SOURCE_FILE ("programComponentCompilation.galgas4", 322)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("        int r = 0 ;\n        ") ;
-    UpEnumerator__5B_programRuleAST_5D_ enumerator_13381 (constinArgument_PROGRAM_5F_RULE_5F_LIST) ;
-    GGS_u_33__32_ index_13376 (uint32_t (0)) ;
-    while (enumerator_13381.hasCurrentObject ()) {
+    UpEnumerator__5B_programRuleAST_5D_ enumerator_13289 (constinArgument_PROGRAM_5F_RULE_5F_LIST) ;
+    GGS_u_33__32_ index_13284 (uint32_t (0)) ;
+    while (enumerator_13289.hasCurrentObject ()) {
     str0.appendCString ("if (fileExtension == ") ;
-    str0.plusAssignOperation (enumerator_13381.current_entry (HERE).readProperty_mSourceFileExtension ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 325)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_13289.current_entry (HERE).readProperty_mSourceFileExtension ().readProperty_string ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 327)), inCompiler COMMA_HERE) ;
     str0.appendCString (") {\n") ;
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_bool (ComparisonKind::equal, enumerator_13381.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+      test_2 = GGS_bool (ComparisonKind::equal, enumerator_13289.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
       str0.appendCString ("          switch (executionMode ()) {\n") ;
       str0.appendCString ("          case kExecutionModeNormal :\n") ;
       str0.appendCString ("            routine_") ;
-      str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_13376.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 329)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 329)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 329)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_13284.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 331)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 331)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 331)), inCompiler COMMA_HERE) ;
       str0.appendCString (" (sourceFilePath, commonCompiler COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          case kExecutionModeLexicalAnalysisOnly :\n") ;
@@ -4984,36 +4984,36 @@ GGS_string function_programFileImplementation (const GGS__5B_string_5D_ & consti
     str0.appendCString ("          switch (executionMode ()) {\n") ;
     str0.appendCString ("          case kExecutionModeNormal :\n") ;
     str0.appendCString ("            routine_") ;
-    str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_13376.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 347)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 347)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 347)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_13284.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 349)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 349)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 349)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (sourceFilePath, commonCompiler COMMA_HERE) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeLexicalAnalysisOnly :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_13381.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 350)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_13289.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 352)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeSyntaxAnalysisOnly :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_13381.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 353)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_13289.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 355)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeIndexing :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_13381.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 356)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_13289.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 358)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeLatex :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_13381.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 359)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_13289.current_entry (HERE).readProperty_mReferenceGrammar ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 361)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          }\n") ;
     }
-      enumerator_13381.gotoNextObject () ;
-      if (enumerator_13381.hasCurrentObject ()) {
+      enumerator_13289.gotoNextObject () ;
+      if (enumerator_13289.hasCurrentObject ()) {
       str0.appendCString ("        }else ") ;
       }
-      index_13376.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 323)) ;
+      index_13284.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 325)) ;
     }
     str0.appendCString ("        }else{\n          printf (\"*** Error: unhandled extension for file '%s' ***\\n\", sourceFilesArray (i COMMA_HERE).cString ()) ;\n          r = 1 ;\n        }\n        if (r != 0) {\n          returnCode = r ;\n        }\n") ;
     }

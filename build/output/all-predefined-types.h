@@ -4967,8 +4967,6 @@ extern StringCommandLineOption gBuildOption_mode ;
 
 extern StringCommandLineOption gBuildOption_create_5F_project ;
 
-extern StringCommandLineOption gBuildOption_extractLIBPMOption ;
-
 //--------------------------------------------------------------------------------------------------
 //   Package buildOptionValue
 //--------------------------------------------------------------------------------------------------
@@ -4997,8 +4995,6 @@ class GGS_buildOptionValue  {
   public: static class GGS_bool class_func_emitSyntaxDiagrams (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_emit_5F_issue_5F_json_5F_file (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extractLIBPMOption (LOCATION_ARGS) ;
 
   public: static class GGS_bool class_func_generateManyFiles (LOCATION_ARGS) ;
 
@@ -5064,8 +5060,6 @@ class GGS_buildOptionInvocationString  {
   public: static class GGS_string class_func_emitSyntaxDiagrams (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_emit_5F_issue_5F_json_5F_file (LOCATION_ARGS) ;
-
-  public: static class GGS_string class_func_extractLIBPMOption (LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_generateManyFiles (LOCATION_ARGS) ;
 

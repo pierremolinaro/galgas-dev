@@ -35,7 +35,6 @@ fileprivate let emit_issue_json_file_PREFKEY = "build-option:emit_issue_json_fil
 fileprivate let outputKeywordList_PREFKEY = "build-option:outputKeywordList"
 fileprivate let mode_PREFKEY = "build-option:mode"
 fileprivate let create_project_PREFKEY = "build-option:create_project"
-fileprivate let extractLIBPMOption_PREFKEY = "build-option:extractLIBPMOption"
 
 //--------------------------------------------------------------------------------------------------
 //   Options View
@@ -89,7 +88,6 @@ struct OptionView : View {
   @AppStorage(outputKeywordList_PREFKEY) private var outputKeywordList : String = ""
   @AppStorage(mode_PREFKEY) private var mode : String = ""
   @AppStorage(create_project_PREFKEY) private var create_project : String = ""
-  @AppStorage(extractLIBPMOption_PREFKEY) private var extractLIBPMOption : String = ""
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // Body
@@ -133,7 +131,6 @@ struct OptionView : View {
           HStack { Text ("Output a Latex file containing keyword list") ; TextField ("", text: self.$outputKeywordList) }
           HStack { Text ("'lexical-only', 'syntax-only' or 'latex'") ; TextField ("", text: self.$mode) }
           HStack { Text ("Create a new GALGAS Project") ; TextField ("", text: self.$create_project) }
-          HStack { Text ("Extract embedded LIBPM at given path") ; TextField ("", text: self.$extractLIBPMOption) }
         }.padding ()
       }.background (.white)
       HStack { Text ("Build Command") ; Spacer () }
@@ -270,12 +267,6 @@ func commandLineToolInvocation () -> CommandLineToolInvocation {
     let v : String = ud.string (forKey: create_project_PREFKEY) ?? ""
     if v != "" {
       arguments.append ("--create-project=" + v)
-    }
-  }
-  do{
-    let v : String = ud.string (forKey: extractLIBPMOption_PREFKEY) ?? ""
-    if v != "" {
-      arguments.append ("--extract-libpm=" + v)
     }
   }
   return CommandLineToolInvocation (tool: tool, arguments: arguments)

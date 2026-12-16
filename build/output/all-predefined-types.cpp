@@ -3836,22 +3836,6 @@ StringCommandLineOption gBuildOption_create_5F_project (
 GGS_string GGS_buildOptionValue::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_create_5F_project.readProperty_value ()) ;
 }
-//--------------------------------------------------------------------------------------------------
-
-StringCommandLineOption gBuildOption_extractLIBPMOption (
-  "build",
-  "extractLIBPMOption",
-  0,
-  "extract-libpm",
-  "Extract embedded LIBPM at given path",
-  ""
-) ;
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_buildOptionValue::class_func_extractLIBPMOption (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_extractLIBPMOption.readProperty_value ()) ;
-}
 
 
 //--------------------------------------------------------------------------------------------------
@@ -4011,11 +3995,6 @@ GGS_string GGS_buildOptionInvocationString::class_func_mode (UNUSED_LOCATION_ARG
 
 GGS_string GGS_buildOptionInvocationString::class_func_create_5F_project (UNUSED_LOCATION_ARGS) {
   return GGS_string (gBuildOption_create_5F_project.readProperty_string ()) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_buildOptionInvocationString::class_func_extractLIBPMOption (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_extractLIBPMOption.readProperty_string ()) ;
 }
 
 
