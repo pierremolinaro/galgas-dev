@@ -58,8 +58,8 @@ final class @procCallInstructionAST : @semanticInstructionAST {
       end
     end
   //--- Check effective parameters
-    self.mActualParameterList.analyzeRoutineArguments
-      (inUsefulnessCallerEntityName,
+    self.mActualParameterList.analyzeRoutineArguments (
+      inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
@@ -92,10 +92,10 @@ final class @procCallInstructionForGeneration : @semanticInstructionForGeneratio
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc generateInstruction (?!@stringset ioInclusionSet,
-                                       ?!@u32 ioTemporaryVariableIndex,
-                                       ?!@stringset ioUnusedVariableCppNameSet,
-                                       let @bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!@string ioGeneratedCode) {
+                                     ?!@u32 ioTemporaryVariableIndex,
+                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     @bool _inGenerateSyntaxDirectedTranslationString,
+                                     ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "proc-" + self.routineMangledName.string.fileNameRepresentation
     ioGeneratedCode += "{\n"
   //--- Parameters

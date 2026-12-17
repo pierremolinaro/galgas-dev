@@ -6520,6 +6520,188 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_projectBuildOption_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: [projectBuildSource] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_projectBuildSource_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_projectBuildSource_5D_ (const class GGS__5B_projectBuildSource_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_projectBuildSource_5D_ (const DownEnumerator__5B_projectBuildSource_5D_ &) = delete ;
+  private: DownEnumerator__5B_projectBuildSource_5D_ & operator = (const DownEnumerator__5B_projectBuildSource_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_projectBuildSource current (LOCATION_ARGS) const ;
+  public: class GGS_projectBuildSource current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
+
+//---- Properties
+  private: const GenericArray <GGS_projectBuildSource> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_projectBuildSource_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_projectBuildSource_5D_ (const class GGS__5B_projectBuildSource_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_projectBuildSource_5D_ (const UpEnumerator__5B_projectBuildSource_5D_ &) = delete ;
+  private: UpEnumerator__5B_projectBuildSource_5D_ & operator = (const UpEnumerator__5B_projectBuildSource_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_projectBuildSource current (LOCATION_ARGS) const ;
+  public: class GGS_projectBuildSource current_entry (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_projectBuildSource> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GenericArray <GGS_projectBuildSource> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_projectBuildSource_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_projectBuildSource_5D_ (const GGS__5B_projectBuildSource_5D_ & inSource) ;
+  public: GGS__5B_projectBuildSource_5D_ & operator = (const GGS__5B_projectBuildSource_5D_ & inSource) ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override { return mIsValid ; }
+
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_projectBuildSource_5D_ init (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_projectBuildSource_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_projectBuildSource & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_projectBuildSource_5D_ add_operation (const GGS__5B_projectBuildSource_5D_ & inOperand,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_projectBuildSource constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_projectBuildSource constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_projectBuildSource & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_projectBuildSource & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_projectBuildSource & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_projectBuildSource getter_first (Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_projectBuildSource getter_last (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_projectBuildSource_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_projectBuildSource_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_projectBuildSource_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                               const class GGS_u_33__32_ & constinOperand1,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_projectBuildSource readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_projectBuildSource inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator__5B_projectBuildSource_5D_ ;
+  friend class DownEnumerator__5B_projectBuildSource_5D_ ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_projectBuildSource_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: @lexicalStyleMap map
 //--------------------------------------------------------------------------------------------------
 
@@ -6902,6 +7084,11 @@ class GGS_projectSettings final : public AC_GALGAS_root {
     return mProperty_u_33__32_BuildOptionArray ;
   }
 
+  public: GGS__5B_projectBuildSource_5D_ mProperty_projectBuildSourceArray ;
+  public: inline GGS__5B_projectBuildSource_5D_ readProperty_projectBuildSourceArray (void) const {
+    return mProperty_projectBuildSourceArray ;
+  }
+
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -6958,6 +7145,10 @@ class GGS_projectSettings final : public AC_GALGAS_root {
     mProperty_u_33__32_BuildOptionArray = inValue ;
   }
 
+  public: inline void setter_setProjectBuildSourceArray (const GGS__5B_projectBuildSource_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_projectBuildSourceArray = inValue ;
+  }
+
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
@@ -6973,7 +7164,8 @@ class GGS_projectSettings final : public AC_GALGAS_root {
                                const GGS_lexicalStyleMap & in_lexicalStyleMap,
                                const GGS__5B_projectBuildOption_5D_ & in_boolBuildOptionArray,
                                const GGS__5B_projectBuildOption_5D_ & in_stringBuildOptionArray,
-                               const GGS__5B_projectBuildOption_5D_ & in_u_33__32_BuildOptionArray) ;
+                               const GGS__5B_projectBuildOption_5D_ & in_u_33__32_BuildOptionArray,
+                               const GGS__5B_projectBuildSource_5D_ & in_projectBuildSourceArray) ;
 
 //--------------------------------- Copy constructor
   public: GGS_projectSettings (const GGS_projectSettings & inSource) ;
@@ -6984,20 +7176,21 @@ class GGS_projectSettings final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_projectSettings init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray (const class GGS_string & inOperand0,
-                                                                                                                                                                                                                                                                                const class GGS_u_33__32_ & inOperand1,
-                                                                                                                                                                                                                                                                                const class GGS_u_33__32_ & inOperand2,
-                                                                                                                                                                                                                                                                                const class GGS_u_33__32_ & inOperand3,
-                                                                                                                                                                                                                                                                                const class GGS_projectTargets & inOperand4,
-                                                                                                                                                                                                                                                                                const class GGS_lstring & inOperand5,
-                                                                                                                                                                                                                                                                                const class GGS_lstring & inOperand6,
-                                                                                                                                                                                                                                                                                const class GGS_lstring & inOperand7,
-                                                                                                                                                                                                                                                                                const class GGS_lexicalStyleMap & inOperand8,
-                                                                                                                                                                                                                                                                                const class GGS__5B_projectBuildOption_5D_ & inOperand9,
-                                                                                                                                                                                                                                                                                const class GGS__5B_projectBuildOption_5D_ & inOperand10,
-                                                                                                                                                                                                                                                                                const class GGS__5B_projectBuildOption_5D_ & inOperand11,
-                                                                                                                                                                                                                                                                                Compiler * inCompiler
-                                                                                                                                                                                                                                                                                COMMA_LOCATION_ARGS) ;
+  public: static GGS_projectSettings init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray_21_projectBuildSourceArray (const class GGS_string & inOperand0,
+                                                                                                                                                                                                                                                                                                           const class GGS_u_33__32_ & inOperand1,
+                                                                                                                                                                                                                                                                                                           const class GGS_u_33__32_ & inOperand2,
+                                                                                                                                                                                                                                                                                                           const class GGS_u_33__32_ & inOperand3,
+                                                                                                                                                                                                                                                                                                           const class GGS_projectTargets & inOperand4,
+                                                                                                                                                                                                                                                                                                           const class GGS_lstring & inOperand5,
+                                                                                                                                                                                                                                                                                                           const class GGS_lstring & inOperand6,
+                                                                                                                                                                                                                                                                                                           const class GGS_lstring & inOperand7,
+                                                                                                                                                                                                                                                                                                           const class GGS_lexicalStyleMap & inOperand8,
+                                                                                                                                                                                                                                                                                                           const class GGS__5B_projectBuildOption_5D_ & inOperand9,
+                                                                                                                                                                                                                                                                                                           const class GGS__5B_projectBuildOption_5D_ & inOperand10,
+                                                                                                                                                                                                                                                                                                           const class GGS__5B_projectBuildOption_5D_ & inOperand11,
+                                                                                                                                                                                                                                                                                                           const class GGS__5B_projectBuildSource_5D_ & inOperand12,
+                                                                                                                                                                                                                                                                                                           Compiler * inCompiler
+                                                                                                                                                                                                                                                                                                           COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;

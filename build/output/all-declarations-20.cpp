@@ -1884,7 +1884,7 @@ GGS_string cPtr_semanticTypeForGeneration::getter_getImplementationCppFileName (
                                                                                 COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
   const GGS_semanticTypeForGeneration temp_0 = this ;
-  result = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 197)).readProperty_headerFileName () ;
+  result = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 232)).readProperty_headerFileName () ;
 //---
   return result ;
 }
@@ -1911,7 +1911,7 @@ GGS_bool cPtr_semanticTypeForGeneration::getter_isPredefined (Compiler * inCompi
                                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ; // Returned variable
   const GGS_semanticTypeForGeneration temp_0 = this ;
-  result = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 209)).readProperty_isPredefined () ;
+  result = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 244)).readProperty_isPredefined () ;
 //---
   return result ;
 }
@@ -1925,7 +1925,7 @@ GGS_headerKind cPtr_semanticTypeForGeneration::getter_headerKind (Compiler * inC
                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_headerKind result ; // Returned variable
   const GGS_semanticTypeForGeneration temp_0 = this ;
-  result = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 215)).readProperty_headerKind () ;
+  result = extensionGetter_definition (temp_0.readProperty_mSelfTypeEntry (), inCompiler COMMA_SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 250)).readProperty_headerKind () ;
 //---
   return result ;
 }
@@ -1966,7 +1966,7 @@ GGS_bool cPtr_semanticDeclarationWithHeaderForGeneration::getter_hasCppHeaderFil
 GGS_headerKind cPtr_semanticDeclarationWithHeaderForGeneration::getter_headerKind (Compiler */* inCompiler */
                                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_headerKind result ; // Returned variable
-  result = GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 244)) ;
+  result = GGS_headerKind::class_func_twoHeaders (SOURCE_FILE ("semanticsDecoratedTypes.galgas4", 279)) ;
 //---
   return result ;
 }
@@ -2004,18 +2004,67 @@ static void print_tool_help_message (void) {
 //--------------------------------------------------------------------------------------------------
 
 static const char * kSourceFileExtensions [] = {
-  "galgas4",
   "galgas4project",
+  "galgas4",
   nullptr
 } ;    
 
 //--------------------------------------------------------------------------------------------------
 
 static const char * kSourceFileHelpMessages [] = {
-  "a GALGAS 4 source file",
-  "a GALGAS4 project source file",
+  "A GALGAS4 project file",
+  "A GALGAS4 source file",
   nullptr
 } ;    
+
+//--------------------------------------------------------------------------------------------------
+
+static void buildRule_galgas_34_project (const GGS_lstring & inSourceFilePath,
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) {
+  switch (executionMode ()) {
+  case kExecutionModeNormal : {
+    GGS_projectSettings parameter0 ;
+    cGrammar_projectComponentGrammar::_performSourceFileParsing_ (inCompiler, inSourceFilePath, parameter0 COMMA_THERE) ;
+    routine_buildProject_3F__3F_sourceFilePath (parameter0, inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;
+    }break ;
+  case kExecutionModeLexicalAnalysisOnly :
+    cGrammar_projectComponentGrammar::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeSyntaxAnalysisOnly :
+    cGrammar_projectComponentGrammar::performOnlySyntaxAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeIndexing :
+    cGrammar_projectComponentGrammar::performIndexing (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeLatex :
+    cGrammar_projectComponentGrammar::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static void buildRule_galgas_34_ (const GGS_lstring & inSourceFilePath,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) {
+  switch (executionMode ()) {
+  case kExecutionModeNormal :
+    routine_buildFromGalgas_34_Source_3F_sourceFilePath (inSourceFilePath.mProperty_string, inCompiler COMMA_THERE) ;
+    break ;
+  case kExecutionModeLexicalAnalysisOnly :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=lexical-only\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    break ;
+  case kExecutionModeSyntaxAnalysisOnly :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=syntax-only\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    break ;
+  case kExecutionModeIndexing :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=indexing\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    break ;
+  case kExecutionModeLatex :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=latex\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+  }
+}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2049,10 +2098,10 @@ static void routine_before (Compiler * inCompiler
   {
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = GGS_buildOptionValue::class_func_check_5F_big_5F_int (SOURCE_FILE ("galgasProgram.galgas4", 51)).boolEnum () ;
+      test_1 = GGS_buildOptionValue::class_func_check_5F_big_5F_int (SOURCE_FILE ("galgasProgram.galgas4", 43)).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
         {
-        routine_checkBigInteger (inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 52)) ;
+        routine_checkBigInteger (inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 44)) ;
         }
       }
     }
@@ -2060,10 +2109,10 @@ static void routine_before (Compiler * inCompiler
   {
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_buildOptionValue::class_func_displayUnicodeLexicalTestFunctions (SOURCE_FILE ("galgasProgram.galgas4", 61)).boolEnum () ;
+      test_2 = GGS_buildOptionValue::class_func_displayUnicodeLexicalTestFunctions (SOURCE_FILE ("galgasProgram.galgas4", 53)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         {
-        routine_displayUnicodeLexicalTestFunctions (inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 62)) ;
+        routine_displayUnicodeLexicalTestFunctions (inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 54)) ;
         }
       }
     }
@@ -2072,66 +2121,7 @@ static void routine_before (Compiler * inCompiler
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine programRule_0
-//--------------------------------------------------------------------------------------------------
-
-static void routine_programRule_5F__30_ (const GGS_lstring constinArgument_inSourceFile,
-                                         Compiler * inCompiler
-                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_parentDirectory_2953 = constinArgument_inSourceFile.readProperty_string ().getter_deletingLastPathComponent (SOURCE_FILE ("galgasProgram.galgas4", 76)).getter_deletingLastPathComponent (SOURCE_FILE ("galgasProgram.galgas4", 76)) ;
-  GGS__5B_string_5D_ temp_0 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 77)) ;
-  temp_0.plusPlusAssignOperation (GGS_string ("galgas4project")  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 77)) ;
-  GGS__5B_string_5D_ var_candidateProjectFiles_3049 = var_parentDirectory_2953.getter_regularFilesWithExtensions (GGS_bool (false), temp_0 COMMA_SOURCE_FILE ("galgasProgram.galgas4", 77)) ;
-  GalgasBool test_1 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::equal, var_candidateProjectFiles_3049.getter_count (SOURCE_FILE ("galgasProgram.galgas4", 78)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_1) {
-      GenericArray <FixItDescription> fixItArray2 ;
-      inCompiler->emitSemanticError (constinArgument_inSourceFile.readProperty_location (), GGS_string ("no project file in parent directory of source file"), fixItArray2  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 79)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_1) {
-    GalgasBool test_3 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_3) {
-      test_3 = GGS_bool (ComparisonKind::greaterThan, var_candidateProjectFiles_3049.getter_count (SOURCE_FILE ("galgasProgram.galgas4", 80)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
-      if (GalgasBool::boolTrue == test_3) {
-        GGS_string var_s_3330 = GGS_string ("several project files in source file parent directory:") ;
-        UpEnumerator__5B_string_5D_ enumerator_3408 (var_candidateProjectFiles_3049) ;
-        while (enumerator_3408.hasCurrentObject ()) {
-          var_s_3330.plusAssignOperation(GGS_string ("\n  - ").add_operation (enumerator_3408.current (HERE), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 83)), inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 83)) ;
-          enumerator_3408.gotoNextObject () ;
-        }
-        GenericArray <FixItDescription> fixItArray4 ;
-        inCompiler->emitSemanticError (constinArgument_inSourceFile.readProperty_location (), var_s_3330, fixItArray4  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 85)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_3) {
-      GGS_string var_projectFilePath_3511 = var_parentDirectory_2953.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 87)).add_operation (var_candidateProjectFiles_3049.getter_first (inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 87)), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 87)) ;
-      {
-      routine_parseAndAnalyzeProject_3F__3F_ (GGS_lstring::init_21__21_ (var_projectFilePath_3511, constinArgument_inSourceFile.readProperty_location (), inCompiler COMMA_HERE), constinArgument_inSourceFile.readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 88)) ;
-      }
-    }
-  }
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Routine programRule_1
-//--------------------------------------------------------------------------------------------------
-
-static void routine_programRule_5F__31_ (const GGS_lstring constinArgument_inProjectSourceFile,
-                                         Compiler * inCompiler
-                                         COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  routine_parseAndAnalyzeProject_3F__3F_ (constinArgument_inProjectSourceFile, GGS_string::makeEmptyString (), inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 102)) ;
-  }
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//                      M A I N    F O R    L I B P M                                            
-//
+//   MAIN FOR LIBPM                                          
 //--------------------------------------------------------------------------------------------------
 
 int mainForLIBPM (int inArgc, const char * inArgv []) {
@@ -2166,28 +2156,11 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
         const GGS_location location = commonCompiler->here () ;
         const GGS_lstring sourceFilePath (sfp, location) ;
         int r = 0 ;
-        if (fileExtension == "galgas4") {
-          switch (executionMode ()) {
+        if (fileExtension == "galgas4project") {
+          buildRule_galgas_34_project (sourceFilePath, commonCompiler COMMA_HERE) ;
+          /* switch (executionMode ()) {
           case kExecutionModeNormal :
             routine_programRule_5F__30_ (sourceFilePath, commonCompiler COMMA_HERE) ;
-            break ;
-          case kExecutionModeLexicalAnalysisOnly :
-            cGrammar_galgas_34_Grammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          case kExecutionModeSyntaxAnalysisOnly :
-            cGrammar_galgas_34_Grammar::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          case kExecutionModeIndexing :
-            cGrammar_galgas_34_Grammar::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          case kExecutionModeLatex :
-            cGrammar_galgas_34_Grammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          }
-        }else if (fileExtension == "galgas4project") {
-          switch (executionMode ()) {
-          case kExecutionModeNormal :
-            routine_programRule_5F__31_ (sourceFilePath, commonCompiler COMMA_HERE) ;
             break ;
           case kExecutionModeLexicalAnalysisOnly :
             cGrammar_projectComponentGrammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
@@ -2201,7 +2174,26 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
           case kExecutionModeLatex :
             cGrammar_projectComponentGrammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
             break ;
-          }
+          } */
+        }else if (fileExtension == "galgas4") {
+          buildRule_galgas_34_ (sourceFilePath, commonCompiler COMMA_HERE) ;
+          /* switch (executionMode ()) {
+          case kExecutionModeNormal :
+            routine_programRule_5F__31_ (sourceFilePath, commonCompiler COMMA_HERE) ;
+            break ;
+          case kExecutionModeLexicalAnalysisOnly :
+            cGrammar_galgas_34_Grammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
+            break ;
+          case kExecutionModeSyntaxAnalysisOnly :
+            cGrammar_galgas_34_Grammar::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
+            break ;
+          case kExecutionModeIndexing :
+            cGrammar_galgas_34_Grammar::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
+            break ;
+          case kExecutionModeLatex :
+            cGrammar_galgas_34_Grammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
+            break ;
+          } */
         }else{
           printf ("*** Error: unhandled extension for file '%s' ***\n", sourceFilesArray (i COMMA_HERE).cString ()) ;
           r = 1 ;

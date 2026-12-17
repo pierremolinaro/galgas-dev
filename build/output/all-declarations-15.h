@@ -366,14 +366,6 @@ class GGS_lstring function_beforeNameForUsefulEntitiesGraph (const class GGS_loc
                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function rootRuleNameForUsefulEntitiesGraph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_lstring function_rootRuleNameForUsefulEntitiesGraph (const class GGS_lstring & constinArgument0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine compileSemanticDeclarationsGalgas&&???!!!
 //--------------------------------------------------------------------------------------------------
 
@@ -574,6 +566,15 @@ void routine_displayUnicodeLexicalTestFunctions (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//   Routine buildProject??sourceFilePath
+//--------------------------------------------------------------------------------------------------
+
+void routine_buildProject_3F__3F_sourceFilePath (const class GGS_projectSettings constinArgument0,
+                                                 const class GGS_string constinArgument1,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine parseAndAnalyzeProject??
 //--------------------------------------------------------------------------------------------------
 
@@ -581,6 +582,14 @@ void routine_parseAndAnalyzeProject_3F__3F_ (const class GGS_lstring constinArgu
                                              const class GGS_string constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine buildFromGalgas4Source?sourceFilePath
+//--------------------------------------------------------------------------------------------------
+
+void routine_buildFromGalgas_34_Source_3F_sourceFilePath (const class GGS_string constinArgument0,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine compileProject???
@@ -636,8 +645,8 @@ void routine_compileAllGuiComponentFromASTGalgas_33__3F__3F__21_ (const class GG
 void routine_compileProgramComponentGalgas_33__26__26__3F__3F__3F__26__3F__21_ (class GGS__5B_lstring_5D_ & ioArgument0,
                                                                                 class GGS_usefulEntitiesGraph & ioArgument1,
                                                                                 const class GGS__5B_prologueEpilogueAST_5D_ constinArgument2,
-                                                                                const class GGS__5B_programRuleAST_5D_ constinArgument3,
-                                                                                const class GGS_semanticContext constinArgument4,
+                                                                                const class GGS_semanticContext constinArgument3,
+                                                                                const class GGS_projectSettings constinArgument4,
                                                                                 class GGS_unifiedTypeMap & ioArgument5,
                                                                                 const class GGS_string constinArgument6,
                                                                                 class GGS_programComponentForGeneration & outArgument7,
@@ -664,22 +673,21 @@ void routine_performGalgas_33_ProjectGlobalCheckings_26__3F_ (class GGS_unifiedT
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine projectGeneration??absoluteBuildDir?buildDirName????????
+//   Routine projectGeneration??absoluteBuildDir?buildDirName???????
 //--------------------------------------------------------------------------------------------------
 
-void routine_projectGeneration_3F__3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F__3F__3F__3F__3F__3F_ (const class GGS_unifiedTypeMap constinArgument0,
-                                                                                                        const class GGS_string constinArgument1,
-                                                                                                        const class GGS_string constinArgument2,
-                                                                                                        const class GGS_optionComponentMapForGeneration constinArgument3,
-                                                                                                        const class GGS__5B_string_5D_ constinArgument4,
-                                                                                                        const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument5,
-                                                                                                        const class GGS__5B_programRuleAST_5D_ constinArgument6,
-                                                                                                        const class GGS_projectSettings constinArgument7,
-                                                                                                        const class GGS_string constinArgument8,
-                                                                                                        const class GGS_string constinArgument9,
-                                                                                                        const class GGS__5B_string_5D_ constinArgument10,
-                                                                                                        Compiler * inCompiler
-                                                                                                        COMMA_LOCATION_ARGS) ;
+void routine_projectGeneration_3F__3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F__3F__3F__3F__3F_ (const class GGS_unifiedTypeMap constinArgument0,
+                                                                                                    const class GGS_string constinArgument1,
+                                                                                                    const class GGS_string constinArgument2,
+                                                                                                    const class GGS_optionComponentMapForGeneration constinArgument3,
+                                                                                                    const class GGS__5B_string_5D_ constinArgument4,
+                                                                                                    const class GGS__5B_semanticDeclarationForGeneration_5D_ constinArgument5,
+                                                                                                    const class GGS_projectSettings constinArgument6,
+                                                                                                    const class GGS_string constinArgument7,
+                                                                                                    const class GGS_string constinArgument8,
+                                                                                                    const class GGS__5B_string_5D_ constinArgument9,
+                                                                                                    Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Routine generateAllGuiComponentsGalgas3??&swift

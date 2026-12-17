@@ -44,31 +44,7 @@ struct SourceFileNode : Identifiable {
     }else{
       self.mChildren = []
     }
-//    noteObjectAllocation (self)
   }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-//  deinit {
-//    noteObjectDeallocation (self)
-//  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-//  fileprivate func loadChildren () {
-//    if let contents = try? FileManager.default.contentsOfDirectory (
-//        at: self.mURL,
-//        includingPropertiesForKeys: nil,
-//        options: [.skipsHiddenFiles]
-//      ) {
-//      let sortedContents = contents.sorted {
-//        $0.lastPathComponent.localizedCompare ($1.lastPathComponent) == .orderedAscending
-//      }
-//      self.mChildren = sortedContents.map { SourceFileNode (url: $0, rootNode: self.mRootNode) }
-//    }else{
-//      self.mChildren = []
-//    }
-//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -109,15 +85,9 @@ struct SourceFileNode : Identifiable {
   mutating func propagateFileEditionState (_ inEditedFileIDSet : Set <SourceFileNodeID>) {
      let edited = inEditedFileIDSet.contains (self.id)
      self.mIsEdited = edited
-//     if self.mIsEdited != edited {
-//       DispatchQueue.main.async { self.mIsEdited = edited }
-//     }
      for i in 0 ..< self.mChildren.count {
        self.mChildren [i].propagateFileEditionState (inEditedFileIDSet)
      }
-//     for child in self.mChildren {
-//       child.propagateFileEditionState (inEditedFileIDSet)
-//    }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

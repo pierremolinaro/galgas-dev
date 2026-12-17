@@ -147,8 +147,8 @@ func beforeNameForUsefulEntitiesGraph (?let @location inLocation) -> @lstring {
 
 //--------------------------------------------------------------------------------------------------
 
-func rootRuleNameForUsefulEntitiesGraph (?let @lstring inFileExtension) -> @lstring {
-  result = @("rule ." + inFileExtension, inFileExtension)
-}
+//func rootRuleNameForUsefulEntitiesGraph (?let @lstring inFileExtension) -> @lstring {
+//  result = @("rule ." + inFileExtension, inFileExtension)
+//}
 
 //--------------------------------------------------------------------------------------------------

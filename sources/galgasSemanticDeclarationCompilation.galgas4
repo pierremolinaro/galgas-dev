@@ -226,12 +226,10 @@ proc generateSemanticDeclarationsGalgas3 (let @unifiedTypeMap inUnifiedTypeMap,
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateManyHeaders
-  (let @string inProductDirectory,
-  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
-  ?!@stringset ioAllProductFileSet,
-  ?![@string] ioToolHeaderFileList
-) {
+private proc generateManyHeaders (let @string inProductDirectory,
+                                  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                  ?!@stringset ioAllProductFileSet,
+                                  ?![@string] ioToolHeaderFileList) {
 //--- Header files
   var [@string] headerInclusionList1 = @()
   var [@string] headerInclusionList2 = @()
@@ -344,11 +342,10 @@ private proc generateManyHeaders
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateOneBigHeader
-  (let @string inProductDirectory,
-  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
-  ?!@stringset ioAllProductFileSet,
-  ?![@string] ioToolHeaderFileList ) {
+private proc generateOneBigHeader (let @string inProductDirectory,
+                                   let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                   ?!@stringset ioAllProductFileSet,
+                                   ?![@string] ioToolHeaderFileList) {
   var headerString = semanticFileHeader ([])
 //--- Declaration 1
   for declaration in inSemanticDeclarationSortedListForGeneration do
@@ -392,12 +389,11 @@ map @headerRepartitionMap {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc buildHeader
-  (let @headerCompositionMap inHeaderCompositionMap,
-  let @string inHeaderFileName,
-  let @string inDeclarationName,
-  ?!@headerRepartitionMap ioHeaderRepartitionMap,
-  ?!@string ioHeaderString ) {
+private proc buildHeader (let @headerCompositionMap inHeaderCompositionMap,
+                          let @string inHeaderFileName,
+                          let @string inDeclarationName,
+                          ?!@headerRepartitionMap ioHeaderRepartitionMap,
+                          ?!@string ioHeaderString) {
 //---
   if not ioHeaderRepartitionMap.contains (inDeclarationName) then
     !?ioHeaderRepartitionMap.insertKey (inDeclarationName.nowhere, inHeaderFileName)
@@ -430,13 +426,11 @@ private let @u32 gGroupAmount = 50
 
 //--------------------------------------------------------------------------------------------------
 
-private proc generateFewImplementationFiles
-  (let @unifiedTypeMap inUnifiedTypeMap,
-  let @string inProductDirectory,
-  let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
-  ?![@string] ioToolProductFileList,
-  ?!@stringset ioAllProductFileSet
-) {
+private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMap,
+                                             let @string inProductDirectory,
+                                             let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
+                                             ?![@string] ioToolProductFileList,
+                                             ?!@stringset ioAllProductFileSet) {
   let useOneHugeHeader = @buildOptionValue.generateOneHeader
 //------------ all-declarations.cpp
   var n = 0
@@ -509,7 +503,7 @@ private proc generateFewImplementationFilesWithFewHeaders
   let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
   ?![@string] ioToolProductFileList,
   ?!@stringset ioAllProductFileSet,
-  ?![@string] ioToolHeaderFileList ) {
+  ?![@string] ioToolHeaderFileList) {
   var @headerCompositionMap headerCompositionMap = @()
   for declaration in inSemanticDeclarationSortedListForGeneration do
     if not declaration.isPredefined then

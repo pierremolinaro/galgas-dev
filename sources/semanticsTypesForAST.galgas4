@@ -364,15 +364,15 @@ struct @prologueEpilogueAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @programRuleAST {
-  public let @lstring mSourceFileExtension
-  public let @lstring mSourceFileHelp
-  public let @lstring mSourceFileVariableName
-  public let @bool mSourceFileVariableNameIsUnused
-  public let @lstring mReferenceGrammar // Empty string if no grammar
-  public let [@semanticInstructionAST] mInstructionList
-  public let @location mEndOfInstructionList
-}
+//struct @programRuleAST {
+//  public let @lstring mSourceFileExtension
+//  public let @lstring mSourceFileHelp
+//  public let @lstring mSourceFileVariableName
+//  public let @bool mSourceFileVariableNameIsUnused
+//  public let @lstring mReferenceGrammar // Empty string if no grammar
+//  public let [@semanticInstructionAST] mInstructionList
+//  public let @location mEndOfInstructionList
+//}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -383,7 +383,6 @@ struct @galgasDeclarationAST {
   public var @syntaxExtensions mSyntaxExtensions = @()
   public var [@galgasGUIComponentAST] mGUIComponentList = @()
   public var [@prologueEpilogueAST] mPrologueDeclarationList = @()
-  public var [@programRuleAST] mSourceRuleList = @()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

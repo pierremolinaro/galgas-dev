@@ -11,6 +11,41 @@
 
 //--------------------------------------------------------------------------------------------------
 //
+//Parser class 'galgas4ProgramDeclarations' declaration
+//
+//--------------------------------------------------------------------------------------------------
+
+class cParser_galgas_34_ProgramDeclarations {
+//--- Virtual destructor
+  public: virtual ~ cParser_galgas_34_ProgramDeclarations (void) { }
+
+//--- Non terminal declarations
+  protected: virtual void nt_declaration_ (class GGS_galgasDeclarationAST & ioArgument0,
+                                           class Lexique_galgasScanner_34_ * inLexique) = 0 ;
+
+  protected: virtual void nt_declaration_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
+
+  protected: virtual void nt_semantic_5F_instruction_5F_list_ (class GGS_galgasDeclarationAST & ioArgument0,
+                                                               class GGS__5B_semanticInstructionAST_5D_ & outArgument1,
+                                                               class Lexique_galgasScanner_34_ * inLexique) = 0 ;
+
+  protected: virtual void nt_semantic_5F_instruction_5F_list_indexing (class Lexique_galgasScanner_34_ * inLexique) = 0 ;
+
+
+//--- Rule declarations
+  protected: void rule_galgas_34_ProgramDeclarations_declaration_i0_ (GGS_galgasDeclarationAST & ioArgument0,
+                                                                      Lexique_galgasScanner_34_ * inLexique) ;
+
+  protected: void rule_galgas_34_ProgramDeclarations_declaration_i0_indexing (Lexique_galgasScanner_34_ * inLexique) ;
+
+
+
+//--- Select methods
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
 //Parser class 'galgas4TypeDefinitionSyntax' declaration
 //
 //--------------------------------------------------------------------------------------------------
@@ -993,6 +1028,19 @@ class GGS_lstring function_routineMangledName (const class GGS_lstring & constin
                                                const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @routineMap.searchForFormalParameters
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_searchForFormalParameters (const class GGS_routineMap inObject,
+                                                const class GGS_lstring constin_inRoutineName,
+                                                const class GGS__5B_formalParameterSignatureElement_5D_ constin_inFormalParameterList,
+                                                class GGS__5B_formalParameterSignatureElement_5D_ & out_outRoutineSignature,
+                                                class GGS_bool & out_outIsFilePrivate,
+                                                class GGS_lstring & out_outRoutineMangledName,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension func @routineMap.locationForKey (as function)
@@ -3190,10 +3238,6 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
   public: virtual int32_t select_galgas_34_GrammarComponentSyntax_4 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_GrammarComponentSyntax_5 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_ProgramDeclarations_0 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_ProgramDeclarations_1 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_TypeDefinitionSyntax_0 (Lexique_galgasScanner_34_ *) ;
 

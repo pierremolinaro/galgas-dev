@@ -73,90 +73,56 @@ proc compileBeforeClauseGalgas3
 //
 //--------------------------------------------------------------------------------------------------
 
-private proc compileProgramRulesGalgas3
-  (?![@lstring] ioUsefulnessRootEntities,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  let [@programRuleAST] inProgramRules,
-  ?![@semanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
-) {
-  var @u32 ruleIndex = 0
-  for programRule in inProgramRules do
-    let usefulnessName = rootRuleNameForUsefulEntitiesGraph (programRule.mSourceFileExtension)
-    !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
-    ioUsefulnessRootEntities ++= usefulnessName
-    let [@formalParameterAST] argumentList = [
-      @("".nowhere, .argumentConstantIn, @lstring ("lstring", .here), programRule.mSourceFileVariableName, programRule.mSourceFileVariableNameIsUnused)
-    ]
-    analyzeRoutineBody (
-      usefulnessName,
-      !?ioUsefulEntitiesGraph,
-      inAnalysisContext,
-      !?ioTypeMap,
-      argumentList,
-      programRule.mInstructionList,
-      programRule.mEndOfInstructionList,
-      ?let semanticInstructionListForGeneration,
-      ?let routineSignature
-    )
-    ioDecoratedDeclarationListForGeneration ++= @routineImplementationForGeneration (
-      !infoMessage: "routine-implementation",
-      !generateHeader: false,
-      !implementationCppFileName: "proc-programrule",
-      !routineMangledName: "programRule_" + ruleIndex.string,
-      routineSignature,
-      true, // Generate static
-      semanticInstructionListForGeneration
-    )
-    ruleIndex += 1
-  end
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//           C O M P I L E    ' A F T E R '
-//
-//--------------------------------------------------------------------------------------------------
-
-//proc compileAfterClauseGalgas3
+//private proc compileProgramRulesGalgas3
 //  (?![@lstring] ioUsefulnessRootEntities,
 //  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
 //  let @analysisContext inAnalysisContext,
 //                                ?!@unifiedTypeMap ioTypeMap,
-//  let [@prologueEpilogueAST] inEpilogueList,
+//  let [@programRuleAST] inProgramRules,
 //  ?![@semanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
 //) {
-//  let usefulnessName = afterNameForUsefulEntitiesGraph (.here)
-//  !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
-//  ioUsefulnessRootEntities ++= usefulnessName
-////--- Compile 'after' routines
-//  var [@semanticInstructionForGeneration] semanticInstructionListForGeneration = @()
-//  for epilogue in inEpilogueList do
+//  var @u32 ruleIndex = 0
+//  for programRule in inProgramRules do
+//    let usefulnessName = rootRuleNameForUsefulEntitiesGraph (programRule.mSourceFileExtension)
+//    !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
+//    ioUsefulnessRootEntities ++= usefulnessName
+//    let [@formalParameterAST] argumentList = [
+//      @("".nowhere, .argumentConstantIn, @lstring ("lstring", .here), programRule.mSourceFileVariableName, programRule.mSourceFileVariableNameIsUnused)
+//    ]
 //    analyzeRoutineBody (
 //      usefulnessName,
 //      !?ioUsefulEntitiesGraph,
 //      inAnalysisContext,
 //      !?ioTypeMap,
-//      [@formalParameterAST] (), // Routine signature : no argument
-//      epilogue.mInstructionList,
-//      epilogue.mEndOfInstructionList,
-//      ?let [@semanticInstructionForGeneration] blockSemanticInstructionListForGeneration,
-//      ?*
+//      argumentList,
+//      programRule.mInstructionList,
+//      programRule.mEndOfInstructionList,
+//      ?let semanticInstructionListForGeneration,
+//      ?let routineSignature
 //    )
-//    semanticInstructionListForGeneration ++= @semanticBlockInstructionForGeneration (blockSemanticInstructionListForGeneration)
+//    ioDecoratedDeclarationListForGeneration ++= @routineImplementationForGeneration (
+//      !infoMessage: "routine-implementation",
+//      !generateHeader: false,
+//      !implementationCppFileName: "proc-programrule",
+//      !routineMangledName: "programRule_" + ruleIndex.string,
+//      routineSignature,
+//      true, // Generate static
+//      semanticInstructionListForGeneration
+//    )
+//    ruleIndex += 1
 //  end
-////---
-//  ioDecoratedDeclarationListForGeneration ++= @routineImplementationForGeneration (
-//    !infoMessage: "routine-implementation",
-//    !generateHeader: false,
-//    !implementationCppFileName: "proc-after",
-//    !routineMangledName: "after",
-//    [@formalParameterForGeneration] (),
-//    true, // Generate static
-//    semanticInstructionListForGeneration
-//  )
 //}
+
+//--------------------------------------------------------------------------------------------------
+
+struct @buildRuleGeneration {
+  let @string mSourceFileExtension
+  let @string mHelpMessage
+  let @string mGrammarName
+  let @bool mPerformParsing
+  let @string mRoutineMangledName
+  let [@formalParameterSignatureElement] mStartSymbolFormalArguments
+}
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -167,8 +133,8 @@ private proc compileProgramRulesGalgas3
 proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
                                      ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
                                      let [@prologueEpilogueAST] inPrologueList,
-                                     let [@programRuleAST] inProgramRules,
                                      let @semanticContext inSemanticContext,
+                                     let @projectSettings inProjectSettings,
                                      ?!@unifiedTypeMap ioTypeMap,
                                      let @string inProjectVersionString,
                                      !@programComponentForGeneration outProgramComponentForGeneration) {
@@ -190,15 +156,61 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
     inPrologueList,
     !?decoratedDeclarationListForGeneration
   )
-//--- Analyse program rules
-  compileProgramRulesGalgas3 (
-    !?ioUsefulnessRootEntities,
-    !?ioUsefulEntitiesGraph,
-    analysisContext,
-    !?ioTypeMap,
-    inProgramRules,
-    !?decoratedDeclarationListForGeneration
-  )
+//----- Check sources to build
+  var [@buildRuleGeneration] buildRuleGenerationArray = []
+  var @stringset sourceExtensions = @()
+  if @application.errorCount == 0 then
+    for src in inProjectSettings.projectBuildSourceArray do
+    //--- Check extension
+      if sourceExtensions.contains (src.mSourceExtension.string) then
+        error src.mSourceExtension : "duplicated file extension"
+      end
+      sourceExtensions ++= src.mSourceExtension.string
+    //--- Check grammar
+      var [@formalParameterSignatureElement] formalParameterList = []
+      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?*)
+      labelMap.searchKey ("".nowhere, ?let startSymbolFormalArgumentList)
+      if src.mPerformParsing then
+        for startSymbolFormalArgument in startSymbolFormalArgumentList do
+          switch startSymbolFormalArgument.mFormalArgumentPassingMode 
+          case argumentConstantIn, argumentVarIn, argumentInOut :
+            error src.mProcedureName : "the grammar start symbol should only have out formal parameters"
+          case argumentOut :
+            formalParameterList ++= @(
+               startSymbolFormalArgument.mFormalSelector,
+               startSymbolFormalArgument.mFormalArgumentType,
+              .argumentConstantIn,
+              startSymbolFormalArgument.mFormalArgumentName
+            )
+          end
+        end
+      end
+      formalParameterList ++= @("sourceFilePath".nowhere, ioTypeMap.typeMapEntryForLKey ("string".nowhere), .argumentConstantIn, "sourceFilePath")
+    //--- Check routine
+      inSemanticContext.mRoutineMap.searchForFormalParameters (
+        src.mProcedureName,
+        !formalParameters: formalParameterList,
+        ?*,
+        ?isFilePrivate: let fileIsPrivate,
+        ?routineMangledName: let routineMangledName
+      )
+      if fileIsPrivate then
+        error src.mProcedureName : "cannot invoke this procedure, declared as 'fileprivate'"
+      end
+    //--- Called routine is usefull
+      let usefulnessName = procedureNameForUsefulEntitiesGraph (routineMangledName)
+      ioUsefulnessRootEntities ++= usefulnessName
+    //---  
+      buildRuleGenerationArray ++= @(
+        src.mSourceExtension.string,
+        src.mHelpMessage,
+        src.mGrammar.string,
+        src.mPerformParsing,
+        routineMangledName,
+        startSymbolFormalArgumentList
+      )
+    end
+  end 
 //----------- Build Implementation File
   var @stringset inclusionSet = @()
   var beforeAfterRulesString = ""
@@ -207,20 +219,19 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
     entry.appendSpecificImplementation (ioTypeMap, !?inclusionSet, ?let @string code)
     beforeAfterRulesString += code
   end
-  for prgmRule in inProgramRules do
-    if prgmRule.mReferenceGrammar.string != "" then
-      inclusionSet ++= "grammar-" + prgmRule.mReferenceGrammar.string.fileNameRepresentation
+  for prgmRule in inProjectSettings.projectBuildSourceArray do
+    if prgmRule.mPerformParsing then
+      inclusionSet ++= "grammar-" + prgmRule.mGrammar.string.fileNameRepresentation
     end
   end
   let cppContents = programFileImplementation (
-    @(),
     beforeAfterRulesString,
-    inProgramRules,
+    buildRuleGenerationArray,
     inProjectVersionString
   )
 //---
   outProgramComponentForGeneration = @programComponentForGeneration (
-    !infoMessage: "zprogram",
+    !infoMessage: "main-file",
     !generateHeader: false,
     !implementationCppFileName: "program",
     inclusionSet,
@@ -232,9 +243,8 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
 //           G E N E R A T I O N    F I L E W R A P P E R S
 //--------------------------------------------------------------------------------------------------
 
-private func programFileImplementation (?[@string] IMPORTED_COMPONENT_LIST,
-                                        ?@string BEFORE_AFTER_RULE_IMPLEMENTATION_STRING,
-                                        ?[@programRuleAST] PROGRAM_RULE_LIST,
+private func programFileImplementation (?@string BEFORE_AFTER_RULE_IMPLEMENTATION_STRING,
+                                        [@buildRuleGeneration] BUILD_RULE_ARRAY,
                                         ?@string PROJECT_VERSION_STRING) -> @string {
   result = """
 #include "project_header.h"
@@ -244,9 +254,7 @@ private func programFileImplementation (?[@string] IMPORTED_COMPONENT_LIST,
 #include "filewrapper-utilities.h"
 #include "LexiqueIntrospection.h"
 #include "F_DisplayException.h"
-#( for (mValue) in IMPORTED_COMPONENT_LIST do
-    )##include "#(!mValue)#.h"\n#(
-  end)#
+
 //--------------------------------------------------------------------------------------------------
 //                      print_tool_help_message                                                  
 //--------------------------------------------------------------------------------------------------
@@ -259,8 +267,8 @@ static void print_tool_help_message (void) {
 
 static const char * kSourceFileExtensions [] = {
 #(
-for (prgm) in PROGRAM_RULE_LIST do
-  )#  #(!prgm.mSourceFileExtension.string.utf8RepresentationEscapingQuestionMark)#,\n#(
+for buildRule in BUILD_RULE_ARRAY do
+  )#  #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#,\n#(
 end
 )#  nullptr
 } ;    
@@ -269,12 +277,65 @@ end
 
 static const char * kSourceFileHelpMessages [] = {
 #(
-for (prgm) in PROGRAM_RULE_LIST do
-  )#  #(!prgm.mSourceFileHelp.string.utf8RepresentationEscapingQuestionMark)#,\n#(
+for buildRule in BUILD_RULE_ARRAY do
+  )#  #(!buildRule.mHelpMessage.utf8RepresentationEscapingQuestionMark)#,\n#(
 end
 )#  nullptr
 } ;    
+#(
+for buildRule in BUILD_RULE_ARRAY do
+)#
+//--------------------------------------------------------------------------------------------------
 
+static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (#(?^)#const GGS_lstring & inSourceFilePath,
+     #(!^)#Compiler * inCompiler
+     #(!^)#COMMA_LOCATION_ARGS) {
+#(if buildRule.mPerformParsing then
+)#  switch (executionMode ()) {
+  case kExecutionModeNormal : {
+#(for formalArg in buildRule.mStartSymbolFormalArguments do (IDX)
+)#    GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# parameter#(!IDX.string)# ;
+#(end
+    )#    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::_performSourceFileParsing_ (inCompiler, inSourceFilePath#(
+    for * in buildRule.mStartSymbolFormalArguments do (IDX))#, parameter#(!IDX.string end
+    )# COMMA_THERE) ;
+    routine_#(!buildRule.mRoutineMangledName.identifierRepresentation)# (#(
+    for * in buildRule.mStartSymbolFormalArguments do (IDX))#parameter#(!IDX.string)#, #(end
+    )#inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;
+    }break ;
+  case kExecutionModeLexicalAnalysisOnly :
+    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeSyntaxAnalysisOnly :
+    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlySyntaxAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeIndexing :
+    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performIndexing (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeLatex :
+    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  }#(
+else
+)#  switch (executionMode ()) {
+  case kExecutionModeNormal :
+    routine_#(!buildRule.mRoutineMangledName.identifierRepresentation)# (inSourceFilePath.mProperty_string, inCompiler COMMA_THERE) ;
+    break ;
+  case kExecutionModeLexicalAnalysisOnly :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=lexical-only\\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    break ;
+  case kExecutionModeSyntaxAnalysisOnly :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=syntax-only\\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    break ;
+  case kExecutionModeIndexing :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=indexing\\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    break ;
+  case kExecutionModeLatex :
+    inCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=latex\\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+  }#(
+end)#
+}
+#(end)#
 //--------------------------------------------------------------------------------------------------
 
 const char * projectVersionString (void) {
@@ -283,9 +344,7 @@ const char * projectVersionString (void) {
 
 #(!BEFORE_AFTER_RULE_IMPLEMENTATION_STRING
 )#//--------------------------------------------------------------------------------------------------
-//
-//                      M A I N    F O R    L I B P M                                            
-//
+//   MAIN FOR LIBPM                                          
 //--------------------------------------------------------------------------------------------------
 
 int mainForLIBPM (int inArgc, const char * inArgv []) {
@@ -319,14 +378,14 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
         const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;
         const GGS_location location = commonCompiler->here () ;
         const GGS_lstring sourceFilePath (sfp, location) ;
-#(if PROGRAM_RULE_LIST.count > 0 then
+#(if BUILD_RULE_ARRAY.count > 0 then
 )#        int r = 0 ;
         #(
-          for (prgm) in PROGRAM_RULE_LIST 
-          do (IDX)
-            )#if (fileExtension == #(!prgm.mSourceFileExtension.string.utf8RepresentationEscapingQuestionMark)#) {\n#(
-            if prgm.mReferenceGrammar.string == "" then
-            )#          switch (executionMode ()) {\n#(
+          for buildRule in BUILD_RULE_ARRAY do (IDX)
+            )#if (fileExtension == #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#) {\n#(
+            )#          buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
+            if buildRule.mGrammarName == "" then
+            )#          /* switch (executionMode ()) {\n#(
             )#          case kExecutionModeNormal :\n#(
             )#            routine_#(!("programRule_" + IDX.string).identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
             )#            break ;\n#(
@@ -342,25 +401,25 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
             )#          case kExecutionModeLatex :\n#(
             )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=latex\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
             )#            break ;\n#(
-            )#          }\n#(
+            )#          } */\n#(
             else
-            )#          switch (executionMode ()) {\n#(
+            )#          /* switch (executionMode ()) {\n#(
             )#          case kExecutionModeNormal :\n#(
             )#            routine_#(!("programRule_" + IDX.string).identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLexicalAnalysisOnly :\n#(
-            )#            cGrammar_#(!prgm.mReferenceGrammar.string.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeSyntaxAnalysisOnly :\n#(
-            )#            cGrammar_#(!prgm.mReferenceGrammar.string.identifierRepresentation)#::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeIndexing :\n#(
-            )#            cGrammar_#(!prgm.mReferenceGrammar.string.identifierRepresentation)#::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
             )#          case kExecutionModeLatex :\n#(
-            )#            cGrammar_#(!prgm.mReferenceGrammar.string.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
+            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
             )#            break ;\n#(
-            )#          }\n#(
+            )#          } */\n#(
             end
           between )#        }else #(
           end

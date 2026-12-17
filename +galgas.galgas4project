@@ -29,7 +29,9 @@
 #lexical-style stringStyle      : "String Constants"
 #lexical-style commentStyle     : "Comments"
 
-// #build-source-with-extension "galgas4project" #grammar xxx #proc xxx #error-message "xxxx"
+#build-source-with-extension "galgas4project" #help-message "A GALGAS4 project file" #grammar projectComponentGrammar #proc buildProject
+#build-source-with-extension "galgas4" #help-message "A GALGAS4 source file" #grammar galgas4Grammar #no-parsing #proc buildFromGalgas4Source
+
 #bool-build-option outputHTMLgrammarFile : "output-html-grammar-file"
         -> "Output a HTML file for every grammar component"
 

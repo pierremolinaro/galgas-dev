@@ -200,12 +200,25 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private var mScheduledSaveDictionary : [SourceFileNodeID : String] = [:]
+  @ObservationIgnored private var mSavingTask = [SourceFileNodeID : Task<Void, Never>] ()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func scheduleSave (forNodeID inID : SourceFileNodeID, contents inString : String) {
     if self.mScheduledSaveDictionary [inID] == nil {
-      DispatchQueue.main.asyncAfter (deadline: .now () + AUTOMATIC_SAVE_DELAY) { self.saveFile (forNodeID: inID) }
+      Task { @MainActor in
+        self.mSavingTask [inID]?.cancel ()
+        self.mSavingTask [inID] = Task { @MainActor in
+          try? await Task.sleep (for: .seconds (AUTOMATIC_SAVE_DELAY))
+          if !Task.isCancelled {
+            self.saveFile (forNodeID: inID)
+          }
+          self.mSavingTask [inID] = nil
+        }
+      }
+//      DispatchQueue.main.asyncAfter (deadline: .now () + AUTOMATIC_SAVE_DELAY) {
+//        self.saveFile (forNodeID: inID)
+//      }
     //--- Trigger a change for updating file saving status
       self.mSelectedFileNodeID = self.mSelectedFileNodeID
       self.mScheduledSaveDictionary [inID] = inString

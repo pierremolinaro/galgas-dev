@@ -4187,6 +4187,8 @@ class cGrammar_projectComponentGrammar : public cParser_projectComponentSyntax {
   public: virtual int32_t select_projectComponentSyntax_5 (Lexique_projectComponentScanner *) ;
 
   public: virtual int32_t select_projectComponentSyntax_6 (Lexique_projectComponentScanner *) ;
+
+  public: virtual int32_t select_projectComponentSyntax_7 (Lexique_projectComponentScanner *) ;
 } ;
 
 //--------------------------------------------------------------------------------------------------

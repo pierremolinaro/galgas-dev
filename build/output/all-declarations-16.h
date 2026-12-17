@@ -528,26 +528,12 @@ void routine_analyzeRoutineBody_3F__26__3F__26__3F__3F__3F__21__21_ (const class
                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Routine compileProgramRulesGalgas3&&?&?&
-//--------------------------------------------------------------------------------------------------
-
-void routine_compileProgramRulesGalgas_33__26__26__3F__26__3F__26_ (class GGS__5B_lstring_5D_ & ioArgument0,
-                                                                    class GGS_usefulEntitiesGraph & ioArgument1,
-                                                                    const class GGS_analysisContext constinArgument2,
-                                                                    class GGS_unifiedTypeMap & ioArgument3,
-                                                                    const class GGS__5B_programRuleAST_5D_ constinArgument4,
-                                                                    class GGS__5B_semanticDeclarationForGeneration_5D_ & ioArgument5,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function programFileImplementation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_programFileImplementation (const class GGS__5B_string_5D_ & constinArgument0,
-                                                     const class GGS_string & constinArgument1,
-                                                     const class GGS__5B_programRuleAST_5D_ & constinArgument2,
-                                                     const class GGS_string & constinArgument3,
+class GGS_string function_programFileImplementation (const class GGS_string & constinArgument0,
+                                                     const class GGS__5B_buildRuleGeneration_5D_ & constinArgument1,
+                                                     const class GGS_string & constinArgument2,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 

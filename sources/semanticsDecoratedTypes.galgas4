@@ -173,12 +173,47 @@ abstract class @semanticDeclarationForGeneration {
 
   abstract func headerKind () -> @headerKind
 
-}
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-//--------------------------------------------------------------------------------------------------
+  func appendPrimitiveTypeDeclaration () -> @string {
+    result = ""
+  }
 
-func @semanticDeclarationForGeneration.appendPrimitiveTypeDeclaration () -> @string {
-  result = ""
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+                           !@string outHeader) {
+    outHeader = ""
+  }
+  
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  proc appendDeclaration2 (let @string _inOutputDirectory,
+                           ?!@stringset _ioInclusionSet,
+                           !@string outHeader) {
+    outHeader = ""
+  }
+  
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  func appendTypeGenericImplementation () ->@string {
+    result = ""
+  }
+  
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  proc appendSpecificImplementation (let @unifiedTypeMap _inUnifiedTypeMap,
+                                     ?!@stringset _ioInclusionSet,
+                                     !@string outImplementation) {
+    outImplementation = ""
+  }
+  
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  proc appendSpecificFiles (let @string _inProductDirectory,
+                            ?!@stringset _ioAllProductFileSet,
+                            ?!swift: [@string] _ioSwiftAppProductFileList) {
+  }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -314,57 +349,6 @@ abstract class @syntaxInstructionForGeneration : @semanticInstructionForGenerati
 final class @programComponentForGeneration : @semanticDeclarationWithHeaderForGeneration {
   public let @stringset mInclusionSet
   public let @string mImplementationString
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-// A P P E N D    D E C L A R A T I O N    1
-//
-//--------------------------------------------------------------------------------------------------
-
-proc @semanticDeclarationForGeneration.appendDeclaration1
-  (?!@stringset _ioInclusionSet,
-  !@string outHeader
-) {
-  outHeader = ""
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-// A P P E N D    D E C L A R A T I O N    2
-//
-//--------------------------------------------------------------------------------------------------
-
-proc @semanticDeclarationForGeneration.appendDeclaration2
-  (let @string _inOutputDirectory,
-  ?!@stringset _ioInclusionSet,
-  !@string outHeader
-) {
-  outHeader = ""
-}
-
-//--------------------------------------------------------------------------------------------------
-
-func @semanticDeclarationForGeneration.appendTypeGenericImplementation () ->@string {
-  result = ""
-}
-
-//--------------------------------------------------------------------------------------------------
-
-proc @semanticDeclarationForGeneration.appendSpecificImplementation
-  (let @unifiedTypeMap _inUnifiedTypeMap,
-  ?!@stringset _ioInclusionSet,
-  !@string outImplementation ) {
-  outImplementation = ""
-}
-
-//--------------------------------------------------------------------------------------------------
-
-proc @semanticDeclarationForGeneration.appendSpecificFiles
-  (let @string _inProductDirectory,
-  ?!@stringset _ioAllProductFileSet,
-  ?!swift: [@string] _ioSwiftAppProductFileList
-) {
 }
 
 //--------------------------------------------------------------------------------------------------

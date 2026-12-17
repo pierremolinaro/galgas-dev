@@ -56,6 +56,16 @@ struct @projectBuildOption {
 
 //--------------------------------------------------------------------------------------------------
 
+struct @projectBuildSource {
+  let @lstring mSourceExtension
+  let @string mHelpMessage
+  let @lstring mGrammar
+  let @bool mPerformParsing
+  let @lstring mProcedureName
+}
+
+//--------------------------------------------------------------------------------------------------
+
 struct @projectSettings {
   let @string productName #initArgLabel
   let @u32 majorVersion #initArgLabel
@@ -69,6 +79,7 @@ struct @projectSettings {
   let [@projectBuildOption] boolBuildOptionArray #initArgLabel
   let [@projectBuildOption] stringBuildOptionArray #initArgLabel
   let [@projectBuildOption] u32BuildOptionArray #initArgLabel
+  let [@projectBuildSource] projectBuildSourceArray #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

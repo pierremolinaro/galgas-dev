@@ -37,14 +37,6 @@ before { //--- Print predefined lexical action
 
 //--------------------------------------------------------------------------------------------------
 
-//before { //--- Extract LIBPM
-//  if @buildOptionValue.extractLIBPMOption != "" then
-//    updateLIBPMatPath (@buildOptionValue.extractLIBPMOption)
-//  end
-//}
-
-//--------------------------------------------------------------------------------------------------
-
 extern proc checkBigInteger ()
 
 before { //--- Check Big Int
@@ -64,30 +56,54 @@ before {
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//          galgas4
-//
+//          PROJECT
 //--------------------------------------------------------------------------------------------------
 
-case . "galgas4"
-#errorMessage "a GALGAS 4 source file"
-grammar galgas4Grammar ?sourceFilePath: @lstring inSourceFile {
-//--- Search for a project file in parent directory
-  let parentDirectory = inSourceFile.string.deletingLastPathComponent.deletingLastPathComponent
+proc buildProject (let @projectSettings _inProjectSettings,
+                   ?sourceFilePath: @string inProjectFilePath) {
+  parseAndAnalyzeProject (inProjectFilePath.nowhere, "")
+}
+
+//--------------------------------------------------------------------------------------------------
+
+proc buildFromGalgas4Source (?sourceFilePath: @string inSourceFilePath) {
+  let parentDirectory = inSourceFilePath.deletingLastPathComponent.deletingLastPathComponent
   let candidateProjectFiles = parentDirectory.regularFilesWithExtensions (!recursive: false, ["galgas4project"])
   if candidateProjectFiles.count == 0 then
-    error inSourceFile : "no project file in parent directory of source file"
+    error .nowhere : "no project file in parent directory of source file"
   elsif candidateProjectFiles.count > 1 then
     var s = "several project files in source file parent directory:"
     for value in candidateProjectFiles do
       s += "\n  - " + value
     end
-    error inSourceFile : s
+    error .nowhere : s
   else
     let projectFilePath = parentDirectory + "/" + candidateProjectFiles.first
-    parseAndAnalyzeProject (@(projectFilePath, inSourceFile.location), inSourceFile.string)
+    parseAndAnalyzeProject (projectFilePath.nowhere, inSourceFilePath)
   end
 }
+
+//--------------------------------------------------------------------------------------------------
+
+//case . "galgas4"
+//#errorMessage "a GALGAS 4 source file"
+//grammar galgas4Grammar ?sourceFilePath: @lstring inSourceFile {
+////--- Search for a project file in parent directory
+//  let parentDirectory = inSourceFile.string.deletingLastPathComponent.deletingLastPathComponent
+//  let candidateProjectFiles = parentDirectory.regularFilesWithExtensions (!recursive: false, ["galgas4project"])
+//  if candidateProjectFiles.count == 0 then
+//    error inSourceFile : "no project file in parent directory of source file"
+//  elsif candidateProjectFiles.count > 1 then
+//    var s = "several project files in source file parent directory:"
+//    for value in candidateProjectFiles do
+//      s += "\n  - " + value
+//    end
+//    error inSourceFile : s
+//  else
+//    let projectFilePath = parentDirectory + "/" + candidateProjectFiles.first
+//    parseAndAnalyzeProject (@(projectFilePath, inSourceFile.location), inSourceFile.string)
+//  end
+//}
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -95,12 +111,12 @@ grammar galgas4Grammar ?sourceFilePath: @lstring inSourceFile {
 //
 //--------------------------------------------------------------------------------------------------
 
-case . "galgas4project"
-#errorMessage "a GALGAS4 project source file"
-grammar projectComponentGrammar
-?sourceFilePath: @lstring inProjectSourceFile {
-  parseAndAnalyzeProject (inProjectSourceFile, "")
-}
+//case . "galgas4project"
+//#errorMessage "a GALGAS4 project source file"
+//grammar projectComponentGrammar
+//?sourceFilePath: @lstring inProjectSourceFile {
+//  parseAndAnalyzeProject (inProjectSourceFile, "")
+//}
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -173,7 +189,6 @@ extern proc #usefull print (let @string inString)
     println ("  Declarations: " + declarationAST.mDeclarationList.count)
     println ("  Syntax components: " + declarationAST.mSyntaxComponentList.count) ;
     println ("  GUI components: " + declarationAST.mGUIComponentList.count)
-    println ("  Source rules: " + declarationAST.mSourceRuleList.count) ;
     println ("  Prologue procs: " + declarationAST.mPrologueDeclarationList.count)
   end
 //--------------------------------- Group syntax components and their extensions
@@ -228,8 +243,8 @@ extern proc #usefull print (let @string inString)
       !?usefulnessRootEntities,
       !?usefulEntitiesGraph,
       declarationAST.mPrologueDeclarationList,
-      declarationAST.mSourceRuleList,
       semanticContext,
+      inProjectSettings,
       !?typeMap,
       projectVersionString,
       ?let @programComponentForGeneration programComponentForGeneration
@@ -283,7 +298,6 @@ extern proc #usefull print (let @string inString)
       optionComponentMapForGeneration,
       appProductFileList,
       semanticDeclarationSortedListForGeneration,
-      declarationAST.mSourceRuleList,
       inProjectSettings,
       inProjectSourceFilePath.string,
       "../sources/tool-sources",
@@ -304,7 +318,6 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
                                 let @optionComponentMapForGeneration inOptionComponentMapForGeneration,
                                 let [@string] inAppProductFileList,
                                 let [@semanticDeclarationForGeneration] inSemanticDeclarationSortedListForGeneration,
-                                let [@programRuleAST] inSourceRuleList,
                                 let @projectSettings inProjectSettings,
                                 let @string inProjectSourceFilePath,
                                 let @string inHandCodedSourceDirectory,
@@ -343,9 +356,9 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
       looping = false
     end 
   end
-  print (lastPredefinedTypeIndex)
-  print (" --- ")
-  println (inSemanticDeclarationSortedListForGeneration.count)
+//  print (lastPredefinedTypeIndex)
+//  print (" --- ")
+//  println (inSemanticDeclarationSortedListForGeneration.count)
 //--------------------------------- Generate semantic files
 //  message "*** Generate semantic\n" ;
   var [@string] toolCppFileList = @()
@@ -371,8 +384,8 @@ private proc projectGeneration (let @unifiedTypeMap inTypeMap,
 //  message "*** update targets\n" ;
   if 0 == @application.errorCount then
     var @stringset handledExtensionSet = @()
-    for aRule in inSourceRuleList do
-      handledExtensionSet ++= aRule.mSourceFileExtension.string
+    for aRule in inProjectSettings.projectBuildSourceArray do
+      handledExtensionSet ++= aRule.mSourceExtension.string
     end
     updateGalgasTargets (
       !absoluteBuildDir: inAbsoluteBuildDirectory,

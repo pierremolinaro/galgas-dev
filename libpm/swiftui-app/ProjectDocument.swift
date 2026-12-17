@@ -87,6 +87,7 @@ import UniformTypeIdentifiers
         doc.save (nil)
         self.mEdited = false
       }
+      self.mSavingTask = nil
     }
   }
 

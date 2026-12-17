@@ -47,48 +47,48 @@ syntax galgas4ProgramDeclarations : galgasScanner4 {
   //   S O U R C E    R U L E
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
-    $case$
-    $.$
-    $"string"$ (?let @lstring mSourceFileExtension)
-    $#errorMessage$
-    $"string"$ (?let @lstring mSourceFileHelp)
-  //--- Reference grammar
-    let @lstring referenceGrammar
-    select
-      referenceGrammar = "".nowhere
-    or
-      $grammar$
-      $identifier$ (?referenceGrammar)
-    end
-  //--- Source file
-    $?selector:$ (?let selector)
-    if selector.string != "sourceFilePath" then
-      error selector : "the selector should be '?sourceFilePath:'" fixit #replaceBy "?sourceFilePath:"
-    end
-    select
-    or
-      $@type$ (?let typeName)
-      if typeName.string != "lstring" then
-        error typeName : "the only type allowed here is '@lstring'"
-      end
-    end
-    $identifier$ (?let @lstring sourceFileVariableName)
-    let isUnused = sourceFileVariableName.hasPrefix ("_")
-  //---
-    ${$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] mInstructionList)
-    let endOfInstructionList = @location.here
-    $}$
-    ioDeclarations.mSourceRuleList ++= @(
-      mSourceFileExtension,
-      mSourceFileHelp,
-      sourceFileVariableName,
-      isUnused,
-      referenceGrammar,
-      mInstructionList,
-      endOfInstructionList)
-  }
+//  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
+//    $case$
+//    $.$
+//    $"string"$ (?let @lstring mSourceFileExtension)
+//    $#errorMessage$
+//    $"string"$ (?let @lstring mSourceFileHelp)
+//  //--- Reference grammar
+//    let @lstring referenceGrammar
+//    select
+//      referenceGrammar = "".nowhere
+//    or
+//      $grammar$
+//      $identifier$ (?referenceGrammar)
+//    end
+//  //--- Source file
+//    $?selector:$ (?let selector)
+//    if selector.string != "sourceFilePath" then
+//      error selector : "the selector should be '?sourceFilePath:'" fixit #replaceBy "?sourceFilePath:"
+//    end
+//    select
+//    or
+//      $@type$ (?let typeName)
+//      if typeName.string != "lstring" then
+//        error typeName : "the only type allowed here is '@lstring'"
+//      end
+//    end
+//    $identifier$ (?let @lstring sourceFileVariableName)
+//    let isUnused = sourceFileVariableName.hasPrefix ("_")
+//  //---
+//    ${$
+//    <semantic_instruction_list> (!?ioDeclarations, ?let [@semanticInstructionAST] mInstructionList)
+//    let endOfInstructionList = @location.here
+//    $}$
+//    ioDeclarations.mSourceRuleList ++= @(
+//      mSourceFileExtension,
+//      mSourceFileHelp,
+//      sourceFileVariableName,
+//      isUnused,
+//      referenceGrammar,
+//      mInstructionList,
+//      endOfInstructionList)
+//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
