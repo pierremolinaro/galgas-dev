@@ -24,7 +24,7 @@ extension ProjectDocumentView {
       }
       HStack {
         Spacer ().frame (width: 6)
-        HStack (spacing: 1) {
+        HStack (spacing: 4) {
           Menu ("", systemImage: "magnifyingglass") {
             Text ("Recent queries")
             Divider ()
@@ -36,8 +36,8 @@ extension ProjectDocumentView {
           .textFieldStyle (.plain)
           .onSubmit { self.performSearch () }
         }.controlSize (.small)
-        .padding (2)
-        .background (RoundedRectangle (cornerRadius: 4).fill (.white).stroke(Color(Color.secondary), lineWidth: 1))
+        .padding (3)
+        .background (RoundedRectangle (cornerRadius: 6).fill (.white).stroke(Color(Color.secondary), lineWidth: 1))
         Spacer ().frame (width: 6)
       }
       Text (self.mSearchMessage).foregroundStyle (.secondary).controlSize (.small)

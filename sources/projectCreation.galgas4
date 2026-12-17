@@ -36,8 +36,8 @@ proc performProjectCreation (let @string inProjectPath ) {
   s3.writeToFile (galgas_sources_DIR +"/" +projectName +"-grammar.galgas4")
   let s4 = projectCreation_lexique (projectName)
   s4.writeToFile (galgas_sources_DIR +"/" +projectName +"-lexique.galgas4")
-  let s6 = projectCreation_program (projectName)
-  s6.writeToFile (galgas_sources_DIR +"/" +projectName +"-program.galgas")
+  let s6 = projectCreation_program ()
+  s6.writeToFile (galgas_sources_DIR +"/" +projectName +"-program.galgas4")
   let s7 = projectCreation_semantics ()
   s7.writeToFile (galgas_sources_DIR +"/" +projectName +"-semantics.galgas4")
   let s8 = projectCreation_syntax (projectName)
@@ -93,6 +93,14 @@ private func projectCreation_project (@string PROJECT_NAME) -> @string {
 #productName : #(!PROJECT_NAME.utf8RepresentationEscapingQuestionMark)#
 #version : 0.0.1
 
+#build-source-with-extension "#(!PROJECT_NAME)#" #grammar #(!PROJECT_NAME)#_grammar #proc buildProject
+
+#lexical-style keywordsStyle : "Keywords"
+#lexical-style integerStyle : "Integer Constants"
+#lexical-style stringStyle : "String Constants"
+#lexical-style delimitersStyle : "Delimiters"
+#lexical-style commentStyle : "Comments"
+
 #makefile-unix
 #makefile-macosx
 #makefile-x86linux32-on-macosx
@@ -106,12 +114,6 @@ private func projectCreation_project (@string PROJECT_NAME) -> @string {
 
 #macSwiftApp
 #macAppBundleBaseName : "fr.unknown"
-
-#lexical-style keywordsStyle : "Keywords"
-#lexical-style integerStyle : "Integer Constants"
-#lexical-style stringStyle : "String Constants"
-#lexical-style delimitersStyle : "Delimiters"
-#lexical-style commentStyle : "Comments"
 
 """
 }
@@ -252,14 +254,11 @@ rule '\\u{1}' -> ' ' {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_program (@string PROJECT_NAME) -> @string {
+private func projectCreation_program () -> @string {
   result = """
-//--- 'when' clauses
-case . "#(!PROJECT_NAME)#"
-message "a source text file with the .#(!PROJECT_NAME)# extension"
-grammar #(!PROJECT_NAME)#_grammar
-?sourceFilePath:@lstring inSourceFile {
-  grammar #(!PROJECT_NAME)#_grammar () in inSourceFile
+
+proc buildProject (?sourceFilePath: @string _inSourcePath) {
+
 }
 
 """

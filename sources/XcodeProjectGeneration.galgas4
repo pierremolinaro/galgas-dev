@@ -72,21 +72,21 @@ mutating proc @XcodeProjectDescriptor.addSwiftFile
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addMFile
-  (?fileName:let @string inFileName,
-  !fileRef:@string outFileRef) {
-  !?self.getReferenceKey (?ref:outFileRef)
-  self.m_M_FileList ++= @(outFileRef, inFileName)
-}
+//mutating proc @XcodeProjectDescriptor.addMFile
+//  (?fileName:let @string inFileName,
+//  !fileRef:@string outFileRef) {
+//  !?self.getReferenceKey (?ref:outFileRef)
+//  self.m_M_FileList ++= @(outFileRef, inFileName)
+//}
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addMMFile
-  (?fileName:let @string inFileName,
-  !fileRef:@string outFileRef) {
-  !?self.getReferenceKey (?ref:outFileRef)
-  self.m_MM_FileList ++= @(outFileRef, inFileName)
-}
+//mutating proc @XcodeProjectDescriptor.addMMFile
+//  (?fileName:let @string inFileName,
+//  !fileRef:@string outFileRef) {
+//  !?self.getReferenceKey (?ref:outFileRef)
+//  self.m_MM_FileList ++= @(outFileRef, inFileName)
+//}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -386,8 +386,8 @@ struct @XcodeProjectDescriptor {
   public var [@2string] mCFileList = @()
   public var [@2string] mCppFileList = @()
   public var [@2string] m_Swift_FileList = @()
-  public var [@2string] m_M_FileList = @()
-  public var [@2string] m_MM_FileList = @()
+//  public var [@2string] m_M_FileList = @()
+//  public var [@2string] m_MM_FileList = @()
   public var [@2string] mFrameworkFileList = @()
   public var [@2string] mHeaderFileList = @()
   public var [@BuildFile] mBuildFileList = @()
@@ -420,8 +420,8 @@ proc @XcodeProjectDescriptor.generateAtPath (
     self.mCFileList,
     self.mCppFileList,
     self.m_Swift_FileList,
-    self.m_M_FileList,
-    self.m_MM_FileList,
+//    self.m_M_FileList,
+//    self.m_MM_FileList,
     self.mFrameworkFileList,
     self.mHeaderFileList,
     self.mInfoPlistFileList,
@@ -453,8 +453,8 @@ private func xcodeproj (?@string PROJECT_REF,
                         ?[@2string] C_FILE_LIST,
                         ?[@2string] CPP_FILE_LIST,
                         ?[@2string] SWIFT_FILE_LIST,
-                        ?[@2string] M_FILE_LIST,
-                        ?[@2string] MM_FILE_LIST,
+//                        ?[@2string] M_FILE_LIST,
+//                        ?[@2string] MM_FILE_LIST,
                         ?[@2string] FRAMEWORK_FILE_LIST,
                         ?[@2string] HEADER_FILE_LIST,
                         ?[@2string] PLIST_FILE_LIST,
@@ -517,26 +517,26 @@ for (entry) in SWIFT_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in M_FILE_LIST do
-)#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
-)#    isa = PBXFileReference;\n#(
-)#    fileEncoding = 4;\n#(
-)#    lastKnownFileType = sourcecode.c.obj;\n#(
-)#    name = #(!entry.mValue1.lastPathComponent.utf8RepresentationEscapingQuestionMark)#;\n#(
-)#    path = #(!entry.mValue1.utf8RepresentationEscapingQuestionMark)#;\n#(
-)#    sourceTree = "<group>";\n#(
-)#  };\n\n#(
-end
-for (entry) in MM_FILE_LIST do
-)#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
-)#    isa = PBXFileReference;\n#(
-)#    fileEncoding = 4;\n#(
-)#    lastKnownFileType = sourcecode.cpp.objcpp;\n#(
-)#    name = #(!entry.mValue1.lastPathComponent.utf8RepresentationEscapingQuestionMark)#;\n#(
-)#    path = #(!entry.mValue1.utf8RepresentationEscapingQuestionMark)#;\n#(
-)#    sourceTree = "<group>";\n#(
-)#  };\n\n#(
-end
+//for (entry) in M_FILE_LIST do
+//)#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
+//)#    isa = PBXFileReference;\n#(
+//)#    fileEncoding = 4;\n#(
+//)#    lastKnownFileType = sourcecode.c.obj;\n#(
+//)#    name = #(!entry.mValue1.lastPathComponent.utf8RepresentationEscapingQuestionMark)#;\n#(
+//)#    path = #(!entry.mValue1.utf8RepresentationEscapingQuestionMark)#;\n#(
+//)#    sourceTree = "<group>";\n#(
+//)#  };\n\n#(
+//end
+//for (entry) in MM_FILE_LIST do
+//)#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
+//)#    isa = PBXFileReference;\n#(
+//)#    fileEncoding = 4;\n#(
+//)#    lastKnownFileType = sourcecode.cpp.objcpp;\n#(
+//)#    name = #(!entry.mValue1.lastPathComponent.utf8RepresentationEscapingQuestionMark)#;\n#(
+//)#    path = #(!entry.mValue1.utf8RepresentationEscapingQuestionMark)#;\n#(
+//)#    sourceTree = "<group>";\n#(
+//)#  };\n\n#(
+//end
 for (entry) in HEADER_FILE_LIST do
 )#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 )#    isa = PBXFileReference;\n#(

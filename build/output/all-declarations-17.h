@@ -89,8 +89,7 @@ class GGS_string function_projectCreation_5F_lexique (const class GGS_string & c
 //  Function projectCreation_program
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_projectCreation_5F_program (const class GGS_string & constinArgument0,
-                                                      Compiler * inCompiler
+class GGS_string function_projectCreation_5F_program (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------

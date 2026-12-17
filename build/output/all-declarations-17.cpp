@@ -2342,12 +2342,12 @@ void routine_performProjectCreation_3F_ (const GGS_string constinArgument_inProj
   var_s_33__1856.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 36)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 36)).add_operation (GGS_string ("-grammar.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 36)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 36)) ;
   GGS_string var_s_34__1981 = function_projectCreation_5F_lexique (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 37)) ;
   var_s_34__1981.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 38)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 38)).add_operation (GGS_string ("-lexique.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 38)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 38)) ;
-  GGS_string var_s_36__2106 = function_projectCreation_5F_program (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 39)) ;
-  var_s_36__2106.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)).add_operation (GGS_string ("-program.galgas"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)) ;
-  GGS_string var_s_37__2230 = function_projectCreation_5F_semantics (inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 41)) ;
-  var_s_37__2230.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)).add_operation (GGS_string ("-semantics.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)) ;
-  GGS_string var_s_38__2348 = function_projectCreation_5F_syntax (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 43)) ;
-  var_s_38__2348.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)).add_operation (GGS_string ("-syntax.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)) ;
+  GGS_string var_s_36__2106 = function_projectCreation_5F_program (inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 39)) ;
+  var_s_36__2106.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)).add_operation (GGS_string ("-program.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 40)) ;
+  GGS_string var_s_37__2220 = function_projectCreation_5F_semantics (inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 41)) ;
+  var_s_37__2220.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)).add_operation (GGS_string ("-semantics.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 42)) ;
+  GGS_string var_s_38__2338 = function_projectCreation_5F_syntax (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 43)) ;
+  var_s_38__2338.method_writeToFile (var_galgas_5F_sources_5F_DIR_1643.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)).add_operation (var_projectName_1442, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)).add_operation (GGS_string ("-syntax.galgas4"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 44)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     test_0 = GGS_buildOptionValue::class_func_quiet (SOURCE_FILE ("projectCreation.galgas4", 46)).operator_not (SOURCE_FILE ("projectCreation.galgas4", 46)).boolEnum () ;
@@ -2380,46 +2380,46 @@ void routine_projectCreation_3F_ (const GGS_string constinArgument_inProjectPath
           }
         }
       }
-      GGS_string var_projectName_2987 = constinArgument_inProjectPath.getter_lastPathComponent (SOURCE_FILE ("projectCreation.galgas4", 59)) ;
-      GGS_bool var_ok_3047 = var_projectName_2987.getter_characterAtIndex (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 60)).getter_isalpha (SOURCE_FILE ("projectCreation.galgas4", 60)) ;
-      GGS_u_33__32_ var_idx_3106 = GGS_u_33__32_ (uint32_t (1U)) ;
-      if (var_projectName_2987.getter_count (SOURCE_FILE ("projectCreation.galgas4", 62)).isValid ()) {
-        uint32_t variant_3118 = var_projectName_2987.getter_count (SOURCE_FILE ("projectCreation.galgas4", 62)).u32 () ;
-        bool loop_3118 = true ;
-        while (loop_3118) {
-          loop_3118 = GGS_bool (ComparisonKind::lowerThan, var_idx_3106.objectCompare (var_projectName_2987.getter_count (SOURCE_FILE ("projectCreation.galgas4", 63)))).operator_and (var_ok_3047 COMMA_SOURCE_FILE ("projectCreation.galgas4", 63)).isValid () ;
-          if (loop_3118) {
-            loop_3118 = GGS_bool (ComparisonKind::lowerThan, var_idx_3106.objectCompare (var_projectName_2987.getter_count (SOURCE_FILE ("projectCreation.galgas4", 63)))).operator_and (var_ok_3047 COMMA_SOURCE_FILE ("projectCreation.galgas4", 63)).boolValue () ;
+      GGS_string var_projectName_2977 = constinArgument_inProjectPath.getter_lastPathComponent (SOURCE_FILE ("projectCreation.galgas4", 59)) ;
+      GGS_bool var_ok_3037 = var_projectName_2977.getter_characterAtIndex (GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 60)).getter_isalpha (SOURCE_FILE ("projectCreation.galgas4", 60)) ;
+      GGS_u_33__32_ var_idx_3096 = GGS_u_33__32_ (uint32_t (1U)) ;
+      if (var_projectName_2977.getter_count (SOURCE_FILE ("projectCreation.galgas4", 62)).isValid ()) {
+        uint32_t variant_3108 = var_projectName_2977.getter_count (SOURCE_FILE ("projectCreation.galgas4", 62)).u32 () ;
+        bool loop_3108 = true ;
+        while (loop_3108) {
+          loop_3108 = GGS_bool (ComparisonKind::lowerThan, var_idx_3096.objectCompare (var_projectName_2977.getter_count (SOURCE_FILE ("projectCreation.galgas4", 63)))).operator_and (var_ok_3037 COMMA_SOURCE_FILE ("projectCreation.galgas4", 63)).isValid () ;
+          if (loop_3108) {
+            loop_3108 = GGS_bool (ComparisonKind::lowerThan, var_idx_3096.objectCompare (var_projectName_2977.getter_count (SOURCE_FILE ("projectCreation.galgas4", 63)))).operator_and (var_ok_3037 COMMA_SOURCE_FILE ("projectCreation.galgas4", 63)).boolValue () ;
           }
-          if (loop_3118 && (0 == variant_3118)) {
-            loop_3118 = false ;
+          if (loop_3108 && (0 == variant_3108)) {
+            loop_3108 = false ;
             inCompiler->loopRunTimeVariantError (SOURCE_FILE ("projectCreation.galgas4", 62)) ;
           }
-          if (loop_3118) {
-            variant_3118 -= 1 ;
-            GGS_char var_c_3203 = var_projectName_2987.getter_characterAtIndex (var_idx_3106, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 64)) ;
-            var_ok_3047 = var_c_3203.getter_isalnum (SOURCE_FILE ("projectCreation.galgas4", 65)).operator_or (GGS_bool (ComparisonKind::equal, var_c_3203.objectCompare (GGS_char (utf32 (95)))) COMMA_SOURCE_FILE ("projectCreation.galgas4", 65)) ;
-            var_idx_3106.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("projectCreation.galgas4", 66)) ;
+          if (loop_3108) {
+            variant_3108 -= 1 ;
+            GGS_char var_c_3193 = var_projectName_2977.getter_characterAtIndex (var_idx_3096, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 64)) ;
+            var_ok_3037 = var_c_3193.getter_isalnum (SOURCE_FILE ("projectCreation.galgas4", 65)).operator_or (GGS_bool (ComparisonKind::equal, var_c_3193.objectCompare (GGS_char (utf32 (95)))) COMMA_SOURCE_FILE ("projectCreation.galgas4", 65)) ;
+            var_idx_3096.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("projectCreation.galgas4", 66)) ;
           }
         }
       }
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = var_ok_3047.operator_not (SOURCE_FILE ("projectCreation.galgas4", 68)).boolEnum () ;
+        test_2 = var_ok_3037.operator_not (SOURCE_FILE ("projectCreation.galgas4", 68)).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           {
-          routine_println_3F_ (GGS_string ("** Cannot create GALGAS project: the project name '").add_operation (var_projectName_2987, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 69)).add_operation (GGS_string ("' should begin by a letter followed by zero, one or more letters, digits and underscore character."), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 70)), inCompiler  COMMA_SOURCE_FILE ("projectCreation.galgas4", 69)) ;
+          routine_println_3F_ (GGS_string ("** Cannot create GALGAS project: the project name '").add_operation (var_projectName_2977, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 69)).add_operation (GGS_string ("' should begin by a letter followed by zero, one or more letters, digits and underscore character."), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 70)), inCompiler  COMMA_SOURCE_FILE ("projectCreation.galgas4", 69)) ;
           }
         }
       }
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
-        test_3 = var_ok_3047.boolEnum () ;
+        test_3 = var_ok_3037.boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          var_ok_3047 = constinArgument_inProjectPath.getter_directoryExists (SOURCE_FILE ("projectCreation.galgas4", 74)).operator_not (SOURCE_FILE ("projectCreation.galgas4", 74)) ;
+          var_ok_3037 = constinArgument_inProjectPath.getter_directoryExists (SOURCE_FILE ("projectCreation.galgas4", 74)).operator_not (SOURCE_FILE ("projectCreation.galgas4", 74)) ;
           GalgasBool test_4 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_4) {
-            test_4 = var_ok_3047.operator_not (SOURCE_FILE ("projectCreation.galgas4", 75)).boolEnum () ;
+            test_4 = var_ok_3037.operator_not (SOURCE_FILE ("projectCreation.galgas4", 75)).boolEnum () ;
             if (GalgasBool::boolTrue == test_4) {
               {
               routine_println_3F_ (GGS_string ("*** Cannot create GALGAS project: '").add_operation (constinArgument_inProjectPath, inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 76)).add_operation (GGS_string ("' directory already exists.***"), inCompiler COMMA_SOURCE_FILE ("projectCreation.galgas4", 76)), inCompiler  COMMA_SOURCE_FILE ("projectCreation.galgas4", 76)) ;
@@ -2430,7 +2430,7 @@ void routine_projectCreation_3F_ (const GGS_string constinArgument_inProjectPath
       }
       GalgasBool test_5 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_5) {
-        test_5 = var_ok_3047.boolEnum () ;
+        test_5 = var_ok_3037.boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           {
           routine_performProjectCreation_3F_ (constinArgument_inProjectPath, inCompiler  COMMA_SOURCE_FILE ("projectCreation.galgas4", 80)) ;
@@ -2452,7 +2452,11 @@ GGS_string function_projectCreation_5F_project (const GGS_string & constinArgume
   GGS_string result ; // Returned variable
   GGS_string str0 ("#productName : ") ;
   str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("projectCreation.galgas4", 93)), inCompiler COMMA_HERE) ;
-  str0.appendCString ("\n#version : 0.0.1\n\n#makefile-unix\n#makefile-macosx\n#makefile-x86linux32-on-macosx\n#makefile-x86linux64-on-macosx\n#makefile-arm64-linux-on-macosx\n#makefile-win32-on-macosx\n\n#codeblocks-windows\n#codeblocks-linux32\n#codeblocks-linux64\n\n#macSwiftApp\n#macAppBundleBaseName : \"fr.unknown\"\n\n#lexical-style keywordsStyle : \"Keywords\"\n#lexical-style integerStyle : \"Integer Constants\"\n#lexical-style stringStyle : \"String Constants\"\n#lexical-style delimitersStyle : \"Delimiters\"\n#lexical-style commentStyle : \"Comments\"\n\n") ;
+  str0.appendCString ("\n#version : 0.0.1\n\n#build-source-with-extension \"") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.appendCString ("\" #grammar ") ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
+  str0.appendCString ("_grammar #proc buildProject\n\n#lexical-style keywordsStyle : \"Keywords\"\n#lexical-style integerStyle : \"Integer Constants\"\n#lexical-style stringStyle : \"String Constants\"\n#lexical-style delimitersStyle : \"Delimiters\"\n#lexical-style commentStyle : \"Comments\"\n\n#makefile-unix\n#makefile-macosx\n#makefile-x86linux32-on-macosx\n#makefile-x86linux64-on-macosx\n#makefile-arm64-linux-on-macosx\n#makefile-win32-on-macosx\n\n#codeblocks-windows\n#codeblocks-linux32\n#codeblocks-linux64\n\n#macSwiftApp\n#macAppBundleBaseName : \"fr.unknown\"\n\n") ;
   result = str0 ;
 //---
   return result ;
@@ -2518,20 +2522,10 @@ GGS_string function_projectCreation_5F_lexique (const GGS_string & constinArgume
 //   Function projectCreation_program
 //--------------------------------------------------------------------------------------------------
 
-GGS_string function_projectCreation_5F_program (const GGS_string & constinArgument_PROJECT_5F_NAME,
-                                                Compiler * inCompiler
+GGS_string function_projectCreation_5F_program (Compiler * /* inCompiler */
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  GGS_string str0 ("//--- 'when' clauses\ncase . \"") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString ("\"\nmessage \"a source text file with the .") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString (" extension\"\ngrammar ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString ("_grammar\n?sourceFilePath:@lstring inSourceFile {\n  grammar ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_NAME, inCompiler COMMA_HERE) ;
-  str0.appendCString ("_grammar () in inSourceFile\n}\n\n") ;
-  result = str0 ;
+  result = GGS_string ("\nproc buildProject (\?sourceFilePath: @string _inSourcePath) {\n\n}\n") ;
 //---
   return result ;
 }

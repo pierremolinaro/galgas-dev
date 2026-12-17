@@ -6711,7 +6711,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
   if (GalgasBool::boolFalse == test_0) {
     var_macCodeSign_2998 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("galgasTargetGeneration.galgas4", 60)) ;
   }
-  GGS_string var_MACOSX_5F_DEPLOYMENT_5F_TARGET_3242 = GGS_string ("14.6") ;
+  GGS_string var_MACOSX_5F_DEPLOYMENT_5F_TARGET_3242 = GGS_string ("27.0") ;
   GGS_string var_libpmPath_3362 ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {

@@ -60,7 +60,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
     macCodeSign = "".nowhere
   end
 //---------------------------------------------------------- MacOSDeployment
-  let MACOSX_DEPLOYMENT_TARGET = "14.6"
+  let MACOSX_DEPLOYMENT_TARGET = "27.0"
 //---------------------------------------------------------- LIBPM path
   let @string libpmPath
   if inProjectSettings.libpmCustomPath.string != "" then

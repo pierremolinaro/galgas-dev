@@ -185,16 +185,6 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
     return mProperty_m_5F_Swift_5F_FileList ;
   }
 
-  public: GGS__5B__32_string_5D_ mProperty_m_5F_M_5F_FileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_m_5F_M_5F_FileList (void) const {
-    return mProperty_m_5F_M_5F_FileList ;
-  }
-
-  public: GGS__5B__32_string_5D_ mProperty_m_5F_MM_5F_FileList ;
-  public: inline GGS__5B__32_string_5D_ readProperty_m_5F_MM_5F_FileList (void) const {
-    return mProperty_m_5F_MM_5F_FileList ;
-  }
-
   public: GGS__5B__32_string_5D_ mProperty_mFrameworkFileList ;
   public: inline GGS__5B__32_string_5D_ readProperty_mFrameworkFileList (void) const {
     return mProperty_mFrameworkFileList ;
@@ -303,14 +293,6 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
     mProperty_m_5F_Swift_5F_FileList = inValue ;
   }
 
-  public: inline void setter_setM_5F_M_5F_FileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_m_5F_M_5F_FileList = inValue ;
-  }
-
-  public: inline void setter_setM_5F_MM_5F_FileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_m_5F_MM_5F_FileList = inValue ;
-  }
-
   public: inline void setter_setMFrameworkFileList (const GGS__5B__32_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mFrameworkFileList = inValue ;
   }
@@ -373,8 +355,6 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
                                       const GGS__5B__32_string_5D_ & in_mCFileList,
                                       const GGS__5B__32_string_5D_ & in_mCppFileList,
                                       const GGS__5B__32_string_5D_ & in_m_5F_Swift_5F_FileList,
-                                      const GGS__5B__32_string_5D_ & in_m_5F_M_5F_FileList,
-                                      const GGS__5B__32_string_5D_ & in_m_5F_MM_5F_FileList,
                                       const GGS__5B__32_string_5D_ & in_mFrameworkFileList,
                                       const GGS__5B__32_string_5D_ & in_mHeaderFileList,
                                       const GGS__5B_BuildFile_5D_ & in_mBuildFileList,
@@ -483,26 +463,6 @@ void extensionSetter_addSwiftFile (class GGS_XcodeProjectDescriptor & ioObject,
                                    class GGS_string & out_outFileRef,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @XcodeProjectDescriptor.addMFile
-//--------------------------------------------------------------------------------------------------
-
-void extensionSetter_addMFile (class GGS_XcodeProjectDescriptor & ioObject,
-                               const class GGS_string constin_inFileName,
-                               class GGS_string & out_outFileRef,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @XcodeProjectDescriptor.addMMFile
-//--------------------------------------------------------------------------------------------------
-
-void extensionSetter_addMMFile (class GGS_XcodeProjectDescriptor & ioObject,
-                                const class GGS_string constin_inFileName,
-                                class GGS_string & out_outFileRef,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Extension mutating proc @XcodeProjectDescriptor.addCppFile
@@ -663,14 +623,12 @@ class GGS_string function_xcodeproj (const class GGS_string & constinArgument0,
                                      const class GGS__5B__32_string_5D_ & constinArgument12,
                                      const class GGS__5B__32_string_5D_ & constinArgument13,
                                      const class GGS__5B__32_string_5D_ & constinArgument14,
-                                     const class GGS__5B__32_string_5D_ & constinArgument15,
-                                     const class GGS__5B__32_string_5D_ & constinArgument16,
-                                     const class GGS__5B_BuildFile_5D_ & constinArgument17,
+                                     const class GGS__5B_BuildFile_5D_ & constinArgument15,
+                                     const class GGS_string & constinArgument16,
+                                     const class GGS__5B_string_5D_ & constinArgument17,
                                      const class GGS_string & constinArgument18,
-                                     const class GGS__5B_string_5D_ & constinArgument19,
+                                     const class GGS_string & constinArgument19,
                                      const class GGS_string & constinArgument20,
-                                     const class GGS_string & constinArgument21,
-                                     const class GGS_string & constinArgument22,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 

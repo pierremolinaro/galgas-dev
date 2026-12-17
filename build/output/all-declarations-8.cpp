@@ -198125,7 +198125,7 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "      }\n"
   "      HStack {\n"
   "        Spacer ().frame (width: 6)\n"
-  "        HStack (spacing: 1) {\n"
+  "        HStack (spacing: 4) {\n"
   "          Menu (\"\", systemImage: \"magnifyingglass\") {\n"
   "            Text (\"Recent queries\")\n"
   "            Divider ()\n"
@@ -198137,8 +198137,8 @@ const char * gWrapperFileContent_55_libpmFileWrapper =
   "          .textFieldStyle (.plain)\n"
   "          .onSubmit { self.performSearch () }\n"
   "        }.controlSize (.small)\n"
-  "        .padding (2)\n"
-  "        .background (RoundedRectangle (cornerRadius: 4).fill (.white).stroke(Color(Color.secondary), lineWidth: 1))\n"
+  "        .padding (3)\n"
+  "        .background (RoundedRectangle (cornerRadius: 6).fill (.white).stroke(Color(Color.secondary), lineWidth: 1))\n"
   "        Spacer ().frame (width: 6)\n"
   "      }\n"
   "      Text (self.mSearchMessage).foregroundStyle (.secondary).controlSize (.small)\n"
@@ -198563,7 +198563,7 @@ const char * gWrapperFileContent_64_libpmFileWrapper =
   "\n"
   " // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  @Bindable private var mProjectDocument : ProjectDocument\n"
+  "  @State private var mProjectDocument : ProjectDocument\n"
   "  @State private var mInitialResizingDone = false\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -198639,7 +198639,7 @@ const RegularFileWrapper gWrapperFile_64_libpmFileWrapper (
   "ProjectWindowManagerView.swift",
   "swift",
   true, // Text file
- 3300, // Text length
+ 3297, // Text length
   gWrapperFileContent_64_libpmFileWrapper
 ) ;
 

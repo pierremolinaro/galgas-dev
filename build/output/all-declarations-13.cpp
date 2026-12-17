@@ -507,8 +507,6 @@ mProperty_mAppTargetList (),
 mProperty_mCFileList (),
 mProperty_mCppFileList (),
 mProperty_m_5F_Swift_5F_FileList (),
-mProperty_m_5F_M_5F_FileList (),
-mProperty_m_5F_MM_5F_FileList (),
 mProperty_mFrameworkFileList (),
 mProperty_mHeaderFileList (),
 mProperty_mBuildFileList (),
@@ -536,8 +534,6 @@ mProperty_mAppTargetList (inSource.mProperty_mAppTargetList),
 mProperty_mCFileList (inSource.mProperty_mCFileList),
 mProperty_mCppFileList (inSource.mProperty_mCppFileList),
 mProperty_m_5F_Swift_5F_FileList (inSource.mProperty_m_5F_Swift_5F_FileList),
-mProperty_m_5F_M_5F_FileList (inSource.mProperty_m_5F_M_5F_FileList),
-mProperty_m_5F_MM_5F_FileList (inSource.mProperty_m_5F_MM_5F_FileList),
 mProperty_mFrameworkFileList (inSource.mProperty_mFrameworkFileList),
 mProperty_mHeaderFileList (inSource.mProperty_mHeaderFileList),
 mProperty_mBuildFileList (inSource.mProperty_mBuildFileList),
@@ -565,8 +561,6 @@ GGS_XcodeProjectDescriptor & GGS_XcodeProjectDescriptor::operator = (const GGS_X
   mProperty_mCFileList = inSource.mProperty_mCFileList ;
   mProperty_mCppFileList = inSource.mProperty_mCppFileList ;
   mProperty_m_5F_Swift_5F_FileList = inSource.mProperty_m_5F_Swift_5F_FileList ;
-  mProperty_m_5F_M_5F_FileList = inSource.mProperty_m_5F_M_5F_FileList ;
-  mProperty_m_5F_MM_5F_FileList = inSource.mProperty_m_5F_MM_5F_FileList ;
   mProperty_mFrameworkFileList = inSource.mProperty_mFrameworkFileList ;
   mProperty_mHeaderFileList = inSource.mProperty_mHeaderFileList ;
   mProperty_mBuildFileList = inSource.mProperty_mBuildFileList ;
@@ -604,8 +598,6 @@ void GGS_XcodeProjectDescriptor::setInitializedProperties (Compiler * inCompiler
   mProperty_mCFileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mCppFileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_m_5F_Swift_5F_FileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
-  mProperty_m_5F_M_5F_FileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
-  mProperty_m_5F_MM_5F_FileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mFrameworkFileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mHeaderFileList = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mBuildFileList = GGS__5B_BuildFile_5D_::init (inCompiler COMMA_HERE) ;
@@ -634,18 +626,16 @@ GGS_XcodeProjectDescriptor::GGS_XcodeProjectDescriptor (const GGS_u_33__32_ & in
                                                         const GGS__5B__32_string_5D_ & inOperand9,
                                                         const GGS__5B__32_string_5D_ & inOperand10,
                                                         const GGS__5B__32_string_5D_ & inOperand11,
-                                                        const GGS__5B__32_string_5D_ & inOperand12,
-                                                        const GGS__5B__32_string_5D_ & inOperand13,
-                                                        const GGS__5B_BuildFile_5D_ & inOperand14,
+                                                        const GGS__5B_BuildFile_5D_ & inOperand12,
+                                                        const GGS_string & inOperand13,
+                                                        const GGS__5B_string_5D_ & inOperand14,
                                                         const GGS_string & inOperand15,
-                                                        const GGS__5B_string_5D_ & inOperand16,
-                                                        const GGS_string & inOperand17,
+                                                        const GGS__5B__32_string_5D_ & inOperand16,
+                                                        const GGS__5B__32_string_5D_ & inOperand17,
                                                         const GGS__5B__32_string_5D_ & inOperand18,
                                                         const GGS__5B__32_string_5D_ & inOperand19,
-                                                        const GGS__5B__32_string_5D_ & inOperand20,
-                                                        const GGS__5B__32_string_5D_ & inOperand21,
-                                                        const GGS_string & inOperand22,
-                                                        const GGS_string & inOperand23) :
+                                                        const GGS_string & inOperand20,
+                                                        const GGS_string & inOperand21) :
 mProperty_mSequenceNumber (inOperand0),
 mProperty_mMainGroupReference (inOperand1),
 mProperty_mMainGroupChildrenRefs (inOperand2),
@@ -656,26 +646,24 @@ mProperty_mAppTargetList (inOperand6),
 mProperty_mCFileList (inOperand7),
 mProperty_mCppFileList (inOperand8),
 mProperty_m_5F_Swift_5F_FileList (inOperand9),
-mProperty_m_5F_M_5F_FileList (inOperand10),
-mProperty_m_5F_MM_5F_FileList (inOperand11),
-mProperty_mFrameworkFileList (inOperand12),
-mProperty_mHeaderFileList (inOperand13),
-mProperty_mBuildFileList (inOperand14),
-mProperty_mDefaultConfigurationRef (inOperand15),
-mProperty_mDefaultConfigurationSettingList (inOperand16),
-mProperty_mProjectBuildConfigurationRef (inOperand17),
-mProperty_mInfoPlistFileList (inOperand18),
-mProperty_mXIB_5F_fileList (inOperand19),
-mProperty_mTIFF_5F_fileList (inOperand20),
-mProperty_mICNS_5F_fileList (inOperand21),
-mProperty_mApplicationBundleName (inOperand22),
-mProperty_mProjectName (inOperand23) {
+mProperty_mFrameworkFileList (inOperand10),
+mProperty_mHeaderFileList (inOperand11),
+mProperty_mBuildFileList (inOperand12),
+mProperty_mDefaultConfigurationRef (inOperand13),
+mProperty_mDefaultConfigurationSettingList (inOperand14),
+mProperty_mProjectBuildConfigurationRef (inOperand15),
+mProperty_mInfoPlistFileList (inOperand16),
+mProperty_mXIB_5F_fileList (inOperand17),
+mProperty_mTIFF_5F_fileList (inOperand18),
+mProperty_mICNS_5F_fileList (inOperand19),
+mProperty_mApplicationBundleName (inOperand20),
+mProperty_mProjectName (inOperand21) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_XcodeProjectDescriptor::isValid (void) const {
-  return mProperty_mSequenceNumber.isValid () && mProperty_mMainGroupReference.isValid () && mProperty_mMainGroupChildrenRefs.isValid () && mProperty_mProjectObjectReference.isValid () && mProperty_mGroupList.isValid () && mProperty_mToolTargetList.isValid () && mProperty_mAppTargetList.isValid () && mProperty_mCFileList.isValid () && mProperty_mCppFileList.isValid () && mProperty_m_5F_Swift_5F_FileList.isValid () && mProperty_m_5F_M_5F_FileList.isValid () && mProperty_m_5F_MM_5F_FileList.isValid () && mProperty_mFrameworkFileList.isValid () && mProperty_mHeaderFileList.isValid () && mProperty_mBuildFileList.isValid () && mProperty_mDefaultConfigurationRef.isValid () && mProperty_mDefaultConfigurationSettingList.isValid () && mProperty_mProjectBuildConfigurationRef.isValid () && mProperty_mInfoPlistFileList.isValid () && mProperty_mXIB_5F_fileList.isValid () && mProperty_mTIFF_5F_fileList.isValid () && mProperty_mICNS_5F_fileList.isValid () && mProperty_mApplicationBundleName.isValid () && mProperty_mProjectName.isValid () ;
+  return mProperty_mSequenceNumber.isValid () && mProperty_mMainGroupReference.isValid () && mProperty_mMainGroupChildrenRefs.isValid () && mProperty_mProjectObjectReference.isValid () && mProperty_mGroupList.isValid () && mProperty_mToolTargetList.isValid () && mProperty_mAppTargetList.isValid () && mProperty_mCFileList.isValid () && mProperty_mCppFileList.isValid () && mProperty_m_5F_Swift_5F_FileList.isValid () && mProperty_mFrameworkFileList.isValid () && mProperty_mHeaderFileList.isValid () && mProperty_mBuildFileList.isValid () && mProperty_mDefaultConfigurationRef.isValid () && mProperty_mDefaultConfigurationSettingList.isValid () && mProperty_mProjectBuildConfigurationRef.isValid () && mProperty_mInfoPlistFileList.isValid () && mProperty_mXIB_5F_fileList.isValid () && mProperty_mTIFF_5F_fileList.isValid () && mProperty_mICNS_5F_fileList.isValid () && mProperty_mApplicationBundleName.isValid () && mProperty_mProjectName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -691,8 +679,6 @@ void GGS_XcodeProjectDescriptor::drop (void) {
   mProperty_mCFileList.drop () ;
   mProperty_mCppFileList.drop () ;
   mProperty_m_5F_Swift_5F_FileList.drop () ;
-  mProperty_m_5F_M_5F_FileList.drop () ;
-  mProperty_m_5F_MM_5F_FileList.drop () ;
   mProperty_mFrameworkFileList.drop () ;
   mProperty_mHeaderFileList.drop () ;
   mProperty_mBuildFileList.drop () ;
@@ -734,10 +720,6 @@ void GGS_XcodeProjectDescriptor::description (String & ioString,
     mProperty_mCppFileList.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_m_5F_Swift_5F_FileList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_m_5F_M_5F_FileList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_m_5F_MM_5F_FileList.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mFrameworkFileList.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
@@ -865,40 +847,6 @@ void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addMFile
-//--------------------------------------------------------------------------------------------------
-
-void extensionSetter_addMFile (GGS_XcodeProjectDescriptor & ioObject,
-                               const GGS_string constinArgument_inFileName,
-                               GGS_string & outArgument_outFileRef,
-                               Compiler * inCompiler
-                               COMMA_UNUSED_LOCATION_ARGS) {
-  outArgument_outFileRef.drop () ; // Release 'out' argument
-  {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 78)) ;
-  }
-  ioObject.mProperty_m_5F_M_5F_FileList.plusPlusAssignOperation (GGS__32_string::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 79)) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addMMFile
-//--------------------------------------------------------------------------------------------------
-
-void extensionSetter_addMMFile (GGS_XcodeProjectDescriptor & ioObject,
-                                const GGS_string constinArgument_inFileName,
-                                GGS_string & outArgument_outFileRef,
-                                Compiler * inCompiler
-                                COMMA_UNUSED_LOCATION_ARGS) {
-  outArgument_outFileRef.drop () ; // Release 'out' argument
-  {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 87)) ;
-  }
-  ioObject.mProperty_m_5F_MM_5F_FileList.plusPlusAssignOperation (GGS__32_string::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 88)) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
 //   Extension proc @XcodeProjectDescriptor.addCppFile
 //--------------------------------------------------------------------------------------------------
 
@@ -986,26 +934,26 @@ void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 138)) ;
   }
-  GGS_string var_buildPhaseRef_5589 ;
+  GGS_string var_buildPhaseRef_5613 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_5589, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 139)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_5613, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 139)) ;
   }
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outTargetRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 140)) ;
   }
-  GGS_string var_buildConfigurationListRef_5686 ;
+  GGS_string var_buildConfigurationListRef_5710 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_5686, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 141)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_5710, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 141)) ;
   }
-  GGS_string var_buildConfigurationRef_5749 ;
+  GGS_string var_buildConfigurationRef_5773 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_5749, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 142)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_5773, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 142)) ;
   }
-  GGS_string var_frameworkBuildRef_5808 ;
+  GGS_string var_frameworkBuildRef_5832 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_5808, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 143)) ;
+  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_5832, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 143)) ;
   }
-  ioObject.mProperty_mToolTargetList.plusPlusAssignOperation (GGS_XCodeToolTarget::init_21__21__21__21__21__21__21__21__21__21__21_ (outArgument_outTargetRef, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_5589, var_buildConfigurationListRef_5686, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_5749, constinArgument_inToolFrameworksFileRefList, var_frameworkBuildRef_5808, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 144)) ;
+  ioObject.mProperty_mToolTargetList.plusPlusAssignOperation (GGS_XCodeToolTarget::init_21__21__21__21__21__21__21__21__21__21__21_ (outArgument_outTargetRef, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_5613, var_buildConfigurationListRef_5710, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_5773, constinArgument_inToolFrameworksFileRefList, var_frameworkBuildRef_5832, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 144)) ;
 }
 
 
@@ -1029,51 +977,51 @@ void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 170)) ;
   }
-  GGS_string var_buildPhaseRef_6862 ;
+  GGS_string var_buildPhaseRef_6886 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_6862, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 171)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_6886, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 171)) ;
   }
-  GGS_string var_targetRef_6913 ;
+  GGS_string var_targetRef_6937 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_targetRef_6913, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 172)) ;
+  extensionSetter_getReferenceKey (ioObject, var_targetRef_6937, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 172)) ;
   }
-  GGS_string var_buildConfigurationListRef_6960 ;
+  GGS_string var_buildConfigurationListRef_6984 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_6960, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 173)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_6984, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 173)) ;
   }
-  GGS_string var_buildConfigurationRef_7023 ;
+  GGS_string var_buildConfigurationRef_7047 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_7023, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 174)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_7047, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 174)) ;
   }
-  GGS_string var_frameworkBuildRef_7082 ;
+  GGS_string var_frameworkBuildRef_7106 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_7082, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 175)) ;
+  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_7106, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 175)) ;
   }
-  GGS_string var_resourceBuildRef_7137 ;
+  GGS_string var_resourceBuildRef_7161 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_resourceBuildRef_7137, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 176)) ;
+  extensionSetter_getReferenceKey (ioObject, var_resourceBuildRef_7161, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 176)) ;
   }
-  GGS__5B__32_string_5D_ var_dependentTargets_7172 = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_string_5D_ enumerator_7210 (constinArgument_inDependentTargetRefList) ;
-  while (enumerator_7210.hasCurrentObject ()) {
-    GGS_string var_dependencyBuildRef_7276 ;
+  GGS__5B__32_string_5D_ var_dependentTargets_7196 = GGS__5B__32_string_5D_::init (inCompiler COMMA_HERE) ;
+  UpEnumerator__5B_string_5D_ enumerator_7234 (constinArgument_inDependentTargetRefList) ;
+  while (enumerator_7234.hasCurrentObject ()) {
+    GGS_string var_dependencyBuildRef_7300 ;
     {
-    extensionSetter_getReferenceKey (ioObject, var_dependencyBuildRef_7276, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 179)) ;
+    extensionSetter_getReferenceKey (ioObject, var_dependencyBuildRef_7300, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 179)) ;
     }
-    var_dependentTargets_7172.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_dependencyBuildRef_7276, enumerator_7210.current (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 180)) ;
-    enumerator_7210.gotoNextObject () ;
+    var_dependentTargets_7196.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_dependencyBuildRef_7300, enumerator_7234.current (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 180)) ;
+    enumerator_7234.gotoNextObject () ;
   }
-  GGS__5B_string_5D_ var_resourceFileBuildRefs_7372 = constinArgument_inResourceFileBuildRefs ;
-  UpEnumerator__5B__32_string_5D_ enumerator_7435 (constinArgument_inProductCopyList) ;
-  while (enumerator_7435.hasCurrentObject ()) {
-    GGS_string var_buildRef_7554 ;
+  GGS__5B_string_5D_ var_resourceFileBuildRefs_7396 = constinArgument_inResourceFileBuildRefs ;
+  UpEnumerator__5B__32_string_5D_ enumerator_7459 (constinArgument_inProductCopyList) ;
+  while (enumerator_7459.hasCurrentObject ()) {
+    GGS_string var_buildRef_7578 ;
     {
-    extensionSetter_addBuildFile (ioObject, enumerator_7435.current (HERE).readProperty_mValue_30_ (), enumerator_7435.current (HERE).readProperty_mValue_31_ (), var_buildRef_7554, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 184)) ;
+    extensionSetter_addBuildFile (ioObject, enumerator_7459.current (HERE).readProperty_mValue_30_ (), enumerator_7459.current (HERE).readProperty_mValue_31_ (), var_buildRef_7578, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 184)) ;
     }
-    var_resourceFileBuildRefs_7372.plusPlusAssignOperation (var_buildRef_7554  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 185)) ;
-    enumerator_7435.gotoNextObject () ;
+    var_resourceFileBuildRefs_7396.plusPlusAssignOperation (var_buildRef_7578  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 185)) ;
+    enumerator_7459.gotoNextObject () ;
   }
-  ioObject.mProperty_mAppTargetList.plusPlusAssignOperation (GGS_XCodeAppTarget::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_targetRef_6913, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_6862, var_buildConfigurationListRef_6960, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_7023, constinArgument_inFrameworksFileRefList, var_frameworkBuildRef_7082, var_dependentTargets_7172, var_resourceBuildRef_7137, var_resourceFileBuildRefs_7372, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 187)) ;
+  ioObject.mProperty_mAppTargetList.plusPlusAssignOperation (GGS_XCodeAppTarget::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_targetRef_6937, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_6886, var_buildConfigurationListRef_6984, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_7047, constinArgument_inFrameworksFileRefList, var_frameworkBuildRef_7106, var_dependentTargets_7196, var_resourceBuildRef_7161, var_resourceFileBuildRefs_7396, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 187)) ;
 }
 
 
@@ -1176,154 +1124,154 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
   {
   extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 246)) ;
   }
-  GGS__5B_string_5D_ var_childrenRefs_9743 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-  UpEnumerator_stringset enumerator_9769 (constinArgument_inFileNames) ;
-  while (enumerator_9769.hasCurrentObject ()) {
+  GGS__5B_string_5D_ var_childrenRefs_9767 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  UpEnumerator_stringset enumerator_9793 (constinArgument_inFileNames) ;
+  while (enumerator_9793.hasCurrentObject ()) {
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 250)).objectCompare (GGS_string ("c"))).boolEnum () ;
+      test_6 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 250)).objectCompare (GGS_string ("c"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
-        GGS_string var_cFileRef_9889 ;
+        GGS_string var_cFileRef_9913 ;
         {
-        extensionSetter_addCFile (ioObject, enumerator_9769.current_key (HERE), var_cFileRef_9889, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 251)) ;
+        extensionSetter_addCFile (ioObject, enumerator_9793.current_key (HERE), var_cFileRef_9913, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 251)) ;
         }
-        var_childrenRefs_9743.plusPlusAssignOperation (var_cFileRef_9889  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 252)) ;
-        GGS_string var_buildRef_10015 ;
+        var_childrenRefs_9767.plusPlusAssignOperation (var_cFileRef_9913  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 252)) ;
+        GGS_string var_buildRef_10039 ;
         {
-        extensionSetter_addBuildFile (ioObject, var_cFileRef_9889, enumerator_9769.current_key (HERE), var_buildRef_10015, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 253)) ;
+        extensionSetter_addBuildFile (ioObject, var_cFileRef_9913, enumerator_9793.current_key (HERE), var_buildRef_10039, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 253)) ;
         }
-        ioArgument_ioCFileBuildRefs.plusPlusAssignOperation (var_buildRef_10015  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 254)) ;
+        ioArgument_ioCFileBuildRefs.plusPlusAssignOperation (var_buildRef_10039  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 254)) ;
       }
     }
     if (GalgasBool::boolFalse == test_6) {
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 255)).objectCompare (GGS_string ("cpp"))).boolEnum () ;
+        test_7 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 255)).objectCompare (GGS_string ("cpp"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          GGS_string var_cppFileRef_10165 ;
+          GGS_string var_cppFileRef_10189 ;
           {
-          extensionSetter_addCppFile (ioObject, enumerator_9769.current_key (HERE), var_cppFileRef_10165, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 256)) ;
+          extensionSetter_addCppFile (ioObject, enumerator_9793.current_key (HERE), var_cppFileRef_10189, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 256)) ;
           }
-          var_childrenRefs_9743.plusPlusAssignOperation (var_cppFileRef_10165  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 257)) ;
-          GGS_string var_buildRef_10297 ;
+          var_childrenRefs_9767.plusPlusAssignOperation (var_cppFileRef_10189  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 257)) ;
+          GGS_string var_buildRef_10321 ;
           {
-          extensionSetter_addBuildFile (ioObject, var_cppFileRef_10165, enumerator_9769.current_key (HERE), var_buildRef_10297, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 258)) ;
+          extensionSetter_addBuildFile (ioObject, var_cppFileRef_10189, enumerator_9793.current_key (HERE), var_buildRef_10321, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 258)) ;
           }
-          ioArgument_ioCppFileBuildRefs.plusPlusAssignOperation (var_buildRef_10297  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 259)) ;
+          ioArgument_ioCppFileBuildRefs.plusPlusAssignOperation (var_buildRef_10321  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 259)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         GalgasBool test_8 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_8) {
-          test_8 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 260)).objectCompare (GGS_string ("h"))).boolEnum () ;
+          test_8 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 260)).objectCompare (GGS_string ("h"))).boolEnum () ;
           if (GalgasBool::boolTrue == test_8) {
-            GGS_string var_headerFileRef_10450 ;
+            GGS_string var_headerFileRef_10474 ;
             {
-            extensionSetter_addHeaderFile (ioObject, enumerator_9769.current_key (HERE), var_headerFileRef_10450, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 261)) ;
+            extensionSetter_addHeaderFile (ioObject, enumerator_9793.current_key (HERE), var_headerFileRef_10474, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 261)) ;
             }
-            var_childrenRefs_9743.plusPlusAssignOperation (var_headerFileRef_10450  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 262)) ;
+            var_childrenRefs_9767.plusPlusAssignOperation (var_headerFileRef_10474  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 262)) ;
           }
         }
         if (GalgasBool::boolFalse == test_8) {
           GalgasBool test_9 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_9) {
-            test_9 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 263)).objectCompare (GGS_string ("framework"))).boolEnum () ;
+            test_9 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 263)).objectCompare (GGS_string ("framework"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_9) {
-              GGS_string var_framework_5F_FileRef_10618 ;
+              GGS_string var_framework_5F_FileRef_10642 ;
               {
-              extensionSetter_addFrameworkFile (ioObject, enumerator_9769.current_key (HERE), var_framework_5F_FileRef_10618, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 264)) ;
+              extensionSetter_addFrameworkFile (ioObject, enumerator_9793.current_key (HERE), var_framework_5F_FileRef_10642, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 264)) ;
               }
-              GGS_string var_buildRef_10730 ;
+              GGS_string var_buildRef_10754 ;
               {
-              extensionSetter_addBuildFile (ioObject, var_framework_5F_FileRef_10618, enumerator_9769.current_key (HERE), var_buildRef_10730, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 265)) ;
+              extensionSetter_addBuildFile (ioObject, var_framework_5F_FileRef_10642, enumerator_9793.current_key (HERE), var_buildRef_10754, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 265)) ;
               }
-              var_childrenRefs_9743.plusPlusAssignOperation (var_framework_5F_FileRef_10618  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 266)) ;
-              ioArgument_ioFrameWorkFileBuildRefs.plusPlusAssignOperation (var_buildRef_10730  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 267)) ;
+              var_childrenRefs_9767.plusPlusAssignOperation (var_framework_5F_FileRef_10642  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 266)) ;
+              ioArgument_ioFrameWorkFileBuildRefs.plusPlusAssignOperation (var_buildRef_10754  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 267)) ;
             }
           }
           if (GalgasBool::boolFalse == test_9) {
             GalgasBool test_10 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_10) {
-              test_10 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 268)).objectCompare (GGS_string ("plist"))).boolEnum () ;
+              test_10 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 268)).objectCompare (GGS_string ("plist"))).boolEnum () ;
               if (GalgasBool::boolTrue == test_10) {
-                GGS_string var_resource_5F_FileRef_10937 ;
+                GGS_string var_resource_5F_FileRef_10961 ;
                 {
-                extensionSetter_addInfoPlistFile (ioObject, enumerator_9769.current_key (HERE), var_resource_5F_FileRef_10937, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 269)) ;
+                extensionSetter_addInfoPlistFile (ioObject, enumerator_9793.current_key (HERE), var_resource_5F_FileRef_10961, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 269)) ;
                 }
-                var_childrenRefs_9743.plusPlusAssignOperation (var_resource_5F_FileRef_10937  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 270)) ;
+                var_childrenRefs_9767.plusPlusAssignOperation (var_resource_5F_FileRef_10961  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 270)) ;
               }
             }
             if (GalgasBool::boolFalse == test_10) {
               GalgasBool test_11 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_11) {
-                test_11 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 271)).objectCompare (GGS_string ("xib"))).boolEnum () ;
+                test_11 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 271)).objectCompare (GGS_string ("xib"))).boolEnum () ;
                 if (GalgasBool::boolTrue == test_11) {
-                  GGS_string var_resource_5F_FileRef_11099 ;
+                  GGS_string var_resource_5F_FileRef_11123 ;
                   {
-                  extensionSetter_addXIBFile (ioObject, enumerator_9769.current_key (HERE), var_resource_5F_FileRef_11099, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 272)) ;
+                  extensionSetter_addXIBFile (ioObject, enumerator_9793.current_key (HERE), var_resource_5F_FileRef_11123, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 272)) ;
                   }
-                  var_childrenRefs_9743.plusPlusAssignOperation (var_resource_5F_FileRef_11099  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 273)) ;
-                  GGS_string var_buildRef_11249 ;
+                  var_childrenRefs_9767.plusPlusAssignOperation (var_resource_5F_FileRef_11123  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 273)) ;
+                  GGS_string var_buildRef_11273 ;
                   {
-                  extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11099, enumerator_9769.current_key (HERE), var_buildRef_11249, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)) ;
+                  extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11123, enumerator_9793.current_key (HERE), var_buildRef_11273, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)) ;
                   }
-                  ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11249  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 275)) ;
+                  ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11273  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 275)) ;
                 }
               }
               if (GalgasBool::boolFalse == test_11) {
                 GalgasBool test_12 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_12) {
-                  test_12 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 276)).objectCompare (GGS_string ("tiff"))).boolEnum () ;
+                  test_12 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 276)).objectCompare (GGS_string ("tiff"))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_12) {
-                    GGS_string var_resource_5F_FileRef_11409 ;
+                    GGS_string var_resource_5F_FileRef_11433 ;
                     {
-                    extensionSetter_addTIFF_5F_file (ioObject, enumerator_9769.current_key (HERE), var_resource_5F_FileRef_11409, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 277)) ;
+                    extensionSetter_addTIFF_5F_file (ioObject, enumerator_9793.current_key (HERE), var_resource_5F_FileRef_11433, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 277)) ;
                     }
-                    var_childrenRefs_9743.plusPlusAssignOperation (var_resource_5F_FileRef_11409  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 278)) ;
-                    GGS_string var_buildRef_11559 ;
+                    var_childrenRefs_9767.plusPlusAssignOperation (var_resource_5F_FileRef_11433  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 278)) ;
+                    GGS_string var_buildRef_11583 ;
                     {
-                    extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11409, enumerator_9769.current_key (HERE), var_buildRef_11559, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 279)) ;
+                    extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11433, enumerator_9793.current_key (HERE), var_buildRef_11583, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 279)) ;
                     }
-                    ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11559  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 280)) ;
+                    ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11583  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 280)) ;
                   }
                 }
                 if (GalgasBool::boolFalse == test_12) {
                   GalgasBool test_13 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_13) {
-                    test_13 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 281)).objectCompare (GGS_string ("icns"))).boolEnum () ;
+                    test_13 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 281)).objectCompare (GGS_string ("icns"))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_13) {
-                      GGS_string var_resource_5F_FileRef_11719 ;
+                      GGS_string var_resource_5F_FileRef_11743 ;
                       {
-                      extensionSetter_addICNS_5F_file (ioObject, enumerator_9769.current_key (HERE), var_resource_5F_FileRef_11719, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 282)) ;
+                      extensionSetter_addICNS_5F_file (ioObject, enumerator_9793.current_key (HERE), var_resource_5F_FileRef_11743, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 282)) ;
                       }
-                      var_childrenRefs_9743.plusPlusAssignOperation (var_resource_5F_FileRef_11719  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 283)) ;
-                      GGS_string var_buildRef_11869 ;
+                      var_childrenRefs_9767.plusPlusAssignOperation (var_resource_5F_FileRef_11743  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 283)) ;
+                      GGS_string var_buildRef_11893 ;
                       {
-                      extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11719, enumerator_9769.current_key (HERE), var_buildRef_11869, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 284)) ;
+                      extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11743, enumerator_9793.current_key (HERE), var_buildRef_11893, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 284)) ;
                       }
-                      ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11869  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 285)) ;
+                      ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11893  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 285)) ;
                     }
                   }
                   if (GalgasBool::boolFalse == test_13) {
                     GalgasBool test_14 = GalgasBool::boolTrue ;
                     if (GalgasBool::boolTrue == test_14) {
-                      test_14 = GGS_bool (ComparisonKind::equal, enumerator_9769.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 286)).objectCompare (GGS_string ("swift"))).boolEnum () ;
+                      test_14 = GGS_bool (ComparisonKind::equal, enumerator_9793.current_key (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 286)).objectCompare (GGS_string ("swift"))).boolEnum () ;
                       if (GalgasBool::boolTrue == test_14) {
-                        GGS_string var_swiftFileRef_12030 ;
+                        GGS_string var_swiftFileRef_12054 ;
                         {
-                        extensionSetter_addSwiftFile (ioObject, enumerator_9769.current_key (HERE), var_swiftFileRef_12030, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 287)) ;
+                        extensionSetter_addSwiftFile (ioObject, enumerator_9793.current_key (HERE), var_swiftFileRef_12054, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 287)) ;
                         }
-                        GGS_string var_buildRef_12132 ;
+                        GGS_string var_buildRef_12156 ;
                         {
-                        extensionSetter_addBuildFile (ioObject, var_swiftFileRef_12030, enumerator_9769.current_key (HERE), var_buildRef_12132, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 288)) ;
+                        extensionSetter_addBuildFile (ioObject, var_swiftFileRef_12054, enumerator_9793.current_key (HERE), var_buildRef_12156, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 288)) ;
                         }
-                        var_childrenRefs_9743.plusPlusAssignOperation (var_swiftFileRef_12030  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 289)) ;
-                        ioArgument_ioSwiftFileBuildRefs.plusPlusAssignOperation (var_buildRef_12132  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 290)) ;
+                        var_childrenRefs_9767.plusPlusAssignOperation (var_swiftFileRef_12054  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 289)) ;
+                        ioArgument_ioSwiftFileBuildRefs.plusPlusAssignOperation (var_buildRef_12156  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 290)) ;
                       }
                     }
                     if (GalgasBool::boolFalse == test_14) {
                       GenericArray <FixItDescription> fixItArray15 ;
-                      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_string ("unhandled extension for file '").add_operation (enumerator_9769.current_key (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
+                      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_string ("unhandled extension for file '").add_operation (enumerator_9793.current_key (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
                     }
                   }
                 }
@@ -1333,9 +1281,9 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
         }
       }
     }
-    enumerator_9769.gotoNextObject () ;
+    enumerator_9793.gotoNextObject () ;
   }
-  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, var_childrenRefs_9743, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 295)) ;
+  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, var_childrenRefs_9767, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 295)) ;
 }
 
 
@@ -1418,25 +1366,23 @@ void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
   const GGS_XcodeProjectDescriptor temp_18 = inObject ;
   const GGS_XcodeProjectDescriptor temp_19 = inObject ;
   const GGS_XcodeProjectDescriptor temp_20 = inObject ;
-  const GGS_XcodeProjectDescriptor temp_21 = inObject ;
-  const GGS_XcodeProjectDescriptor temp_22 = inObject ;
-  GGS_string var_contents_16763 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_m_5F_M_5F_FileList (), temp_10.readProperty_m_5F_MM_5F_FileList (), temp_11.readProperty_mFrameworkFileList (), temp_12.readProperty_mHeaderFileList (), temp_13.readProperty_mInfoPlistFileList (), temp_14.readProperty_mTIFF_5F_fileList (), temp_15.readProperty_mICNS_5F_fileList (), temp_16.readProperty_mXIB_5F_fileList (), temp_17.readProperty_mBuildFileList (), temp_18.readProperty_mDefaultConfigurationRef (), temp_19.readProperty_mDefaultConfigurationSettingList (), temp_20.readProperty_mProjectBuildConfigurationRef (), temp_21.readProperty_mApplicationBundleName (), temp_22.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 413)) ;
-  GGS_string var_projectCoreFile_17439 = constinArgument_inPath.add_operation (GGS_string ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 438)) ;
-  GalgasBool test_23 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_23) {
-    GGS_bool test_24 = var_projectCoreFile_17439.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
-    if (GalgasBool::boolTrue != test_24.boolEnum ()) {
-      test_24 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
+  GGS_string var_contents_16791 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_mFrameworkFileList (), temp_10.readProperty_mHeaderFileList (), temp_11.readProperty_mInfoPlistFileList (), temp_12.readProperty_mTIFF_5F_fileList (), temp_13.readProperty_mICNS_5F_fileList (), temp_14.readProperty_mXIB_5F_fileList (), temp_15.readProperty_mBuildFileList (), temp_16.readProperty_mDefaultConfigurationRef (), temp_17.readProperty_mDefaultConfigurationSettingList (), temp_18.readProperty_mProjectBuildConfigurationRef (), temp_19.readProperty_mApplicationBundleName (), temp_20.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 413)) ;
+  GGS_string var_projectCoreFile_17471 = constinArgument_inPath.add_operation (GGS_string ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 438)) ;
+  GalgasBool test_21 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_21) {
+    GGS_bool test_22 = var_projectCoreFile_17471.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
+    if (GalgasBool::boolTrue != test_22.boolEnum ()) {
+      test_22 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
     }
-    GGS_bool test_25 = test_24 ;
-    if (GalgasBool::boolTrue != test_25.boolEnum ()) {
-      test_25 = GGS_bool (ComparisonKind::notEqual, GGS_string::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).objectCompare (var_contents_16763)) ;
+    GGS_bool test_23 = test_22 ;
+    if (GalgasBool::boolTrue != test_23.boolEnum ()) {
+      test_23 = GGS_bool (ComparisonKind::notEqual, GGS_string::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)).objectCompare (var_contents_16791)) ;
     }
-    test_23 = test_25.boolEnum () ;
-    if (GalgasBool::boolTrue == test_23) {
-      GGS_bool joker_17697 ; // Joker input parameter
-      var_contents_16763.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17697, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 440)) ;
-      var_contents_16763.method_makeDirectoryAndWriteToFile (var_projectCoreFile_17439, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 441)) ;
+    test_21 = test_23.boolEnum () ;
+    if (GalgasBool::boolTrue == test_21) {
+      GGS_bool joker_17729 ; // Joker input parameter
+      var_contents_16791.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17729, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 440)) ;
+      var_contents_16791.method_makeDirectoryAndWriteToFile (var_projectCoreFile_17471, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 441)) ;
     }
   }
 }
