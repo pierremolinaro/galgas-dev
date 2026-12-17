@@ -2612,10 +2612,10 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_ExpressionSyntax,
                                             Lexique_galgasScanner_34_ * inCompiler) ;
 
 //--- Start symbol
-  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
-                                                  GGS_lstring inFileName,
-                                                  GGS_galgasDeclarationAST & ioArgument0
-                                                  COMMA_LOCATION_ARGS) ;
+  public: static void performSourceFileParsing_ (Compiler * inCompiler,
+                                                 GGS_lstring inFileName,
+                                                 GGS_galgasDeclarationAST & ioArgument0
+                                                 COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_string inSourceString,

@@ -41267,7 +41267,7 @@ void cGrammar_galgas_34_Grammar::performOnlySyntaxAnalysis (Compiler * inCompile
 //
 //--------------------------------------------------------------------------------------------------
 
-void cGrammar_galgas_34_Grammar::_performSourceFileParsing_ (Compiler * inCompiler,
+void cGrammar_galgas_34_Grammar::performSourceFileParsing_ (Compiler * inCompiler,
                                 GGS_lstring inFilePath,
                                 GGS_galgasDeclarationAST &  parameter_1
                                 COMMA_LOCATION_ARGS) {

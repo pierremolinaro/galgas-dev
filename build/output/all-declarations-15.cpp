@@ -4935,7 +4935,7 @@ void routine_parseAndAnalyzeProject_3F__3F_ (const GGS_lstring constinArgument_i
   }
   GGS_projectSettings var_projectSettings_5592 ;
   var_projectSettings_5592.drop () ;
-  cGrammar_projectComponentGrammar::_performSourceFileParsing_ (inCompiler, constinArgument_inProjectSourceFilePath, var_projectSettings_5592  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 132)) ;
+  cGrammar_projectComponentGrammar::performSourceFileParsing_ (inCompiler, constinArgument_inProjectSourceFilePath, var_projectSettings_5592  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 132)) ;
   {
   routine_compileProject_3F__3F__3F_ (constinArgument_inProjectSourceFilePath, constinArgument_inSourceToAnalyze, var_projectSettings_5592, inCompiler  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 134)) ;
   }
@@ -4966,7 +4966,7 @@ void routine_compileProject_3F__3F__3F_ (const GGS_lstring constinArgument_inPro
   UpEnumerator__5B_string_5D_ enumerator_7889 (var_projectSourceList_7773) ;
   while (enumerator_7889.hasCurrentObject ()) {
     GGS_string var_absoluteSourcePath_7918 = enumerator_7889.current (HERE).getter_absolutePathFromPath (var_sourceDirectory_7679 COMMA_SOURCE_FILE ("galgasProgram.galgas4", 181)) ;
-    cGrammar_galgas_34_Grammar::_performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteSourcePath_7918, GGS_location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 182)), inCompiler COMMA_HERE), var_declarationAST_6905  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 182)) ;
+    cGrammar_galgas_34_Grammar::performSourceFileParsing_ (inCompiler, GGS_lstring::init_21__21_ (var_absoluteSourcePath_7918, GGS_location::class_func_nowhere (SOURCE_FILE ("galgasProgram.galgas4", 182)), inCompiler COMMA_HERE), var_declarationAST_6905  COMMA_SOURCE_FILE ("galgasProgram.galgas4", 182)) ;
     enumerator_7889.gotoNextObject () ;
   }
   GGS_string var_toolCppDirectory_8131 = var_sourceDirectory_7679.add_operation (GGS_string ("/tool-sources"), inCompiler COMMA_SOURCE_FILE ("galgasProgram.galgas4", 185)) ;

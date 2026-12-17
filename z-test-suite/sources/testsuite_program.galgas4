@@ -24,9 +24,5 @@ before {
   bugMap ()
 }
 
-//--- 'when' clauses
-case ."testsuite"
-#errorMessage "a source text file with the .testsuite extension"
-?sourceFilePath:@lstring inSourceFile {
-  grammar testsuite_grammar () in inSourceFile
+proc buildProject (?sourceFilePath: @string _inPath) {
 }

@@ -2011,21 +2011,13 @@ static const char * kSourceFileExtensions [] = {
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * kSourceFileHelpMessages [] = {
-  "A GALGAS4 project file",
-  "A GALGAS4 source file",
-  nullptr
-} ;    
-
-//--------------------------------------------------------------------------------------------------
-
 static void buildRule_galgas_34_project (const GGS_lstring & inSourceFilePath,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {
   switch (executionMode ()) {
   case kExecutionModeNormal : {
     GGS_projectSettings parameter0 ;
-    cGrammar_projectComponentGrammar::_performSourceFileParsing_ (inCompiler, inSourceFilePath, parameter0 COMMA_THERE) ;
+    cGrammar_projectComponentGrammar::performSourceFileParsing_ (inCompiler, inSourceFilePath, parameter0 COMMA_THERE) ;
     routine_buildProject_3F__3F_sourceFilePath (parameter0, inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;
     }break ;
   case kExecutionModeLexicalAnalysisOnly :
@@ -2131,7 +2123,6 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
     inArgc, inArgv,
     sourceFilesArray,
     kSourceFileExtensions,
-    kSourceFileHelpMessages,
     print_tool_help_message
   ) ;
 //---

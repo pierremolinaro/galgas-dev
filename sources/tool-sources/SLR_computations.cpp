@@ -1076,7 +1076,7 @@ generate_SLR_grammar_cpp_file (const PureBNFproductionsList & inProductionRules,
       //--- Define file parsing static proc
         ioCppFileContents.appendCString ("void cGrammar_") ;
         ioCppFileContents.appendString (inTargetFileName.identifierRepresentation ()) ;
-        ioCppFileContents.appendCString ("::_performSourceFileParsing_") ;
+        ioCppFileContents.appendCString ("::performSourceFileParsing_") ;
         ioCppFileContents.appendString (currentAltForNonTerminal.current (HERE).mProperty_lkey.mProperty_string.stringValue ().identifierRepresentation ()) ;
         ioCppFileContents.appendCString (" (Compiler * inCompiler"
                              ",\n                                ") ;

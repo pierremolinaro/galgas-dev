@@ -13329,8 +13329,6 @@ static const int32_t gProductions_projectComponentGrammar [] = {
 // At index 95 : <select_projectComponentSyntax_0>, in file 'projectComponentSyntax.galgas', line 151
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__23_build_2D_source_2D_with_2D_extension) // $#build-source-with-extension$
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
-, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__23_help_2D_message) // $#help-message$
-, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__23_grammar) // $#grammar$
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken_identifier) // $identifier$
 , TOP_DOWN_NONTERMINAL (8) // <select_projectComponentSyntax_7>
@@ -13338,42 +13336,42 @@ static const int32_t gProductions_projectComponentGrammar [] = {
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken_identifier) // $identifier$
 , TOP_DOWN_NONTERMINAL (1) // <select_projectComponentSyntax_0>
 , TOP_DOWN_END_PRODUCTION ()
-// At index 106 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
+// At index 104 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__27_char_27_) // $'char'$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 108 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
+// At index 106 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
+, TOP_DOWN_END_PRODUCTION ()
+// At index 107 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
+, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
 , TOP_DOWN_END_PRODUCTION ()
 // At index 109 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
-, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 111 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
+// At index 110 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
+, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__27_char_27_) // $'char'$
 , TOP_DOWN_END_PRODUCTION ()
 // At index 112 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
-, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__27_char_27_) // $'char'$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 114 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
+// At index 113 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
+, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
 , TOP_DOWN_END_PRODUCTION ()
 // At index 115 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
-, TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 117 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
-, TOP_DOWN_END_PRODUCTION ()
-// At index 118 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
+// At index 116 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__27_char_27_) // $'char'$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 120 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
+// At index 118 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
 , TOP_DOWN_END_PRODUCTION ()
-// At index 121 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
+// At index 119 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__22_string_22_) // $"string"$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 123 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
+// At index 121 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
 , TOP_DOWN_END_PRODUCTION ()
-// At index 124 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 394
+// At index 122 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 392
 , TOP_DOWN_END_PRODUCTION ()
-// At index 125 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 394
+// At index 123 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 392
 , TOP_DOWN_TERMINAL (Lexique_projectComponentScanner::kToken__23_no_2D_parsing) // $#no-parsing$
 , TOP_DOWN_END_PRODUCTION ()
-// At index 127 : <>, in file '.galgas', line 0
+// At index 125 : <>, in file '.galgas', line 0
 , TOP_DOWN_NONTERMINAL (0) // <project_component_start_symbol>
 , TOP_DOWN_END_PRODUCTION ()
 } ;
@@ -13407,21 +13405,21 @@ static const ProductionNameDescriptor gProductionNames_projectComponentGrammar [
  {"<select_projectComponentSyntax_0>", "projectComponentSyntax", 85}, // at index 19
  {"<select_projectComponentSyntax_0>", "projectComponentSyntax", 90}, // at index 20
  {"<select_projectComponentSyntax_0>", "projectComponentSyntax", 95}, // at index 21
- {"<select_projectComponentSyntax_1>", "projectComponentSyntax", 106}, // at index 22
- {"<select_projectComponentSyntax_1>", "projectComponentSyntax", 108}, // at index 23
- {"<select_projectComponentSyntax_2>", "projectComponentSyntax", 109}, // at index 24
- {"<select_projectComponentSyntax_2>", "projectComponentSyntax", 111}, // at index 25
- {"<select_projectComponentSyntax_3>", "projectComponentSyntax", 112}, // at index 26
- {"<select_projectComponentSyntax_3>", "projectComponentSyntax", 114}, // at index 27
- {"<select_projectComponentSyntax_4>", "projectComponentSyntax", 115}, // at index 28
- {"<select_projectComponentSyntax_4>", "projectComponentSyntax", 117}, // at index 29
- {"<select_projectComponentSyntax_5>", "projectComponentSyntax", 118}, // at index 30
- {"<select_projectComponentSyntax_5>", "projectComponentSyntax", 120}, // at index 31
- {"<select_projectComponentSyntax_6>", "projectComponentSyntax", 121}, // at index 32
- {"<select_projectComponentSyntax_6>", "projectComponentSyntax", 123}, // at index 33
- {"<select_projectComponentSyntax_7>", "projectComponentSyntax", 124}, // at index 34
- {"<select_projectComponentSyntax_7>", "projectComponentSyntax", 125}, // at index 35
- {"<>", "", 127} // at index 36
+ {"<select_projectComponentSyntax_1>", "projectComponentSyntax", 104}, // at index 22
+ {"<select_projectComponentSyntax_1>", "projectComponentSyntax", 106}, // at index 23
+ {"<select_projectComponentSyntax_2>", "projectComponentSyntax", 107}, // at index 24
+ {"<select_projectComponentSyntax_2>", "projectComponentSyntax", 109}, // at index 25
+ {"<select_projectComponentSyntax_3>", "projectComponentSyntax", 110}, // at index 26
+ {"<select_projectComponentSyntax_3>", "projectComponentSyntax", 112}, // at index 27
+ {"<select_projectComponentSyntax_4>", "projectComponentSyntax", 113}, // at index 28
+ {"<select_projectComponentSyntax_4>", "projectComponentSyntax", 115}, // at index 29
+ {"<select_projectComponentSyntax_5>", "projectComponentSyntax", 116}, // at index 30
+ {"<select_projectComponentSyntax_5>", "projectComponentSyntax", 118}, // at index 31
+ {"<select_projectComponentSyntax_6>", "projectComponentSyntax", 119}, // at index 32
+ {"<select_projectComponentSyntax_6>", "projectComponentSyntax", 121}, // at index 33
+ {"<select_projectComponentSyntax_7>", "projectComponentSyntax", 122}, // at index 34
+ {"<select_projectComponentSyntax_7>", "projectComponentSyntax", 123}, // at index 35
+ {"<>", "", 125} // at index 36
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13453,21 +13451,21 @@ static const int32_t gProductionIndexes_projectComponentGrammar [37] = {
 85, // index 19 : <select_projectComponentSyntax_0>, in file 'projectComponentSyntax.galgas', line 151
 90, // index 20 : <select_projectComponentSyntax_0>, in file 'projectComponentSyntax.galgas', line 151
 95, // index 21 : <select_projectComponentSyntax_0>, in file 'projectComponentSyntax.galgas', line 151
-106, // index 22 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
-108, // index 23 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
-109, // index 24 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
-111, // index 25 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
-112, // index 26 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
-114, // index 27 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
-115, // index 28 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
-117, // index 29 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
-118, // index 30 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
-120, // index 31 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
-121, // index 32 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
-123, // index 33 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
-124, // index 34 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 394
-125, // index 35 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 394
-127 // index 36 : <>, in file '.galgas', line 0
+104, // index 22 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
+106, // index 23 : <select_projectComponentSyntax_1>, in file 'projectComponentSyntax.galgas', line 164
+107, // index 24 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
+109, // index 25 : <select_projectComponentSyntax_2>, in file 'projectComponentSyntax.galgas', line 170
+110, // index 26 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
+112, // index 27 : <select_projectComponentSyntax_3>, in file 'projectComponentSyntax.galgas', line 202
+113, // index 28 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
+115, // index 29 : <select_projectComponentSyntax_4>, in file 'projectComponentSyntax.galgas', line 208
+116, // index 30 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
+118, // index 31 : <select_projectComponentSyntax_5>, in file 'projectComponentSyntax.galgas', line 240
+119, // index 32 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
+121, // index 33 : <select_projectComponentSyntax_6>, in file 'projectComponentSyntax.galgas', line 246
+122, // index 34 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 392
+123, // index 35 : <select_projectComponentSyntax_7>, in file 'projectComponentSyntax.galgas', line 392
+125 // index 36 : <>, in file '.galgas', line 0
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13595,7 +13593,7 @@ void cGrammar_projectComponentGrammar::performIndexing (Compiler * inCompiler,
   scanner->enableIndexing () ;
   if (scanner->sourceText ().isValid ()) {
     const bool ok = scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
-                                                    gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 127) ;
+                                                    gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 125) ;
     if (ok) {
       cGrammar_projectComponentGrammar grammar ;
       grammar.nt_project_5F_component_5F_start_5F_symbol_indexing (scanner) ;
@@ -13621,7 +13619,7 @@ void cGrammar_projectComponentGrammar::performOnlySyntaxAnalysis (Compiler * inC
   macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
   if (scanner->sourceText ().isValid ()) {
     scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
-                                    gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 127) ;
+                                    gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 125) ;
   }
   macroDetachSharedObject (scanner) ;
 }
@@ -13632,7 +13630,7 @@ void cGrammar_projectComponentGrammar::performOnlySyntaxAnalysis (Compiler * inC
 //
 //--------------------------------------------------------------------------------------------------
 
-void cGrammar_projectComponentGrammar::_performSourceFileParsing_ (Compiler * inCompiler,
+void cGrammar_projectComponentGrammar::performSourceFileParsing_ (Compiler * inCompiler,
                                 GGS_lstring inFilePath,
                                 GGS_projectSettings &  parameter_1
                                 COMMA_LOCATION_ARGS) {
@@ -13647,7 +13645,7 @@ void cGrammar_projectComponentGrammar::_performSourceFileParsing_ (Compiler * in
     macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, filePath COMMA_HERE)) ;
     if (scanner->sourceText ().isValid ()) {
       const bool ok = scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
-                                                      gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 127) ;
+                                                      gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 125) ;
       if (ok && ! executionModeIsSyntaxAnalysisOnly ()) {
         cGrammar_projectComponentGrammar grammar ;
         grammar.nt_project_5F_component_5F_start_5F_symbol_ (parameter_1, scanner) ;
@@ -13685,7 +13683,7 @@ void cGrammar_projectComponentGrammar::_performSourceStringParsing_ (Compiler * 
     Lexique_projectComponentScanner * scanner = nullptr ;
     macroMyNew (scanner, Lexique_projectComponentScanner (inCompiler, sourceString, nameString COMMA_HERE)) ;
     const bool ok = scanner->performTopDownParsing (gProductions_projectComponentGrammar, gProductionNames_projectComponentGrammar, gProductionIndexes_projectComponentGrammar,
-                                                    gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 127) ;
+                                                    gFirstProductionIndexes_projectComponentGrammar, gDecision_projectComponentGrammar, gDecisionIndexes_projectComponentGrammar, 125) ;
     if (ok && ! executionModeIsSyntaxAnalysisOnly ()) {
       cGrammar_projectComponentGrammar grammar ;
       grammar.nt_project_5F_component_5F_start_5F_symbol_ (parameter_1, scanner) ;

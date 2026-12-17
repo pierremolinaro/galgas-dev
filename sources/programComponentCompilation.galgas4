@@ -68,57 +68,11 @@ proc compileBeforeClauseGalgas3
 }
 
 //--------------------------------------------------------------------------------------------------
-//
-//           C O M P I L E    P R O G R A M    R U L E S
-//
-//--------------------------------------------------------------------------------------------------
-
-//private proc compileProgramRulesGalgas3
-//  (?![@lstring] ioUsefulnessRootEntities,
-//  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-//  let @analysisContext inAnalysisContext,
-//                                ?!@unifiedTypeMap ioTypeMap,
-//  let [@programRuleAST] inProgramRules,
-//  ?![@semanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
-//) {
-//  var @u32 ruleIndex = 0
-//  for programRule in inProgramRules do
-//    let usefulnessName = rootRuleNameForUsefulEntitiesGraph (programRule.mSourceFileExtension)
-//    !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
-//    ioUsefulnessRootEntities ++= usefulnessName
-//    let [@formalParameterAST] argumentList = [
-//      @("".nowhere, .argumentConstantIn, @lstring ("lstring", .here), programRule.mSourceFileVariableName, programRule.mSourceFileVariableNameIsUnused)
-//    ]
-//    analyzeRoutineBody (
-//      usefulnessName,
-//      !?ioUsefulEntitiesGraph,
-//      inAnalysisContext,
-//      !?ioTypeMap,
-//      argumentList,
-//      programRule.mInstructionList,
-//      programRule.mEndOfInstructionList,
-//      ?let semanticInstructionListForGeneration,
-//      ?let routineSignature
-//    )
-//    ioDecoratedDeclarationListForGeneration ++= @routineImplementationForGeneration (
-//      !infoMessage: "routine-implementation",
-//      !generateHeader: false,
-//      !implementationCppFileName: "proc-programrule",
-//      !routineMangledName: "programRule_" + ruleIndex.string,
-//      routineSignature,
-//      true, // Generate static
-//      semanticInstructionListForGeneration
-//    )
-//    ruleIndex += 1
-//  end
-//}
-
-//--------------------------------------------------------------------------------------------------
 
 struct @buildRuleGeneration {
   let @string mSourceFileExtension
-  let @string mHelpMessage
   let @string mGrammarName
+  let @bool mGrammarHasTranslateFeature
   let @bool mPerformParsing
   let @string mRoutineMangledName
   let [@formalParameterSignatureElement] mStartSymbolFormalArguments
@@ -168,7 +122,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
       sourceExtensions ++= src.mSourceExtension.string
     //--- Check grammar
       var [@formalParameterSignatureElement] formalParameterList = []
-      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?*)
+      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?let @bool hasTranslateFeature)
       labelMap.searchKey ("".nowhere, ?let startSymbolFormalArgumentList)
       if src.mPerformParsing then
         for startSymbolFormalArgument in startSymbolFormalArgumentList do
@@ -200,11 +154,14 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
     //--- Called routine is usefull
       let usefulnessName = procedureNameForUsefulEntitiesGraph (routineMangledName)
       ioUsefulnessRootEntities ++= usefulnessName
+      let grammarUsefulnessName = grammarNameForUsefulEntitiesGraph (src.mGrammar)
+      ioUsefulnessRootEntities ++= grammarUsefulnessName
+//      !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: grammarUsefulnessName)
     //---  
       buildRuleGenerationArray ++= @(
         src.mSourceExtension.string,
-        src.mHelpMessage,
         src.mGrammar.string,
+        hasTranslateFeature,
         src.mPerformParsing,
         routineMangledName,
         startSymbolFormalArgumentList
@@ -219,9 +176,13 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
     entry.appendSpecificImplementation (ioTypeMap, !?inclusionSet, ?let @string code)
     beforeAfterRulesString += code
   end
-  for prgmRule in inProjectSettings.projectBuildSourceArray do
+  for prgmRule in buildRuleGenerationArray do
     if prgmRule.mPerformParsing then
-      inclusionSet ++= "grammar-" + prgmRule.mGrammar.string.fileNameRepresentation
+      inclusionSet ++= "grammar-" + prgmRule.mGrammarName.fileNameRepresentation
+    end
+    inclusionSet ++= "proc-" + prgmRule.mRoutineMangledName.fileNameRepresentation
+    for argument in prgmRule.mStartSymbolFormalArguments do
+      argument.mFormalArgumentType.addHeaderFileName1 (!?inclusionSet)
     end
   end
   let cppContents = programFileImplementation (
@@ -272,16 +233,6 @@ for buildRule in BUILD_RULE_ARRAY do
 end
 )#  nullptr
 } ;    
-
-//--------------------------------------------------------------------------------------------------
-
-static const char * kSourceFileHelpMessages [] = {
-#(
-for buildRule in BUILD_RULE_ARRAY do
-  )#  #(!buildRule.mHelpMessage.utf8RepresentationEscapingQuestionMark)#,\n#(
-end
-)#  nullptr
-} ;    
 #(
 for buildRule in BUILD_RULE_ARRAY do
 )#
@@ -296,7 +247,10 @@ static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation
 #(for formalArg in buildRule.mStartSymbolFormalArguments do (IDX)
 )#    GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# parameter#(!IDX.string)# ;
 #(end
-    )#    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::_performSourceFileParsing_ (inCompiler, inSourceFilePath#(
+    if buildRule.mGrammarHasTranslateFeature then )#    String syntaxDirectedResultString ;\n#( end
+    )#    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performSourceFileParsing_ (inCompiler#(
+    if buildRule.mGrammarHasTranslateFeature then )#, syntaxDirectedResultString#( end
+    )#, inSourceFilePath#(
     for * in buildRule.mStartSymbolFormalArguments do (IDX))#, parameter#(!IDX.string end
     )# COMMA_THERE) ;
     routine_#(!buildRule.mRoutineMangledName.identifierRepresentation)# (#(
@@ -354,7 +308,6 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
     inArgc, inArgv,
     sourceFilesArray,
     kSourceFileExtensions,
-    kSourceFileHelpMessages,
     print_tool_help_message
   ) ;
 //---

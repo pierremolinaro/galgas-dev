@@ -1,9 +1,7 @@
-case . "classSampleLanguage"
-#errorMessage "an '.class_sample_language' source file"
-grammar class_sample_language_grammar
-?sourceFilePath:@lstring inSourceFile {
+proc buildProject ([@declarationAST] declarationListAST,
+                   ?sourceFilePath: @string inSourceFile) {
 //--- Build Abstract Syntax Tree
-  grammar class_sample_language_grammar (?let declarationListAST) in inSourceFile
+//  grammar class_sample_language_grammar (?let declarationListAST) in inSourceFile
 //--- Build dependence graph
   var inheritanceGraph = @inheritanceGraph ()
   for declaration in  declarationListAST do
@@ -32,7 +30,7 @@ grammar class_sample_language_grammar
       for declaration in  sortedDeclarationListAST do
         declaration.generateCode (!?codeToGenerate)
       end
-      let @string targetFile = inSourceFile.deletingPathExtension() + ".cpp"
+      let @string targetFile = inSourceFile.deletingPathExtension + ".cpp"
       codeToGenerate.writeToFile (targetFile)
     end
   end

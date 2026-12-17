@@ -196,11 +196,9 @@ final class @routineImplementationForGeneration : @routinePrototypeDeclarationFo
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation
-    (let @unifiedTypeMap _inTypeMap,
-    ?!@stringset ioInclusionSet,
-    !@string outImplementation
-  ) {
+  override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
+                                              ?!@stringset ioInclusionSet,
+                                              !@string outImplementation) {
     if self.generateHeader then
       ioInclusionSet ++= "proc-" + self.routineMangledName.fileNameRepresentation
     end

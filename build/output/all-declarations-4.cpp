@@ -7032,8 +7032,8 @@ const GALGAS_TypeDescriptor * GGS_prologueEpilogueAST::staticTypeDescriptor (voi
 
 GGS_buildRuleGeneration::GGS_buildRuleGeneration (void) :
 mProperty_mSourceFileExtension (),
-mProperty_mHelpMessage (),
 mProperty_mGrammarName (),
+mProperty_mGrammarHasTranslateFeature (),
 mProperty_mPerformParsing (),
 mProperty_mRoutineMangledName (),
 mProperty_mStartSymbolFormalArguments () {
@@ -7043,8 +7043,8 @@ mProperty_mStartSymbolFormalArguments () {
 
 GGS_buildRuleGeneration::GGS_buildRuleGeneration (const GGS_buildRuleGeneration & inSource) :
 mProperty_mSourceFileExtension (inSource.mProperty_mSourceFileExtension),
-mProperty_mHelpMessage (inSource.mProperty_mHelpMessage),
 mProperty_mGrammarName (inSource.mProperty_mGrammarName),
+mProperty_mGrammarHasTranslateFeature (inSource.mProperty_mGrammarHasTranslateFeature),
 mProperty_mPerformParsing (inSource.mProperty_mPerformParsing),
 mProperty_mRoutineMangledName (inSource.mProperty_mRoutineMangledName),
 mProperty_mStartSymbolFormalArguments (inSource.mProperty_mStartSymbolFormalArguments) {
@@ -7054,8 +7054,8 @@ mProperty_mStartSymbolFormalArguments (inSource.mProperty_mStartSymbolFormalArgu
 
 GGS_buildRuleGeneration & GGS_buildRuleGeneration::operator = (const GGS_buildRuleGeneration & inSource) {
   mProperty_mSourceFileExtension = inSource.mProperty_mSourceFileExtension ;
-  mProperty_mHelpMessage = inSource.mProperty_mHelpMessage ;
   mProperty_mGrammarName = inSource.mProperty_mGrammarName ;
+  mProperty_mGrammarHasTranslateFeature = inSource.mProperty_mGrammarHasTranslateFeature ;
   mProperty_mPerformParsing = inSource.mProperty_mPerformParsing ;
   mProperty_mRoutineMangledName = inSource.mProperty_mRoutineMangledName ;
   mProperty_mStartSymbolFormalArguments = inSource.mProperty_mStartSymbolFormalArguments ;
@@ -7065,8 +7065,8 @@ GGS_buildRuleGeneration & GGS_buildRuleGeneration::operator = (const GGS_buildRu
 //---Synthetized initializer -----------------------------------------------------------------------
 
 GGS_buildRuleGeneration GGS_buildRuleGeneration::init_21__21__21__21__21__21_ (const GGS_string & in_mSourceFileExtension,
-                                                                               const GGS_string & in_mHelpMessage,
                                                                                const GGS_string & in_mGrammarName,
+                                                                               const GGS_bool & in_mGrammarHasTranslateFeature,
                                                                                const GGS_bool & in_mPerformParsing,
                                                                                const GGS_string & in_mRoutineMangledName,
                                                                                const GGS__5B_formalParameterSignatureElement_5D_ & in_mStartSymbolFormalArguments,
@@ -7075,8 +7075,8 @@ GGS_buildRuleGeneration GGS_buildRuleGeneration::init_21__21__21__21__21__21_ (c
   GGS_buildRuleGeneration result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mSourceFileExtension = in_mSourceFileExtension ;
-  result.mProperty_mHelpMessage = in_mHelpMessage ;
   result.mProperty_mGrammarName = in_mGrammarName ;
+  result.mProperty_mGrammarHasTranslateFeature = in_mGrammarHasTranslateFeature ;
   result.mProperty_mPerformParsing = in_mPerformParsing ;
   result.mProperty_mRoutineMangledName = in_mRoutineMangledName ;
   result.mProperty_mStartSymbolFormalArguments = in_mStartSymbolFormalArguments ;
@@ -7092,13 +7092,13 @@ void GGS_buildRuleGeneration::setInitializedProperties (Compiler * /* inCompiler
 
 GGS_buildRuleGeneration::GGS_buildRuleGeneration (const GGS_string & inOperand0,
                                                   const GGS_string & inOperand1,
-                                                  const GGS_string & inOperand2,
+                                                  const GGS_bool & inOperand2,
                                                   const GGS_bool & inOperand3,
                                                   const GGS_string & inOperand4,
                                                   const GGS__5B_formalParameterSignatureElement_5D_ & inOperand5) :
 mProperty_mSourceFileExtension (inOperand0),
-mProperty_mHelpMessage (inOperand1),
-mProperty_mGrammarName (inOperand2),
+mProperty_mGrammarName (inOperand1),
+mProperty_mGrammarHasTranslateFeature (inOperand2),
 mProperty_mPerformParsing (inOperand3),
 mProperty_mRoutineMangledName (inOperand4),
 mProperty_mStartSymbolFormalArguments (inOperand5) {
@@ -7107,15 +7107,15 @@ mProperty_mStartSymbolFormalArguments (inOperand5) {
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_buildRuleGeneration::isValid (void) const {
-  return mProperty_mSourceFileExtension.isValid () && mProperty_mHelpMessage.isValid () && mProperty_mGrammarName.isValid () && mProperty_mPerformParsing.isValid () && mProperty_mRoutineMangledName.isValid () && mProperty_mStartSymbolFormalArguments.isValid () ;
+  return mProperty_mSourceFileExtension.isValid () && mProperty_mGrammarName.isValid () && mProperty_mGrammarHasTranslateFeature.isValid () && mProperty_mPerformParsing.isValid () && mProperty_mRoutineMangledName.isValid () && mProperty_mStartSymbolFormalArguments.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_buildRuleGeneration::drop (void) {
   mProperty_mSourceFileExtension.drop () ;
-  mProperty_mHelpMessage.drop () ;
   mProperty_mGrammarName.drop () ;
+  mProperty_mGrammarHasTranslateFeature.drop () ;
   mProperty_mPerformParsing.drop () ;
   mProperty_mRoutineMangledName.drop () ;
   mProperty_mStartSymbolFormalArguments.drop () ;
@@ -7131,9 +7131,9 @@ void GGS_buildRuleGeneration::description (String & ioString,
   }else{
     mProperty_mSourceFileExtension.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
-    mProperty_mHelpMessage.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
     mProperty_mGrammarName.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_mGrammarHasTranslateFeature.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mPerformParsing.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;

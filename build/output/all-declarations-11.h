@@ -4151,10 +4151,10 @@ class cGrammar_projectComponentGrammar : public cParser_projectComponentSyntax {
                                                                     Lexique_projectComponentScanner * inCompiler) ;
 
 //--- Start symbol
-  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
-                                                  GGS_lstring inFileName,
-                                                  GGS_projectSettings & outArgument0
-                                                  COMMA_LOCATION_ARGS) ;
+  public: static void performSourceFileParsing_ (Compiler * inCompiler,
+                                                 GGS_lstring inFileName,
+                                                 GGS_projectSettings & outArgument0
+                                                 COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_string inSourceString,

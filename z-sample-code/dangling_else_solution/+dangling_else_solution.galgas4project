@@ -4,3 +4,5 @@
 #macSwiftApp
 #macAppBundleBaseName : "fr.what"
 
+#build-source-with-extension "dangling_else_solution" #grammar dangling_else_solution_grammar #proc buildProject
+

@@ -16,3 +16,5 @@
 #lexical-style delimitersStyle : "Delimiters"
 #lexical-style commentStyle : "Comments"
 
+#build-source-with-extension "logo" #grammar logo_grammar #proc buildProject
+

@@ -1,6 +1,10 @@
-case . "logo"
-#errorMessage "a source text file with the .logo extension"
-grammar logo_grammar
-?sourceFilePath:@lstring inSourceFile {
-  grammar logo_grammar () in inSourceFile
+//case . "logo"
+//#errorMessage "a source text file with the .logo extension"
+//grammar logo_grammar
+//?sourceFilePath:@lstring inSourceFile {
+//  grammar logo_grammar () in inSourceFile
+//}
+
+proc buildProject (?sourceFilePath: @string _inSourceFile) {
 }
+

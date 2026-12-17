@@ -7,3 +7,5 @@
 
   #lexical-style keywordsStyle : "Keywords:"
   #lexical-style delimitersStyle : "Delimiters:"
+
+#build-source-with-extension "classSampleLanguage" #grammar class_sample_language_grammar #proc buildProject

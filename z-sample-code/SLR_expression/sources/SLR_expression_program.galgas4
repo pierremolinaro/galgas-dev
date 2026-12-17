@@ -1,5 +1,8 @@
-case . "SLR_expression"
-#errorMessage "an '.SLR_expression' source file"
-?sourceFilePath:@lstring inSourceFile {
-  grammar SLR_expression_grammar () in inSourceFile
+//case . "SLR_expression"
+//#errorMessage "an '.SLR_expression' source file"
+//?sourceFilePath:@lstring inSourceFile {
+//  grammar SLR_expression_grammar () in inSourceFile
+//}
+
+proc buildProject (?sourceFilePath: @string _inSourceFile) {
 }

@@ -10168,8 +10168,8 @@ static const char * gLexicalMessage_projectComponentScanner_undefinedAttribute =
 
 String Lexique_projectComponentScanner::getMessageForTerminal (const int32_t inTerminalIndex) const {
   String result = "<unknown>" ;
-  if ((inTerminalIndex >= 0) && (inTerminalIndex < 34)) {
-    static const char * syntaxErrorMessageArray [34] = {kEndOfSourceLexicalErrorMessage,
+  if ((inTerminalIndex >= 0) && (inTerminalIndex < 33)) {
+    static const char * syntaxErrorMessageArray [33] = {kEndOfSourceLexicalErrorMessage,
         "an identifier",
         "a literal integer",
         "a character constant",
@@ -10185,7 +10185,6 @@ String Lexique_projectComponentScanner::getMessageForTerminal (const int32_t inT
         "the '#build-source-with-extension' keyword",
         "the '#grammar' keyword",
         "the '#proc' keyword",
-        "the '#help-message' keyword",
         "the '#no-parsing' keyword",
         "the '#version' keyword",
         "the '#macCodeSign' keyword",
@@ -10379,22 +10378,6 @@ static const std::initializer_list <utf32> kUnicodeString_projectComponentScanne
   utf32 ('m'),
   utf32 ('a'),
   utf32 ('r'),
-} ;
-
-//--- Unicode string for '$help-message$'
-static const std::initializer_list <utf32> kUnicodeString_projectComponentScanner_help_2D_message = {
-  utf32 ('h'),
-  utf32 ('e'),
-  utf32 ('l'),
-  utf32 ('p'),
-  utf32 ('-'),
-  utf32 ('m'),
-  utf32 ('e'),
-  utf32 ('s'),
-  utf32 ('s'),
-  utf32 ('a'),
-  utf32 ('g'),
-  utf32 ('e'),
 } ;
 
 //--- Unicode string for '$lexical-style$'
@@ -10752,7 +10735,7 @@ static const std::initializer_list <utf32> kUnicodeString_projectComponentScanne
 //             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
-static const int32_t ktable_size_projectComponentScanner_attributeKeyWordList = 24 ;
+static const int32_t ktable_size_projectComponentScanner_attributeKeyWordList = 23 ;
 
 static const C_unicode_lexique_table_entry ktable_for_projectComponentScanner_attributeKeyWordList [ktable_size_projectComponentScanner_attributeKeyWordList] = {
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_proc, Lexique_projectComponentScanner::kToken__23_proc),
@@ -10762,7 +10745,6 @@ static const C_unicode_lexique_table_entry ktable_for_projectComponentScanner_at
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_macCodeSign, Lexique_projectComponentScanner::kToken__23_macCodeSign),
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_macSwiftApp, Lexique_projectComponentScanner::kToken__23_macSwiftApp),
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_productName, Lexique_projectComponentScanner::kToken__23_productName),
-  C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_help_2D_message, Lexique_projectComponentScanner::kToken__23_help_2D_message),
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_lexical_2D_style, Lexique_projectComponentScanner::kToken__23_lexical_2D_style),
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_makefile_2D_unix, Lexique_projectComponentScanner::kToken__23_makefile_2D_unix),
   C_unicode_lexique_table_entry (kUnicodeString_projectComponentScanner_libpmCustomPath, Lexique_projectComponentScanner::kToken__23_libpmCustomPath),
@@ -10897,11 +10879,6 @@ String Lexique_projectComponentScanner::getCurrentTokenString (const cToken * in
     case kToken__23_proc:
       s.appendChar (utf32 ('$')) ;
       s.appendCString ("#proc") ;
-      s.appendChar (utf32 ('$')) ;
-      break ;
-    case kToken__23_help_2D_message:
-      s.appendChar (utf32 ('$')) ;
-      s.appendCString ("#help-message") ;
       s.appendChar (utf32 ('$')) ;
       break ;
     case kToken__23_no_2D_parsing:
@@ -11319,7 +11296,6 @@ GGS_lu_33__32_ Lexique_projectComponentScanner::synthetizedAttribute_uint_33__32
   result.plusPlusAssignOperation (GGS_string ("#build-source-with-extension") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#grammar") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#proc") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("#help-message") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#no-parsing") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#version") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#macCodeSign") COMMA_HERE) ;
@@ -11361,7 +11337,6 @@ static void getKeywordsForIdentifier_projectComponentScanner (const String & inI
     ioList.appendObject ("macCodeSign") ;
     ioList.appendObject ("macSwiftApp") ;
     ioList.appendObject ("productName") ;
-    ioList.appendObject ("help-message") ;
     ioList.appendObject ("lexical-style") ;
     ioList.appendObject ("makefile-unix") ;
     ioList.appendObject ("libpmCustomPath") ;
@@ -11400,7 +11375,7 @@ __attribute__ ((unused)) (getKeywordLists_projectComponentScanner, getKeywordsFo
 //--------------------------------------------------------------------------------------------------
 
 uint32_t Lexique_projectComponentScanner::styleIndexForTerminal (const int32_t inTerminalIndex) const {
-  static const uint32_t kTerminalSymbolStyles [34] = {0,
+  static const uint32_t kTerminalSymbolStyles [33] = {0,
     0 /* projectComponentScanner_1_identifier */,
     8 /* projectComponentScanner_1_literalInt */,
     10 /* projectComponentScanner_1__27_char_27_ */,
@@ -11416,7 +11391,6 @@ uint32_t Lexique_projectComponentScanner::styleIndexForTerminal (const int32_t i
     2 /* projectComponentScanner_1__23_build_2D_source_2D_with_2D_extension */,
     2 /* projectComponentScanner_1__23_grammar */,
     2 /* projectComponentScanner_1__23_proc */,
-    2 /* projectComponentScanner_1__23_help_2D_message */,
     2 /* projectComponentScanner_1__23_no_2D_parsing */,
     2 /* projectComponentScanner_1__23_version */,
     2 /* projectComponentScanner_1__23_macCodeSign */,
@@ -12406,7 +12380,6 @@ const GALGAS_TypeDescriptor * GGS__5B_projectBuildSource_5D_::staticTypeDescript
 
 GGS_projectBuildSource::GGS_projectBuildSource (void) :
 mProperty_mSourceExtension (),
-mProperty_mHelpMessage (),
 mProperty_mGrammar (),
 mProperty_mPerformParsing (),
 mProperty_mProcedureName () {
@@ -12416,7 +12389,6 @@ mProperty_mProcedureName () {
 
 GGS_projectBuildSource::GGS_projectBuildSource (const GGS_projectBuildSource & inSource) :
 mProperty_mSourceExtension (inSource.mProperty_mSourceExtension),
-mProperty_mHelpMessage (inSource.mProperty_mHelpMessage),
 mProperty_mGrammar (inSource.mProperty_mGrammar),
 mProperty_mPerformParsing (inSource.mProperty_mPerformParsing),
 mProperty_mProcedureName (inSource.mProperty_mProcedureName) {
@@ -12426,7 +12398,6 @@ mProperty_mProcedureName (inSource.mProperty_mProcedureName) {
 
 GGS_projectBuildSource & GGS_projectBuildSource::operator = (const GGS_projectBuildSource & inSource) {
   mProperty_mSourceExtension = inSource.mProperty_mSourceExtension ;
-  mProperty_mHelpMessage = inSource.mProperty_mHelpMessage ;
   mProperty_mGrammar = inSource.mProperty_mGrammar ;
   mProperty_mPerformParsing = inSource.mProperty_mPerformParsing ;
   mProperty_mProcedureName = inSource.mProperty_mProcedureName ;
@@ -12435,17 +12406,15 @@ GGS_projectBuildSource & GGS_projectBuildSource::operator = (const GGS_projectBu
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_projectBuildSource GGS_projectBuildSource::init_21__21__21__21__21_ (const GGS_lstring & in_mSourceExtension,
-                                                                         const GGS_string & in_mHelpMessage,
-                                                                         const GGS_lstring & in_mGrammar,
-                                                                         const GGS_bool & in_mPerformParsing,
-                                                                         const GGS_lstring & in_mProcedureName,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+GGS_projectBuildSource GGS_projectBuildSource::init_21__21__21__21_ (const GGS_lstring & in_mSourceExtension,
+                                                                     const GGS_lstring & in_mGrammar,
+                                                                     const GGS_bool & in_mPerformParsing,
+                                                                     const GGS_lstring & in_mProcedureName,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_UNUSED_LOCATION_ARGS) {
   GGS_projectBuildSource result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mSourceExtension = in_mSourceExtension ;
-  result.mProperty_mHelpMessage = in_mHelpMessage ;
   result.mProperty_mGrammar = in_mGrammar ;
   result.mProperty_mPerformParsing = in_mPerformParsing ;
   result.mProperty_mProcedureName = in_mProcedureName ;
@@ -12460,28 +12429,25 @@ void GGS_projectBuildSource::setInitializedProperties (Compiler * /* inCompiler 
 //--------------------------------------------------------------------------------------------------
 
 GGS_projectBuildSource::GGS_projectBuildSource (const GGS_lstring & inOperand0,
-                                                const GGS_string & inOperand1,
-                                                const GGS_lstring & inOperand2,
-                                                const GGS_bool & inOperand3,
-                                                const GGS_lstring & inOperand4) :
+                                                const GGS_lstring & inOperand1,
+                                                const GGS_bool & inOperand2,
+                                                const GGS_lstring & inOperand3) :
 mProperty_mSourceExtension (inOperand0),
-mProperty_mHelpMessage (inOperand1),
-mProperty_mGrammar (inOperand2),
-mProperty_mPerformParsing (inOperand3),
-mProperty_mProcedureName (inOperand4) {
+mProperty_mGrammar (inOperand1),
+mProperty_mPerformParsing (inOperand2),
+mProperty_mProcedureName (inOperand3) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_projectBuildSource::isValid (void) const {
-  return mProperty_mSourceExtension.isValid () && mProperty_mHelpMessage.isValid () && mProperty_mGrammar.isValid () && mProperty_mPerformParsing.isValid () && mProperty_mProcedureName.isValid () ;
+  return mProperty_mSourceExtension.isValid () && mProperty_mGrammar.isValid () && mProperty_mPerformParsing.isValid () && mProperty_mProcedureName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_projectBuildSource::drop (void) {
   mProperty_mSourceExtension.drop () ;
-  mProperty_mHelpMessage.drop () ;
   mProperty_mGrammar.drop () ;
   mProperty_mPerformParsing.drop () ;
   mProperty_mProcedureName.drop () ;
@@ -12496,8 +12462,6 @@ void GGS_projectBuildSource::description (String & ioString,
     ioString.appendCString (" not built") ;
   }else{
     mProperty_mSourceExtension.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mHelpMessage.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mGrammar.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
@@ -14023,50 +13987,47 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_build_2D_source_2D_with_2D_extension COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 387)) ;
       GGS_lstring var_sourceExtension_13738 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 388)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_help_2D_message COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 389)) ;
-      GGS_lstring var_helpMessage_13800 = inCompiler->synthetizedAttribute_tokenString () ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 390)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_grammar COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 391)) ;
-      GGS_lstring var_grammarName_13855 = inCompiler->synthetizedAttribute_tokenString () ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 392)) ;
-      GGS_bool var_performParsing_13884 ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_grammar COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 389)) ;
+      GGS_lstring var_grammarName_13797 = inCompiler->synthetizedAttribute_tokenString () ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 390)) ;
+      GGS_bool var_performParsing_13826 ;
       switch (select_projectComponentSyntax_7 (inCompiler)) {
       case 1: {
-        var_performParsing_13884 = GGS_bool (true) ;
+        var_performParsing_13826 = GGS_bool (true) ;
       } break ;
       case 2: {
-        inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_no_2D_parsing COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 397)) ;
-        var_performParsing_13884 = GGS_bool (false) ;
+        inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_no_2D_parsing COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 395)) ;
+        var_performParsing_13826 = GGS_bool (false) ;
       } break ;
       default:
         break ;
       }
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_proc COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
-      GGS_lstring var_procName_14054 = inCompiler->synthetizedAttribute_tokenString () ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 401)) ;
-      var_projectBuildSourceArray_4870.plusPlusAssignOperation (GGS_projectBuildSource::init_21__21__21__21__21_ (var_sourceExtension_13738, var_helpMessage_13800.readProperty_string (), var_grammarName_13855, var_performParsing_13884, var_procName_14054, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 402)) ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_proc COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 398)) ;
+      GGS_lstring var_procName_13996 = inCompiler->synthetizedAttribute_tokenString () ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 399)) ;
+      var_projectBuildSourceArray_4870.plusPlusAssignOperation (GGS_projectBuildSource::init_21__21__21__21_ (var_sourceExtension_13738, var_grammarName_13797, var_performParsing_13826, var_procName_13996, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
     } break ;
     default:
       repeatFlag_1 = false ;
       break ;
     }
   }
-  outArgument_outProject = GGS_projectSettings::init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray_21_projectBuildSourceArray (var_productName_1993.readProperty_string (), var_majorVersion_1891.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 406)), var_minorVersion_1916.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 407)), var_revision_1941.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 408)), var_targets_1618, var_libpmCustomPath_1741, var_macAppBundleBaseName_1655, var_macAppCodeSign_1817, var_lexicalStyleMap_2078, var_boolBuildOptionArray_2130, var_stringBuildOptionArray_2187, var_u_33__32_BuildOptionArray_2246, var_projectBuildSourceArray_4870, inCompiler COMMA_HERE) ;
+  outArgument_outProject = GGS_projectSettings::init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray_21_projectBuildSourceArray (var_productName_1993.readProperty_string (), var_majorVersion_1891.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 404)), var_minorVersion_1916.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 405)), var_revision_1941.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 406)), var_targets_1618, var_libpmCustomPath_1741, var_macAppBundleBaseName_1655, var_macAppCodeSign_1817, var_lexicalStyleMap_2078, var_boolBuildOptionArray_2130, var_stringBuildOptionArray_2187, var_u_33__32_BuildOptionArray_2246, var_projectBuildSourceArray_4870, inCompiler COMMA_HERE) ;
   GalgasBool test_62 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_62) {
-    test_62 = var_versionDefined_1962.operator_not (SOURCE_FILE ("projectComponentSyntax.galgas4", 419)).boolEnum () ;
+    test_62 = var_versionDefined_1962.operator_not (SOURCE_FILE ("projectComponentSyntax.galgas4", 417)).boolEnum () ;
     if (GalgasBool::boolTrue == test_62) {
       GenericArray <FixItDescription> fixItArray63 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 420)), GGS_string ("#version should be defined"), fixItArray63  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 420)) ;
+      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 418)), GGS_string ("#version should be defined"), fixItArray63  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 418)) ;
       outArgument_outProject.drop () ; // Release error dropped variable
     }
   }
   GalgasBool test_64 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_64) {
-    test_64 = var_productNameDefined_2026.operator_not (SOURCE_FILE ("projectComponentSyntax.galgas4", 422)).boolEnum () ;
+    test_64 = var_productNameDefined_2026.operator_not (SOURCE_FILE ("projectComponentSyntax.galgas4", 420)).boolEnum () ;
     if (GalgasBool::boolTrue == test_64) {
       GenericArray <FixItDescription> fixItArray65 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 423)), GGS_string ("#productName should be defined"), fixItArray65  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 423)) ;
+      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 421)), GGS_string ("#productName should be defined"), fixItArray65  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 421)) ;
       outArgument_outProject.drop () ; // Release error dropped variable
     }
   }
@@ -14221,21 +14182,19 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
     case 21: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_build_2D_source_2D_with_2D_extension COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 387)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 388)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_help_2D_message COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 389)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__22_string_22_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 390)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_grammar COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 391)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 392)) ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_grammar COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 389)) ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 390)) ;
       switch (select_projectComponentSyntax_7 (inCompiler)) {
       case 1: {
       } break ;
       case 2: {
-        inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_no_2D_parsing COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 397)) ;
+        inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_no_2D_parsing COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 395)) ;
       } break ;
       default:
         break ;
       }
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_proc COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
-      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 401)) ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_proc COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 398)) ;
+      inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 399)) ;
     } break ;
     default:
       repeatFlag_0 = false ;

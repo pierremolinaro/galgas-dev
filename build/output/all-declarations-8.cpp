@@ -16907,7 +16907,6 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "static void print_help (const int argv,\n"
   "                        const char* * argc,\n"
   "                        const char* * inExtensionArray,\n"
-  "                        const char* * inHelpMessageArray,\n"
   "                        void print_tool_help_message (void)) {\n"
   "  #ifdef __LP64__\n"
   "    gCout.appendCString (\"Compiled in 64 bits mode\") ;\n"
@@ -16943,21 +16942,10 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "  while (inExtensionArray [extensionIndex] != nullptr) {\n"
   "    gCout.setConsoleForeColor (kBlueForeColor) ;\n"
   "    gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "    gCout.appendCString (\".\") ;\n"
+  "    gCout.appendCString (\"  .\") ;\n"
   "    gCout.appendCString (inExtensionArray [extensionIndex]) ;\n"
   "    gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
-  "    const uint32_t extensionLength = (uint32_t) (strlen (inExtensionArray [extensionIndex]) & UINT32_MAX) ;\n"
-  "    const uint32_t kDisplayLength = 20 ;\n"
-  "    if (extensionLength < kDisplayLength) {\n"
-  "      for (uint32_t i=extensionLength ; i<kDisplayLength ; i++) {\n"
-  "        gCout.appendCString (\" \") ;\n"
-  "      }\n"
-  "    }else{\n"
-  "      gCout.appendNewLine () ; ;\n"
-  "      gCout.appendSpaces (kDisplayLength+2) ;\n"
-  "    }\n"
-  "    gCout.appendCString (inHelpMessageArray [extensionIndex]) ;\n"
-  "    gCout.appendNewLine () ; ;\n"
+  "    gCout.appendNewLine () ;\n"
   "    extensionIndex += 1 ;\n"
   "  }\n"
   "}\n"
@@ -17173,7 +17161,6 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "                                const char * * argc,\n"
   "                                GenericUniqueArray <String> & outSourceFileArray,\n"
   "                                const char* * inExtensionArray,\n"
-  "                                const char* * inHelpMessageArray,\n"
   "                                void print_tool_help_message (void)) {\n"
   "//--- Analyze command\n"
   "  bool errorFound = false ;\n"
@@ -17207,7 +17194,7 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "  }\n"
   "//--- Print Help \?\n"
   "  if (gBuildOption_display_5F_help.readProperty_value ()) {\n"
-  "    print_help (argv, argc, inExtensionArray, inHelpMessageArray, print_tool_help_message) ;\n"
+  "    print_help (argv, argc, inExtensionArray, print_tool_help_message) ;\n"
   "  }\n"
   "//--- WIN32 : if got no file, display file open dialog\n"
   "//  #if COMPILE_FOR_WINDOWS == 1\n"
@@ -17224,7 +17211,7 @@ const RegularFileWrapper gWrapperFile_189_libpmFileWrapper (
   "analyzeCommandLineOptions.cpp",
   "cpp",
   true, // Text file
- 16204, // Text length
+ 15597, // Text length
   gWrapperFileContent_189_libpmFileWrapper
 ) ;
 
@@ -17233,12 +17220,9 @@ const RegularFileWrapper gWrapperFile_189_libpmFileWrapper (
 const char * gWrapperFileContent_179_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
   "//\n"
-  "//  Routine 'analyzeCommandLineOptions' : a way for automatic command                                \n"
-  "//  line options analysis for MacOS, Win32 and Unix.                                             \n"
-  "//\n"
   "//  This file is part of libpm library                                                           \n"
   "//\n"
-  "//  Copyright (C) 2001, ..., 2024 Pierre Molinaro.\n"
+  "//  Copyright (C) 2001, ..., 2026 Pierre Molinaro.\n"
   "//\n"
   "//  e-mail : pierre@pcmolinaro.name\n"
   "//\n"
@@ -17266,7 +17250,6 @@ const char * gWrapperFileContent_179_libpmFileWrapper =
   "                                const char* * argc,\n"
   "                                GenericUniqueArray <String> & outSourceFileArray,\n"
   "                                const char* * inExtensions,\n"
-  "                                const char* * inHelpMessages,\n"
   "                                void print_tool_help_message (void)) ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -17296,7 +17279,7 @@ const RegularFileWrapper gWrapperFile_179_libpmFileWrapper (
   "analyzeCommandLineOptions.h",
   "h",
   true, // Text file
- 2666, // Text length
+ 2401, // Text length
   gWrapperFileContent_179_libpmFileWrapper
 ) ;
 

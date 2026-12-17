@@ -1,7 +1,10 @@
-case . "LL1_expression"
-#errorMessage "an '.LL1_expression' source file"
-?sourceFilePath:@lstring inSourceFile {
-  grammar LL1_expression_grammar () in inSourceFile :> (?let @string s)
-  println (s)
+//case . "LL1_expression"
+//#errorMessage "an '.LL1_expression' source file"
+//?sourceFilePath:@lstring inSourceFile {
+//  grammar LL1_expression_grammar () in inSourceFile :> (?let @string s)
+//  println (s)
+//}
+
+proc buildProject (?sourceFilePath: @string _inSourceFile) {
 }
 

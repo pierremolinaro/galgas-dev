@@ -84,7 +84,6 @@ lexique projectComponentScanner {
     "build-source-with-extension" -> $#build-source-with-extension$,
     "grammar" -> $#grammar$, 
     "proc" -> $#proc$,
-    "help-message" -> $#help-message$,
     "no-parsing" -> $#no-parsing$,
     "version" -> $#version$,
     "macCodeSign" -> $#macCodeSign$,

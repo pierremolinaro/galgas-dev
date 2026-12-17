@@ -386,8 +386,6 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#build-source-with-extension$
       $"string"$ (?let sourceExtension)
-      $#help-message$
-      $"string"$ (?let helpMessage)
       $#grammar$
       $identifier$ (?let grammarName)
       let @bool performParsing
@@ -399,7 +397,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end 
       $#proc$
       $identifier$ (?let procName)
-      projectBuildSourceArray ++= @(sourceExtension, helpMessage.string, grammarName, performParsing, procName)
+      projectBuildSourceArray ++= @(sourceExtension, grammarName, performParsing, procName)
     end
     outProject = @(
       !productName: productName,

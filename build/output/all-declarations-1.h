@@ -6034,24 +6034,23 @@ class Lexique_projectComponentScanner : public Lexique {
   public: static const int32_t kToken__23_build_2D_source_2D_with_2D_extension = 13 ;
   public: static const int32_t kToken__23_grammar = 14 ;
   public: static const int32_t kToken__23_proc = 15 ;
-  public: static const int32_t kToken__23_help_2D_message = 16 ;
-  public: static const int32_t kToken__23_no_2D_parsing = 17 ;
-  public: static const int32_t kToken__23_version = 18 ;
-  public: static const int32_t kToken__23_macCodeSign = 19 ;
-  public: static const int32_t kToken__23_makefile_2D_macosx = 20 ;
-  public: static const int32_t kToken__23_makefile_2D_unix = 21 ;
-  public: static const int32_t kToken__23_makefile_2D_x_38__36_linux_33__32__2D_on_2D_macosx = 22 ;
-  public: static const int32_t kToken__23_makefile_2D_x_38__36_linux_36__34__2D_on_2D_macosx = 23 ;
-  public: static const int32_t kToken__23_makefile_2D_arm_36__34__2D_linux_2D_on_2D_macosx = 24 ;
-  public: static const int32_t kToken__23_makefile_2D_win_33__32__2D_on_2D_macosx = 25 ;
-  public: static const int32_t kToken__23_macSwiftApp = 26 ;
-  public: static const int32_t kToken__23_lexical_2D_style = 27 ;
-  public: static const int32_t kToken__23_bool_2D_build_2D_option = 28 ;
-  public: static const int32_t kToken__23_string_2D_build_2D_option = 29 ;
-  public: static const int32_t kToken__23_u_33__32__2D_build_2D_option = 30 ;
-  public: static const int32_t kToken__2E_ = 31 ;
-  public: static const int32_t kToken__3A_ = 32 ;
-  public: static const int32_t kToken__2D__3E_ = 33 ;
+  public: static const int32_t kToken__23_no_2D_parsing = 16 ;
+  public: static const int32_t kToken__23_version = 17 ;
+  public: static const int32_t kToken__23_macCodeSign = 18 ;
+  public: static const int32_t kToken__23_makefile_2D_macosx = 19 ;
+  public: static const int32_t kToken__23_makefile_2D_unix = 20 ;
+  public: static const int32_t kToken__23_makefile_2D_x_38__36_linux_33__32__2D_on_2D_macosx = 21 ;
+  public: static const int32_t kToken__23_makefile_2D_x_38__36_linux_36__34__2D_on_2D_macosx = 22 ;
+  public: static const int32_t kToken__23_makefile_2D_arm_36__34__2D_linux_2D_on_2D_macosx = 23 ;
+  public: static const int32_t kToken__23_makefile_2D_win_33__32__2D_on_2D_macosx = 24 ;
+  public: static const int32_t kToken__23_macSwiftApp = 25 ;
+  public: static const int32_t kToken__23_lexical_2D_style = 26 ;
+  public: static const int32_t kToken__23_bool_2D_build_2D_option = 27 ;
+  public: static const int32_t kToken__23_string_2D_build_2D_option = 28 ;
+  public: static const int32_t kToken__23_u_33__32__2D_build_2D_option = 29 ;
+  public: static const int32_t kToken__2E_ = 30 ;
+  public: static const int32_t kToken__3A_ = 31 ;
+  public: static const int32_t kToken__2D__3E_ = 32 ;
 
 //--- Key words table 'attributeKeyWordList'
   public: static int32_t search_into_attributeKeyWordList (const String & inSearchedString) ;
@@ -6088,7 +6087,7 @@ class Lexique_projectComponentScanner : public Lexique {
   protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
 
 //--- Get terminal count
-  public: virtual int32_t terminalVocabularyCount (void) const override { return 33 ; }
+  public: virtual int32_t terminalVocabularyCount (void) const override { return 32 ; }
 
 //--- Get Token String
   public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;
@@ -6211,11 +6210,6 @@ class GGS_projectBuildSource final : public AC_GALGAS_root {
     return mProperty_mSourceExtension ;
   }
 
-  public: GGS_string mProperty_mHelpMessage ;
-  public: inline GGS_string readProperty_mHelpMessage (void) const {
-    return mProperty_mHelpMessage ;
-  }
-
   public: GGS_lstring mProperty_mGrammar ;
   public: inline GGS_lstring readProperty_mGrammar (void) const {
     return mProperty_mGrammar ;
@@ -6243,10 +6237,6 @@ class GGS_projectBuildSource final : public AC_GALGAS_root {
     mProperty_mSourceExtension = inValue ;
   }
 
-  public: inline void setter_setMHelpMessage (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mHelpMessage = inValue ;
-  }
-
   public: inline void setter_setMGrammar (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mGrammar = inValue ;
   }
@@ -6264,7 +6254,6 @@ class GGS_projectBuildSource final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_projectBuildSource (const GGS_lstring & in_mSourceExtension,
-                                  const GGS_string & in_mHelpMessage,
                                   const GGS_lstring & in_mGrammar,
                                   const GGS_bool & in_mPerformParsing,
                                   const GGS_lstring & in_mProcedureName) ;
@@ -6278,13 +6267,12 @@ class GGS_projectBuildSource final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_projectBuildSource init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                  const class GGS_string & inOperand1,
-                                                                  const class GGS_lstring & inOperand2,
-                                                                  const class GGS_bool & inOperand3,
-                                                                  const class GGS_lstring & inOperand4,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
+  public: static GGS_projectBuildSource init_21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                              const class GGS_lstring & inOperand1,
+                                                              const class GGS_bool & inOperand2,
+                                                              const class GGS_lstring & inOperand3,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;

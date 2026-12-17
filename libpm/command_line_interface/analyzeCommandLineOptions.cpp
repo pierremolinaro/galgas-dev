@@ -105,7 +105,6 @@ static void print_option_list (void) {
 static void print_help (const int argv,
                         const char* * argc,
                         const char* * inExtensionArray,
-                        const char* * inHelpMessageArray,
                         void print_tool_help_message (void)) {
   #ifdef __LP64__
     gCout.appendCString ("Compiled in 64 bits mode") ;
@@ -141,21 +140,10 @@ static void print_help (const int argv,
   while (inExtensionArray [extensionIndex] != nullptr) {
     gCout.setConsoleForeColor (kBlueForeColor) ;
     gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-    gCout.appendCString (".") ;
+    gCout.appendCString ("  .") ;
     gCout.appendCString (inExtensionArray [extensionIndex]) ;
     gCout.setConsoleTextAttribute (kAllAttributesOff) ;
-    const uint32_t extensionLength = (uint32_t) (strlen (inExtensionArray [extensionIndex]) & UINT32_MAX) ;
-    const uint32_t kDisplayLength = 20 ;
-    if (extensionLength < kDisplayLength) {
-      for (uint32_t i=extensionLength ; i<kDisplayLength ; i++) {
-        gCout.appendCString (" ") ;
-      }
-    }else{
-      gCout.appendNewLine () ; ;
-      gCout.appendSpaces (kDisplayLength+2) ;
-    }
-    gCout.appendCString (inHelpMessageArray [extensionIndex]) ;
-    gCout.appendNewLine () ; ;
+    gCout.appendNewLine () ;
     extensionIndex += 1 ;
   }
 }
@@ -371,7 +359,6 @@ void analyzeCommandLineOptions (const int argv,
                                 const char * * argc,
                                 GenericUniqueArray <String> & outSourceFileArray,
                                 const char* * inExtensionArray,
-                                const char* * inHelpMessageArray,
                                 void print_tool_help_message (void)) {
 //--- Analyze command
   bool errorFound = false ;
@@ -405,7 +392,7 @@ void analyzeCommandLineOptions (const int argv,
   }
 //--- Print Help ?
   if (gBuildOption_display_5F_help.readProperty_value ()) {
-    print_help (argv, argc, inExtensionArray, inHelpMessageArray, print_tool_help_message) ;
+    print_help (argv, argc, inExtensionArray, print_tool_help_message) ;
   }
 //--- WIN32 : if got no file, display file open dialog
 //  #if COMPILE_FOR_WINDOWS == 1

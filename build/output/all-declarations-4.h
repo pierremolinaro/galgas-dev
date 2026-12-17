@@ -6171,14 +6171,14 @@ class GGS_buildRuleGeneration final : public AC_GALGAS_root {
     return mProperty_mSourceFileExtension ;
   }
 
-  public: GGS_string mProperty_mHelpMessage ;
-  public: inline GGS_string readProperty_mHelpMessage (void) const {
-    return mProperty_mHelpMessage ;
-  }
-
   public: GGS_string mProperty_mGrammarName ;
   public: inline GGS_string readProperty_mGrammarName (void) const {
     return mProperty_mGrammarName ;
+  }
+
+  public: GGS_bool mProperty_mGrammarHasTranslateFeature ;
+  public: inline GGS_bool readProperty_mGrammarHasTranslateFeature (void) const {
+    return mProperty_mGrammarHasTranslateFeature ;
   }
 
   public: GGS_bool mProperty_mPerformParsing ;
@@ -6208,12 +6208,12 @@ class GGS_buildRuleGeneration final : public AC_GALGAS_root {
     mProperty_mSourceFileExtension = inValue ;
   }
 
-  public: inline void setter_setMHelpMessage (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mHelpMessage = inValue ;
-  }
-
   public: inline void setter_setMGrammarName (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mGrammarName = inValue ;
+  }
+
+  public: inline void setter_setMGrammarHasTranslateFeature (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mGrammarHasTranslateFeature = inValue ;
   }
 
   public: inline void setter_setMPerformParsing (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -6233,8 +6233,8 @@ class GGS_buildRuleGeneration final : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_buildRuleGeneration (const GGS_string & in_mSourceFileExtension,
-                                   const GGS_string & in_mHelpMessage,
                                    const GGS_string & in_mGrammarName,
+                                   const GGS_bool & in_mGrammarHasTranslateFeature,
                                    const GGS_bool & in_mPerformParsing,
                                    const GGS_string & in_mRoutineMangledName,
                                    const GGS__5B_formalParameterSignatureElement_5D_ & in_mStartSymbolFormalArguments) ;
@@ -6250,7 +6250,7 @@ class GGS_buildRuleGeneration final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_buildRuleGeneration init_21__21__21__21__21__21_ (const class GGS_string & inOperand0,
                                                                        const class GGS_string & inOperand1,
-                                                                       const class GGS_string & inOperand2,
+                                                                       const class GGS_bool & inOperand2,
                                                                        const class GGS_bool & inOperand3,
                                                                        const class GGS_string & inOperand4,
                                                                        const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand5,

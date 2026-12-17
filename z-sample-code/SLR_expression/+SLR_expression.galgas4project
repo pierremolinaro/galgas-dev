@@ -4,3 +4,5 @@
 #macSwiftApp
 #macAppBundleBaseName : "fr.what"
 
+#build-source-with-extension "SLR_expression" #grammar SLR_expression_grammar #proc buildProject
+

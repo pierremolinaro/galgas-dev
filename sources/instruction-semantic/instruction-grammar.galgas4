@@ -251,8 +251,8 @@ override proc @grammarInFileInstructionAST.analyzeSemanticInstruction (
     ?let [@actualParameterForGeneration] actualParameterListForGeneration
   )
 //--- Parse source expression
-  self.mSourceExpression.analyzeSemanticExpression
-    (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+  self.mSourceExpression.analyzeSemanticExpression (
+    !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
     !inferenceType: @unifiedTypeMapEntry.null,
     inAnalysisContext,
@@ -303,8 +303,8 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
   let grammarUsefulnessName = grammarNameForUsefulEntitiesGraph (self.mGrammarComponentName)
   !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: grammarUsefulnessName)
 //--- Search grammar in grammar map
-  inAnalysisContext.semanticContext.mGrammarMap.searchKey
-    (self.mGrammarComponentName,
+  inAnalysisContext.semanticContext.mGrammarMap.searchKey (
+    self.mGrammarComponentName,
     ?let @grammarLabelMap grammarLabelMap,
     ?*,
     ?let @bool hasTranslateFeature
@@ -315,8 +315,8 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
     ?let [@formalParameterSignatureElement] labelSignature
   )
 //--- Check actual parameters
-  self.mActualParameterList.analyzeRoutineArguments
-    (inUsefulnessCallerEntityName,
+  self.mActualParameterList.analyzeRoutineArguments (
+    inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
     inAnalysisContext,
     !?ioTypeMap,
@@ -328,8 +328,8 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
     ?let [@actualParameterForGeneration] actualParameterListForGeneration
   )
 //--- Parse source expression
-  self.mSourceExpression.analyzeSemanticExpression
-    (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+  self.mSourceExpression.analyzeSemanticExpression (
+    !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
     !inferenceType: @unifiedTypeMapEntry.null,
     inAnalysisContext,
@@ -345,8 +345,8 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
     
   end
 //--- Parse name expression
-  self.mNameExpression.analyzeSemanticExpression
-    (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+  self.mNameExpression.analyzeSemanticExpression (
+    !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
     !inferenceType: @unifiedTypeMapEntry.null,
     inAnalysisContext,
@@ -364,8 +364,8 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
 //--- Check syntax directed translation result parameter
   let syntaxDirectedTranslationResultVarName = "syntaxDirectedTranslationResult_" + self.mGrammarComponentName.location.startLocationIndex
   var assignementList = [@string] ()
-  self.mAbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeGrammarInstructionSDT
-    (inAnalysisContext,
+  self.mAbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeGrammarInstructionSDT (
+    inAnalysisContext,
     !?ioTypeMap,
     hasTranslateFeature,
     syntaxDirectedTranslationResultVarName,
@@ -440,7 +440,7 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
       ioGeneratedCode += "String " + self.mSyntaxDirectedTranslationResultVarName + " ;\n"
     end
     ioGeneratedCode += "cGrammar_" + self.mGrammarName.identifierRepresentation
-                    +  "::_performSourceFileParsing_" + self.mLabelName.identifierRepresentation
+                    +  "::performSourceFileParsing_" + self.mLabelName.identifierRepresentation
                     +  " ("
                     + gCompilerCppName + ", "
                     + if self.mGrammarHasTranslateFeature then self.mSyntaxDirectedTranslationResultVarName + ", " else "" end

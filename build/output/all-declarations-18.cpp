@@ -5564,19 +5564,19 @@ void cPtr_routineImplementationForGeneration::method_appendSpecificImplementatio
     test_0 = temp_1.readProperty_generateHeader ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_routineImplementationForGeneration temp_2 = this ;
-      ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("proc-").add_operation (temp_2.readProperty_routineMangledName ().getter_fileNameRepresentation (SOURCE_FILE ("procedure-declaration.galgas4", 205)), inCompiler COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 205))  COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 205)) ;
+      ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("proc-").add_operation (temp_2.readProperty_routineMangledName ().getter_fileNameRepresentation (SOURCE_FILE ("procedure-declaration.galgas4", 203)), inCompiler COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 203))  COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 203)) ;
     }
   }
-  GGS_string var_code_8920 ;
+  GGS_string var_code_8997 ;
   {
   const GGS_routineImplementationForGeneration temp_3 = this ;
   const GGS_routineImplementationForGeneration temp_4 = this ;
   const GGS_routineImplementationForGeneration temp_5 = this ;
   const GGS_routineImplementationForGeneration temp_6 = this ;
-  routine_generateProcedure_3F_static_3F__26__3F__3F__3F__3F__3F__3F__3F__21_ (temp_3.readProperty_mGenerateStatic (), GGS_string ("routine_").add_operation (temp_4.readProperty_routineMangledName ().getter_identifierRepresentation (SOURCE_FILE ("procedure-declaration.galgas4", 209)), inCompiler COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 209)), ioArgument_ioInclusionSet, temp_5.readProperty_mFormalArgumentList (), temp_6.readProperty_mRoutineInstructionList (), GGS_bool (false), GGS_string ("Compiler"), GGS_bool (true), GGS_bool (false), GGS_bool (false), var_code_8920, inCompiler  COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 207)) ;
+  routine_generateProcedure_3F_static_3F__26__3F__3F__3F__3F__3F__3F__3F__21_ (temp_3.readProperty_mGenerateStatic (), GGS_string ("routine_").add_operation (temp_4.readProperty_routineMangledName ().getter_identifierRepresentation (SOURCE_FILE ("procedure-declaration.galgas4", 207)), inCompiler COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 207)), ioArgument_ioInclusionSet, temp_5.readProperty_mFormalArgumentList (), temp_6.readProperty_mRoutineInstructionList (), GGS_bool (false), GGS_string ("Compiler"), GGS_bool (true), GGS_bool (false), GGS_bool (false), var_code_8997, inCompiler  COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 205)) ;
   }
   const GGS_routineImplementationForGeneration temp_7 = this ;
-  outArgument_outImplementation = function_routineImplementation (temp_7.readProperty_routineMangledName (), var_code_8920, inCompiler COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 220)) ;
+  outArgument_outImplementation = function_routineImplementation (temp_7.readProperty_routineMangledName (), var_code_8997, inCompiler COMMA_SOURCE_FILE ("procedure-declaration.galgas4", 218)) ;
 }
 
 //--------------------------------------------------------------------------------------------------

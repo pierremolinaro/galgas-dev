@@ -156,7 +156,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
   //--- Start symbol ?
     if START_SYMBOL_NAME == lkey.string then
       )#//--- Start symbol\n#(
-      )#  public: static void _performSourceFileParsing_#(!label_lkey.string.identifierRepresentation)# (#(?^
+      )#  public: static void performSourceFileParsing_#(!label_lkey.string.identifierRepresentation)# (#(?^
       )#Compiler * inCompiler,\n#(!^
       if HAS_TRANSLATE_FEATURE then
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 

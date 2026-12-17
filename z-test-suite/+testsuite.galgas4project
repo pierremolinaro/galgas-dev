@@ -3,3 +3,6 @@
 #makefile-unix
 #macSwiftApp
 #macAppBundleBaseName : "fr.what"
+
+#build-source-with-extension "testsuite" #grammar testsuite_grammar #proc buildProject
+
