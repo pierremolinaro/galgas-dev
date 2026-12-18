@@ -29,7 +29,7 @@
 void analyzeCommandLineOptions (const int argv,
                                 const char* * argc,
                                 GenericUniqueArray <String> & outSourceFileArray,
-                                const char* * inExtensions,
+                                const std::initializer_list <const char *> & inExtensionArray,
                                 void print_tool_help_message (void)) ;
 
 //--------------------------------------------------------------------------------------------------
@@ -46,7 +46,7 @@ String commandLineArgumentAtIndex (const uint32_t inIndex) ;
 
 //--------------------------------------------------------------------------------------------------
 
-enum class IssueOutputKind { regular, cocoa, swiftApp } ;
+enum class IssueOutputKind { regular, swiftApp } ;
 
 //--------------------------------------------------------------------------------------------------
 

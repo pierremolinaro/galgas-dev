@@ -49,10 +49,10 @@ class AbstractCommandLineOption {
   public: const char * mCommandString ;
   public: const char * mComment ;
 
-//--- Accessing option parameters from GALGAS
-  public: inline char readProperty_char (void) const { return mCommandChar ; }
-  public: inline String readProperty_string (void) const { return mCommandString ; }
-  public: inline String readProperty_comment (void) const { return mComment ; }
+//--- Accessing option parameters
+  public: inline char invocationChar (void) const { return mCommandChar ; }
+  public: inline String invocationString (void) const { return mCommandString ; }
+  public: inline String comment (void) const { return mComment ; }
 } ;
 
 //--------------------------------------------------------------------------------------------------

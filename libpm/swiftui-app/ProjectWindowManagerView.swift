@@ -10,7 +10,7 @@ struct ProjectWindowManagerView : View {
 
  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  @State private var mProjectDocument : ProjectDocument
+  @Bindable private var mProjectDocument : ProjectDocument
   @State private var mInitialResizingDone = false
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

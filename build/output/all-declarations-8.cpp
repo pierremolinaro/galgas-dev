@@ -15576,10 +15576,10 @@ const char * gWrapperFileContent_186_libpmFileWrapper =
   "  public: const char * mCommandString ;\n"
   "  public: const char * mComment ;\n"
   "\n"
-  "//--- Accessing option parameters from GALGAS\n"
-  "  public: inline char readProperty_char (void) const { return mCommandChar ; }\n"
-  "  public: inline String readProperty_string (void) const { return mCommandString ; }\n"
-  "  public: inline String readProperty_comment (void) const { return mComment ; }\n"
+  "//--- Accessing option parameters\n"
+  "  public: inline char invocationChar (void) const { return mCommandChar ; }\n"
+  "  public: inline String invocationString (void) const { return mCommandString ; }\n"
+  "  public: inline String comment (void) const { return mComment ; }\n"
   "} ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -15589,7 +15589,7 @@ const RegularFileWrapper gWrapperFile_186_libpmFileWrapper (
   "AbstractCommandLineOption.h",
   "h",
   true, // Text file
- 2516, // Text length
+ 2485, // Text length
   gWrapperFileContent_186_libpmFileWrapper
 ) ;
 
@@ -16906,7 +16906,7 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "\n"
   "static void print_help (const int argv,\n"
   "                        const char* * argc,\n"
-  "                        const char* * inExtensionArray,\n"
+  "                        const std::initializer_list <const char *> & inExtensionArray,\n"
   "                        void print_tool_help_message (void)) {\n"
   "  #ifdef __LP64__\n"
   "    gCout.appendCString (\"Compiled in 64 bits mode\") ;\n"
@@ -16928,25 +16928,21 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "  UIntCommandLineOption::printUIntOptions () ;\n"
   "  StringCommandLineOption::printStringOptions () ;\n"
   "\n"
-  "  int32_t extensionIndex = 0 ;\n"
-  "  while (inExtensionArray [extensionIndex] != nullptr) {\n"
-  "    extensionIndex += 1 ;\n"
-  "  }\n"
   "  gCout.setConsoleForeColor (kMagentaForeColor) ;\n"
   "  gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
   "  gCout.appendCString (\"Handled extension\") ;\n"
-  "  gCout.appendCString ((extensionIndex > 1) \? \"s\" : \"\") ;\n"
+  "  gCout.appendCString ((inExtensionArray.size () > 1) \? \"s\" : \"\") ;\n"
   "  gCout.appendCString (\":\\n\") ;\n"
   "  gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
-  "  extensionIndex = 0 ;\n"
-  "  while (inExtensionArray [extensionIndex] != nullptr) {\n"
+  "//  extensionIndex = 0 ;\n"
+  "//  while (inExtensionArray [extensionIndex] != nullptr) {\n"
+  "  for (const char * extension : inExtensionArray) {\n"
   "    gCout.setConsoleForeColor (kBlueForeColor) ;\n"
   "    gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
   "    gCout.appendCString (\"  .\") ;\n"
-  "    gCout.appendCString (inExtensionArray [extensionIndex]) ;\n"
+  "    gCout.appendCString (extension) ;\n"
   "    gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
   "    gCout.appendNewLine () ;\n"
-  "    extensionIndex += 1 ;\n"
   "  }\n"
   "}\n"
   "\n"
@@ -17007,10 +17003,7 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "  outFound = false ;\n"
   "  bool correctFormat = true ;\n"
   "//--- Look for output kind\n"
-  "  if (inCommand == \"cocoa\") {\n"
-  "    gIssueOutputKind = IssueOutputKind::cocoa ;\n"
-  "    outFound = true ;\n"
-  "  }else if (inCommand == \"swift-app-json-output\") {\n"
+  "  if (inCommand == \"swift-app-json-output\") {\n"
   "    gIssueOutputKind = IssueOutputKind::swiftApp ;\n"
   "    outFound = true ;\n"
   "  }else{\n"
@@ -17160,7 +17153,7 @@ const char * gWrapperFileContent_189_libpmFileWrapper =
   "void analyzeCommandLineOptions (const int argv,\n"
   "                                const char * * argc,\n"
   "                                GenericUniqueArray <String> & outSourceFileArray,\n"
-  "                                const char* * inExtensionArray,\n"
+  "                                const std::initializer_list <const char *> & inExtensionArray,\n"
   "                                void print_tool_help_message (void)) {\n"
   "//--- Analyze command\n"
   "  bool errorFound = false ;\n"
@@ -17211,7 +17204,7 @@ const RegularFileWrapper gWrapperFile_189_libpmFileWrapper (
   "analyzeCommandLineOptions.cpp",
   "cpp",
   true, // Text file
- 15597, // Text length
+ 15451, // Text length
   gWrapperFileContent_189_libpmFileWrapper
 ) ;
 
@@ -17249,7 +17242,7 @@ const char * gWrapperFileContent_179_libpmFileWrapper =
   "void analyzeCommandLineOptions (const int argv,\n"
   "                                const char* * argc,\n"
   "                                GenericUniqueArray <String> & outSourceFileArray,\n"
-  "                                const char* * inExtensions,\n"
+  "                                const std::initializer_list <const char *> & inExtensionArray,\n"
   "                                void print_tool_help_message (void)) ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -17266,7 +17259,7 @@ const char * gWrapperFileContent_179_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "enum class IssueOutputKind { regular, cocoa, swiftApp } ;\n"
+  "enum class IssueOutputKind { regular, swiftApp } ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -17279,7 +17272,7 @@ const RegularFileWrapper gWrapperFile_179_libpmFileWrapper (
   "analyzeCommandLineOptions.h",
   "h",
   true, // Text file
- 2401, // Text length
+ 2429, // Text length
   gWrapperFileContent_179_libpmFileWrapper
 ) ;
 
@@ -40942,15 +40935,6 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "      gCout.appendNewLine () ;\n"
   "      gCout.flush () ;\n"
   "      break ;\n"
-  "    case IssueOutputKind::cocoa :\n"
-  "      gCout.setConsoleForeColor (kRedForeColor) ;\n"
-  "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "      gCout.appendChar (COCOA_ERROR_ID) ;\n"
-  "      gCout.appendString (errorMessage) ;\n"
-  "      gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
-  "      gCout.appendNewLine () ;\n"
-  "      gCout.flush () ;\n"
-  "      break ;\n"
   "    case IssueOutputKind::regular :\n"
   "      gCout.setConsoleForeColor (kRedForeColor) ;\n"
   "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
@@ -40994,15 +40978,6 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "    case IssueOutputKind::swiftApp :\n"
   "      gCout.appendString (\"red:\") ;\n"
   "      gCout.appendString (message) ;\n"
-  "      gCout.appendNewLine () ;\n"
-  "      gCout.flush () ;\n"
-  "      break ;\n"
-  "    case IssueOutputKind::cocoa :\n"
-  "      gCout.setConsoleForeColor (kRedForeColor) ;\n"
-  "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "      gCout.appendChar (COCOA_ERROR_ID) ;\n"
-  "      gCout.appendString (message) ;\n"
-  "      gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
   "      gCout.appendNewLine () ;\n"
   "      gCout.flush () ;\n"
   "      break ;\n"
@@ -41058,15 +41033,6 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "      gCout.appendNewLine () ;\n"
   "      gCout.flush () ;\n"
   "      break ;\n"
-  "    case IssueOutputKind::cocoa :\n"
-  "      gCout.setConsoleForeColor (kYellowForeColor) ;\n"
-  "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "      gCout.appendChar (COCOA_WARNING_ID) ;\n"
-  "      gCout.appendString (warningMessage) ;\n"
-  "      gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
-  "      gCout.appendNewLine () ; ;\n"
-  "      gCout.flush () ;\n"
-  "      break ;\n"
   "    case IssueOutputKind::regular :\n"
   "      gCout.setConsoleForeColor (kYellowForeColor) ;\n"
   "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
@@ -41104,13 +41070,6 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "      }\n"
   "      gCout.flush () ;\n"
   "      break ;\n"
-  "    case IssueOutputKind::cocoa :\n"
-  "      gCout.setConsoleForeColor (kGreenForeColor) ;\n"
-  "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "      gCout.appendString (inMessage) ;\n"
-  "      gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
-  "      gCout.flush () ;\n"
-  "      break ;\n"
   "    case IssueOutputKind::regular :\n"
   "      gCout.setConsoleForeColor (kGreenForeColor) ;\n"
   "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
@@ -41133,13 +41092,6 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "      if (inMessage.lastChar (HERE) != utf32 ('\\n')) {\n"
   "        gCout.appendNewLine () ;\n"
   "      }\n"
-  "      gCout.flush () ;\n"
-  "      break ;\n"
-  "    case IssueOutputKind::cocoa :\n"
-  "      gCout.setConsoleForeColor (kMagentaForeColor) ;\n"
-  "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "      gCout.appendString (inMessage) ;\n"
-  "      gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
   "      gCout.flush () ;\n"
   "      break ;\n"
   "    case IssueOutputKind::regular :\n"
@@ -41166,13 +41118,6 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "      if (inMessage.lastChar (HERE) != utf32 ('\\n')) {\n"
   "        gCout.appendNewLine () ;\n"
   "      }\n"
-  "      gCout.flush () ;\n"
-  "      break ;\n"
-  "    case IssueOutputKind::cocoa :\n"
-  "      gCout.setConsoleForeColor (kBlueForeColor) ;\n"
-  "      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;\n"
-  "      gCout.appendString (inMessage) ;\n"
-  "      gCout.setConsoleTextAttribute (kAllAttributesOff) ;\n"
   "      gCout.flush () ;\n"
   "      break ;\n"
   "    case IssueOutputKind::regular :\n"
@@ -41304,7 +41249,7 @@ const RegularFileWrapper gWrapperFile_158_libpmFileWrapper (
   "galgas-input-output.cpp",
   "cpp",
   true, // Text file
- 31511, // Text length
+ 29610, // Text length
   gWrapperFileContent_158_libpmFileWrapper
 ) ;
 

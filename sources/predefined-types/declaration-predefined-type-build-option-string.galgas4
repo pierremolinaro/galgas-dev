@@ -220,7 +220,7 @@ private func buildOptionTypeSpecificImplementation (@string TYPE_IDENTIFIER,
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_string ()) ;
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 
 #(end
@@ -230,7 +230,7 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.stri
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_string ()) ;
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 
 #(end
@@ -240,7 +240,7 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.stri
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
-  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.readProperty_string ()) ;
+  return GGS_string (gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)#.invocationString ()) ;
 }
 #(end)#
 

@@ -452,15 +452,6 @@ void ggs_printError (Compiler * inCompiler,
       gCout.appendNewLine () ;
       gCout.flush () ;
       break ;
-    case IssueOutputKind::cocoa :
-      gCout.setConsoleForeColor (kRedForeColor) ;
-      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-      gCout.appendChar (COCOA_ERROR_ID) ;
-      gCout.appendString (errorMessage) ;
-      gCout.setConsoleTextAttribute (kAllAttributesOff) ;
-      gCout.appendNewLine () ;
-      gCout.flush () ;
-      break ;
     case IssueOutputKind::regular :
       gCout.setConsoleForeColor (kRedForeColor) ;
       gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
@@ -504,15 +495,6 @@ void ggs_fatalError (const String & inErrorMessage,
     case IssueOutputKind::swiftApp :
       gCout.appendString ("red:") ;
       gCout.appendString (message) ;
-      gCout.appendNewLine () ;
-      gCout.flush () ;
-      break ;
-    case IssueOutputKind::cocoa :
-      gCout.setConsoleForeColor (kRedForeColor) ;
-      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-      gCout.appendChar (COCOA_ERROR_ID) ;
-      gCout.appendString (message) ;
-      gCout.setConsoleTextAttribute (kAllAttributesOff) ;
       gCout.appendNewLine () ;
       gCout.flush () ;
       break ;
@@ -568,15 +550,6 @@ void ggs_printWarning (Compiler * inCompiler,
       gCout.appendNewLine () ;
       gCout.flush () ;
       break ;
-    case IssueOutputKind::cocoa :
-      gCout.setConsoleForeColor (kYellowForeColor) ;
-      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-      gCout.appendChar (COCOA_WARNING_ID) ;
-      gCout.appendString (warningMessage) ;
-      gCout.setConsoleTextAttribute (kAllAttributesOff) ;
-      gCout.appendNewLine () ; ;
-      gCout.flush () ;
-      break ;
     case IssueOutputKind::regular :
       gCout.setConsoleForeColor (kYellowForeColor) ;
       gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
@@ -614,13 +587,6 @@ void ggs_printFileOperationSuccess (const String & inMessage) {
       }
       gCout.flush () ;
       break ;
-    case IssueOutputKind::cocoa :
-      gCout.setConsoleForeColor (kGreenForeColor) ;
-      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-      gCout.appendString (inMessage) ;
-      gCout.setConsoleTextAttribute (kAllAttributesOff) ;
-      gCout.flush () ;
-      break ;
     case IssueOutputKind::regular :
       gCout.setConsoleForeColor (kGreenForeColor) ;
       gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
@@ -643,13 +609,6 @@ void ggs_printFileDeletionSuccess (const String & inMessage) {
       if (inMessage.lastChar (HERE) != utf32 ('\n')) {
         gCout.appendNewLine () ;
       }
-      gCout.flush () ;
-      break ;
-    case IssueOutputKind::cocoa :
-      gCout.setConsoleForeColor (kMagentaForeColor) ;
-      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-      gCout.appendString (inMessage) ;
-      gCout.setConsoleTextAttribute (kAllAttributesOff) ;
       gCout.flush () ;
       break ;
     case IssueOutputKind::regular :
@@ -676,13 +635,6 @@ void ggs_printFileCreationSuccess (const String & inMessage) {
       if (inMessage.lastChar (HERE) != utf32 ('\n')) {
         gCout.appendNewLine () ;
       }
-      gCout.flush () ;
-      break ;
-    case IssueOutputKind::cocoa :
-      gCout.setConsoleForeColor (kBlueForeColor) ;
-      gCout.setConsoleTextAttribute (kBoldTextAttribute) ;
-      gCout.appendString (inMessage) ;
-      gCout.setConsoleTextAttribute (kAllAttributesOff) ;
       gCout.flush () ;
       break ;
     case IssueOutputKind::regular :

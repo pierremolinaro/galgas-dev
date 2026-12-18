@@ -2003,10 +2003,9 @@ static void print_tool_help_message (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * kSourceFileExtensions [] = {
+static const std::initializer_list <const char *> kSourceFileExtensions = {
   "galgas4project",
-  "galgas4",
-  nullptr
+  "galgas4"
 } ;    
 
 //--------------------------------------------------------------------------------------------------

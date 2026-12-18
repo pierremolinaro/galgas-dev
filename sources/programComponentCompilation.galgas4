@@ -226,12 +226,15 @@ static void print_tool_help_message (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * kSourceFileExtensions [] = {
+static const std::initializer_list <const char *> kSourceFileExtensions = {
 #(
-for buildRule in BUILD_RULE_ARRAY do
-  )#  #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#,\n#(
+for buildRule in BUILD_RULE_ARRAY
+do
+  )#  #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark
+between 
+  )#,\n#(
 end
-)#  nullptr
+)#
 } ;    
 #(
 for buildRule in BUILD_RULE_ARRAY do

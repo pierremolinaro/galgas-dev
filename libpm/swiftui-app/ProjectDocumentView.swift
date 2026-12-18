@@ -34,10 +34,8 @@ struct ProjectDocumentView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  @ObservationTracked var mRecentSearches : [String] {
-    get {
-      return (try? JSONDecoder().decode ([String].self, from: self.mRecentSearchData)) ?? []
-    }
+  var mRecentSearches : [String] {
+    (try? JSONDecoder().decode ([String].self, from: self.mRecentSearchData)) ?? []
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

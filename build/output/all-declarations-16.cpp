@@ -3040,32 +3040,32 @@ GGS_string function_buildOptionTypeSpecificImplementation (const GGS_string & co
   str0.plusAssignOperation (enumerator_10273.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 222)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_string (gBuildOption_") ;
   str0.plusAssignOperation (enumerator_10273.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 223)), inCompiler COMMA_HERE) ;
-  str0.appendCString (".readProperty_string ()) ;\n}\n\n") ;
+  str0.appendCString (".invocationString ()) ;\n}\n\n") ;
     enumerator_10273.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//                               U32 options\n") ;
-  UpEnumerator__5B_projectBuildOption_5D_ enumerator_10836 (constinArgument_UINT_5F_OPTION_5F_ARRAY) ;
-  while (enumerator_10836.hasCurrentObject ()) {
+  UpEnumerator__5B_projectBuildOption_5D_ enumerator_10833 (constinArgument_UINT_5F_OPTION_5F_ARRAY) ;
+  while (enumerator_10833.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
   str0.appendCString ("::class_func_") ;
-  str0.plusAssignOperation (enumerator_10836.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 232)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_10833.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 232)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_string (gBuildOption_") ;
-  str0.plusAssignOperation (enumerator_10836.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 233)), inCompiler COMMA_HERE) ;
-  str0.appendCString (".readProperty_string ()) ;\n}\n\n") ;
-    enumerator_10836.gotoNextObject () ;
+  str0.plusAssignOperation (enumerator_10833.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 233)), inCompiler COMMA_HERE) ;
+  str0.appendCString (".invocationString ()) ;\n}\n\n") ;
+    enumerator_10833.gotoNextObject () ;
   }
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//                              String options\n") ;
-  UpEnumerator__5B_projectBuildOption_5D_ enumerator_11401 (constinArgument_STRING_5F_OPTION_5F_ARRAY) ;
-  while (enumerator_11401.hasCurrentObject ()) {
+  UpEnumerator__5B_projectBuildOption_5D_ enumerator_11395 (constinArgument_STRING_5F_OPTION_5F_ARRAY) ;
+  while (enumerator_11395.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n\nGGS_string GGS_") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
   str0.appendCString ("::class_func_") ;
-  str0.plusAssignOperation (enumerator_11401.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 242)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_11395.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 242)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (UNUSED_LOCATION_ARGS) {\n  return GGS_string (gBuildOption_") ;
-  str0.plusAssignOperation (enumerator_11401.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 243)), inCompiler COMMA_HERE) ;
-  str0.appendCString (".readProperty_string ()) ;\n}\n") ;
-    enumerator_11401.gotoNextObject () ;
+  str0.plusAssignOperation (enumerator_11395.current_entry (HERE).readProperty_mIdentifier ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-predefined-type-build-option-string.galgas4", 243)), inCompiler COMMA_HERE) ;
+  str0.appendCString (".invocationString ()) ;\n}\n") ;
+    enumerator_11395.gotoNextObject () ;
   }
   str0.appendCString ("\n\n") ;
   result = str0 ;
@@ -4958,19 +4958,21 @@ GGS_string function_programFileImplementation (const GGS_string & constinArgumen
                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   uint32_t column0 = 0 ; 
-  GGS_string str0 ("#include \"project_header.h\"\n#include \"F_mainForLIBPM.h\"\n#include \"analyzeCommandLineOptions.h\"\n#include \"execution-mode.h\"\n#include \"filewrapper-utilities.h\"\n#include \"LexiqueIntrospection.h\"\n#include \"F_DisplayException.h\"\n\n//--------------------------------------------------------------------------------------------------\n//                      print_tool_help_message                                                  \n//--------------------------------------------------------------------------------------------------\n\nstatic void print_tool_help_message (void) {\n  gCout.appendCString (\"Compiled with GALGAS revision NUMERO_REVISION_GALGAS\\n\") ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic const char * kSourceFileExtensions [] = {\n") ;
-  UpEnumerator__5B_buildRuleGeneration_5D_ enumerator_10059 (constinArgument_BUILD_5F_RULE_5F_ARRAY) ;
-  while (enumerator_10059.hasCurrentObject ()) {
+  GGS_string str0 ("#include \"project_header.h\"\n#include \"F_mainForLIBPM.h\"\n#include \"analyzeCommandLineOptions.h\"\n#include \"execution-mode.h\"\n#include \"filewrapper-utilities.h\"\n#include \"LexiqueIntrospection.h\"\n#include \"F_DisplayException.h\"\n\n//--------------------------------------------------------------------------------------------------\n//                      print_tool_help_message                                                  \n//--------------------------------------------------------------------------------------------------\n\nstatic void print_tool_help_message (void) {\n  gCout.appendCString (\"Compiled with GALGAS revision NUMERO_REVISION_GALGAS\\n\") ;\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstatic const std::initializer_list <const char *> kSourceFileExtensions = {\n") ;
+  UpEnumerator__5B_buildRuleGeneration_5D_ enumerator_10086 (constinArgument_BUILD_5F_RULE_5F_ARRAY) ;
+  while (enumerator_10086.hasCurrentObject ()) {
   str0.appendCString ("  ") ;
-  str0.plusAssignOperation (enumerator_10059.current (HERE).readProperty_mSourceFileExtension ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 232)), inCompiler COMMA_HERE) ;
-  str0.appendCString (",\n") ;
-    enumerator_10059.gotoNextObject () ;
+  str0.plusAssignOperation (enumerator_10086.current (HERE).readProperty_mSourceFileExtension ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 233)), inCompiler COMMA_HERE) ;
+    enumerator_10086.gotoNextObject () ;
+    if (enumerator_10086.hasCurrentObject ()) {
+    str0.appendCString (",\n") ;
+    }
   }
-  str0.appendCString ("  nullptr\n} ;    \n") ;
-  UpEnumerator__5B_buildRuleGeneration_5D_ enumerator_10209 (constinArgument_BUILD_5F_RULE_5F_ARRAY) ;
-  while (enumerator_10209.hasCurrentObject ()) {
+  str0.appendCString ("\n} ;    \n") ;
+  UpEnumerator__5B_buildRuleGeneration_5D_ enumerator_10239 (constinArgument_BUILD_5F_RULE_5F_ARRAY) ;
+  while (enumerator_10239.hasCurrentObject ()) {
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nstatic void buildRule_") ;
-  str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mSourceFileExtension ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 241)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mSourceFileExtension ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 244)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
   str0.appendCString ("const GGS_lstring & inSourceFilePath,\n     ") ;
@@ -4980,104 +4982,104 @@ GGS_string function_programFileImplementation (const GGS_string & constinArgumen
   str0.appendCString ("COMMA_LOCATION_ARGS) {\n") ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = enumerator_10209.current (HERE).readProperty_mPerformParsing ().boolEnum () ;
+    test_1 = enumerator_10239.current (HERE).readProperty_mPerformParsing ().boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("  switch (executionMode ()) {\n  case kExecutionModeNormal : {\n") ;
-    UpEnumerator__5B_formalParameterSignatureElement_5D_ enumerator_10658 (enumerator_10209.current (HERE).readProperty_mStartSymbolFormalArguments ()) ;
-    GGS_u_33__32_ index_10631 (uint32_t (0)) ;
-    while (enumerator_10658.hasCurrentObject ()) {
+    UpEnumerator__5B_formalParameterSignatureElement_5D_ enumerator_10688 (enumerator_10239.current (HERE).readProperty_mStartSymbolFormalArguments ()) ;
+    GGS_u_33__32_ index_10661 (uint32_t (0)) ;
+    while (enumerator_10688.hasCurrentObject ()) {
     str0.appendCString ("    GGS_") ;
-    str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_10658.current (HERE).readProperty_mFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 248)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (extensionGetter_identifierRepresentation (enumerator_10688.current (HERE).readProperty_mFormalArgumentType (), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 251)), inCompiler COMMA_HERE) ;
     str0.appendCString (" parameter") ;
-    str0.plusAssignOperation (index_10631.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 248)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_10661.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 251)), inCompiler COMMA_HERE) ;
     str0.appendCString (" ;\n") ;
-      enumerator_10658.gotoNextObject () ;
-      index_10631.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 247)) ;
+      enumerator_10688.gotoNextObject () ;
+      index_10661.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 250)) ;
     }
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = enumerator_10209.current (HERE).readProperty_mGrammarHasTranslateFeature ().boolEnum () ;
+      test_2 = enumerator_10239.current (HERE).readProperty_mGrammarHasTranslateFeature ().boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
       str0.appendCString ("    String syntaxDirectedResultString ;\n") ;
       }
     }
     str0.appendCString ("    cGrammar_") ;
-    str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 251)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 254)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performSourceFileParsing_ (inCompiler") ;
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
-      test_3 = enumerator_10209.current (HERE).readProperty_mGrammarHasTranslateFeature ().boolEnum () ;
+      test_3 = enumerator_10239.current (HERE).readProperty_mGrammarHasTranslateFeature ().boolEnum () ;
       if (GalgasBool::boolTrue == test_3) {
       str0.appendCString (", syntaxDirectedResultString") ;
       }
     }
     str0.appendCString (", inSourceFilePath") ;
-    UpEnumerator__5B_formalParameterSignatureElement_5D_ enumerator_11148 (enumerator_10209.current (HERE).readProperty_mStartSymbolFormalArguments ()) ;
-    GGS_u_33__32_ index_11129 (uint32_t (0)) ;
-    while (enumerator_11148.hasCurrentObject ()) {
+    UpEnumerator__5B_formalParameterSignatureElement_5D_ enumerator_11178 (enumerator_10239.current (HERE).readProperty_mStartSymbolFormalArguments ()) ;
+    GGS_u_33__32_ index_11159 (uint32_t (0)) ;
+    while (enumerator_11178.hasCurrentObject ()) {
     str0.appendCString (", parameter") ;
-    str0.plusAssignOperation (index_11129.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 254)), inCompiler COMMA_HERE) ;
-      enumerator_11148.gotoNextObject () ;
-      index_11129.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 254)) ;
+    str0.plusAssignOperation (index_11159.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 257)), inCompiler COMMA_HERE) ;
+      enumerator_11178.gotoNextObject () ;
+      index_11159.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 257)) ;
     }
     str0.appendCString (" COMMA_THERE) ;\n    routine_") ;
-    str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mRoutineMangledName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 256)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mRoutineMangledName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 259)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
-    UpEnumerator__5B_formalParameterSignatureElement_5D_ enumerator_11336 (enumerator_10209.current (HERE).readProperty_mStartSymbolFormalArguments ()) ;
-    GGS_u_33__32_ index_11317 (uint32_t (0)) ;
-    while (enumerator_11336.hasCurrentObject ()) {
+    UpEnumerator__5B_formalParameterSignatureElement_5D_ enumerator_11366 (enumerator_10239.current (HERE).readProperty_mStartSymbolFormalArguments ()) ;
+    GGS_u_33__32_ index_11347 (uint32_t (0)) ;
+    while (enumerator_11366.hasCurrentObject ()) {
     str0.appendCString ("parameter") ;
-    str0.plusAssignOperation (index_11317.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 257)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_11347.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 260)), inCompiler COMMA_HERE) ;
     str0.appendCString (", ") ;
-      enumerator_11336.gotoNextObject () ;
-      index_11317.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 257)) ;
+      enumerator_11366.gotoNextObject () ;
+      index_11347.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 260)) ;
     }
     str0.appendCString ("inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;\n    }break ;\n  case kExecutionModeLexicalAnalysisOnly :\n    cGrammar_") ;
-    str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 261)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 264)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;\n    break ;\n  case kExecutionModeSyntaxAnalysisOnly :\n    cGrammar_") ;
-    str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 264)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 267)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlySyntaxAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;\n    break ;\n  case kExecutionModeIndexing :\n    cGrammar_") ;
-    str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 267)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 270)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performIndexing (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;\n    break ;\n  case kExecutionModeLatex :\n    cGrammar_") ;
-    str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 270)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 273)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;\n    break ;\n  }") ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
   str0.appendCString ("  switch (executionMode ()) {\n  case kExecutionModeNormal :\n    routine_") ;
-  str0.plusAssignOperation (enumerator_10209.current (HERE).readProperty_mRoutineMangledName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 276)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_10239.current (HERE).readProperty_mRoutineMangledName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 279)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (inSourceFilePath.mProperty_string, inCompiler COMMA_THERE) ;\n    break ;\n  case kExecutionModeLexicalAnalysisOnly :\n    inCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=lexical-only\\\" #no-parsing option in #build-source-with-extension\" COMMA_THERE) ;\n    break ;\n  case kExecutionModeSyntaxAnalysisOnly :\n    inCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=syntax-only\\\" #no-parsing option in #build-source-with-extension\" COMMA_THERE) ;\n    break ;\n  case kExecutionModeIndexing :\n    inCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=indexing\\\" #no-parsing option in #build-source-with-extension\" COMMA_THERE) ;\n    break ;\n  case kExecutionModeLatex :\n    inCompiler->onTheFlyRunTimeError (\"Cannot handle \\\"--mode=latex\\\" #no-parsing option in #build-source-with-extension\" COMMA_THERE) ;\n  }") ;
   }
   str0.appendCString ("\n}\n") ;
-    enumerator_10209.gotoNextObject () ;
+    enumerator_10239.gotoNextObject () ;
   }
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nconst char * projectVersionString (void) {\n  return ") ;
-  str0.plusAssignOperation (constinArgument_PROJECT_5F_VERSION_5F_STRING.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 296)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_PROJECT_5F_VERSION_5F_STRING.getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 299)), inCompiler COMMA_HERE) ;
   str0.appendCString (" ;\n}\n\n") ;
   str0.plusAssignOperation (constinArgument_BEFORE_5F_AFTER_5F_RULE_5F_IMPLEMENTATION_5F_STRING, inCompiler COMMA_HERE) ;
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//   MAIN FOR LIBPM                                          \n//--------------------------------------------------------------------------------------------------\n\nint mainForLIBPM (int inArgc, const char * inArgv []) {\n//--- Analyze Command Line Options\n  GenericUniqueArray <String> sourceFilesArray ;\n  analyzeCommandLineOptions (\n    inArgc, inArgv,\n    sourceFilesArray,\n    kSourceFileExtensions,\n    print_tool_help_message\n  ) ;\n//---\n  int returnCode = 0 ; // No error\n//--- Set Execution mode\n  String executionModeOptionErrorMessage ;\n  setExecutionMode (executionModeOptionErrorMessage) ;\n  if (executionModeOptionErrorMessage.length () > 0) {\n    gCout.appendString (executionModeOptionErrorMessage) ;\n    returnCode = 1 ;\n  }else{\n  //--- Common lexique object\n    Compiler * commonCompiler = nullptr ;\n    macroMyNew (commonCompiler, Compiler (nullptr COMMA_HERE)) ;\n    try{\n      routine_before (commonCompiler COMMA_HERE) ;\n      LexiqueIntrospection::handleGetKeywordListOption (commonCompiler) ;\n      const bool verboseOptionOn = !gBuildOption_quiet.mValue ;\n      for (int32_t i=0 ; i<sourceFilesArray.count () ; i++) {\n        const String fileExtension = sourceFilesArray (i COMMA_HERE).pathExtension () ;\n        const GGS_string sfp = GGS_string (sourceFilesArray (i COMMA_HERE)) ;\n        const GGS_location location = commonCompiler->here () ;\n        const GGS_lstring sourceFilePath (sfp, location) ;\n") ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = GGS_bool (ComparisonKind::greaterThan, constinArgument_BUILD_5F_RULE_5F_ARRAY.getter_count (SOURCE_FILE ("programComponentCompilation.galgas4", 334)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_4 = GGS_bool (ComparisonKind::greaterThan, constinArgument_BUILD_5F_RULE_5F_ARRAY.getter_count (SOURCE_FILE ("programComponentCompilation.galgas4", 337)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
     str0.appendCString ("        int r = 0 ;\n        ") ;
-    UpEnumerator__5B_buildRuleGeneration_5D_ enumerator_15198 (constinArgument_BUILD_5F_RULE_5F_ARRAY) ;
-    GGS_u_33__32_ index_15181 (uint32_t (0)) ;
-    while (enumerator_15198.hasCurrentObject ()) {
+    UpEnumerator__5B_buildRuleGeneration_5D_ enumerator_15228 (constinArgument_BUILD_5F_RULE_5F_ARRAY) ;
+    GGS_u_33__32_ index_15211 (uint32_t (0)) ;
+    while (enumerator_15228.hasCurrentObject ()) {
     str0.appendCString ("if (fileExtension == ") ;
-    str0.plusAssignOperation (enumerator_15198.current (HERE).readProperty_mSourceFileExtension ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 338)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_15228.current (HERE).readProperty_mSourceFileExtension ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("programComponentCompilation.galgas4", 341)), inCompiler COMMA_HERE) ;
     str0.appendCString (") {\n") ;
     str0.appendCString ("          buildRule_") ;
-    str0.plusAssignOperation (enumerator_15198.current (HERE).readProperty_mSourceFileExtension ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 339)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_15228.current (HERE).readProperty_mSourceFileExtension ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 342)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (sourceFilePath, commonCompiler COMMA_HERE) ;\n") ;
     GalgasBool test_5 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_5) {
-      test_5 = GGS_bool (ComparisonKind::equal, enumerator_15198.current (HERE).readProperty_mGrammarName ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+      test_5 = GGS_bool (ComparisonKind::equal, enumerator_15228.current (HERE).readProperty_mGrammarName ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_5) {
       str0.appendCString ("          /* switch (executionMode ()) {\n") ;
       str0.appendCString ("          case kExecutionModeNormal :\n") ;
       str0.appendCString ("            routine_") ;
-      str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_15181.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 343)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 343)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 343)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_15211.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 346)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 346)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 346)), inCompiler COMMA_HERE) ;
       str0.appendCString (" (sourceFilePath, commonCompiler COMMA_HERE) ;\n") ;
       str0.appendCString ("            break ;\n") ;
       str0.appendCString ("          case kExecutionModeLexicalAnalysisOnly :\n") ;
@@ -5099,36 +5101,36 @@ GGS_string function_programFileImplementation (const GGS_string & constinArgumen
     str0.appendCString ("          /* switch (executionMode ()) {\n") ;
     str0.appendCString ("          case kExecutionModeNormal :\n") ;
     str0.appendCString ("            routine_") ;
-    str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_15181.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 361)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 361)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 361)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (GGS_string ("programRule_").add_operation (index_15211.getter_string (SOURCE_FILE ("programComponentCompilation.galgas4", 364)), inCompiler COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 364)).getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 364)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (sourceFilePath, commonCompiler COMMA_HERE) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeLexicalAnalysisOnly :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_15198.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 364)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_15228.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 367)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeSyntaxAnalysisOnly :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_15198.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 367)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_15228.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 370)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeIndexing :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_15198.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 370)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_15228.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 373)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          case kExecutionModeLatex :\n") ;
     str0.appendCString ("            cGrammar_") ;
-    str0.plusAssignOperation (enumerator_15198.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 373)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_15228.current (HERE).readProperty_mGrammarName ().getter_identifierRepresentation (SOURCE_FILE ("programComponentCompilation.galgas4", 376)), inCompiler COMMA_HERE) ;
     str0.appendCString ("::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n") ;
     str0.appendCString ("            break ;\n") ;
     str0.appendCString ("          } */\n") ;
     }
-      enumerator_15198.gotoNextObject () ;
-      if (enumerator_15198.hasCurrentObject ()) {
+      enumerator_15228.gotoNextObject () ;
+      if (enumerator_15228.hasCurrentObject ()) {
       str0.appendCString ("        }else ") ;
       }
-      index_15181.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 337)) ;
+      index_15211.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("programComponentCompilation.galgas4", 340)) ;
     }
     str0.appendCString ("        }else{\n          printf (\"*** Error: unhandled extension for file '%s' ***\\n\", sourceFilesArray (i COMMA_HERE).cString ()) ;\n          r = 1 ;\n        }\n        if (r != 0) {\n          returnCode = r ;\n        }\n") ;
     }

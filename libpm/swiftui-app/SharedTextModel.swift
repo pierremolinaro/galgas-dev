@@ -15,7 +15,7 @@ let ISSUE_MARK_WIDTH = 5.0
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private var mScanner : AbstractScanner?
-  private let mTextStorage = NSTextStorage ()
+  private var mTextStorage = NSTextStorage ()
 
   var documentString : String { self.mTextStorage.string }
 
