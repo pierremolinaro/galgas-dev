@@ -104,7 +104,6 @@ class ParsingContext final {
   private: cToken * mCurrentTokenPtr ;
   private: utf32 mCurrentChar ;
   private: utf32 mPreviousChar ;
-  private: String mTemplateString ;
 
   friend class Lexique ;
   

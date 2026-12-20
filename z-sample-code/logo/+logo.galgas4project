@@ -4,8 +4,10 @@
 #makefile-x86linux32-on-macosx
 #makefile-x86linux64-on-macosx
 #makefile-win32-on-macosx
+
 #macSwiftApp
 #macAppBundleBaseName : "fr.what"
+
 #codeblocks-windows
 #codeblocks-linux32
 #codeblocks-linux64

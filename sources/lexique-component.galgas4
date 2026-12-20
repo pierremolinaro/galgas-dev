@@ -674,10 +674,10 @@ class Lexique_#(!LEXIQUE_IDENTIFIER)# : public Lexique {
 
 //--- Terminal symbols enumeration
   public: const static int32_t kToken_ = 0 ;
-#(  for (terminal) in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
+#(  for terminal in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
     )#  public: static const int32_t kToken_#(!terminal.mTerminalName.string.identifierRepresentation)# = #(!(idx + 1).string)# ;\n#(
   end
-  for (delimitorList) in DELIMITOR_LIST_LIST do
+  for delimitorList in DELIMITOR_LIST_LIST do
     )#\n//--- Key words table '#(!delimitorList.mName.string)#'\n#(
     )#  public: static int32_t search_into_#(!delimitorList.mName.string)# (const String & inSearchedString) ;\n#(
   end
@@ -706,7 +706,7 @@ class Lexique_#(!LEXIQUE_IDENTIFIER)# : public Lexique {
 
 //--- indexing keys
 #(
-  for (index) in INDEXING_LIST do (idx)
+  for index in INDEXING_LIST do (idx)
     )#  public: static const uint32_t kIndexing_#(!index.mIndexName.string.identifierRepresentation)# = #(!idx.string)# ;\n#(
   end
 )#
@@ -798,7 +798,7 @@ String Lexique_#(!LEXIQUE_IDENTIFIER)#::getMessageForTerminal (const int32_t inT
   String result = "<unknown>" ;
   if ((inTerminalIndex >= 0) && (inTerminalIndex < #(!(TERMINAL_LIST.count + 1).string)#)) {
     static const char * syntaxErrorMessageArray [#(!(TERMINAL_LIST.count + 1).string)#] = {kEndOfSourceLexicalErrorMessage#(
-  for (terminal) in TERMINAL_LIST do
+  for terminal in TERMINAL_LIST do
    )#,\n        #(!terminal.mSyntaxErrorMessage.utf8RepresentationEscapingQuestionMark
   end
 )#\n    } ;
@@ -825,7 +825,7 @@ String Lexique_#(!LEXIQUE_IDENTIFIER)#::getMessageForTerminal (const int32_t inT
     )#//--------------------------------------------------------------------------------------------------\n#(
     )#\nstatic const int32_t ktable_size_#(!LEXIQUE_IDENTIFIER)#_#(!tokenList_lkey.string)# = #(!tokenList_mExplicitTokenListMap.count.string)# ;\n\n#(
     )#static const C_unicode_lexique_table_entry ktable_for_#(!LEXIQUE_IDENTIFIER)#_#(!tokenList_lkey.string)# [ktable_size_#(!LEXIQUE_IDENTIFIER)#_#(!tokenList_lkey.string)#] = {\n#(
-      for (token) in tokenList_mTokenSortedList
+      for token in tokenList_mTokenSortedList
       do )#  C_unicode_lexique_table_entry (kUnicodeString_#(!LEXIQUE_IDENTIFIER)#_#(!token.mName.identifierRepresentation)#, Lexique_#(!LEXIQUE_IDENTIFIER)#::kToken_#(!token.mTerminalName.identifierRepresentation)#)#(
       between )#,\n#(
       end
@@ -973,7 +973,7 @@ void Lexique_#(!LEXIQUE_IDENTIFIER)#::enterToken (cTokenFor_#(!LEXIQUE_IDENTIFIE
 
  GGS__5B_string_5D_ Lexique_#(!LEXIQUE_IDENTIFIER)#::symbols (LOCATION_ARGS) {
   GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
-#(for (terminal) in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList
+#(for terminal in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList
   do )#  result.plusPlusAssignOperation (GGS_string (#(!terminal.mTerminalName.string.utf8RepresentationEscapingQuestionMark)#) COMMA_HERE) ;\n#(
   end
 )#  return result ;
@@ -1000,7 +1000,7 @@ static void getKeywordsForIdentifier_#(!LEXIQUE_IDENTIFIER)# (#(?^)#const String
 for (lkey, *, mTokenSortedList, *) in LEXICAL_TOKEN_LIST_MAP do
   )#  if (inIdentifier == #(!(LEXIQUE_COMPONENT_NAME + ":" + lkey).utf8RepresentationEscapingQuestionMark)#) {\n#(
   )#    ioFound = true ;\n#(
-  for (token) in mTokenSortedList do
+  for token in mTokenSortedList do
     )#    ioList.appendObject (#(!token.mName.utf8RepresentationEscapingQuestionMark)#) ;\n#(
   end
   )#    ioList.sortArrayUsingCompareMethod() ;\n#(
@@ -1020,7 +1020,7 @@ __attribute__ ((unused)) (getKeywordLists_#(!LEXIQUE_IDENTIFIER)#, getKeywordsFo
 
 uint32_t Lexique_#(!LEXIQUE_IDENTIFIER)#::styleIndexForTerminal (const int32_t inTerminalIndex) const {
   static const uint32_t kTerminalSymbolStyles [#(!(TERMINAL_LIST.count + 1).string)#] = {0#(
-for (terminal) in TERMINAL_LIST do
+for terminal in TERMINAL_LIST do
   )#,\n    #(!terminal.mStyleIndex.string)# /* #(!LEXIQUE_COMPONENT_NAME)#_1_#(!terminal.mTerminalName.string.identifierRepresentation)# */#(
 end)#\n  } ;
   return (inTerminalIndex >= 0) ? kTerminalSymbolStyles [inTerminalIndex] : 0 ;
@@ -1132,7 +1132,7 @@ class ScannerFor_#(!LEXIQUE_CLASS_NAME)# : AbstractScanner {
     let kTerminalSymbolStyles : [UInt8] = [
       0, // Default
 #(
-for (terminal) in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
+for terminal in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
   )#      #(!terminal.mStyleIndex.string)#, // #(!(idx+1).string)# : #(!LEXIQUE_CLASS_NAME)#_1_#(!terminal.mTerminalName.string.identifierRepresentation)#\n#(
 end
 )#      #(!(LEXICAL_STYLE_COUNT+1).string)# // #(!(LEXIQUE_ANALYSIS_CONTEXT.mTerminalList.count + 1).string)# : #(!LEXIQUE_CLASS_NAME)#_2_ERROR
@@ -1146,7 +1146,7 @@ end
     let kTerminalAtomicSelection : [Bool] = [
       false, // Default
 #(
-for (terminal) in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
+for terminal in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
   )#      #(!terminal.atomicSelection.cString)#, // #(!(idx+1).string)# : #(!LEXIQUE_CLASS_NAME)#_1_#(!terminal.mTerminalName.string.identifierRepresentation)#\n#(
 end
 )#      false // #(!(LEXIQUE_ANALYSIS_CONTEXT.mTerminalList.count +1).string)# : #(!LEXIQUE_CLASS_NAME)#_2_ERROR
@@ -1161,7 +1161,7 @@ end
 if INDEXING_LIST.count > 0 then
 )#    return [
 #(
-  for (index) in INDEXING_LIST
+  for index in INDEXING_LIST
     do )#      #(!index.mIndexComment.string.utf8RepresentationEscapingQuestionMark)# /* #(!index.mIndexName.string)# */#(
     between )#,\n#(
   end

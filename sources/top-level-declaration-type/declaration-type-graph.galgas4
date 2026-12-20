@@ -2150,7 +2150,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_LOCATI
   return result ;
 }
 
-#(for (entry) in INSERT_MODIFIER_LIST do
+#(for entry in INSERT_MODIFIER_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::setter_#(!entry.mInsertModifierName.string.identifierRepresentation)# (#(?^)#GGS_lstring inKey#(

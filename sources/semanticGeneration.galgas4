@@ -538,7 +538,7 @@ func unifiedClassBodyForType (?@string TYPE_IDENTIFIER,
 //--------------------------------- Initializers
 #( for (lkey, formalArgumentList) in INITIALIZER_MAP do
 )#  public: static GGS_#(!TYPE_IDENTIFIER)# #(!lkey.string.identifierRepresentation)# (#(?^
-    for (formal) in formalArgumentList do (IDX)
+    for formal in formalArgumentList do (IDX)
       if formal.isConstant
       then
         )#const class GGS_#( !formal.mFormalArgumentType.identifierRepresentation )# & inOperand#(!IDX.string)#,\n#(!^
@@ -554,7 +554,7 @@ if CLASS_FUNC_MAP.count > 0 then
   )#//--------------------------------- GALGAS class functions\n#(
   for (lkey, mArgumentTypeList, mHasCompilerArgument, mReturnedType) in CLASS_FUNC_MAP do
     )#  public: static class GGS_#(!mReturnedType.identifierRepresentation)# class_func_#(!lkey.string.identifierRepresentation)# (#(?^
-    for (formal) in mArgumentTypeList
+    for formal in mArgumentTypeList
       do (IDX) )#const class GGS_#( !formal.mFormalArgumentType.identifierRepresentation )# & inOperand#(!IDX.string
       between )#,\n#(!^
     end
@@ -763,7 +763,7 @@ for (lkey, mKind, mParameterList, mHasCompilerArgument, mQualifier, mErrorMessag
   if mKind == .definedAsMember then
     if (mErrorMessage == "") & ((mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal)) then
       )#  public: void setter_#(!lkey.string.identifierRepresentation)# (#(?^
-      for (parameter) in mParameterList do (IDX)
+      for parameter in mParameterList do (IDX)
         if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
           )#class GGS_#( !parameter.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
         elsif parameter.mFormalArgumentPassingMode == .argumentInOut then
@@ -801,7 +801,7 @@ for (lkey, mKind, mParameterList, *, mHasCompilerArgument, mQualifier, mErrorMes
   if mKind == .definedAsMember then
     if (mErrorMessage == "") & ((mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal)) then
       )#  public: void method_#(!lkey.string.identifierRepresentation)# (#(?^
-      for (parameter) in mParameterList do (IDX)
+      for parameter in mParameterList do (IDX)
         if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
           )#class GGS_#( !parameter.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
         elsif parameter.mFormalArgumentPassingMode == .argumentInOut then
@@ -836,7 +836,7 @@ end
 #(
 for (lkey, mParameterList, mHasCompilerArgument) in CLASS_METHOD_MAP do
   )#  public: static void class_method_#(!lkey.string.identifierRepresentation)# (#(?^
-  for (parameter) in mParameterList do (IDX)
+  for parameter in mParameterList do (IDX)
     if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
       )#class GGS_#( !parameter.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
     elsif parameter.mFormalArgumentPassingMode == .argumentInOut then
@@ -874,7 +874,7 @@ for (lkey, kind, argumentTypeList, *, hasCompilerArgument, returnedType, qualifi
   case definedAsMember :
     if (qualifier == .isVirtualAbstract) | (qualifier == .isBasic) | (qualifier == .isBasicFinal) then
       )#  public: class GGS_#( !returnedType.identifierRepresentation )# getter_#( !lkey.string.identifierRepresentation )# (#(?^
-      for (formal) in argumentTypeList
+      for formal in argumentTypeList
         do (IDX) )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & constinOperand#( !IDX.string
         between )#,\n#( !^
       end
@@ -902,7 +902,7 @@ end
 for (key, argumentList, resultType) in READ_SUBCRIPT_MAP do
 )#  public: class GGS_#(!resultType.identifierRepresentation)# readSubscript_#(
    !key.string.identifierRepresentation)# (#(?^
-  for (formal) in argumentList do (IDX)
+  for formal in argumentList do (IDX)
     )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & in#( !IDX.string )#,\n#( !^
   end
   )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS) const ;\n\n#(
@@ -914,7 +914,7 @@ end
 for (key, argumentList, resultType) in WRITE_SUBCRIPT_MAP do
 )#  public: void writeSubscript_#(
    !key.string.identifierRepresentation)# (#(?^
-  for (formal) in argumentList do (IDX)
+  for formal in argumentList do (IDX)
     )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# in#( !IDX.string )#,\n#( !^
   end
   )#const class GGS_#(!resultType.identifierRepresentation)# inValue,\n#( !^
@@ -953,7 +953,7 @@ if CLASS_FUNC_MAP.count > 0 then
   )#//--------------------------------- GALGAS class getters\n#(
   for (lkey, mArgumentTypeList, mHasCompilerArgument, mReturnedType) in CLASS_FUNC_MAP do
     )#  public: static class GGS_#(!mReturnedType.identifierRepresentation)# class_func_#(!lkey.string.identifierRepresentation)# (#(?^
-    for (formal) in mArgumentTypeList
+    for formal in mArgumentTypeList
       do (IDX) )#const class GGS_#( !formal.mFormalArgumentType.identifierRepresentation )# & inOperand#(!IDX.string
       between )#,\n#(!^
     end
@@ -975,7 +975,7 @@ end
 #(
 for (lkey, mParameterList, mHasCompilerArgument) in CLASS_METHOD_MAP do
   )#  public: static void class_method_#(!lkey.string.identifierRepresentation)# (#(?^
-  for (parameter) in mParameterList do (IDX)
+  for parameter in mParameterList do (IDX)
     if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
       )#class GGS_#( !parameter.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
     elsif parameter.mFormalArgumentPassingMode == .argumentInOut then
@@ -1270,7 +1270,7 @@ class cParser_#(!COMPONENT_NAME.identifierRepresentation)# {
 #(for (lkey, mLabelMap) in NONTERMINAL_MAP do
   for (label_lkey, *, label_mSignature, *) in mLabelMap do
   )#  protected: virtual void nt_#(!lkey.string.identifierRepresentation)#_#(!label_lkey.string.identifierRepresentation)# (#(?^
-    for (parameter) in label_mSignature do (IDX)
+    for parameter in label_mSignature do (IDX)
       if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
         )#const class GGS_#( !parameter.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
       elsif parameter.mFormalArgumentPassingMode == .argumentInOut then
@@ -1293,10 +1293,10 @@ class cParser_#(!COMPONENT_NAME.identifierRepresentation)# {
   end
 end)#
 //--- Rule declarations
-#(for (aRule) in RULE_DECLARATION_LIST do
-  for (aLabel) in aRule.mLabelImplementationList do
+#(for aRule in RULE_DECLARATION_LIST do
+  for aLabel in aRule.mLabelImplementationList do
     )#  protected: void rule_#(!COMPONENT_NAME.identifierRepresentation)#_#(!aRule.mNonterminalName.identifierRepresentation)#_i#(!aRule.mRuleIndex.string)#_#(!aLabel.mLabelName.string.identifierRepresentation)# (#(?^
-    for (parameter) in aLabel.mSignature do (IDX)
+    for parameter in aLabel.mSignature do (IDX)
       if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
         )#const GGS_#( !parameter.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
       elsif parameter.mFormalArgumentPassingMode == .argumentInOut then
@@ -1319,7 +1319,7 @@ end)#
 end)#
 
 //--- Select methods
-#(for (mValue) in SELECT_METHOD_LIST do
+#(for mValue in SELECT_METHOD_LIST do
   )#  protected: virtual int32_t select_#(!COMPONENT_NAME.identifierRepresentation)#_#(!mValue.string)# (Lexique_#(!LEXIQUE_NAME)# *) = 0 ;\n\n#(
 end)#
 } ;

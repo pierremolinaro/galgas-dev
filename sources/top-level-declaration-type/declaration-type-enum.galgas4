@@ -506,7 +506,7 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
 //--------------------------------- Enumeration
   public: enum class Enumeration {
     invalid#(
-    for (cst) in CONSTANT_LIST do
+    for cst in CONSTANT_LIST do
       )#,\n    enum_#(!cst.name.identifierRepresentation
     end
 )#
@@ -521,10 +521,10 @@ end
 
 //--------------------------------- Associated value extraction
 #(
-for (cst) in CONSTANT_LIST do
+for cst in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
     )#  public: void getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
-    for (associatedValue) in cst.associatedValueTypeList
+    for associatedValue in cst.associatedValueTypeList
     do)#class GGS_#(!associatedValue.type.identifierRepresentation)# & out_#(!associatedValue.name
     between )#,\n#(!^
     end
@@ -573,13 +573,13 @@ end
 }
 
 #(
-for (cst) in CONSTANT_LIST do
+for cst in CONSTANT_LIST do
   )#//--------------------------------------------------------------------------------------------------\n\n#(
   )#GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!cst.name.identifierRepresentation)# (#(?^
   if cst.associatedValueTypeList.count == 0 then
     )#UNUSED_LOCATION_ARGS#(
   else
-    for (associatedValue) in cst.associatedValueTypeList
+    for associatedValue in cst.associatedValueTypeList
     do (idx) )#const GGS_#(!associatedValue.type.identifierRepresentation)# & inAssociatedValue#(!idx.string
     between )#,\n#(!^
     end
@@ -591,7 +591,7 @@ for (cst) in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
     )#  AC_GALGAS_root * p = nullptr ;\n#(
     )#  macroMyNew (p, GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# (#(
-    for (*) in cst.associatedValueTypeList
+    for * in cst.associatedValueTypeList
     do (idx) )#inAssociatedValue#(!idx.string
     between )#, #(
     end
@@ -605,17 +605,17 @@ for (cst) in CONSTANT_LIST do
   )#}\n\n#(
 end
 
-for (cst) in CONSTANT_LIST do
+for cst in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
     )#//--------------------------------------------------------------------------------------------------\n\n#(
     )#void GGS_#(!TYPE_IDENTIFIER)#::method_extract#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (#(?^
-    for (associatedValue) in cst.associatedValueTypeList do
+    for associatedValue in cst.associatedValueTypeList do
       )#GGS_#(!associatedValue.type.identifierRepresentation)# & outAssociatedValue_#(!associatedValue.name)#,\n#(!^
     end
     !^)#Compiler * inCompiler\n#(
     !^)#COMMA_LOCATION_ARGS) const {\n#(
     )#  if (mEnum != Enumeration::enum_#(!cst.name.identifierRepresentation)#) {\n#(
-    for (associatedValue) in cst.associatedValueTypeList do
+    for associatedValue in cst.associatedValueTypeList do
       )#    outAssociatedValue_#(!associatedValue.name)#.drop () ;\n#(
     end
     )#    String s ;\n#(
@@ -623,7 +623,7 @@ for (cst) in CONSTANT_LIST do
     )#    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n#(
     )#  }else{\n#(
     )#    const auto ptr = (GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# *) mAssociatedValues.associatedValuesPointer () ;\n#(
-    for (associatedValue) in cst.associatedValueTypeList do
+    for associatedValue in cst.associatedValueTypeList do
       )#    outAssociatedValue_#(!associatedValue.name)# = ptr->mProperty_#(!associatedValue.name.identifierRepresentation)# ;\n#(
     end
     )#  }\n#(
@@ -631,7 +631,7 @@ for (cst) in CONSTANT_LIST do
   end
 end
 
-for (cst) in CONSTANT_LIST do
+for cst in CONSTANT_LIST do
 )#//--------------------------------------------------------------------------------------------------\n\n#(
   if cst.associatedValueTypeList.count > 0 then
     )#GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!TYPE_IDENTIFIER)#::getter_get#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {\n#(
@@ -644,13 +644,13 @@ for (cst) in CONSTANT_LIST do
     )#}\n\n#(
   )#//--------------------------------------------------------------------------------------------------\n\n#(
     )#void GGS_#(!TYPE_IDENTIFIER)#::getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
-    for (associatedValue) in cst.associatedValueTypeList
+    for associatedValue in cst.associatedValueTypeList
     do)#GGS_#(!associatedValue.type.identifierRepresentation)# & out_#(!associatedValue.name
     between )#,\n#(!^
     end
     )#) const {\n#(
     )#  const auto ptr = (const GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# *) mAssociatedValues.associatedValuesPointer () ;\n#(
-    for (associatedValue) in cst.associatedValueTypeList do
+    for associatedValue in cst.associatedValueTypeList do
        )#  out_#(!associatedValue.name)# = ptr->mProperty_#(!associatedValue.name.identifierRepresentation)# ;\n#(
     end
     )#}\n\n#(
@@ -661,14 +661,14 @@ end
 
 static const char * gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [#(!(CONSTANT_LIST.count + 1).string)#] = {
   "(not built)"#(
-for (cst) in CONSTANT_LIST
+for cst in CONSTANT_LIST
    do )#,\n  #(!cst.name.utf8RepresentationEscapingQuestionMark
 end)#
 } ;
 
 #(
 
-for (cst) in CONSTANT_LIST do
+for cst in CONSTANT_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_is#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {
@@ -709,7 +709,7 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 #(
 if HAS_ASSOCIATED_VALUES then
 )#      switch (mEnum) {\n#(
-for (cst) in CONSTANT_LIST do
+for cst in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
 )#      case Enumeration::enum_#(!cst.name.identifierRepresentation)#: {\n#(
 )#        const auto left = (GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# *) mAssociatedValues.associatedValuesPointer () ;\n#(

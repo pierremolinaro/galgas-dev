@@ -580,7 +580,7 @@ end)#
 #(
 if element.definition.enumerationDescriptorList.count > 0 then
   )#<tr class="result_line"><td><b>for</b> constants</td><td>#(
-  for (entry) in element.definition.enumerationDescriptorList do
+  for entry in element.definition.enumerationDescriptorList do
     !linkForType (entry.mEnumeratedType.definition.typeName.string))# #(!entry.mEnumerationName)#<br>#(
   end
   )#</td></tr>#(
@@ -593,7 +593,7 @@ if element.definition.classFunctionMap.count > 0 then
   )#<tr class="result_line"><td>Class Functions</td><td>#(
   for (lkey, mArgumentTypeList, *, mReturnedType) in element.definition.classFunctionMap do
     )#<b>class function</b> #(!lkey.string
-    for (formal) in mArgumentTypeList do
+    for formal in mArgumentTypeList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       )# <span class="selecteur">?#(if formal.mFormalSelector.string != "" then !formal.mFormalSelector.string + ":" end)#</span>#(
       !linkForType (formal.mFormalArgumentType.definition.typeName.string) )# #(!formal.mFormalArgumentName
@@ -619,7 +619,7 @@ if element.definition.getterMap.count > 0 then
     case isVirtualOverridingAbstract : )#<b>abstract override</b> #(
     end
     )#<b>getter</b> #(!lkey.string
-    for (formal) in mArgumentTypeList do
+    for formal in mArgumentTypeList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       )# ?<span class="selecteur">#(if formal.mFormalSelector.string != "" then !formal.mFormalSelector.string + ":" end)#</span>#(
       !linkForType (formal.mFormalArgumentType.definition.typeName.string) )# #(!formal.mFormalArgumentName
@@ -646,7 +646,7 @@ if element.definition.instanceMethodMap.count > 0 then
     case isVirtualOverridingAbstract : )#<b>abstract override</b> #(
     end
     )#<b>proc</b> #(!lkey.string
-    for (parameter) in mParameterList do
+    for parameter in mParameterList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       switch parameter.mFormalArgumentPassingMode
       case argumentConstantIn : )# <span class="selecteur">?#(
@@ -679,7 +679,7 @@ if element.definition.setterMap.count > 0 then
     case isVirtualOverridingAbstract : )#<b>abstract override</b> #(
     end
     )#<b>setter</b> #(!lkey.string
-    for (parameter) in mParameterList do
+    for parameter in mParameterList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       switch parameter.mFormalArgumentPassingMode
       case argumentConstantIn : )# <span class="selecteur">?#(
@@ -699,7 +699,7 @@ if element.definition.classMethodMap.count > 0 then
   )#<tr class="result_line"><td>Type procs</td><td>#(
   for (lkey, mParameterList, *) in element.definition.classMethodMap do
     )#<b>proc</b> @#(!lkey.string)# #(!lkey.string
-    for (parameter) in mParameterList do
+    for parameter in mParameterList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       switch parameter.mFormalArgumentPassingMode
       case argumentConstantIn : )# <span class="selecteur">?#(

@@ -183,7 +183,7 @@ class @routinePrototypeDeclarationForGeneration : @semanticDeclarationWithHeader
 //--------------------------------------------------------------------------------------------------
 
 void routine_#(!ROUTINE_NAME.identifierRepresentation)# (#(?^
-  for (formalArg) in self.mFormalArgumentList do (IDX)
+  for formalArg in self.mFormalArgumentList do (IDX)
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# constinArgument#( !IDX.string
     elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then

@@ -2165,12 +2165,6 @@ GGS_ruleLabelImplementationAST DownEnumerator__5B_ruleLabelImplementationAST_5D_
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_ruleLabelImplementationAST DownEnumerator__5B_ruleLabelImplementationAST_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_ruleLabelImplementationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -2182,12 +2176,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_ruleLabelImplementationAST UpEnumerator__5B_ruleLabelImplementationAST_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_ruleLabelImplementationAST UpEnumerator__5B_ruleLabelImplementationAST_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -3975,12 +3963,6 @@ GGS_enumConstant DownEnumerator__5B_enumConstant_5D_::current (LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_enumConstant DownEnumerator__5B_enumConstant_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_enumConstant_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -3992,12 +3974,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_enumConstant UpEnumerator__5B_enumConstant_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_enumConstant UpEnumerator__5B_enumConstant_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -4403,12 +4379,6 @@ GGS_associatedValue DownEnumerator__5B_associatedValue_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_associatedValue DownEnumerator__5B_associatedValue_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_associatedValue_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -4420,12 +4390,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_associatedValue UpEnumerator__5B_associatedValue_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_associatedValue UpEnumerator__5B_associatedValue_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -4920,12 +4884,6 @@ GGS_enumConstantForGeneration DownEnumerator__5B_enumConstantForGeneration_5D_::
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_enumConstantForGeneration DownEnumerator__5B_enumConstantForGeneration_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_enumConstantForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -4937,12 +4895,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_enumConstantForGeneration UpEnumerator__5B_enumConstantForGeneration_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_enumConstantForGeneration UpEnumerator__5B_enumConstantForGeneration_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -6127,12 +6079,6 @@ GGS_graphInsertModifier DownEnumerator__5B_graphInsertModifier_5D_::current (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_graphInsertModifier DownEnumerator__5B_graphInsertModifier_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_graphInsertModifier_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -6144,12 +6090,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_graphInsertModifier UpEnumerator__5B_graphInsertModifier_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_graphInsertModifier UpEnumerator__5B_graphInsertModifier_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -7422,12 +7362,6 @@ GGS_insertSetterAST DownEnumerator__5B_insertSetterAST_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_insertSetterAST DownEnumerator__5B_insertSetterAST_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_insertSetterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -7439,12 +7373,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_insertSetterAST UpEnumerator__5B_insertSetterAST_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_insertSetterAST UpEnumerator__5B_insertSetterAST_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -7949,12 +7877,6 @@ GGS_mapAccessorAST DownEnumerator__5B_mapAccessorAST_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_mapAccessorAST DownEnumerator__5B_mapAccessorAST_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_mapAccessorAST_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -7966,12 +7888,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_mapAccessorAST UpEnumerator__5B_mapAccessorAST_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_mapAccessorAST UpEnumerator__5B_mapAccessorAST_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -8466,12 +8382,6 @@ GGS_location DownEnumerator__5B_location_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_location DownEnumerator__5B_location_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_location_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -8483,12 +8393,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_location UpEnumerator__5B_location_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location UpEnumerator__5B_location_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -9646,12 +9550,6 @@ GGS_optionalMethodSignatureElement DownEnumerator__5B_optionalMethodSignatureEle
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_optionalMethodSignatureElement DownEnumerator__5B_optionalMethodSignatureElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_optionalMethodSignatureElement_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -9663,12 +9561,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_optionalMethodSignatureElement UpEnumerator__5B_optionalMethodSignatureElement_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_optionalMethodSignatureElement UpEnumerator__5B_optionalMethodSignatureElement_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -12733,12 +12625,6 @@ GGS_sortedArraySortDescriptorAST DownEnumerator__5B_sortedArraySortDescriptorAST
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_sortedArraySortDescriptorAST DownEnumerator__5B_sortedArraySortDescriptorAST_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_sortedArraySortDescriptorAST_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -12750,12 +12636,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_sortedArraySortDescriptorAST UpEnumerator__5B_sortedArraySortDescriptorAST_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_sortedArraySortDescriptorAST UpEnumerator__5B_sortedArraySortDescriptorAST_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -13250,12 +13130,6 @@ GGS_sortedArraySortProperty DownEnumerator__5B_sortedArraySortProperty_5D_::curr
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_sortedArraySortProperty DownEnumerator__5B_sortedArraySortProperty_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_sortedArraySortProperty_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -13267,12 +13141,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_sortedArraySortProperty UpEnumerator__5B_sortedArraySortProperty_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_sortedArraySortProperty UpEnumerator__5B_sortedArraySortProperty_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -14753,12 +14621,6 @@ GGS_typeNameFormalParameterName DownEnumerator__5B_typeNameFormalParameterName_5
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_typeNameFormalParameterName DownEnumerator__5B_typeNameFormalParameterName_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_typeNameFormalParameterName_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -14770,12 +14632,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeNameFormalParameterName UpEnumerator__5B_typeNameFormalParameterName_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_typeNameFormalParameterName UpEnumerator__5B_typeNameFormalParameterName_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -15280,12 +15136,6 @@ GGS__5B_typeNameFormalParameterName_5D_ DownEnumerator__5B__5B_typeNameFormalPar
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS__5B_typeNameFormalParameterName_5D_ DownEnumerator__5B__5B_typeNameFormalParameterName_5D__5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B__5B_typeNameFormalParameterName_5D__5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -15297,12 +15147,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_typeNameFormalParameterName_5D_ UpEnumerator__5B__5B_typeNameFormalParameterName_5D__5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_typeNameFormalParameterName_5D_ UpEnumerator__5B__5B_typeNameFormalParameterName_5D__5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -15708,12 +15552,6 @@ GGS_externTypeGetter DownEnumerator__5B_externTypeGetter_5D_::current (LOCATION_
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_externTypeGetter DownEnumerator__5B_externTypeGetter_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_externTypeGetter_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -15725,12 +15563,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_externTypeGetter UpEnumerator__5B_externTypeGetter_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_externTypeGetter UpEnumerator__5B_externTypeGetter_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -16235,12 +16067,6 @@ GGS_externTypeSetter DownEnumerator__5B_externTypeSetter_5D_::current (LOCATION_
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_externTypeSetter DownEnumerator__5B_externTypeSetter_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_externTypeSetter_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -16252,12 +16078,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_externTypeSetter UpEnumerator__5B_externTypeSetter_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_externTypeSetter UpEnumerator__5B_externTypeSetter_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
@@ -16752,12 +16572,6 @@ GGS_externTypeMethod DownEnumerator__5B_externTypeMethod_5D_::current (LOCATION_
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_externTypeMethod DownEnumerator__5B_externTypeMethod_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_externTypeMethod_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -16769,12 +16583,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_externTypeMethod UpEnumerator__5B_externTypeMethod_5D_::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_externTypeMethod UpEnumerator__5B_externTypeMethod_5D_::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 

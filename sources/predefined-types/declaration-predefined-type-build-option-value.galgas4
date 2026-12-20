@@ -235,21 +235,21 @@ private func optionTypeHeader1 (@string TYPE_NAME,
 //                               Bool options
 //--------------------------------------------------------------------------------------------------
 
-#(for (sortedOption) in BOOL_OPTION_ARRAY do
+#(for sortedOption in BOOL_OPTION_ARRAY do
   )#extern BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
 end
 )#//--------------------------------------------------------------------------------------------------
 //                               UInt options
 //--------------------------------------------------------------------------------------------------
 
-#(for (sortedOption) in UINT_OPTION_ARRAY do
+#(for sortedOption in UINT_OPTION_ARRAY do
   )#extern UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
 end
 )#//--------------------------------------------------------------------------------------------------
 //                              String options
 //--------------------------------------------------------------------------------------------------
 
-#(for (sortedOption) in STRING_OPTION_ARRAY do
+#(for sortedOption in STRING_OPTION_ARRAY do
   )#extern StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# ;\n\n#(
 end
 )#//--------------------------------------------------------------------------------------------------
@@ -270,7 +270,7 @@ private func optionTypeSpecificImplementation (?@string TYPE_IDENTIFIER,
   result = """
 //--------------------------------------------------------------------------------------------------
 //                               Bool options
-#(for (sortedOption) in BOOL_OPTION_ARRAY do
+#(for sortedOption in BOOL_OPTION_ARRAY do
 )#//--------------------------------------------------------------------------------------------------
 
 BoolCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
@@ -290,7 +290,7 @@ GGS_bool GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.string
 #(end
 )#//--------------------------------------------------------------------------------------------------
 //                               U32 options
-#(for (sortedOption) in UINT_OPTION_ARRAY do
+#(for sortedOption in UINT_OPTION_ARRAY do
 )#//--------------------------------------------------------------------------------------------------
 
 UIntCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
@@ -311,7 +311,7 @@ GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!sortedOption.mIdentifier.s
 #(end
 )#//--------------------------------------------------------------------------------------------------
 //                              String options
-#(for (sortedOption) in STRING_OPTION_ARRAY do
+#(for sortedOption in STRING_OPTION_ARRAY do
 )#//--------------------------------------------------------------------------------------------------
 
 StringCommandLineOption gBuildOption_#(!sortedOption.mIdentifier.string.identifierRepresentation)# (
@@ -346,13 +346,13 @@ import SwiftUI
 //--------------------------------------------------------------------------------------------------
 
 fileprivate let SELECTED_COMPILER_TOOL_INDEX_PREFKEY = "selected.compiler.tool.index"
-#(for (sortedOption) in BOOL_OPTION_ARRAY do
+#(for sortedOption in BOOL_OPTION_ARRAY do
   )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
 end
-for (sortedOption) in UINT_OPTION_ARRAY do
+for sortedOption in UINT_OPTION_ARRAY do
   )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
 end
-for (sortedOption) in STRING_OPTION_ARRAY do
+for sortedOption in STRING_OPTION_ARRAY do
   )#fileprivate let #(!sortedOption.mIdentifier.string)#_PREFKEY = #(!("build-option:" + sortedOption.mIdentifier.string).utf8RepresentationEscapingQuestionMark)#\n#(
 end)#
 //--------------------------------------------------------------------------------------------------
@@ -371,21 +371,21 @@ struct OptionView : View {
   // Bool options
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#(for (sortedOption) in BOOL_OPTION_ARRAY do
+#(for sortedOption in BOOL_OPTION_ARRAY do
   )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : Bool = false\n#(
 end)#
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // UInt options (ATTENTION UINT ---> Int)
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#(for (sortedOption) in UINT_OPTION_ARRAY do
+#(for sortedOption in UINT_OPTION_ARRAY do
   )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : Int = 0\n#(
 end)#
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // String options
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#(for (sortedOption) in STRING_OPTION_ARRAY do
+#(for sortedOption in STRING_OPTION_ARRAY do
   )#  @AppStorage(#(!sortedOption.mIdentifier.string)#_PREFKEY) private var #(!sortedOption.mIdentifier.string)# : String = ""\n#(
 end)#
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -404,13 +404,13 @@ end)#
       }
       ScrollView {
         VStack (alignment: .leading) {
-#(for (sortedOption) in BOOL_OPTION_ARRAY do
+#(for sortedOption in BOOL_OPTION_ARRAY do
   )#          Toggle (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#, isOn: self.$#(!sortedOption.mIdentifier.string)#)\n#(
 end
-for (sortedOption) in UINT_OPTION_ARRAY do
+for sortedOption in UINT_OPTION_ARRAY do
   )#          HStack { Text (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", value: self.$#(!sortedOption.mIdentifier.string)#, format: .number.precision (.fractionLength (0))) }\n#(
 end
-for (sortedOption) in STRING_OPTION_ARRAY do
+for sortedOption in STRING_OPTION_ARRAY do
   )#          HStack { Text (#(!sortedOption.mExplanationString.string.utf8RepresentationEscapingQuestionMark)#) ; TextField ("", text: self.$#(!sortedOption.mIdentifier.string)#) }\n#(
 end
 )#        }.padding ()
@@ -455,12 +455,12 @@ func commandLineToolInvocation () -> CommandLineToolInvocation {
   let selectedCompilerIndex : Int = ud.integer (forKey: SELECTED_COMPILER_TOOL_INDEX_PREFKEY)
   let tool = compilerTools [selectedCompilerIndex].url
   var arguments = [String] ()
-#(for (sortedOption) in BOOL_OPTION_ARRAY do
+#(for sortedOption in BOOL_OPTION_ARRAY do
     )#  if ud.bool (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) {\n#(
     )#    arguments.append (#(!("--" + sortedOption.mInvocationString.string).utf8RepresentationEscapingQuestionMark)#)\n#(
     )#  }\n#(
 end
-for (sortedOption) in UINT_OPTION_ARRAY do
+for sortedOption in UINT_OPTION_ARRAY do
     )#  do{\n#(
     )#    let v : Int = ud.integer (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY)\n#(
     )#    if v != 0 {\n#(
@@ -468,7 +468,7 @@ for (sortedOption) in UINT_OPTION_ARRAY do
     )#    }\n#(
     )#  }\n#(
 end
-for (sortedOption) in STRING_OPTION_ARRAY do
+for sortedOption in STRING_OPTION_ARRAY do
     )#  do{\n#(
     )#    let v : String = ud.string (forKey: #(!sortedOption.mIdentifier.string)#_PREFKEY) ?? ""\n#(
     )#    if v != "" {\n#(

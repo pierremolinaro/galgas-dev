@@ -371,7 +371,7 @@ private func extensionGetterAsFunctionDeclaration (@string TYPE_NAME,
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!RETURN_TYPE_IDENTIFIER)# extensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const class GGS_#(!TYPE_NAME.identifierRepresentation)# & inObject#(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do (IDX)
+  for formalArg in FORMAL_ARGUMENT_LIST do (IDX)
     )#,\n#(!^
     if formalArg.mIsConstant then
       )#const class GGS_#( !formalArg.mFormalArgumentType.identifierRepresentation )# & constinArgument#(!IDX.string
@@ -398,7 +398,7 @@ private func extensionGetterDeclaration (@string CLASS_NAME,
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do
+  for formalArg in FORMAL_ARGUMENT_LIST do
     )#,\n#(!^
     if formalArg.mIsConstant then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -429,7 +429,7 @@ private func extensionGetterImplementation (@string CLASS_NAME,
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME.identifierRepresentation)# (#(?^)#const cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do
+  for formalArg in FORMAL_ARGUMENT_LIST do
     )#,\n#(!^
     if formalArg.mIsConstant then
       )#const GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -442,7 +442,7 @@ GGS_#(!RETURN_TYPE.identifierRepresentation)# callExtensionGetter_#(!GETTER_NAME
   GGS_#(!RETURN_TYPE.identifierRepresentation)# result ;
   if (nullptr != inObject) {
     result = inObject->getter_#(!GETTER_NAME.identifierRepresentation)# (#(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do
+  for formalArg in FORMAL_ARGUMENT_LIST do
     )#in_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#, #(
   end
   )#inCompiler COMMA_THERE) ;

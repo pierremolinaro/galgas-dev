@@ -307,7 +307,7 @@ private func extensionSetterAsFunctionDeclaration (@string TYPE_NAME,
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_#(!MODIFIER_NAME.identifierRepresentation)# (#(?^)#class GGS_#(!TYPE_NAME.identifierRepresentation)# & ioObject#(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do
+  for formalArg in FORMAL_ARGUMENT_LIST do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation

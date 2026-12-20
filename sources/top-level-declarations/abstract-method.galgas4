@@ -232,7 +232,7 @@ private func abstractExtensionMethodDeclaration (@string CLASS_NAME,
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#class cPtr_#(!CLASS_NAME.identifierRepresentation)# * inObject#(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do
+  for formalArg in FORMAL_ARGUMENT_LIST do
     )#,\n#(!^
     if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
       )#const class GGS_#(!formalArg.mFormalArgumentType.identifierRepresentation)# constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
@@ -277,7 +277,7 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#
   )#\n#(!^)#COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
 #(
-  for (formalArg) in FORMAL_ARGUMENT_LIST do
+  for formalArg in FORMAL_ARGUMENT_LIST do
     if formalArg.mFormalArgumentPassingMode == .argumentOut then
       )#  out_#(!formalArg.mFormalArgumentName.string.identifierRepresentation)#.drop () ;\n#(
     end
@@ -286,7 +286,7 @@ void callExtensionMethod_#(!METHOD_NAME.identifierRepresentation)# (#(?^)#cPtr_#
   if (nullptr != inObject) {
     macroValidSharedObject (inObject, cPtr_#(!RECEIVER_TYPE.definition.typeName.string.identifierRepresentation)#) ;
     inObject->method_#(!METHOD_NAME.identifierRepresentation)# (#(
-    for (formalArg) in FORMAL_ARGUMENT_LIST do
+    for formalArg in FORMAL_ARGUMENT_LIST do
       if formalArg.mFormalArgumentPassingMode == .argumentConstantIn then
         )#constin_#(!formalArg.mFormalArgumentName.string.identifierRepresentation
       elsif formalArg.mFormalArgumentPassingMode == .argumentInOut then

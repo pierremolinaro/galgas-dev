@@ -55,12 +55,6 @@ class Compiler : public SharedObject {
   private: bool mSentStringIsValid ;
   public: GGS_string sentString (void) const ;
 
-//--- Template String
-  protected: String mTemplateString ;
-  protected: LocationInSource mTemplateStringLocation ;
-  public: GGS_string retrieveAndResetTemplateString (void) ;
-  public: void resetTemplateString (void) ;
-
 //--- Handling current character and its location
   private: SourceTextInString mSourceText ;
   protected: LocationInSource mCurrentLocation ;

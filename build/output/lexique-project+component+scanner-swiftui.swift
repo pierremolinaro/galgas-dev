@@ -227,7 +227,7 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
                                                    editedRange inEditedRange : NSRange,
                                                    changeInLength inDelta : Int,
                                                    popMenuItems ioPopupMenuItems : inout [IdentifiableAttributedString]) {
- //   Swift.print ("performLexicalAnalysisAndColoring \(inEditedRange), delta \(inDelta), \(self.mTokenArray.count) tokens")
+    if self.mDebug { Swift.print ("performLexicalAnalysisAndColoring \(inEditedRange), delta \(inDelta), \(self.mTokenArray.count) tokens") }
     let nsString = inTextStorage.string as NSString
   //---
     var savedTokenCount = 0
@@ -338,15 +338,11 @@ class ScannerFor_projectComponentScanner : AbstractScanner {
         idx += 1
         if token.range.lowerBound >= modifiedRange.upperBound {
           stop = true
-          if self.mVerboseDebug { Swift.print (" Stop at \(idx - 1)") }
         }else if token.range.upperBound > modifiedRange.lowerBound {
           let styleIndex = Int (self.styleIndexFor (token: token.tokenCode))
-          if styleIndex > 0, styleIndex < self.mLexicalStyleSnapShot.mAttributeArray.count,
+          if styleIndex > 0, styleIndex < self.mLexicalStyleSnapShot.mAttributeArray.count, // §
              let attributes = self.mLexicalStyleSnapShot.mAttributeArray [styleIndex - 1] {
             inTextStorage.addAttributes (attributes, range: token.range)
-            if self.mVerboseDebug { Swift.print (" Apply at \(idx - 1)") }
-          }else{
-            if self.mVerboseDebug { Swift.print (" Ignore at \(idx - 1), styleIndex \(styleIndex), \(self.mLexicalStyleSnapShot.mAttributeArray.count)") }
           }
         }
       }

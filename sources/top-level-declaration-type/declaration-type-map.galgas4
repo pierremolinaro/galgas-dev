@@ -846,7 +846,7 @@ class DownEnumerator_#(!TYPE_IDENTIFIER)# final {
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
 #(
-  for (entry) in ENUMERATION_DESCRIPTOR_LIST do
+  for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#  public: class GGS_#(!entry.mEnumeratedType.identifierRepresentation)# current_#(!entry.mEnumerationName.identifierRepresentation)# (LOCATION_ARGS) const ;\n\n#(
   end
   if not ENUMERATED_OBJECT_TYPE.isNull then
@@ -874,7 +874,7 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
 #(
-  for (entry) in ENUMERATION_DESCRIPTOR_LIST do
+  for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#  public: class GGS_#(!entry.mEnumeratedType.identifierRepresentation)# current_#(!entry.mEnumerationName.identifierRepresentation)# (LOCATION_ARGS) const ;\n#(
   end
   if not ENUMERATED_OBJECT_TYPE.isNull then
@@ -1187,7 +1187,7 @@ GGS_#(!OPTIONAL_ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscrip
     }else{
       GGS_#(!ELEMENT_TYPE_IDENTIFIER)# element ;
       element.mProperty_lkey = info->mProperty_lkey ;
-#(  for (property) in PROPERTY_LIST do
+#(  for property in PROPERTY_LIST do
      )#      element.mProperty_#(!property.name.string.identifierRepresentation)# = info->mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
    end
 )#      result = element ;
@@ -1196,7 +1196,7 @@ GGS_#(!OPTIONAL_ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscrip
   return result ;
 }
 
-#(for (entry) in SEARCH_SUBCRIPT_LIST do
+#(for entry in SEARCH_SUBCRIPT_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_#(!entry.mName.string.identifierRepresentation)# (#(?^)#const GGS_lstring & inLKey,
@@ -1245,17 +1245,17 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_overriddenMap (#(?^)#C
   return result ;
 }
 
-#(for (entry) in INSERT_SETTER_LIST do
+#(for entry in INSERT_SETTER_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::setter_#(!entry.mInsertMethodName.string.identifierRepresentation)# (#(?^)#GGS_lstring inLKey#(
-for (property) in PROPERTY_LIST do (IDX)
+for property in PROPERTY_LIST do (IDX)
 )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# inArgument#(!IDX.string
 end
 )#,\n #(!^)#Compiler * inCompiler
   #(!^)#COMMA_LOCATION_ARGS) {
   const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# element (inLKey#(
-  for (*) in PROPERTY_LIST do (IDX) )#, inArgument#(!IDX.string end)#) ;
+  for * in PROPERTY_LIST do (IDX) )#, inArgument#(!IDX.string end)#) ;
   const char * kInsertErrorMessage = #(!entry.mErrorMessage.string.utf8RepresentationEscapingQuestionMark)# ;
 #(
 if entry.mShadowErrorMessage.string.count == 0 then
@@ -1268,11 +1268,11 @@ if entry.mShadowErrorMessage.string.count == 0 then
 
 #(end
 
-for (entry) in SEARCH_METHOD_LIST do
+for entry in SEARCH_METHOD_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::method_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_lstring inLKey#(
-  for (property) in PROPERTY_LIST
+  for property in PROPERTY_LIST
     do (IDX) )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# & outArgument#(!IDX.string
   end
   )#,\n #(!^)#Compiler * inCompiler
@@ -1289,11 +1289,11 @@ void GGS_#(!TYPE_IDENTIFIER)#::method_#(!entry.mName.string.identifierRepresenta
     }
   }
   if (info.isNil ()) {
-#(for (*) in PROPERTY_LIST do (IDX)
+#(for * in PROPERTY_LIST do (IDX)
     )#    outArgument#(!IDX.string)#.drop () ;\n#(
   end
 )#  }else{
-#(for (property) in PROPERTY_LIST do (IDX)
+#(for property in PROPERTY_LIST do (IDX)
     )#    outArgument#(!IDX.string)# = info->mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
   end
 )#  }
@@ -1301,10 +1301,10 @@ void GGS_#(!TYPE_IDENTIFIER)#::method_#(!entry.mName.string.identifierRepresenta
 #(
 end
 
-for (entry) in REMOVE_SETTER_LIST do
+for entry in REMOVE_SETTER_LIST do
   )#//--------------------------------------------------------------------------------------------------\n\n#(
   )#void GGS_#(!TYPE_IDENTIFIER)#::setter_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_lstring inLKey#(
-  for (property) in PROPERTY_LIST do (IDX)
+  for property in PROPERTY_LIST do (IDX)
     )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# & outArgument#(!IDX.string
   end
   )#,\n #(!^)#Compiler * inCompiler#(
@@ -1322,11 +1322,11 @@ for (entry) in REMOVE_SETTER_LIST do
     }
   }
   if (info.isNil ()) {
-#(for (*) in PROPERTY_LIST do (IDX)
+#(for * in PROPERTY_LIST do (IDX)
     )#    outArgument#(!IDX.string)#.drop () ;\n#(
   end
 )#  }else{
-#(for (property) in PROPERTY_LIST do (IDX)
+#(for property in PROPERTY_LIST do (IDX)
     )#    outArgument#(!IDX.string)# = info->mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
   end
 )#  }
@@ -1335,7 +1335,7 @@ for (entry) in REMOVE_SETTER_LIST do
 end
 
 
-for (entry) in REPLACE_SETTER_LIST do
+for entry in REPLACE_SETTER_LIST do
   )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::setter_#(!entry.mName.string.identifierRepresentation)# (#(?^)#GGS_#(!ELEMENT_TYPE_IDENTIFIER)# inElement,
@@ -1366,12 +1366,12 @@ end
 if HAS_INSERT_OR_REPLACE then
   )#//--------------------------------------------------------------------------------------------------\n\n#(
   )#void GGS_#(!TYPE_IDENTIFIER)#::setter_insertOrReplace (#(?^)#GGS_lstring inLKey#(
-  for (property) in PROPERTY_LIST
+  for property in PROPERTY_LIST
     do (IDX) )#,\n#(!^)#GGS_#(!property.typeEntry.identifierRepresentation)# inArgument#(!IDX.string
   end
   )#\n #(!^)#COMMA_LOCATION_ARGS) {
   const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# element (inLKey#(
-  for (*) in PROPERTY_LIST do (IDX) )#, inArgument#(!IDX.string end)#) ;
+  for * in PROPERTY_LIST do (IDX) )#, inArgument#(!IDX.string end)#) ;
   OptionalSharedRef <GenericMapNode <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
@@ -1381,7 +1381,7 @@ if HAS_INSERT_OR_REPLACE then
 #(
 end
 
-for (property) in PROPERTY_LIST do
+for property in PROPERTY_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!property.typeEntry.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::getter_#(!property.name.string.identifierRepresentation)#ForKey (#(?^)#const GGS_string & inKey,
@@ -1404,7 +1404,7 @@ GGS_#(!property.typeEntry.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::g
 }
 #(end
 
-for (property) in PROPERTY_LIST do
+for property in PROPERTY_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::setter_set#(!property.name.string.capitalizingFirstCharacter.identifierRepresentation)#ForKey (#(?^)#GGS_#(!property.typeEntry.identifierRepresentation)# inValue,
@@ -1450,7 +1450,7 @@ static void GGS_#(!TYPE_IDENTIFIER)#_internalDescription (const GenericArray <Sh
     ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
     ioString.appendString ("'") ;
 #(
-for (property) in PROPERTY_LIST do
+for property in PROPERTY_LIST do
 )#    ioString.appendNewLine () ;
     ioString.appendStringMultiple ("| ", inIndentation + 2) ;
     ioString.appendString ("#(!property.name.string)#:") ;
@@ -1530,7 +1530,7 @@ GGS_lstring DownEnumerator_#(!TYPE_IDENTIFIER)#::current_lkey (LOCATION_ARGS) co
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
-#(for (property) in PROPERTY_LIST do
+#(for property in PROPERTY_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!property.typeEntry.identifierRepresentation)# DownEnumerator_#(!TYPE_IDENTIFIER)#::current_#(!property.name.string.identifierRepresentation)# (LOCATION_ARGS) const {
@@ -1561,7 +1561,7 @@ GGS_lstring UpEnumerator_#(!TYPE_IDENTIFIER)#::current_lkey (LOCATION_ARGS) cons
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
-#(for (property) in PROPERTY_LIST do
+#(for property in PROPERTY_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!property.typeEntry.identifierRepresentation)# UpEnumerator_#(!TYPE_IDENTIFIER)#::current_#(!property.name.string.identifierRepresentation)# (LOCATION_ARGS) const {

@@ -478,7 +478,7 @@ private func xcodeproj (?@string PROJECT_REF,
 
   /*------------------------------------------------------------------ PBXBuildFile */
 #(
-for (build) in BUILD_FILE_LIST do
+for build in BUILD_FILE_LIST do
 )#  #(!build.mBuildReference)# /* #(!build.mFileName)# */ = {\n#(
 )#    isa = PBXBuildFile;\n#(
 )#    fileRef = #(!build.mFileReference)# ;\n#(
@@ -487,7 +487,7 @@ for (build) in BUILD_FILE_LIST do
 end
 )#  /*------------------------------------------------------------------ PBXFileReference */
 #(
-for (entry) in C_FILE_LIST do
+for entry in C_FILE_LIST do
 )#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    fileEncoding = 4;\n#(
@@ -497,7 +497,7 @@ for (entry) in C_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in CPP_FILE_LIST do
+for entry in CPP_FILE_LIST do
 )#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    fileEncoding = 4;\n#(
@@ -507,7 +507,7 @@ for (entry) in CPP_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in SWIFT_FILE_LIST do
+for entry in SWIFT_FILE_LIST do
 )#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    fileEncoding = 4;\n#(
@@ -517,7 +517,7 @@ for (entry) in SWIFT_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-//for (entry) in M_FILE_LIST do
+//for entry in M_FILE_LIST do
 //)#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 //)#    isa = PBXFileReference;\n#(
 //)#    fileEncoding = 4;\n#(
@@ -527,7 +527,7 @@ end
 //)#    sourceTree = "<group>";\n#(
 //)#  };\n\n#(
 //end
-//for (entry) in MM_FILE_LIST do
+//for entry in MM_FILE_LIST do
 //)#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 //)#    isa = PBXFileReference;\n#(
 //)#    fileEncoding = 4;\n#(
@@ -537,7 +537,7 @@ end
 //)#    sourceTree = "<group>";\n#(
 //)#  };\n\n#(
 //end
-for (entry) in HEADER_FILE_LIST do
+for entry in HEADER_FILE_LIST do
 )#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    fileEncoding = 4;\n#(
@@ -547,7 +547,7 @@ for (entry) in HEADER_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in FRAMEWORK_FILE_LIST do
+for entry in FRAMEWORK_FILE_LIST do
 )#  #(!entry.mValue0)# /* #(!entry.mValue1)# */ = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    lastKnownFileType = wrapper.framework;\n#(
@@ -556,7 +556,7 @@ for (entry) in FRAMEWORK_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
 )#  #(!tool.mProductFileReference)# = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    explicitFileType = "compiled.mach-o.executable";\n#(
@@ -565,7 +565,7 @@ for (tool) in TOOL_TARGET_LIST do
 )#    sourceTree = BUILT_PRODUCTS_DIR;\n#(
 )#  };\n\n#(
 end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#  #(!app.mProductFileReference)# = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    explicitFileType = "compiled.mach-o.executable";\n#(
@@ -574,7 +574,7 @@ for (app) in APP_TARGET_LIST do
 )#    sourceTree = BUILT_PRODUCTS_DIR;\n#(
 )#  };\n\n#(
 end
-for (entry) in PLIST_FILE_LIST do
+for entry in PLIST_FILE_LIST do
 )#  #(!entry.mValue0)# = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    fileEncoding = 4;\n#(
@@ -584,7 +584,7 @@ for (entry) in PLIST_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in XIB_FILE_LIST do
+for entry in XIB_FILE_LIST do
 )#  #(!entry.mValue0)# = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    fileEncoding = 4;\n#(
@@ -594,7 +594,7 @@ for (entry) in XIB_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in TIFF_FILE_LIST do
+for entry in TIFF_FILE_LIST do
 )#  #(!entry.mValue0)# = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    lastKnownFileType = image.tiff;\n#(
@@ -603,7 +603,7 @@ for (entry) in TIFF_FILE_LIST do
 )#    sourceTree = "<group>";\n#(
 )#  };\n\n#(
 end
-for (entry) in ICNS_FILE_LIST do
+for entry in ICNS_FILE_LIST do
 )#  #(!entry.mValue0)# = {\n#(
 )#    isa = PBXFileReference;\n#(
 )#    lastKnownFileType = image.icns;\n#(
@@ -615,13 +615,13 @@ end
 )#  /*------------------------------------------------------------------ PBXFrameworksBuildPhase */
 
 #(
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
   if tool.mFrameworksFileRefList.count > 0 then
     )#  #(!tool.mFrameworkBuildPhaseRef)# = {\n#(
     )#    isa = PBXFrameworksBuildPhase;\n#(
     )#    buildActionMask = 2147483647;\n#(
     )#    files = (\n#(
-    for (mValue) in tool.mFrameworksFileRefList do
+    for mValue in tool.mFrameworksFileRefList do
       )#      #(!mValue)#,\n#(
     end
     )#    );\n#(
@@ -629,12 +629,12 @@ for (tool) in TOOL_TARGET_LIST do
     )#  };\n\n#(
   end
 end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
   )#  #(!app.mFrameworkBuildPhaseRef)# = {\n#(
   )#    isa = PBXFrameworksBuildPhase;\n#(
   )#    buildActionMask = 2147483647;\n#(
   )#    files = (\n#(
-  for (mValue) in app.mFrameworksFileRefList do
+  for mValue in app.mFrameworksFileRefList do
     )#      #(!mValue)#,\n#(
   end
   )#    );\n#(
@@ -661,7 +661,7 @@ end
     isa = PBXGroup;
     children = (
 #(
-for (mValue) in MAIN_GROUP_CHILDREN_REFS do
+for mValue in MAIN_GROUP_CHILDREN_REFS do
   )#      #(!mValue)#,\n#(
 end
 )#    );
@@ -670,7 +670,7 @@ end
 
   /*------------------------------------------------------------------ PBXNativeTarget */
 #(
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
 )#  #(!tool.mTargetRef)# /* #(!tool.mTargetName)# */ = {
     isa = PBXNativeTarget;
     buildConfigurationList = #(!tool.mBuildConfigurationListRef)# ;
@@ -694,7 +694,7 @@ for (tool) in TOOL_TARGET_LIST do
  
 #(
 end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#  #(!app.mTargetRef)# /* #(!app.mTargetName)# */ = {
     isa = PBXNativeTarget;
     buildConfigurationList = #(!app.mBuildConfigurationListRef)# ;
@@ -707,7 +707,7 @@ for (app) in APP_TARGET_LIST do
     );
     dependencies = (
 #(
-for (entry) in app.mDependentTargets do
+for entry in app.mDependentTargets do
   )#      #(!entry.mValue0)# ,\n#(
 end
 )#    );
@@ -731,10 +731,10 @@ end
    projectRoot = "";
    targets = (
 #(
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
 )#    #(!tool.mTargetRef)#, \n#(
 end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#    #(!app.mTargetRef)#, \n#(
 end
 )#   );
@@ -743,12 +743,12 @@ end
   /*------------------------------------------------------------------ PBXResourcesBuildPhase */
 
 #(
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#  #(!app.mResourceBuildRef)# /* Resources */ = {\n#(
 )#    isa = PBXResourcesBuildPhase;\n#(
 )#    buildActionMask = 2147483647;\n#(
 )#    files = (\n#(
-for (mValue) in app.mResourceFileBuildRefs do
+for mValue in app.mResourceFileBuildRefs do
 )#      #(!mValue)#,\n#(
 end
 )#    );\n#(
@@ -757,26 +757,26 @@ end
 end
 )#  /*------------------------------------------------------------------ PBXSourcesBuildPhase */
 #(
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
 )#    #(!tool.mBuildPhaseRef)# /* Sources */ = {
       isa = PBXSourcesBuildPhase;
       buildActionMask = 2147483647;
       files = (
 #(
-for (mValue) in tool.mBuildPhaseRefList do
+for mValue in tool.mBuildPhaseRefList do
 )#        #(!mValue)#,\n#(
 end
 )#      );
       runOnlyForDeploymentPostprocessing = 0;
     };
 #(end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#    #(!app.mBuildPhaseRef)# /* Sources */ = {
       isa = PBXSourcesBuildPhase;
       buildActionMask = 2147483647;
       files = (
 #(
-for (mValue) in app.mBuildPhaseRefList do
+for mValue in app.mBuildPhaseRefList do
 )#        #(!mValue)#,\n#(
 end
 )#      );
@@ -788,8 +788,8 @@ end
   /*------------------------------------------------------------------ PBXTargetDependency */
  
 #(
-for (app) in APP_TARGET_LIST do
-  for (entry) in app.mDependentTargets do
+for app in APP_TARGET_LIST do
+  for entry in app.mDependentTargets do
     )#  #(!entry.mValue0)# = {\n#(
     )#    isa = PBXTargetDependency;\n#(
     )#    target = #(!entry.mValue1)#;\n#(
@@ -811,7 +811,7 @@ end
         SWIFT_STRICT_CONCURRENCY = complete;
         SWIFT_VERSION = 6.0;
 #(
-for (mValue) in DEFAULT_CONFIGURATION_SETTING_LIST do
+for mValue in DEFAULT_CONFIGURATION_SETTING_LIST do
 )#      #(!mValue)# ;\n#(
 end
 )#    };
@@ -819,12 +819,12 @@ end
   };
 
 #(
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
 )#    #(!tool.mBuildConfigurationRef)# /* Default */ = {\n#(
 )#      isa = XCBuildConfiguration;\n#(
 )#      buildSettings = {\n#(
 )#        ONLY_ACTIVE_ARCH = NO;\n#(
-for (mValue) in tool.mBuildConfigurationSettingList do
+for mValue in tool.mBuildConfigurationSettingList do
 )#      #(!mValue)# ;\n#(
 end
 )#      PRODUCT_NAME = #(!tool.mProductFileName.utf8RepresentationEscapingQuestionMark)# ;\n#(
@@ -832,11 +832,11 @@ end
 )#    name = Default;\n#(
 )#  };\n\n#(
 end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#    #(!app.mBuildConfigurationRef)# /* Default */ = {\n#(
 )#      isa = XCBuildConfiguration;\n#(
 )#      buildSettings = {\n#(
-for (mValue) in app.mBuildConfigurationSettingList do
+for mValue in app.mBuildConfigurationSettingList do
 )#      #(!mValue)# ;\n#(
 end
 )#      INFOPLIST_FILE = "Info.plist";\n#(
@@ -860,7 +860,7 @@ end
     };
 
 #(
-for (tool) in TOOL_TARGET_LIST do
+for tool in TOOL_TARGET_LIST do
 )#    #(!tool.mBuildConfigurationListRef)# /* Default */ = {
       isa = XCConfigurationList;
       buildConfigurations = (
@@ -872,7 +872,7 @@ for (tool) in TOOL_TARGET_LIST do
 
 #(
 end
-for (app) in APP_TARGET_LIST do
+for app in APP_TARGET_LIST do
 )#    #(!app.mBuildConfigurationListRef)# /* Default */ = {
       isa = XCConfigurationList;
       buildConfigurations = (

@@ -358,7 +358,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_UNUSED
   return GGS_#(!TYPE_IDENTIFIER)# (0) ;
 }
 
-#(for (mValue) in SLOT_LIST do (idx)
+#(for mValue in SLOT_LIST do (idx)
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!mValue.string.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
@@ -504,7 +504,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
     ioString.appendCString (" not built") ;
   }else{
 #(
-for (mValue) in SLOT_LIST do (idx)
+for mValue in SLOT_LIST do (idx)
    )#    if ((mFlags & (uint64_t (1) << #(!idx.string)#)) != 0) {\n#(
    )#      ioString.appendCString (" #(!mValue.string)#") ;\n#(
    )#    }\n#(

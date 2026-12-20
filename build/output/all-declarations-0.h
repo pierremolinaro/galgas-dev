@@ -29,7 +29,6 @@ class DownEnumerator__5B_actualParameterAST_5D_ final {
 
 //--- Current element access
   public: class GGS_actualParameterAST current (LOCATION_ARGS) const ;
-  public: class GGS_actualParameterAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_actualParameterAST> mSharedArray ;
@@ -58,7 +57,6 @@ class UpEnumerator__5B_actualParameterAST_5D_ final {
 
 //--- Current element access
   public: class GGS_actualParameterAST current (LOCATION_ARGS) const ;
-  public: class GGS_actualParameterAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_actualParameterAST> mSharedArray ;
@@ -78,6 +76,10 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_actualParameterAST_5D_ (const GGS__5B_actualParameterAST_5D_ & inSource) ;
   public: GGS__5B_actualParameterAST_5D_ & operator = (const GGS__5B_actualParameterAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_actualParameterAST_5D_ ;
+ friend class DownEnumerator__5B_actualParameterAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -180,9 +182,6 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_actualParameterAST_5D_ ;
-  friend class DownEnumerator__5B_actualParameterAST_5D_ ;
 
 } ;
 
@@ -316,7 +315,6 @@ class DownEnumerator__5B_semanticInstructionForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_semanticInstructionForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_semanticInstructionForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_semanticInstructionForGeneration> mSharedArray ;
@@ -345,7 +343,6 @@ class UpEnumerator__5B_semanticInstructionForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_semanticInstructionForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_semanticInstructionForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_semanticInstructionForGeneration> mSharedArray ;
@@ -365,6 +362,10 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
 //--------------------------------- Handle copy
   public: GGS__5B_semanticInstructionForGeneration_5D_ (const GGS__5B_semanticInstructionForGeneration_5D_ & inSource) ;
   public: GGS__5B_semanticInstructionForGeneration_5D_ & operator = (const GGS__5B_semanticInstructionForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_semanticInstructionForGeneration_5D_ ;
+ friend class DownEnumerator__5B_semanticInstructionForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -467,9 +468,6 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_semanticInstructionForGeneration_5D_ ;
-  friend class DownEnumerator__5B_semanticInstructionForGeneration_5D_ ;
 
 } ;
 
@@ -593,7 +591,6 @@ class DownEnumerator__5B_actualParameterForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_actualParameterForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_actualParameterForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_actualParameterForGeneration> mSharedArray ;
@@ -622,7 +619,6 @@ class UpEnumerator__5B_actualParameterForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_actualParameterForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_actualParameterForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_actualParameterForGeneration> mSharedArray ;
@@ -642,6 +638,10 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_actualParameterForGeneration_5D_ (const GGS__5B_actualParameterForGeneration_5D_ & inSource) ;
   public: GGS__5B_actualParameterForGeneration_5D_ & operator = (const GGS__5B_actualParameterForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_actualParameterForGeneration_5D_ ;
+ friend class DownEnumerator__5B_actualParameterForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -744,9 +744,6 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_actualParameterForGeneration_5D_ ;
-  friend class DownEnumerator__5B_actualParameterForGeneration_5D_ ;
 
 } ;
 
@@ -1147,7 +1144,6 @@ class DownEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final {
 
 //--- Current element access
   public: class GGS_abstractSyntaxInstructionForGrammarAnalysis current (LOCATION_ARGS) const ;
-  public: class GGS_abstractSyntaxInstructionForGrammarAnalysis current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_abstractSyntaxInstructionForGrammarAnalysis> mSharedArray ;
@@ -1176,7 +1172,6 @@ class UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final {
 
 //--- Current element access
   public: class GGS_abstractSyntaxInstructionForGrammarAnalysis current (LOCATION_ARGS) const ;
-  public: class GGS_abstractSyntaxInstructionForGrammarAnalysis current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_abstractSyntaxInstructionForGrammarAnalysis> mSharedArray ;
@@ -1196,6 +1191,10 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
 //--------------------------------- Handle copy
   public: GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ (const GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inSource) ;
   public: GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & operator = (const GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ;
+ friend class DownEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1298,9 +1297,6 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ;
-  friend class DownEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ ;
 
 } ;
 
@@ -2325,7 +2321,6 @@ class DownEnumerator__5B_fixitElementAST_5D_ final {
 
 //--- Current element access
   public: class GGS_fixitElementAST current (LOCATION_ARGS) const ;
-  public: class GGS_fixitElementAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_fixitElementAST> mSharedArray ;
@@ -2354,7 +2349,6 @@ class UpEnumerator__5B_fixitElementAST_5D_ final {
 
 //--- Current element access
   public: class GGS_fixitElementAST current (LOCATION_ARGS) const ;
-  public: class GGS_fixitElementAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_fixitElementAST> mSharedArray ;
@@ -2374,6 +2368,10 @@ class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_fixitElementAST_5D_ (const GGS__5B_fixitElementAST_5D_ & inSource) ;
   public: GGS__5B_fixitElementAST_5D_ & operator = (const GGS__5B_fixitElementAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_fixitElementAST_5D_ ;
+ friend class DownEnumerator__5B_fixitElementAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -2476,9 +2474,6 @@ class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_fixitElementAST_5D_ ;
-  friend class DownEnumerator__5B_fixitElementAST_5D_ ;
 
 } ;
 
@@ -3224,7 +3219,6 @@ class DownEnumerator__5B_fixitElementForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_fixitElementForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_fixitElementForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_fixitElementForGeneration> mSharedArray ;
@@ -3253,7 +3247,6 @@ class UpEnumerator__5B_fixitElementForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_fixitElementForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_fixitElementForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_fixitElementForGeneration> mSharedArray ;
@@ -3273,6 +3266,10 @@ class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_fixitElementForGeneration_5D_ (const GGS__5B_fixitElementForGeneration_5D_ & inSource) ;
   public: GGS__5B_fixitElementForGeneration_5D_ & operator = (const GGS__5B_fixitElementForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_fixitElementForGeneration_5D_ ;
+ friend class DownEnumerator__5B_fixitElementForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -3375,9 +3372,6 @@ class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_fixitElementForGeneration_5D_ ;
-  friend class DownEnumerator__5B_fixitElementForGeneration_5D_ ;
 
 } ;
 
@@ -3554,7 +3548,6 @@ class DownEnumerator__5B_formalParameterSignatureElement_5D_ final {
 
 //--- Current element access
   public: class GGS_formalParameterSignatureElement current (LOCATION_ARGS) const ;
-  public: class GGS_formalParameterSignatureElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_formalParameterSignatureElement> mSharedArray ;
@@ -3583,7 +3576,6 @@ class UpEnumerator__5B_formalParameterSignatureElement_5D_ final {
 
 //--- Current element access
   public: class GGS_formalParameterSignatureElement current (LOCATION_ARGS) const ;
-  public: class GGS_formalParameterSignatureElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_formalParameterSignatureElement> mSharedArray ;
@@ -3603,6 +3595,10 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
 //--------------------------------- Handle copy
   public: GGS__5B_formalParameterSignatureElement_5D_ (const GGS__5B_formalParameterSignatureElement_5D_ & inSource) ;
   public: GGS__5B_formalParameterSignatureElement_5D_ & operator = (const GGS__5B_formalParameterSignatureElement_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_formalParameterSignatureElement_5D_ ;
+ friend class DownEnumerator__5B_formalParameterSignatureElement_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -3705,9 +3701,6 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_formalParameterSignatureElement_5D_ ;
-  friend class DownEnumerator__5B_formalParameterSignatureElement_5D_ ;
 
 } ;
 
@@ -6358,7 +6351,6 @@ class DownEnumerator__5B_projectBuildOption_5D_ final {
 
 //--- Current element access
   public: class GGS_projectBuildOption current (LOCATION_ARGS) const ;
-  public: class GGS_projectBuildOption current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_projectBuildOption> mSharedArray ;
@@ -6387,7 +6379,6 @@ class UpEnumerator__5B_projectBuildOption_5D_ final {
 
 //--- Current element access
   public: class GGS_projectBuildOption current (LOCATION_ARGS) const ;
-  public: class GGS_projectBuildOption current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_projectBuildOption> mSharedArray ;
@@ -6407,6 +6398,10 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_projectBuildOption_5D_ (const GGS__5B_projectBuildOption_5D_ & inSource) ;
   public: GGS__5B_projectBuildOption_5D_ & operator = (const GGS__5B_projectBuildOption_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_projectBuildOption_5D_ ;
+ friend class DownEnumerator__5B_projectBuildOption_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -6509,9 +6504,6 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_projectBuildOption_5D_ ;
-  friend class DownEnumerator__5B_projectBuildOption_5D_ ;
 
 } ;
 
@@ -6540,7 +6532,6 @@ class DownEnumerator__5B_projectBuildSource_5D_ final {
 
 //--- Current element access
   public: class GGS_projectBuildSource current (LOCATION_ARGS) const ;
-  public: class GGS_projectBuildSource current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_projectBuildSource> mSharedArray ;
@@ -6569,7 +6560,6 @@ class UpEnumerator__5B_projectBuildSource_5D_ final {
 
 //--- Current element access
   public: class GGS_projectBuildSource current (LOCATION_ARGS) const ;
-  public: class GGS_projectBuildSource current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_projectBuildSource> mSharedArray ;
@@ -6589,6 +6579,10 @@ class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_projectBuildSource_5D_ (const GGS__5B_projectBuildSource_5D_ & inSource) ;
   public: GGS__5B_projectBuildSource_5D_ & operator = (const GGS__5B_projectBuildSource_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_projectBuildSource_5D_ ;
+ friend class DownEnumerator__5B_projectBuildSource_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -6691,9 +6685,6 @@ class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_projectBuildSource_5D_ ;
-  friend class DownEnumerator__5B_projectBuildSource_5D_ ;
 
 } ;
 
@@ -7745,7 +7736,6 @@ class DownEnumerator__5B_overrideKind_5D_ final {
 
 //--- Current element access
   public: class GGS_overrideKind current (LOCATION_ARGS) const ;
-  public: class GGS_overrideKind current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_overrideKind> mSharedArray ;
@@ -7774,7 +7764,6 @@ class UpEnumerator__5B_overrideKind_5D_ final {
 
 //--- Current element access
   public: class GGS_overrideKind current (LOCATION_ARGS) const ;
-  public: class GGS_overrideKind current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_overrideKind> mSharedArray ;
@@ -7794,6 +7783,10 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_overrideKind_5D_ (const GGS__5B_overrideKind_5D_ & inSource) ;
   public: GGS__5B_overrideKind_5D_ & operator = (const GGS__5B_overrideKind_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_overrideKind_5D_ ;
+ friend class DownEnumerator__5B_overrideKind_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -7896,9 +7889,6 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_overrideKind_5D_ ;
-  friend class DownEnumerator__5B_overrideKind_5D_ ;
 
 } ;
 
@@ -7927,7 +7917,6 @@ class DownEnumerator__5B_scopeLocalVarMap_5D_ final {
 
 //--- Current element access
   public: class GGS_scopeLocalVarMap current (LOCATION_ARGS) const ;
-  public: class GGS_scopeLocalVarMap current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_scopeLocalVarMap> mSharedArray ;
@@ -7956,7 +7945,6 @@ class UpEnumerator__5B_scopeLocalVarMap_5D_ final {
 
 //--- Current element access
   public: class GGS_scopeLocalVarMap current (LOCATION_ARGS) const ;
-  public: class GGS_scopeLocalVarMap current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_scopeLocalVarMap> mSharedArray ;
@@ -7976,6 +7964,10 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_scopeLocalVarMap_5D_ (const GGS__5B_scopeLocalVarMap_5D_ & inSource) ;
   public: GGS__5B_scopeLocalVarMap_5D_ & operator = (const GGS__5B_scopeLocalVarMap_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_scopeLocalVarMap_5D_ ;
+ friend class DownEnumerator__5B_scopeLocalVarMap_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -8078,9 +8070,6 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_scopeLocalVarMap_5D_ ;
-  friend class DownEnumerator__5B_scopeLocalVarMap_5D_ ;
 
 } ;
 
@@ -9378,7 +9367,6 @@ class DownEnumerator__5B_semanticInstructionAST_5D_ final {
 
 //--- Current element access
   public: class GGS_semanticInstructionAST current (LOCATION_ARGS) const ;
-  public: class GGS_semanticInstructionAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_semanticInstructionAST> mSharedArray ;
@@ -9407,7 +9395,6 @@ class UpEnumerator__5B_semanticInstructionAST_5D_ final {
 
 //--- Current element access
   public: class GGS_semanticInstructionAST current (LOCATION_ARGS) const ;
-  public: class GGS_semanticInstructionAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_semanticInstructionAST> mSharedArray ;
@@ -9427,6 +9414,10 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_semanticInstructionAST_5D_ (const GGS__5B_semanticInstructionAST_5D_ & inSource) ;
   public: GGS__5B_semanticInstructionAST_5D_ & operator = (const GGS__5B_semanticInstructionAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_semanticInstructionAST_5D_ ;
+ friend class DownEnumerator__5B_semanticInstructionAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -9529,9 +9520,6 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_semanticInstructionAST_5D_ ;
-  friend class DownEnumerator__5B_semanticInstructionAST_5D_ ;
 
 } ;
 
@@ -9873,7 +9861,6 @@ class DownEnumerator__5B_CommaSeparatedExpressionElement_5D_ final {
 
 //--- Current element access
   public: class GGS_CommaSeparatedExpressionElement current (LOCATION_ARGS) const ;
-  public: class GGS_CommaSeparatedExpressionElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_CommaSeparatedExpressionElement> mSharedArray ;
@@ -9902,7 +9889,6 @@ class UpEnumerator__5B_CommaSeparatedExpressionElement_5D_ final {
 
 //--- Current element access
   public: class GGS_CommaSeparatedExpressionElement current (LOCATION_ARGS) const ;
-  public: class GGS_CommaSeparatedExpressionElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_CommaSeparatedExpressionElement> mSharedArray ;
@@ -9922,6 +9908,10 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
 //--------------------------------- Handle copy
   public: GGS__5B_CommaSeparatedExpressionElement_5D_ (const GGS__5B_CommaSeparatedExpressionElement_5D_ & inSource) ;
   public: GGS__5B_CommaSeparatedExpressionElement_5D_ & operator = (const GGS__5B_CommaSeparatedExpressionElement_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_CommaSeparatedExpressionElement_5D_ ;
+ friend class DownEnumerator__5B_CommaSeparatedExpressionElement_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -10024,9 +10014,6 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_CommaSeparatedExpressionElement_5D_ ;
-  friend class DownEnumerator__5B_CommaSeparatedExpressionElement_5D_ ;
 
 } ;
 
@@ -10226,7 +10213,6 @@ class DownEnumerator__5B_ifTestForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_ifTestForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_ifTestForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_ifTestForGeneration> mSharedArray ;
@@ -10255,7 +10241,6 @@ class UpEnumerator__5B_ifTestForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_ifTestForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_ifTestForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_ifTestForGeneration> mSharedArray ;
@@ -10275,6 +10260,10 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_ifTestForGeneration_5D_ (const GGS__5B_ifTestForGeneration_5D_ & inSource) ;
   public: GGS__5B_ifTestForGeneration_5D_ & operator = (const GGS__5B_ifTestForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_ifTestForGeneration_5D_ ;
+ friend class DownEnumerator__5B_ifTestForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -10377,9 +10366,6 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_ifTestForGeneration_5D_ ;
-  friend class DownEnumerator__5B_ifTestForGeneration_5D_ ;
 
 } ;
 
@@ -11117,7 +11103,6 @@ class DownEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ final {
 
 //--- Current element access
   public: class GGS_forInstructionEnumeratedObjectElementAST current (LOCATION_ARGS) const ;
-  public: class GGS_forInstructionEnumeratedObjectElementAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_forInstructionEnumeratedObjectElementAST> mSharedArray ;
@@ -11146,7 +11131,6 @@ class UpEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ final {
 
 //--- Current element access
   public: class GGS_forInstructionEnumeratedObjectElementAST current (LOCATION_ARGS) const ;
-  public: class GGS_forInstructionEnumeratedObjectElementAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_forInstructionEnumeratedObjectElementAST> mSharedArray ;
@@ -11166,6 +11150,10 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
 //--------------------------------- Handle copy
   public: GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ (const GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ & inSource) ;
   public: GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ & operator = (const GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ ;
+ friend class DownEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -11268,9 +11256,6 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ ;
-  friend class DownEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ ;
 
 } ;
 
@@ -11388,7 +11373,6 @@ class DownEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ final {
 
 //--- Current element access
   public: class GGS_forInstructionEnumeratedObjectAST current (LOCATION_ARGS) const ;
-  public: class GGS_forInstructionEnumeratedObjectAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_forInstructionEnumeratedObjectAST> mSharedArray ;
@@ -11417,7 +11401,6 @@ class UpEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ final {
 
 //--- Current element access
   public: class GGS_forInstructionEnumeratedObjectAST current (LOCATION_ARGS) const ;
-  public: class GGS_forInstructionEnumeratedObjectAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_forInstructionEnumeratedObjectAST> mSharedArray ;
@@ -11437,6 +11420,10 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
 //--------------------------------- Handle copy
   public: GGS__5B_forInstructionEnumeratedObjectAST_5D_ (const GGS__5B_forInstructionEnumeratedObjectAST_5D_ & inSource) ;
   public: GGS__5B_forInstructionEnumeratedObjectAST_5D_ & operator = (const GGS__5B_forInstructionEnumeratedObjectAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ ;
+ friend class DownEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -11539,9 +11526,6 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ ;
-  friend class DownEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ ;
 
 } ;
 
@@ -11741,7 +11725,6 @@ class DownEnumerator__5B_localConstant_5D_ final {
 
 //--- Current element access
   public: class GGS_localConstant current (LOCATION_ARGS) const ;
-  public: class GGS_localConstant current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_localConstant> mSharedArray ;
@@ -11770,7 +11753,6 @@ class UpEnumerator__5B_localConstant_5D_ final {
 
 //--- Current element access
   public: class GGS_localConstant current (LOCATION_ARGS) const ;
-  public: class GGS_localConstant current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_localConstant> mSharedArray ;
@@ -11790,6 +11772,10 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_localConstant_5D_ (const GGS__5B_localConstant_5D_ & inSource) ;
   public: GGS__5B_localConstant_5D_ & operator = (const GGS__5B_localConstant_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_localConstant_5D_ ;
+ friend class DownEnumerator__5B_localConstant_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -11892,9 +11878,6 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_localConstant_5D_ ;
-  friend class DownEnumerator__5B_localConstant_5D_ ;
 
 } ;
 
@@ -12477,7 +12460,6 @@ class DownEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_forInstructionEnumeratedObjectForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_forInstructionEnumeratedObjectForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_forInstructionEnumeratedObjectForGeneration> mSharedArray ;
@@ -12506,7 +12488,6 @@ class UpEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_forInstructionEnumeratedObjectForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_forInstructionEnumeratedObjectForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_forInstructionEnumeratedObjectForGeneration> mSharedArray ;
@@ -12526,6 +12507,10 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
 //--------------------------------- Handle copy
   public: GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ (const GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ & inSource) ;
   public: GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ & operator = (const GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ ;
+ friend class DownEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -12628,9 +12613,6 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ ;
-  friend class DownEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ ;
 
 } ;
 
@@ -12887,7 +12869,6 @@ class DownEnumerator__5B_switchBranchAST_5D_ final {
 
 //--- Current element access
   public: class GGS_switchBranchAST current (LOCATION_ARGS) const ;
-  public: class GGS_switchBranchAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_switchBranchAST> mSharedArray ;
@@ -12916,7 +12897,6 @@ class UpEnumerator__5B_switchBranchAST_5D_ final {
 
 //--- Current element access
   public: class GGS_switchBranchAST current (LOCATION_ARGS) const ;
-  public: class GGS_switchBranchAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_switchBranchAST> mSharedArray ;
@@ -12936,6 +12916,10 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_switchBranchAST_5D_ (const GGS__5B_switchBranchAST_5D_ & inSource) ;
   public: GGS__5B_switchBranchAST_5D_ & operator = (const GGS__5B_switchBranchAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_switchBranchAST_5D_ ;
+ friend class DownEnumerator__5B_switchBranchAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -13038,9 +13022,6 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_switchBranchAST_5D_ ;
-  friend class DownEnumerator__5B_switchBranchAST_5D_ ;
 
 } ;
 
@@ -13069,7 +13050,6 @@ class DownEnumerator__5B_switchExtractedValuesAST_5D_ final {
 
 //--- Current element access
   public: class GGS_switchExtractedValuesAST current (LOCATION_ARGS) const ;
-  public: class GGS_switchExtractedValuesAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_switchExtractedValuesAST> mSharedArray ;
@@ -13098,7 +13078,6 @@ class UpEnumerator__5B_switchExtractedValuesAST_5D_ final {
 
 //--- Current element access
   public: class GGS_switchExtractedValuesAST current (LOCATION_ARGS) const ;
-  public: class GGS_switchExtractedValuesAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_switchExtractedValuesAST> mSharedArray ;
@@ -13118,6 +13097,10 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_switchExtractedValuesAST_5D_ (const GGS__5B_switchExtractedValuesAST_5D_ & inSource) ;
   public: GGS__5B_switchExtractedValuesAST_5D_ & operator = (const GGS__5B_switchExtractedValuesAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_switchExtractedValuesAST_5D_ ;
+ friend class DownEnumerator__5B_switchExtractedValuesAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -13220,9 +13203,6 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_switchExtractedValuesAST_5D_ ;
-  friend class DownEnumerator__5B_switchExtractedValuesAST_5D_ ;
 
 } ;
 
@@ -13440,7 +13420,6 @@ class DownEnumerator__5B_switchBranchForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_switchBranchForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_switchBranchForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_switchBranchForGeneration> mSharedArray ;
@@ -13469,7 +13448,6 @@ class UpEnumerator__5B_switchBranchForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_switchBranchForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_switchBranchForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_switchBranchForGeneration> mSharedArray ;
@@ -13489,6 +13467,10 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_switchBranchForGeneration_5D_ (const GGS__5B_switchBranchForGeneration_5D_ & inSource) ;
   public: GGS__5B_switchBranchForGeneration_5D_ & operator = (const GGS__5B_switchBranchForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_switchBranchForGeneration_5D_ ;
+ friend class DownEnumerator__5B_switchBranchForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -13591,9 +13573,6 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_switchBranchForGeneration_5D_ ;
-  friend class DownEnumerator__5B_switchBranchForGeneration_5D_ ;
 
 } ;
 
@@ -13622,7 +13601,6 @@ class DownEnumerator__5B_extractedAssociatedValueForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_extractedAssociatedValueForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_extractedAssociatedValueForGeneration current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_extractedAssociatedValueForGeneration> mSharedArray ;
@@ -13651,7 +13629,6 @@ class UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ final {
 
 //--- Current element access
   public: class GGS_extractedAssociatedValueForGeneration current (LOCATION_ARGS) const ;
-  public: class GGS_extractedAssociatedValueForGeneration current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_extractedAssociatedValueForGeneration> mSharedArray ;
@@ -13671,6 +13648,10 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
 //--------------------------------- Handle copy
   public: GGS__5B_extractedAssociatedValueForGeneration_5D_ (const GGS__5B_extractedAssociatedValueForGeneration_5D_ & inSource) ;
   public: GGS__5B_extractedAssociatedValueForGeneration_5D_ & operator = (const GGS__5B_extractedAssociatedValueForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ ;
+ friend class DownEnumerator__5B_extractedAssociatedValueForGeneration_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -13773,9 +13754,6 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ ;
-  friend class DownEnumerator__5B_extractedAssociatedValueForGeneration_5D_ ;
 
 } ;
 
@@ -15049,7 +15027,6 @@ class DownEnumerator__5B_actualOutputArgumentAST_5D_ final {
 
 //--- Current element access
   public: class GGS_actualOutputArgumentAST current (LOCATION_ARGS) const ;
-  public: class GGS_actualOutputArgumentAST current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_actualOutputArgumentAST> mSharedArray ;
@@ -15078,7 +15055,6 @@ class UpEnumerator__5B_actualOutputArgumentAST_5D_ final {
 
 //--- Current element access
   public: class GGS_actualOutputArgumentAST current (LOCATION_ARGS) const ;
-  public: class GGS_actualOutputArgumentAST current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_actualOutputArgumentAST> mSharedArray ;
@@ -15098,6 +15074,10 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS__5B_actualOutputArgumentAST_5D_ (const GGS__5B_actualOutputArgumentAST_5D_ & inSource) ;
   public: GGS__5B_actualOutputArgumentAST_5D_ & operator = (const GGS__5B_actualOutputArgumentAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_actualOutputArgumentAST_5D_ ;
+ friend class DownEnumerator__5B_actualOutputArgumentAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -15200,9 +15180,6 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_actualOutputArgumentAST_5D_ ;
-  friend class DownEnumerator__5B_actualOutputArgumentAST_5D_ ;
 
 } ;
 

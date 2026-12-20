@@ -1,1553 +1,5 @@
 #include "all-declarations-8.h"
 //--------------------------------------------------------------------------------------------------
-// @routinePrototypeDeclarationForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_routinePrototypeDeclarationForGeneration::objectCompare (const GGS_routinePrototypeDeclarationForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routinePrototypeDeclarationForGeneration::GGS_routinePrototypeDeclarationForGeneration (void) :
-GGS_semanticDeclarationWithHeaderForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_routinePrototypeDeclarationForGeneration GGS_routinePrototypeDeclarationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_string & in_infoMessage,
-                                                                                              const GGS_bool & in_generateHeader,
-                                                                                              const GGS_string & in_implementationCppFileName,
-                                                                                              const GGS_string & in_routineMangledName,
-                                                                                              const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) {
-  cPtr_routinePrototypeDeclarationForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_routinePrototypeDeclarationForGeneration (inCompiler COMMA_THERE)) ;
-  object->routinePrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (in_infoMessage, in_generateHeader, in_implementationCppFileName, in_routineMangledName, in_mFormalArgumentList, inCompiler) ;
-  const GGS_routinePrototypeDeclarationForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_routinePrototypeDeclarationForGeneration::
-routinePrototypeDeclarationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const GGS_string & in_infoMessage,
-                                                                                                                                       const GGS_bool & in_generateHeader,
-                                                                                                                                       const GGS_string & in_implementationCppFileName,
-                                                                                                                                       const GGS_string & in_routineMangledName,
-                                                                                                                                       const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                                                                       Compiler * /* inCompiler */) {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_routineMangledName = in_routineMangledName ;
-  mProperty_mFormalArgumentList = in_mFormalArgumentList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routinePrototypeDeclarationForGeneration::GGS_routinePrototypeDeclarationForGeneration (const cPtr_routinePrototypeDeclarationForGeneration * inSourcePtr) :
-GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_routinePrototypeDeclarationForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_routinePrototypeDeclarationForGeneration::readProperty_routineMangledName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_routinePrototypeDeclarationForGeneration * p = (cPtr_routinePrototypeDeclarationForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_routinePrototypeDeclarationForGeneration) ;
-    return p->mProperty_routineMangledName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_formalParameterForGeneration_5D_ GGS_routinePrototypeDeclarationForGeneration::readProperty_mFormalArgumentList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_formalParameterForGeneration_5D_ () ;
-  }else{
-    cPtr_routinePrototypeDeclarationForGeneration * p = (cPtr_routinePrototypeDeclarationForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_routinePrototypeDeclarationForGeneration) ;
-    return p->mProperty_mFormalArgumentList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @routinePrototypeDeclarationForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_routinePrototypeDeclarationForGeneration::cPtr_routinePrototypeDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationWithHeaderForGeneration (inCompiler COMMA_THERE),
-mProperty_routineMangledName (),
-mProperty_mFormalArgumentList () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_routinePrototypeDeclarationForGeneration::cPtr_routinePrototypeDeclarationForGeneration (const GGS_string & in_infoMessage,
-                                                                                              const GGS_bool & in_generateHeader,
-                                                                                              const GGS_string & in_implementationCppFileName,
-                                                                                              const GGS_string & in_routineMangledName,
-                                                                                              const GGS__5B_formalParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationWithHeaderForGeneration (in_infoMessage, in_generateHeader, in_implementationCppFileName, inCompiler COMMA_THERE),
-mProperty_routineMangledName (),
-mProperty_mFormalArgumentList () {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_routineMangledName = in_routineMangledName ;
-  mProperty_mFormalArgumentList = in_mFormalArgumentList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_routinePrototypeDeclarationForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration ;
-}
-
-void cPtr_routinePrototypeDeclarationForGeneration::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("[@routinePrototypeDeclarationForGeneration:") ;
-  mProperty_infoMessage.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_generateHeader.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_implementationCppFileName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_routineMangledName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFormalArgumentList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_routinePrototypeDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_routinePrototypeDeclarationForGeneration (mProperty_infoMessage, mProperty_generateHeader, mProperty_implementationCppFileName, mProperty_routineMangledName, mProperty_mFormalArgumentList, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_routinePrototypeDeclarationForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticDeclarationWithHeaderForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_routineMangledName.printNonNullClassInstanceProperties ("routineMangledName") ;
-    mProperty_mFormalArgumentList.printNonNullClassInstanceProperties ("mFormalArgumentList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + routinePrototypeDeclarationForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration ("routinePrototypeDeclarationForGeneration",
-                                                                                             & kTypeDescriptor_GALGAS_semanticDeclarationWithHeaderForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routinePrototypeDeclarationForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @functionDeclarationAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_functionDeclarationAST::objectCompare (const GGS_functionDeclarationAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_functionDeclarationAST::GGS_functionDeclarationAST (void) :
-GGS_externFunctionDeclarationAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_functionDeclarationAST GGS_functionDeclarationAST::
-init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_bool & in_isPredefined,
-                                                                      const GGS_lstring & in_mFunctionName,
-                                                                      const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                      const GGS_lstring & in_mResultTypeName,
-                                                                      const GGS_bool & in_usefullFunc,
-                                                                      const GGS_bool & in_isPrivate,
-                                                                      const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                                                      const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) {
-  cPtr_functionDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_functionDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (in_isPredefined, in_mFunctionName, in_mFormalArgumentList, in_mResultTypeName, in_usefullFunc, in_isPrivate, in_mFunctionInstructionList, in_mEndOfFunctionInstructionList, inCompiler) ;
-  const GGS_functionDeclarationAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_functionDeclarationAST::
-functionDeclarationAST_init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const GGS_bool & in_isPredefined,
-                                                                                             const GGS_lstring & in_mFunctionName,
-                                                                                             const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                                                             const GGS_lstring & in_mResultTypeName,
-                                                                                             const GGS_bool & in_usefullFunc,
-                                                                                             const GGS_bool & in_isPrivate,
-                                                                                             const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                                                                             const GGS_location & in_mEndOfFunctionInstructionList,
-                                                                                             Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mFunctionName = in_mFunctionName ;
-  mProperty_mFormalArgumentList = in_mFormalArgumentList ;
-  mProperty_mResultTypeName = in_mResultTypeName ;
-  mProperty_usefullFunc = in_usefullFunc ;
-  mProperty_isPrivate = in_isPrivate ;
-  mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
-  mProperty_mEndOfFunctionInstructionList = in_mEndOfFunctionInstructionList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_functionDeclarationAST::GGS_functionDeclarationAST (const cPtr_functionDeclarationAST * inSourcePtr) :
-GGS_externFunctionDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_functionDeclarationAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_functionDeclarationAST::readProperty_mFunctionInstructionList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_functionDeclarationAST * p = (cPtr_functionDeclarationAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_functionDeclarationAST) ;
-    return p->mProperty_mFunctionInstructionList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_functionDeclarationAST::readProperty_mEndOfFunctionInstructionList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_functionDeclarationAST * p = (cPtr_functionDeclarationAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_functionDeclarationAST) ;
-    return p->mProperty_mEndOfFunctionInstructionList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @functionDeclarationAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_externFunctionDeclarationAST (inCompiler COMMA_THERE),
-mProperty_mFunctionInstructionList (),
-mProperty_mEndOfFunctionInstructionList () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_functionDeclarationAST::cPtr_functionDeclarationAST (const GGS_bool & in_isPredefined,
-                                                          const GGS_lstring & in_mFunctionName,
-                                                          const GGS__5B_formalInputParameterAST_5D_ & in_mFormalArgumentList,
-                                                          const GGS_lstring & in_mResultTypeName,
-                                                          const GGS_bool & in_usefullFunc,
-                                                          const GGS_bool & in_isPrivate,
-                                                          const GGS__5B_semanticInstructionAST_5D_ & in_mFunctionInstructionList,
-                                                          const GGS_location & in_mEndOfFunctionInstructionList,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) :
-cPtr_externFunctionDeclarationAST (in_isPredefined, in_mFunctionName, in_mFormalArgumentList, in_mResultTypeName, in_usefullFunc, in_isPrivate, inCompiler COMMA_THERE),
-mProperty_mFunctionInstructionList (),
-mProperty_mEndOfFunctionInstructionList () {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mFunctionName = in_mFunctionName ;
-  mProperty_mFormalArgumentList = in_mFormalArgumentList ;
-  mProperty_mResultTypeName = in_mResultTypeName ;
-  mProperty_usefullFunc = in_usefullFunc ;
-  mProperty_isPrivate = in_isPrivate ;
-  mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
-  mProperty_mEndOfFunctionInstructionList = in_mEndOfFunctionInstructionList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_functionDeclarationAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_functionDeclarationAST ;
-}
-
-void cPtr_functionDeclarationAST::description (String & ioString,
-                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@functionDeclarationAST:") ;
-  mProperty_isPredefined.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFunctionName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFormalArgumentList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mResultTypeName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_usefullFunc.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_isPrivate.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFunctionInstructionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mEndOfFunctionInstructionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_functionDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_functionDeclarationAST (mProperty_isPredefined, mProperty_mFunctionName, mProperty_mFormalArgumentList, mProperty_mResultTypeName, mProperty_usefullFunc, mProperty_isPrivate, mProperty_mFunctionInstructionList, mProperty_mEndOfFunctionInstructionList, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_functionDeclarationAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_externFunctionDeclarationAST::printNonNullClassInstanceProperties () ;
-    mProperty_mFunctionInstructionList.printNonNullClassInstanceProperties ("mFunctionInstructionList") ;
-    mProperty_mEndOfFunctionInstructionList.printNonNullClassInstanceProperties ("mEndOfFunctionInstructionList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + functionDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionDeclarationAST ("functionDeclarationAST",
-                                                                           & kTypeDescriptor_GALGAS_externFunctionDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_functionDeclarationAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_functionDeclarationAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @functionImplementationForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_functionImplementationForGeneration::objectCompare (const GGS_functionImplementationForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_functionImplementationForGeneration::GGS_functionImplementationForGeneration (void) :
-GGS_functionPrototypeDeclarationForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_functionImplementationForGeneration GGS_functionImplementationForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                        const GGS_bool & in_generateHeader,
-                                                                                        const GGS_string & in_implementationCppFileName,
-                                                                                        const GGS_string & in_mFunctionName,
-                                                                                        const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                        const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                        const GGS_string & in_mResultVariableCppName,
-                                                                                        const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) {
-  cPtr_functionImplementationForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_functionImplementationForGeneration (inCompiler COMMA_THERE)) ;
-  object->functionImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (in_infoMessage, in_generateHeader, in_implementationCppFileName, in_mFunctionName, in_mFormalArgumentList, in_mReturnType, in_mResultVariableCppName, in_mFunctionInstructionList, inCompiler) ;
-  const GGS_functionImplementationForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_functionImplementationForGeneration::
-functionImplementationForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                            const GGS_bool & in_generateHeader,
-                                                                                                                            const GGS_string & in_implementationCppFileName,
-                                                                                                                            const GGS_string & in_mFunctionName,
-                                                                                                                            const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                                                            const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                                                            const GGS_string & in_mResultVariableCppName,
-                                                                                                                            const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
-                                                                                                                            Compiler * /* inCompiler */) {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_mFunctionName = in_mFunctionName ;
-  mProperty_mFormalArgumentList = in_mFormalArgumentList ;
-  mProperty_mReturnType = in_mReturnType ;
-  mProperty_mResultVariableCppName = in_mResultVariableCppName ;
-  mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_functionImplementationForGeneration::GGS_functionImplementationForGeneration (const cPtr_functionImplementationForGeneration * inSourcePtr) :
-GGS_functionPrototypeDeclarationForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_functionImplementationForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_functionImplementationForGeneration::readProperty_mResultVariableCppName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_functionImplementationForGeneration * p = (cPtr_functionImplementationForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_functionImplementationForGeneration) ;
-    return p->mProperty_mResultVariableCppName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionForGeneration_5D_ GGS_functionImplementationForGeneration::readProperty_mFunctionInstructionList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionForGeneration_5D_ () ;
-  }else{
-    cPtr_functionImplementationForGeneration * p = (cPtr_functionImplementationForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_functionImplementationForGeneration) ;
-    return p->mProperty_mFunctionInstructionList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @functionImplementationForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_functionImplementationForGeneration::cPtr_functionImplementationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_functionPrototypeDeclarationForGeneration (inCompiler COMMA_THERE),
-mProperty_mResultVariableCppName (),
-mProperty_mFunctionInstructionList () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_functionImplementationForGeneration::cPtr_functionImplementationForGeneration (const GGS_string & in_infoMessage,
-                                                                                    const GGS_bool & in_generateHeader,
-                                                                                    const GGS_string & in_implementationCppFileName,
-                                                                                    const GGS_string & in_mFunctionName,
-                                                                                    const GGS__5B_formalInputParameterForGeneration_5D_ & in_mFormalArgumentList,
-                                                                                    const GGS_unifiedTypeMapEntry & in_mReturnType,
-                                                                                    const GGS_string & in_mResultVariableCppName,
-                                                                                    const GGS__5B_semanticInstructionForGeneration_5D_ & in_mFunctionInstructionList,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) :
-cPtr_functionPrototypeDeclarationForGeneration (in_infoMessage, in_generateHeader, in_implementationCppFileName, in_mFunctionName, in_mFormalArgumentList, in_mReturnType, inCompiler COMMA_THERE),
-mProperty_mResultVariableCppName (),
-mProperty_mFunctionInstructionList () {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_mFunctionName = in_mFunctionName ;
-  mProperty_mFormalArgumentList = in_mFormalArgumentList ;
-  mProperty_mReturnType = in_mReturnType ;
-  mProperty_mResultVariableCppName = in_mResultVariableCppName ;
-  mProperty_mFunctionInstructionList = in_mFunctionInstructionList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_functionImplementationForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_functionImplementationForGeneration ;
-}
-
-void cPtr_functionImplementationForGeneration::description (String & ioString,
-                                                            const int32_t inIndentation) const {
-  ioString.appendCString ("[@functionImplementationForGeneration:") ;
-  mProperty_infoMessage.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_generateHeader.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_implementationCppFileName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFunctionName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFormalArgumentList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mReturnType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mResultVariableCppName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFunctionInstructionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_functionImplementationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_functionImplementationForGeneration (mProperty_infoMessage, mProperty_generateHeader, mProperty_implementationCppFileName, mProperty_mFunctionName, mProperty_mFormalArgumentList, mProperty_mReturnType, mProperty_mResultVariableCppName, mProperty_mFunctionInstructionList, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_functionImplementationForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_functionPrototypeDeclarationForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mResultVariableCppName.printNonNullClassInstanceProperties ("mResultVariableCppName") ;
-    mProperty_mFunctionInstructionList.printNonNullClassInstanceProperties ("mFunctionInstructionList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + functionImplementationForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionImplementationForGeneration ("functionImplementationForGeneration",
-                                                                                        & kTypeDescriptor_GALGAS_functionPrototypeDeclarationForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_functionImplementationForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_functionImplementationForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @initializerAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_initializerAST::objectCompare (const GGS_initializerAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_initializerAST::GGS_initializerAST (void) :
-GGS_semanticDeclarationAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_initializerAST GGS_initializerAST::
-init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                      const GGS_lstring & in_mTypeName,
-                                      const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
-                                      const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
-                                      const GGS_location & in_mEndOfInitializerLocation,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) {
-  cPtr_initializerAST * object = nullptr ;
-  macroMyNew (object, cPtr_initializerAST (inCompiler COMMA_THERE)) ;
-  object->initializerAST_init_21_isPredefined_21__21__21__21_ (in_isPredefined, in_mTypeName, in_mFormalParameterList, in_mInstructionList, in_mEndOfInitializerLocation, inCompiler) ;
-  const GGS_initializerAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_initializerAST::
-initializerAST_init_21_isPredefined_21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                     const GGS_lstring & in_mTypeName,
-                                                     const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
-                                                     const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
-                                                     const GGS_location & in_mEndOfInitializerLocation,
-                                                     Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mTypeName = in_mTypeName ;
-  mProperty_mFormalParameterList = in_mFormalParameterList ;
-  mProperty_mInstructionList = in_mInstructionList ;
-  mProperty_mEndOfInitializerLocation = in_mEndOfInitializerLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_initializerAST::GGS_initializerAST (const cPtr_initializerAST * inSourcePtr) :
-GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_initializerAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_initializerAST::readProperty_mTypeName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_initializerAST * p = (cPtr_initializerAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerAST) ;
-    return p->mProperty_mTypeName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_formalInputParameterAST_5D_ GGS_initializerAST::readProperty_mFormalParameterList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_formalInputParameterAST_5D_ () ;
-  }else{
-    cPtr_initializerAST * p = (cPtr_initializerAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerAST) ;
-    return p->mProperty_mFormalParameterList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_initializerAST::readProperty_mInstructionList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_initializerAST * p = (cPtr_initializerAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerAST) ;
-    return p->mProperty_mInstructionList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_initializerAST::readProperty_mEndOfInitializerLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_initializerAST * p = (cPtr_initializerAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_initializerAST) ;
-    return p->mProperty_mEndOfInitializerLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @initializerAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_initializerAST::cPtr_initializerAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (inCompiler COMMA_THERE),
-mProperty_mTypeName (),
-mProperty_mFormalParameterList (),
-mProperty_mInstructionList (),
-mProperty_mEndOfInitializerLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_initializerAST::cPtr_initializerAST (const GGS_bool & in_isPredefined,
-                                          const GGS_lstring & in_mTypeName,
-                                          const GGS__5B_formalInputParameterAST_5D_ & in_mFormalParameterList,
-                                          const GGS__5B_semanticInstructionAST_5D_ & in_mInstructionList,
-                                          const GGS_location & in_mEndOfInitializerLocation,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
-mProperty_mTypeName (),
-mProperty_mFormalParameterList (),
-mProperty_mInstructionList (),
-mProperty_mEndOfInitializerLocation () {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mTypeName = in_mTypeName ;
-  mProperty_mFormalParameterList = in_mFormalParameterList ;
-  mProperty_mInstructionList = in_mInstructionList ;
-  mProperty_mEndOfInitializerLocation = in_mEndOfInitializerLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_initializerAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_initializerAST ;
-}
-
-void cPtr_initializerAST::description (String & ioString,
-                                       const int32_t inIndentation) const {
-  ioString.appendCString ("[@initializerAST:") ;
-  mProperty_isPredefined.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTypeName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFormalParameterList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstructionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mEndOfInitializerLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_initializerAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_initializerAST (mProperty_isPredefined, mProperty_mTypeName, mProperty_mFormalParameterList, mProperty_mInstructionList, mProperty_mEndOfInitializerLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_initializerAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticDeclarationAST::printNonNullClassInstanceProperties () ;
-    mProperty_mTypeName.printNonNullClassInstanceProperties ("mTypeName") ;
-    mProperty_mFormalParameterList.printNonNullClassInstanceProperties ("mFormalParameterList") ;
-    mProperty_mInstructionList.printNonNullClassInstanceProperties ("mInstructionList") ;
-    mProperty_mEndOfInitializerLocation.printNonNullClassInstanceProperties ("mEndOfInitializerLocation") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + initializerAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerAST ("initializerAST",
-                                                                   & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_initializerAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_initializerAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @extensionInitializerForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_extensionInitializerForGeneration::objectCompare (const GGS_extensionInitializerForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_extensionInitializerForGeneration::GGS_extensionInitializerForGeneration (void) :
-GGS_semanticDeclarationWithHeaderForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_extensionInitializerForGeneration GGS_extensionInitializerForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                        const GGS_bool & in_generateHeader,
-                                                                                        const GGS_string & in_implementationCppFileName,
-                                                                                        const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                        const GGS_string & in_initializerName,
-                                                                                        const GGS__5B_formalInputParameterForGeneration_5D_ & in_formalParameterList,
-                                                                                        const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                                        const GGS__5B_semanticInstructionForGeneration_5D_ & in_semanticInstructionListForGeneration,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) {
-  cPtr_extensionInitializerForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_extensionInitializerForGeneration (inCompiler COMMA_THERE)) ;
-  object->extensionInitializerForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (in_infoMessage, in_generateHeader, in_implementationCppFileName, in_mReceiverType, in_initializerName, in_formalParameterList, in_mTypedAttributeList, in_semanticInstructionListForGeneration, inCompiler) ;
-  const GGS_extensionInitializerForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_extensionInitializerForGeneration::
-extensionInitializerForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                          const GGS_bool & in_generateHeader,
-                                                                                                                          const GGS_string & in_implementationCppFileName,
-                                                                                                                          const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                          const GGS_string & in_initializerName,
-                                                                                                                          const GGS__5B_formalInputParameterForGeneration_5D_ & in_formalParameterList,
-                                                                                                                          const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                                                                          const GGS__5B_semanticInstructionForGeneration_5D_ & in_semanticInstructionListForGeneration,
-                                                                                                                          Compiler * /* inCompiler */) {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_mReceiverType = in_mReceiverType ;
-  mProperty_initializerName = in_initializerName ;
-  mProperty_formalParameterList = in_formalParameterList ;
-  mProperty_mTypedAttributeList = in_mTypedAttributeList ;
-  mProperty_semanticInstructionListForGeneration = in_semanticInstructionListForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_extensionInitializerForGeneration::GGS_extensionInitializerForGeneration (const cPtr_extensionInitializerForGeneration * inSourcePtr) :
-GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_extensionInitializerForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeMapEntry GGS_extensionInitializerForGeneration::readProperty_mReceiverType (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_unifiedTypeMapEntry () ;
-  }else{
-    cPtr_extensionInitializerForGeneration * p = (cPtr_extensionInitializerForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionInitializerForGeneration) ;
-    return p->mProperty_mReceiverType ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_extensionInitializerForGeneration::readProperty_initializerName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_extensionInitializerForGeneration * p = (cPtr_extensionInitializerForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionInitializerForGeneration) ;
-    return p->mProperty_initializerName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_formalInputParameterForGeneration_5D_ GGS_extensionInitializerForGeneration::readProperty_formalParameterList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_formalInputParameterForGeneration_5D_ () ;
-  }else{
-    cPtr_extensionInitializerForGeneration * p = (cPtr_extensionInitializerForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionInitializerForGeneration) ;
-    return p->mProperty_formalParameterList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_typedProperty_5D_ GGS_extensionInitializerForGeneration::readProperty_mTypedAttributeList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_typedProperty_5D_ () ;
-  }else{
-    cPtr_extensionInitializerForGeneration * p = (cPtr_extensionInitializerForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionInitializerForGeneration) ;
-    return p->mProperty_mTypedAttributeList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionForGeneration_5D_ GGS_extensionInitializerForGeneration::readProperty_semanticInstructionListForGeneration (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionForGeneration_5D_ () ;
-  }else{
-    cPtr_extensionInitializerForGeneration * p = (cPtr_extensionInitializerForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionInitializerForGeneration) ;
-    return p->mProperty_semanticInstructionListForGeneration ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @extensionInitializerForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_extensionInitializerForGeneration::cPtr_extensionInitializerForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationWithHeaderForGeneration (inCompiler COMMA_THERE),
-mProperty_mReceiverType (),
-mProperty_initializerName (),
-mProperty_formalParameterList (),
-mProperty_mTypedAttributeList (),
-mProperty_semanticInstructionListForGeneration () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_extensionInitializerForGeneration::cPtr_extensionInitializerForGeneration (const GGS_string & in_infoMessage,
-                                                                                const GGS_bool & in_generateHeader,
-                                                                                const GGS_string & in_implementationCppFileName,
-                                                                                const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                const GGS_string & in_initializerName,
-                                                                                const GGS__5B_formalInputParameterForGeneration_5D_ & in_formalParameterList,
-                                                                                const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                                const GGS__5B_semanticInstructionForGeneration_5D_ & in_semanticInstructionListForGeneration,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationWithHeaderForGeneration (in_infoMessage, in_generateHeader, in_implementationCppFileName, inCompiler COMMA_THERE),
-mProperty_mReceiverType (),
-mProperty_initializerName (),
-mProperty_formalParameterList (),
-mProperty_mTypedAttributeList (),
-mProperty_semanticInstructionListForGeneration () {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_mReceiverType = in_mReceiverType ;
-  mProperty_initializerName = in_initializerName ;
-  mProperty_formalParameterList = in_formalParameterList ;
-  mProperty_mTypedAttributeList = in_mTypedAttributeList ;
-  mProperty_semanticInstructionListForGeneration = in_semanticInstructionListForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_extensionInitializerForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_extensionInitializerForGeneration ;
-}
-
-void cPtr_extensionInitializerForGeneration::description (String & ioString,
-                                                          const int32_t inIndentation) const {
-  ioString.appendCString ("[@extensionInitializerForGeneration:") ;
-  mProperty_infoMessage.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_generateHeader.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_implementationCppFileName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mReceiverType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_initializerName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_formalParameterList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTypedAttributeList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_semanticInstructionListForGeneration.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_extensionInitializerForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_extensionInitializerForGeneration (mProperty_infoMessage, mProperty_generateHeader, mProperty_implementationCppFileName, mProperty_mReceiverType, mProperty_initializerName, mProperty_formalParameterList, mProperty_mTypedAttributeList, mProperty_semanticInstructionListForGeneration, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_extensionInitializerForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticDeclarationWithHeaderForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mReceiverType.printNonNullClassInstanceProperties ("mReceiverType") ;
-    mProperty_initializerName.printNonNullClassInstanceProperties ("initializerName") ;
-    mProperty_formalParameterList.printNonNullClassInstanceProperties ("formalParameterList") ;
-    mProperty_mTypedAttributeList.printNonNullClassInstanceProperties ("mTypedAttributeList") ;
-    mProperty_semanticInstructionListForGeneration.printNonNullClassInstanceProperties ("semanticInstructionListForGeneration") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + extensionInitializerForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForGeneration ("extensionInitializerForGeneration",
-                                                                                      & kTypeDescriptor_GALGAS_semanticDeclarationWithHeaderForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_extensionInitializerForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_extensionInitializerForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @extensionGetterAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_extensionGetterAST::objectCompare (const GGS_extensionGetterAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_extensionGetterAST::GGS_extensionGetterAST (void) :
-GGS_semanticDeclarationAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_extensionGetterAST GGS_extensionGetterAST::
-init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                              const GGS_lstring & in_mTypeName,
-                                              const GGS_lstring & in_mExtensionGetterName,
-                                              const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
-                                              const GGS_lstring & in_mExtensionGetterReturnedTypeName,
-                                              const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionGetterInstructionList,
-                                              const GGS_location & in_mEndOfReaderLocation,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) {
-  cPtr_extensionGetterAST * object = nullptr ;
-  macroMyNew (object, cPtr_extensionGetterAST (inCompiler COMMA_THERE)) ;
-  object->extensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (in_isPredefined, in_mTypeName, in_mExtensionGetterName, in_mExtensionGetterFormalInputParameterList, in_mExtensionGetterReturnedTypeName, in_mExtensionGetterInstructionList, in_mEndOfReaderLocation, inCompiler) ;
-  const GGS_extensionGetterAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_extensionGetterAST::
-extensionGetterAST_init_21_isPredefined_21__21__21__21__21__21_ (const GGS_bool & in_isPredefined,
-                                                                 const GGS_lstring & in_mTypeName,
-                                                                 const GGS_lstring & in_mExtensionGetterName,
-                                                                 const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
-                                                                 const GGS_lstring & in_mExtensionGetterReturnedTypeName,
-                                                                 const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionGetterInstructionList,
-                                                                 const GGS_location & in_mEndOfReaderLocation,
-                                                                 Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mTypeName = in_mTypeName ;
-  mProperty_mExtensionGetterName = in_mExtensionGetterName ;
-  mProperty_mExtensionGetterFormalInputParameterList = in_mExtensionGetterFormalInputParameterList ;
-  mProperty_mExtensionGetterReturnedTypeName = in_mExtensionGetterReturnedTypeName ;
-  mProperty_mExtensionGetterInstructionList = in_mExtensionGetterInstructionList ;
-  mProperty_mEndOfReaderLocation = in_mEndOfReaderLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_extensionGetterAST::GGS_extensionGetterAST (const cPtr_extensionGetterAST * inSourcePtr) :
-GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_extensionGetterAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_extensionGetterAST::readProperty_mTypeName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterAST) ;
-    return p->mProperty_mTypeName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_extensionGetterAST::readProperty_mExtensionGetterName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterAST) ;
-    return p->mProperty_mExtensionGetterName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_formalInputParameterAST_5D_ GGS_extensionGetterAST::readProperty_mExtensionGetterFormalInputParameterList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_formalInputParameterAST_5D_ () ;
-  }else{
-    cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterAST) ;
-    return p->mProperty_mExtensionGetterFormalInputParameterList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_extensionGetterAST::readProperty_mExtensionGetterReturnedTypeName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterAST) ;
-    return p->mProperty_mExtensionGetterReturnedTypeName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionAST_5D_ GGS_extensionGetterAST::readProperty_mExtensionGetterInstructionList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionAST_5D_ () ;
-  }else{
-    cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterAST) ;
-    return p->mProperty_mExtensionGetterInstructionList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_extensionGetterAST::readProperty_mEndOfReaderLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_extensionGetterAST * p = (cPtr_extensionGetterAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterAST) ;
-    return p->mProperty_mEndOfReaderLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @extensionGetterAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_extensionGetterAST::cPtr_extensionGetterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (inCompiler COMMA_THERE),
-mProperty_mTypeName (),
-mProperty_mExtensionGetterName (),
-mProperty_mExtensionGetterFormalInputParameterList (),
-mProperty_mExtensionGetterReturnedTypeName (),
-mProperty_mExtensionGetterInstructionList (),
-mProperty_mEndOfReaderLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_extensionGetterAST::cPtr_extensionGetterAST (const GGS_bool & in_isPredefined,
-                                                  const GGS_lstring & in_mTypeName,
-                                                  const GGS_lstring & in_mExtensionGetterName,
-                                                  const GGS__5B_formalInputParameterAST_5D_ & in_mExtensionGetterFormalInputParameterList,
-                                                  const GGS_lstring & in_mExtensionGetterReturnedTypeName,
-                                                  const GGS__5B_semanticInstructionAST_5D_ & in_mExtensionGetterInstructionList,
-                                                  const GGS_location & in_mEndOfReaderLocation,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
-mProperty_mTypeName (),
-mProperty_mExtensionGetterName (),
-mProperty_mExtensionGetterFormalInputParameterList (),
-mProperty_mExtensionGetterReturnedTypeName (),
-mProperty_mExtensionGetterInstructionList (),
-mProperty_mEndOfReaderLocation () {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mTypeName = in_mTypeName ;
-  mProperty_mExtensionGetterName = in_mExtensionGetterName ;
-  mProperty_mExtensionGetterFormalInputParameterList = in_mExtensionGetterFormalInputParameterList ;
-  mProperty_mExtensionGetterReturnedTypeName = in_mExtensionGetterReturnedTypeName ;
-  mProperty_mExtensionGetterInstructionList = in_mExtensionGetterInstructionList ;
-  mProperty_mEndOfReaderLocation = in_mEndOfReaderLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_extensionGetterAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_extensionGetterAST ;
-}
-
-void cPtr_extensionGetterAST::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@extensionGetterAST:") ;
-  mProperty_isPredefined.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTypeName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExtensionGetterName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExtensionGetterFormalInputParameterList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExtensionGetterReturnedTypeName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExtensionGetterInstructionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mEndOfReaderLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_extensionGetterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_extensionGetterAST (mProperty_isPredefined, mProperty_mTypeName, mProperty_mExtensionGetterName, mProperty_mExtensionGetterFormalInputParameterList, mProperty_mExtensionGetterReturnedTypeName, mProperty_mExtensionGetterInstructionList, mProperty_mEndOfReaderLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_extensionGetterAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticDeclarationAST::printNonNullClassInstanceProperties () ;
-    mProperty_mTypeName.printNonNullClassInstanceProperties ("mTypeName") ;
-    mProperty_mExtensionGetterName.printNonNullClassInstanceProperties ("mExtensionGetterName") ;
-    mProperty_mExtensionGetterFormalInputParameterList.printNonNullClassInstanceProperties ("mExtensionGetterFormalInputParameterList") ;
-    mProperty_mExtensionGetterReturnedTypeName.printNonNullClassInstanceProperties ("mExtensionGetterReturnedTypeName") ;
-    mProperty_mExtensionGetterInstructionList.printNonNullClassInstanceProperties ("mExtensionGetterInstructionList") ;
-    mProperty_mEndOfReaderLocation.printNonNullClassInstanceProperties ("mEndOfReaderLocation") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + extensionGetterAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterAST ("extensionGetterAST",
-                                                                       & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_extensionGetterAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_extensionGetterAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @extensionGetterForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_extensionGetterForGeneration::objectCompare (const GGS_extensionGetterForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_extensionGetterForGeneration::GGS_extensionGetterForGeneration (void) :
-GGS_semanticDeclarationWithHeaderForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_extensionGetterForGeneration GGS_extensionGetterForGeneration::
-init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                    const GGS_bool & in_generateHeader,
-                                                                                                    const GGS_string & in_implementationCppFileName,
-                                                                                                    const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                    const GGS_string & in_mExtensionGetterName,
-                                                                                                    const GGS_bool & in_mImplementedAsFunction,
-                                                                                                    const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                    const GGS_string & in_mResultVarCppName,
-                                                                                                    const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
-                                                                                                    const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                                                    const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) {
-  cPtr_extensionGetterForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_extensionGetterForGeneration (inCompiler COMMA_THERE)) ;
-  object->extensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (in_infoMessage, in_generateHeader, in_implementationCppFileName, in_mReceiverType, in_mExtensionGetterName, in_mImplementedAsFunction, in_mResultType, in_mResultVarCppName, in_mExtensionGetterFormalParameterList, in_mTypedAttributeList, in_mSemanticInstructionListForGeneration, inCompiler) ;
-  const GGS_extensionGetterForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_extensionGetterForGeneration::
-extensionGetterForGeneration_init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                                                                 const GGS_bool & in_generateHeader,
-                                                                                                                                 const GGS_string & in_implementationCppFileName,
-                                                                                                                                 const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                                                                                 const GGS_string & in_mExtensionGetterName,
-                                                                                                                                 const GGS_bool & in_mImplementedAsFunction,
-                                                                                                                                 const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                                                 const GGS_string & in_mResultVarCppName,
-                                                                                                                                 const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
-                                                                                                                                 const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                                                                                 const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
-                                                                                                                                 Compiler * /* inCompiler */) {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_mReceiverType = in_mReceiverType ;
-  mProperty_mExtensionGetterName = in_mExtensionGetterName ;
-  mProperty_mImplementedAsFunction = in_mImplementedAsFunction ;
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mResultVarCppName = in_mResultVarCppName ;
-  mProperty_mExtensionGetterFormalParameterList = in_mExtensionGetterFormalParameterList ;
-  mProperty_mTypedAttributeList = in_mTypedAttributeList ;
-  mProperty_mSemanticInstructionListForGeneration = in_mSemanticInstructionListForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_extensionGetterForGeneration::GGS_extensionGetterForGeneration (const cPtr_extensionGetterForGeneration * inSourcePtr) :
-GGS_semanticDeclarationWithHeaderForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_extensionGetterForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeMapEntry GGS_extensionGetterForGeneration::readProperty_mReceiverType (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_unifiedTypeMapEntry () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mReceiverType ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_extensionGetterForGeneration::readProperty_mExtensionGetterName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mExtensionGetterName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_extensionGetterForGeneration::readProperty_mImplementedAsFunction (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mImplementedAsFunction ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unifiedTypeMapEntry GGS_extensionGetterForGeneration::readProperty_mResultType (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_unifiedTypeMapEntry () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mResultType ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_extensionGetterForGeneration::readProperty_mResultVarCppName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mResultVarCppName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_formalInputParameterForGeneration_5D_ GGS_extensionGetterForGeneration::readProperty_mExtensionGetterFormalParameterList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_formalInputParameterForGeneration_5D_ () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mExtensionGetterFormalParameterList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_typedProperty_5D_ GGS_extensionGetterForGeneration::readProperty_mTypedAttributeList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_typedProperty_5D_ () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mTypedAttributeList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_semanticInstructionForGeneration_5D_ GGS_extensionGetterForGeneration::readProperty_mSemanticInstructionListForGeneration (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_semanticInstructionForGeneration_5D_ () ;
-  }else{
-    cPtr_extensionGetterForGeneration * p = (cPtr_extensionGetterForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_extensionGetterForGeneration) ;
-    return p->mProperty_mSemanticInstructionListForGeneration ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @extensionGetterForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_extensionGetterForGeneration::cPtr_extensionGetterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationWithHeaderForGeneration (inCompiler COMMA_THERE),
-mProperty_mReceiverType (),
-mProperty_mExtensionGetterName (),
-mProperty_mImplementedAsFunction (),
-mProperty_mResultType (),
-mProperty_mResultVarCppName (),
-mProperty_mExtensionGetterFormalParameterList (),
-mProperty_mTypedAttributeList (),
-mProperty_mSemanticInstructionListForGeneration () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_extensionGetterForGeneration::cPtr_extensionGetterForGeneration (const GGS_string & in_infoMessage,
-                                                                      const GGS_bool & in_generateHeader,
-                                                                      const GGS_string & in_implementationCppFileName,
-                                                                      const GGS_unifiedTypeMapEntry & in_mReceiverType,
-                                                                      const GGS_string & in_mExtensionGetterName,
-                                                                      const GGS_bool & in_mImplementedAsFunction,
-                                                                      const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                      const GGS_string & in_mResultVarCppName,
-                                                                      const GGS__5B_formalInputParameterForGeneration_5D_ & in_mExtensionGetterFormalParameterList,
-                                                                      const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                      const GGS__5B_semanticInstructionForGeneration_5D_ & in_mSemanticInstructionListForGeneration,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationWithHeaderForGeneration (in_infoMessage, in_generateHeader, in_implementationCppFileName, inCompiler COMMA_THERE),
-mProperty_mReceiverType (),
-mProperty_mExtensionGetterName (),
-mProperty_mImplementedAsFunction (),
-mProperty_mResultType (),
-mProperty_mResultVarCppName (),
-mProperty_mExtensionGetterFormalParameterList (),
-mProperty_mTypedAttributeList (),
-mProperty_mSemanticInstructionListForGeneration () {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_generateHeader = in_generateHeader ;
-  mProperty_implementationCppFileName = in_implementationCppFileName ;
-  mProperty_mReceiverType = in_mReceiverType ;
-  mProperty_mExtensionGetterName = in_mExtensionGetterName ;
-  mProperty_mImplementedAsFunction = in_mImplementedAsFunction ;
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mResultVarCppName = in_mResultVarCppName ;
-  mProperty_mExtensionGetterFormalParameterList = in_mExtensionGetterFormalParameterList ;
-  mProperty_mTypedAttributeList = in_mTypedAttributeList ;
-  mProperty_mSemanticInstructionListForGeneration = in_mSemanticInstructionListForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_extensionGetterForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_extensionGetterForGeneration ;
-}
-
-void cPtr_extensionGetterForGeneration::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("[@extensionGetterForGeneration:") ;
-  mProperty_infoMessage.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_generateHeader.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_implementationCppFileName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mReceiverType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExtensionGetterName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mImplementedAsFunction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mResultType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mResultVarCppName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExtensionGetterFormalParameterList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTypedAttributeList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mSemanticInstructionListForGeneration.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_extensionGetterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_extensionGetterForGeneration (mProperty_infoMessage, mProperty_generateHeader, mProperty_implementationCppFileName, mProperty_mReceiverType, mProperty_mExtensionGetterName, mProperty_mImplementedAsFunction, mProperty_mResultType, mProperty_mResultVarCppName, mProperty_mExtensionGetterFormalParameterList, mProperty_mTypedAttributeList, mProperty_mSemanticInstructionListForGeneration, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_extensionGetterForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticDeclarationWithHeaderForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mReceiverType.printNonNullClassInstanceProperties ("mReceiverType") ;
-    mProperty_mExtensionGetterName.printNonNullClassInstanceProperties ("mExtensionGetterName") ;
-    mProperty_mImplementedAsFunction.printNonNullClassInstanceProperties ("mImplementedAsFunction") ;
-    mProperty_mResultType.printNonNullClassInstanceProperties ("mResultType") ;
-    mProperty_mResultVarCppName.printNonNullClassInstanceProperties ("mResultVarCppName") ;
-    mProperty_mExtensionGetterFormalParameterList.printNonNullClassInstanceProperties ("mExtensionGetterFormalParameterList") ;
-    mProperty_mTypedAttributeList.printNonNullClassInstanceProperties ("mTypedAttributeList") ;
-    mProperty_mSemanticInstructionListForGeneration.printNonNullClassInstanceProperties ("mSemanticInstructionListForGeneration") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + extensionGetterForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterForGeneration ("extensionGetterForGeneration",
-                                                                                 & kTypeDescriptor_GALGAS_semanticDeclarationWithHeaderForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_extensionGetterForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_extensionGetterForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @overridingExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -19909,8 +18361,6 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "mIssueArray (),\n"
   "mSentString (),\n"
   "mSentStringIsValid (true),\n"
-  "mTemplateString (),\n"
-  "mTemplateStringLocation (),\n"
   "mSourceText (),\n"
   "mCurrentLocation (),\n"
   "mStartLocationForHere (),\n"
@@ -19983,26 +18433,6 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "   result = GGS_string (mSentString) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Template String Management\n"
-  "#endif\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_string Compiler::retrieveAndResetTemplateString (void) {\n"
-  "  const String s = mTemplateString ;\n"
-  "  mTemplateString.removeAllKeepingCapacity () ;\n"
-  "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void Compiler::resetTemplateString (void) {\n"
-  "  mTemplateString.removeAllKeepingCapacity () ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -20612,7 +19042,7 @@ const RegularFileWrapper gWrapperFile_114_libpmFileWrapper (
   "Compiler.cpp",
   "cpp",
   true, // Text file
- 29682, // Text length
+ 28981, // Text length
   gWrapperFileContent_114_libpmFileWrapper
 ) ;
 
@@ -20675,12 +19105,6 @@ const char * gWrapperFileContent_111_libpmFileWrapper =
   "  private: String mSentString ;\n"
   "  private: bool mSentStringIsValid ;\n"
   "  public: GGS_string sentString (void) const ;\n"
-  "\n"
-  "//--- Template String\n"
-  "  protected: String mTemplateString ;\n"
-  "  protected: LocationInSource mTemplateStringLocation ;\n"
-  "  public: GGS_string retrieveAndResetTemplateString (void) ;\n"
-  "  public: void resetTemplateString (void) ;\n"
   "\n"
   "//--- Handling current character and its location\n"
   "  private: SourceTextInString mSourceText ;\n"
@@ -20839,7 +19263,7 @@ const RegularFileWrapper gWrapperFile_111_libpmFileWrapper (
   "Compiler.h",
   "h",
   true, // Text file
- 9249, // Text length
+ 9027, // Text length
   gWrapperFileContent_111_libpmFileWrapper
 ) ;
 
@@ -29082,13 +27506,6 @@ const char * gWrapperFileContent_124_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string GGS_string::class_func_retrieveAndResetTemplateString (Compiler * inCompiler\n"
-  "                                                                        COMMA_UNUSED_LOCATION_ARGS) {\n"
-  "  return inCompiler->retrieveAndResetTemplateString () ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "GGS_string GGS_string::class_func_separatorString (Compiler * inCompiler\n"
   "                                                         COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  return inCompiler->separatorString () ;\n"
@@ -29766,7 +28183,7 @@ const RegularFileWrapper gWrapperFile_124_libpmFileWrapper (
   "GGS_string.cpp",
   "cpp",
   true, // Text file
- 43641, // Text length
+ 43289, // Text length
   gWrapperFileContent_124_libpmFileWrapper
 ) ;
 
@@ -36429,7 +34846,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "    mEndLocationForHere = mCurrentTokenPtr->mEndLocation ;\n"
   "    mStartLocationForNext = mCurrentTokenPtr->mStartLocation ;\n"
   "    mEndLocationForNext = mCurrentTokenPtr->mEndLocation ;\n"
-  "    mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;\n"
   "    mCurrentLocation = mCurrentTokenPtr->mEndLocation ;\n"
   "  }\n"
   "}\n"
@@ -36775,8 +35191,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "      macroValidPointer (mCurrentTokenPtr) ;\n"
   "      mStartLocationForNext = mCurrentTokenPtr->mStartLocation ;\n"
   "      mEndLocationForNext = mCurrentTokenPtr->mEndLocation ;\n"
-  "      mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;\n"
-  "      mTemplateStringLocation = mCurrentTokenPtr->mStartLocation ;\n"
   "      mCurrentLocation = mCurrentTokenPtr->mEndLocation ;\n"
   "    }\n"
   "  }\n"
@@ -36864,7 +35278,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "  context.mCurrentChar = mCurrentChar ;\n"
   "  context.mPreviousChar = mPreviousChar ;\n"
   "  context.mCurrentTokenPtr = mCurrentTokenPtr ;\n"
-  "  context.mTemplateString = mTemplateString ;\n"
   "  return context ;\n"
   "}\n"
   "\n"
@@ -36876,7 +35289,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "  mCurrentLocation = inContext.mLocation ;\n"
   "  mCurrentChar = inContext.mCurrentChar ;\n"
   "  mPreviousChar = inContext.mPreviousChar ;\n"
-  "  mTemplateString = inContext.mTemplateString ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -37820,7 +36232,7 @@ const RegularFileWrapper gWrapperFile_152_libpmFileWrapper (
   "Lexique.cpp",
   "cpp",
   true, // Text file
- 66296, // Text length
+ 65969, // Text length
   gWrapperFileContent_152_libpmFileWrapper
 ) ;
 
@@ -41215,8 +39627,7 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "mLocation (),\n"
   "mCurrentTokenPtr (nullptr),\n"
   "mCurrentChar (utf32 ('\\0')),\n"
-  "mPreviousChar (utf32 ('\\0')),\n"
-  "mTemplateString () {\n"
+  "mPreviousChar (utf32 ('\\0')) {\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -41226,8 +39637,7 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "mLocation (inSource.mLocation),\n"
   "mCurrentTokenPtr (inSource.mCurrentTokenPtr),\n"
   "mCurrentChar (inSource.mCurrentChar),\n"
-  "mPreviousChar (inSource.mPreviousChar),\n"
-  "mTemplateString (inSource.mTemplateString) {\n"
+  "mPreviousChar (inSource.mPreviousChar) {\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -41238,8 +39648,7 @@ const char * gWrapperFileContent_158_libpmFileWrapper =
   "  mCurrentTokenPtr = inSource.mCurrentTokenPtr ;\n"
   "  mCurrentChar = inSource.mCurrentChar ;\n"
   "  mPreviousChar = inSource.mPreviousChar ;\n"
-  "  mTemplateString = inSource.mTemplateString ;\n"
-  "  return * this ;\n"
+  "  return *this ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -41249,7 +39658,7 @@ const RegularFileWrapper gWrapperFile_158_libpmFileWrapper (
   "galgas-input-output.cpp",
   "cpp",
   true, // Text file
- 29610, // Text length
+ 29498, // Text length
   gWrapperFileContent_158_libpmFileWrapper
 ) ;
 
@@ -41362,7 +39771,6 @@ const char * gWrapperFileContent_121_libpmFileWrapper =
   "  private: cToken * mCurrentTokenPtr ;\n"
   "  private: utf32 mCurrentChar ;\n"
   "  private: utf32 mPreviousChar ;\n"
-  "  private: String mTemplateString ;\n"
   "\n"
   "  friend class Lexique ;\n"
   "  \n"
@@ -41497,7 +39905,7 @@ const RegularFileWrapper gWrapperFile_121_libpmFileWrapper (
   "galgas-input-output.h",
   "h",
   true, // Text file
- 9820, // Text length
+ 9784, // Text length
   gWrapperFileContent_121_libpmFileWrapper
 ) ;
 
@@ -196465,7 +194873,8 @@ const char * gWrapperFileContent_57_libpmFileWrapper =
   "  private func handleQuitCommand () {\n"
   "    self.handleSaveAllCommand ()\n"
   "  //--- L'instruction suivante va diffuser la notification NSApplication.willTerminateNotification\n"
-  "    NSApplication.shared.terminate (nil)\n"
+  "  //    Important : retarder la diffusion, sinon risque d'interblocage si un projet est en cours d'enregistrement\n"
+  "    Task { @MainActor in NSApplication.shared.terminate (nil) }\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -196565,7 +194974,7 @@ const RegularFileWrapper gWrapperFile_57_libpmFileWrapper (
   "Application.swift",
   "swift",
   true, // Text file
- 7137, // Text length
+ 7274, // Text length
   gWrapperFileContent_57_libpmFileWrapper
 ) ;
 
@@ -197728,16 +196137,18 @@ const char * gWrapperFileContent_50_libpmFileWrapper =
   "  // MODEL\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  private var mString = \"Hello, world!\"\n"
+  "//  private var mString = \"Hello, world!\"\n"
+  "//\n"
+  "//  var string : String { self.mString }\n"
+  "//\n"
+  "//  func setString (_ inString : String) {\n"
+  "//    if self.mString != inString {\n"
+  "//      self.mString = inString\n"
+  "//      self.scheduleAutoSave ()\n"
+  "//    }\n"
+  "//  }\n"
   "\n"
-  "  var string : String { self.mString }\n"
-  "\n"
-  "  func setString (_ inString : String) {\n"
-  "    if self.mString != inString {\n"
-  "      self.mString = inString\n"
-  "      self.scheduleAutoSave ()\n"
-  "    }\n"
-  "  }\n"
+  "  var mProjectSharedTextModel = SharedTextModel ()\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "  // PROPERTIES\n"
@@ -197752,14 +196163,25 @@ const char * gWrapperFileContent_50_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  init (configuration : URLDocumentConfiguration) {\n"
-  "    self.mConfiguration = configuration\n"
+  "  init (configuration inConfiguration : URLDocumentConfiguration) {\n"
+  "    self.mConfiguration = inConfiguration\n"
+  "//    print (\"inConfiguration.fileURL \\(inConfiguration.fileURL)\")\n"
+  "//    print (\"self.mConfiguration.fileURL \\(self.mConfiguration.fileURL)\")\n"
+  "    if let url = inConfiguration.fileURL {\n"
+  "      self.mProjectSharedTextModel.setScannerFromSourceExtension (url.pathExtension)\n"
+  "    }\n"
+  "//    self.mProjectSharedTextModel.setTextDidChangeCallBack (self.scheduleAutoSave)\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  nonisolated func reader (configuration: sending ReadConfiguration) -> sending FileWrapperDocumentReader <String> {\n"
-  "    FileWrapperDocumentReader (configuration) { fileWrapper in\n"
+  "    Task { @MainActor in\n"
+  "      if let url = self.mConfiguration.fileURL {\n"
+  "        self.mProjectSharedTextModel.setScannerFromSourceExtension (url.pathExtension)\n"
+  "      }\n"
+  "    }\n"
+  "    return FileWrapperDocumentReader (configuration) { fileWrapper in\n"
   "      if let data = fileWrapper.regularFileContents {\n"
   "        return String (decoding: data, as: UTF8.self)\n"
   "      }else{\n"
@@ -197779,13 +196201,14 @@ const char * gWrapperFileContent_50_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  @MainActor func snapshot (contentType: UTType) async throws -> sending String {\n"
-  "    self.mString\n"
+  "    self.mProjectSharedTextModel.documentString\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  @MainActor func apply (snapshot : sending String, previous : sending String\?) async throws {\n"
-  "    self.mString = snapshot\n"
+  "    self.mProjectSharedTextModel.setString (snapshot)\n"
+  "    self.mProjectSharedTextModel.setTextDidChangeCallBack (self.scheduleAutoSave)\n"
   "    if previous != nil {\n"
   "      self.scheduleAutoSave ()\n"
   "    }\n"
@@ -197828,7 +196251,7 @@ const RegularFileWrapper gWrapperFile_50_libpmFileWrapper (
   "ProjectDocument.swift",
   "swift",
   true, // Text file
- 3894, // Text length
+ 4665, // Text length
   gWrapperFileContent_50_libpmFileWrapper
 ) ;
 
@@ -198232,10 +196655,9 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  @State var mSidebarSelectedItem = SidebarSelectedItem.fileList\n"
-  "  @State var mSharedTextModel : SharedTextModel\n"
   "  @State var mProjectCompiler = ProjectCompiler ()\n"
   "\n"
-  "  @Bindable private(set) var mProjectDocument : ProjectDocument\n"
+  "  let mProjectDocument : ProjectDocument\n"
   "  @State var mRootDirectoryNode : RootDirectoryNode\n"
   "\n"
   "  @State private var mSelectedIssue : UUID\? = nil\n"
@@ -198265,27 +196687,26 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "  init (projectDocument inDocument : ProjectDocument) {\n"
   "    self.mProjectDocument = inDocument\n"
   "    let projectURL : URL\? = inDocument.mConfiguration.fileURL\n"
-  "    let projectSharedTextModel = SharedTextModel (\n"
-  "      scanner: scannerFor (extension: projectURL\?.pathExtension \?\? \"\")\n"
-  "//      initialString: inDocument.string,\n"
-  "//      issues: inDocument.mIssues\n"
-  "    )\n"
-  "    self.mSharedTextModel = projectSharedTextModel\n"
+  "//    let projectSharedTextModel = SharedTextModel ()\n"
+  "//    self.mSharedTextModel = projectSharedTextModel\n"
   "    let rootDirectoryNode = RootDirectoryNode (\n"
   "      url: projectURL\?.deletingLastPathComponent ().appendingPathComponent (\"sources\"),\n"
   "      issues: inDocument.mIssues\n"
   "    )\n"
   "    self.mRootDirectoryNode = rootDirectoryNode\n"
-  "    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)\n"
-  "    projectSharedTextModel.setString (inDocument.string)\n"
-  "    projectSharedTextModel.setIssues (inDocument.mIssues)\n"
+  "//    if let url = projectURL {\n"
+  "//      inDocument.mProjectSharedTextModel.setScanner (scannerFor (extension: url.pathExtension))\n"
+  "//    }\n"
+  "//    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)\n"
+  "//    inDocument.mProjectSharedTextModel.setString (inDocument.string)\n"
+  "    inDocument.mProjectSharedTextModel.setIssues (inDocument.mIssues)\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  private func projectDocumentStringDidChange (_ inString : String) {\n"
-  "    self.mProjectDocument.setString (inString)\n"
-  "  }\n"
+  "//  private func projectDocumentStringDidChange (_ inString : String) {\n"
+  "//    self.mProjectDocument.setString (inString)\n"
+  "//  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
@@ -198446,7 +196867,7 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "      }\n"
   "    }else{ // Edit project file\n"
   "      TextSyntaxColoringView (\n"
-  "        model: self.mSharedTextModel,\n"
+  "        model: self.mProjectDocument.mProjectSharedTextModel,\n"
   "        issueArray: self.mProjectDocument.mIssues,\n"
   "        url: self.mProjectDocument.mConfiguration.fileURL,\n"
   "        populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }\n"
@@ -198489,7 +196910,7 @@ const RegularFileWrapper gWrapperFile_43_libpmFileWrapper (
   "ProjectDocumentView.swift",
   "swift",
   true, // Text file
- 10805, // Text length
+ 10781, // Text length
   gWrapperFileContent_43_libpmFileWrapper
 ) ;
 
@@ -198508,13 +196929,14 @@ const char * gWrapperFileContent_64_libpmFileWrapper =
   "\n"
   " // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  @Bindable private var mProjectDocument : ProjectDocument\n"
+  "  private let mProjectDocument : ProjectDocument\n"
   "  @State private var mInitialResizingDone = false\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  init (projectDocument inDocument : ProjectDocument) {\n"
   "    self.mProjectDocument = inDocument\n"
+  "    inDocument.mProjectSharedTextModel.setScannerFromSourceExtension (inDocument.mConfiguration.fileURL\?.pathExtension)\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -198584,7 +197006,7 @@ const RegularFileWrapper gWrapperFile_64_libpmFileWrapper (
   "ProjectWindowManagerView.swift",
   "swift",
   true, // Text file
- 3300, // Text length
+ 3410, // Text length
   gWrapperFileContent_64_libpmFileWrapper
 ) ;
 
@@ -198764,12 +197186,9 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "    }else if let fileURL = self.fileURL (forID: inID),\n"
   "             let data = try\? Data (contentsOf: fileURL),\n"
   "             let str = String (data: data, encoding: .utf8) {\n"
-  "      let stm = SharedTextModel (\n"
-  "        scanner: scannerFor (extension: fileURL.pathExtension),\n"
-  "//        initialString: str,\n"
-  "//        issues: self.mIssues\n"
-  "      )\n"
+  "      let stm = SharedTextModel ()\n"
   "      stm.setFileURLGetter { fileURL }\n"
+  "      stm.setScanner (scannerFor (extension: fileURL.pathExtension))\n"
   "      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }\n"
   "      stm.setString (str)\n"
   "      stm.setIssues (self.mIssues)\n"
@@ -198891,7 +197310,7 @@ const RegularFileWrapper gWrapperFile_53_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
- 11012, // Text length
+ 10949, // Text length
   gWrapperFileContent_53_libpmFileWrapper
 ) ;
 
@@ -199207,11 +197626,12 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "@Observable final class SharedTextModel : NSObject, Identifiable, NSTextStorageDelegate {\n"
+  "@Observable final class SharedTextModel : NSObject, NSTextStorageDelegate {\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  private var mScanner : AbstractScanner\?\n"
+  "  private var mScanner : AbstractScanner\? = nil\n"
+  "  private var mSourceExtension : String\? = nil\n"
   "  private var mTextStorage = NSTextStorage ()\n"
   "\n"
   "  var documentString : String { self.mTextStorage.string }\n"
@@ -199227,6 +197647,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  var mBottomViewIsVisible = false\n"
+  "  private var mTextDidChangeCallBack : (() -> Void)\? = nil\n"
   "  private var mWriteFileCallback : ((String) -> Void)\? = nil\n"
   "  private(set) var mFileURLGetter : (() -> URL\?)\? = nil\n"
   "  private var mPopUpMenuItems = [IdentifiableAttributedString] ()\n"
@@ -199237,11 +197658,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  init (scanner inScanner : AbstractScanner\?) {\n"
-  "  //      initialString inString : String,\n"
-  "//        issues inIssues : [CompilationIssue]) {\n"
-  "    self.mScanner = inScanner\n"
-  " //   self.mIssues = inIssues\n"
+  "  override init () {\n"
   "    super.init ()\n"
   "    noteObjectAllocation (self)\n"
   " //--- Add UndoManager observers\n"
@@ -199314,8 +197731,43 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
+  "  func setScannerFromSourceExtension (_ inExtension : String\?) {\n"
+  "    if self.mSourceExtension != inExtension {\n"
+  "      // print (\"Scanner for \\(inExtension, default: \"<nil>\")\")\n"
+  "      self.mSourceExtension = inExtension\n"
+  "      if let sourceExtension = self.mSourceExtension {\n"
+  "        self.mScanner = scannerFor (extension: sourceExtension)\n"
+  "      }else{\n"
+  "        self.mScanner = nil\n"
+  "      }\n"
+  "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
+  "        textStorage: self.mTextStorage,\n"
+  "        editedRange: NSRange (location: 0, length: (self.mTextStorage.string as NSString).length),\n"
+  "        changeInLength: (self.mTextStorage.string as NSString).length,\n"
+  "        popMenuItems: &self.mPopUpMenuItems\n"
+  "      )\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  func setScanner (_ inScanner : AbstractScanner\?) {\n"
+  "    // print (\"setScanner \\(inScanner, default: \"<nil>\")\")\n"
+  "    self.mScanner = inScanner\n"
+  "  //  self.mScanner\?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)\n"
+  "    self.mScanner\?.performLexicalAnalysisAndColoring (\n"
+  "      textStorage: self.mTextStorage,\n"
+  "      editedRange: NSRange (location: 0, length: (self.mTextStorage.string as NSString).length),\n"
+  "      changeInLength: (self.mTextStorage.string as NSString).length,\n"
+  "      popMenuItems: &self.mPopUpMenuItems\n"
+  "    )\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
   "  func setString (_ inString : String) {\n"
   "    if inString != self.mTextStorage.string {\n"
+  "      // print (\"setString \\((inString as NSString).length)\")\n"
   "      let attributedStr = NSMutableAttributedString (string: inString)\n"
   "      attributedStr.addAttribute (\n"
   "        .font,\n"
@@ -199325,10 +197777,15 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "      self.mTextStorage.beginEditing ()\n"
   "      self.mTextStorage.setAttributedString (attributedStr)\n"
   "      self.mTextStorage.endEditing ()\n"
-  "      print (\"setString\")\n"
   "    //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)\n"
   "    //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)\n"
   "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  func setTextDidChangeCallBack (_ inTextDidChangeCallBack : (() -> Void)\?) {\n"
+  "    self.mTextDidChangeCallBack = inTextDidChangeCallBack\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -199363,6 +197820,49 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
+  "  func textStorage (_ textStorage: NSTextStorage,\n"
+  "                    didProcessEditing inEditedMask : NSTextStorageEditActions,\n"
+  "                    range inEditedRange : NSRange,\n"
+  "                    changeInLength inDelta : Int) { // NSTextStorageDelegate\n"
+  "//    let start = Date ()\n"
+  "    // print (\"didProcessEditing \\(inEditedRange), \\(inDelta), \\(self.mScanner, default: \"nil\")\")\n"
+  "    if inEditedMask.contains (.editedCharacters) {\n"
+  "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
+  "      self.mTextDidChangeCallBack\? ()\n"
+  "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
+  "        textStorage: self.mTextStorage,\n"
+  "        editedRange: inEditedRange,\n"
+  "        changeInLength: inDelta,\n"
+  "        popMenuItems: &self.mPopUpMenuItems\n"
+  "      )\n"
+  "    //--- Update pop up menu items\n"
+  "      for layoutManager in self.mTextStorage.layoutManagers {\n"
+  "        for textContainer in layoutManager.textContainers {\n"
+  "          if let textView = textContainer.textView as\? InternalNSTextView {\n"
+  "            textView.populatePopupMenuItems (self.mPopUpMenuItems)\n"
+  "          }\n"
+  "        }\n"
+  "      }\n"
+  "    //--- Update issues\n"
+  "      Task { @MainActor in\n"
+  "        for idx in 0 ..< self.mIssues.count {\n"
+  "          let issue = self.mIssues [idx]\n"
+  "          if issue.mIsValid, issue.fileURL == self.mFileURLGetter\? () {\n"
+  "            self.mIssues [idx].updateLocationForPreviousRange (\n"
+  "              editedRange: inEditedRange,\n"
+  "              changeInLength: inDelta,\n"
+  "              updatedString: self.mTextStorage.string\n"
+  "            )\n"
+  "          }\n"
+  "        }\n"
+  "      }\n"
+  "    }\n"
+  "//    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)\n"
+  "//    print (\"\\(durationMS) ms\")\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
   "  var lineCount : Int {\n"
   "    let str = self.mTextStorage.string as NSString\n"
   "    var n = 0\n"
@@ -199370,6 +197870,63 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "      n += 1\n"
   "    }\n"
   "    return n\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "  // TextView\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  fileprivate func\n"
+  "  createAndConfigureTextView (installScrollToLineNotificationObserver inFlag : Bool,\n"
+  "                              popupMenuItemsBinding inPopUpMenuItemsBinding : Binding <[IdentifiableAttributedString]>) -> InternalNSTextView {\n"
+  "    Task { @MainActor in\n"
+  "      inPopUpMenuItemsBinding.wrappedValue = self.mPopUpMenuItems\n"
+  "    }\n"
+  "  //--- Création du layout manager\n"
+  "    let layoutManager = InternalLayoutManager ()\n"
+  "    layoutManager.allowsNonContiguousLayout = true\n"
+  "    self.mTextStorage.addLayoutManager (layoutManager)\n"
+  "  //-- Création du container relié\n"
+  "    let greatestSize = NSSize (\n"
+  "      width: CGFloat.greatestFiniteMagnitude,\n"
+  "      height: CGFloat.greatestFiniteMagnitude\n"
+  "    )\n"
+  "    let textContainer = InternalTextContainer (size: greatestSize)\n"
+  "    layoutManager.addTextContainer (textContainer)\n"
+  "  //--- Création de la NSTextView reliée au container\n"
+  "    let textView = InternalNSTextView (\n"
+  "      textContainer: textContainer,\n"
+  "      sharedTextModel: self,\n"
+  "      undoManager: self.mSharedUndoManager,\n"
+  "      installScrollToLineNotificationObserver: inFlag\n"
+  "    )\n"
+  "  //---\n"
+  "    return textView\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "  //  Undo / Redo\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  @objc private func updateUndoRedoStatus () {\n"
+  "    if self.mCanUndo != self.mSharedUndoManager.canUndo {\n"
+  "      self.mCanUndo = self.mSharedUndoManager.canUndo\n"
+  "    }\n"
+  "    if self.mCanRedo != self.mSharedUndoManager.canRedo {\n"
+  "      self.mCanRedo = self.mSharedUndoManager.canRedo\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  func undo () {\n"
+  "    self.mSharedUndoManager.undo ()\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  func redo () {\n"
+  "    self.mSharedUndoManager.redo ()\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -199616,63 +198173,6 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "  // TextView\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
-  "  fileprivate func\n"
-  "  createAndConfigureTextView (installScrollToLineNotificationObserver inFlag : Bool,\n"
-  "                              popupMenuItemsBinding inPopUpMenuItemsBinding : Binding <[IdentifiableAttributedString]>) -> InternalNSTextView {\n"
-  "    Task { @MainActor in\n"
-  "      inPopUpMenuItemsBinding.wrappedValue = self.mPopUpMenuItems\n"
-  "    }\n"
-  "  //--- Création du layout manager\n"
-  "    let layoutManager = InternalLayoutManager ()\n"
-  "    layoutManager.allowsNonContiguousLayout = true\n"
-  "    self.mTextStorage.addLayoutManager (layoutManager)\n"
-  "  //-- Création du container relié\n"
-  "    let greatestSize = NSSize (\n"
-  "      width: CGFloat.greatestFiniteMagnitude,\n"
-  "      height: CGFloat.greatestFiniteMagnitude\n"
-  "    )\n"
-  "    let textContainer = InternalTextContainer (size: greatestSize)\n"
-  "    layoutManager.addTextContainer (textContainer)\n"
-  "  //--- Création de la NSTextView reliée au container\n"
-  "    let textView = InternalNSTextView (\n"
-  "      textContainer: textContainer,\n"
-  "      sharedTextModel: self,\n"
-  "      undoManager: self.mSharedUndoManager,\n"
-  "      installScrollToLineNotificationObserver: inFlag\n"
-  "    )\n"
-  "  //---\n"
-  "    return textView\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "  //  Undo / Redo\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
-  "  @objc private func updateUndoRedoStatus () {\n"
-  "    if self.mCanUndo != self.mSharedUndoManager.canUndo {\n"
-  "      self.mCanUndo = self.mSharedUndoManager.canUndo\n"
-  "    }\n"
-  "    if self.mCanRedo != self.mSharedUndoManager.canRedo {\n"
-  "      self.mCanRedo = self.mSharedUndoManager.canRedo\n"
-  "    }\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
-  "  func undo () {\n"
-  "    self.mSharedUndoManager.undo ()\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
-  "  func redo () {\n"
-  "    self.mSharedUndoManager.redo ()\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  func selectionRange (forProposedRange inProposedSelectionRange : NSRange,\n"
   "                       granularity inGranularity : NSSelectionGranularity,\n"
@@ -199694,48 +198194,6 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  func textStorage (_ textStorage: NSTextStorage,\n"
-  "                    didProcessEditing inEditedMask : NSTextStorageEditActions,\n"
-  "                    range inEditedRange : NSRange,\n"
-  "                    changeInLength inDelta : Int) { // NSTextStorageDelegate\n"
-  "//    let start = Date ()\n"
-  "    print (\"didProcessEditing\")\n"
-  "    if inEditedMask.contains (.editedCharacters) {\n"
-  "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
-  "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
-  "        textStorage: self.mTextStorage,\n"
-  "        editedRange: inEditedRange,\n"
-  "        changeInLength: inDelta,\n"
-  "        popMenuItems: &self.mPopUpMenuItems\n"
-  "      )\n"
-  "    //--- Update pop up menu items\n"
-  "      for layoutManager in self.mTextStorage.layoutManagers {\n"
-  "        for textContainer in layoutManager.textContainers {\n"
-  "          if let textView = textContainer.textView as\? InternalNSTextView {\n"
-  "            textView.didProcessEditing (self.mPopUpMenuItems)\n"
-  "          }\n"
-  "        }\n"
-  "      }\n"
-  "    //--- Update issues\n"
-  "      Task { @MainActor in\n"
-  "        for idx in 0 ..< self.mIssues.count {\n"
-  "          let issue = self.mIssues [idx]\n"
-  "          if issue.mIsValid, issue.fileURL == self.mFileURLGetter\? () {\n"
-  "            self.mIssues [idx].updateLocationForPreviousRange (\n"
-  "              editedRange: inEditedRange,\n"
-  "              changeInLength: inDelta,\n"
-  "              updatedString: self.mTextStorage.string\n"
-  "            )\n"
-  "          }\n"
-  "        }\n"
-  "      }\n"
-  "    }\n"
-  "//    let durationMS = Int (Date ().timeIntervalSince (start) * 1000.0)\n"
-  "//    print (\"\\(durationMS) ms\")\n"
-  "  }\n"
-  "\n"
-  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
-  "\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -199748,7 +198206,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "  private let mInstallScrollToLineNotificationObserver : Bool\n"
   "  private let mPopulateContextualMenuCallBack : (NSMenu, String, [String]) -> Void\n"
   "\n"
-  "  @State private var mSharedTextModel : SharedTextModel\n"
+  "  private var mSharedTextModel : SharedTextModel\n"
   "\n"
   "  @Binding private var mSelection : NSRange\n"
   "  @Binding private var mPopUpMenuItems : [IdentifiableAttributedString]\n"
@@ -200082,7 +198540,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  func didProcessEditing (_ inPopupMenuItems : [IdentifiableAttributedString]) {\n"
+  "  func populatePopupMenuItems (_ inPopupMenuItems : [IdentifiableAttributedString]) {\n"
   "    self.mPopUpMenuItemsCallBack\? (inPopupMenuItems)\n"
   "  }\n"
   "\n"
@@ -200358,7 +198816,7 @@ const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
- 47365, // Text length
+ 49141, // Text length
   gWrapperFileContent_61_libpmFileWrapper
 ) ;
 

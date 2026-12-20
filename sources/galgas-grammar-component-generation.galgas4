@@ -122,7 +122,7 @@ private func grammarZone3HeaderGalgas3 (@string LEXIQUE_IDENTIFIER,
 //--------------------------------------------------------------------------------------------------
 
 class cGrammar_#(!GRAMMAR_NAME.identifierRepresentation)# : #(?^
-for (mValue) in SYNTAX_COMPONENTS
+for mValue in SYNTAX_COMPONENTS
   do )#public cParser_#( !mValue.string.identifierRepresentation
   between )#,\n#(!^
 end
@@ -137,7 +137,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
   )#//----------- '#(!label_lkey.string)#' label\n#(
   //--- Non terminal declaration
     )#  public: virtual void nt_#(!lkey.string.identifierRepresentation)#_#(!label_lkey.string.identifierRepresentation)# (#(?^
-    for (formal) in label_mFormalParametersList do (IDX)
+    for formal in label_mFormalParametersList do (IDX)
       if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
         )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
       elsif formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentInOut then
@@ -162,7 +162,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
         )#String & #(!gSyntaxDirectedTranslationResultVarName)#,\n#(!^ 
       end
       )#GGS_lstring inFileName#(
-      for (formal) in label_mFormalParametersList do (IDX)
+      for formal in label_mFormalParametersList do (IDX)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
           )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
@@ -182,7 +182,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
       end
       )#GGS_string inSourceString,\n#(!^
       )#GGS_string inNameString#(
-      for (formal) in label_mFormalParametersList do (IDX)
+      for formal in label_mFormalParametersList do (IDX)
         )#,\n#(!^
         if formal.mFormalArgumentPassingModeForGrammarAnalysis == .argumentConstantIn then
           )#const GGS_#(!formal.mGalgasTypeNameForGrammarAnalysis.string.identifierRepresentation)# inArgument#(!IDX.string
@@ -211,7 +211,7 @@ for (lkey, *, mNonterminalSymbolParametersMap) in NON_TERMINAL_MAP do
   end
 end
 
-for (terminal) in ADDED_NON_TERMINAL_LIST
+for terminal in ADDED_NON_TERMINAL_LIST
   do )#  public: virtual int32_t select_#(!terminal.mSyntaxComponentName.identifierRepresentation)#_#(!terminal.mNonTerminalToAddCount.string)# (Lexique_#(!LEXIQUE_IDENTIFIER)# *) ;\n#(
   between )#\n#(
 end

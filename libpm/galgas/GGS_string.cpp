@@ -374,13 +374,6 @@ GGS_string GGS_string::class_func_stringWithCurrentDateTime (UNUSED_LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_retrieveAndResetTemplateString (Compiler * inCompiler
-                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  return inCompiler->retrieveAndResetTemplateString () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_string::class_func_separatorString (Compiler * inCompiler
                                                          COMMA_UNUSED_LOCATION_ARGS) {
   return inCompiler->separatorString () ;

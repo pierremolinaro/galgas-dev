@@ -1318,7 +1318,6 @@ class DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 
 //--- Current element access
   public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis current (LOCATION_ARGS) const ;
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_sortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
@@ -1347,7 +1346,6 @@ class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 
 //--- Current element access
   public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis current (LOCATION_ARGS) const ;
-  public: class GGS_sortedNonTerminalSymbolForGrammarAnalysis current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_sortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
@@ -1367,6 +1365,10 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
 //--------------------------------- Handle copy
   public: GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) ;
   public: GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & operator = (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
+ friend class DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1455,9 +1457,6 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
-  friend class DownEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
 
 } ;
 

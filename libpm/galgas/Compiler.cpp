@@ -53,8 +53,6 @@ mCallerCompiler (nullptr),
 mIssueArray (),
 mSentString (),
 mSentStringIsValid (true),
-mTemplateString (),
-mTemplateStringLocation (),
 mSourceText (),
 mCurrentLocation (),
 mStartLocationForHere (),
@@ -127,26 +125,6 @@ GGS_string Compiler::sentString (void) const {
    result = GGS_string (mSentString) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Template String Management
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string Compiler::retrieveAndResetTemplateString (void) {
-  const String s = mTemplateString ;
-  mTemplateString.removeAllKeepingCapacity () ;
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void Compiler::resetTemplateString (void) {
-  mTemplateString.removeAllKeepingCapacity () ;
 }
 
 //--------------------------------------------------------------------------------------------------

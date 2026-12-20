@@ -753,7 +753,7 @@ class GGS_#(!TYPE_IDENTIFIER)# : public #(
 
 //--------------------------------- Property access
 #(
-for (property) in CURRENT_PROPERTY_LIST do
+for property in CURRENT_PROPERTY_LIST do
   )#  public: class GGS_#(!property.typeEntry.identifierRepresentation)# readProperty_#(!property.name.string.identifierRepresentation)# (void) const ;\n#(
   if property.hasSetter then
     )#  public: void setProperty_#(!property.name.string.identifierRepresentation)# (const GGS_#(!property.typeEntry.identifierRepresentation)# & inValue) ;\n#(
@@ -786,7 +786,7 @@ class cPtr_#(!TYPE_IDENTIFIER)# : public #(if SUPER_TYPE_IDENTIFIER == "" then )
 //--------------------------------- Initializers
 #( for (lkey, formalArgumentList) in INITIALIZER_MAP do
 )#  public: void #(!TYPE_IDENTIFIER)#_#(!lkey.string.identifierRepresentation)# (#(?^
-    for (formal) in formalArgumentList do (IDX)
+    for formal in formalArgumentList do (IDX)
       if formal.isConstant
       then
         )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & inOperand#(!IDX.string)#,\n#(!^
@@ -817,7 +817,7 @@ private func referenceClassTypeHeader2part2 (@string TYPE_IDENTIFIER,
   result = """
 //--- Properties
 #(
-  for (property) in CURRENT_PROPERTY_LIST do
+  for property in CURRENT_PROPERTY_LIST do
     )#  public: GGS_#(!property.typeEntry.identifierRepresentation)# mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
   end
 )#
@@ -827,7 +827,7 @@ private func referenceClassTypeHeader2part2 (@string TYPE_IDENTIFIER,
 #(end)#
 //--- Constructor
   public: cPtr_#(!TYPE_IDENTIFIER)# (#(?^
-  for (property) in INITIALIZER_ARGUMENT_LIST
+  for property in INITIALIZER_ARGUMENT_LIST
     do )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation
        )#,\n#(!^
   end
@@ -921,7 +921,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init_21_cloned (#(?^)#const G
   GGS_#(!TYPE_IDENTIFIER)# result ;
   if (inObject.isValid ()) {
     macroMyNew (result.mObjectPtr, cPtr_#(!TYPE_IDENTIFIER)# (inCompiler COMMA_HERE)) ;
-#(  for (property) in ALL_PROPERTY_LIST do
+#(  for property in ALL_PROPERTY_LIST do
     )#    ((cPtr_#(!TYPE_IDENTIFIER)# *) result.mObjectPtr)->mProperty_#(!property.name.string.identifierRepresentation)# = ((cPtr_#(!TYPE_IDENTIFIER)# *) inObject.mObjectPtr)->mProperty_#(!property.name.string.identifierRepresentation)# ;\n#(
   end
 )#  }
@@ -934,7 +934,7 @@ if (not IS_ABSTRACT) & GENERATE_SYNTHETIZED_INITIALIZER then
 
 GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::
 #(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(?^
-  for (property) in INITIALIZER_ARGUMENT_LIST do
+  for property in INITIALIZER_ARGUMENT_LIST do
     )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation)#,\n#(!^
   end
           )#Compiler * inCompiler
@@ -942,7 +942,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::
   cPtr_#(!TYPE_IDENTIFIER)# * object = nullptr ;
   macroMyNew (object, cPtr_#(!TYPE_IDENTIFIER)# (inCompiler COMMA_THERE)) ;
   object->#(!TYPE_IDENTIFIER)#_#(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(
-  for (property) in INITIALIZER_ARGUMENT_LIST do
+  for property in INITIALIZER_ARGUMENT_LIST do
     )#in_#(!property.name.string.identifierRepresentation)#, #(
   end
  )#inCompiler) ;
@@ -957,12 +957,12 @@ if GENERATE_SYNTHETIZED_INITIALIZER then
 )#
 void cPtr_#(!TYPE_IDENTIFIER)#::
 #(!TYPE_IDENTIFIER)#_#(!INITIALIZER_ARGUMENT_LIST.initializerSignature.identifierRepresentation)# (#(?^
-  for (property) in INITIALIZER_ARGUMENT_LIST do
+  for property in INITIALIZER_ARGUMENT_LIST do
     )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation)#,\n#(!^
   end
           )#Compiler * /* inCompiler */) {
 #(
-  for (property) in INITIALIZER_ARGUMENT_LIST do
+  for property in INITIALIZER_ARGUMENT_LIST do
     )#  mProperty_#(!property.name.string.identifierRepresentation)# = in_#(!property.name.string.identifierRepresentation)# ;\n#(
   end
 )#}
@@ -978,7 +978,7 @@ GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const cPtr_#(!TYPE_IDENTIFIE
   macroNullOrValidSharedObject (inSourcePtr, cPtr_#(!TYPE_IDENTIFIER)#) ;
 }
 #(
-for (property) in CURRENT_PROPERTY_LIST do
+for property in CURRENT_PROPERTY_LIST do
 )#//--------------------------------------------------------------------------------------------------\n\n#(
   )#GGS_#(!property.typeEntry.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::readProperty_#(!property.name.string.identifierRepresentation)# (void) const {\n#(
     )#  if (nullptr == mObjectPtr) {\n#(
@@ -1012,7 +1012,7 @@ end
   else )#cPtr_#(!SUPER_TYPE_IDENTIFIER
   end
   )# (inCompiler COMMA_THERE)#(
-  for (property) in CURRENT_PROPERTY_LIST
+  for property in CURRENT_PROPERTY_LIST
     do )#,\nmProperty_#(!property.name.string.identifierRepresentation)# ()#(
   end
 )# {
@@ -1021,7 +1021,7 @@ end
 //--------------------------------------------------------------------------------------------------
 
 cPtr_#(!TYPE_IDENTIFIER)#::cPtr_#(!TYPE_IDENTIFIER)# (#(?^
-  for (property) in INITIALIZER_ARGUMENT_LIST
+  for property in INITIALIZER_ARGUMENT_LIST
     do )#const GGS_#(!property.typeEntry.identifierRepresentation)# & in_#(!property.name.string.identifierRepresentation
        )#,\n#(!^
   end
@@ -1029,16 +1029,16 @@ cPtr_#(!TYPE_IDENTIFIER)#::cPtr_#(!TYPE_IDENTIFIER)# (#(?^
   )#\n#(!^)#COMMA_LOCATION_ARGS#(
 )#) :
 #(if SUPER_TYPE_IDENTIFIER == "" then )#AbstractStrongPtrClass#( else )#cPtr_#(!SUPER_TYPE_IDENTIFIER end)# (#(
-  for (property) in INHERITED_INITIALIZER_ARGUMENT_LIST
+  for property in INHERITED_INITIALIZER_ARGUMENT_LIST
     do )#in_#(!property.name.string.identifierRepresentation)#, #(
   end
   )#inCompiler COMMA_THERE)#(
-  for (property) in CURRENT_PROPERTY_LIST do
+  for property in CURRENT_PROPERTY_LIST do
     )#,\n#( )#mProperty_#(!property.name.string.identifierRepresentation)# ()#(
   end
 )# {
 #(!CONSTRUCTOR_INITIALIZATION_CODE
-  for (property) in INITIALIZER_ARGUMENT_LIST do
+  for property in INITIALIZER_ARGUMENT_LIST do
     )#  mProperty_#(!property.name.string.identifierRepresentation)# = in_#(!property.name.string.identifierRepresentation)# ;\n#(
   end
 )#}
@@ -1058,7 +1058,7 @@ if not IS_ABSTRACT then
     )#void cPtr_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,\n#(
                                !^)#const int32_t inIndentation) const {\n#(
     )#  ioString.appendCString ("[@#(!TYPE_NAME)#:") ;\n#(
-    for (property) in ALL_PROPERTY_LIST
+    for property in ALL_PROPERTY_LIST
       do )#  mProperty_#(!property.name.string.identifierRepresentation)#.description (ioString, inIndentation+1) ;\n#(
       between )#  ioString.appendCString (", ") ;\n#(
     end
@@ -1073,7 +1073,7 @@ if not IS_ABSTRACT then
 AbstractPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_#(!TYPE_IDENTIFIER)# (#(
-  for (property) in INITIALIZER_ARGUMENT_LIST
+  for property in INITIALIZER_ARGUMENT_LIST
   do  )#mProperty_#(!property.name.string.identifierRepresentation)#, #(
   end
   )#inCompiler COMMA_THERE)) ;
@@ -1091,7 +1091,7 @@ AbstractPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler C
   else
     )#  cPtr_#(!SUPER_TYPE_IDENTIFIER)#::printNonNullClassInstanceProperties () ;\n#(
   end
-  for (property) in CURRENT_PROPERTY_LIST do
+  for property in CURRENT_PROPERTY_LIST do
     )#    mProperty_#(!property.name.string.identifierRepresentation)#.printNonNullClassInstanceProperties ("#(!property.name.string)#") ;\n#(
   end
 )#  }

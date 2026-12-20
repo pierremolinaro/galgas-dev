@@ -732,8 +732,7 @@ mParsingArrayIndex (0),
 mLocation (),
 mCurrentTokenPtr (nullptr),
 mCurrentChar (utf32 ('\0')),
-mPreviousChar (utf32 ('\0')),
-mTemplateString () {
+mPreviousChar (utf32 ('\0')) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -743,8 +742,7 @@ mParsingArrayIndex (inSource.mParsingArrayIndex),
 mLocation (inSource.mLocation),
 mCurrentTokenPtr (inSource.mCurrentTokenPtr),
 mCurrentChar (inSource.mCurrentChar),
-mPreviousChar (inSource.mPreviousChar),
-mTemplateString (inSource.mTemplateString) {
+mPreviousChar (inSource.mPreviousChar) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -755,8 +753,7 @@ ParsingContext & ParsingContext::operator = (const ParsingContext & inSource) {
   mCurrentTokenPtr = inSource.mCurrentTokenPtr ;
   mCurrentChar = inSource.mCurrentChar ;
   mPreviousChar = inSource.mPreviousChar ;
-  mTemplateString = inSource.mTemplateString ;
-  return * this ;
+  return *this ;
 }
 
 //--------------------------------------------------------------------------------------------------

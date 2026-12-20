@@ -136,7 +136,7 @@ let ISSUE_MARK_WIDTH = 5.0
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func setScanner (_ inScanner : AbstractScanner?) {
-    print ("setScanner \(inScanner, default: "<nil>")")
+    // print ("setScanner \(inScanner, default: "<nil>")")
     self.mScanner = inScanner
   //  self.mScanner?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)
     self.mScanner?.performLexicalAnalysisAndColoring (

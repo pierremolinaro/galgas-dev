@@ -498,15 +498,15 @@ struct SettingsView : View {
 }
 
 
-#(for (aLexique) in GUI_CONTEXT.mWithLexiqueList do
+#(for aLexique in GUI_CONTEXT.mWithLexiqueList do
 )#//--------------------------------------------------------------------------------------------------
 //   Popup list data for '#(!aLexique.mLexiqueClassName)#' lexique
 //--------------------------------------------------------------------------------------------------
 
 let gPopUpData_#(!aLexique.mLexiqueClassName)# : [[UInt16]] = [
-#(  for (aLabel) in aLexique.mLabels do
+#(  for aLabel in aLexique.mLabels do
 )#  [#(!aLabel.mLeadingCharacterStrippedCount.string)#, // Leading character count to strip\n#(
-      for (entry) in aLabel.mTerminalList
+      for entry in aLabel.mTerminalList
       do )#    #(!aLexique.mLexiqueClassName)#_1_#(!entry.mTerminal.string.identifierRepresentation)#, #(!entry.mDisplayFlags.string
       between )#,\n#(
       end    

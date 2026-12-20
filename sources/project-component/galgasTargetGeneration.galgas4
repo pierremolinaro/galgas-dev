@@ -878,19 +878,21 @@ import SwiftUI
 
 //--------------------------------------------------------------------------------------------------
 
-fileprivate let PREFS_FontForSource       = "FontForSource"
+fileprivate let PREFS_FontForSource = "FontForSource"
 fileprivate let PREFS_LineHeightForSource = "LineHeightForSource"
 fileprivate let PREFS_ColorForSource = "ColorForSource"
-#(for (entry) in LEXICAL_STYLE_SORTED_ARRAY do
-)#fileprivate let PREFS_ColorForSource-#(!entry.name)# = "ColorForSource-#(!entry.name)#"
- fileprivate let PREFS_BackColorForSource-#(!entry.name)# = "BackColorForSource-#(!entry.name)#"
- fileprivate let PREFS_BoldForSource-#(!entry.name)# = "BoldForSource-#(!entry.name)#"
- fileprivate let PREFS_ItalicForSource-#(!entry.name)# = "ItalicForSource-#(!entry.name)#"
+#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+)#
+fileprivate let PREFS_ColorForSource_#(!entry.name)# = "ColorForSource-#(!entry.name)#"
+fileprivate let PREFS_BackColorForSource_#(!entry.name)# = "BackColorForSource-#(!entry.name)#"
+fileprivate let PREFS_BoldForSource_#(!entry.name)# = "BoldForSource-#(!entry.name)#"
+fileprivate let PREFS_ItalicForSource_#(!entry.name)# = "ItalicForSource-#(!entry.name)#"
 #(end)#
+
 fileprivate let PREFS_ColorForSource_lexical_error = "ColorForSource-lexical-error"
- fileprivate let PREFS_BackColorForSource_lexical_error = "BackColorForSource-lexical-error"
- fileprivate let PREFS_BoldForSource_lexical_error = "BoldForSource-lexical-error"
- fileprivate let PREFS_ItalicForSource_lexical_error = "ItalicForSource-lexical-error"
+fileprivate let PREFS_BackColorForSource_lexical_error = "BackColorForSource-lexical-error"
+fileprivate let PREFS_BoldForSource_lexical_error = "BoldForSource-lexical-error"
+fileprivate let PREFS_ItalicForSource_lexical_error = "ItalicForSource-lexical-error"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -909,17 +911,17 @@ struct EditorSettingView : View {
   @AppStorage(PREFS_ColorForSource)
   private var mDefaultColor : Color = .black
 
-#(for (entry) in LEXICAL_STYLE_SORTED_ARRAY do
-)#  @AppStorage(PREFS_ColorForSource-#(!entry.name)#)
+#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+)#  @AppStorage(PREFS_ColorForSource_#(!entry.name)#)
   private var mColorFor_#(!entry.name)# : Color = .black
 
-  @AppStorage(PREFS_BoldForSource-#(!entry.name)#)
+  @AppStorage(PREFS_BoldForSource_#(!entry.name)#)
   private var mBoldFor_#(!entry.name)# : Bool = false
 
-  @AppStorage(PREFS_BackColorForSource-#(!entry.name)#)
+  @AppStorage(PREFS_BackColorForSource_#(!entry.name)#)
   private var mBackColorFor_#(!entry.name)# : Color = .white
 
-  @AppStorage(PREFS_ItalicForSource-#(!entry.name)#)
+  @AppStorage(PREFS_ItalicForSource_#(!entry.name)#)
   private var mItalicFor_#(!entry.name)# : Bool = false
 
 #(end)#  @AppStorage(PREFS_ColorForSource_lexical_error)
@@ -995,7 +997,6 @@ struct LexicalStyleSnapShot {
   fileprivate var mBoldFor_lexical_error : Bool = false
   fileprivate var mItalicFor_lexical_error : Bool = false
   fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]?] ()
-}
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -1068,54 +1069,54 @@ struct LexicalStyleSnapShot {
       }
     }
   #(for entry in LEXICAL_STYLE_SORTED_ARRAY do
-  )#  if let s = ud.string (forKey: PREFS_ColorForSource-#(!entry.name)#), let v = Color (rawValue: s) {
+  )#  if let s = ud.string (forKey: PREFS_ColorForSource_#(!entry.name)#), let v = Color (rawValue: s) {
       if self.mColorFor_#(!entry.name)# != v {
         self.mColorFor_#(!entry.name)# = v
         didChange = true
       }
     }
-    if let s = ud.string (forKey: PREFS_BackColorForSource-#(!entry.name)#), let v = Color (rawValue: s) {
+    if let s = ud.string (forKey: PREFS_BackColorForSource_#(!entry.name)#), let v = Color (rawValue: s) {
       if self.mBackColorFor_#(!entry.name)# != v {
         self.mBackColorFor_#(!entry.name)# = v
         didChange = true
       }
     }
-    if ud.string (forKey: PREFS_BoldForSource-#(!entry.name)#) != nil {
-      let v = ud.bool (forKey: "BoldForSource-#(!entry.name)#")
+    if ud.string (forKey: PREFS_BoldForSource_#(!entry.name)#) != nil {
+      let v = ud.bool (forKey: PREFS_BoldForSource_#(!entry.name)#)
       if self.mBoldFor_#(!entry.name)# != v {
         self.mBoldFor_#(!entry.name)# = v
         didChange = true
       }
     }
-    if ud.string (forKey: PREFS_ItalicForSource-#(!entry.name)#) != nil {
-      let v = ud.bool (forKey: "ItalicForSource-#(!entry.name)#")
+    if ud.string (forKey: PREFS_ItalicForSource_#(!entry.name)#) != nil {
+      let v = ud.bool (forKey: PREFS_ItalicForSource_#(!entry.name)#)
       if self.mItalicFor_#(!entry.name)# != v {
         self.mItalicFor_#(!entry.name)# = v
         didChange = true
       }
     }
   #(end
-  )#    if let s = ud.string (forKey: "ColorFor_lexical_error"), let v = Color (rawValue: s) {
+  )#    if let s = ud.string (forKey: PREFS_ColorForSource_lexical_error), let v = Color (rawValue: s) {
       if self.mColorFor_lexical_error != v {
         self.mColorFor_lexical_error = v
         didChange = true
       }
     }
-    if let s = ud.string (forKey: "BackColorFor_lexical_error"), let v = Color (rawValue: s) {
+    if let s = ud.string (forKey: PREFS_BackColorForSource_lexical_error), let v = Color (rawValue: s) {
       if self.mBackColorFor_lexical_error != v {
         self.mBackColorFor_lexical_error = v
         didChange = true
       }
     }
-    if ud.string (forKey: "BoldFor_lexical_error") != nil {
-      let v = ud.bool (forKey: "BoldFor_lexical_error")
+    if ud.string (forKey: PREFS_BoldForSource_lexical_error) != nil {
+      let v = ud.bool (forKey: PREFS_BoldForSource_lexical_error)
       if self.mBoldFor_lexical_error != v {
         self.mBoldFor_lexical_error = v
         didChange = true
       }
     }
-    if ud.string (forKey: "ItalicFor_lexical_error") != nil {
-      let v = ud.bool (forKey: "ItalicFor_lexical_error")
+    if ud.string (forKey: PREFS_ItalicForSource_lexical_error) != nil {
+      let v = ud.bool (forKey: PREFS_BoldForSource_lexical_error)
       if self.mItalicFor_lexical_error != v {
         self.mItalicFor_lexical_error = v
         didChange = true
@@ -1307,10 +1308,10 @@ end
   ],
   "SOURCES" : [
 #(
-for  (mValue) in MAKEFILE_FILE_LIST  do
+for  mValue in MAKEFILE_FILE_LIST  do
     )#    "#(!mValue)#",\n#(
 end
-for  (mValue) in HAND_CODED_SOURCE_FILE_LIST  do
+for  mValue in HAND_CODED_SOURCE_FILE_LIST  do
     )#    "#(!mValue)#",\n#(
 end
 )#    "AbstractCommandLineOption.cpp",
@@ -1421,7 +1422,7 @@ end
     "GGS_u64.cpp"
   ],
   "USER_LINK_OPTIONS" : [#(
-for (mValue) in TOOL_LINK_LIST
+for mValue in TOOL_LINK_LIST
     do)#\n    "#(!mValue)#"#(
     between  )#,#(
 end)#

@@ -62,13 +62,6 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !name:"retrieveAndResetTemplateString",
-      !resultTypeName:"string",
-      !hasLexiqueArg:true
-    )
-    enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
       !name:"separatorString",
       !resultTypeName:"string",
       !hasLexiqueArg:true

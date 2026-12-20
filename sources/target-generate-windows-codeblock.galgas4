@@ -180,10 +180,10 @@ private func codeblocks_project (@string PROJECT_NAME,
   <Linker>
 #(if GENERATE_FOR_WINDOWS then !"   <Add option=\"-static\" />\n   <Add library=\"Comdlg32\" />\n" else end)#</Linker>
 #(
-for (mValue) in TOOL_CPP_FILE_LIST do
+for mValue in TOOL_CPP_FILE_LIST do
 )#  <Unit filename="../#(!BUILD_DIR_NAME)#/output/#(!mValue)#" />\n#(
 end
-for (mValue) in HAND_CODED_SOURCE_TOOL_FILE_LIST do
+for mValue in HAND_CODED_SOURCE_TOOL_FILE_LIST do
 )#  <Unit filename="../#(!mValue)#" />\n#(
 end
 )#   <Unit filename="#(!LIBPM_PATH)#/command_line_interface/AbstractCommandLineOption.cpp" />

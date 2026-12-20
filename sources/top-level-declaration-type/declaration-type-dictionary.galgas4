@@ -397,7 +397,7 @@ class DownEnumerator_#(!TYPE_IDENTIFIER)# final {
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
 #(
-  for (entry) in ENUMERATION_DESCRIPTOR_LIST do
+  for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#  public: class GGS_#(!entry.mEnumeratedType.identifierRepresentation)# current_#(!entry.mEnumerationName.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const ;
 
 #(
@@ -422,7 +422,7 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
   public: inline void gotoNextObject (void) { mIndex += 1 ; }
 
 #(
-  for (entry) in ENUMERATION_DESCRIPTOR_LIST do
+  for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#  public: class GGS_#(!entry.mEnumeratedType.identifierRepresentation)# current_#(!entry.mEnumerationName.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const ;
 #(
   end
@@ -627,7 +627,7 @@ mIndex (0) {
 }
 
 #(
-  for (entry) in ENUMERATION_DESCRIPTOR_LIST do
+  for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!entry.mEnumeratedType.identifierRepresentation)# UpEnumerator_#(!TYPE_IDENTIFIER)#::current_#(!entry.mEnumerationName.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {
@@ -646,7 +646,7 @@ mIndex () {
   mIndex = mArray.count () - 1 ;
 }
 
-#(  for (entry) in ENUMERATION_DESCRIPTOR_LIST do
+#(  for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!entry.mEnumeratedType.identifierRepresentation)# DownEnumerator_#(!TYPE_IDENTIFIER)#::current_#(!entry.mEnumerationName.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {

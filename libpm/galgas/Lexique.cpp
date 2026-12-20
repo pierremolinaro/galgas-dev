@@ -243,7 +243,6 @@ void Lexique::resetForSecondPass (void) {
     mEndLocationForHere = mCurrentTokenPtr->mEndLocation ;
     mStartLocationForNext = mCurrentTokenPtr->mStartLocation ;
     mEndLocationForNext = mCurrentTokenPtr->mEndLocation ;
-    mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;
     mCurrentLocation = mCurrentTokenPtr->mEndLocation ;
   }
 }
@@ -589,8 +588,6 @@ void Lexique::acceptTerminal (const int32_t IN_EXPECTED_TERMINAL
       macroValidPointer (mCurrentTokenPtr) ;
       mStartLocationForNext = mCurrentTokenPtr->mStartLocation ;
       mEndLocationForNext = mCurrentTokenPtr->mEndLocation ;
-      mTemplateString.appendString (mCurrentTokenPtr->mTemplateStringBeforeToken) ;
-      mTemplateStringLocation = mCurrentTokenPtr->mStartLocation ;
       mCurrentLocation = mCurrentTokenPtr->mEndLocation ;
     }
   }
@@ -678,7 +675,6 @@ ParsingContext Lexique::parsingContext (void) const {
   context.mCurrentChar = mCurrentChar ;
   context.mPreviousChar = mPreviousChar ;
   context.mCurrentTokenPtr = mCurrentTokenPtr ;
-  context.mTemplateString = mTemplateString ;
   return context ;
 }
 
@@ -690,7 +686,6 @@ void Lexique::setParsingContext (const ParsingContext & inContext) {
   mCurrentLocation = inContext.mLocation ;
   mCurrentChar = inContext.mCurrentChar ;
   mPreviousChar = inContext.mPreviousChar ;
-  mTemplateString = inContext.mTemplateString ;
 }
 
 //--------------------------------------------------------------------------------------------------

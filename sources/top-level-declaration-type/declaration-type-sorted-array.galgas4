@@ -228,8 +228,8 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
       !acceptComparable: false
     )
   //--- Enumeration descriptor
-    var [@enumerationDescriptor] enumerationDescriptor = @()
-    enumerationDescriptor ++= @(elementType, "entry")
+    let [@enumerationDescriptor] enumerationDescriptor = @()
+//    enumerationDescriptor ++= @(elementType, "entry")
   //--- Enter in type map
     let typeDefinition = @unifiedTypeDefinition (
       !typeName: self.sortedArrayTypeName,
@@ -416,7 +416,6 @@ class DownEnumerator_#(!TYPE_IDENTIFIER)# final {
 
 //--- Current element access
   public: class GGS_#(!ELEMENT_TYPE_IDENTIFIER)# current (LOCATION_ARGS) const ;
-  public: class GGS_#(!ELEMENT_TYPE_IDENTIFIER)# current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> mSharedArray ;
@@ -445,7 +444,6 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
 
 //--- Current element access
   public: class GGS_#(!ELEMENT_TYPE_IDENTIFIER)# current (LOCATION_ARGS) const ;
-  public: class GGS_#(!ELEMENT_TYPE_IDENTIFIER)# current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> mSharedArray ;
@@ -465,6 +463,10 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
 //--------------------------------- Handle copy
   public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
   public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator_#(!TYPE_IDENTIFIER)# ;
+ friend class DownEnumerator_#(!TYPE_IDENTIFIER)# ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -496,7 +498,7 @@ private func sortedArrayTypeSpecificImplementation (@string TYPE_NAME,
 static int32_t compareForSorting_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & inLeft,
                             #(!^)#const GGS_#(!ELEMENT_TYPE_IDENTIFIER)# & inRight) {
   ComparisonResult result = ComparisonResult::operandEqual ;
-#( for (entry) in SORT_PROPERTY_ARRAY do
+#( for entry in SORT_PROPERTY_ARRAY do
     )#  if (result == ComparisonResult::operandEqual) {\n#(
     )#    result = #(
     if entry.ascending then
@@ -849,12 +851,6 @@ GGS_#(!ELEMENT_TYPE_IDENTIFIER)# DownEnumerator_#(!TYPE_IDENTIFIER)#::current (L
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# DownEnumerator_#(!TYPE_IDENTIFIER)#::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @#(!TYPE_IDENTIFIER)#
 //--------------------------------------------------------------------------------------------------
 
@@ -866,12 +862,6 @@ mCurrent (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!ELEMENT_TYPE_IDENTIFIER)# UpEnumerator_#(!TYPE_IDENTIFIER)#::current (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_#(!ELEMENT_TYPE_IDENTIFIER)# UpEnumerator_#(!TYPE_IDENTIFIER)#::current_entry (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
