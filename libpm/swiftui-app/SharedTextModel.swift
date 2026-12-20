@@ -73,16 +73,6 @@ let ISSUE_MARK_WIDTH = 5.0
     )
   //---
     self.mTextStorage.delegate = self // NSTextStorageDelegate
-//    self.mScanner?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)
-//    let attributedStr = NSMutableAttributedString (string: inString)
-//    attributedStr.addAttribute (
-//      .font,
-//      value: NSFont (name: "Menlo", size: 16.0)!,
-//      range: NSRange (location: 0, length: attributedStr.length)
-//    )
-//    self.mTextStorage.setAttributedString (attributedStr)
-  //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)
-  //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -138,7 +128,6 @@ let ISSUE_MARK_WIDTH = 5.0
   func setScanner (_ inScanner : AbstractScanner?) {
     // print ("setScanner \(inScanner, default: "<nil>")")
     self.mScanner = inScanner
-  //  self.mScanner?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)
     self.mScanner?.performLexicalAnalysisAndColoring (
       textStorage: self.mTextStorage,
       editedRange: NSRange (location: 0, length: (self.mTextStorage.string as NSString).length),
@@ -158,11 +147,9 @@ let ISSUE_MARK_WIDTH = 5.0
         value: NSFont (name: "Menlo", size: 16.0)!,
         range: NSRange (location: 0, length: attributedStr.length)
       )
-      self.mTextStorage.beginEditing ()
+ //     self.mTextStorage.beginEditing ()
       self.mTextStorage.setAttributedString (attributedStr)
-      self.mTextStorage.endEditing ()
-    //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)
-    //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)
+//      self.mTextStorage.endEditing ()
     }
   }
 

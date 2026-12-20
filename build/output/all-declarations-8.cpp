@@ -197189,9 +197189,9 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "      let stm = SharedTextModel ()\n"
   "      stm.setFileURLGetter { fileURL }\n"
   "      stm.setScanner (scannerFor (extension: fileURL.pathExtension))\n"
-  "      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }\n"
   "      stm.setString (str)\n"
   "      stm.setIssues (self.mIssues)\n"
+  "      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }\n"
   "      self.mSourceTextDictionary [inID] = stm\n"
   "      return stm\n"
   "    }else{\n"
@@ -197219,29 +197219,20 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  private func scheduleSave (forNodeID inID : SourceFileNodeID, contents inString : String) {\n"
-  "    if self.mScheduledSaveDictionary [inID] == nil {\n"
-  "      Task { @MainActor in\n"
-  "        self.mSavingTask [inID]\?.cancel ()\n"
-  "        self.mSavingTask [inID] = Task { @MainActor in\n"
-  "          try\? await Task.sleep (for: .seconds (AUTOMATIC_SAVE_DELAY))\n"
-  "          if !Task.isCancelled {\n"
-  "            self.saveFile (forNodeID: inID)\n"
-  "          }\n"
-  "          self.mSavingTask [inID] = nil\n"
-  "        }\n"
+  "    self.mScheduledSaveDictionary [inID] = inString\n"
+  "    self.mSavingTask [inID]\?.cancel ()\n"
+  "    self.mSavingTask [inID] = Task { @MainActor in\n"
+  "      try\? await Task.sleep (for: .seconds (AUTOMATIC_SAVE_DELAY))\n"
+  "      if !Task.isCancelled {\n"
+  "        self.saveFile (forNodeID: inID)\n"
   "      }\n"
-  "//      DispatchQueue.main.asyncAfter (deadline: .now () + AUTOMATIC_SAVE_DELAY) {\n"
-  "//        self.saveFile (forNodeID: inID)\n"
-  "//      }\n"
-  "    //--- Trigger a change for updating file saving status\n"
-  "      self.mSelectedFileNodeID = self.mSelectedFileNodeID\n"
-  "      self.mScheduledSaveDictionary [inID] = inString\n"
-  "      let keySet = Set (self.mScheduledSaveDictionary.keys)\n"
-  "      for i in 0 ..< self.mChildren.count {\n"
-  "        self.mChildren [i].propagateFileEditionState (keySet)\n"
-  "      }\n"
-  "    }else{\n"
-  "      self.mScheduledSaveDictionary [inID] = inString\n"
+  "    }\n"
+  "  //--- Trigger a change for updating file saving status\n"
+  "    self.mSelectedFileNodeID = self.mSelectedFileNodeID\n"
+  "    self.mScheduledSaveDictionary [inID] = inString\n"
+  "    let keySet = Set (self.mScheduledSaveDictionary.keys)\n"
+  "    for i in 0 ..< self.mChildren.count {\n"
+  "      self.mChildren [i].propagateFileEditionState (keySet)\n"
   "    }\n"
   "  }\n"
   "\n"
@@ -197270,10 +197261,9 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  func saveAllEditedFiles () {\n"
-  "  //--- Save project \?\n"
-  "\n"
   "  //--- Save all edited files\n"
   "    for (fileID, str) in self.mScheduledSaveDictionary {\n"
+  "      self.mSavingTask [fileID]\?.cancel ()\n"
   "      if let fileURL = self.fileURL (forID: fileID),\n"
   "         let data = str.data (using: .utf8) {\n"
   "        try\? data.write (to: fileURL)\n"
@@ -197310,7 +197300,7 @@ const RegularFileWrapper gWrapperFile_53_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
- 10949, // Text length
+ 10644, // Text length
   gWrapperFileContent_53_libpmFileWrapper
 ) ;
 
@@ -197689,16 +197679,6 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "    )\n"
   "  //---\n"
   "    self.mTextStorage.delegate = self // NSTextStorageDelegate\n"
-  "//    self.mScanner\?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)\n"
-  "//    let attributedStr = NSMutableAttributedString (string: inString)\n"
-  "//    attributedStr.addAttribute (\n"
-  "//      .font,\n"
-  "//      value: NSFont (name: \"Menlo\", size: 16.0)!,\n"
-  "//      range: NSRange (location: 0, length: attributedStr.length)\n"
-  "//    )\n"
-  "//    self.mTextStorage.setAttributedString (attributedStr)\n"
-  "  //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)\n"
-  "  //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -197754,7 +197734,6 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "  func setScanner (_ inScanner : AbstractScanner\?) {\n"
   "    // print (\"setScanner \\(inScanner, default: \"<nil>\")\")\n"
   "    self.mScanner = inScanner\n"
-  "  //  self.mScanner\?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)\n"
   "    self.mScanner\?.performLexicalAnalysisAndColoring (\n"
   "      textStorage: self.mTextStorage,\n"
   "      editedRange: NSRange (location: 0, length: (self.mTextStorage.string as NSString).length),\n"
@@ -197774,11 +197753,9 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "        value: NSFont (name: \"Menlo\", size: 16.0)!,\n"
   "        range: NSRange (location: 0, length: attributedStr.length)\n"
   "      )\n"
-  "      self.mTextStorage.beginEditing ()\n"
+  " //     self.mTextStorage.beginEditing ()\n"
   "      self.mTextStorage.setAttributedString (attributedStr)\n"
-  "      self.mTextStorage.endEditing ()\n"
-  "    //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)\n"
-  "    //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)\n"
+  "//      self.mTextStorage.endEditing ()\n"
   "    }\n"
   "  }\n"
   "\n"
@@ -198816,7 +198793,7 @@ const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
- 49141, // Text length
+ 48233, // Text length
   gWrapperFileContent_61_libpmFileWrapper
 ) ;
 

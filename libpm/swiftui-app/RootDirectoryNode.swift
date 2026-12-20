@@ -174,9 +174,9 @@ import SwiftUI
       let stm = SharedTextModel ()
       stm.setFileURLGetter { fileURL }
       stm.setScanner (scannerFor (extension: fileURL.pathExtension))
-      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
       stm.setString (str)
       stm.setIssues (self.mIssues)
+      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
       self.mSourceTextDictionary [inID] = stm
       return stm
     }else{
@@ -204,29 +204,20 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   private func scheduleSave (forNodeID inID : SourceFileNodeID, contents inString : String) {
-    if self.mScheduledSaveDictionary [inID] == nil {
-      Task { @MainActor in
-        self.mSavingTask [inID]?.cancel ()
-        self.mSavingTask [inID] = Task { @MainActor in
-          try? await Task.sleep (for: .seconds (AUTOMATIC_SAVE_DELAY))
-          if !Task.isCancelled {
-            self.saveFile (forNodeID: inID)
-          }
-          self.mSavingTask [inID] = nil
-        }
+    self.mScheduledSaveDictionary [inID] = inString
+    self.mSavingTask [inID]?.cancel ()
+    self.mSavingTask [inID] = Task { @MainActor in
+      try? await Task.sleep (for: .seconds (AUTOMATIC_SAVE_DELAY))
+      if !Task.isCancelled {
+        self.saveFile (forNodeID: inID)
       }
-//      DispatchQueue.main.asyncAfter (deadline: .now () + AUTOMATIC_SAVE_DELAY) {
-//        self.saveFile (forNodeID: inID)
-//      }
-    //--- Trigger a change for updating file saving status
-      self.mSelectedFileNodeID = self.mSelectedFileNodeID
-      self.mScheduledSaveDictionary [inID] = inString
-      let keySet = Set (self.mScheduledSaveDictionary.keys)
-      for i in 0 ..< self.mChildren.count {
-        self.mChildren [i].propagateFileEditionState (keySet)
-      }
-    }else{
-      self.mScheduledSaveDictionary [inID] = inString
+    }
+  //--- Trigger a change for updating file saving status
+    self.mSelectedFileNodeID = self.mSelectedFileNodeID
+    self.mScheduledSaveDictionary [inID] = inString
+    let keySet = Set (self.mScheduledSaveDictionary.keys)
+    for i in 0 ..< self.mChildren.count {
+      self.mChildren [i].propagateFileEditionState (keySet)
     }
   }
 
@@ -255,10 +246,9 @@ import SwiftUI
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func saveAllEditedFiles () {
-  //--- Save project ?
-
   //--- Save all edited files
     for (fileID, str) in self.mScheduledSaveDictionary {
+      self.mSavingTask [fileID]?.cancel ()
       if let fileURL = self.fileURL (forID: fileID),
          let data = str.data (using: .utf8) {
         try? data.write (to: fileURL)
