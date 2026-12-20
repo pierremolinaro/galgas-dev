@@ -6,13 +6,17 @@ import SwiftUI
 
 //--------------------------------------------------------------------------------------------------
 
+fileprivate let PREFS_FontForSource : String = "FontForSource"
+
+//--------------------------------------------------------------------------------------------------
+
 struct EditorSettingView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @State private var mUnused = false
 
-  @AppStorage("FontForSource")
+  @AppStorage(PREFS_FontForSource)
   private var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))
 
   @AppStorage("LineHeightForSource")
@@ -367,561 +371,576 @@ struct LexicalStyleSnapShot {
   fileprivate var mBoldFor_lexical_error : Bool = false
   fileprivate var mItalicFor_lexical_error : Bool = false
   fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]?] ()
-}
 
-//--------------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> Bool {
-  var didChange = false
-  let ud = UserDefaults.standard
-  if let s = ud.string (forKey: "FontForSource"), let v = CustomFont (rawValue: s) {
-    if ioLexicalStyleSnapShot.mFont != v {
-      ioLexicalStyleSnapShot.mFont = v
-      didChange = true
-    }
+  init () {
+    _ = self.stylesDidChange ()
+    self.buildAttributeArray ()
   }
-  if let s = ud.string (forKey: "LineHeightForSource"), let v = Int (s) {
-    if ioLexicalStyleSnapShot.mLineHeight != v {
-      ioLexicalStyleSnapShot.mLineHeight = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mDefaultColor != v {
-      ioLexicalStyleSnapShot.mDefaultColor = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-keywordsStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_keywordsStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_keywordsStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-keywordsStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_keywordsStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_keywordsStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-keywordsStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-keywordsStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_keywordsStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_keywordsStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-keywordsStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-keywordsStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_keywordsStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_keywordsStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-attributeStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_attributeStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_attributeStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-attributeStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_attributeStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_attributeStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-attributeStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-attributeStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_attributeStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_attributeStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-attributeStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-attributeStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_attributeStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_attributeStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-typeNameStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_typeNameStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_typeNameStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-typeNameStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_typeNameStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_typeNameStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-typeNameStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-typeNameStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_typeNameStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_typeNameStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-typeNameStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-typeNameStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_typeNameStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_typeNameStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-delimitersStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_delimitersStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_delimitersStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-delimitersStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_delimitersStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_delimitersStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-delimitersStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-delimitersStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_delimitersStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_delimitersStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-delimitersStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-delimitersStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_delimitersStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_delimitersStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-argLabelStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_argLabelStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_argLabelStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-argLabelStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_argLabelStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_argLabelStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-argLabelStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-argLabelStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_argLabelStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_argLabelStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-argLabelStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-argLabelStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_argLabelStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_argLabelStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-terminalStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_terminalStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_terminalStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-terminalStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_terminalStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_terminalStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-terminalStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-terminalStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_terminalStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_terminalStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-terminalStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-terminalStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_terminalStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_terminalStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-nonTerminalStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_nonTerminalStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_nonTerminalStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-nonTerminalStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_nonTerminalStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_nonTerminalStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-nonTerminalStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-nonTerminalStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_nonTerminalStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_nonTerminalStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-nonTerminalStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-nonTerminalStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_nonTerminalStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_nonTerminalStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-integerStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_integerStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_integerStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-integerStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_integerStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_integerStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-integerStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-integerStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_integerStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_integerStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-integerStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-integerStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_integerStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_integerStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-floatStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_floatStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_floatStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-floatStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_floatStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_floatStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-floatStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-floatStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_floatStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_floatStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-floatStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-floatStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_floatStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_floatStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-characterStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_characterStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_characterStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-characterStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_characterStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_characterStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-characterStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-characterStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_characterStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_characterStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-characterStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-characterStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_characterStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_characterStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-stringStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_stringStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_stringStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-stringStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_stringStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_stringStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-stringStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-stringStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_stringStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_stringStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-stringStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-stringStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_stringStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_stringStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource-commentStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_commentStyle != v {
-      ioLexicalStyleSnapShot.mColorFor_commentStyle = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-commentStyle"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_commentStyle != v {
-      ioLexicalStyleSnapShot.mBackColorFor_commentStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-commentStyle") != nil {
-    let v = ud.bool (forKey: "BoldForSource-commentStyle")
-    if ioLexicalStyleSnapShot.mBoldFor_commentStyle != v {
-      ioLexicalStyleSnapShot.mBoldFor_commentStyle = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-commentStyle") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-commentStyle")
-    if ioLexicalStyleSnapShot.mItalicFor_commentStyle != v {
-      ioLexicalStyleSnapShot.mItalicFor_commentStyle = v
-      didChange = true
-    }
-  }
-    if let s = ud.string (forKey: "ColorFor_lexical_error"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mColorFor_lexical_error = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorFor_lexical_error"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mBackColorFor_lexical_error = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldFor_lexical_error") != nil {
-    let v = ud.bool (forKey: "BoldFor_lexical_error")
-    if ioLexicalStyleSnapShot.mBoldFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mBoldFor_lexical_error = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicFor_lexical_error") != nil {
-    let v = ud.bool (forKey: "ItalicFor_lexical_error")
-    if ioLexicalStyleSnapShot.mItalicFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mItalicFor_lexical_error = v
-      didChange = true
-    }
-  }
-//--- Update mAttributeArray ?
-  if didChange {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  fileprivate mutating func buildAttributeArray () {
     let fontManager = NSFontManager.shared
-    let boldFont = fontManager.convert (ioLexicalStyleSnapShot.mFont.nsFont, toHaveTrait: .boldFontMask)
-    let italicFont = fontManager.convert (ioLexicalStyleSnapShot.mFont.nsFont, toHaveTrait: .italicFontMask)
+    let boldFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .boldFontMask)
+    let italicFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .italicFontMask)
     let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)
-    ioLexicalStyleSnapShot.mAttributeArray.removeAll (keepingCapacity: true)
+    self.mAttributeArray.removeAll (keepingCapacity: true)
     var attributes = [NSAttributedString.Key : Any] ()
   //--- Attributes for keywordsStyle
-    if ioLexicalStyleSnapShot.mColorFor_keywordsStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_keywordsStyle)
+    if self.mColorFor_keywordsStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_keywordsStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_keywordsStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_keywordsStyle && ioLexicalStyleSnapShot.mItalicFor_keywordsStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_keywordsStyle)
+    if self.mBoldFor_keywordsStyle && self.mItalicFor_keywordsStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_keywordsStyle {
+    }else if self.mBoldFor_keywordsStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_keywordsStyle {
+    }else if self.mItalicFor_keywordsStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for attributeStyle
-    if ioLexicalStyleSnapShot.mColorFor_attributeStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_attributeStyle)
+    if self.mColorFor_attributeStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_attributeStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_attributeStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_attributeStyle && ioLexicalStyleSnapShot.mItalicFor_attributeStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_attributeStyle)
+    if self.mBoldFor_attributeStyle && self.mItalicFor_attributeStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_attributeStyle {
+    }else if self.mBoldFor_attributeStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_attributeStyle {
+    }else if self.mItalicFor_attributeStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for typeNameStyle
-    if ioLexicalStyleSnapShot.mColorFor_typeNameStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_typeNameStyle)
+    if self.mColorFor_typeNameStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_typeNameStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_typeNameStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_typeNameStyle && ioLexicalStyleSnapShot.mItalicFor_typeNameStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_typeNameStyle)
+    if self.mBoldFor_typeNameStyle && self.mItalicFor_typeNameStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_typeNameStyle {
+    }else if self.mBoldFor_typeNameStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_typeNameStyle {
+    }else if self.mItalicFor_typeNameStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for delimitersStyle
-    if ioLexicalStyleSnapShot.mColorFor_delimitersStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_delimitersStyle)
+    if self.mColorFor_delimitersStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_delimitersStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_delimitersStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_delimitersStyle && ioLexicalStyleSnapShot.mItalicFor_delimitersStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_delimitersStyle)
+    if self.mBoldFor_delimitersStyle && self.mItalicFor_delimitersStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_delimitersStyle {
+    }else if self.mBoldFor_delimitersStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_delimitersStyle {
+    }else if self.mItalicFor_delimitersStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for argLabelStyle
-    if ioLexicalStyleSnapShot.mColorFor_argLabelStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_argLabelStyle)
+    if self.mColorFor_argLabelStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_argLabelStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_argLabelStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_argLabelStyle && ioLexicalStyleSnapShot.mItalicFor_argLabelStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_argLabelStyle)
+    if self.mBoldFor_argLabelStyle && self.mItalicFor_argLabelStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_argLabelStyle {
+    }else if self.mBoldFor_argLabelStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_argLabelStyle {
+    }else if self.mItalicFor_argLabelStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for terminalStyle
-    if ioLexicalStyleSnapShot.mColorFor_terminalStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_terminalStyle)
+    if self.mColorFor_terminalStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_terminalStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_terminalStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_terminalStyle && ioLexicalStyleSnapShot.mItalicFor_terminalStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_terminalStyle)
+    if self.mBoldFor_terminalStyle && self.mItalicFor_terminalStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_terminalStyle {
+    }else if self.mBoldFor_terminalStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_terminalStyle {
+    }else if self.mItalicFor_terminalStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for nonTerminalStyle
-    if ioLexicalStyleSnapShot.mColorFor_nonTerminalStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_nonTerminalStyle)
+    if self.mColorFor_nonTerminalStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_nonTerminalStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_nonTerminalStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_nonTerminalStyle && ioLexicalStyleSnapShot.mItalicFor_nonTerminalStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_nonTerminalStyle)
+    if self.mBoldFor_nonTerminalStyle && self.mItalicFor_nonTerminalStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_nonTerminalStyle {
+    }else if self.mBoldFor_nonTerminalStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_nonTerminalStyle {
+    }else if self.mItalicFor_nonTerminalStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for integerStyle
-    if ioLexicalStyleSnapShot.mColorFor_integerStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_integerStyle)
+    if self.mColorFor_integerStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_integerStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_integerStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_integerStyle && ioLexicalStyleSnapShot.mItalicFor_integerStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_integerStyle)
+    if self.mBoldFor_integerStyle && self.mItalicFor_integerStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_integerStyle {
+    }else if self.mBoldFor_integerStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_integerStyle {
+    }else if self.mItalicFor_integerStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for floatStyle
-    if ioLexicalStyleSnapShot.mColorFor_floatStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_floatStyle)
+    if self.mColorFor_floatStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_floatStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_floatStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_floatStyle && ioLexicalStyleSnapShot.mItalicFor_floatStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_floatStyle)
+    if self.mBoldFor_floatStyle && self.mItalicFor_floatStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_floatStyle {
+    }else if self.mBoldFor_floatStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_floatStyle {
+    }else if self.mItalicFor_floatStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for characterStyle
-    if ioLexicalStyleSnapShot.mColorFor_characterStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_characterStyle)
+    if self.mColorFor_characterStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_characterStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_characterStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_characterStyle && ioLexicalStyleSnapShot.mItalicFor_characterStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_characterStyle)
+    if self.mBoldFor_characterStyle && self.mItalicFor_characterStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_characterStyle {
+    }else if self.mBoldFor_characterStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_characterStyle {
+    }else if self.mItalicFor_characterStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for stringStyle
-    if ioLexicalStyleSnapShot.mColorFor_stringStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_stringStyle)
+    if self.mColorFor_stringStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_stringStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_stringStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_stringStyle && ioLexicalStyleSnapShot.mItalicFor_stringStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_stringStyle)
+    if self.mBoldFor_stringStyle && self.mItalicFor_stringStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_stringStyle {
+    }else if self.mBoldFor_stringStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_stringStyle {
+    }else if self.mItalicFor_stringStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Attributes for commentStyle
-    if ioLexicalStyleSnapShot.mColorFor_commentStyle != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_commentStyle)
+    if self.mColorFor_commentStyle != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_commentStyle)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_commentStyle)
-    if ioLexicalStyleSnapShot.mBoldFor_commentStyle && ioLexicalStyleSnapShot.mItalicFor_commentStyle {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_commentStyle)
+    if self.mBoldFor_commentStyle && self.mItalicFor_commentStyle {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_commentStyle {
+    }else if self.mBoldFor_commentStyle {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_commentStyle {
+    }else if self.mItalicFor_commentStyle {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
   //--- Lexical error
-    if ioLexicalStyleSnapShot.mColorFor_lexical_error != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_lexical_error)
+    if self.mColorFor_lexical_error != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_lexical_error)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_lexical_error)
-    if ioLexicalStyleSnapShot.mBoldFor_lexical_error && ioLexicalStyleSnapShot.mItalicFor_lexical_error {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_lexical_error)
+    if self.mBoldFor_lexical_error && self.mItalicFor_lexical_error {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_lexical_error {
+    }else if self.mBoldFor_lexical_error {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_lexical_error {
+    }else if self.mItalicFor_lexical_error {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
   }
-//---
-  return didChange
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  mutating func stylesDidChange () -> Bool {
+    var didChange = false
+    let ud = UserDefaults.standard
+    if let s = ud.string (forKey: "FontForSource"), let v = CustomFont (rawValue: s) {
+      if self.mFont != v {
+        self.mFont = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "LineHeightForSource"), let v = Int (s) {
+      if self.mLineHeight != v {
+        self.mLineHeight = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource"), let v = Color (rawValue: s) {
+      if self.mDefaultColor != v {
+        self.mDefaultColor = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-keywordsStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_keywordsStyle != v {
+        self.mColorFor_keywordsStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-keywordsStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_keywordsStyle != v {
+        self.mBackColorFor_keywordsStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-keywordsStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-keywordsStyle")
+      if self.mBoldFor_keywordsStyle != v {
+        self.mBoldFor_keywordsStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-keywordsStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-keywordsStyle")
+      if self.mItalicFor_keywordsStyle != v {
+        self.mItalicFor_keywordsStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-attributeStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_attributeStyle != v {
+        self.mColorFor_attributeStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-attributeStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_attributeStyle != v {
+        self.mBackColorFor_attributeStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-attributeStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-attributeStyle")
+      if self.mBoldFor_attributeStyle != v {
+        self.mBoldFor_attributeStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-attributeStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-attributeStyle")
+      if self.mItalicFor_attributeStyle != v {
+        self.mItalicFor_attributeStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-typeNameStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_typeNameStyle != v {
+        self.mColorFor_typeNameStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-typeNameStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_typeNameStyle != v {
+        self.mBackColorFor_typeNameStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-typeNameStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-typeNameStyle")
+      if self.mBoldFor_typeNameStyle != v {
+        self.mBoldFor_typeNameStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-typeNameStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-typeNameStyle")
+      if self.mItalicFor_typeNameStyle != v {
+        self.mItalicFor_typeNameStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-delimitersStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_delimitersStyle != v {
+        self.mColorFor_delimitersStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-delimitersStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_delimitersStyle != v {
+        self.mBackColorFor_delimitersStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-delimitersStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-delimitersStyle")
+      if self.mBoldFor_delimitersStyle != v {
+        self.mBoldFor_delimitersStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-delimitersStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-delimitersStyle")
+      if self.mItalicFor_delimitersStyle != v {
+        self.mItalicFor_delimitersStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-argLabelStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_argLabelStyle != v {
+        self.mColorFor_argLabelStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-argLabelStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_argLabelStyle != v {
+        self.mBackColorFor_argLabelStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-argLabelStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-argLabelStyle")
+      if self.mBoldFor_argLabelStyle != v {
+        self.mBoldFor_argLabelStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-argLabelStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-argLabelStyle")
+      if self.mItalicFor_argLabelStyle != v {
+        self.mItalicFor_argLabelStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-terminalStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_terminalStyle != v {
+        self.mColorFor_terminalStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-terminalStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_terminalStyle != v {
+        self.mBackColorFor_terminalStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-terminalStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-terminalStyle")
+      if self.mBoldFor_terminalStyle != v {
+        self.mBoldFor_terminalStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-terminalStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-terminalStyle")
+      if self.mItalicFor_terminalStyle != v {
+        self.mItalicFor_terminalStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-nonTerminalStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_nonTerminalStyle != v {
+        self.mColorFor_nonTerminalStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-nonTerminalStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_nonTerminalStyle != v {
+        self.mBackColorFor_nonTerminalStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-nonTerminalStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-nonTerminalStyle")
+      if self.mBoldFor_nonTerminalStyle != v {
+        self.mBoldFor_nonTerminalStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-nonTerminalStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-nonTerminalStyle")
+      if self.mItalicFor_nonTerminalStyle != v {
+        self.mItalicFor_nonTerminalStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-integerStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_integerStyle != v {
+        self.mColorFor_integerStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-integerStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_integerStyle != v {
+        self.mBackColorFor_integerStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-integerStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-integerStyle")
+      if self.mBoldFor_integerStyle != v {
+        self.mBoldFor_integerStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-integerStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-integerStyle")
+      if self.mItalicFor_integerStyle != v {
+        self.mItalicFor_integerStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-floatStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_floatStyle != v {
+        self.mColorFor_floatStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-floatStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_floatStyle != v {
+        self.mBackColorFor_floatStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-floatStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-floatStyle")
+      if self.mBoldFor_floatStyle != v {
+        self.mBoldFor_floatStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-floatStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-floatStyle")
+      if self.mItalicFor_floatStyle != v {
+        self.mItalicFor_floatStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-characterStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_characterStyle != v {
+        self.mColorFor_characterStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-characterStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_characterStyle != v {
+        self.mBackColorFor_characterStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-characterStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-characterStyle")
+      if self.mBoldFor_characterStyle != v {
+        self.mBoldFor_characterStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-characterStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-characterStyle")
+      if self.mItalicFor_characterStyle != v {
+        self.mItalicFor_characterStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-stringStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_stringStyle != v {
+        self.mColorFor_stringStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-stringStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_stringStyle != v {
+        self.mBackColorFor_stringStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-stringStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-stringStyle")
+      if self.mBoldFor_stringStyle != v {
+        self.mBoldFor_stringStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-stringStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-stringStyle")
+      if self.mItalicFor_stringStyle != v {
+        self.mItalicFor_stringStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "ColorForSource-commentStyle"), let v = Color (rawValue: s) {
+      if self.mColorFor_commentStyle != v {
+        self.mColorFor_commentStyle = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorForSource-commentStyle"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_commentStyle != v {
+        self.mBackColorFor_commentStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldForSource-commentStyle") != nil {
+      let v = ud.bool (forKey: "BoldForSource-commentStyle")
+      if self.mBoldFor_commentStyle != v {
+        self.mBoldFor_commentStyle = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicForSource-commentStyle") != nil {
+      let v = ud.bool (forKey: "ItalicForSource-commentStyle")
+      if self.mItalicFor_commentStyle != v {
+        self.mItalicFor_commentStyle = v
+        didChange = true
+      }
+    }
+      if let s = ud.string (forKey: "ColorFor_lexical_error"), let v = Color (rawValue: s) {
+      if self.mColorFor_lexical_error != v {
+        self.mColorFor_lexical_error = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorFor_lexical_error"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_lexical_error != v {
+        self.mBackColorFor_lexical_error = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldFor_lexical_error") != nil {
+      let v = ud.bool (forKey: "BoldFor_lexical_error")
+      if self.mBoldFor_lexical_error != v {
+        self.mBoldFor_lexical_error = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicFor_lexical_error") != nil {
+      let v = ud.bool (forKey: "ItalicFor_lexical_error")
+      if self.mItalicFor_lexical_error != v {
+        self.mItalicFor_lexical_error = v
+        didChange = true
+      }
+    }
+  //--- Update mAttributeArray ?
+    if didChange {
+      self.buildAttributeArray ()
+    }
+    return didChange
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

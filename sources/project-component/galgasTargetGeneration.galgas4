@@ -878,44 +878,60 @@ import SwiftUI
 
 //--------------------------------------------------------------------------------------------------
 
+fileprivate let PREFS_FontForSource       = "FontForSource"
+fileprivate let PREFS_LineHeightForSource = "LineHeightForSource"
+fileprivate let PREFS_ColorForSource = "ColorForSource"
+#(for (entry) in LEXICAL_STYLE_SORTED_ARRAY do
+)#fileprivate let PREFS_ColorForSource-#(!entry.name)# = "ColorForSource-#(!entry.name)#"
+ fileprivate let PREFS_BackColorForSource-#(!entry.name)# = "BackColorForSource-#(!entry.name)#"
+ fileprivate let PREFS_BoldForSource-#(!entry.name)# = "BoldForSource-#(!entry.name)#"
+ fileprivate let PREFS_ItalicForSource-#(!entry.name)# = "ItalicForSource-#(!entry.name)#"
+#(end)#
+fileprivate let PREFS_ColorForSource_lexical_error = "ColorForSource-lexical-error"
+ fileprivate let PREFS_BackColorForSource_lexical_error = "BackColorForSource-lexical-error"
+ fileprivate let PREFS_BoldForSource_lexical_error = "BoldForSource-lexical-error"
+ fileprivate let PREFS_ItalicForSource_lexical_error = "ItalicForSource-lexical-error"
+
+//--------------------------------------------------------------------------------------------------
+
 struct EditorSettingView : View {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @State private var mUnused = false
 
-  @AppStorage("FontForSource")
+  @AppStorage(PREFS_FontForSource)
   private var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))
 
-  @AppStorage("LineHeightForSource")
+  @AppStorage(PREFS_LineHeightForSource)
   private var mLineHeight : Int = 12
 
-  @AppStorage("ColorForSource")
+  @AppStorage(PREFS_ColorForSource)
   private var mDefaultColor : Color = .black
 
 #(for (entry) in LEXICAL_STYLE_SORTED_ARRAY do
-)#  @AppStorage("ColorForSource-#(!entry.name)#")
+)#  @AppStorage(PREFS_ColorForSource-#(!entry.name)#)
   private var mColorFor_#(!entry.name)# : Color = .black
 
-  @AppStorage("BoldForSource-#(!entry.name)#")
+  @AppStorage(PREFS_BoldForSource-#(!entry.name)#)
   private var mBoldFor_#(!entry.name)# : Bool = false
 
-  @AppStorage("BackColorForSource-#(!entry.name)#")
+  @AppStorage(PREFS_BackColorForSource-#(!entry.name)#)
   private var mBackColorFor_#(!entry.name)# : Color = .white
 
-  @AppStorage("ItalicForSource-#(!entry.name)#")
+  @AppStorage(PREFS_ItalicForSource-#(!entry.name)#)
   private var mItalicFor_#(!entry.name)# : Bool = false
 
-#(end)#  @AppStorage("ColorForSource_lexical_error")
+#(end)#  @AppStorage(PREFS_ColorForSource_lexical_error)
   private var mColorFor_lexical_error : Color = .red
 
-  @AppStorage("BackColorForSource_lexical_error")
+  @AppStorage(PREFS_BackColorForSource_lexical_error)
   private var mBackColorFor_lexical_error : Color = .white
 
-  @AppStorage("BoldForSource_lexical_error")
+  @AppStorage(PREFS_BoldForSource_lexical_error)
   private var mBoldFor_lexical_error : Bool = false
 
-  @AppStorage("ItalicForSource_lexical_error")
+  @AppStorage(PREFS_ItalicForSource_lexical_error)
   private var mItalicFor_lexical_error : Bool = false
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -981,123 +997,174 @@ struct LexicalStyleSnapShot {
   fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]?] ()
 }
 
-//--------------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-func stylesDidChange (_ ioLexicalStyleSnapShot : inout LexicalStyleSnapShot) -> Bool {
-  var didChange = false
-  let ud = UserDefaults.standard
-  if let s = ud.string (forKey: "FontForSource"), let v = CustomFont (rawValue: s) {
-    if ioLexicalStyleSnapShot.mFont != v {
-      ioLexicalStyleSnapShot.mFont = v
-      didChange = true
-    }
+  init () {
+    _ = self.stylesDidChange ()
+    self.buildAttributeArray ()
   }
-  if let s = ud.string (forKey: "LineHeightForSource"), let v = Int (s) {
-    if ioLexicalStyleSnapShot.mLineHeight != v {
-      ioLexicalStyleSnapShot.mLineHeight = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "ColorForSource"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mDefaultColor != v {
-      ioLexicalStyleSnapShot.mDefaultColor = v
-      didChange = true
-    }
-  }
-#(for entry in LEXICAL_STYLE_SORTED_ARRAY do
-)#  if let s = ud.string (forKey: "ColorForSource-#(!entry.name)#"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_#(!entry.name)# != v {
-      ioLexicalStyleSnapShot.mColorFor_#(!entry.name)# = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorForSource-#(!entry.name)#"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_#(!entry.name)# != v {
-      ioLexicalStyleSnapShot.mBackColorFor_#(!entry.name)# = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldForSource-#(!entry.name)#") != nil {
-    let v = ud.bool (forKey: "BoldForSource-#(!entry.name)#")
-    if ioLexicalStyleSnapShot.mBoldFor_#(!entry.name)# != v {
-      ioLexicalStyleSnapShot.mBoldFor_#(!entry.name)# = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicForSource-#(!entry.name)#") != nil {
-    let v = ud.bool (forKey: "ItalicForSource-#(!entry.name)#")
-    if ioLexicalStyleSnapShot.mItalicFor_#(!entry.name)# != v {
-      ioLexicalStyleSnapShot.mItalicFor_#(!entry.name)# = v
-      didChange = true
-    }
-  }
-#(end
-)#    if let s = ud.string (forKey: "ColorFor_lexical_error"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mColorFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mColorFor_lexical_error = v
-      didChange = true
-    }
-  }
-  if let s = ud.string (forKey: "BackColorFor_lexical_error"), let v = Color (rawValue: s) {
-    if ioLexicalStyleSnapShot.mBackColorFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mBackColorFor_lexical_error = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "BoldFor_lexical_error") != nil {
-    let v = ud.bool (forKey: "BoldFor_lexical_error")
-    if ioLexicalStyleSnapShot.mBoldFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mBoldFor_lexical_error = v
-      didChange = true
-    }
-  }
-  if ud.string (forKey: "ItalicFor_lexical_error") != nil {
-    let v = ud.bool (forKey: "ItalicFor_lexical_error")
-    if ioLexicalStyleSnapShot.mItalicFor_lexical_error != v {
-      ioLexicalStyleSnapShot.mItalicFor_lexical_error = v
-      didChange = true
-    }
-  }
-//--- Update mAttributeArray ?
-  if didChange {
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  fileprivate mutating func buildAttributeArray () {
     let fontManager = NSFontManager.shared
-    let boldFont = fontManager.convert (ioLexicalStyleSnapShot.mFont.nsFont, toHaveTrait: .boldFontMask)
-    let italicFont = fontManager.convert (ioLexicalStyleSnapShot.mFont.nsFont, toHaveTrait: .italicFontMask)
+    let boldFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .boldFontMask)
+    let italicFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .italicFontMask)
     let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)
-    ioLexicalStyleSnapShot.mAttributeArray.removeAll (keepingCapacity: true)
+    self.mAttributeArray.removeAll (keepingCapacity: true)
     var attributes = [NSAttributedString.Key : Any] ()
 #(for entry in LEXICAL_STYLE_SORTED_ARRAY do
 )#  //--- Attributes for #(!entry.name)#
-    if ioLexicalStyleSnapShot.mColorFor_#(!entry.name)# != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_#(!entry.name)#)
+    if self.mColorFor_#(!entry.name)# != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_#(!entry.name)#)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_#(!entry.name)#)
-    if ioLexicalStyleSnapShot.mBoldFor_#(!entry.name)# && ioLexicalStyleSnapShot.mItalicFor_#(!entry.name)# {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_#(!entry.name)#)
+    if self.mBoldFor_#(!entry.name)# && self.mItalicFor_#(!entry.name)# {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_#(!entry.name)# {
+    }else if self.mBoldFor_#(!entry.name)# {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_#(!entry.name)# {
+    }else if self.mItalicFor_#(!entry.name)# {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
     attributes.removeAll (keepingCapacity: true)
 #(end
 )#  //--- Lexical error
-    if ioLexicalStyleSnapShot.mColorFor_lexical_error != ioLexicalStyleSnapShot.mDefaultColor {
-      attributes [.foregroundColor] = NSColor (ioLexicalStyleSnapShot.mColorFor_lexical_error)
+    if self.mColorFor_lexical_error != self.mDefaultColor {
+      attributes [.foregroundColor] = NSColor (self.mColorFor_lexical_error)
     }
-    attributes [.backgroundColor] = NSColor (ioLexicalStyleSnapShot.mBackColorFor_lexical_error)
-    if ioLexicalStyleSnapShot.mBoldFor_lexical_error && ioLexicalStyleSnapShot.mItalicFor_lexical_error {
+    attributes [.backgroundColor] = NSColor (self.mBackColorFor_lexical_error)
+    if self.mBoldFor_lexical_error && self.mItalicFor_lexical_error {
       attributes [.font] = boldItalicFont
-    }else if ioLexicalStyleSnapShot.mBoldFor_lexical_error {
+    }else if self.mBoldFor_lexical_error {
       attributes [.font] = boldFont
-    }else if ioLexicalStyleSnapShot.mItalicFor_lexical_error {
+    }else if self.mItalicFor_lexical_error {
       attributes [.font] = italicFont
     }
-    ioLexicalStyleSnapShot.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
   }
-//---
-  return didChange
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  mutating func stylesDidChange () -> Bool {
+    var didChange = false
+    let ud = UserDefaults.standard
+    if let s = ud.string (forKey: PREFS_FontForSource), let v = CustomFont (rawValue: s) {
+      if self.mFont != v {
+        self.mFont = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: PREFS_LineHeightForSource), let v = Int (s) {
+      if self.mLineHeight != v {
+        self.mLineHeight = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: PREFS_ColorForSource), let v = Color (rawValue: s) {
+      if self.mDefaultColor != v {
+        self.mDefaultColor = v
+        didChange = true
+      }
+    }
+  #(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+  )#  if let s = ud.string (forKey: PREFS_ColorForSource-#(!entry.name)#), let v = Color (rawValue: s) {
+      if self.mColorFor_#(!entry.name)# != v {
+        self.mColorFor_#(!entry.name)# = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: PREFS_BackColorForSource-#(!entry.name)#), let v = Color (rawValue: s) {
+      if self.mBackColorFor_#(!entry.name)# != v {
+        self.mBackColorFor_#(!entry.name)# = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: PREFS_BoldForSource-#(!entry.name)#) != nil {
+      let v = ud.bool (forKey: "BoldForSource-#(!entry.name)#")
+      if self.mBoldFor_#(!entry.name)# != v {
+        self.mBoldFor_#(!entry.name)# = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: PREFS_ItalicForSource-#(!entry.name)#) != nil {
+      let v = ud.bool (forKey: "ItalicForSource-#(!entry.name)#")
+      if self.mItalicFor_#(!entry.name)# != v {
+        self.mItalicFor_#(!entry.name)# = v
+        didChange = true
+      }
+    }
+  #(end
+  )#    if let s = ud.string (forKey: "ColorFor_lexical_error"), let v = Color (rawValue: s) {
+      if self.mColorFor_lexical_error != v {
+        self.mColorFor_lexical_error = v
+        didChange = true
+      }
+    }
+    if let s = ud.string (forKey: "BackColorFor_lexical_error"), let v = Color (rawValue: s) {
+      if self.mBackColorFor_lexical_error != v {
+        self.mBackColorFor_lexical_error = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "BoldFor_lexical_error") != nil {
+      let v = ud.bool (forKey: "BoldFor_lexical_error")
+      if self.mBoldFor_lexical_error != v {
+        self.mBoldFor_lexical_error = v
+        didChange = true
+      }
+    }
+    if ud.string (forKey: "ItalicFor_lexical_error") != nil {
+      let v = ud.bool (forKey: "ItalicFor_lexical_error")
+      if self.mItalicFor_lexical_error != v {
+        self.mItalicFor_lexical_error = v
+        didChange = true
+      }
+    }
+  //--- Update mAttributeArray ?
+    if didChange {
+      let fontManager = NSFontManager.shared
+      let boldFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .boldFontMask)
+      let italicFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .italicFontMask)
+      let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)
+      self.mAttributeArray.removeAll (keepingCapacity: true)
+      var attributes = [NSAttributedString.Key : Any] ()
+  #(for entry in LEXICAL_STYLE_SORTED_ARRAY do
+  )#  //--- Attributes for #(!entry.name)#
+      if self.mColorFor_#(!entry.name)# != self.mDefaultColor {
+        attributes [.foregroundColor] = NSColor (self.mColorFor_#(!entry.name)#)
+      }
+      attributes [.backgroundColor] = NSColor (self.mBackColorFor_#(!entry.name)#)
+      if self.mBoldFor_#(!entry.name)# && self.mItalicFor_#(!entry.name)# {
+        attributes [.font] = boldItalicFont
+      }else if self.mBoldFor_#(!entry.name)# {
+        attributes [.font] = boldFont
+      }else if self.mItalicFor_#(!entry.name)# {
+        attributes [.font] = italicFont
+      }
+      self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+      attributes.removeAll (keepingCapacity: true)
+  #(end
+  )#  //--- Lexical error
+      if self.mColorFor_lexical_error != self.mDefaultColor {
+        attributes [.foregroundColor] = NSColor (self.mColorFor_lexical_error)
+      }
+      attributes [.backgroundColor] = NSColor (self.mBackColorFor_lexical_error)
+      if self.mBoldFor_lexical_error && self.mItalicFor_lexical_error {
+        attributes [.font] = boldItalicFont
+      }else if self.mBoldFor_lexical_error {
+        attributes [.font] = boldFont
+      }else if self.mItalicFor_lexical_error {
+        attributes [.font] = italicFont
+      }
+      self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)
+    }
+  //---
+    return didChange
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

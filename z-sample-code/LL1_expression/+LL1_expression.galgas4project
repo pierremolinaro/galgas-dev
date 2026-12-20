@@ -5,3 +5,4 @@
 #macAppBundleBaseName : "fr.irccyn"
 
 #build-source-with-extension "LL1_expression" #grammar LL1_expression_grammar #proc buildProject
+

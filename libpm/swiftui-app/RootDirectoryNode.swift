@@ -171,13 +171,12 @@ import SwiftUI
     }else if let fileURL = self.fileURL (forID: inID),
              let data = try? Data (contentsOf: fileURL),
              let str = String (data: data, encoding: .utf8) {
-      let stm = SharedTextModel (
-        scanner: scannerFor (extension: fileURL.pathExtension),
-        initialString: str,
-        issues: self.mIssues
-      )
+      let stm = SharedTextModel ()
       stm.setFileURLGetter { fileURL }
+      stm.setScanner (scannerFor (extension: fileURL.pathExtension))
       stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }
+      stm.setString (str)
+      stm.setIssues (self.mIssues)
       self.mSourceTextDictionary [inID] = stm
       return stm
     }else{

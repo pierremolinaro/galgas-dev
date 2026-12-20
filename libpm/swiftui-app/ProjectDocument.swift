@@ -13,16 +13,18 @@ import UniformTypeIdentifiers
   // MODEL
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private var mString = "Hello, world!"
+//  private var mString = "Hello, world!"
+//
+//  var string : String { self.mString }
+//
+//  func setString (_ inString : String) {
+//    if self.mString != inString {
+//      self.mString = inString
+//      self.scheduleAutoSave ()
+//    }
+//  }
 
-  var string : String { self.mString }
-
-  func setString (_ inString : String) {
-    if self.mString != inString {
-      self.mString = inString
-      self.scheduleAutoSave ()
-    }
-  }
+  var mProjectSharedTextModel = SharedTextModel ()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // PROPERTIES
@@ -37,14 +39,25 @@ import UniformTypeIdentifiers
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  init (configuration : URLDocumentConfiguration) {
-    self.mConfiguration = configuration
+  init (configuration inConfiguration : URLDocumentConfiguration) {
+    self.mConfiguration = inConfiguration
+//    print ("inConfiguration.fileURL \(inConfiguration.fileURL)")
+//    print ("self.mConfiguration.fileURL \(self.mConfiguration.fileURL)")
+    if let url = inConfiguration.fileURL {
+      self.mProjectSharedTextModel.setScannerFromSourceExtension (url.pathExtension)
+    }
+//    self.mProjectSharedTextModel.setTextDidChangeCallBack (self.scheduleAutoSave)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   nonisolated func reader (configuration: sending ReadConfiguration) -> sending FileWrapperDocumentReader <String> {
-    FileWrapperDocumentReader (configuration) { fileWrapper in
+    Task { @MainActor in
+      if let url = self.mConfiguration.fileURL {
+        self.mProjectSharedTextModel.setScannerFromSourceExtension (url.pathExtension)
+      }
+    }
+    return FileWrapperDocumentReader (configuration) { fileWrapper in
       if let data = fileWrapper.regularFileContents {
         return String (decoding: data, as: UTF8.self)
       }else{
@@ -64,13 +77,14 @@ import UniformTypeIdentifiers
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @MainActor func snapshot (contentType: UTType) async throws -> sending String {
-    self.mString
+    self.mProjectSharedTextModel.documentString
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @MainActor func apply (snapshot : sending String, previous : sending String?) async throws {
-    self.mString = snapshot
+    self.mProjectSharedTextModel.setString (snapshot)
+    self.mProjectSharedTextModel.setTextDidChangeCallBack (self.scheduleAutoSave)
     if previous != nil {
       self.scheduleAutoSave ()
     }

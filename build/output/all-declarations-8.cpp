@@ -198256,10 +198256,8 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  @ObservationTracked var mRecentSearches : [String] {\n"
-  "    get {\n"
-  "      return (try\? JSONDecoder().decode ([String].self, from: self.mRecentSearchData)) \?\? []\n"
-  "    }\n"
+  "  var mRecentSearches : [String] {\n"
+  "    (try\? JSONDecoder().decode ([String].self, from: self.mRecentSearchData)) \?\? []\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -198268,9 +198266,9 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "    self.mProjectDocument = inDocument\n"
   "    let projectURL : URL\? = inDocument.mConfiguration.fileURL\n"
   "    let projectSharedTextModel = SharedTextModel (\n"
-  "      scanner: scannerFor (extension: projectURL\?.pathExtension \?\? \"\"),\n"
-  "      initialString: inDocument.string,\n"
-  "      issues: inDocument.mIssues\n"
+  "      scanner: scannerFor (extension: projectURL\?.pathExtension \?\? \"\")\n"
+  "//      initialString: inDocument.string,\n"
+  "//      issues: inDocument.mIssues\n"
   "    )\n"
   "    self.mSharedTextModel = projectSharedTextModel\n"
   "    let rootDirectoryNode = RootDirectoryNode (\n"
@@ -198279,6 +198277,8 @@ const char * gWrapperFileContent_43_libpmFileWrapper =
   "    )\n"
   "    self.mRootDirectoryNode = rootDirectoryNode\n"
   "    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)\n"
+  "    projectSharedTextModel.setString (inDocument.string)\n"
+  "    projectSharedTextModel.setIssues (inDocument.mIssues)\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -198489,7 +198489,7 @@ const RegularFileWrapper gWrapperFile_43_libpmFileWrapper (
   "ProjectDocumentView.swift",
   "swift",
   true, // Text file
- 10732, // Text length
+ 10805, // Text length
   gWrapperFileContent_43_libpmFileWrapper
 ) ;
 
@@ -198508,7 +198508,7 @@ const char * gWrapperFileContent_64_libpmFileWrapper =
   "\n"
   " // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  @State private var mProjectDocument : ProjectDocument\n"
+  "  @Bindable private var mProjectDocument : ProjectDocument\n"
   "  @State private var mInitialResizingDone = false\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -198584,7 +198584,7 @@ const RegularFileWrapper gWrapperFile_64_libpmFileWrapper (
   "ProjectWindowManagerView.swift",
   "swift",
   true, // Text file
- 3297, // Text length
+ 3300, // Text length
   gWrapperFileContent_64_libpmFileWrapper
 ) ;
 
@@ -198766,11 +198766,13 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "             let str = String (data: data, encoding: .utf8) {\n"
   "      let stm = SharedTextModel (\n"
   "        scanner: scannerFor (extension: fileURL.pathExtension),\n"
-  "        initialString: str,\n"
-  "        issues: self.mIssues\n"
+  "//        initialString: str,\n"
+  "//        issues: self.mIssues\n"
   "      )\n"
   "      stm.setFileURLGetter { fileURL }\n"
   "      stm.setWriteFileCallback { str in self.scheduleSave (forNodeID: inID, contents: str) }\n"
+  "      stm.setString (str)\n"
+  "      stm.setIssues (self.mIssues)\n"
   "      self.mSourceTextDictionary [inID] = stm\n"
   "      return stm\n"
   "    }else{\n"
@@ -198889,7 +198891,7 @@ const RegularFileWrapper gWrapperFile_53_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
- 10947, // Text length
+ 11012, // Text length
   gWrapperFileContent_53_libpmFileWrapper
 ) ;
 
@@ -199210,7 +199212,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  private var mScanner : AbstractScanner\?\n"
-  "  private let mTextStorage = NSTextStorage ()\n"
+  "  private var mTextStorage = NSTextStorage ()\n"
   "\n"
   "  var documentString : String { self.mTextStorage.string }\n"
   "\n"
@@ -199228,18 +199230,18 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "  private var mWriteFileCallback : ((String) -> Void)\? = nil\n"
   "  private(set) var mFileURLGetter : (() -> URL\?)\? = nil\n"
   "  private var mPopUpMenuItems = [IdentifiableAttributedString] ()\n"
-  "  var mIssues : [CompilationIssue]\n"
+  "  var mIssues : [CompilationIssue] = []\n"
   "\n"
   "  var mTopViewSelection = NSRange ()\n"
   "  var mBottomViewSelection = NSRange ()\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  init (scanner inScanner : AbstractScanner\?,\n"
-  "        initialString inString : String,\n"
-  "        issues inIssues : [CompilationIssue]) {\n"
+  "  init (scanner inScanner : AbstractScanner\?) {\n"
+  "  //      initialString inString : String,\n"
+  "//        issues inIssues : [CompilationIssue]) {\n"
   "    self.mScanner = inScanner\n"
-  "    self.mIssues = inIssues\n"
+  " //   self.mIssues = inIssues\n"
   "    super.init ()\n"
   "    noteObjectAllocation (self)\n"
   " //--- Add UndoManager observers\n"
@@ -199270,14 +199272,14 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "    )\n"
   "  //---\n"
   "    self.mTextStorage.delegate = self // NSTextStorageDelegate\n"
-  "    self.mScanner\?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)\n"
-  "    let attributedStr = NSMutableAttributedString (string: inString)\n"
-  "    attributedStr.addAttribute (\n"
-  "      .font,\n"
-  "      value: NSFont (name: \"Menlo\", size: 16.0)!,\n"
-  "      range: NSRange (location: 0, length: attributedStr.length)\n"
-  "    )\n"
-  "    self.mTextStorage.setAttributedString (attributedStr)\n"
+  "//    self.mScanner\?.performLexicalColoringAfterUserDefaultChange (textStorage: self.mTextStorage)\n"
+  "//    let attributedStr = NSMutableAttributedString (string: inString)\n"
+  "//    attributedStr.addAttribute (\n"
+  "//      .font,\n"
+  "//      value: NSFont (name: \"Menlo\", size: 16.0)!,\n"
+  "//      range: NSRange (location: 0, length: attributedStr.length)\n"
+  "//    )\n"
+  "//    self.mTextStorage.setAttributedString (attributedStr)\n"
   "  //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)\n"
   "  //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)\n"
   "  }\n"
@@ -199312,8 +199314,33 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
+  "  func setString (_ inString : String) {\n"
+  "    if inString != self.mTextStorage.string {\n"
+  "      let attributedStr = NSMutableAttributedString (string: inString)\n"
+  "      attributedStr.addAttribute (\n"
+  "        .font,\n"
+  "        value: NSFont (name: \"Menlo\", size: 16.0)!,\n"
+  "        range: NSRange (location: 0, length: attributedStr.length)\n"
+  "      )\n"
+  "      self.mTextStorage.beginEditing ()\n"
+  "      self.mTextStorage.setAttributedString (attributedStr)\n"
+  "      self.mTextStorage.endEditing ()\n"
+  "      print (\"setString\")\n"
+  "    //--- Inutile d'en faire plus, la méthode textStorage (_:didProcessEditing:range:changeInLength)\n"
+  "    //  va être appelée, la classe courante est le délégué du self.mTextStorage (NSTextStorageDelegate)\n"
+  "    }\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
   "  func setWriteFileCallback (_ inWriteFileCallback : ((String) -> Void)\?) {\n"
   "    self.mWriteFileCallback = inWriteFileCallback\n"
+  "  }\n"
+  "\n"
+  "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
+  "\n"
+  "  func setIssues (_ inIssues : [CompilationIssue]) {\n"
+  "    self.mIssues = inIssues\n"
   "  }\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
@@ -199672,6 +199699,7 @@ const char * gWrapperFileContent_61_libpmFileWrapper =
   "                    range inEditedRange : NSRange,\n"
   "                    changeInLength inDelta : Int) { // NSTextStorageDelegate\n"
   "//    let start = Date ()\n"
+  "    print (\"didProcessEditing\")\n"
   "    if inEditedMask.contains (.editedCharacters) {\n"
   "      self.mWriteFileCallback\? (self.mTextStorage.string)\n"
   "      self.mScanner\?.performLexicalAnalysisAndColoring (\n"
@@ -200330,7 +200358,7 @@ const RegularFileWrapper gWrapperFile_61_libpmFileWrapper (
   "SharedTextModel.swift",
   "swift",
   true, // Text file
- 46299, // Text length
+ 47365, // Text length
   gWrapperFileContent_61_libpmFileWrapper
 ) ;
 

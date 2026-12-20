@@ -95,7 +95,8 @@ extension UTType {
   private func handleQuitCommand () {
     self.handleSaveAllCommand ()
   //--- L'instruction suivante va diffuser la notification NSApplication.willTerminateNotification
-    NSApplication.shared.terminate (nil)
+  //    Important : retarder la diffusion, sinon risque d'interblocage si un projet est en cours d'enregistrement
+    Task { @MainActor in NSApplication.shared.terminate (nil) }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

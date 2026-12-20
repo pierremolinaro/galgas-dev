@@ -10,10 +10,9 @@ struct ProjectDocumentView : View {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   @State var mSidebarSelectedItem = SidebarSelectedItem.fileList
-  @State var mSharedTextModel : SharedTextModel
   @State var mProjectCompiler = ProjectCompiler ()
 
-  @Bindable private(set) var mProjectDocument : ProjectDocument
+  let mProjectDocument : ProjectDocument
   @State var mRootDirectoryNode : RootDirectoryNode
 
   @State private var mSelectedIssue : UUID? = nil
@@ -43,25 +42,26 @@ struct ProjectDocumentView : View {
   init (projectDocument inDocument : ProjectDocument) {
     self.mProjectDocument = inDocument
     let projectURL : URL? = inDocument.mConfiguration.fileURL
-    let projectSharedTextModel = SharedTextModel (
-      scanner: scannerFor (extension: projectURL?.pathExtension ?? ""),
-      initialString: inDocument.string,
-      issues: inDocument.mIssues
-    )
-    self.mSharedTextModel = projectSharedTextModel
+//    let projectSharedTextModel = SharedTextModel ()
+//    self.mSharedTextModel = projectSharedTextModel
     let rootDirectoryNode = RootDirectoryNode (
       url: projectURL?.deletingLastPathComponent ().appendingPathComponent ("sources"),
       issues: inDocument.mIssues
     )
     self.mRootDirectoryNode = rootDirectoryNode
-    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)
+//    if let url = projectURL {
+//      inDocument.mProjectSharedTextModel.setScanner (scannerFor (extension: url.pathExtension))
+//    }
+//    projectSharedTextModel.setWriteFileCallback (self.projectDocumentStringDidChange)
+//    inDocument.mProjectSharedTextModel.setString (inDocument.string)
+    inDocument.mProjectSharedTextModel.setIssues (inDocument.mIssues)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private func projectDocumentStringDidChange (_ inString : String) {
-    self.mProjectDocument.setString (inString)
-  }
+//  private func projectDocumentStringDidChange (_ inString : String) {
+//    self.mProjectDocument.setString (inString)
+//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -222,7 +222,7 @@ struct ProjectDocumentView : View {
       }
     }else{ // Edit project file
       TextSyntaxColoringView (
-        model: self.mSharedTextModel,
+        model: self.mProjectDocument.mProjectSharedTextModel,
         issueArray: self.mProjectDocument.mIssues,
         url: self.mProjectDocument.mConfiguration.fileURL,
         populateContextualMenuCallBack: { self.populate (contextualMenu: $0, forString: $1, withIndexingTitles: $2) }

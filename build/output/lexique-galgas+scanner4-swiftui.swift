@@ -521,7 +521,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
   override func performLexicalColoringAfterUserDefaultChange (textStorage inTextStorage : NSTextStorage) {
     if self.mDebug { Swift.print ("performLexicalColoringAfterUserDefaultChange") }
     let start = Date ()
-    if stylesDidChange (&self.mLexicalStyleSnapShot) {
+    if self.mLexicalStyleSnapShot.stylesDidChange () {
       let nsString = inTextStorage.string as NSString
       let fullRange = NSRange (location: 0, length: nsString.length)
     //---- Apply default attributes

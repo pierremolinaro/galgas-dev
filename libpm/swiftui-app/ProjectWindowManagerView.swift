@@ -10,13 +10,14 @@ struct ProjectWindowManagerView : View {
 
  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  @Bindable private var mProjectDocument : ProjectDocument
+  private let mProjectDocument : ProjectDocument
   @State private var mInitialResizingDone = false
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   init (projectDocument inDocument : ProjectDocument) {
     self.mProjectDocument = inDocument
+    inDocument.mProjectSharedTextModel.setScannerFromSourceExtension (inDocument.mConfiguration.fileURL?.pathExtension)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
