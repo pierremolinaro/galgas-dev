@@ -560,8 +560,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     )
     for searchSubcript in self.mSearchSubcriptList do
        let [@functionSignatureElement] subcriptArgumentTypeList = [@(searchSubcript.mName, lstringTypeIndex, "inKey", true)]
-       !?readSubcriptMap.insertKey
-        (@(subcriptArgumentTypeList.subcriptSignature, .nowhere),
+       !?readSubcriptMap.insertKey (
+        @(subcriptArgumentTypeList.subcriptSignature, .nowhere),
         subcriptArgumentTypeList,
         elementTypeEntry
       )

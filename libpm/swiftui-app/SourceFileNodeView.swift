@@ -50,15 +50,12 @@ struct SourceFileNodeView : View {
   @ViewBuilder private func rowView () -> some View {
     VStack {
       HStack {
+        self.fileIcon (for: self.mNode.mURL)
         if self.mNode.mIsEdited {
           Text ("●")
         }
-        self.fileIcon (for: self.mNode.mURL)
-//        if self.mNode.mIsRenaming {
-//          self.fileNameEditor ()
-//        }else{
-          Text (verbatim: "\(self.mNode.mURL.lastPathComponent)")
-//        }
+        Text (verbatim: self.mNode.mURL.lastPathComponent)
+        .bold (self.mSelectionBinding == self.mNode.id)
         Spacer ()
       }
     }
@@ -147,7 +144,7 @@ struct SourceFileNodeView : View {
 
   private func fileIcon (for url : URL) -> some View {
     let nsImage : NSImage = NSWorkspace.shared.icon (forFile: url.path)
-    nsImage.size = NSSize (width: 16, height: 16)
+    nsImage.size = NSSize (width: 20, height: 20)
     return Image (nsImage: nsImage)
   }
 

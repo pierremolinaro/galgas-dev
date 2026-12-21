@@ -294,7 +294,7 @@ lexique galgasScanner4 {
 
   #errorMessage invalideUnicodeDefinition : "\\u{...} should contain hexadecimal digits"
 
-   proc backSlashEscape {
+  proc backSlashEscape {
     select
     case 'f' :
       enterCharacterIntoCharacter (!?charValue !'\f')

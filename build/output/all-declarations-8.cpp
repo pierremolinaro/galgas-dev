@@ -195934,7 +195934,7 @@ const char * gWrapperFileContent_52_libpmFileWrapper =
   "        loop = false\n"
   "      }else{\n"
   "        let data = self.mResultData [self.mResultData.startIndex ..< idx]\n"
-  "        self.processBuildOutputString (data)\n"
+  "        Task { @MainActor in self.processBuildOutputString (data) }\n"
   "        self.mResultData.removeSubrange (self.mResultData.startIndex ..< idx)\n"
   "      }\n"
   "    }\n"
@@ -195942,7 +195942,7 @@ const char * gWrapperFileContent_52_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  private func processBuildOutputString (_ inData : Data) {\n"
+  "  @MainActor private func processBuildOutputString (_ inData : Data) {\n"
   "    if let string = String (data: inData, encoding: .utf8) {\n"
   "      if string.hasPrefix (\"red:\") {\n"
   "        let str = String (string.dropFirst (\"red:\".count))\n"
@@ -196062,9 +196062,9 @@ const char * gWrapperFileContent_52_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  private func appendMessageString (string inString : String,\n"
-  "                                    color inColor : NSColor,\n"
-  "                                    bold inBold : Bool) {\n"
+  "  @MainActor private func appendMessageString (string inString : String,\n"
+  "                                               color inColor : NSColor,\n"
+  "                                               bold inBold : Bool) {\n"
   "    var font = self.mFont\n"
   "    if inBold {\n"
   "      let fontManager = NSFontManager.shared\n"
@@ -196115,7 +196115,7 @@ const RegularFileWrapper gWrapperFile_52_libpmFileWrapper (
   "ProjectCompiler.swift",
   "swift",
   true, // Text file
- 12930, // Text length
+ 12997, // Text length
   gWrapperFileContent_52_libpmFileWrapper
 ) ;
 
@@ -197257,7 +197257,6 @@ const char * gWrapperFileContent_53_libpmFileWrapper =
   "    return self.mScheduledSaveDictionary [inID] != nil\n"
   "  }\n"
   "\n"
-  "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
   "  func saveAllEditedFiles () {\n"
@@ -197300,7 +197299,7 @@ const RegularFileWrapper gWrapperFile_53_libpmFileWrapper (
   "RootDirectoryNode.swift",
   "swift",
   true, // Text file
- 10644, // Text length
+ 10643, // Text length
   gWrapperFileContent_53_libpmFileWrapper
 ) ;
 
@@ -199013,15 +199012,12 @@ const char * gWrapperFileContent_54_libpmFileWrapper =
   "  @ViewBuilder private func rowView () -> some View {\n"
   "    VStack {\n"
   "      HStack {\n"
+  "        self.fileIcon (for: self.mNode.mURL)\n"
   "        if self.mNode.mIsEdited {\n"
   "          Text (\"●\")\n"
   "        }\n"
-  "        self.fileIcon (for: self.mNode.mURL)\n"
-  "//        if self.mNode.mIsRenaming {\n"
-  "//          self.fileNameEditor ()\n"
-  "//        }else{\n"
-  "          Text (verbatim: \"\\(self.mNode.mURL.lastPathComponent)\")\n"
-  "//        }\n"
+  "        Text (verbatim: self.mNode.mURL.lastPathComponent)\n"
+  "        .bold (self.mSelectionBinding == self.mNode.id)\n"
   "        Spacer ()\n"
   "      }\n"
   "    }\n"
@@ -199110,7 +199106,7 @@ const char * gWrapperFileContent_54_libpmFileWrapper =
   "\n"
   "  private func fileIcon (for url : URL) -> some View {\n"
   "    let nsImage : NSImage = NSWorkspace.shared.icon (forFile: url.path)\n"
-  "    nsImage.size = NSSize (width: 16, height: 16)\n"
+  "    nsImage.size = NSSize (width: 20, height: 20)\n"
   "    return Image (nsImage: nsImage)\n"
   "  }\n"
   "\n"
@@ -199306,7 +199302,7 @@ const RegularFileWrapper gWrapperFile_54_libpmFileWrapper (
   "SourceFileNodeView.swift",
   "swift",
   true, // Text file
- 12874, // Text length
+ 12821, // Text length
   gWrapperFileContent_54_libpmFileWrapper
 ) ;
 

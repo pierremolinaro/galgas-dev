@@ -223,9 +223,6 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !acceptEquatable: true,
       !acceptComparable: false
     )
-  //--- Enumeration descriptor
-    let [@enumerationDescriptor] enumerationDescriptor = []
-  //  enumerationDescriptor ++= @(elementType, "entry")
   //--- Enter in type map
     let typeDefinition = @unifiedTypeDefinition (
       !typeName: self.arrayTypeName,
@@ -247,7 +244,7 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
       !unwrappedType: .null,
       !readSubscriptMap: readSubscriptMap,
       !writeSubscriptMap: writeSubcriptMap,
-      !enumerationDescriptorList: enumerationDescriptor,
+      !enumerationDescriptorList: [],
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: elementType,

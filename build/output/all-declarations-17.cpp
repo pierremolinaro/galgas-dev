@@ -3981,10 +3981,10 @@ void cPtr_grammarForGeneration::method_appendDeclaration_31_ (GGS_stringset & io
                                                               Compiler * inCompiler
                                                               COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_grammarForGeneration temp_0 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_2196 (temp_0.readProperty_mSyntaxComponents ()) ;
-  while (enumerator_2196.hasCurrentObject ()) {
-    ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("syntax-").add_operation (enumerator_2196.current (HERE).readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 42))  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 42)) ;
-    enumerator_2196.gotoNextObject () ;
+  UpEnumerator__5B_lstring_5D_ enumerator_2163 (temp_0.readProperty_mSyntaxComponents ()) ;
+  while (enumerator_2163.hasCurrentObject ()) {
+    ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("syntax-").add_operation (enumerator_2163.current (HERE).readProperty_string ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 40)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 40))  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 40)) ;
+    enumerator_2163.gotoNextObject () ;
   }
   const GGS_grammarForGeneration temp_1 = this ;
   const GGS_grammarForGeneration temp_2 = this ;
@@ -3993,7 +3993,7 @@ void cPtr_grammarForGeneration::method_appendDeclaration_31_ (GGS_stringset & io
   const GGS_grammarForGeneration temp_5 = this ;
   const GGS_grammarForGeneration temp_6 = this ;
   const GGS_grammarForGeneration temp_7 = this ;
-  outArgument_outHeader = function_grammarZone_33_HeaderGalgas_33_ (temp_1.readProperty_mLexiqueName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 45)), temp_2.readProperty_mNonTerminalMapForGrammarAnalysis (), temp_3.readProperty_mNonTerminalToAddList (), temp_4.readProperty_mStartSymbolName (), temp_5.readProperty_mHasTranslateFeature (), temp_6.readProperty_mGrammarName (), temp_7.readProperty_mSyntaxComponents (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 44)) ;
+  outArgument_outHeader = function_grammarZone_33_HeaderGalgas_33_ (temp_1.readProperty_mLexiqueName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 43)), temp_2.readProperty_mNonTerminalMapForGrammarAnalysis (), temp_3.readProperty_mNonTerminalToAddList (), temp_4.readProperty_mStartSymbolName (), temp_5.readProperty_mHasTranslateFeature (), temp_6.readProperty_mGrammarName (), temp_7.readProperty_mSyntaxComponents (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 42)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4006,37 +4006,37 @@ void cPtr_grammarForGeneration::method_appendSpecificImplementation (const GGS_u
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_grammarForGeneration temp_0 = this ;
-  ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("grammar-").add_operation (temp_0.readProperty_mGrammarName ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 60)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 60))  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 60)) ;
+  ioArgument_ioInclusionSet.plusPlusAssignOperation (GGS_string ("grammar-").add_operation (temp_0.readProperty_mGrammarName ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 58)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 58))  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 58)) ;
   const GGS_grammarForGeneration temp_1 = this ;
-  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_3041 (temp_1.readProperty_mNonTerminalMapForGrammarAnalysis ()) ;
-  while (enumerator_3041.hasCurrentObject ()) {
-    UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_3130 (enumerator_3041.current (HERE).readProperty_mNonterminalSymbolParametersMap ()) ;
-    while (enumerator_3130.hasCurrentObject ()) {
-      UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_3214 (enumerator_3130.current (HERE).readProperty_mFormalParametersList ()) ;
-      while (enumerator_3214.hasCurrentObject ()) {
-        switch (enumerator_3214.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().enumValue ()) {
+  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_3008 (temp_1.readProperty_mNonTerminalMapForGrammarAnalysis ()) ;
+  while (enumerator_3008.hasCurrentObject ()) {
+    UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_3097 (enumerator_3008.current (HERE).readProperty_mNonterminalSymbolParametersMap ()) ;
+    while (enumerator_3097.hasCurrentObject ()) {
+      UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_3181 (enumerator_3097.current (HERE).readProperty_mFormalParametersList ()) ;
+      while (enumerator_3181.hasCurrentObject ()) {
+        switch (enumerator_3181.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().enumValue ()) {
         case GGS_formalArgumentPassingModeAST::Enumeration::invalid:
           break ;
         case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentConstantIn:
         case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentVarIn:
           {
-            GGS_unifiedTypeMapEntry var_t_3375 = extensionGetter_typeMapEntryForLKey (constinArgument_inUnifiedTypeMap, enumerator_3214.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 66)) ;
-            extensionMethod_addHeaderFileName (var_t_3375, ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 67)) ;
+            GGS_unifiedTypeMapEntry var_t_3342 = extensionGetter_typeMapEntryForLKey (constinArgument_inUnifiedTypeMap, enumerator_3181.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 64)) ;
+            extensionMethod_addHeaderFileName (var_t_3342, ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 65)) ;
           }
           break ;
         case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentInOut:
         case GGS_formalArgumentPassingModeAST::Enumeration::enum_argumentOut:
           break ;
         }
-        enumerator_3214.gotoNextObject () ;
+        enumerator_3181.gotoNextObject () ;
       }
-      enumerator_3130.gotoNextObject () ;
+      enumerator_3097.gotoNextObject () ;
     }
-    enumerator_3041.gotoNextObject () ;
+    enumerator_3008.gotoNextObject () ;
   }
   const GGS_grammarForGeneration temp_2 = this ;
   const GGS_grammarForGeneration temp_3 = this ;
-  outArgument_outImplementation = function_grammarImplementation (temp_2.readProperty_mGrammarName (), temp_3.readProperty_mCppFileContents (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 74)) ;
+  outArgument_outImplementation = function_grammarImplementation (temp_2.readProperty_mGrammarName (), temp_3.readProperty_mCppFileContents (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 72)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4047,7 +4047,7 @@ GGS_string cPtr_grammarForGeneration::getter_getImplementationCppFileName (Compi
                                                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
   const GGS_grammarForGeneration temp_0 = this ;
-  result = GGS_string ("grammar-").add_operation (temp_0.readProperty_mGrammarName ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 83)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 83)) ;
+  result = GGS_string ("grammar-").add_operation (temp_0.readProperty_mGrammarName ().getter_fileNameRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 81)), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 81)) ;
 //---
   return result ;
 }
@@ -4073,7 +4073,7 @@ GGS_bool cPtr_grammarForGeneration::getter_hasCppHeaderFile (Compiler */* inComp
 GGS_headerKind cPtr_grammarForGeneration::getter_headerKind (Compiler */* inCompiler */
                                                              COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_headerKind result ; // Returned variable
-  result = GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 95)) ;
+  result = GGS_headerKind::class_func_oneHeader (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 93)) ;
 //---
   return result ;
 }
@@ -4110,89 +4110,89 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//  GRAMMAR ") ;
   str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass cGrammar_") ;
-  str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 124)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (constinArgument_GRAMMAR_5F_NAME.getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 122)), inCompiler COMMA_HERE) ;
   str0.appendCString (" : ") ;
   column0 = str0.currentColumn () ;
-  UpEnumerator__5B_lstring_5D_ enumerator_5711 (constinArgument_SYNTAX_5F_COMPONENTS) ;
-  while (enumerator_5711.hasCurrentObject ()) {
+  UpEnumerator__5B_lstring_5D_ enumerator_5678 (constinArgument_SYNTAX_5F_COMPONENTS) ;
+  while (enumerator_5678.hasCurrentObject ()) {
   str0.appendCString ("public cParser_") ;
-  str0.plusAssignOperation (enumerator_5711.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 126)), inCompiler COMMA_HERE) ;
-    enumerator_5711.gotoNextObject () ;
-    if (enumerator_5711.hasCurrentObject ()) {
+  str0.plusAssignOperation (enumerator_5678.current (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 124)), inCompiler COMMA_HERE) ;
+    enumerator_5678.gotoNextObject () ;
+    if (enumerator_5678.hasCurrentObject ()) {
     str0.appendCString (",\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     }
   }
   str0.appendCString (" {\n") ;
-  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_5840 (constinArgument_NON_5F_TERMINAL_5F_MAP) ;
-  while (enumerator_5840.hasCurrentObject ()) {
+  UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis enumerator_5807 (constinArgument_NON_5F_TERMINAL_5F_MAP) ;
+  while (enumerator_5807.hasCurrentObject ()) {
   str0.appendCString ("//------------------------------------- '") ;
-  str0.plusAssignOperation (enumerator_5840.current_lkey (HERE).readProperty_string (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_5807.current_lkey (HERE).readProperty_string (), inCompiler COMMA_HERE) ;
   str0.appendCString ("' non terminal\n") ;
   str0.appendCString ("//--- indexing\n") ;
   str0.appendCString ("  public: virtual void nt_") ;
-  str0.plusAssignOperation (enumerator_5840.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 135)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_5807.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 133)), inCompiler COMMA_HERE) ;
   str0.appendCString ("_indexing (Lexique_") ;
   str0.plusAssignOperation (constinArgument_LEXIQUE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
   str0.appendCString (" * inCompiler) ;\n\n") ;
-  UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_6175 (enumerator_5840.current_mNonterminalSymbolParametersMap (HERE)) ;
-  while (enumerator_6175.hasCurrentObject ()) {
+  UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis enumerator_6142 (enumerator_5807.current_mNonterminalSymbolParametersMap (HERE)) ;
+  while (enumerator_6142.hasCurrentObject ()) {
   str0.appendCString ("//----------- '") ;
-  str0.plusAssignOperation (enumerator_6175.current_lkey (HERE).readProperty_string (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_6142.current_lkey (HERE).readProperty_string (), inCompiler COMMA_HERE) ;
   str0.appendCString ("' label\n") ;
   str0.appendCString ("  public: virtual void nt_") ;
-  str0.plusAssignOperation (enumerator_5840.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 139)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_5807.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 137)), inCompiler COMMA_HERE) ;
   str0.appendCString ("_") ;
-  str0.plusAssignOperation (enumerator_6175.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 139)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_6142.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 137)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (") ;
   column0 = str0.currentColumn () ;
-  UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_6474 (enumerator_6175.current_mFormalParametersList (HERE)) ;
-  GGS_u_33__32_ index_6460 (uint32_t (0)) ;
-  while (enumerator_6474.hasCurrentObject ()) {
+  UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_6441 (enumerator_6142.current_mFormalParametersList (HERE)) ;
+  GGS_u_33__32_ index_6427 (uint32_t (0)) ;
+  while (enumerator_6441.hasCurrentObject ()) {
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::equal, enumerator_6474.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 141)))).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::equal, enumerator_6441.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 139)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
     str0.appendCString ("const GGS_") ;
-    str0.plusAssignOperation (enumerator_6474.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 142)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_6441.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 140)), inCompiler COMMA_HERE) ;
     str0.appendCString (" inArgument") ;
-    str0.plusAssignOperation (index_6460.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 142)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_6427.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 140)), inCompiler COMMA_HERE) ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::equal, enumerator_6474.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentInOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 143)))).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::equal, enumerator_6441.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentInOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 141)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
     str0.appendCString ("GGS_") ;
-    str0.plusAssignOperation (enumerator_6474.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 144)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_6441.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 142)), inCompiler COMMA_HERE) ;
     str0.appendCString (" & ioArgument") ;
-    str0.plusAssignOperation (index_6460.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 144)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_6427.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 142)), inCompiler COMMA_HERE) ;
     }
   }
   if (GalgasBool::boolFalse == test_2) {
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = GGS_bool (ComparisonKind::equal, enumerator_6474.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 145)))).boolEnum () ;
+    test_3 = GGS_bool (ComparisonKind::equal, enumerator_6441.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 143)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
     str0.appendCString ("GGS_") ;
-    str0.plusAssignOperation (enumerator_6474.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 146)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_6441.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 144)), inCompiler COMMA_HERE) ;
     str0.appendCString (" & outArgument") ;
-    str0.plusAssignOperation (index_6460.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 146)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_6427.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 144)), inCompiler COMMA_HERE) ;
     }
   }
   if (GalgasBool::boolFalse == test_3) {
   str0.appendCString ("GGS_") ;
-  str0.plusAssignOperation (enumerator_6474.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 148)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_6441.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 146)), inCompiler COMMA_HERE) ;
   str0.appendCString (" inArgument") ;
-  str0.plusAssignOperation (index_6460.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 148)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (index_6427.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 146)), inCompiler COMMA_HERE) ;
   }
   }
   }
   str0.appendCString (",\n") ;
   str0.appendSpacesUntilColumn (column0) ;
-    enumerator_6474.gotoNextObject () ;
-    index_6460.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 140)) ;
+    enumerator_6441.gotoNextObject () ;
+    index_6427.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 138)) ;
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
@@ -4209,11 +4209,11 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
   str0.appendCString (" * inCompiler) ;\n\n") ;
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
-    test_5 = GGS_bool (ComparisonKind::equal, constinArgument_START_5F_SYMBOL_5F_NAME.objectCompare (enumerator_5840.current_lkey (HERE).readProperty_string ())).boolEnum () ;
+    test_5 = GGS_bool (ComparisonKind::equal, constinArgument_START_5F_SYMBOL_5F_NAME.objectCompare (enumerator_5807.current_lkey (HERE).readProperty_string ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_5) {
     str0.appendCString ("//--- Start symbol\n") ;
     str0.appendCString ("  public: static void performSourceFileParsing_") ;
-    str0.plusAssignOperation (enumerator_6175.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 159)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_6142.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 157)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
     column0 = str0.currentColumn () ;
     str0.appendCString ("Compiler * inCompiler,\n") ;
@@ -4229,59 +4229,59 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
       }
     }
     str0.appendCString ("GGS_lstring inFileName") ;
-    UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_7894 (enumerator_6175.current_mFormalParametersList (HERE)) ;
-    GGS_u_33__32_ index_7880 (uint32_t (0)) ;
-    while (enumerator_7894.hasCurrentObject ()) {
+    UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_7861 (enumerator_6142.current_mFormalParametersList (HERE)) ;
+    GGS_u_33__32_ index_7847 (uint32_t (0)) ;
+    while (enumerator_7861.hasCurrentObject ()) {
     str0.appendCString (",\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     GalgasBool test_7 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_7) {
-      test_7 = GGS_bool (ComparisonKind::equal, enumerator_7894.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 167)))).boolEnum () ;
+      test_7 = GGS_bool (ComparisonKind::equal, enumerator_7861.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 165)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_7) {
       str0.appendCString ("const GGS_") ;
-      str0.plusAssignOperation (enumerator_7894.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 168)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (enumerator_7861.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 166)), inCompiler COMMA_HERE) ;
       str0.appendCString (" inArgument") ;
-      str0.plusAssignOperation (index_7880.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 168)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (index_7847.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 166)), inCompiler COMMA_HERE) ;
       }
     }
     if (GalgasBool::boolFalse == test_7) {
     GalgasBool test_8 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_8) {
-      test_8 = GGS_bool (ComparisonKind::equal, enumerator_7894.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentInOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 169)))).boolEnum () ;
+      test_8 = GGS_bool (ComparisonKind::equal, enumerator_7861.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentInOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 167)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_8) {
       str0.appendCString ("GGS_") ;
-      str0.plusAssignOperation (enumerator_7894.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 170)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (enumerator_7861.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 168)), inCompiler COMMA_HERE) ;
       str0.appendCString (" & ioArgument") ;
-      str0.plusAssignOperation (index_7880.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 170)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (index_7847.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 168)), inCompiler COMMA_HERE) ;
       }
     }
     if (GalgasBool::boolFalse == test_8) {
     GalgasBool test_9 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_9) {
-      test_9 = GGS_bool (ComparisonKind::equal, enumerator_7894.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 171)))).boolEnum () ;
+      test_9 = GGS_bool (ComparisonKind::equal, enumerator_7861.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 169)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_9) {
       str0.appendCString ("GGS_") ;
-      str0.plusAssignOperation (enumerator_7894.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 172)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (enumerator_7861.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 170)), inCompiler COMMA_HERE) ;
       str0.appendCString (" & outArgument") ;
-      str0.plusAssignOperation (index_7880.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 172)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (index_7847.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 170)), inCompiler COMMA_HERE) ;
       }
     }
     if (GalgasBool::boolFalse == test_9) {
     str0.appendCString ("GGS_") ;
-    str0.plusAssignOperation (enumerator_7894.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 174)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_7861.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 172)), inCompiler COMMA_HERE) ;
     str0.appendCString (" inArgument") ;
-    str0.plusAssignOperation (index_7880.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 174)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_7847.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 172)), inCompiler COMMA_HERE) ;
     }
     }
     }
-      enumerator_7894.gotoNextObject () ;
-      index_7880.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 165)) ;
+      enumerator_7861.gotoNextObject () ;
+      index_7847.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 163)) ;
     }
     str0.appendCString ("\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_LOCATION_ARGS) ;\n\n") ;
     str0.appendCString ("  public: static void _performSourceStringParsing_") ;
-    str0.plusAssignOperation (enumerator_6175.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 178)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_6142.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 176)), inCompiler COMMA_HERE) ;
     str0.appendCString (" (") ;
     column0 = str0.currentColumn () ;
     str0.appendCString ("Compiler * inCompiler,\n") ;
@@ -4299,64 +4299,64 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
     str0.appendCString ("GGS_string inSourceString,\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("GGS_string inNameString") ;
-    UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_9155 (enumerator_6175.current_mFormalParametersList (HERE)) ;
-    GGS_u_33__32_ index_9141 (uint32_t (0)) ;
-    while (enumerator_9155.hasCurrentObject ()) {
+    UpEnumerator__5B_signatureElementForGrammarAnalysis_5D_ enumerator_9122 (enumerator_6142.current_mFormalParametersList (HERE)) ;
+    GGS_u_33__32_ index_9108 (uint32_t (0)) ;
+    while (enumerator_9122.hasCurrentObject ()) {
     str0.appendCString (",\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     GalgasBool test_11 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_11) {
-      test_11 = GGS_bool (ComparisonKind::equal, enumerator_9155.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 187)))).boolEnum () ;
+      test_11 = GGS_bool (ComparisonKind::equal, enumerator_9122.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentConstantIn (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 185)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_11) {
       str0.appendCString ("const GGS_") ;
-      str0.plusAssignOperation (enumerator_9155.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 188)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (enumerator_9122.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 186)), inCompiler COMMA_HERE) ;
       str0.appendCString (" inArgument") ;
-      str0.plusAssignOperation (index_9141.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 188)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (index_9108.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 186)), inCompiler COMMA_HERE) ;
       }
     }
     if (GalgasBool::boolFalse == test_11) {
     GalgasBool test_12 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_12) {
-      test_12 = GGS_bool (ComparisonKind::equal, enumerator_9155.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentInOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 189)))).boolEnum () ;
+      test_12 = GGS_bool (ComparisonKind::equal, enumerator_9122.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentInOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 187)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_12) {
       str0.appendCString ("GGS_") ;
-      str0.plusAssignOperation (enumerator_9155.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 190)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (enumerator_9122.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 188)), inCompiler COMMA_HERE) ;
       str0.appendCString (" & ioArgument") ;
-      str0.plusAssignOperation (index_9141.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 190)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (index_9108.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 188)), inCompiler COMMA_HERE) ;
       }
     }
     if (GalgasBool::boolFalse == test_12) {
     GalgasBool test_13 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_13) {
-      test_13 = GGS_bool (ComparisonKind::equal, enumerator_9155.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 191)))).boolEnum () ;
+      test_13 = GGS_bool (ComparisonKind::equal, enumerator_9122.current (HERE).readProperty_mFormalArgumentPassingModeForGrammarAnalysis ().objectCompare (GGS_formalArgumentPassingModeAST::class_func_argumentOut (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 189)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_13) {
       str0.appendCString ("GGS_") ;
-      str0.plusAssignOperation (enumerator_9155.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 192)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (enumerator_9122.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 190)), inCompiler COMMA_HERE) ;
       str0.appendCString (" & outArgument") ;
-      str0.plusAssignOperation (index_9141.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 192)), inCompiler COMMA_HERE) ;
+      str0.plusAssignOperation (index_9108.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 190)), inCompiler COMMA_HERE) ;
       }
     }
     if (GalgasBool::boolFalse == test_13) {
     str0.appendCString ("GGS_") ;
-    str0.plusAssignOperation (enumerator_9155.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 194)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_9122.current (HERE).readProperty_mGalgasTypeNameForGrammarAnalysis ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 192)), inCompiler COMMA_HERE) ;
     str0.appendCString (" inArgument") ;
-    str0.plusAssignOperation (index_9141.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 194)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (index_9108.getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 192)), inCompiler COMMA_HERE) ;
     }
     }
     }
-      enumerator_9155.gotoNextObject () ;
-      index_9141.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 185)) ;
+      enumerator_9122.gotoNextObject () ;
+      index_9108.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 183)) ;
     }
     str0.appendCString ("\n") ;
     str0.appendSpacesUntilColumn (column0) ;
     str0.appendCString ("COMMA_LOCATION_ARGS) ;\n\n") ;
     }
   }
-    enumerator_6175.gotoNextObject () ;
+    enumerator_6142.gotoNextObject () ;
   }
   GalgasBool test_14 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_14) {
-    test_14 = GGS_bool (ComparisonKind::equal, constinArgument_START_5F_SYMBOL_5F_NAME.objectCompare (enumerator_5840.current_lkey (HERE).readProperty_string ())).boolEnum () ;
+    test_14 = GGS_bool (ComparisonKind::equal, constinArgument_START_5F_SYMBOL_5F_NAME.objectCompare (enumerator_5807.current_lkey (HERE).readProperty_string ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_14) {
     str0.appendCString ("//--- Indexing\n") ;
     str0.appendCString ("  public: static void performIndexing (") ;
@@ -4378,19 +4378,19 @@ GGS_string function_grammarZone_33_HeaderGalgas_33_ (const GGS_string & constinA
     str0.appendCString ("const String & inSourceFilePath) ;\n\n") ;
     }
   }
-    enumerator_5840.gotoNextObject () ;
+    enumerator_5807.gotoNextObject () ;
   }
-  UpEnumerator__5B_nonTerminalToAdd_5D_ enumerator_10663 (constinArgument_ADDED_5F_NON_5F_TERMINAL_5F_LIST) ;
-  while (enumerator_10663.hasCurrentObject ()) {
+  UpEnumerator__5B_nonTerminalToAdd_5D_ enumerator_10630 (constinArgument_ADDED_5F_NON_5F_TERMINAL_5F_LIST) ;
+  while (enumerator_10630.hasCurrentObject ()) {
   str0.appendCString ("  public: virtual int32_t select_") ;
-  str0.plusAssignOperation (enumerator_10663.current (HERE).readProperty_mSyntaxComponentName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 215)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_10630.current (HERE).readProperty_mSyntaxComponentName ().getter_identifierRepresentation (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 213)), inCompiler COMMA_HERE) ;
   str0.appendCString ("_") ;
-  str0.plusAssignOperation (enumerator_10663.current (HERE).readProperty_mNonTerminalToAddCount ().getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 215)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_10630.current (HERE).readProperty_mNonTerminalToAddCount ().getter_string (SOURCE_FILE ("galgas-grammar-component-generation.galgas4", 213)), inCompiler COMMA_HERE) ;
   str0.appendCString (" (Lexique_") ;
   str0.plusAssignOperation (constinArgument_LEXIQUE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
   str0.appendCString (" *) ;\n") ;
-    enumerator_10663.gotoNextObject () ;
-    if (enumerator_10663.hasCurrentObject ()) {
+    enumerator_10630.gotoNextObject () ;
+    if (enumerator_10630.hasCurrentObject ()) {
     str0.appendCString ("\n") ;
     }
   }

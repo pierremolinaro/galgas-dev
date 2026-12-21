@@ -154,7 +154,7 @@ import SwiftUI
         loop = false
       }else{
         let data = self.mResultData [self.mResultData.startIndex ..< idx]
-        self.processBuildOutputString (data)
+        Task { @MainActor in self.processBuildOutputString (data) }
         self.mResultData.removeSubrange (self.mResultData.startIndex ..< idx)
       }
     }
@@ -162,7 +162,7 @@ import SwiftUI
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private func processBuildOutputString (_ inData : Data) {
+  @MainActor private func processBuildOutputString (_ inData : Data) {
     if let string = String (data: inData, encoding: .utf8) {
       if string.hasPrefix ("red:") {
         let str = String (string.dropFirst ("red:".count))
@@ -282,9 +282,9 @@ import SwiftUI
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private func appendMessageString (string inString : String,
-                                    color inColor : NSColor,
-                                    bold inBold : Bool) {
+  @MainActor private func appendMessageString (string inString : String,
+                                               color inColor : NSColor,
+                                               bold inBold : Bool) {
     var font = self.mFont
     if inBold {
       let fontManager = NSFontManager.shared

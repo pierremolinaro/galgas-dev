@@ -242,7 +242,6 @@ import SwiftUI
     return self.mScheduledSaveDictionary [inID] != nil
   }
 
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func saveAllEditedFiles () {
