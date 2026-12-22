@@ -187,18 +187,13 @@ enum @unifiedTypeMapEntry #equatable {
     switch self
     case null :
       error .nowhere : "null type" spoil result
-    case element (weakElement) :
-      let type = weakElement
-//      if let type = weakElement then
-        switch type.mDefinition
-        case unsolved :
-          error .nowhere : "unsolved type" spoil result
-        case solved (definition) :
-          result = definition
-        end
-//      else
-//        error .nowhere : "nil type" spoil result
-//      end
+    case element (element) :
+      switch element.mDefinition
+      case unsolved :
+        error .nowhere : "unsolved type" spoil result
+      case solved (definition) :
+        result = definition
+      end
     end
   }
 

@@ -144,14 +144,13 @@ final class @initializerCallAST : @semanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression
-            (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
-            ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-            ?inferenceType: let @unifiedTypeMapEntry inType,
-            let @analysisContext inAnalysisContext,
-            ?!@unifiedTypeMap ioTypeMap,
-            ?!@localVarManager ioVariableMap,
-            !@semanticExpressionForGeneration outExpression ) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap ioTypeMap,
+                                           ?!@localVarManager ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
     analyzeInitializerInvocation (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -164,7 +163,8 @@ final class @initializerCallAST : @semanticExpressionAST {
       self.mEndOfExpressions,
       ?let @unifiedTypeMapEntry instanciedType,
       ?let @lstring initializerName,
-      ?let [@semanticExpressionForGeneration] constructorEffectiveParameterList
+      ?let [@semanticExpressionForGeneration] constructorEffectiveParameterList,
+      ?let @bool hasCompilerArgument
     )
   //--- Usefull entity graph
     let typeUsefulnessName = typeNameForUsefulEntitiesGraph (instanciedType.definition.typeName)
@@ -174,7 +174,8 @@ final class @initializerCallAST : @semanticExpressionAST {
       instanciedType,
       self.mEndOfExpressions,
       initializerName.string,
-      constructorEffectiveParameterList
+      constructorEffectiveParameterList,
+      hasCompilerArgument
     )
   }
 
@@ -195,7 +196,8 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
                       let @location inEndOfExpressions,
                       !@unifiedTypeMapEntry outInstanciedType,
                       !@lstring outInitializerName,
-                      ![@semanticExpressionForGeneration] outConstructorEffectiveParameterList ) {
+                      ![@semanticExpressionForGeneration] outConstructorEffectiveParameterList,
+                      !@bool outHasCompilerArgument) {
   outInstanciedType = inType
   if inTypeName.string != "" then
     outInstanciedType = ioTypeMap.typeMapEntryForLKey (inTypeName)
@@ -203,13 +205,13 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
   if outInstanciedType.isNull then
     error inTypeName
     : "cannot infer type"
-    spoil outInstanciedType, outConstructorEffectiveParameterList, outInitializerName
+    spoil outInstanciedType, outConstructorEffectiveParameterList, outInitializerName, outHasCompilerArgument
   else
     let instanciedTypeDefinition = outInstanciedType.definition
     if not instanciedTypeDefinition.isConcrete then
       error inTypeName
       : "cannot instanciate an abstract class"
-      spoil outInstanciedType, outConstructorEffectiveParameterList, outInitializerName
+      spoil outInstanciedType, outConstructorEffectiveParameterList, outInitializerName, outHasCompilerArgument
     else
     //--- Usefull entity graph
       let nameForUsefulness = initializerNameForUsefulEntitiesGraph (
@@ -222,7 +224,7 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
       let initializerMap = instanciedTypeDefinition.initializerMap
       let [@functionSignatureElement] formalSignature
       if initializerMap.contains (outInitializerName) then
-        initializerMap.searchKey (outInitializerName, ?formalSignature)
+        initializerMap.searchKey (outInitializerName, ?formalSignature, ?hasCompilerArgument: outHasCompilerArgument)
       else
         var s = "@" + instanciedTypeDefinition.typeName + " ("
         for formalArg in inInvocationArguments
@@ -237,7 +239,7 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
         s += ")"
         error outInitializerName :
         "the " + s + " initializer is not declared"
-        spoil formalSignature
+        spoil formalSignature, outHasCompilerArgument
       end
     //--- Analysis arguments
       outConstructorEffectiveParameterList = @()
@@ -279,6 +281,7 @@ private proc analyzeInitializerInvocation (let @lstring inUsefulnessCallerEntity
 final class @initializerCallForGeneration : @semanticExpressionForGeneration {
   private let @string initializerName
   private let [@semanticExpressionForGeneration] mEffectiveParameterList
+  private let @bool mHasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -290,8 +293,8 @@ final class @initializerCallForGeneration : @semanticExpressionForGeneration {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
     var [@string] parameterList = @()
     for expression in self.mEffectiveParameterList do
-      expression.generateExpression
-        (!?ioGeneratedCode,
+      expression.generateExpression (
+        !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
         !?ioUnusedVariableCppNameSet,
@@ -302,12 +305,24 @@ final class @initializerCallForGeneration : @semanticExpressionForGeneration {
     outCppExpression = "GGS_"  + self.mResultType.identifierRepresentation
                      + "::" + self.initializerName.identifierRepresentation
                      + " ("
-    for value in parameterList do
-      outCppExpression += value + ", "
+    if self.mHasCompilerArgument then
+      for value in parameterList do
+        outCppExpression += value + ", "
+      end
+      !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
+      outCppExpression += gCompilerCppName
+      outCppExpression += " COMMA_HERE)"
+    elsif parameterList.count == 0 then
+      outCppExpression += "HERE)"
+    else
+      for value in parameterList
+      do
+        outCppExpression += value
+      between
+        outCppExpression += ", "
+      end
+      outCppExpression += " COMMA_HERE)"
     end
-    !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
-    outCppExpression += gCompilerCppName
-    outCppExpression += " COMMA_HERE)"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

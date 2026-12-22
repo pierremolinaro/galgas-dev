@@ -2126,23 +2126,23 @@ GGS_string extensionGetter_initializerSignature (const GGS__5B_typedProperty_5D_
   GGS_string result ; // Returned variable
   result = GGS_string ("init") ;
   const GGS__5B_typedProperty_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_typedProperty_5D_ enumerator_8412 (temp_0) ;
-  while (enumerator_8412.hasCurrentObject ()) {
+  UpEnumerator__5B_typedProperty_5D_ enumerator_8467 (temp_0) ;
+  while (enumerator_8467.hasCurrentObject ()) {
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = GGS_bool (ComparisonKind::equal, enumerator_8412.current (HERE).readProperty_initialization ().objectCompare (GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("semanticsTypes.galgas4", 211)))).boolEnum () ;
+      test_1 = GGS_bool (ComparisonKind::equal, enumerator_8467.current (HERE).readProperty_initialization ().objectCompare (GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("semanticsTypes.galgas4", 214)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
-        result.plusAssignOperation(GGS_string ("!"), inCompiler  COMMA_SOURCE_FILE ("semanticsTypes.galgas4", 212)) ;
+        result.plusAssignOperation(GGS_string ("!"), inCompiler  COMMA_SOURCE_FILE ("semanticsTypes.galgas4", 215)) ;
         GalgasBool test_2 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_2) {
-          test_2 = enumerator_8412.current (HERE).readProperty_hasSelector ().boolEnum () ;
+          test_2 = enumerator_8467.current (HERE).readProperty_hasSelector ().boolEnum () ;
           if (GalgasBool::boolTrue == test_2) {
-            result.plusAssignOperation(enumerator_8412.current (HERE).readProperty_name ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("semanticsTypes.galgas4", 214)) ;
+            result.plusAssignOperation(enumerator_8467.current (HERE).readProperty_name ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("semanticsTypes.galgas4", 217)) ;
           }
         }
       }
     }
-    enumerator_8412.gotoNextObject () ;
+    enumerator_8467.gotoNextObject () ;
   }
 //---
   return result ;
@@ -2740,10 +2740,10 @@ GGS_constantIndexMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_constantIndexMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                   COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -3820,10 +3820,10 @@ GGS_lexicalTypeMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_lexicalTypeMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                 COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -8506,10 +8506,10 @@ GGS_grammarLabelMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_grammarLabelMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                  COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -8963,10 +8963,10 @@ GGS_grammarMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_grammarMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                             COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -9542,10 +9542,10 @@ GGS_functionMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_functionMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                              COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -10121,10 +10121,10 @@ GGS_lexiqueComponentMapForSemanticAnalysis::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_lexiqueComponentMapForSemanticAnalysis::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                         COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -10822,10 +10822,10 @@ GGS_syntaxComponentMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_syntaxComponentMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                     COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -11462,10 +11462,10 @@ GGS_globalConstantMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_globalConstantMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                    COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -11954,10 +11954,10 @@ GGS_filewrapperMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_filewrapperMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                 COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -12655,10 +12655,10 @@ GGS_extensionInitializerMapForType::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionInitializerMapForType::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                 COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -13089,10 +13089,10 @@ GGS_extensionInitializerForBuildingContext::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionInitializerForBuildingContext::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                         COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -13591,10 +13591,10 @@ GGS_extensionMethodMapForType::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionMethodMapForType::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                            COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -14083,10 +14083,10 @@ GGS_extensionMethodMapForBuildingContext::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionMethodMapForBuildingContext::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -14585,10 +14585,10 @@ GGS_extensionSetterMapForType::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionSetterMapForType::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                            COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -15019,10 +15019,10 @@ GGS_extensionSetterMapForBuildingContext::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionSetterMapForBuildingContext::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -15521,10 +15521,10 @@ GGS_extensionGetterMapForType::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionGetterMapForType::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                            COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -16071,10 +16071,10 @@ GGS_extensionGetterMapForBuildingContext::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionGetterMapForBuildingContext::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;

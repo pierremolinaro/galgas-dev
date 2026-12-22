@@ -99,6 +99,7 @@ class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_r
 //--------------------------------- Initializers
   public: static GGS__5B_collectionValueElementForGeneration_5D_ init (Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_collectionValueElementForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -242,6 +243,7 @@ class GGS_collectionValueElementForGeneration final : public AC_GALGAS_root {
                                                                        const class GGS_location & inOperand1,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -358,6 +360,7 @@ class GGS__5B_semanticExpressionForGeneration_5D_ final : public AC_GALGAS_root 
 //--------------------------------- Initializers
   public: static GGS__5B_semanticExpressionForGeneration_5D_ init (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_semanticExpressionForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -480,6 +483,7 @@ class GGS_superInitInstructionForGeneration : public GGS_semanticInstructionForG
                                                                              const class GGS_string & inOperand3,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_superInitInstructionForGeneration & inOperand) const ;
 
@@ -595,6 +599,7 @@ class GGS_typeMethodCallInstructionForGeneration : public GGS_semanticInstructio
                                                                                   const class GGS_bool & inOperand3,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_typeMethodCallInstructionForGeneration & inOperand) const ;
 
@@ -817,6 +822,7 @@ class GGS_assignmentSupplementIR_2E_property final : public AC_GALGAS_root {
   public: static GGS_assignmentSupplementIR_2E_property init_21_ (const class GGS_string & inOperand0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -964,6 +970,7 @@ class GGS_assignmentSupplementIR_2E_subcript final : public AC_GALGAS_root {
                                                                       const class GGS_string & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -1099,6 +1106,7 @@ class GGS_assignmentInstructionForGeneration : public GGS_semanticInstructionFor
                                                                                           const class GGS_location & inOperand6,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_assignmentInstructionForGeneration & inOperand) const ;
 
@@ -1282,6 +1290,7 @@ class GGS__5B_lexicalAttributeAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalAttributeAST_5D_ init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalAttributeAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -1425,6 +1434,7 @@ class GGS_lexicalAttributeAST final : public AC_GALGAS_root {
                                                        const class GGS_lstring & inOperand1,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -1541,6 +1551,7 @@ class GGS__5B_terminalDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_terminalDeclarationAST_5D_ init (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_terminalDeclarationAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -1722,6 +1733,7 @@ class GGS__5B_sentLexicalAttributeAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_sentLexicalAttributeAST_5D_ init (Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_sentLexicalAttributeAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -1898,6 +1910,7 @@ class GGS_terminalDeclarationAST final : public AC_GALGAS_root {
                                                                                         const class GGS_bool & inOperand4,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -2014,6 +2027,7 @@ class GGS__5B_lexicalMessageDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalMessageDeclarationAST_5D_ init (Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalMessageDeclarationAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -2157,6 +2171,7 @@ class GGS_lexicalMessageDeclarationAST final : public AC_GALGAS_root {
                                                                 const class GGS_lstring & inOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -2273,6 +2288,7 @@ class GGS__5B_lexicalListDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalListDeclarationAST_5D_ init (Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalListDeclarationAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -2454,6 +2470,7 @@ class GGS__5B_lexicalListEntryAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalListEntryAST_5D_ init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalListEntryAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -2630,6 +2647,7 @@ class GGS_lexicalListDeclarationAST final : public AC_GALGAS_root {
                                                                          const class GGS__5B_lexicalListEntryAST_5D_ & inOperand4,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -2746,6 +2764,7 @@ class GGS__5B_abstractLexicalRuleAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_abstractLexicalRuleAST_5D_ init (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_abstractLexicalRuleAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -2856,6 +2875,7 @@ class GGS_abstractLexicalRuleAST : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_abstractLexicalRuleAST init (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_abstractLexicalRuleAST & inOperand) const ;
 
@@ -3022,6 +3042,7 @@ class GGS__5B_indexingAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_indexingAST_5D_ init (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_indexingAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3165,6 +3186,7 @@ class GGS_indexingAST final : public AC_GALGAS_root {
                                                const class GGS_lstring & inOperand1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -3281,6 +3303,7 @@ class GGS__5B_lexicalRoutineAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalRoutineAST_5D_ init (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalRoutineAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3462,6 +3485,7 @@ class GGS__5B_lexicalInstructionAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalInstructionAST_5D_ init (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalInstructionAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3605,6 +3629,7 @@ class GGS_lexicalRoutineAST final : public AC_GALGAS_root {
                                                      const class GGS__5B_lexicalInstructionAST_5D_ & inOperand1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -3650,6 +3675,7 @@ class GGS_lexicalInstructionAST : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_lexicalInstructionAST init (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalInstructionAST & inOperand) const ;
 
@@ -3817,6 +3843,7 @@ class GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ final : public 
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ init (Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3927,6 +3954,7 @@ class GGS_lexicalRoutineOrFunctionFormalInputArgumentAST : public AC_GALGAS_refe
 //--------------------------------- Initializers
   public: static GGS_lexicalRoutineOrFunctionFormalInputArgumentAST init (Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalRoutineOrFunctionFormalInputArgumentAST & inOperand) const ;
 
@@ -4054,6 +4082,7 @@ class GGS_sentLexicalAttributeAST final : public AC_GALGAS_root {
                                                            const class GGS_lstring & inOperand1,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -4143,6 +4172,7 @@ class GGS_lexicalListEntryAST final : public AC_GALGAS_root {
                                                                              const class GGS_bool & inOperand2,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -4259,6 +4289,7 @@ class GGS__5B_semanticDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_semanticDeclarationAST_5D_ init (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_semanticDeclarationAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -4372,6 +4403,7 @@ class GGS_semanticDeclarationAST : public AC_GALGAS_reference_class {
   public: static GGS_semanticDeclarationAST init_21_isPredefined (const class GGS_bool & inOperand0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_semanticDeclarationAST & inOperand) const ;
 
@@ -4578,6 +4610,7 @@ class GGS__5B_lexicalSentValue_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_lexicalSentValue_5D_ init (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lexicalSentValue_5D_ inOperand,
                                     Compiler * inCompiler
@@ -4835,6 +4868,7 @@ class GGS_lexicalSentValue final : public AC_GALGAS_root {
                                                         const class GGS_lexicalTypeEnum & inOperand2,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -4951,6 +4985,7 @@ class GGS__5B_semanticDeclarationForGeneration_5D_ final : public AC_GALGAS_root
 //--------------------------------- Initializers
   public: static GGS__5B_semanticDeclarationForGeneration_5D_ init (Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_semanticDeclarationForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5064,6 +5099,7 @@ class GGS_semanticDeclarationForGeneration : public AC_GALGAS_reference_class {
   public: static GGS_semanticDeclarationForGeneration init_21_infoMessage (const class GGS_string & inOperand0,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_semanticDeclarationForGeneration & inOperand) const ;
 
@@ -5259,6 +5295,7 @@ class GGS__5B_terminalAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_terminalAST_5D_ init (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_terminalAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5435,6 +5472,7 @@ class GGS_terminalAST final : public AC_GALGAS_root {
                                                                           const class GGS_u_33__32_ & inOperand4,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5505,6 +5543,7 @@ class GGS_lexiqueComponentAST : public GGS_semanticDeclarationAST {
                                                                                                const class GGS__5B_indexingAST_5D_ & inOperand8,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexiqueComponentAST & inOperand) const ;
 
@@ -5764,6 +5803,7 @@ class GGS_sortedLexicalStyle final : public AC_GALGAS_root {
                                                           const class GGS_u_33__32_ & inOperand2,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5880,6 +5920,7 @@ class GGS_sortedLexicalStyleArray final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_sortedLexicalStyleArray init (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS_sortedLexicalStyleArray inOperand,
                                     Compiler * inCompiler
@@ -6155,6 +6196,7 @@ class GGS_projectBuildOption final : public AC_GALGAS_root {
                                                               const class GGS_lstring & inOperand3,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6255,6 +6297,7 @@ class GGS_projectBuildSource final : public AC_GALGAS_root {
                                                               const class GGS_lstring & inOperand3,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6344,6 +6387,7 @@ class GGS_lexicalStyleMap_2E_element final : public AC_GALGAS_root {
                                                                   const class GGS_u_33__32_ & inOperand2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6574,6 +6618,7 @@ class GGS__5B_formalParameterAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_formalParameterAST_5D_ init (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_formalParameterAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -6750,6 +6795,7 @@ class GGS_formalParameterAST final : public AC_GALGAS_root {
                                                                   const class GGS_bool & inOperand4,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6866,6 +6912,7 @@ class GGS__5B_formalInputParameterAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_formalInputParameterAST_5D_ init (Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_formalInputParameterAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -7042,6 +7089,7 @@ class GGS_formalInputParameterAST final : public AC_GALGAS_root {
                                                                        const class GGS_bool & inOperand4,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -7158,6 +7206,7 @@ class GGS__5B_typedProperty_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_typedProperty_5D_ init (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_typedProperty_5D_ inOperand,
                                     Compiler * inCompiler
@@ -7417,6 +7466,7 @@ class GGS_typedProperty final : public AC_GALGAS_root {
                                                                                  const class GGS_bool & inOperand4,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -7533,6 +7583,7 @@ class GGS__5B_enumerationDescriptor_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_enumerationDescriptor_5D_ init (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_enumerationDescriptor_5D_ inOperand,
                                     Compiler * inCompiler
@@ -7676,6 +7727,7 @@ class GGS_enumerationDescriptor final : public AC_GALGAS_root {
                                                          const class GGS_string & inOperand1,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -7918,6 +7970,7 @@ class GGS_constantIndexMap final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_constantIndexMap init (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_constantIndexMap class_func_mapWithMapToOverride (const class GGS_constantIndexMap & inOperand0
                                                                              COMMA_LOCATION_ARGS) ;
@@ -8047,6 +8100,7 @@ class GGS_typeKindEnum_2E_enumType final : public AC_GALGAS_root {
   public: static GGS_typeKindEnum_2E_enumType init_21_ (const class GGS_constantIndexMap & inOperand0,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8264,6 +8318,7 @@ class GGS_propertyMap final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_propertyMap init (Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_propertyMap class_func_mapWithMapToOverride (const class GGS_propertyMap & inOperand0
                                                                         COMMA_LOCATION_ARGS) ;
@@ -8583,6 +8638,7 @@ class GGS_propertyMap_2E_element final : public AC_GALGAS_root {
                                                                   const class GGS_unifiedTypeMapEntry & inOperand3,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;

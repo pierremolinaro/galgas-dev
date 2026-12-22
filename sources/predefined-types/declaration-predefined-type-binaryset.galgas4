@@ -26,14 +26,16 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [[@formalInputParameterAST]] {
-    let defaultInitializer = [@formalInputParameterAST] ()
-    let initializerFromBit = [@formalInputParameterAST] [
-      @("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)
-    ]
-    let initializerFromPredicateString = [@formalInputParameterAST] [
-      @("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)
-    ]
+  override func initializers () -> [@initializerDescriptionAST] {
+    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
+    let initializerFromBit = @initializerDescriptionAST (
+      !args: [@("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)],
+      !hasCompilerArg: false
+    )
+    let initializerFromPredicateString = @initializerDescriptionAST (
+      !args: [@("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)],
+      !hasCompilerArg: true
+    )
     result = [defaultInitializer, initializerFromBit, initializerFromPredicateString]
   }
 

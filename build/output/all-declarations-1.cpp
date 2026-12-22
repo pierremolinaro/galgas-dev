@@ -12691,10 +12691,10 @@ GGS_lexicalStyleMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_lexicalStyleMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                  COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -13248,9 +13248,9 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
   var_stringBuildOptionArray_2187.plusPlusAssignOperation (GGS_projectBuildOption::init_21__21__21__21_ (GGS_string ("mode").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 128)), GGS_lchar::init_21__21_ (GGS_char (utf32 (0)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 129)), inCompiler COMMA_HERE), GGS_string ("mode").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 130)), GGS_string ("'lexical-only', 'syntax-only' or 'latex'").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 131)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 127)) ;
   GGS__5B_projectBuildSource_5D_ temp_0 = GGS__5B_projectBuildSource_5D_::init (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 134)) ;
   GGS__5B_projectBuildSource_5D_ var_projectBuildSourceArray_4870 = temp_0 ;
-  GGS_stringset var_optionInvocationStringSet_4918 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  GGS_stringset var_optionInvocationCharSet_4969 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  GGS_stringset var_optionIdentifierSet_5018 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_optionInvocationStringSet_4918 = GGS_stringset::init (HERE) ;
+  GGS_stringset var_optionInvocationCharSet_4969 = GGS_stringset::init (HERE) ;
+  GGS_stringset var_optionIdentifierSet_5018 = GGS_stringset::init (HERE) ;
   UpEnumerator__5B_projectBuildOption_5D_ enumerator_5066 (var_boolBuildOptionArray_2130) ;
   while (enumerator_5066.hasCurrentObject ()) {
     var_optionIdentifierSet_5018.plusPlusAssignOperation (enumerator_5066.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 139)) ;
@@ -16220,10 +16220,10 @@ GGS_propertyMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_propertyMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                              COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;

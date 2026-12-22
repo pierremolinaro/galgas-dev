@@ -519,6 +519,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
 //--------------------------------------------------------------------------------------------------
 //! Generation template
 //--------------------------------------------------------------------------------------------------
+
 func unifiedClassBodyForType (?@string TYPE_IDENTIFIER,
                               ?@initializerMap INITIALIZER_MAP,
                               ?@classFunctionMap CLASS_FUNC_MAP,
@@ -536,18 +537,37 @@ func unifiedClassBodyForType (?@string TYPE_IDENTIFIER,
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-#( for (lkey, formalArgumentList) in INITIALIZER_MAP do
+#(for (lkey, formalArgumentList, hasCompilerArgument) in INITIALIZER_MAP do
 )#  public: static GGS_#(!TYPE_IDENTIFIER)# #(!lkey.string.identifierRepresentation)# (#(?^
+  if formalArgumentList.count == 0, not hasCompilerArgument then
+  elsif formalArgumentList.count == 0, hasCompilerArgument then
+    )#Compiler * inCompiler
+    #(!^)#COMMA_#(
+  elsif hasCompilerArgument then
     for formal in formalArgumentList do (IDX)
       if formal.isConstant
       then
-        )#const class GGS_#( !formal.mFormalArgumentType.identifierRepresentation )# & inOperand#(!IDX.string)#,\n#(!^
+        )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation )# & inOperand#(!IDX.string)#,\n#(!^
       else
-        )#class GGS_#( !formal.mFormalArgumentType.identifierRepresentation )# inOperand#(!IDX.string)#,\n#(!^
+        )#class GGS_#(!formal.mFormalArgumentType.identifierRepresentation )# inOperand#(!IDX.string)#,\n#(!^
       end
     end
     )#Compiler * inCompiler
-    #(!^)#COMMA_LOCATION_ARGS) ;
+    #(!^)#COMMA_#(
+  else
+    for formal in formalArgumentList do (IDX)
+      if formal.isConstant
+      then
+        )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation )# & inOperand#(!IDX.string
+      else
+        )#class GGS_#(!formal.mFormalArgumentType.identifierRepresentation )# inOperand#(!IDX.string
+      end
+    between )#,\n#(!^
+    end
+    )#\n#(!^)#COMMA_#(
+  end
+)#LOCATION_ARGS) ;
+
 #(end
 
 if CLASS_FUNC_MAP.count > 0 then

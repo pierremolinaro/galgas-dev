@@ -165,7 +165,8 @@ final class @structDeclarationAST : @semanticDeclarationAST {
       features |= .generateSynthetizedInitializer
       !?initializerMap.insertKey (
         @(constructorPropertyTypeList.initializerSignature, self.structTypeName),
-        constructorPropertyTypeList
+        constructorPropertyTypeList,
+        !hasCompilerArgument: true
       )
     end
   //--- Comparison

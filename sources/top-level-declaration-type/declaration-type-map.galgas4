@@ -511,9 +511,10 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--- Add initializer without argument
     var @initializerMap initializerMap = @()
     let [@functionSignatureElement] emptyArgumentList = @()
-    !?initializerMap.insertKey
-      (@(emptyArgumentList.initializerSignature, self.mMapTypeName),
-      emptyArgumentList
+    !?initializerMap.insertKey (
+      @(emptyArgumentList.initializerSignature, self.mMapTypeName),
+      emptyArgumentList,
+      !hasCompilerArgument: true
     )
   //--- Features
     var features = @typeFeatures.plusEqualOperatorWithFieldListNeedsCompilerArg
@@ -1157,11 +1158,11 @@ GGS_#(!TYPE_IDENTIFIER)#::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_#(!TYPE_IDENTIFIER)#::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+GGS_stringset GGS_#(!TYPE_IDENTIFIER)#::getter_keySet (#(?^)#Compiler * inCompiler
+        #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;

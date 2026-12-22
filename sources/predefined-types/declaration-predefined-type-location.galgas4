@@ -32,7 +32,7 @@ final class @locationPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-//  override func initializers () -> [[@formalInputParameterAST]] {
+//  override func initializers () -> [@initializerDescriptionAST] {
 //    let initializer = [@formalInputParameterAST] [
 //      @("file".nowhere, "string".nowhere, "inFile".nowhere, false, true),
 //      @("start".nowhere, "u32".nowhere, "inStart".nowhere, false, true),

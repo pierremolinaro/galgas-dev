@@ -102,18 +102,24 @@ final class @collectionValueAST : @semanticExpressionAST {
       targetType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
     end
   //---
+    let @bool defaultInitializerHasCompilerArgument
     if targetType == .null then
-      error self.mTypeName : "Cannot infer type" spoil outExpression
+      error self.mTypeName : "Cannot infer type" spoil outExpression, defaultInitializerHasCompilerArgument
     elsif not targetType.definition.supportArrayLiteral then
       error self.mEndOfCollectionValue
       : "the @" + targetType.definition.typeName.string
-      + " type does not array literal value" spoil outExpression
+      + " type does not array literal value" spoil outExpression, defaultInitializerHasCompilerArgument
     else
       let initializerMap = targetType.definition.initializerMap
       let [@functionSignatureElement] emptyArgumentList = @()
-      if not initializerMap.contains (emptyArgumentList.initializerSignature) then
-        error self.mTypeName : "the @" + self.mTypeName + " has no @() initializer"
+      if let initializer = initializerMap [emptyArgumentList.initializerSignature] then
+        defaultInitializerHasCompilerArgument = initializer.hasCompilerArgument
+      else
+        error self.mTypeName : "the @" + self.mTypeName + " has no @() initializer" spoil defaultInitializerHasCompilerArgument
       end
+//      if not initializerMap.contains (emptyArgumentList.initializerSignature) then
+//        error self.mTypeName : "the @" + self.mTypeName + " has no @() initializer"
+//      end
     //--- Usefull entity graph
       let nameForUsefulness = initializerNameForUsefulEntitiesGraph (
         targetType.definition.typeName,
@@ -145,7 +151,8 @@ final class @collectionValueAST : @semanticExpressionAST {
       outExpression = @expressionCollectionForGeneration (
         targetType,
         self.mEndOfCollectionValue,
-        expressionListForGeneration
+        expressionListForGeneration,
+        defaultInitializerHasCompilerArgument
       )
     //--- Usefull entity graph
       let typeUsefulnessName = typeNameForUsefulEntitiesGraph (targetType.definition.typeName)
@@ -168,6 +175,7 @@ struct @collectionValueElementForGeneration {
 
 final class @expressionCollectionForGeneration : @semanticExpressionForGeneration {
   public let [@collectionValueElementForGeneration] expressionList
+  public let @bool hasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -184,8 +192,12 @@ final class @expressionCollectionForGeneration : @semanticExpressionForGeneratio
   //--- Declare variable and apply default constructor
     ioGeneratedCode += "GGS_" + self.mResultType.identifierRepresentation + " " + outCppExpression
     ioGeneratedCode += " = GGS_" + self.mResultType.identifierRepresentation
-    ioGeneratedCode += "::init (" + gCompilerCppName + self.mLocation.commaSourceFile + ") ;\n"
-    !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
+    if self.hasCompilerArgument then
+      ioGeneratedCode += "::init (" + gCompilerCppName + self.mLocation.commaSourceFile + ") ;\n"
+      !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
+    else
+      ioGeneratedCode += "::init (" + self.mLocation.sourceFile + ") ;\n"
+    end
   //--- Add Elements
     for exp in self.expressionList do
       exp.expression.generateExpression

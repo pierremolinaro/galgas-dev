@@ -291,7 +291,8 @@ final class @classDeclarationAST : @semanticDeclarationAST {
         true)
       !?initializerMap.insertKey (
         @(cloneInitializerArgumentList.initializerSignature, self.mClassTypeName),
-        cloneInitializerArgumentList
+        cloneInitializerArgumentList,
+        !hasCompilerArgument: true
       )
     end
   //--- Add Extensions
@@ -315,7 +316,8 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       features |= .generateSynthetizedInitializer
       !?initializerMap.insertKey (
         @(synthetizedInitializerArgumentList.initializerSignature, self.mClassTypeName),
-        synthetizedInitializerArgumentList
+        synthetizedInitializerArgumentList,
+        !hasCompilerArgument: true
       )
     end
     handleEquatableComparableExtension (
@@ -784,18 +786,29 @@ class cPtr_#(!TYPE_IDENTIFIER)# : public #(if SUPER_TYPE_IDENTIFIER == "" then )
   #endif
 
 //--------------------------------- Initializers
-#( for (lkey, formalArgumentList) in INITIALIZER_MAP do
+#( for (lkey, formalArgumentList, hasCompilerArgument) in INITIALIZER_MAP do
 )#  public: void #(!TYPE_IDENTIFIER)#_#(!lkey.string.identifierRepresentation)# (#(?^
+  if hasCompilerArgument then
     for formal in formalArgumentList do (IDX)
-      if formal.isConstant
-      then
+      if formal.isConstant then
         )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & inOperand#(!IDX.string)#,\n#(!^
       else
         )#class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# inOperand#(!IDX.string)#,\n#(!^
       end
     end
-    )#Compiler * inCompiler) ;
-#(end)#
+    )#Compiler * inCompiler) ;\n#(
+  else
+    for formal in formalArgumentList do (IDX)
+      if formal.isConstant then
+        )#const class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# & inOperand#(!IDX.string
+      else
+        )#class GGS_#(!formal.mFormalArgumentType.identifierRepresentation)# inOperand#(!IDX.string
+      end
+    between )#,\n#(!^
+    end
+    )#) ;\n#(
+  end
+end)#
 
 #(
 for (lkey, *, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier) in GETTER_MAP do

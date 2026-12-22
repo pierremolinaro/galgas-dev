@@ -1209,10 +1209,10 @@ GGS_scopeLocalVarMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_scopeLocalVarMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                   COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -3228,10 +3228,10 @@ GGS_unifiedTypeMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_unifiedTypeMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                 COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -3867,24 +3867,23 @@ GGS_unifiedTypeDefinition extensionGetter_definition (const GGS_unifiedTypeMapEn
     break ;
   case GGS_unifiedTypeMapEntry::Enumeration::enum_element:
     {
-      GGS_unifiedTypeMapElementClass extractedValue_7056_weakElement_0 ;
-      temp_0.getAssociatedValuesFor_element (extractedValue_7056_weakElement_0) ;
-      GGS_unifiedTypeMapElementClass var_type_7081 = extractedValue_7056_weakElement_0 ;
-      switch (var_type_7081.readProperty_mDefinition ().enumValue ()) {
+      GGS_unifiedTypeMapElementClass extractedValue_7056_element_0 ;
+      temp_0.getAssociatedValuesFor_element (extractedValue_7056_element_0) ;
+      switch (extractedValue_7056_element_0.readProperty_mDefinition ().enumValue ()) {
       case GGS_typeDefinition::Enumeration::invalid:
         break ;
       case GGS_typeDefinition::Enumeration::enum_unsolved:
         {
           GenericArray <FixItDescription> fixItArray2 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 195)), GGS_string ("unsolved type"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 195)) ;
+          inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 193)), GGS_string ("unsolved type"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 193)) ;
           result.drop () ; // Release error dropped variable
         }
         break ;
       case GGS_typeDefinition::Enumeration::enum_solved:
         {
-          GGS_unifiedTypeDefinition extractedValue_7272_definition_0 ;
-          var_type_7081.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_7272_definition_0) ;
-          result = extractedValue_7272_definition_0 ;
+          GGS_unifiedTypeDefinition extractedValue_7195_definition_0 ;
+          extractedValue_7056_element_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_7195_definition_0) ;
+          result = extractedValue_7195_definition_0 ;
         }
         break ;
       }
@@ -3906,7 +3905,7 @@ GGS_string extensionGetter_identifierRepresentation (const GGS_unifiedTypeMapEnt
                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
-  result = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 208)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("unified-type-map.galgas4", 208)) ;
+  result = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 203)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("unified-type-map.galgas4", 203)) ;
 //---
   return result ;
 }
@@ -3922,7 +3921,7 @@ GGS_string extensionGetter_typeName (const GGS_unifiedTypeMapEntry & inObject,
                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
-  result = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 214)).readProperty_typeName ().readProperty_string () ;
+  result = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 209)).readProperty_typeName ().readProperty_string () ;
 //---
   return result ;
 }
@@ -3939,14 +3938,14 @@ GGS_unifiedTypeMapEntry extensionGetter_baseType (const GGS_unifiedTypeMapEntry 
   GGS_unifiedTypeMapEntry result ; // Returned variable
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
   result = temp_0 ;
-  bool loop_7989 = true ;
-  while (loop_7989) {
+  bool loop_7832 = true ;
+  while (loop_7832) {
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 221)).readProperty_superType ().getter_isNull (SOURCE_FILE ("unified-type-map.galgas4", 221)).operator_not (SOURCE_FILE ("unified-type-map.galgas4", 221)).boolEnum () ;
-      loop_7989 = test_1 == GalgasBool::boolTrue ;
-      if (loop_7989) {
-        result = extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 222)).readProperty_superType () ;
+      test_1 = extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 216)).readProperty_superType ().getter_isNull (SOURCE_FILE ("unified-type-map.galgas4", 216)).operator_not (SOURCE_FILE ("unified-type-map.galgas4", 216)).boolEnum () ;
+      loop_7832 = test_1 == GalgasBool::boolTrue ;
+      if (loop_7832) {
+        result = extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 217)).readProperty_superType () ;
       }
     }
   }
@@ -3965,12 +3964,12 @@ void extensionMethod_addHeaderFileName (const GGS_unifiedTypeMapEntry inObject,
                                         Compiler * inCompiler
                                         COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
-  GGS_unifiedTypeDefinition var_typeDefinition_8261 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 229)) ;
+  GGS_unifiedTypeDefinition var_typeDefinition_8104 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 224)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = var_typeDefinition_8261.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 230)).operator_and (GGS_bool (ComparisonKind::notEqual, var_typeDefinition_8261.readProperty_headerKind ().objectCompare (GGS_headerKind::class_func_noHeader (SOURCE_FILE ("unified-type-map.galgas4", 230)))) COMMA_SOURCE_FILE ("unified-type-map.galgas4", 230)).boolEnum () ;
+    test_1 = var_typeDefinition_8104.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 225)).operator_and (GGS_bool (ComparisonKind::notEqual, var_typeDefinition_8104.readProperty_headerKind ().objectCompare (GGS_headerKind::class_func_noHeader (SOURCE_FILE ("unified-type-map.galgas4", 225)))) COMMA_SOURCE_FILE ("unified-type-map.galgas4", 225)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8261.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 231)) ;
+      ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8104.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 226)) ;
     }
   }
 }
@@ -3985,24 +3984,24 @@ void extensionMethod_addHeaderFileName_31_ (const GGS_unifiedTypeMapEntry inObje
                                             Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
-  GGS_unifiedTypeDefinition var_typeDefinition_8613 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 238)) ;
+  GGS_unifiedTypeDefinition var_typeDefinition_8456 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 233)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = var_typeDefinition_8613.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 239)).boolEnum () ;
+    test_1 = var_typeDefinition_8456.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 234)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      switch (var_typeDefinition_8613.readProperty_headerKind ().enumValue ()) {
+      switch (var_typeDefinition_8456.readProperty_headerKind ().enumValue ()) {
       case GGS_headerKind::Enumeration::invalid:
         break ;
       case GGS_headerKind::Enumeration::enum_noHeader:
         break ;
       case GGS_headerKind::Enumeration::enum_oneHeader:
         {
-          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8613.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 243)) ;
+          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8456.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 238)) ;
         }
         break ;
       case GGS_headerKind::Enumeration::enum_twoHeaders:
         {
-          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8613.readProperty_headerFileName ().add_operation (GGS_string ("-1"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 245))  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 245)) ;
+          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8456.readProperty_headerFileName ().add_operation (GGS_string ("-1"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 240))  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 240)) ;
         }
         break ;
       }
@@ -4713,10 +4712,10 @@ GGS_internalRoutineMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_internalRoutineMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                     COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -5182,10 +5181,10 @@ GGS_routineArgumentMap::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_routineArgumentMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                     COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -7971,7 +7970,7 @@ GGS_galgasDeclarationAST GGS_galgasDeclarationAST::init (Compiler * inCompiler
 
 void GGS_galgasDeclarationAST::setInitializedProperties (Compiler * inCompiler) {
   mProperty_mDeclarationList = GGS__5B_semanticDeclarationAST_5D_::init (inCompiler COMMA_HERE) ;
-  mProperty_implicitTypeDeclarationSet = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  mProperty_implicitTypeDeclarationSet = GGS_stringset::init (HERE) ;
   mProperty_mSyntaxComponentList = GGS__5B_syntaxComponentAST_5D_::init (inCompiler COMMA_HERE) ;
   mProperty_mSyntaxExtensions = GGS_syntaxExtensions::init (inCompiler COMMA_HERE) ;
   mProperty_mGUIComponentList = GGS__5B_galgasGUIComponentAST_5D_::init (inCompiler COMMA_HERE) ;
@@ -8660,10 +8659,10 @@ GGS_nonTerminalSymbolMapForGrammarAnalysis::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_nonTerminalSymbolMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                         COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -9931,10 +9930,10 @@ GGS_unusedNonTerminalSymbolMapForGrammarAnalysis::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_unusedNonTerminalSymbolMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                               COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -10365,10 +10364,10 @@ GGS_nonterminalSymbolLabelMapForGrammarAnalysis::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_nonterminalSymbolLabelMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                              COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -11296,10 +11295,10 @@ GGS_terminalSymbolsMapForGrammarAnalysis::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_terminalSymbolsMapForGrammarAnalysis::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -13866,14 +13865,15 @@ GGS_semanticExpressionForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_expressionCollectionForGeneration GGS_expressionCollectionForGeneration::
-init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                  const GGS_location & in_mLocation,
-                  const GGS__5B_collectionValueElementForGeneration_5D_ & in_expressionList,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
+init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                      const GGS_location & in_mLocation,
+                      const GGS__5B_collectionValueElementForGeneration_5D_ & in_expressionList,
+                      const GGS_bool & in_hasCompilerArgument,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) {
   cPtr_expressionCollectionForGeneration * object = nullptr ;
   macroMyNew (object, cPtr_expressionCollectionForGeneration (inCompiler COMMA_THERE)) ;
-  object->expressionCollectionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_expressionList, inCompiler) ;
+  object->expressionCollectionForGeneration_init_21__21__21__21_ (in_mResultType, in_mLocation, in_expressionList, in_hasCompilerArgument, inCompiler) ;
   const GGS_expressionCollectionForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -13882,13 +13882,15 @@ init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_expressionCollectionForGeneration::
-expressionCollectionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                    const GGS_location & in_mLocation,
-                                                    const GGS__5B_collectionValueElementForGeneration_5D_ & in_expressionList,
-                                                    Compiler * /* inCompiler */) {
+expressionCollectionForGeneration_init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                        const GGS_location & in_mLocation,
+                                                        const GGS__5B_collectionValueElementForGeneration_5D_ & in_expressionList,
+                                                        const GGS_bool & in_hasCompilerArgument,
+                                                        Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_expressionList = in_expressionList ;
+  mProperty_hasCompilerArgument = in_hasCompilerArgument ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13910,12 +13912,25 @@ GGS__5B_collectionValueElementForGeneration_5D_ GGS_expressionCollectionForGener
 }
 
 //--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_expressionCollectionForGeneration::readProperty_hasCompilerArgument (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_expressionCollectionForGeneration * p = (cPtr_expressionCollectionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_expressionCollectionForGeneration) ;
+    return p->mProperty_hasCompilerArgument ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //Pointer class for @expressionCollectionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_expressionCollectionForGeneration::cPtr_expressionCollectionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_expressionList () {
+mProperty_expressionList (),
+mProperty_hasCompilerArgument () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13923,13 +13938,16 @@ mProperty_expressionList () {
 cPtr_expressionCollectionForGeneration::cPtr_expressionCollectionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                 const GGS_location & in_mLocation,
                                                                                 const GGS__5B_collectionValueElementForGeneration_5D_ & in_expressionList,
+                                                                                const GGS_bool & in_hasCompilerArgument,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_expressionList () {
+mProperty_expressionList (),
+mProperty_hasCompilerArgument () {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_expressionList = in_expressionList ;
+  mProperty_hasCompilerArgument = in_hasCompilerArgument ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13946,6 +13964,8 @@ void cPtr_expressionCollectionForGeneration::description (String & ioString,
   mProperty_mLocation.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_expressionList.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_hasCompilerArgument.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
 }
 
@@ -13953,7 +13973,7 @@ void cPtr_expressionCollectionForGeneration::description (String & ioString,
 
 AbstractPtrClass * cPtr_expressionCollectionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_expressionCollectionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_expressionList, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_expressionCollectionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_expressionList, mProperty_hasCompilerArgument, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -13964,6 +13984,7 @@ AbstractPtrClass * cPtr_expressionCollectionForGeneration::duplicate (Compiler *
   void cPtr_expressionCollectionForGeneration::printNonNullClassInstanceProperties (void) const {
     cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_expressionList.printNonNullClassInstanceProperties ("expressionList") ;
+    mProperty_hasCompilerArgument.printNonNullClassInstanceProperties ("hasCompilerArgument") ;
   }
 #endif
 

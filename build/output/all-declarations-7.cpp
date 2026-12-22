@@ -1737,15 +1737,16 @@ GGS_semanticExpressionForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_initializerCallForGeneration GGS_initializerCallForGeneration::
-init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                      const GGS_location & in_mLocation,
-                      const GGS_string & in_initializerName,
-                      const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                      Compiler * inCompiler
-                      COMMA_LOCATION_ARGS) {
+init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                          const GGS_location & in_mLocation,
+                          const GGS_string & in_initializerName,
+                          const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
+                          const GGS_bool & in_mHasCompilerArgument,
+                          Compiler * inCompiler
+                          COMMA_LOCATION_ARGS) {
   cPtr_initializerCallForGeneration * object = nullptr ;
   macroMyNew (object, cPtr_initializerCallForGeneration (inCompiler COMMA_THERE)) ;
-  object->initializerCallForGeneration_init_21__21__21__21_ (in_mResultType, in_mLocation, in_initializerName, in_mEffectiveParameterList, inCompiler) ;
+  object->initializerCallForGeneration_init_21__21__21__21__21_ (in_mResultType, in_mLocation, in_initializerName, in_mEffectiveParameterList, in_mHasCompilerArgument, inCompiler) ;
   const GGS_initializerCallForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -1754,15 +1755,17 @@ init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_initializerCallForGeneration::
-initializerCallForGeneration_init_21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                   const GGS_location & in_mLocation,
-                                                   const GGS_string & in_initializerName,
-                                                   const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
-                                                   Compiler * /* inCompiler */) {
+initializerCallForGeneration_init_21__21__21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                       const GGS_location & in_mLocation,
+                                                       const GGS_string & in_initializerName,
+                                                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
+                                                       const GGS_bool & in_mHasCompilerArgument,
+                                                       Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_initializerName = in_initializerName ;
   mProperty_mEffectiveParameterList = in_mEffectiveParameterList ;
+  mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1796,13 +1799,26 @@ GGS__5B_semanticExpressionForGeneration_5D_ GGS_initializerCallForGeneration::re
 }
 
 //--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_initializerCallForGeneration::readProperty_mHasCompilerArgument (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_initializerCallForGeneration * p = (cPtr_initializerCallForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_initializerCallForGeneration) ;
+    return p->mProperty_mHasCompilerArgument ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //Pointer class for @initializerCallForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_initializerCallForGeneration::cPtr_initializerCallForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
 mProperty_initializerName (),
-mProperty_mEffectiveParameterList () {
+mProperty_mEffectiveParameterList (),
+mProperty_mHasCompilerArgument () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1811,15 +1827,18 @@ cPtr_initializerCallForGeneration::cPtr_initializerCallForGeneration (const GGS_
                                                                       const GGS_location & in_mLocation,
                                                                       const GGS_string & in_initializerName,
                                                                       const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
+                                                                      const GGS_bool & in_mHasCompilerArgument,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
 mProperty_initializerName (),
-mProperty_mEffectiveParameterList () {
+mProperty_mEffectiveParameterList (),
+mProperty_mHasCompilerArgument () {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_initializerName = in_initializerName ;
   mProperty_mEffectiveParameterList = in_mEffectiveParameterList ;
+  mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1838,6 +1857,8 @@ void cPtr_initializerCallForGeneration::description (String & ioString,
   mProperty_initializerName.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mEffectiveParameterList.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mHasCompilerArgument.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
 }
 
@@ -1845,7 +1866,7 @@ void cPtr_initializerCallForGeneration::description (String & ioString,
 
 AbstractPtrClass * cPtr_initializerCallForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_initializerCallForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_initializerName, mProperty_mEffectiveParameterList, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_initializerCallForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_initializerName, mProperty_mEffectiveParameterList, mProperty_mHasCompilerArgument, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -1857,6 +1878,7 @@ AbstractPtrClass * cPtr_initializerCallForGeneration::duplicate (Compiler * inCo
     cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_initializerName.printNonNullClassInstanceProperties ("initializerName") ;
     mProperty_mEffectiveParameterList.printNonNullClassInstanceProperties ("mEffectiveParameterList") ;
+    mProperty_mHasCompilerArgument.printNonNullClassInstanceProperties ("mHasCompilerArgument") ;
   }
 #endif
 

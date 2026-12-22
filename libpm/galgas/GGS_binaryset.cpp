@@ -24,7 +24,7 @@ mBDD (inOperand_mBDD) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binaryset GGS_binaryset::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS_binaryset GGS_binaryset::init (UNUSED_LOCATION_ARGS) {
   return GGS_binaryset (BinaryDecisionDiagram ()) ;
 }
 
@@ -44,8 +44,7 @@ GGS_binaryset GGS_binaryset::class_func_full (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binaryset GGS_binaryset::init_21_bit (const GGS_u_33__32_ & inBitIndex,
-                                          Compiler * /* inCompiler */
+GGS_binaryset GGS_binaryset::init_21_bit (const GGS_u_33__32_ & inBitIndex
                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_binaryset result ;
   if (inBitIndex.isValid ()) {

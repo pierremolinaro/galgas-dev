@@ -415,9 +415,10 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
   //--- Add initializer without argument
     var @initializerMap initializerMap = @()
     let [@functionSignatureElement] constructorPropertyTypeList = @()
-    !?initializerMap.insertKey
-      (@(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
-      constructorPropertyTypeList
+    !?initializerMap.insertKey (
+      @(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
+      constructorPropertyTypeList,
+      !hasCompilerArgument: true
     )
   //--- Add Extensions
     addExtensions (

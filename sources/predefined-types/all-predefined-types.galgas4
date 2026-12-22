@@ -65,6 +65,13 @@ proc appendPredefinedTypesASTs (?!@galgasDeclarationAST ioDeclarations) {
 }
 
 //--------------------------------------------------------------------------------------------------
+
+struct @initializerDescriptionAST {
+  let [@formalInputParameterAST] args #initArgLabel
+  let @bool hasCompilerArg #initArgLabel
+}
+
+//--------------------------------------------------------------------------------------------------
 //  A S T   C L A S S    F O R    P R E D E F I N E D   T Y P E S
 //--------------------------------------------------------------------------------------------------
 
@@ -83,8 +90,8 @@ abstract class @predefinedTypeAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func initializers () -> [[@formalInputParameterAST]] {
-    result = @()
+  func initializers () -> [@initializerDescriptionAST] {
+    result = []
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -133,7 +140,7 @@ abstract class @predefinedTypeAST : @semanticDeclarationAST {
     var @initializerMap initializerMap = @()
     for initializer in self.initializers do
       var [@functionSignatureElement] formalParameterList = @()
-      for argument in initializer do
+      for argument in initializer.args do
         formalParameterList ++= @(
           argument.mFormalSelector,
           ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName),
@@ -141,7 +148,7 @@ abstract class @predefinedTypeAST : @semanticDeclarationAST {
           argument.mIsConstant
         )
       end
-      !?initializerMap.insertKey (initializer.initializerSignature.nowhere, formalParameterList)
+      !?initializerMap.insertKey (initializer.args.initializerSignature.nowhere, formalParameterList, !hasCompilerArgument: initializer.hasCompilerArg)
     end
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
@@ -226,7 +233,7 @@ abstract class @predefinedTypeAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   proc getClassFunctionMap (?!@unifiedTypeMap _ioUnifiedTypeMap,
-                             !@classFunctionMap outClassFunctionMap) {
+                            !@classFunctionMap outClassFunctionMap) {
     outClassFunctionMap = @()
   }
 

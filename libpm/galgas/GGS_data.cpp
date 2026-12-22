@@ -28,7 +28,7 @@ mData (inData) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_data GGS_data::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS_data GGS_data::init (UNUSED_LOCATION_ARGS) {
   return GGS_data (U8Data ()) ;
 }
 
@@ -38,7 +38,7 @@ GGS_data GGS_data::init_21_contentsAtPath (const GGS_string & inFilePath,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
   GGS_data result ;
-  if (inFilePath.isValid()){
+  if (inFilePath.isValid ()) {
     U8Data binaryData ;
     const bool ok = FileManager::binaryDataWithContentOfFile (inFilePath.stringValue (), binaryData) ;
     if (ok) {

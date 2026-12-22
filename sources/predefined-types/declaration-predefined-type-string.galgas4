@@ -32,11 +32,14 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [[@formalInputParameterAST]] {
-    let initializer = [@formalInputParameterAST] [
-      @("repeating".nowhere, "string".nowhere, "inString".nowhere, false, true),
-      @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
-    ]
+  override func initializers () -> [@initializerDescriptionAST] {
+    let initializer = @initializerDescriptionAST (
+      !args: [
+        @("repeating".nowhere, "string".nowhere, "inString".nowhere, false, true),
+        @("count".nowhere, "u32".nowhere, "inCount".nowhere, false, true)
+      ],
+      !hasCompilerArg: false
+    )
     result = [initializer]
   }
 

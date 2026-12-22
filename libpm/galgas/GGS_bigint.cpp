@@ -97,8 +97,7 @@ ComparisonResult GGS_bigint::objectCompare (const GGS_bigint & inOperand) const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bigint GGS_bigint::init (Compiler *
-                             COMMA_UNUSED_LOCATION_ARGS) {
+GGS_bigint GGS_bigint::init (UNUSED_LOCATION_ARGS) {
   GGS_bigint result ;
   result.mIsValid = true ;
   return result ;

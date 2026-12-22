@@ -41,6 +41,7 @@ class GGS_repeatInstruction : public GGS_syntaxInstructionAST {
                                                                  const class GGS_location & inOperand4,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_repeatInstruction & inOperand) const ;
 
@@ -177,6 +178,7 @@ class GGS_repeatInstructionForGeneration : public GGS_syntaxInstructionForGenera
                                                                                   const class GGS__5B_semanticInstructionListForGeneration_5D_ & inOperand5,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_repeatInstructionForGeneration & inOperand) const ;
 
@@ -423,6 +425,7 @@ class GGS_semanticTypePrecedenceGraph final : public AC_GALGAS_root {
   public: static GGS_semanticTypePrecedenceGraph init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
+
 //--------------------------------- Setters
   public: void setter_addNode (class GGS_lstring inArgument0,
                                class GGS_semanticDeclarationAST inArgument1,
@@ -602,6 +605,7 @@ class GGS_equatableExtensionMap final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_equatableExtensionMap init (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_equatableExtensionMap class_func_mapWithMapToOverride (const class GGS_equatableExtensionMap & inOperand0
                                                                                   COMMA_LOCATION_ARGS) ;
@@ -791,6 +795,7 @@ class GGS_extensionGetterMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_extensionGetterMapForBuildingContext init (Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_extensionGetterMapForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionGetterMapForBuildingContext & inOperand0
                                                                                                  COMMA_LOCATION_ARGS) ;
@@ -988,6 +993,7 @@ class GGS_extensionInitializerForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_extensionInitializerForBuildingContext init (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_extensionInitializerForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionInitializerForBuildingContext & inOperand0
                                                                                                    COMMA_LOCATION_ARGS) ;
@@ -1185,6 +1191,7 @@ class GGS_extensionMethodMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_extensionMethodMapForBuildingContext init (Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_extensionMethodMapForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionMethodMapForBuildingContext & inOperand0
                                                                                                  COMMA_LOCATION_ARGS) ;
@@ -1382,6 +1389,7 @@ class GGS_extensionSetterMapForBuildingContext final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_extensionSetterMapForBuildingContext init (Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- GALGAS class functions
   public: static class GGS_extensionSetterMapForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionSetterMapForBuildingContext & inOperand0
                                                                                                  COMMA_LOCATION_ARGS) ;
@@ -1520,6 +1528,7 @@ class GGS_predefinedTypeAST : public GGS_semanticDeclarationAST {
                                                                  const class GGS_string & inOperand1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_predefinedTypeAST & inOperand) const ;
 
@@ -1568,7 +1577,7 @@ class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const ;
 
 //--- Extension func keyRepresentation
   public: virtual class GGS_string getter_keyRepresentation (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -1666,16 +1675,16 @@ class cPtr_predefinedTypeAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: [[formalInputParameterAST]] array
+// Phase 1: [initializerDescriptionAST] array
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ final {
+class DownEnumerator__5B_initializerDescriptionAST_5D_ final {
 //--- Constructor
-  public: DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ (const class GGS__5B__5B_formalInputParameterAST_5D__5D_ & inOperand) ;
+  public: DownEnumerator__5B_initializerDescriptionAST_5D_ (const class GGS__5B_initializerDescriptionAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ (const DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ &) = delete ;
-  private: DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ & operator = (const DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ &) = delete ;
+  private: DownEnumerator__5B_initializerDescriptionAST_5D_ (const DownEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_initializerDescriptionAST_5D_ & operator = (const DownEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
@@ -1685,22 +1694,22 @@ class DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS__5B_formalInputParameterAST_5D_ current (LOCATION_ARGS) const ;
+  public: class GGS_initializerDescriptionAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS__5B_formalInputParameterAST_5D_> mSharedArray ;
+  private: const GenericArray <GGS_initializerDescriptionAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ final {
+class UpEnumerator__5B_initializerDescriptionAST_5D_ final {
 //--- Constructor
-  public: UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ (const class GGS__5B__5B_formalInputParameterAST_5D__5D_ & inOperand) ;
+  public: UpEnumerator__5B_initializerDescriptionAST_5D_ (const class GGS__5B_initializerDescriptionAST_5D_ & inOperand) ;
 
 //--- No copy
-  private: UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ (const UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ &) = delete ;
-  private: UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ & operator = (const UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ &) = delete ;
+  private: UpEnumerator__5B_initializerDescriptionAST_5D_ (const UpEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_initializerDescriptionAST_5D_ & operator = (const UpEnumerator__5B_initializerDescriptionAST_5D_ &) = delete ;
 
 //---
   public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
@@ -1713,30 +1722,30 @@ class UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ final {
   public: inline int32_t index (void) { return mCurrent ; }
 
 //--- Current element access
-  public: class GGS__5B_formalInputParameterAST_5D_ current (LOCATION_ARGS) const ;
+  public: class GGS_initializerDescriptionAST current (LOCATION_ARGS) const ;
 
 //---- Properties
-  private: const GenericArray <GGS__5B_formalInputParameterAST_5D_> mSharedArray ;
+  private: const GenericArray <GGS_initializerDescriptionAST> mSharedArray ;
   private: int32_t mCurrent ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root {
+class GGS__5B_initializerDescriptionAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Private property
-  private: GenericArray <GGS__5B_formalInputParameterAST_5D_> mSharedArray ;
+  private: GenericArray <GGS_initializerDescriptionAST> mSharedArray ;
   private: bool mIsValid ;
 
 //--------------------------------- Default constructor
-  public: GGS__5B__5B_formalInputParameterAST_5D__5D_ (void) ;
+  public: GGS__5B_initializerDescriptionAST_5D_ (void) ;
 
 //--------------------------------- Handle copy
-  public: GGS__5B__5B_formalInputParameterAST_5D__5D_ (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inSource) ;
-  public: GGS__5B__5B_formalInputParameterAST_5D__5D_ & operator = (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inSource) ;
+  public: GGS__5B_initializerDescriptionAST_5D_ (const GGS__5B_initializerDescriptionAST_5D_ & inSource) ;
+  public: GGS__5B_initializerDescriptionAST_5D_ & operator = (const GGS__5B_initializerDescriptionAST_5D_ & inSource) ;
 
 //--------------------------------- Friends
- friend class UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ ;
- friend class DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ ;
+ friend class UpEnumerator__5B_initializerDescriptionAST_5D_ ;
+ friend class DownEnumerator__5B_initializerDescriptionAST_5D_ ;
 
 //--------------------------------- Direct access
   public: void removeAll (void) ;
@@ -1753,33 +1762,34 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B__5B_formalInputParameterAST_5D__5D_ init (Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_initializerDescriptionAST_5D_ init (Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
-  public: void plusAssignOperation (const GGS__5B__5B_formalInputParameterAST_5D__5D_ inOperand,
+  public: void plusAssignOperation (const GGS__5B_initializerDescriptionAST_5D_ inOperand,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator
-  public: void plusPlusAssignOperation (const GGS__5B_formalInputParameterAST_5D_ & inOperand
+  public: void plusPlusAssignOperation (const GGS_initializerDescriptionAST & inOperand
                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- + operator
-  public: GGS__5B__5B_formalInputParameterAST_5D__5D_ add_operation (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inOperand,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) const ;
+  public: GGS__5B_initializerDescriptionAST_5D_ add_operation (const GGS__5B_initializerDescriptionAST_5D_ & inOperand,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS__5B_formalInputParameterAST_5D_ constinArgument0,
+  public: void setter_append (class GGS_initializerDescriptionAST constinArgument0,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insert (class GGS__5B_formalInputParameterAST_5D_ constinArgument0,
+  public: void setter_insert (class GGS_initializerDescriptionAST constinArgument0,
                               class GGS_u_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_remove (class GGS__5B_formalInputParameterAST_5D_ & outArgument0,
+  public: void setter_remove (class GGS_initializerDescriptionAST & outArgument0,
                               class GGS_u_33__32_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
@@ -1787,11 +1797,11 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root 
   public: void setter_removeAll (Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeFirst (class GGS__5B_formalInputParameterAST_5D_ & outArgument0,
+  public: void setter_removeFirst (class GGS_initializerDescriptionAST & outArgument0,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeLast (class GGS__5B_formalInputParameterAST_5D_ & outArgument0,
+  public: void setter_removeLast (class GGS_initializerDescriptionAST & outArgument0,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -1802,36 +1812,36 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root 
 //--------------------------------- Getters
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalInputParameterAST_5D_ getter_first (Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
+  public: class GGS_initializerDescriptionAST getter_first (Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B_formalInputParameterAST_5D_ getter_last (Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) const ;
+  public: class GGS_initializerDescriptionAST getter_last (Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
-                                                                            const class GGS_u_33__32_ & constinOperand1,
+  public: class GGS__5B_initializerDescriptionAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) const ;
 
+  public: class GGS__5B_initializerDescriptionAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_initializerDescriptionAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                      const class GGS_u_33__32_ & constinOperand1,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) const ;
+
 
 //--------------------------------- Read subcripts
-  public: class GGS__5B_formalInputParameterAST_5D_ readSubscript__3F_ (const class GGS_u_33__32_ & in0,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS_initializerDescriptionAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
   public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
-                                    const class GGS__5B_formalInputParameterAST_5D_ inValue,
+                                    const class GGS_initializerDescriptionAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
@@ -1844,7 +1854,86 @@ class GGS__5B__5B_formalInputParameterAST_5D__5D_ final : public AC_GALGAS_root 
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_formalInputParameterAST_5D__5D_ ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_initializerDescriptionAST_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @initializerDescriptionAST struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_initializerDescriptionAST final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS__5B_formalInputParameterAST_5D_ mProperty_args ;
+  public: inline GGS__5B_formalInputParameterAST_5D_ readProperty_args (void) const {
+    return mProperty_args ;
+  }
+
+  public: GGS_bool mProperty_hasCompilerArg ;
+  public: inline GGS_bool readProperty_hasCompilerArg (void) const {
+    return mProperty_hasCompilerArg ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_initializerDescriptionAST (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setArgs (const GGS__5B_formalInputParameterAST_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_args = inValue ;
+  }
+
+  public: inline void setter_setHasCompilerArg (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_hasCompilerArg = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_initializerDescriptionAST (const GGS__5B_formalInputParameterAST_5D_ & in_args,
+                                         const GGS_bool & in_hasCompilerArg) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_initializerDescriptionAST (const GGS_initializerDescriptionAST & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_initializerDescriptionAST & operator = (const GGS_initializerDescriptionAST & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_initializerDescriptionAST init_21_args_21_hasCompilerArg (const class GGS__5B_formalInputParameterAST_5D_ & inOperand0,
+                                                                               const class GGS_bool & inOperand1,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerDescriptionAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @binarysetPredefinedTypeAST reference class
@@ -1867,6 +1956,7 @@ class GGS_binarysetPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_binarysetPredefinedTypeAST & inOperand) const ;
 
@@ -1915,7 +2005,7 @@ class cPtr_binarysetPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc getClassFunctionMap
   public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
@@ -1980,6 +2070,7 @@ class GGS_timerPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                       const class GGS_string & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_timerPredefinedTypeAST & inOperand) const ;
 
@@ -2028,7 +2119,7 @@ class cPtr_timerPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc getClassFunctionMap
   public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
@@ -2093,6 +2184,7 @@ class GGS_stringPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                        const class GGS_string & inOperand1,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_stringPredefinedTypeAST & inOperand) const ;
 
@@ -2141,7 +2233,7 @@ class cPtr_stringPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc addAssociatedElement
   public: virtual void method_addAssociatedElement (class GGS_galgasDeclarationAST & arg__ioDeclarations,
@@ -2220,6 +2312,7 @@ class GGS_bigintPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                        const class GGS_string & inOperand1,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bigintPredefinedTypeAST & inOperand) const ;
 
@@ -2268,7 +2361,7 @@ class cPtr_bigintPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc getClassFunctionMap
   public: virtual void method_getClassFunctionMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
@@ -2338,6 +2431,7 @@ class GGS_locationPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                          const class GGS_string & inOperand1,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_locationPredefinedTypeAST & inOperand) const ;
 
@@ -2445,6 +2539,7 @@ class GGS_buildOptionValueDeclarationAST : public GGS_semanticDeclarationAST {
                                                                               const class GGS_lstring & inOperand1,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_buildOptionValueDeclarationAST & inOperand) const ;
 
@@ -2577,6 +2672,7 @@ class GGS_buildOptionTypeForGeneration : public GGS_semanticTypeForGeneration {
                                                                                                                                                           const class GGS__5B_projectBuildOption_5D_ & inOperand4,
                                                                                                                                                           Compiler * inCompiler
                                                                                                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_buildOptionTypeForGeneration & inOperand) const ;
 
@@ -2692,6 +2788,7 @@ class GGS_u_31__36_PredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_31__36_PredefinedTypeAST & inOperand) const ;
 
@@ -2807,6 +2904,7 @@ class GGS_buildOptionInvocationStringDeclarationAST : public GGS_semanticDeclara
                                                                                                                                       const class GGS_string & inOperand2,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_buildOptionInvocationStringDeclarationAST & inOperand) const ;
 
@@ -2942,6 +3040,7 @@ class GGS_buildOptionStringTypeForGeneration : public GGS_semanticTypeForGenerat
                                                                                                                                                                 const class GGS__5B_projectBuildOption_5D_ & inOperand4,
                                                                                                                                                                 Compiler * inCompiler
                                                                                                                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_buildOptionStringTypeForGeneration & inOperand) const ;
 
@@ -3051,6 +3150,7 @@ class GGS_u_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_36__34_PredefinedTypeAST & inOperand) const ;
 
@@ -3155,9 +3255,9 @@ class GGS_string callExtensionGetter_cppDeclarationString (const class cPtr_pred
 //   Extension func @predefinedTypeAST.initializers
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B__5B_formalInputParameterAST_5D__5D_ callExtensionGetter_initializers (const cPtr_predefinedTypeAST * inObject,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
+class GGS__5B_initializerDescriptionAST_5D_ callExtensionGetter_initializers (const cPtr_predefinedTypeAST * inObject,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @predefinedTypeAST.getClassFunctionMap
@@ -3326,6 +3426,7 @@ class GGS__5B_propertyInCollectionAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_propertyInCollectionAST_5D_ init (Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_propertyInCollectionAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3698,6 +3799,7 @@ class GGS_propertyInCollectionAST final : public AC_GALGAS_root {
                                                                                                                           const class GGS_propertyInCollectionInitializationAST & inOperand5,
                                                                                                                           Compiler * inCompiler
                                                                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -3745,6 +3847,7 @@ class GGS_s_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_s_33__32_PredefinedTypeAST & inOperand) const ;
 
@@ -3850,6 +3953,7 @@ class GGS_s_36__34_PredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_s_36__34_PredefinedTypeAST & inOperand) const ;
 
@@ -3955,6 +4059,7 @@ class GGS_charPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                      const class GGS_string & inOperand1,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_charPredefinedTypeAST & inOperand) const ;
 
@@ -4060,6 +4165,7 @@ class GGS_u_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_33__32_PredefinedTypeAST & inOperand) const ;
 
@@ -4170,6 +4276,7 @@ class GGS_filewrapperPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                             const class GGS_string & inOperand1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_filewrapperPredefinedTypeAST & inOperand) const ;
 
@@ -4275,6 +4382,7 @@ class GGS_doublePredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                        const class GGS_string & inOperand1,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_doublePredefinedTypeAST & inOperand) const ;
 
@@ -4380,6 +4488,7 @@ class GGS_applicationPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                             const class GGS_string & inOperand1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_applicationPredefinedTypeAST & inOperand) const ;
 
@@ -4488,6 +4597,7 @@ class GGS_boolPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                      const class GGS_string & inOperand1,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_boolPredefinedTypeAST & inOperand) const ;
 
@@ -4588,6 +4698,7 @@ class GGS_dataPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                      const class GGS_string & inOperand1,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_dataPredefinedTypeAST & inOperand) const ;
 
@@ -4636,7 +4747,7 @@ class cPtr_dataPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc getEnumerationList
   public: virtual void method_getEnumerationList (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
@@ -4707,6 +4818,7 @@ class GGS_stringsetPredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                           const class GGS_string & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_stringsetPredefinedTypeAST & inOperand) const ;
 
@@ -4755,7 +4867,7 @@ class cPtr_stringsetPredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual class GGS_typeFeatures getter_getSupportedOperatorFlags (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func initializers
-  public: virtual class GGS__5B__5B_formalInputParameterAST_5D__5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_initializerDescriptionAST_5D_ getter_initializers (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func supportsCollectionValue
   public: virtual class GGS_bool getter_supportsCollectionValue (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -4893,6 +5005,7 @@ class GGS__5B_nonterminalDeclarationAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_nonterminalDeclarationAST_5D_ init (Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_nonterminalDeclarationAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5036,6 +5149,7 @@ class GGS_nonterminalDeclarationAST final : public AC_GALGAS_root {
                                                              const class GGS__5B_nonTerminalLabelAST_5D_ & inOperand1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5152,6 +5266,7 @@ class GGS__5B_syntaxRuleAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_syntaxRuleAST_5D_ init (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_syntaxRuleAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5333,6 +5448,7 @@ class GGS__5B_syntaxRuleLabelAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_syntaxRuleLabelAST_5D_ init (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_syntaxRuleLabelAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5476,6 +5592,7 @@ class GGS_syntaxRuleAST final : public AC_GALGAS_root {
                                                  const class GGS__5B_syntaxRuleLabelAST_5D_ & inOperand1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5592,6 +5709,7 @@ class GGS__5B_prologueEpilogueAST_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_prologueEpilogueAST_5D_ init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_prologueEpilogueAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5735,6 +5853,7 @@ class GGS_prologueEpilogueAST final : public AC_GALGAS_root {
                                                        const class GGS_location & inOperand1,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5857,6 +5976,7 @@ class GGS_buildRuleGeneration final : public AC_GALGAS_root {
                                                                        const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand5,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -5973,6 +6093,7 @@ class GGS__5B_buildRuleGeneration_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_buildRuleGeneration_5D_ init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_buildRuleGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -6091,6 +6212,7 @@ class GGS_lexicalSendDefaultActionAST : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_lexicalSendDefaultActionAST init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalSendDefaultActionAST & inOperand) const ;
 
@@ -6305,6 +6427,7 @@ class GGS_selfAvailability_2E_available final : public AC_GALGAS_root {
                                                                  const class GGS_selfMutability & inOperand1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6494,6 +6617,7 @@ class GGS__5B_nonTerminalToAdd_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_nonTerminalToAdd_5D_ init (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_nonTerminalToAdd_5D_ inOperand,
                                     Compiler * inCompiler
@@ -6637,6 +6761,7 @@ class GGS_nonTerminalToAdd final : public AC_GALGAS_root {
                                                     const class GGS_u_33__32_ & inOperand1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -6707,6 +6832,7 @@ class GGS_galgas_33_GrammarComponentAST : public GGS_semanticDeclarationAST {
                                                                                                          const class GGS_bool & inOperand8,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_galgas_33_GrammarComponentAST & inOperand) const ;
 
@@ -6881,6 +7007,7 @@ class GGS_lexicalExpressionAST : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_lexicalExpressionAST init (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalExpressionAST & inOperand) const ;
 
@@ -6995,6 +7122,7 @@ class GGS_lexicalOrExpressionAST : public GGS_lexicalExpressionAST {
                                                           const class GGS_lexicalExpressionAST & inOperand1,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalOrExpressionAST & inOperand) const ;
 
@@ -7099,6 +7227,7 @@ class GGS_lexicalCharacterSetMatchAST : public GGS_lexicalExpressionAST {
   public: static GGS_lexicalCharacterSetMatchAST init_21_ (const class GGS_lstring & inOperand0,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalCharacterSetMatchAST & inOperand) const ;
 
@@ -7200,6 +7329,7 @@ class GGS_lexicalCharacterMatchAST : public GGS_lexicalExpressionAST {
   public: static GGS_lexicalCharacterMatchAST init_21_ (const class GGS_lchar & inOperand0,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalCharacterMatchAST & inOperand) const ;
 
@@ -7304,6 +7434,7 @@ class GGS_lexicalCharacterIntervalMatchAST : public GGS_lexicalExpressionAST {
                                                                     const class GGS_lchar & inOperand1,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalCharacterIntervalMatchAST & inOperand) const ;
 
@@ -7408,6 +7539,7 @@ class GGS_lexicalStringMatchAST : public GGS_lexicalExpressionAST {
   public: static GGS_lexicalStringMatchAST init_21_ (const class GGS_lstring & inOperand0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalStringMatchAST & inOperand) const ;
 
@@ -7515,6 +7647,7 @@ class GGS_lexicalStringNotMatchAST : public GGS_lexicalExpressionAST {
                                                                 const class GGS_lstring & inOperand2,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalStringNotMatchAST & inOperand) const ;
 
@@ -7690,6 +7823,7 @@ class GGS__5B_templateStringAbstractInstructionAST_5D_ final : public AC_GALGAS_
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringAbstractInstructionAST_5D_ init (Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringAbstractInstructionAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -7800,6 +7934,7 @@ class GGS_templateStringAbstractInstructionAST : public AC_GALGAS_reference_clas
 //--------------------------------- Initializers
   public: static GGS_templateStringAbstractInstructionAST init (Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringAbstractInstructionAST & inOperand) const ;
 
@@ -7962,6 +8097,7 @@ class GGS__5B_templateStringInstructionForGeneration_5D_ final : public AC_GALGA
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringInstructionForGeneration_5D_ init (Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringInstructionForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -8072,6 +8208,7 @@ class GGS_templateStringInstructionForGeneration : public AC_GALGAS_reference_cl
 //--------------------------------- Initializers
   public: static GGS_templateStringInstructionForGeneration init (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringInstructionForGeneration & inOperand) const ;
 
@@ -8169,6 +8306,7 @@ class GGS_templateStringBlockInstructionAST : public GGS_templateStringAbstractI
                                                                          const class GGS__5B_templateStringAbstractInstructionAST_5D_ & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringBlockInstructionAST & inOperand) const ;
 
@@ -8283,6 +8421,7 @@ class GGS_templateStringBlockInstructionForGeneration : public GGS_templateStrin
                                                                                    const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand2,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringBlockInstructionForGeneration & inOperand) const ;
 
@@ -8456,6 +8595,7 @@ class GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ final : public
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ init (Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -8566,6 +8706,7 @@ class GGS_abstractTemplateStringEnumeratedCollectionAST : public AC_GALGAS_refer
 //--------------------------------- Initializers
   public: static GGS_abstractTemplateStringEnumeratedCollectionAST init (Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_abstractTemplateStringEnumeratedCollectionAST & inOperand) const ;
 
@@ -8643,6 +8784,7 @@ class GGS_templateStringForInstructionEnumeratedObjectAST final : public AC_GALG
                                                                                    const class GGS_abstractTemplateStringEnumeratedCollectionAST & inOperand1,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8759,6 +8901,7 @@ class GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ final : publi
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ init (Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -8913,6 +9056,7 @@ class GGS_templateStringForInstructionEnumeratedElementAST final : public AC_GAL
                                                                                         const class GGS_lstring & inOperand2,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -9035,6 +9179,7 @@ class GGS_templateStringEnumeratedCollectionVarInExpAST : public GGS_abstractTem
                                                                                          const class GGS_location & inOperand3,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringEnumeratedCollectionVarInExpAST & inOperand) const ;
 
@@ -9154,6 +9299,7 @@ class GGS_templateStringEnumeratedCollectionCstListInExpAST : public GGS_abstrac
                                                                                          const class GGS_location & inOperand2,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringEnumeratedCollectionCstListInExpAST & inOperand) const ;
 
@@ -9332,6 +9478,7 @@ class GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ fina
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ init (Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -9486,6 +9633,7 @@ class GGS_templateStringForInstructionEnumeratedObjectForGeneration final : publ
                                                                                                  const class GGS_string & inOperand2,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -9573,6 +9721,7 @@ class GGS_templateStringForInstructionAST : public GGS_templateStringAbstractIns
                                                                                                                    const class GGS_location & inOperand13,
                                                                                                                    Compiler * inCompiler
                                                                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringForInstructionAST & inOperand) const ;
 
@@ -9735,6 +9884,7 @@ class GGS_templateStringForInstructionForGeneration : public GGS_templateStringI
                                                                                                      const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand7,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringForInstructionForGeneration & inOperand) const ;
 
@@ -9923,6 +10073,7 @@ class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ final : public AC_GAL
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringInstructionSwitchBranchAST_5D_ init (Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringInstructionSwitchBranchAST_5D_ inOperand,
                                     Compiler * inCompiler
@@ -10088,6 +10239,7 @@ class GGS_templateStringInstructionSwitchBranchAST final : public AC_GALGAS_root
                                                                                     const class GGS_location & inOperand3,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -10204,6 +10356,7 @@ class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ final : pub
 //--------------------------------- Initializers
   public: static GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ init (Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ inOperand,
                                     Compiler * inCompiler
@@ -10369,6 +10522,7 @@ class GGS_templateStringInstructionSwitchBranchForGeneration final : public AC_G
                                                                                               const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand3,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -10485,6 +10639,7 @@ class GGS__5B_associatedValueDescriptor_5D_ final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS__5B_associatedValueDescriptor_5D_ init (Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_associatedValueDescriptor_5D_ inOperand,
                                     Compiler * inCompiler
@@ -10630,6 +10785,7 @@ class GGS_associatedValueDescriptor final : public AC_GALGAS_root {
                                                              const class GGS_string & inOperand1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -10686,6 +10842,7 @@ class GGS_templateStringInstructionSwitchAST : public GGS_templateStringAbstract
                                                                           const class GGS__5B_templateStringInstructionSwitchBranchAST_5D_ & inOperand2,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringInstructionSwitchAST & inOperand) const ;
 
@@ -10800,6 +10957,7 @@ class GGS_templateStringInstructionSwitchForGeneration : public GGS_templateStri
                                                                                     const class GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ & inOperand2,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateStringInstructionSwitchForGeneration & inOperand) const ;
 
@@ -10908,6 +11066,7 @@ class GGS_templateEmitExpressionAST : public GGS_templateStringAbstractInstructi
                                                              const class GGS_location & inOperand1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_templateEmitExpressionAST & inOperand) const ;
 

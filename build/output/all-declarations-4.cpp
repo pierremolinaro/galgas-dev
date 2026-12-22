@@ -589,10 +589,10 @@ const GALGAS_TypeDescriptor * GGS_predefinedTypeAST::staticTypeDescriptor (void)
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B__5B_formalInputParameterAST_5D__5D_' array
+//Class for element of '@_5B_initializerDescriptionAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_::GGS__5B__5B_formalInputParameterAST_5D__5D_ (void) :
+GGS__5B_initializerDescriptionAST_5D_::GGS__5B_initializerDescriptionAST_5D_ (void) :
 AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
@@ -600,7 +600,7 @@ mIsValid (false) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_::GGS__5B__5B_formalInputParameterAST_5D__5D_ (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inSource) :
+GGS__5B_initializerDescriptionAST_5D_::GGS__5B_initializerDescriptionAST_5D_ (const GGS__5B_initializerDescriptionAST_5D_ & inSource) :
 AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
@@ -608,7 +608,7 @@ mIsValid (inSource.mIsValid) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ & GGS__5B__5B_formalInputParameterAST_5D__5D_::operator = (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inSource)  {
+GGS__5B_initializerDescriptionAST_5D_ & GGS__5B_initializerDescriptionAST_5D_::operator = (const GGS__5B_initializerDescriptionAST_5D_ & inSource)  {
   mSharedArray = inSource.mSharedArray ;
   mIsValid = inSource.mIsValid ;
   return *this ;
@@ -616,30 +616,30 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ & GGS__5B__5B_formalInputParameterAS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ;
+GGS__5B_initializerDescriptionAST_5D_ GGS__5B_initializerDescriptionAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_initializerDescriptionAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::drop (void) {
+void GGS__5B_initializerDescriptionAST_5D_::drop (void) {
   mSharedArray.removeAll () ;
   mIsValid = false ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::removeAll (void) {
+void GGS__5B_initializerDescriptionAST_5D_::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::plusPlusAssignOperation (const GGS__5B_formalInputParameterAST_5D_ & inValue
-                                                                           COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::plusPlusAssignOperation (const GGS_initializerDescriptionAST & inValue
+                                                                     COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
@@ -647,7 +647,7 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::plusPlusAssignOperation (const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_u_33__32_ GGS__5B_initializerDescriptionAST_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
@@ -657,10 +657,10 @@ GGS_u_33__32_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_count (UNUSED_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::add_operation (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inOperand,
-                                                                                                        Compiler * /* inCompiler */
-                                                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ;
+GGS__5B_initializerDescriptionAST_5D_ GGS__5B_initializerDescriptionAST_5D_::add_operation (const GGS__5B_initializerDescriptionAST_5D_ & inOperand,
+                                                                                            Compiler * /* inCompiler */
+                                                                                            COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_initializerDescriptionAST_5D_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = *this ;
     result.mSharedArray.appendDataFromPointer (
@@ -673,9 +673,9 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::description (String & ioString,
-                                                               const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@_5B_formalInputParameterAST_5D_], ") ;
+void GGS__5B_initializerDescriptionAST_5D_::description (String & ioString,
+                                                         const int32_t /* inIndentation */) const {
+  ioString.appendCString ("<array [@initializerDescriptionAST], ") ;
   ioString.appendSigned (mSharedArray.count ()) ;
   ioString.appendCString (" object") ;
   ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
@@ -684,9 +684,9 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::description (String & ioString
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::plusAssignOperation (const GGS__5B__5B_formalInputParameterAST_5D__5D_ inOperand,
-                                                                       Compiler * /* inCompiler */
-                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::plusAssignOperation (const GGS__5B_initializerDescriptionAST_5D_ inOperand,
+                                                                 Compiler * /* inCompiler */
+                                                                 COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     mSharedArray.appendDataFromPointer (
       inOperand.mSharedArray.unsafeArrayPointer (),
@@ -697,9 +697,9 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::plusAssignOperation (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_append (const GGS__5B_formalInputParameterAST_5D_ inValue,
-                                                                 Compiler * /* inCompiler */
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::setter_append (const GGS_initializerDescriptionAST inValue,
+                                                           Compiler * /* inCompiler */
+                                                           COMMA_UNUSED_LOCATION_ARGS) {
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
@@ -707,17 +707,17 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_append (const GGS__5B_f
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_removeAll (Compiler * /* inCompiler */
-                                                                    COMMA_UNUSED_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::setter_removeAll (Compiler * /* inCompiler */
+                                                              COMMA_UNUSED_LOCATION_ARGS) {
   removeAll () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_insert (const GGS__5B_formalInputParameterAST_5D_ inValue,
-                                                                 const GGS_u_33__32_ inInsertionIndex,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::setter_insert (const GGS_initializerDescriptionAST inValue,
+                                                           const GGS_u_33__32_ inInsertionIndex,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
     const int32_t idx = int32_t (inInsertionIndex.u32 ()) ;
     if (idx > mSharedArray.count ()) {
@@ -735,10 +735,10 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_insert (const GGS__5B_f
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_remove (GGS__5B_formalInputParameterAST_5D_ & outValue,
-                                                                 const GGS_u_33__32_ inRemoveIndex,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::setter_remove (GGS_initializerDescriptionAST & outValue,
+                                                           const GGS_u_33__32_ inRemoveIndex,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) {
   outValue.drop () ;
   if (isValid () && inRemoveIndex.isValid ()) {
     const int32_t idx = int32_t (inRemoveIndex.u32 ()) ;
@@ -758,9 +758,9 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_remove (GGS__5B_formalI
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_removeFirst (GGS__5B_formalInputParameterAST_5D_ & outValue,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::setter_removeFirst (GGS_initializerDescriptionAST & outValue,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
     outValue.drop () ;
   }else if (count () == 0) {
@@ -775,9 +775,9 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_removeFirst (GGS__5B_fo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_removeLast (GGS__5B_formalInputParameterAST_5D_ & outValue,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::setter_removeLast (GGS_initializerDescriptionAST & outValue,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) {
   if (!isValid ()) {
     outValue.drop () ;
   }else if (count () == 0) {
@@ -792,20 +792,20 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::setter_removeLast (GGS__5B_for
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
-                                                                                                               Compiler * inCompiler
-                                                                                                               COMMA_LOCATION_ARGS) const {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ;
+GGS__5B_initializerDescriptionAST_5D_ GGS__5B_initializerDescriptionAST_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+                                                                                                   Compiler * inCompiler
+                                                                                                   COMMA_LOCATION_ARGS) const {
+  GGS__5B_initializerDescriptionAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -821,20 +821,20 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
-                                                                                                              Compiler * inCompiler
-                                                                                                              COMMA_LOCATION_ARGS) const {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ;
+GGS__5B_initializerDescriptionAST_5D_ GGS__5B_initializerDescriptionAST_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+                                                                                                  Compiler * inCompiler
+                                                                                                  COMMA_LOCATION_ARGS) const {
+  GGS__5B_initializerDescriptionAST_5D_ result ;
   if (isValid () && inCount.isValid ()) {
     const int32_t n = int32_t (inCount.u32 ()) ;
     const int32_t arrayLength = int32_t (count ()) ;
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -850,16 +850,16 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                         const GGS_u_33__32_ & inLength,
-                                                                                                         Compiler * inCompiler
-                                                                                                         COMMA_LOCATION_ARGS) const {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ;
+GGS__5B_initializerDescriptionAST_5D_ GGS__5B_initializerDescriptionAST_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
+                                                                                             const GGS_u_33__32_ & inLength,
+                                                                                             Compiler * inCompiler
+                                                                                             COMMA_LOCATION_ARGS) const {
+  GGS__5B_initializerDescriptionAST_5D_ result ;
   if (isValid () && inStartIndex.isValid () && inLength.isValid ()) {
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -879,7 +879,7 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -889,9 +889,9 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ GGS__5B__5B_formalInputParameterAST_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalInputParameterAST_5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_first (Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) const {
-  GGS__5B_formalInputParameterAST_5D_ result ;
+GGS_initializerDescriptionAST GGS__5B_initializerDescriptionAST_5D_::getter_first (Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) const {
+  GGS_initializerDescriptionAST result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'first' getter call on an empty array'" ;
@@ -904,9 +904,9 @@ GGS__5B_formalInputParameterAST_5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalInputParameterAST_5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::getter_last (Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) const {
-  GGS__5B_formalInputParameterAST_5D_ result ;
+GGS_initializerDescriptionAST GGS__5B_initializerDescriptionAST_5D_::getter_last (Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) const {
+  GGS_initializerDescriptionAST result ;
   if (!isValid ()) {
   }else if (mSharedArray.count () == 0) {
     const String errorMessage = "'last' getter call on an empty array'" ;
@@ -919,10 +919,10 @@ GGS__5B_formalInputParameterAST_5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalInputParameterAST_5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
-                                                                                                     Compiler * inCompiler
-                                                                                                     COMMA_LOCATION_ARGS) const {
-  GGS__5B_formalInputParameterAST_5D_ result ;
+GGS_initializerDescriptionAST GGS__5B_initializerDescriptionAST_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) const {
+  GGS_initializerDescriptionAST result ;
   if (isValid () && inIndex.isValid ()) {
     const uint32_t idx = inIndex.u32 () ;
     if (idx < uint32_t (mSharedArray.count ())) {
@@ -941,10 +941,10 @@ GGS__5B_formalInputParameterAST_5D_ GGS__5B__5B_formalInputParameterAST_5D__5D_:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B__5B_formalInputParameterAST_5D__5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
-                                                                       const GGS__5B_formalInputParameterAST_5D_ inValue,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) {
+void GGS__5B_initializerDescriptionAST_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+                                                                 const GGS_initializerDescriptionAST inValue,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inIndex.isValid ()) {
     const int32_t idx = int32_t (inIndex.u32 ()) ;
     if (idx >= mSharedArray.count ()) {
@@ -962,46 +962,135 @@ void GGS__5B__5B_formalInputParameterAST_5D__5D_::writeSubscript__3F_ (const GGS
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B__5B_formalInputParameterAST_5D__5D_
+// Down Enumerator for @_5B_initializerDescriptionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_::DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_ (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inOperand) :
+DownEnumerator__5B_initializerDescriptionAST_5D_::DownEnumerator__5B_initializerDescriptionAST_5D_ (const GGS__5B_initializerDescriptionAST_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (inOperand.mSharedArray.count () - 1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalInputParameterAST_5D_ DownEnumerator__5B__5B_formalInputParameterAST_5D__5D_::current (LOCATION_ARGS) const {
+GGS_initializerDescriptionAST DownEnumerator__5B_initializerDescriptionAST_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B__5B_formalInputParameterAST_5D__5D_
+// Up Enumerator for @_5B_initializerDescriptionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_::UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_ (const GGS__5B__5B_formalInputParameterAST_5D__5D_ & inOperand) :
+UpEnumerator__5B_initializerDescriptionAST_5D_::UpEnumerator__5B_initializerDescriptionAST_5D_ (const GGS__5B_initializerDescriptionAST_5D_ & inOperand) :
 mSharedArray (inOperand.mSharedArray),
 mCurrent (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalInputParameterAST_5D_ UpEnumerator__5B__5B_formalInputParameterAST_5D__5D_::current (LOCATION_ARGS) const {
+GGS_initializerDescriptionAST UpEnumerator__5B_initializerDescriptionAST_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [[formalInputParameterAST]] generic code implementation
+// @" + [initializerDescriptionAST] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_formalInputParameterAST_5D__5D_ ("[[formalInputParameterAST]]",
-                                                                                            nullptr) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_initializerDescriptionAST_5D_ ("[initializerDescriptionAST]",
+                                                                                      nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS__5B__5B_formalInputParameterAST_5D__5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B__5B_formalInputParameterAST_5D__5D_ ;
+const GALGAS_TypeDescriptor * GGS__5B_initializerDescriptionAST_5D_::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS__5B_initializerDescriptionAST_5D_ ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_initializerDescriptionAST::GGS_initializerDescriptionAST (void) :
+mProperty_args (),
+mProperty_hasCompilerArg () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_initializerDescriptionAST::GGS_initializerDescriptionAST (const GGS_initializerDescriptionAST & inSource) :
+mProperty_args (inSource.mProperty_args),
+mProperty_hasCompilerArg (inSource.mProperty_hasCompilerArg) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_initializerDescriptionAST & GGS_initializerDescriptionAST::operator = (const GGS_initializerDescriptionAST & inSource) {
+  mProperty_args = inSource.mProperty_args ;
+  mProperty_hasCompilerArg = inSource.mProperty_hasCompilerArg ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_initializerDescriptionAST GGS_initializerDescriptionAST::init_21_args_21_hasCompilerArg (const GGS__5B_formalInputParameterAST_5D_ & in_args,
+                                                                                             const GGS_bool & in_hasCompilerArg,
+                                                                                             Compiler * inCompiler
+                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_initializerDescriptionAST result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_args = in_args ;
+  result.mProperty_hasCompilerArg = in_hasCompilerArg ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_initializerDescriptionAST::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_initializerDescriptionAST::GGS_initializerDescriptionAST (const GGS__5B_formalInputParameterAST_5D_ & inOperand0,
+                                                              const GGS_bool & inOperand1) :
+mProperty_args (inOperand0),
+mProperty_hasCompilerArg (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_initializerDescriptionAST::isValid (void) const {
+  return mProperty_args.isValid () && mProperty_hasCompilerArg.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_initializerDescriptionAST::drop (void) {
+  mProperty_args.drop () ;
+  mProperty_hasCompilerArg.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_initializerDescriptionAST::description (String & ioString,
+                                                 const int32_t inIndentation) const {
+  ioString.appendCString ("<struct @initializerDescriptionAST:") ;
+  if (! isValid ()) {
+    ioString.appendCString (" not built") ;
+  }else{
+    mProperty_args.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_hasCompilerArg.description (ioString, inIndentation+1) ;
+  }
+  ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + initializerDescriptionAST generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerDescriptionAST ("initializerDescriptionAST",
+                                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_initializerDescriptionAST::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_initializerDescriptionAST ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2526,7 +2615,7 @@ const GALGAS_TypeDescriptor * GGS_u_36__34_PredefinedTypeAST::staticTypeDescript
 GGS_typeKindEnum cPtr_predefinedTypeAST::getter_typeKind (Compiler */* inCompiler */
                                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_typeKindEnum result ; // Returned variable
-  result = GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("all-predefined-types.galgas4", 77)) ;
+  result = GGS_typeKindEnum::class_func_valueType (SOURCE_FILE ("all-predefined-types.galgas4", 84)) ;
 //---
   return result ;
 }
@@ -2563,10 +2652,11 @@ GGS_string callExtensionGetter_cppDeclarationString (const cPtr_predefinedTypeAS
 //   Extension func @predefinedTypeAST.initializers
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ cPtr_predefinedTypeAST::getter_initializers (Compiler * inCompiler
-                                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ; // Returned variable
-  result = GGS__5B__5B_formalInputParameterAST_5D__5D_::init (inCompiler COMMA_HERE) ;
+GGS__5B_initializerDescriptionAST_5D_ cPtr_predefinedTypeAST::getter_initializers (Compiler * inCompiler
+                                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS__5B_initializerDescriptionAST_5D_ result ; // Returned variable
+  GGS__5B_initializerDescriptionAST_5D_ temp_0 = GGS__5B_initializerDescriptionAST_5D_::init (inCompiler COMMA_SOURCE_FILE ("all-predefined-types.galgas4", 94)) ;
+  result = temp_0 ;
 //---
   return result ;
 }
@@ -2575,10 +2665,10 @@ GGS__5B__5B_formalInputParameterAST_5D__5D_ cPtr_predefinedTypeAST::getter_initi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B__5B_formalInputParameterAST_5D__5D_ callExtensionGetter_initializers (const cPtr_predefinedTypeAST * inObject,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) {
-  GGS__5B__5B_formalInputParameterAST_5D__5D_ result ;
+GGS__5B_initializerDescriptionAST_5D_ callExtensionGetter_initializers (const cPtr_predefinedTypeAST * inObject,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) {
+  GGS__5B_initializerDescriptionAST_5D_ result ;
   if (nullptr != inObject) {
     result = inObject->getter_initializers (inCompiler COMMA_THERE) ;
   }

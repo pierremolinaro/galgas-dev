@@ -99,12 +99,12 @@ final class @superInitInstructionAST : @semanticInstructionAST {
       //--- Check super initializer is defined
         let superClassInitializerMap = superTypeDefinition.initializerMap
         let signature = @lstring (self.mActualParameterList.initializerSignature, self.mInstructionLocation)
-        superClassInitializerMap.searchKey (signature, ?let formalSignature)
+        superClassInitializerMap.searchKey (signature, ?let formalSignature, ?hasCompilerArgument: *)
       //--- Mark all super properties are defined
         for superProperty in superTypeDefinition.allTypedPropertyList do
           if superProperty.initialization == .none then
-            !?ioVariableMap.searchForWriteAccess
-              (@("self." + superProperty.name, self.mInstructionLocation),
+            !?ioVariableMap.searchForWriteAccess (
+              @("self." + superProperty.name, self.mInstructionLocation),
               ?3*
             )
           end

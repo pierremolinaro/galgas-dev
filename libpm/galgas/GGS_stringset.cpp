@@ -74,7 +74,7 @@ GGS_stringset GGS_stringset::operator_and (const GGS_stringset & inOperand
                                            COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_stringset::init (nullptr COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;
     const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
     int32_t idx1 = 0 ;
@@ -233,7 +233,7 @@ ComparisonResult GGS_stringset::objectCompare (const GGS_stringset & inOperand) 
 //MARK: Constructors
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_stringset GGS_stringset::init (LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
   return result ;
@@ -241,8 +241,7 @@ GGS_stringset GGS_stringset::init (Compiler * COMMA_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString,
-                                             Compiler * /* inCompiler */
+GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString
                                              COMMA_LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
@@ -252,8 +251,7 @@ GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init_21_stringArray (const GGS__5B_string_5D_ & inStringArray,
-                                                  Compiler * /* inCompiler */
+GGS_stringset GGS_stringset::init_21_stringArray (const GGS__5B_string_5D_ & inStringArray
                                                   COMMA_LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
@@ -267,8 +265,7 @@ GGS_stringset GGS_stringset::init_21_stringArray (const GGS__5B_string_5D_ & inS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init_21_lstringArray (const GGS__5B_lstring_5D_ & inStringArray,
-                                                   Compiler * /* inCompiler */
+GGS_stringset GGS_stringset::init_21_lstringArray (const GGS__5B_lstring_5D_ & inStringArray
                                                    COMMA_LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;

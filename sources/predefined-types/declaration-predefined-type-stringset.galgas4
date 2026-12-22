@@ -32,17 +32,26 @@ final class @stringsetPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [[@formalInputParameterAST]] {
-    let defaultInitializer = [@formalInputParameterAST] ()
-    let initializerFromString = [@formalInputParameterAST] [
-      @("string".nowhere, "string".nowhere, "inString".nowhere, false, true)
-    ]
-    let initializerFromStringArray = [@formalInputParameterAST] [
-      @("stringArray".nowhere, makeArrayTypeLName ("string".nowhere), "inStringArray".nowhere, false, true)
-    ]
-    let initializerFromLStringArray = [@formalInputParameterAST] [
-      @("lstringArray".nowhere, "[lstring]".nowhere, "inLStringArray".nowhere, false, true)
-    ]
+  override func initializers () -> [@initializerDescriptionAST] {
+    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
+    let initializerFromString = @initializerDescriptionAST (
+      !args: [
+        @("string".nowhere, "string".nowhere, "inString".nowhere, false, true)
+      ],
+      !hasCompilerArg: false
+    )
+    let initializerFromStringArray = @initializerDescriptionAST (
+      !args: [
+        @("stringArray".nowhere, makeArrayTypeLName ("string".nowhere), "inStringArray".nowhere, false, true)
+      ],
+      !hasCompilerArg: false
+    )
+    let initializerFromLStringArray = @initializerDescriptionAST (
+      !args: [
+        @("lstringArray".nowhere, "[lstring]".nowhere, "inLStringArray".nowhere, false, true)
+      ],
+      !hasCompilerArg: false
+    )
     result = [defaultInitializer, initializerFromString, initializerFromStringArray, initializerFromLStringArray]
   }
 

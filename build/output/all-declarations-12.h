@@ -1330,6 +1330,7 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
                                                                      const class GGS__5B_actualParameterAST_5D_ & inOperand2,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_superMethodCallInstructionAST & inOperand) const ;
 

@@ -269,7 +269,6 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
   //--- Initializers
     var @initializerMap initializerMap = @()
     for initializer in self.externTypeInitializerList do
-//      !?ioTypeMap makeEntry !initializer.mResultTypeName ?let returnedTypeEntry]
     //---
       var [@functionSignatureElement] arguments = @()
       for parameter in initializer do
@@ -278,7 +277,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
       end
     //---
       let initializerName = @lstring (initializer.initializerSignature, self.mExternTypeName)
-      !?initializerMap.insertKey (initializerName, arguments)
+      !?initializerMap.insertKey (initializerName, arguments, !hasCompilerArgument: true)
     end
   //--- Getters
     for aGetter in self.mExternTypeGetterList do

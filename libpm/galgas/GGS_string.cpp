@@ -151,8 +151,7 @@ void GGS_string::incIndentation (const int32_t inIndendation) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_string::init_21_repeating_21_count (const GGS_string & inString,
-                                                   const GGS_u_33__32_ & inCount,
-                                                   Compiler * /* inCompiler */
+                                                   const GGS_u_33__32_ & inCount
                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
   if (inString.isValid () && inCount.isValid ()) {

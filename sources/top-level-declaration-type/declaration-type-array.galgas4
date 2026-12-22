@@ -179,9 +179,10 @@ final class @arrayTypeDeclarationAST : @semanticDeclarationAST {
   //--- Add initializer without argument
     var @initializerMap initializerMap = @()
     let [@functionSignatureElement] emptyArgumentList = @()
-    !?initializerMap.insertKey
-      (@(emptyArgumentList.initializerSignature, self.arrayTypeName),
-      emptyArgumentList
+    !?initializerMap.insertKey (
+      @(emptyArgumentList.initializerSignature, self.arrayTypeName),
+      emptyArgumentList,
+      !hasCompilerArgument: true
     )
   //--- Read subcript
     var @readSubscriptMap readSubscriptMap = @()

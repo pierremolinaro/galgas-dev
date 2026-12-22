@@ -26,11 +26,14 @@ final class @dataPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [[@formalInputParameterAST]] {
-    let defaultInitializer = [@formalInputParameterAST] ()
-    let initializerFromString = [@formalInputParameterAST] [
-      @("contentsAtPath".nowhere, "string".nowhere, "inPath".nowhere, false, true)
-    ]
+  override func initializers () -> [@initializerDescriptionAST] {
+    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
+    let initializerFromString = @initializerDescriptionAST (
+      !args: [
+        @("contentsAtPath".nowhere, "string".nowhere, "inPath".nowhere, false, true)
+      ],
+      !hasCompilerArg: true
+    )
     result = [defaultInitializer, initializerFromString]
   }
 

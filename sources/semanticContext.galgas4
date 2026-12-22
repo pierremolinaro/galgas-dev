@@ -407,7 +407,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
         !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let typeIndex)
         formalArgumentList ++= @(formal.mFormalSelector, typeIndex, formal.mFormalArgumentName.string, formal.mIsConstant)
       end
-      !?ioInitializerMap.insertKey (initializer.lkey, formalArgumentList)
+      !?ioInitializerMap.insertKey (initializer.lkey, formalArgumentList, !hasCompilerArgument: true)
     end
   end
 }

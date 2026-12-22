@@ -343,7 +343,7 @@ GGS_string GGS_application::class_func_galgasVersionString (UNUSED_LOCATION_ARGS
 //--------------------------------------------------------------------------------------------------*
 
 GGS_stringset GGS_application::class_func_keywordIdentifierSet (LOCATION_ARGS) {
-  GGS_stringset result = GGS_stringset::init (nullptr COMMA_THERE) ;
+  GGS_stringset result = GGS_stringset::init (THERE) ;
   GenericUniqueArray <String> list ;
   LexiqueIntrospection::getKeywordListNames (list) ;
   for (int32_t i=0 ; i < list.count () ; i++) {

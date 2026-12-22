@@ -128,7 +128,8 @@ override proc @dictionaryDeclarationAST.enterDeclarationInSemanticContext (
   let [@functionSignatureElement] emptyArgumentList = @()
   !?initializerMap.insertKey (
     @(emptyArgumentList.initializerSignature, self.dictionaryTypeName),
-    emptyArgumentList
+    emptyArgumentList,
+    !hasCompilerArgument: true
   )
 //--- Add extensions
   var @instanceMethodMap instanceMethodMap = @()

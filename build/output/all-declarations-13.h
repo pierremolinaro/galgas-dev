@@ -379,6 +379,7 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_XcodeProjectDescriptor init (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -690,6 +691,7 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
                                                                       const class GGS_string & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_38_PredefinedTypeAST & inOperand) const ;
 
@@ -1091,6 +1093,7 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
                                                                                                                                               const class GGS_string & inOperand10,
                                                                                                                                               Compiler * inCompiler
                                                                                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_grammarForGeneration & inOperand) const ;
 
@@ -1271,6 +1274,7 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final : public AC_GALGAS_roo
                                                                                  const class GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -1387,6 +1391,7 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
 //--------------------------------- Initializers
   public: static GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis init (Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis inOperand,
                                     Compiler * inCompiler
@@ -1532,6 +1537,7 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
                                                                       const class GGS_semanticExpressionForGeneration & inOperand1,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_outputActualParameterForGeneration & inOperand) const ;
 
@@ -1645,6 +1651,7 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
                                                                                    const class GGS__5B_unifiedTypeMapEntry_5D_ & inOperand3,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_outputInputActualParameterForGeneration & inOperand) const ;
 
@@ -1761,6 +1768,7 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
                                                                          const class GGS__5B__32_string_5D_ & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_inputActualParameterForGeneration & inOperand) const ;
 
@@ -1874,6 +1882,7 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
                                                                         const class GGS__5B__32_string_5D_ & inOperand2,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_inputJokerParameterForGeneration & inOperand) const ;
 

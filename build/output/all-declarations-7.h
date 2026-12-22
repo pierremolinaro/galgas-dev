@@ -34,6 +34,7 @@ class GGS_literalStringExpressionAST : public GGS_semanticExpressionAST {
                                                               const class GGS__5B_string_5D_ & inOperand1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_literalStringExpressionAST & inOperand) const ;
 
@@ -142,6 +143,7 @@ class GGS_literalStringExpressionForGeneration : public GGS_semanticExpressionFo
                                                                             const class GGS_string & inOperand2,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_literalStringExpressionForGeneration & inOperand) const ;
 
@@ -246,6 +248,7 @@ class GGS_unaryMinusExpressionAST : public GGS_semanticExpressionAST {
                                                            const class GGS_semanticExpressionAST & inOperand1,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_unaryMinusExpressionAST & inOperand) const ;
 
@@ -354,6 +357,7 @@ class GGS_unaryMinusExpressionForGeneration : public GGS_semanticExpressionForGe
                                                                          const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_unaryMinusExpressionForGeneration & inOperand) const ;
 
@@ -458,6 +462,7 @@ class GGS_notExpressionAST : public GGS_semanticExpressionAST {
                                                     const class GGS_semanticExpressionAST & inOperand1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_notExpressionAST & inOperand) const ;
 
@@ -566,6 +571,7 @@ class GGS_notExpressionForGeneration : public GGS_semanticExpressionForGeneratio
                                                                   const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_notExpressionForGeneration & inOperand) const ;
 
@@ -670,6 +676,7 @@ class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
                                                                    const class GGS_semanticExpressionAST & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_unaryWrappingMinusExpressionAST & inOperand) const ;
 
@@ -778,6 +785,7 @@ class GGS_unaryWrappingMinusExpressionForGeneration : public GGS_semanticExpress
                                                                                  const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_unaryWrappingMinusExpressionForGeneration & inOperand) const ;
 
@@ -882,6 +890,7 @@ class GGS_filewrapperInExpressionAST : public GGS_semanticExpressionAST {
                                                               const class GGS_lstring & inOperand1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_filewrapperInExpressionAST & inOperand) const ;
 
@@ -999,6 +1008,7 @@ class GGS_filewrapperStaticPathInExpressionForGeneration : public GGS_semanticEx
                                                                                                   const class GGS_bool & inOperand5,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_filewrapperStaticPathInExpressionForGeneration & inOperand) const ;
 
@@ -1115,6 +1125,7 @@ class GGS_initializerCallAST : public GGS_semanticExpressionAST {
                                                           const class GGS_location & inOperand2,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_initializerCallAST & inOperand) const ;
 
@@ -1218,17 +1229,21 @@ class GGS_initializerCallForGeneration : public GGS_semanticExpressionForGenerat
 
   public: class GGS__5B_semanticExpressionForGeneration_5D_ readProperty_mEffectiveParameterList (void) const ;
 
+  public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
+
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_initializerCallForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                        const class GGS_location & inOperand1,
-                                                                        const class GGS_string & inOperand2,
-                                                                        const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand3,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
+  public: static GGS_initializerCallForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+                                                                            const class GGS_location & inOperand1,
+                                                                            const class GGS_string & inOperand2,
+                                                                            const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand3,
+                                                                            const class GGS_bool & inOperand4,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_initializerCallForGeneration & inOperand) const ;
 
@@ -1265,11 +1280,12 @@ class cPtr_initializerCallForGeneration : public cPtr_semanticExpressionForGener
   #endif
 
 //--------------------------------- Initializers
-  public: void initializerCallForGeneration_init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
-                                                                  const class GGS_location & inOperand1,
-                                                                  const class GGS_string & inOperand2,
-                                                                  const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand3,
-                                                                  Compiler * inCompiler) ;
+  public: void initializerCallForGeneration_init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
+                                                                      const class GGS_location & inOperand1,
+                                                                      const class GGS_string & inOperand2,
+                                                                      const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand3,
+                                                                      const class GGS_bool & inOperand4,
+                                                                      Compiler * inCompiler) ;
 
 
 //--- Extension proc generateExpression
@@ -1284,6 +1300,7 @@ class cPtr_initializerCallForGeneration : public cPtr_semanticExpressionForGener
 //--- Properties
   public: GGS_string mProperty_initializerName ;
   public: GGS__5B_semanticExpressionForGeneration_5D_ mProperty_mEffectiveParameterList ;
+  public: GGS_bool mProperty_mHasCompilerArgument ;
 
 
 //--- Default constructor
@@ -1294,6 +1311,7 @@ class cPtr_initializerCallForGeneration : public cPtr_semanticExpressionForGener
                                              const GGS_location & in_mLocation,
                                              const GGS_string & in_initializerName,
                                              const GGS__5B_semanticExpressionForGeneration_5D_ & in_mEffectiveParameterList,
+                                             const GGS_bool & in_mHasCompilerArgument,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
@@ -1339,6 +1357,7 @@ class GGS_multiplicationExpressionAST : public GGS_semanticExpressionAST {
                                                                    const class GGS_semanticExpressionAST & inOperand2,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_multiplicationExpressionAST & inOperand) const ;
 
@@ -1454,6 +1473,7 @@ class GGS_multiplicationExpressionNoOverflowAST : public GGS_semanticExpressionA
                                                                              const class GGS_semanticExpressionAST & inOperand2,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_multiplicationExpressionNoOverflowAST & inOperand) const ;
 
@@ -1569,6 +1589,7 @@ class GGS_divisionExpressionAST : public GGS_semanticExpressionAST {
                                                              const class GGS_semanticExpressionAST & inOperand2,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_divisionExpressionAST & inOperand) const ;
 
@@ -1684,6 +1705,7 @@ class GGS_divisionExpressionNoOverflowAST : public GGS_semanticExpressionAST {
                                                                        const class GGS_semanticExpressionAST & inOperand2,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_divisionExpressionNoOverflowAST & inOperand) const ;
 
@@ -1799,6 +1821,7 @@ class GGS_moduloExpressionAST : public GGS_semanticExpressionAST {
                                                            const class GGS_semanticExpressionAST & inOperand2,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_moduloExpressionAST & inOperand) const ;
 
@@ -1908,6 +1931,7 @@ class GGS_selfInExpressionAST : public GGS_semanticExpressionAST {
   public: static GGS_selfInExpressionAST init_21_ (const class GGS_location & inOperand0,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_selfInExpressionAST & inOperand) const ;
 
@@ -2013,6 +2037,7 @@ class GGS_selfInExpressionForGeneration : public GGS_semanticExpressionForGenera
                                                                      const class GGS_string & inOperand2,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_selfInExpressionForGeneration & inOperand) const ;
 
@@ -2114,6 +2139,7 @@ class GGS_trueExpressionAST : public GGS_semanticExpressionAST {
   public: static GGS_trueExpressionAST init_21_ (const class GGS_location & inOperand0,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_trueExpressionAST & inOperand) const ;
 
@@ -2217,6 +2243,7 @@ class GGS_falseExpressionAST : public GGS_semanticExpressionAST {
   public: static GGS_falseExpressionAST init_21_ (const class GGS_location & inOperand0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_falseExpressionAST & inOperand) const ;
 
@@ -2319,6 +2346,7 @@ class GGS_trueExpressionForGeneration : public GGS_semanticExpressionForGenerati
                                                                const class GGS_location & inOperand1,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_trueExpressionForGeneration & inOperand) const ;
 
@@ -2419,6 +2447,7 @@ class GGS_falseExpressionForGeneration : public GGS_semanticExpressionForGenerat
                                                                 const class GGS_location & inOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_falseExpressionForGeneration & inOperand) const ;
 
@@ -2528,6 +2557,7 @@ class GGS_unaryPlusExpressionAST : public GGS_semanticExpressionAST {
                                                           const class GGS_semanticExpressionAST & inOperand1,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_unaryPlusExpressionAST & inOperand) const ;
 
@@ -2640,6 +2670,7 @@ class GGS_asCastingInExpressionAST : public GGS_semanticExpressionAST {
                                                                 const class GGS_lstring & inOperand2,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_asCastingInExpressionAST & inOperand) const ;
 
@@ -2755,6 +2786,7 @@ class GGS_testDynamicClassInExpressionAST : public GGS_semanticExpressionAST {
                                                                        const class GGS_lstring & inOperand2,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_testDynamicClassInExpressionAST & inOperand) const ;
 
@@ -2869,6 +2901,7 @@ class GGS_testDynamicClassInExpressionForGeneration : public GGS_semanticExpress
                                                                                      const class GGS_unifiedTypeMapEntry & inOperand3,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_testDynamicClassInExpressionForGeneration & inOperand) const ;
 
@@ -2981,6 +3014,7 @@ class GGS_asCastingInExpressionForGeneration : public GGS_semanticExpressionForG
                                                                                   const class GGS_unifiedTypeMapEntry & inOperand4,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_asCastingInExpressionForGeneration & inOperand) const ;
 
@@ -3094,6 +3128,7 @@ class GGS_rightShiftExpressionAST : public GGS_semanticExpressionAST {
                                                                const class GGS_semanticExpressionAST & inOperand2,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_rightShiftExpressionAST & inOperand) const ;
 
@@ -3209,6 +3244,7 @@ class GGS_leftShiftExpressionAST : public GGS_semanticExpressionAST {
                                                               const class GGS_semanticExpressionAST & inOperand2,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_leftShiftExpressionAST & inOperand) const ;
 
@@ -3324,6 +3360,7 @@ class GGS_addExpressionAST : public GGS_semanticExpressionAST {
                                                         const class GGS_semanticExpressionAST & inOperand2,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_addExpressionAST & inOperand) const ;
 
@@ -3439,6 +3476,7 @@ class GGS_addExpressionNoOverflowAST : public GGS_semanticExpressionAST {
                                                                   const class GGS_semanticExpressionAST & inOperand2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_addExpressionNoOverflowAST & inOperand) const ;
 
@@ -3554,6 +3592,7 @@ class GGS_subExpressionAST : public GGS_semanticExpressionAST {
                                                         const class GGS_semanticExpressionAST & inOperand2,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_subExpressionAST & inOperand) const ;
 
@@ -3669,6 +3708,7 @@ class GGS_subExpressionNoOverflowAST : public GGS_semanticExpressionAST {
                                                                   const class GGS_semanticExpressionAST & inOperand2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_subExpressionNoOverflowAST & inOperand) const ;
 
@@ -3917,6 +3957,7 @@ class GGS_binaryOperatorExpressionForGeneration : public GGS_semanticExpressionF
                                                                                      const class GGS_semanticExpressionForGeneration & inOperand4,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_binaryOperatorExpressionForGeneration & inOperand) const ;
 
@@ -4030,6 +4071,7 @@ class GGS_orExpressionAST : public GGS_semanticExpressionAST {
                                                        const class GGS_semanticExpressionAST & inOperand2,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_orExpressionAST & inOperand) const ;
 
@@ -4145,6 +4187,7 @@ class GGS_orShortExpressionAST : public GGS_semanticExpressionAST {
                                                             const class GGS_semanticExpressionAST & inOperand2,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_orShortExpressionAST & inOperand) const ;
 
@@ -4260,6 +4303,7 @@ class GGS_xorExpressionAST : public GGS_semanticExpressionAST {
                                                         const class GGS_semanticExpressionAST & inOperand2,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_xorExpressionAST & inOperand) const ;
 
@@ -4375,6 +4419,7 @@ class GGS_closedSliceExpressionAST : public GGS_semanticExpressionAST {
                                                                 const class GGS_semanticExpressionAST & inOperand2,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_closedSliceExpressionAST & inOperand) const ;
 
@@ -4490,6 +4535,7 @@ class GGS_openedSliceExpressionAST : public GGS_semanticExpressionAST {
                                                                 const class GGS_semanticExpressionAST & inOperand2,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_openedSliceExpressionAST & inOperand) const ;
 
@@ -4604,6 +4650,7 @@ class GGS_orShortExpressionForGeneration : public GGS_semanticExpressionForGener
                                                                           const class GGS_semanticExpressionForGeneration & inOperand3,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_orShortExpressionForGeneration & inOperand) const ;
 
@@ -4713,6 +4760,7 @@ class GGS_openedSliceExpressionForGeneration : public GGS_semanticExpressionForG
                                                                               const class GGS_semanticExpressionForGeneration & inOperand3,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_openedSliceExpressionForGeneration & inOperand) const ;
 
@@ -4822,6 +4870,7 @@ class GGS_closedSliceExpressionForGeneration : public GGS_semanticExpressionForG
                                                                               const class GGS_semanticExpressionForGeneration & inOperand3,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_closedSliceExpressionForGeneration & inOperand) const ;
 
@@ -4932,6 +4981,7 @@ class GGS_structPropertyAccessExpressionAST : public GGS_semanticExpressionAST {
                                                                          const class GGS_lstring & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_structPropertyAccessExpressionAST & inOperand) const ;
 
@@ -5046,6 +5096,7 @@ class GGS_propertyAccessExpressionForGeneration : public GGS_semanticExpressionF
                                                                                  const class GGS_string & inOperand3,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_propertyAccessExpressionForGeneration & inOperand) const ;
 
@@ -5156,6 +5207,7 @@ class GGS_subcriptReadAccessExpressionAST : public GGS_semanticExpressionAST {
                                                                        const class GGS_location & inOperand2,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_subcriptReadAccessExpressionAST & inOperand) const ;
 
@@ -5273,6 +5325,7 @@ class GGS_subcriptReadAccessExpressionForGeneration : public GGS_semanticExpress
                                                                                          const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand4,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_subcriptReadAccessExpressionForGeneration & inOperand) const ;
 
@@ -5383,6 +5436,7 @@ class GGS_tildeExpressionAST : public GGS_semanticExpressionAST {
                                                       const class GGS_semanticExpressionAST & inOperand1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_tildeExpressionAST & inOperand) const ;
 
@@ -5491,6 +5545,7 @@ class GGS_tildeExpressionForGeneration : public GGS_semanticExpressionForGenerat
                                                                     const class GGS_semanticExpressionForGeneration & inOperand2,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_tildeExpressionForGeneration & inOperand) const ;
 
@@ -5702,6 +5757,7 @@ class GGS_comparisonExpressionAST : public GGS_semanticExpressionAST {
                                                                    const class GGS_semanticExpressionAST & inOperand3,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_comparisonExpressionAST & inOperand) const ;
 
@@ -5822,6 +5878,7 @@ class GGS_comparisonExpressionForGeneration : public GGS_semanticExpressionForGe
                                                                                  const class GGS_semanticExpressionForGeneration & inOperand4,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_comparisonExpressionForGeneration & inOperand) const ;
 
@@ -5929,6 +5986,7 @@ class GGS_literalDoubleExpressionAST : public GGS_semanticExpressionAST {
   public: static GGS_literalDoubleExpressionAST init_21_ (const class GGS_lf_36__34_ & inOperand0,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_literalDoubleExpressionAST & inOperand) const ;
 
@@ -6034,6 +6092,7 @@ class GGS_literalDoubleExpressionForGeneration : public GGS_semanticExpressionFo
                                                                             const class GGS_f_36__34_ & inOperand2,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_literalDoubleExpressionForGeneration & inOperand) const ;
 
@@ -6138,6 +6197,7 @@ class GGS_functionCallExpressionAST : public GGS_semanticExpressionAST {
                                                              const class GGS__5B_actualOutputArgumentAST_5D_ & inOperand1,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_functionCallExpressionAST & inOperand) const ;
 
@@ -6249,6 +6309,7 @@ class GGS_functionCallExpressionForGeneration : public GGS_semanticExpressionFor
                                                                                const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand3,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_functionCallExpressionForGeneration & inOperand) const ;
 
@@ -6359,6 +6420,7 @@ class GGS_andShortExpressionAST : public GGS_semanticExpressionAST {
                                                              const class GGS_semanticExpressionAST & inOperand2,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_andShortExpressionAST & inOperand) const ;
 
@@ -6474,6 +6536,7 @@ class GGS_andExpressionAST : public GGS_semanticExpressionAST {
                                                         const class GGS_semanticExpressionAST & inOperand2,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_andExpressionAST & inOperand) const ;
 
@@ -6588,6 +6651,7 @@ class GGS_andShortExpressionForGeneration : public GGS_semanticExpressionForGene
                                                                            const class GGS_semanticExpressionForGeneration & inOperand3,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_andShortExpressionForGeneration & inOperand) const ;
 
@@ -6701,6 +6765,7 @@ class GGS_ifExpressionAST : public GGS_semanticExpressionAST {
                                                            const class GGS_semanticExpressionAST & inOperand3,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ifExpressionAST & inOperand) const ;
 
@@ -6821,6 +6886,7 @@ class GGS_ifExpressionForGeneration : public GGS_semanticExpressionForGeneration
                                                                          const class GGS_semanticExpressionForGeneration & inOperand4,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ifExpressionForGeneration & inOperand) const ;
 
@@ -6928,6 +6994,7 @@ class GGS_nilExpressionAST : public GGS_semanticExpressionAST {
   public: static GGS_nilExpressionAST init_21_ (const class GGS_location & inOperand0,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_nilExpressionAST & inOperand) const ;
 
@@ -7030,6 +7097,7 @@ class GGS_nilExpressionForGeneration : public GGS_semanticExpressionForGeneratio
                                                               const class GGS_location & inOperand1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_nilExpressionForGeneration & inOperand) const ;
 
@@ -7137,6 +7205,7 @@ class GGS_getterCallExpressionAST : public GGS_semanticExpressionAST {
                                                                    const class GGS_location & inOperand3,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_getterCallExpressionAST & inOperand) const ;
 
@@ -7266,6 +7335,7 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
                                                                                              const class GGS_bool & inOperand7,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_getterCallExpressionForGeneration & inOperand) const ;
 
@@ -7395,6 +7465,7 @@ class GGS_externFunctionDeclarationAST : public GGS_semanticDeclarationAST {
                                                                                                                 const class GGS_bool & inOperand5,
                                                                                                                 Compiler * inCompiler
                                                                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_externFunctionDeclarationAST & inOperand) const ;
 
@@ -7540,6 +7611,7 @@ class GGS_functionPrototypeDeclarationForGeneration : public GGS_semanticDeclara
                                                                                                                                                const class GGS_unifiedTypeMapEntry & inOperand5,
                                                                                                                                                Compiler * inCompiler
                                                                                                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_functionPrototypeDeclarationForGeneration & inOperand) const ;
 
@@ -7665,6 +7737,7 @@ class GGS_overridingExtensionGetterAST : public GGS_semanticDeclarationAST {
                                                                                                 const class GGS_location & inOperand6,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_overridingExtensionGetterAST & inOperand) const ;
 
@@ -7843,6 +7916,7 @@ class GGS_overrideExtensionGetterForGeneration : public GGS_semanticDeclarationW
                                                                                                                                                               const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand10,
                                                                                                                                                               Compiler * inCompiler
                                                                                                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_overrideExtensionGetterForGeneration & inOperand) const ;
 
@@ -7984,6 +8058,7 @@ class GGS_globalConstantDeclarationAST : public GGS_semanticDeclarationAST {
                                                                                                          const class GGS_bool & inOperand6,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_globalConstantDeclarationAST & inOperand) const ;
 
@@ -8135,6 +8210,7 @@ class GGS_globalConstantDeclarationForGeneration : public GGS_semanticDeclaratio
                                                                                                                                                 const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand6,
                                                                                                                                                 Compiler * inCompiler
                                                                                                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_globalConstantDeclarationForGeneration & inOperand) const ;
 
@@ -8260,6 +8336,7 @@ class GGS_abstractExtensionMethodAST : public GGS_semanticDeclarationAST {
                                                                                   const class GGS__5B_formalParameterAST_5D_ & inOperand3,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_abstractExtensionMethodAST & inOperand) const ;
 
@@ -8414,6 +8491,7 @@ class GGS_abstractExtensionMethodForGeneration : public GGS_semanticDeclarationW
                                                                                                                                           const class GGS__5B_formalParameterForGeneration_5D_ & inOperand5,
                                                                                                                                           Compiler * inCompiler
                                                                                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_abstractExtensionMethodForGeneration & inOperand) const ;
 
@@ -8536,6 +8614,7 @@ class GGS_overridingAbstractExtensionMethodAST : public GGS_semanticDeclarationA
                                                                                             const class GGS__5B_formalParameterAST_5D_ & inOperand3,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_overridingAbstractExtensionMethodAST & inOperand) const ;
 
@@ -8694,6 +8773,7 @@ class GGS_extensionSetterAST : public GGS_semanticDeclarationAST {
                                                                                   const class GGS_location & inOperand5,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_extensionSetterAST & inOperand) const ;
 
@@ -8860,6 +8940,7 @@ class GGS_extensionSetterForGeneration : public GGS_semanticDeclarationWithHeade
                                                                                                                                           const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand7,
                                                                                                                                           Compiler * inCompiler
                                                                                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_extensionSetterForGeneration & inOperand) const ;
 
@@ -8991,6 +9072,7 @@ class GGS_externProcedureDeclarationAST : public GGS_semanticDeclarationAST {
                                                                                                                       const class GGS_bool & inOperand4,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_externProcedureDeclarationAST & inOperand) const ;
 
@@ -9130,6 +9212,7 @@ class GGS_routinePrototypeDeclarationForGeneration : public GGS_semanticDeclarat
                                                                                                                                                             const class GGS__5B_formalParameterForGeneration_5D_ & inOperand4,
                                                                                                                                                             Compiler * inCompiler
                                                                                                                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_routinePrototypeDeclarationForGeneration & inOperand) const ;
 
@@ -9245,6 +9328,7 @@ class GGS_functionDeclarationAST : public GGS_externFunctionDeclarationAST {
                                                                                                                   const class GGS_location & inOperand7,
                                                                                                                   Compiler * inCompiler
                                                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_functionDeclarationAST & inOperand) const ;
 
@@ -9368,6 +9452,7 @@ class GGS_functionImplementationForGeneration : public GGS_functionPrototypeDecl
                                                                                                                                                  const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand7,
                                                                                                                                                  Compiler * inCompiler
                                                                                                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_functionImplementationForGeneration & inOperand) const ;
 
@@ -9488,6 +9573,7 @@ class GGS_initializerAST : public GGS_semanticDeclarationAST {
                                                                           const class GGS_location & inOperand4,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_initializerAST & inOperand) const ;
 
@@ -9636,6 +9722,7 @@ class GGS_extensionInitializerForGeneration : public GGS_semanticDeclarationWith
                                                                                                                                                const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand7,
                                                                                                                                                Compiler * inCompiler
                                                                                                                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_extensionInitializerForGeneration & inOperand) const ;
 
@@ -9768,6 +9855,7 @@ class GGS_extensionGetterAST : public GGS_semanticDeclarationAST {
                                                                                       const class GGS_location & inOperand6,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_extensionGetterAST & inOperand) const ;
 
@@ -9946,6 +10034,7 @@ class GGS_extensionGetterForGeneration : public GGS_semanticDeclarationWithHeade
                                                                                                                                                       const class GGS__5B_semanticInstructionForGeneration_5D_ & inOperand10,
                                                                                                                                                       Compiler * inCompiler
                                                                                                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_extensionGetterForGeneration & inOperand) const ;
 

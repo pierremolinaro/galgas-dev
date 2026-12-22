@@ -1435,10 +1435,10 @@ GGS_extensionMethodMapForGlobalCheckings::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionMethodMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -1811,10 +1811,10 @@ GGS_extensionSetterMapForGlobalCheckings::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionSetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -2187,10 +2187,10 @@ GGS_extensionGetterMapForGlobalCheckings::sortedInfoArray (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_extensionGetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                                       COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -11789,14 +11789,16 @@ const GALGAS_TypeDescriptor * GGS_classFunctionMap_2E_element_3F_::staticTypeDes
 
 GGS_initializerMap_2E_element::GGS_initializerMap_2E_element (void) :
 mProperty_lkey (),
-mProperty_mArgumentTypeList () {
+mProperty_mArgumentTypeList (),
+mProperty_hasCompilerArgument () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_initializerMap_2E_element::GGS_initializerMap_2E_element (const GGS_initializerMap_2E_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mArgumentTypeList (inSource.mProperty_mArgumentTypeList) {
+mProperty_mArgumentTypeList (inSource.mProperty_mArgumentTypeList),
+mProperty_hasCompilerArgument (inSource.mProperty_hasCompilerArgument) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11804,19 +11806,22 @@ mProperty_mArgumentTypeList (inSource.mProperty_mArgumentTypeList) {
 GGS_initializerMap_2E_element & GGS_initializerMap_2E_element::operator = (const GGS_initializerMap_2E_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mArgumentTypeList = inSource.mProperty_mArgumentTypeList ;
+  mProperty_hasCompilerArgument = inSource.mProperty_hasCompilerArgument ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_initializerMap_2E_element GGS_initializerMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                           const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_UNUSED_LOCATION_ARGS) {
+GGS_initializerMap_2E_element GGS_initializerMap_2E_element::init_21__21__21_hasCompilerArgument (const GGS_lstring & in_lkey,
+                                                                                                  const GGS__5B_functionSignatureElement_5D_ & in_mArgumentTypeList,
+                                                                                                  const GGS_bool & in_hasCompilerArgument,
+                                                                                                  Compiler * inCompiler
+                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_initializerMap_2E_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mArgumentTypeList = in_mArgumentTypeList ;
+  result.mProperty_hasCompilerArgument = in_hasCompilerArgument ;
   return result ;
 }
 
@@ -11828,15 +11833,17 @@ void GGS_initializerMap_2E_element::setInitializedProperties (Compiler * /* inCo
 //--------------------------------------------------------------------------------------------------
 
 GGS_initializerMap_2E_element::GGS_initializerMap_2E_element (const GGS_lstring & inOperand0,
-                                                              const GGS__5B_functionSignatureElement_5D_ & inOperand1) :
+                                                              const GGS__5B_functionSignatureElement_5D_ & inOperand1,
+                                                              const GGS_bool & inOperand2) :
 mProperty_lkey (inOperand0),
-mProperty_mArgumentTypeList (inOperand1) {
+mProperty_mArgumentTypeList (inOperand1),
+mProperty_hasCompilerArgument (inOperand2) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_initializerMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mArgumentTypeList.isValid () ;
+  return mProperty_lkey.isValid () && mProperty_mArgumentTypeList.isValid () && mProperty_hasCompilerArgument.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11844,6 +11851,7 @@ bool GGS_initializerMap_2E_element::isValid (void) const {
 void GGS_initializerMap_2E_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mArgumentTypeList.drop () ;
+  mProperty_hasCompilerArgument.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11857,6 +11865,8 @@ void GGS_initializerMap_2E_element::description (String & ioString,
     mProperty_lkey.description (ioString, inIndentation+1) ;
     ioString.appendCString (", ") ;
     mProperty_mArgumentTypeList.description (ioString, inIndentation+1) ;
+    ioString.appendCString (", ") ;
+    mProperty_hasCompilerArgument.description (ioString, inIndentation+1) ;
   }
   ioString.appendCString (">") ;
 }

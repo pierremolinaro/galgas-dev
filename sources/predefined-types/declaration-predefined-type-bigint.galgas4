@@ -26,8 +26,8 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func initializers () -> [[@formalInputParameterAST]] {
-    let defaultInitializer = [@formalInputParameterAST] ()
+  override func initializers () -> [@initializerDescriptionAST] {
+    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
     result = [defaultInitializer]
   }
 
