@@ -5,7 +5,7 @@
 
 static void routine_test_dictionary (void) {
   const int32_t TEST_SIZE = 1000 ;
-  GGS_stringset dictionary = GGS_stringset::class_func_emptySet (HERE) ;
+  GGS_stringset dictionary = GGS_stringset::init (HERE) ;
 //--- First insertion
   for (int32_t i=0 ; i<TEST_SIZE ; i++) {
     String s = stringWithSigned (i) ;
