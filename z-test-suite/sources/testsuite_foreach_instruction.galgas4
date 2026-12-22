@@ -90,7 +90,7 @@ proc testsuite_foreach_instruction() {
     println ("  do '" + key + "' (idx: " + idx.string + ")")
   end
   println ("--- begin of foreach instruction test 9")
-  var myData = @data.emptyData
+  var myData = @data ()
   !?myData.appendU8 (1)
   !?myData.appendU8 (2)
   !?myData.appendU8 (3)

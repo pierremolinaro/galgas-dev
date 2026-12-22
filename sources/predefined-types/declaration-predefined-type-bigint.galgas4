@@ -26,14 +26,20 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getClassFunctionMap
-    (?!@unifiedTypeMap ioUnifiedTypeMap,
-    !@classFunctionMap outMap ) {
+  override func initializers () -> [[@formalInputParameterAST]] {
+    let defaultInitializer = [@formalInputParameterAST] ()
+    result = [defaultInitializer]
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
+                                     !@classFunctionMap outMap) {
     outMap = @()
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !name:"zero",
+      !name: "zero",
       !resultTypeName:"bigint",
       !hasLexiqueArg:false
     )
@@ -41,9 +47,8 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getInstanceMethodMap
-    (?!@unifiedTypeMap ioUnifiedTypeMap,
-    !@instanceMethodMap outInstanceMethodMap ) {
+  override proc getInstanceMethodMap (?!@unifiedTypeMap ioUnifiedTypeMap,
+                                      !@instanceMethodMap outInstanceMethodMap ) {
     outInstanceMethodMap = @()
   //--- divide, floorDivide, ceilDivide
     !?ioUnifiedTypeMap.makeEntryFromString ("bigint", ?let bigIntType)
@@ -64,10 +69,8 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc getSetterMap
-    (?!@unifiedTypeMap ioUnifiedTypeMap,
-    !@setterMap outSetterMap
-  ) {
+  override proc getSetterMap (?!@unifiedTypeMap ioUnifiedTypeMap,
+                              !@setterMap outSetterMap) {
     outSetterMap = @()
     enterModifierWith2InputArguments (
       !?outSetterMap,

@@ -27,7 +27,14 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func initializers () -> [[@formalInputParameterAST]] {
-    result = [[@formalInputParameterAST] ()]
+    let defaultInitializer = [@formalInputParameterAST] ()
+    let initializerFromBit = [@formalInputParameterAST] [
+      @("bit".nowhere, "u32".nowhere, "inBitIndex".nowhere, false, true)
+    ]
+    let initializerFromPredicateString = [@formalInputParameterAST] [
+      @("predicateString".nowhere, "string".nowhere, "inPredicateString".nowhere, false, true)
+    ]
+    result = [defaultInitializer, initializerFromBit, initializerFromPredicateString]
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -40,71 +47,22 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func cppDeclarationString () -> @string {
-    result = """
-//--------------------------------------------------------------------------------------------------
-// @binaryset type
-//--------------------------------------------------------------------------------------------------
-
-#include "BinaryDecisionDiagram.h"
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_binaryset final : public AC_GALGAS_root {
-//--------------------------------- Private data members
-  private: bool mIsValid ;
-  private: BinaryDecisionDiagram mBDD ;
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
-  public: inline BinaryDecisionDiagram bddValue (void) const { return mBDD ; }
-
-//--------------------------------- Default constructor
-  public: GGS_binaryset (void) ;
-
-//--------------------------------- Native constructor
-  public: GGS_binaryset (const BinaryDecisionDiagram & inValue) ;
-
-"""
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                      !@classFunctionMap outMap ) {
+                                     !@classFunctionMap outMap ) {
     outMap = @()
-    enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !name:"binarySetWithBit",
-      !argTypeName:"u32",
-      !argName:"inBitIndex",
-      !resultTypeName:"binaryset",
-      !hasLexiqueArg:true
-    )
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !name:"emptyBinarySet",
+      !name:"empty",
       !resultTypeName:"binaryset",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !name:"fullBinarySet",
+      !name:"full",
       !resultTypeName:"binaryset",
       !hasLexiqueArg:false
-    )
-    enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !name:"binarySetWithPredicateString",
-      !argTypeName:"string",
-      !argName:"inPredicateString",
-      !resultTypeName:"binaryset",
-      !hasLexiqueArg:true
     )
     enterClassFunctionWith3Arguments (
       !?outMap,
@@ -117,7 +75,7 @@ class GGS_binaryset final : public AC_GALGAS_root {
       !argTypeName3:"u32",
       !argName3:"inRightFirstIndex",
       !resultTypeName:"binaryset",
-      !hasLexiqueArg:true
+      !hasLexiqueArg: true
     )
     enterClassFunctionWith3Arguments (
       !?outMap,
@@ -583,6 +541,37 @@ class GGS_binaryset final : public AC_GALGAS_root {
       !argName:"inTableSize",
       !compilerArgument:false
     )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func cppDeclarationString () -> @string {
+    result = """
+//--------------------------------------------------------------------------------------------------
+// @binaryset type
+//--------------------------------------------------------------------------------------------------
+
+#include "BinaryDecisionDiagram.h"
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_binaryset final : public AC_GALGAS_root {
+//--------------------------------- Private data members
+  private: bool mIsValid ;
+  private: BinaryDecisionDiagram mBDD ;
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
+  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline BinaryDecisionDiagram bddValue (void) const { return mBDD ; }
+
+//--------------------------------- Default constructor
+  public: GGS_binaryset (void) ;
+
+//--------------------------------- Native constructor
+  public: GGS_binaryset (const BinaryDecisionDiagram & inValue) ;
+
+"""
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

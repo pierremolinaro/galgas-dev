@@ -96,7 +96,7 @@ proc testsuite_for_instruction() {
   end
 
   println ("--- begin of for instruction test 9")
-  var data = @data.emptyData
+  var data = @data ()
   !?data.appendU8 (1)
   !?data.appendU8 (2)
   !?data.appendU8 (3)

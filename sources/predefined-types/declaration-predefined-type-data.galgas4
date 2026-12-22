@@ -27,30 +27,11 @@ final class @dataPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func initializers () -> [[@formalInputParameterAST]] {
-    result = [[@formalInputParameterAST] ()]
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
-                                       !@classFunctionMap outMap) {
-    outMap = @()
-    enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !name:"emptyData",
-      !resultTypeName: "data",
-      !hasLexiqueArg:false
-    )
-    enterClassFunctionWithArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !name:"dataWithContentsOfFile",
-      !argTypeName:"string",
-      !argName:"inFilePath",
-      !resultTypeName:"data",
-      !hasLexiqueArg:true
-    )
+    let defaultInitializer = [@formalInputParameterAST] ()
+    let initializerFromString = [@formalInputParameterAST] [
+      @("contentsAtPath".nowhere, "string".nowhere, "inPath".nowhere, false, true)
+    ]
+    result = [defaultInitializer, initializerFromString]
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

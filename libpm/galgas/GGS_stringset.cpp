@@ -74,7 +74,7 @@ GGS_stringset GGS_stringset::operator_and (const GGS_stringset & inOperand
                                            COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid () && inOperand.isValid ()) {
-    result = GGS_stringset::class_func_emptySet (THERE) ;
+    result = GGS_stringset::init (nullptr COMMA_THERE) ;
     const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;
     const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;
     int32_t idx1 = 0 ;
@@ -233,7 +233,7 @@ ComparisonResult GGS_stringset::objectCompare (const GGS_stringset & inOperand) 
 //MARK: Constructors
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::class_func_emptySet (LOCATION_ARGS) {
+GGS_stringset GGS_stringset::init (Compiler * COMMA_LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
   return result ;
@@ -241,9 +241,12 @@ GGS_stringset GGS_stringset::class_func_emptySet (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_stringset::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString,
+                                             Compiler * /* inCompiler */
+                                             COMMA_LOCATION_ARGS) {
   GGS_stringset result ;
   result.mSharedMap = SharedStringMap::build (THERE) ;
+  result.plusPlusAssignOperation (inString COMMA_HERE) ;
   return result ;
 }
 
@@ -285,50 +288,6 @@ void GGS_stringset::plusPlusAssignOperation (const GGS_string & inValue
     auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inValue.stringValue () COMMA_HERE) ;
     mSharedMap.insert (newNode COMMA_THERE) ;
   }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset GGS_stringset::class_func_setWithString (const GGS_string & inString
-                                                       COMMA_LOCATION_ARGS) {
-  GGS_stringset result ;
-  if (inString.isValid ()) {
-    result = class_func_emptySet (THERE) ;
-    result.plusPlusAssignOperation (inString COMMA_HERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset GGS_stringset::class_func_setWithStringArray (const GGS__5B_string_5D_ & inStringList
-                                                           COMMA_LOCATION_ARGS) {
-  GGS_stringset result ;
-  if (inStringList.isValid ()) {
-    result = class_func_emptySet (THERE) ;
-    UpEnumerator__5B_string_5D_ enumerator (inStringList) ;
-    while (enumerator.hasCurrentObject ()) {
-      result.plusPlusAssignOperation (enumerator.current (THERE) COMMA_THERE) ;
-      enumerator.gotoNextObject () ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset GGS_stringset::class_func_setWithLStringArray (const GGS__5B_lstring_5D_ & inStringList
-                                                             COMMA_LOCATION_ARGS) {
-  GGS_stringset result ;
-  if (inStringList.isValid ()) {
-    result = class_func_emptySet (THERE) ;
-    UpEnumerator__5B_lstring_5D_ enumerator (inStringList) ;
-    while (enumerator.hasCurrentObject ()) {
-      result.plusPlusAssignOperation (enumerator.current (THERE).mProperty_string COMMA_THERE) ;
-      enumerator.gotoNextObject () ;
-    }
-  }
-  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------

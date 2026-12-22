@@ -1049,6 +1049,8 @@ class GGS_bigint final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+  public: static GGS_bigint init (Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
 //--------------------------------- GALGAS class functions
   public: static class GGS_bigint class_func_zero (LOCATION_ARGS) ;
 
@@ -1264,11 +1266,13 @@ class GGS_binaryset final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_binaryset init (Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
+  public: static GGS_binaryset init_21_bit (const class GGS_u_33__32_ & inOperand0,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+  public: static GGS_binaryset init_21_predicateString (const class GGS_string & inOperand0,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
 //--------------------------------- GALGAS class functions
-  public: static class GGS_binaryset class_func_binarySetWithBit (const class GGS_u_33__32_ & inOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_binaryset class_func_binarySetWithEqualComparison (const class GGS_u_33__32_ & inOperand0,
                                                                               const class GGS_u_33__32_ & inOperand1,
                                                                               const class GGS_u_33__32_ & inOperand2,
@@ -1317,10 +1321,6 @@ class GGS_binaryset final : public AC_GALGAS_root {
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithPredicateString (const class GGS_string & inOperand0,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
-
   public: static class GGS_binaryset class_func_binarySetWithStrictGreaterComparison (const class GGS_u_33__32_ & inOperand0,
                                                                                       const class GGS_u_33__32_ & inOperand1,
                                                                                       const class GGS_u_33__32_ & inOperand2,
@@ -1345,9 +1345,9 @@ class GGS_binaryset final : public AC_GALGAS_root {
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_emptyBinarySet (LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_empty (LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_fullBinarySet (LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_full (LOCATION_ARGS) ;
 
 //--------------------------------- << and >> shift operators
   public: GGS_binaryset left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
@@ -1821,13 +1821,9 @@ class GGS_data final : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_data init (Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_data class_func_dataWithContentsOfFile (const class GGS_string & inOperand0,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_data class_func_emptyData (LOCATION_ARGS) ;
-
+  public: static GGS_data init_21_contentsAtPath (const class GGS_string & inOperand0,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -3007,21 +3003,12 @@ class GGS_stringset final : public AC_GALGAS_root {
   public: static GGS_stringset init_21_lstringArray (const class GGS__5B_lstring_5D_ & inOperand0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+  public: static GGS_stringset init_21_string (const class GGS_string & inOperand0,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) ;
   public: static GGS_stringset init_21_stringArray (const class GGS__5B_string_5D_ & inOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_stringset class_func_emptySet (LOCATION_ARGS) ;
-
-  public: static class GGS_stringset class_func_setWithLStringArray (const class GGS__5B_lstring_5D_ & inOperand0
-                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_stringset class_func_setWithString (const class GGS_string & inOperand0
-                                                               COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_stringset class_func_setWithStringArray (const class GGS__5B_string_5D_ & inOperand0
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Handle copy
   public: GGS_stringset (const GGS_stringset & inSource) ;
   public: GGS_stringset & operator = (const GGS_stringset & inSource) ;

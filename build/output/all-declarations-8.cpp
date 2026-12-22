@@ -20117,7 +20117,7 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------*\n"
   "\n"
   "GGS_stringset GGS_application::class_func_keywordIdentifierSet (LOCATION_ARGS) {\n"
-  "  GGS_stringset result = GGS_stringset::class_func_emptySet (THERE) ;\n"
+  "  GGS_stringset result = GGS_stringset::init (nullptr COMMA_THERE) ;\n"
   "  GenericUniqueArray <String> list ;\n"
   "  LexiqueIntrospection::getKeywordListNames (list) ;\n"
   "  for (int32_t i=0 ; i < list.count () ; i++) {\n"
@@ -20150,7 +20150,7 @@ const RegularFileWrapper gWrapperFile_148_libpmFileWrapper (
   "GGS_application.cpp",
   "cpp",
   true, // Text file
- 18146, // Text length
+ 18145, // Text length
   gWrapperFileContent_148_libpmFileWrapper
 ) ;
 
@@ -20253,6 +20253,15 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "#ifdef PRAGMA_MARK_ALLOWED\n"
   "  #pragma mark GALGAS constructors\n"
   "#endif\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_bigint GGS_bigint::init (Compiler *\n"
+  "                             COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "  GGS_bigint result ;\n"
+  "  result.mIsValid = true ;\n"
+  "  return result ;\n"
+  "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -20941,7 +20950,7 @@ const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
   "GGS_bigint.cpp",
   "cpp",
   true, // Text file
- 27719, // Text length
+ 27990, // Text length
   gWrapperFileContent_100_libpmFileWrapper
 ) ;
 
@@ -20980,13 +20989,13 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_binaryset GGS_binaryset::class_func_emptyBinarySet (UNUSED_LOCATION_ARGS) {\n"
+  "GGS_binaryset GGS_binaryset::class_func_empty (UNUSED_LOCATION_ARGS) {\n"
   "  return GGS_binaryset (BinaryDecisionDiagram ()) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_binaryset GGS_binaryset::class_func_fullBinarySet (UNUSED_LOCATION_ARGS) {\n"
+  "GGS_binaryset GGS_binaryset::class_func_full (UNUSED_LOCATION_ARGS) {\n"
   "  BinaryDecisionDiagram bdd ;\n"
   "  bdd.setToTrue () ;\n"
   "  return GGS_binaryset (bdd) ;\n"
@@ -20994,9 +21003,9 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_binaryset GGS_binaryset::class_func_binarySetWithBit (const GGS_u_33__32_ & inBitIndex,\n"
-  "                                                          Compiler * /* inCompiler */\n"
-  "                                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
+  "GGS_binaryset GGS_binaryset::init_21_bit (const GGS_u_33__32_ & inBitIndex,\n"
+  "                                          Compiler * /* inCompiler */\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  GGS_binaryset result ;\n"
   "  if (inBitIndex.isValid ()) {\n"
   "    const uint32_t bitIndex = inBitIndex.u32 () ;\n"
@@ -21008,9 +21017,9 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_binaryset GGS_binaryset::class_func_binarySetWithPredicateString (const GGS_string & inBitString,\n"
-  "                                                                      Compiler * inCompiler\n"
-  "                                                                      COMMA_LOCATION_ARGS) {\n"
+  "GGS_binaryset GGS_binaryset::init_21_predicateString (const GGS_string & inBitString,\n"
+  "                                                      Compiler * inCompiler\n"
+  "                                                      COMMA_LOCATION_ARGS) {\n"
   "  GGS_binaryset result ;\n"
   "  if (inBitString.isValid ()) {\n"
   "    const String bitString = inBitString.stringValue () ;\n"
@@ -22049,7 +22058,7 @@ const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
   "GGS_binaryset.cpp",
   "cpp",
   true, // Text file
- 51328, // Text length
+ 51214, // Text length
   gWrapperFileContent_126_libpmFileWrapper
 ) ;
 
@@ -22734,21 +22743,15 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_data GGS_data::class_func_emptyData (UNUSED_LOCATION_ARGS) {\n"
-  "  return GGS_data (U8Data ()) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "GGS_data GGS_data::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {\n"
   "  return GGS_data (U8Data ()) ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_data GGS_data::class_func_dataWithContentsOfFile (const GGS_string & inFilePath,\n"
-  "                                                      Compiler * inCompiler\n"
-  "                                                      COMMA_LOCATION_ARGS) {\n"
+  "GGS_data GGS_data::init_21_contentsAtPath (const GGS_string & inFilePath,\n"
+  "                                           Compiler * inCompiler\n"
+  "                                           COMMA_LOCATION_ARGS) {\n"
   "  GGS_data result ;\n"
   "  if (inFilePath.isValid()){\n"
   "    U8Data binaryData ;\n"
@@ -23089,7 +23092,7 @@ const RegularFileWrapper gWrapperFile_138_libpmFileWrapper (
   "GGS_data.cpp",
   "cpp",
   true, // Text file
- 15097, // Text length
+ 14862, // Text length
   gWrapperFileContent_138_libpmFileWrapper
 ) ;
 
@@ -28266,7 +28269,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "                                           COMMA_LOCATION_ARGS) const {\n"
   "  GGS_stringset result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
-  "    result = GGS_stringset::class_func_emptySet (THERE) ;\n"
+  "    result = GGS_stringset::init (nullptr COMMA_THERE) ;\n"
   "    const GenericArray <String> array1 = mSharedMap.sortedKeyArray () ;\n"
   "    const GenericArray <String> array2 = inOperand.mSharedMap.sortedKeyArray () ;\n"
   "    int32_t idx1 = 0 ;\n"
@@ -28425,7 +28428,7 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "//MARK: Constructors\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_stringset GGS_stringset::class_func_emptySet (LOCATION_ARGS) {\n"
+  "GGS_stringset GGS_stringset::init (Compiler * COMMA_LOCATION_ARGS) {\n"
   "  GGS_stringset result ;\n"
   "  result.mSharedMap = SharedStringMap::build (THERE) ;\n"
   "  return result ;\n"
@@ -28433,9 +28436,12 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_stringset GGS_stringset::init (Compiler * COMMA_LOCATION_ARGS) {\n"
+  "GGS_stringset GGS_stringset::init_21_string (const GGS_string & inString,\n"
+  "                                             Compiler * /* inCompiler */\n"
+  "                                             COMMA_LOCATION_ARGS) {\n"
   "  GGS_stringset result ;\n"
   "  result.mSharedMap = SharedStringMap::build (THERE) ;\n"
+  "  result.plusPlusAssignOperation (inString COMMA_HERE) ;\n"
   "  return result ;\n"
   "}\n"
   "\n"
@@ -28477,50 +28483,6 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "    auto newNode = OptionalSharedRef <SharedStringMapNode>::make (inValue.stringValue () COMMA_HERE) ;\n"
   "    mSharedMap.insert (newNode COMMA_THERE) ;\n"
   "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_stringset GGS_stringset::class_func_setWithString (const GGS_string & inString\n"
-  "                                                       COMMA_LOCATION_ARGS) {\n"
-  "  GGS_stringset result ;\n"
-  "  if (inString.isValid ()) {\n"
-  "    result = class_func_emptySet (THERE) ;\n"
-  "    result.plusPlusAssignOperation (inString COMMA_HERE) ;\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_stringset GGS_stringset::class_func_setWithStringArray (const GGS__5B_string_5D_ & inStringList\n"
-  "                                                           COMMA_LOCATION_ARGS) {\n"
-  "  GGS_stringset result ;\n"
-  "  if (inStringList.isValid ()) {\n"
-  "    result = class_func_emptySet (THERE) ;\n"
-  "    UpEnumerator__5B_string_5D_ enumerator (inStringList) ;\n"
-  "    while (enumerator.hasCurrentObject ()) {\n"
-  "      result.plusPlusAssignOperation (enumerator.current (THERE) COMMA_THERE) ;\n"
-  "      enumerator.gotoNextObject () ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "GGS_stringset GGS_stringset::class_func_setWithLStringArray (const GGS__5B_lstring_5D_ & inStringList\n"
-  "                                                             COMMA_LOCATION_ARGS) {\n"
-  "  GGS_stringset result ;\n"
-  "  if (inStringList.isValid ()) {\n"
-  "    result = class_func_emptySet (THERE) ;\n"
-  "    UpEnumerator__5B_lstring_5D_ enumerator (inStringList) ;\n"
-  "    while (enumerator.hasCurrentObject ()) {\n"
-  "      result.plusPlusAssignOperation (enumerator.current (THERE).mProperty_string COMMA_THERE) ;\n"
-  "      enumerator.gotoNextObject () ;\n"
-  "    }\n"
-  "  }\n"
-  "  return result ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -29037,7 +28999,7 @@ const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
   "GGS_stringset.cpp",
   "cpp",
   true, // Text file
- 32105, // Text length
+ 30567, // Text length
   gWrapperFileContent_110_libpmFileWrapper
 ) ;
 

@@ -230,8 +230,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph
-    (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+  override proc enterDeclarationInGraph (
+    ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
     ?!@equatableExtensionMap _ioEquatableExtensionMap,
     ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
     ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
@@ -247,8 +247,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext
-    (?!@equatableExtensionMap ioEquatableExtensionMap,
+  override proc enterDeclarationInSemanticContext (
+    ?!@equatableExtensionMap ioEquatableExtensionMap,
     let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
     let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
     let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
@@ -710,7 +710,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-proc check_K_escapeCharacters (let @lstring inString ) {  //--- Check escape sequences : only %K or %%
+proc check_K_escapeCharacters (let @lstring inString) {  //--- Check escape sequences : only %K or %%
   for components in inString.string.componentsSeparatedByString ("%%") do
     var [@string] explodedArray = components.componentsSeparatedByString ("%")
     !?explodedArray.removeFirst (?*)
@@ -727,7 +727,7 @@ proc check_K_escapeCharacters (let @lstring inString ) {  //--- Check escape seq
 
 //--------------------------------------------------------------------------------------------------
 
-proc check_K_L_escapeCharacters (let @lstring inString ) {  //--- Check escape sequences : only %K, %L or %%
+proc check_K_L_escapeCharacters (let @lstring inString) {  //--- Check escape sequences : only %K, %L or %%
   for components in inString.string.componentsSeparatedByString ("%%") do
     var [@string] explodedArray = components.componentsSeparatedByString ("%")
     !?explodedArray.removeFirst (?*)

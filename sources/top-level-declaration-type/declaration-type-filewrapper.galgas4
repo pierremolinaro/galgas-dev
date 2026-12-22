@@ -478,7 +478,8 @@ private proc generateWrapperContents (let @string inFilewrapperName,
       ioImplementation += inFilewrapperName.identifierRepresentation
       ioImplementation += "\n) ;\n\n"
     else
-      let @data contents = @data.dataWithContentsOfFile (filewrapperRegularFile.mAbsoluteFilePath)
+//      let @data contents = @data.dataWithContentsOfFile (filewrapperRegularFile.mAbsoluteFilePath)
+      let @data contents = @data (!contentsAtPath: filewrapperRegularFile.mAbsoluteFilePath)
       ioImplementation += "//--- File '" + inFilewrapperDirectory + "/" + filewrapperRegularFile.lkey + "'\n\n"
       +  "const uint8_t gWrapperFileContent_"
       + filewrapperRegularFile.mWrapperFileIndex.string + "_"

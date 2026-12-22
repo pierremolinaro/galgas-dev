@@ -30,13 +30,13 @@ GGS_binaryset GGS_binaryset::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binaryset GGS_binaryset::class_func_emptyBinarySet (UNUSED_LOCATION_ARGS) {
+GGS_binaryset GGS_binaryset::class_func_empty (UNUSED_LOCATION_ARGS) {
   return GGS_binaryset (BinaryDecisionDiagram ()) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binaryset GGS_binaryset::class_func_fullBinarySet (UNUSED_LOCATION_ARGS) {
+GGS_binaryset GGS_binaryset::class_func_full (UNUSED_LOCATION_ARGS) {
   BinaryDecisionDiagram bdd ;
   bdd.setToTrue () ;
   return GGS_binaryset (bdd) ;
@@ -44,9 +44,9 @@ GGS_binaryset GGS_binaryset::class_func_fullBinarySet (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binaryset GGS_binaryset::class_func_binarySetWithBit (const GGS_u_33__32_ & inBitIndex,
-                                                          Compiler * /* inCompiler */
-                                                          COMMA_UNUSED_LOCATION_ARGS) {
+GGS_binaryset GGS_binaryset::init_21_bit (const GGS_u_33__32_ & inBitIndex,
+                                          Compiler * /* inCompiler */
+                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_binaryset result ;
   if (inBitIndex.isValid ()) {
     const uint32_t bitIndex = inBitIndex.u32 () ;
@@ -58,9 +58,9 @@ GGS_binaryset GGS_binaryset::class_func_binarySetWithBit (const GGS_u_33__32_ & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_binaryset GGS_binaryset::class_func_binarySetWithPredicateString (const GGS_string & inBitString,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) {
+GGS_binaryset GGS_binaryset::init_21_predicateString (const GGS_string & inBitString,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) {
   GGS_binaryset result ;
   if (inBitString.isValid ()) {
     const String bitString = inBitString.stringValue () ;
