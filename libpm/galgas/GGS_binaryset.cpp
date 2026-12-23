@@ -1023,7 +1023,7 @@ GGS_binaryset GGS_binaryset::left_shift_operation (const GGS_bigint inLeftShiftC
     if (inLeftShiftCount.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@binaryset left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_binaryset (mBDD.bddByLeftShifting (inLeftShiftCount.bigintValue().uint32 ())) ;
+      result = GGS_binaryset (mBDD.bddByLeftShifting (inLeftShiftCount.bigintValue().u32 ())) ;
     }
   }
   return result ;
@@ -1051,7 +1051,7 @@ GGS_binaryset GGS_binaryset::right_shift_operation (const GGS_bigint inRightShif
     if (inRightShiftCount.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@binaryset right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_binaryset (mBDD.bddByRightShifting (inRightShiftCount.bigintValue ().uint32 ())) ;
+      result = GGS_binaryset (mBDD.bddByRightShifting (inRightShiftCount.bigintValue ().u32 ())) ;
     }
   }
   return result ;

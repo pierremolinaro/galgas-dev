@@ -156,11 +156,12 @@ class BigSigned final {
   public: void printHex (const char * inName) const ;
 
 //--- Value access
-  public: uint8_t  u8     (void) const ;
-  public: uint32_t uint32 (void) const ;
-  public: uint64_t uint64 (void) const ;
-  public:  int32_t int32  (void) const ;
-  public:  int64_t int64  (void) const ;
+  public: uint8_t   u8 (void) const ;
+  public: uint16_t u16 (void) const ;
+  public: uint32_t u32 (void) const ;
+  public: uint64_t u64 (void) const ;
+  public:  int32_t s32 (void) const ;
+  public:  int64_t s64 (void) const ;
   public: void extractBytesForUnsignedRepresentation (GenericUniqueArray <uint8_t> & outValue) const ;
   public: void extractBytesForSignedRepresentation (GenericUniqueArray <uint8_t> & outValue) const ;
 

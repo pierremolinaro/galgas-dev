@@ -176,23 +176,30 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
     enterBaseFinalGetterWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !getterName:"bitCountForUnsignedRepresentation",
-      !returnedTypeName:"u32",
-      !hasCompilerArgument:false
+      !getterName: "bitCountForUnsignedRepresentation",
+      !returnedTypeName: "u32",
+      !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
       !getterName: "u8",
       !returnedTypeName: "u8",
-      !hasCompilerArgument:true
+      !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !getterName:"u32",
-      !returnedTypeName:"u32",
-      !hasCompilerArgument:true
+      !getterName: "u16",
+      !returnedTypeName: "u16",
+      !hasCompilerArgument: true
+    )
+    enterBaseFinalGetterWithoutArgument (
+      !?outMap,
+      !?ioUnifiedTypeMap,
+      !getterName: "u32",
+      !returnedTypeName: "u32",
+      !hasCompilerArgument: true
     )
     enterBaseFinalGetterWithoutArgument (
       !?outMap,
@@ -321,8 +328,11 @@ class GGS_bigint final : public AC_GALGAS_root {
 //--------------------------------- Default constructor
   public: GGS_bigint (void) ;
 
-//--------------------------------- Constructor
+//--------------------------------- Constructors
   public: GGS_bigint (const BigSigned & inValue) ;
+  public: static GGS_bigint bigintFromU64 (const uint64_t inValue) ;
+  public: static GGS_bigint bigintFromS64 (const int64_t inValue) ;
+  public: static GGS_bigint bigintS64Min (void) ;
   public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor

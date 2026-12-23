@@ -178,9 +178,10 @@ class BigUnsigned final {
   public: uint32_t requiredBitCountForUnsignedRepresentation (void) const ;
 
 //--- Value access (returns invalid values if receiver does not fit)
-  public: uint8_t  u8     (void) const ;
-  public: uint32_t uint32 (void) const ;
-  public: uint64_t uint64 (void) const ;
+  public: uint8_t   u8 (void) const ;
+  public: uint16_t u16 (void) const ;
+  public: uint32_t u32 (void) const ;
+  public: uint64_t u64 (void) const ;
   public: void extractBytesForUnsignedRepresentation (GenericUniqueArray <uint8_t> & outValue) const ;
 
 //--- Private property

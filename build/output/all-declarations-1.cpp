@@ -13223,9 +13223,9 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
   GGS_bool var_libpmCustomPathDefined_1778 = GGS_bool (false) ;
   GGS_lstring var_macAppCodeSign_1817 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("projectComponentSyntax.galgas4", 36)) ;
   GGS_bool var_macAppCodeSignDefined_1853 = GGS_bool (false) ;
-  GGS_bigint var_majorVersion_1891 = GGS_bigint ("0", inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 38)) ;
-  GGS_bigint var_minorVersion_1916 = GGS_bigint ("0", inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 39)) ;
-  GGS_bigint var_revision_1941 = GGS_bigint ("0", inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 40)) ;
+  GGS_bigint var_majorVersion_1891 = GGS_bigint::bigintFromU64 (0UL) ;
+  GGS_bigint var_minorVersion_1916 = GGS_bigint::bigintFromU64 (0UL) ;
+  GGS_bigint var_revision_1941 = GGS_bigint::bigintFromU64 (0UL) ;
   GGS_bool var_versionDefined_1962 = GGS_bool (false) ;
   GGS_lstring var_productName_1993 = GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("projectComponentSyntax.galgas4", 42)) ;
   GGS_bool var_productNameDefined_2026 = GGS_bool (false) ;

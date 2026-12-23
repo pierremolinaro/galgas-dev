@@ -671,15 +671,15 @@ class GGS_string extensionGetter_generateLexicalRuleCode (const class GGS_lexica
                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @u_38_PredefinedTypeAST reference class
+// Phase 1: @s_33__32_PredefinedTypeAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
+class GGS_s_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------- Default constructor
-  public: GGS_u_38_PredefinedTypeAST (void) ;
+  public: GGS_s_33__32_PredefinedTypeAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_u_38_PredefinedTypeAST (const class cPtr_u_38_PredefinedTypeAST * inSourcePtr) ;
+  public: GGS_s_33__32_PredefinedTypeAST (const class cPtr_s_33__32_PredefinedTypeAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -687,13 +687,13 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_u_38_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                      const class GGS_string & inOperand1,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
+  public: static GGS_s_33__32_PredefinedTypeAST init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
+                                                                          const class GGS_string & inOperand1,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_u_38_PredefinedTypeAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_s_33__32_PredefinedTypeAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -715,22 +715,22 @@ class GGS_u_38_PredefinedTypeAST : public GGS_predefinedTypeAST {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_PredefinedTypeAST ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_PredefinedTypeAST ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @u8PredefinedTypeAST class
+// Phase 2: pointer class for @s32PredefinedTypeAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
+class cPtr_s_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void printNonNullClassInstanceProperties (void) const override ;
   #endif
 
 //--------------------------------- Initializers
-  public: void u_38_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
-                                                                const class GGS_string & inOperand1,
-                                                                Compiler * inCompiler) ;
+  public: void s_33__32_PredefinedTypeAST_init_21_isPredefined_21_ (const class GGS_bool & inOperand0,
+                                                                    const class GGS_string & inOperand1,
+                                                                    Compiler * inCompiler) ;
 
 
 //--- Extension func cppDeclarationString
@@ -744,11 +744,6 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
            class GGS_classFunctionMap & arg_outClassFunctionMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc getClassMethodMap
-  public: virtual void method_getClassMethodMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
-           class GGS_classMethodMap & arg_outClassMethodMap,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
 //--- Extension proc getGetterMap
   public: virtual void method_getGetterMap (class GGS_unifiedTypeMap & arg__ioUnifiedTypeMap,
            class GGS_getterMap & arg_outGetterMap,
@@ -759,13 +754,13 @@ class cPtr_u_38_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 
 
 //--- Default constructor
-  public: cPtr_u_38_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_s_33__32_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_u_38_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                       const GGS_string & in_mPredefinedTypeName,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
+  public: cPtr_s_33__32_PredefinedTypeAST (const GGS_bool & in_isPredefined,
+                                           const GGS_string & in_mPredefinedTypeName,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;

@@ -15028,10 +15028,10 @@ const GALGAS_TypeDescriptor * GGS_literalBigIntExpressionAST::staticTypeDescript
 }
 
 //--------------------------------------------------------------------------------------------------
-// @literalUIntExpressionForGeneration reference class
+// @literalU_33__32_ExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_literalUIntExpressionForGeneration::objectCompare (const GGS_literalUIntExpressionForGeneration & inOperand) const {
+ComparisonResult GGS_literalU_33__32_ExpressionForGeneration::objectCompare (const GGS_literalU_33__32_ExpressionForGeneration & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -15049,33 +15049,33 @@ ComparisonResult GGS_literalUIntExpressionForGeneration::objectCompare (const GG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalUIntExpressionForGeneration::GGS_literalUIntExpressionForGeneration (void) :
+GGS_literalU_33__32_ExpressionForGeneration::GGS_literalU_33__32_ExpressionForGeneration (void) :
 GGS_semanticExpressionForGeneration () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_literalUIntExpressionForGeneration GGS_literalUIntExpressionForGeneration::
+GGS_literalU_33__32_ExpressionForGeneration GGS_literalU_33__32_ExpressionForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                   const GGS_location & in_mLocation,
                   const GGS_u_33__32_ & in_mValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
-  cPtr_literalUIntExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_literalUIntExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->literalUIntExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
-  const GGS_literalUIntExpressionForGeneration result (object) ;
+  cPtr_literalU_33__32_ExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalU_33__32_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalU_33__32_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
+  const GGS_literalU_33__32_ExpressionForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_literalUIntExpressionForGeneration::
-literalUIntExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                     const GGS_location & in_mLocation,
-                                                     const GGS_u_33__32_ & in_mValue,
-                                                     Compiler * /* inCompiler */) {
+void cPtr_literalU_33__32_ExpressionForGeneration::
+literalU_33__32_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                          const GGS_location & in_mLocation,
+                                                          const GGS_u_33__32_ & in_mValue,
+                                                          Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_mValue = in_mValue ;
@@ -15083,38 +15083,38 @@ literalUIntExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEnt
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalUIntExpressionForGeneration::GGS_literalUIntExpressionForGeneration (const cPtr_literalUIntExpressionForGeneration * inSourcePtr) :
+GGS_literalU_33__32_ExpressionForGeneration::GGS_literalU_33__32_ExpressionForGeneration (const cPtr_literalU_33__32_ExpressionForGeneration * inSourcePtr) :
 GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalUIntExpressionForGeneration) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalU_33__32_ExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_literalUIntExpressionForGeneration::readProperty_mValue (void) const {
+GGS_u_33__32_ GGS_literalU_33__32_ExpressionForGeneration::readProperty_mValue (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_u_33__32_ () ;
   }else{
-    cPtr_literalUIntExpressionForGeneration * p = (cPtr_literalUIntExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_literalUIntExpressionForGeneration) ;
+    cPtr_literalU_33__32_ExpressionForGeneration * p = (cPtr_literalU_33__32_ExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalU_33__32_ExpressionForGeneration) ;
     return p->mProperty_mValue ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @literalUIntExpressionForGeneration class
+//Pointer class for @literalU32ExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalUIntExpressionForGeneration::cPtr_literalUIntExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_literalU_33__32_ExpressionForGeneration::cPtr_literalU_33__32_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
 mProperty_mValue () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalUIntExpressionForGeneration::cPtr_literalUIntExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                  const GGS_location & in_mLocation,
-                                                                                  const GGS_u_33__32_ & in_mValue,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_literalU_33__32_ExpressionForGeneration::cPtr_literalU_33__32_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                            const GGS_location & in_mLocation,
+                                                                                            const GGS_u_33__32_ & in_mValue,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
 mProperty_mValue () {
   mProperty_mResultType = in_mResultType ;
@@ -15124,13 +15124,13 @@ mProperty_mValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_literalUIntExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalUIntExpressionForGeneration ;
+const GALGAS_TypeDescriptor * cPtr_literalU_33__32_ExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalU_33__32_ExpressionForGeneration ;
 }
 
-void cPtr_literalUIntExpressionForGeneration::description (String & ioString,
-                                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@literalUIntExpressionForGeneration:") ;
+void cPtr_literalU_33__32_ExpressionForGeneration::description (String & ioString,
+                                                                const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalU32ExpressionForGeneration:") ;
   mProperty_mResultType.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mLocation.description (ioString, inIndentation+1) ;
@@ -15141,9 +15141,9 @@ void cPtr_literalUIntExpressionForGeneration::description (String & ioString,
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_literalUIntExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractPtrClass * cPtr_literalU_33__32_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_literalUIntExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_literalU_33__32_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -15151,30 +15151,30 @@ AbstractPtrClass * cPtr_literalUIntExpressionForGeneration::duplicate (Compiler 
 //--------------------------------------------------------------------------------------------------
 
 #ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_literalUIntExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+  void cPtr_literalU_33__32_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
     cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
   }
 #endif
 
 //--------------------------------------------------------------------------------------------------
-// @" + literalUIntExpressionForGeneration generic code implementation
+// @" + literalU32ExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalUIntExpressionForGeneration ("literalUIntExpressionForGeneration",
-                                                                                       & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalU_33__32_ExpressionForGeneration ("literalU32ExpressionForGeneration",
+                                                                                            & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_literalUIntExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalUIntExpressionForGeneration ;
+const GALGAS_TypeDescriptor * GGS_literalU_33__32_ExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalU_33__32_ExpressionForGeneration ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @literalUInt_36__34_ExpressionForGeneration reference class
+// @literalU_36__34_ExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_literalUInt_36__34_ExpressionForGeneration::objectCompare (const GGS_literalUInt_36__34_ExpressionForGeneration & inOperand) const {
+ComparisonResult GGS_literalU_36__34_ExpressionForGeneration::objectCompare (const GGS_literalU_36__34_ExpressionForGeneration & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -15192,33 +15192,33 @@ ComparisonResult GGS_literalUInt_36__34_ExpressionForGeneration::objectCompare (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalUInt_36__34_ExpressionForGeneration::GGS_literalUInt_36__34_ExpressionForGeneration (void) :
+GGS_literalU_36__34_ExpressionForGeneration::GGS_literalU_36__34_ExpressionForGeneration (void) :
 GGS_semanticExpressionForGeneration () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_literalUInt_36__34_ExpressionForGeneration GGS_literalUInt_36__34_ExpressionForGeneration::
+GGS_literalU_36__34_ExpressionForGeneration GGS_literalU_36__34_ExpressionForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                   const GGS_location & in_mLocation,
                   const GGS_u_36__34_ & in_mValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
-  cPtr_literalUInt_36__34_ExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_literalUInt_36__34_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->literalUInt_36__34_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
-  const GGS_literalUInt_36__34_ExpressionForGeneration result (object) ;
+  cPtr_literalU_36__34_ExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalU_36__34_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalU_36__34_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
+  const GGS_literalU_36__34_ExpressionForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_literalUInt_36__34_ExpressionForGeneration::
-literalUInt_36__34_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                             const GGS_location & in_mLocation,
-                                                             const GGS_u_36__34_ & in_mValue,
-                                                             Compiler * /* inCompiler */) {
+void cPtr_literalU_36__34_ExpressionForGeneration::
+literalU_36__34_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                          const GGS_location & in_mLocation,
+                                                          const GGS_u_36__34_ & in_mValue,
+                                                          Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_mValue = in_mValue ;
@@ -15226,38 +15226,38 @@ literalUInt_36__34_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTy
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalUInt_36__34_ExpressionForGeneration::GGS_literalUInt_36__34_ExpressionForGeneration (const cPtr_literalUInt_36__34_ExpressionForGeneration * inSourcePtr) :
+GGS_literalU_36__34_ExpressionForGeneration::GGS_literalU_36__34_ExpressionForGeneration (const cPtr_literalU_36__34_ExpressionForGeneration * inSourcePtr) :
 GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalUInt_36__34_ExpressionForGeneration) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalU_36__34_ExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_36__34_ GGS_literalUInt_36__34_ExpressionForGeneration::readProperty_mValue (void) const {
+GGS_u_36__34_ GGS_literalU_36__34_ExpressionForGeneration::readProperty_mValue (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_u_36__34_ () ;
   }else{
-    cPtr_literalUInt_36__34_ExpressionForGeneration * p = (cPtr_literalUInt_36__34_ExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_literalUInt_36__34_ExpressionForGeneration) ;
+    cPtr_literalU_36__34_ExpressionForGeneration * p = (cPtr_literalU_36__34_ExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalU_36__34_ExpressionForGeneration) ;
     return p->mProperty_mValue ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @literalUInt64ExpressionForGeneration class
+//Pointer class for @literalU64ExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalUInt_36__34_ExpressionForGeneration::cPtr_literalUInt_36__34_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_literalU_36__34_ExpressionForGeneration::cPtr_literalU_36__34_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
 mProperty_mValue () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalUInt_36__34_ExpressionForGeneration::cPtr_literalUInt_36__34_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                  const GGS_location & in_mLocation,
-                                                                                                  const GGS_u_36__34_ & in_mValue,
-                                                                                                  Compiler * inCompiler
-                                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_literalU_36__34_ExpressionForGeneration::cPtr_literalU_36__34_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                            const GGS_location & in_mLocation,
+                                                                                            const GGS_u_36__34_ & in_mValue,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
 mProperty_mValue () {
   mProperty_mResultType = in_mResultType ;
@@ -15267,13 +15267,13 @@ mProperty_mValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_literalUInt_36__34_ExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalUInt_36__34_ExpressionForGeneration ;
+const GALGAS_TypeDescriptor * cPtr_literalU_36__34_ExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalU_36__34_ExpressionForGeneration ;
 }
 
-void cPtr_literalUInt_36__34_ExpressionForGeneration::description (String & ioString,
-                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@literalUInt64ExpressionForGeneration:") ;
+void cPtr_literalU_36__34_ExpressionForGeneration::description (String & ioString,
+                                                                const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalU64ExpressionForGeneration:") ;
   mProperty_mResultType.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mLocation.description (ioString, inIndentation+1) ;
@@ -15284,9 +15284,9 @@ void cPtr_literalUInt_36__34_ExpressionForGeneration::description (String & ioSt
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_literalUInt_36__34_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractPtrClass * cPtr_literalU_36__34_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_literalUInt_36__34_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_literalU_36__34_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -15294,23 +15294,23 @@ AbstractPtrClass * cPtr_literalUInt_36__34_ExpressionForGeneration::duplicate (C
 //--------------------------------------------------------------------------------------------------
 
 #ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_literalUInt_36__34_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+  void cPtr_literalU_36__34_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
     cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
   }
 #endif
 
 //--------------------------------------------------------------------------------------------------
-// @" + literalUInt64ExpressionForGeneration generic code implementation
+// @" + literalU64ExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalUInt_36__34_ExpressionForGeneration ("literalUInt64ExpressionForGeneration",
-                                                                                               & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalU_36__34_ExpressionForGeneration ("literalU64ExpressionForGeneration",
+                                                                                            & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_literalUInt_36__34_ExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalUInt_36__34_ExpressionForGeneration ;
+const GALGAS_TypeDescriptor * GGS_literalU_36__34_ExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalU_36__34_ExpressionForGeneration ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15457,10 +15457,10 @@ const GALGAS_TypeDescriptor * GGS_literalU_38_ExpressionForGeneration::staticTyp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @literalSIntExpressionForGeneration reference class
+// @literalU_31__36_ExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_literalSIntExpressionForGeneration::objectCompare (const GGS_literalSIntExpressionForGeneration & inOperand) const {
+ComparisonResult GGS_literalU_31__36_ExpressionForGeneration::objectCompare (const GGS_literalU_31__36_ExpressionForGeneration & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -15478,33 +15478,176 @@ ComparisonResult GGS_literalSIntExpressionForGeneration::objectCompare (const GG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalSIntExpressionForGeneration::GGS_literalSIntExpressionForGeneration (void) :
+GGS_literalU_31__36_ExpressionForGeneration::GGS_literalU_31__36_ExpressionForGeneration (void) :
 GGS_semanticExpressionForGeneration () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_literalSIntExpressionForGeneration GGS_literalSIntExpressionForGeneration::
+GGS_literalU_31__36_ExpressionForGeneration GGS_literalU_31__36_ExpressionForGeneration::
+init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                  const GGS_location & in_mLocation,
+                  const GGS_u_31__36_ & in_mValue,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_literalU_31__36_ExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalU_31__36_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalU_31__36_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
+  const GGS_literalU_31__36_ExpressionForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_literalU_31__36_ExpressionForGeneration::
+literalU_31__36_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                          const GGS_location & in_mLocation,
+                                                          const GGS_u_31__36_ & in_mValue,
+                                                          Compiler * /* inCompiler */) {
+  mProperty_mResultType = in_mResultType ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mValue = in_mValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalU_31__36_ExpressionForGeneration::GGS_literalU_31__36_ExpressionForGeneration (const cPtr_literalU_31__36_ExpressionForGeneration * inSourcePtr) :
+GGS_semanticExpressionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalU_31__36_ExpressionForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_31__36_ GGS_literalU_31__36_ExpressionForGeneration::readProperty_mValue (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_u_31__36_ () ;
+  }else{
+    cPtr_literalU_31__36_ExpressionForGeneration * p = (cPtr_literalU_31__36_ExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalU_31__36_ExpressionForGeneration) ;
+    return p->mProperty_mValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @literalU16ExpressionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalU_31__36_ExpressionForGeneration::cPtr_literalU_31__36_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
+mProperty_mValue () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_literalU_31__36_ExpressionForGeneration::cPtr_literalU_31__36_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                            const GGS_location & in_mLocation,
+                                                                                            const GGS_u_31__36_ & in_mValue,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
+cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
+mProperty_mValue () {
+  mProperty_mResultType = in_mResultType ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mValue = in_mValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_literalU_31__36_ExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalU_31__36_ExpressionForGeneration ;
+}
+
+void cPtr_literalU_31__36_ExpressionForGeneration::description (String & ioString,
+                                                                const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalU16ExpressionForGeneration:") ;
+  mProperty_mResultType.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mLocation.description (ioString, inIndentation+1) ;
+  ioString.appendCString (", ") ;
+  mProperty_mValue.description (ioString, inIndentation+1) ;
+  ioString.appendCString ("]") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_literalU_31__36_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_literalU_31__36_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  void cPtr_literalU_31__36_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
+    mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
+  }
+#endif
+
+//--------------------------------------------------------------------------------------------------
+// @" + literalU16ExpressionForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalU_31__36_ExpressionForGeneration ("literalU16ExpressionForGeneration",
+                                                                                            & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_literalU_31__36_ExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalU_31__36_ExpressionForGeneration ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @literalS_33__32_ExpressionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_literalS_33__32_ExpressionForGeneration::objectCompare (const GGS_literalS_33__32_ExpressionForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_literalS_33__32_ExpressionForGeneration::GGS_literalS_33__32_ExpressionForGeneration (void) :
+GGS_semanticExpressionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_literalS_33__32_ExpressionForGeneration GGS_literalS_33__32_ExpressionForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                   const GGS_location & in_mLocation,
                   const GGS_s_33__32_ & in_mValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
-  cPtr_literalSIntExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_literalSIntExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->literalSIntExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
-  const GGS_literalSIntExpressionForGeneration result (object) ;
+  cPtr_literalS_33__32_ExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalS_33__32_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalS_33__32_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
+  const GGS_literalS_33__32_ExpressionForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_literalSIntExpressionForGeneration::
-literalSIntExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                     const GGS_location & in_mLocation,
-                                                     const GGS_s_33__32_ & in_mValue,
-                                                     Compiler * /* inCompiler */) {
+void cPtr_literalS_33__32_ExpressionForGeneration::
+literalS_33__32_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                          const GGS_location & in_mLocation,
+                                                          const GGS_s_33__32_ & in_mValue,
+                                                          Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_mValue = in_mValue ;
@@ -15512,38 +15655,38 @@ literalSIntExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEnt
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalSIntExpressionForGeneration::GGS_literalSIntExpressionForGeneration (const cPtr_literalSIntExpressionForGeneration * inSourcePtr) :
+GGS_literalS_33__32_ExpressionForGeneration::GGS_literalS_33__32_ExpressionForGeneration (const cPtr_literalS_33__32_ExpressionForGeneration * inSourcePtr) :
 GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalSIntExpressionForGeneration) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalS_33__32_ExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_33__32_ GGS_literalSIntExpressionForGeneration::readProperty_mValue (void) const {
+GGS_s_33__32_ GGS_literalS_33__32_ExpressionForGeneration::readProperty_mValue (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_s_33__32_ () ;
   }else{
-    cPtr_literalSIntExpressionForGeneration * p = (cPtr_literalSIntExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_literalSIntExpressionForGeneration) ;
+    cPtr_literalS_33__32_ExpressionForGeneration * p = (cPtr_literalS_33__32_ExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalS_33__32_ExpressionForGeneration) ;
     return p->mProperty_mValue ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @literalSIntExpressionForGeneration class
+//Pointer class for @literalS32ExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalSIntExpressionForGeneration::cPtr_literalSIntExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_literalS_33__32_ExpressionForGeneration::cPtr_literalS_33__32_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
 mProperty_mValue () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalSIntExpressionForGeneration::cPtr_literalSIntExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                  const GGS_location & in_mLocation,
-                                                                                  const GGS_s_33__32_ & in_mValue,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_literalS_33__32_ExpressionForGeneration::cPtr_literalS_33__32_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                            const GGS_location & in_mLocation,
+                                                                                            const GGS_s_33__32_ & in_mValue,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
 mProperty_mValue () {
   mProperty_mResultType = in_mResultType ;
@@ -15553,13 +15696,13 @@ mProperty_mValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_literalSIntExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalSIntExpressionForGeneration ;
+const GALGAS_TypeDescriptor * cPtr_literalS_33__32_ExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalS_33__32_ExpressionForGeneration ;
 }
 
-void cPtr_literalSIntExpressionForGeneration::description (String & ioString,
-                                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@literalSIntExpressionForGeneration:") ;
+void cPtr_literalS_33__32_ExpressionForGeneration::description (String & ioString,
+                                                                const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalS32ExpressionForGeneration:") ;
   mProperty_mResultType.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mLocation.description (ioString, inIndentation+1) ;
@@ -15570,9 +15713,9 @@ void cPtr_literalSIntExpressionForGeneration::description (String & ioString,
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_literalSIntExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractPtrClass * cPtr_literalS_33__32_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_literalSIntExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_literalS_33__32_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -15580,30 +15723,30 @@ AbstractPtrClass * cPtr_literalSIntExpressionForGeneration::duplicate (Compiler 
 //--------------------------------------------------------------------------------------------------
 
 #ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_literalSIntExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+  void cPtr_literalS_33__32_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
     cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
   }
 #endif
 
 //--------------------------------------------------------------------------------------------------
-// @" + literalSIntExpressionForGeneration generic code implementation
+// @" + literalS32ExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalSIntExpressionForGeneration ("literalSIntExpressionForGeneration",
-                                                                                       & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalS_33__32_ExpressionForGeneration ("literalS32ExpressionForGeneration",
+                                                                                            & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_literalSIntExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalSIntExpressionForGeneration ;
+const GALGAS_TypeDescriptor * GGS_literalS_33__32_ExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalS_33__32_ExpressionForGeneration ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @literalSInt_36__34_ExpressionForGeneration reference class
+// @literalS_36__34_ExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_literalSInt_36__34_ExpressionForGeneration::objectCompare (const GGS_literalSInt_36__34_ExpressionForGeneration & inOperand) const {
+ComparisonResult GGS_literalS_36__34_ExpressionForGeneration::objectCompare (const GGS_literalS_36__34_ExpressionForGeneration & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -15621,33 +15764,33 @@ ComparisonResult GGS_literalSInt_36__34_ExpressionForGeneration::objectCompare (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalSInt_36__34_ExpressionForGeneration::GGS_literalSInt_36__34_ExpressionForGeneration (void) :
+GGS_literalS_36__34_ExpressionForGeneration::GGS_literalS_36__34_ExpressionForGeneration (void) :
 GGS_semanticExpressionForGeneration () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_literalSInt_36__34_ExpressionForGeneration GGS_literalSInt_36__34_ExpressionForGeneration::
+GGS_literalS_36__34_ExpressionForGeneration GGS_literalS_36__34_ExpressionForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                   const GGS_location & in_mLocation,
                   const GGS_s_36__34_ & in_mValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
-  cPtr_literalSInt_36__34_ExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_literalSInt_36__34_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->literalSInt_36__34_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
-  const GGS_literalSInt_36__34_ExpressionForGeneration result (object) ;
+  cPtr_literalS_36__34_ExpressionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_literalS_36__34_ExpressionForGeneration (inCompiler COMMA_THERE)) ;
+  object->literalS_36__34_ExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
+  const GGS_literalS_36__34_ExpressionForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_literalSInt_36__34_ExpressionForGeneration::
-literalSInt_36__34_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                             const GGS_location & in_mLocation,
-                                                             const GGS_s_36__34_ & in_mValue,
-                                                             Compiler * /* inCompiler */) {
+void cPtr_literalS_36__34_ExpressionForGeneration::
+literalS_36__34_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                          const GGS_location & in_mLocation,
+                                                          const GGS_s_36__34_ & in_mValue,
+                                                          Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
   mProperty_mValue = in_mValue ;
@@ -15655,38 +15798,38 @@ literalSInt_36__34_ExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTy
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalSInt_36__34_ExpressionForGeneration::GGS_literalSInt_36__34_ExpressionForGeneration (const cPtr_literalSInt_36__34_ExpressionForGeneration * inSourcePtr) :
+GGS_literalS_36__34_ExpressionForGeneration::GGS_literalS_36__34_ExpressionForGeneration (const cPtr_literalS_36__34_ExpressionForGeneration * inSourcePtr) :
 GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalSInt_36__34_ExpressionForGeneration) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalS_36__34_ExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_s_36__34_ GGS_literalSInt_36__34_ExpressionForGeneration::readProperty_mValue (void) const {
+GGS_s_36__34_ GGS_literalS_36__34_ExpressionForGeneration::readProperty_mValue (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_s_36__34_ () ;
   }else{
-    cPtr_literalSInt_36__34_ExpressionForGeneration * p = (cPtr_literalSInt_36__34_ExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_literalSInt_36__34_ExpressionForGeneration) ;
+    cPtr_literalS_36__34_ExpressionForGeneration * p = (cPtr_literalS_36__34_ExpressionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_literalS_36__34_ExpressionForGeneration) ;
     return p->mProperty_mValue ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @literalSInt64ExpressionForGeneration class
+//Pointer class for @literalS64ExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalSInt_36__34_ExpressionForGeneration::cPtr_literalSInt_36__34_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_literalS_36__34_ExpressionForGeneration::cPtr_literalS_36__34_ExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
 mProperty_mValue () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalSInt_36__34_ExpressionForGeneration::cPtr_literalSInt_36__34_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                                  const GGS_location & in_mLocation,
-                                                                                                  const GGS_s_36__34_ & in_mValue,
-                                                                                                  Compiler * inCompiler
-                                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_literalS_36__34_ExpressionForGeneration::cPtr_literalS_36__34_ExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
+                                                                                            const GGS_location & in_mLocation,
+                                                                                            const GGS_s_36__34_ & in_mValue,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
 mProperty_mValue () {
   mProperty_mResultType = in_mResultType ;
@@ -15696,13 +15839,13 @@ mProperty_mValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_literalSInt_36__34_ExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalSInt_36__34_ExpressionForGeneration ;
+const GALGAS_TypeDescriptor * cPtr_literalS_36__34_ExpressionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalS_36__34_ExpressionForGeneration ;
 }
 
-void cPtr_literalSInt_36__34_ExpressionForGeneration::description (String & ioString,
-                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@literalSInt64ExpressionForGeneration:") ;
+void cPtr_literalS_36__34_ExpressionForGeneration::description (String & ioString,
+                                                                const int32_t inIndentation) const {
+  ioString.appendCString ("[@literalS64ExpressionForGeneration:") ;
   mProperty_mResultType.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
   mProperty_mLocation.description (ioString, inIndentation+1) ;
@@ -15713,9 +15856,9 @@ void cPtr_literalSInt_36__34_ExpressionForGeneration::description (String & ioSt
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_literalSInt_36__34_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractPtrClass * cPtr_literalS_36__34_ExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_literalSInt_36__34_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_literalS_36__34_ExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -15723,165 +15866,22 @@ AbstractPtrClass * cPtr_literalSInt_36__34_ExpressionForGeneration::duplicate (C
 //--------------------------------------------------------------------------------------------------
 
 #ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_literalSInt_36__34_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
+  void cPtr_literalS_36__34_ExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
     cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
   }
 #endif
 
 //--------------------------------------------------------------------------------------------------
-// @" + literalSInt64ExpressionForGeneration generic code implementation
+// @" + literalS64ExpressionForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalSInt_36__34_ExpressionForGeneration ("literalSInt64ExpressionForGeneration",
-                                                                                               & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_literalSInt_36__34_ExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalSInt_36__34_ExpressionForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @literalBigIntExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_literalBigIntExpressionForGeneration::objectCompare (const GGS_literalBigIntExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalS_36__34_ExpressionForGeneration ("literalS64ExpressionForGeneration",
+                                                                                            & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_literalBigIntExpressionForGeneration::GGS_literalBigIntExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_literalBigIntExpressionForGeneration GGS_literalBigIntExpressionForGeneration::
-init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                  const GGS_location & in_mLocation,
-                  const GGS_bigint & in_mValue,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_literalBigIntExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_literalBigIntExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->literalBigIntExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mValue, inCompiler) ;
-  const GGS_literalBigIntExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_literalBigIntExpressionForGeneration::
-literalBigIntExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                       const GGS_location & in_mLocation,
-                                                       const GGS_bigint & in_mValue,
-                                                       Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mValue = in_mValue ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_literalBigIntExpressionForGeneration::GGS_literalBigIntExpressionForGeneration (const cPtr_literalBigIntExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_literalBigIntExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_bigint GGS_literalBigIntExpressionForGeneration::readProperty_mValue (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_bigint () ;
-  }else{
-    cPtr_literalBigIntExpressionForGeneration * p = (cPtr_literalBigIntExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_literalBigIntExpressionForGeneration) ;
-    return p->mProperty_mValue ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @literalBigIntExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_literalBigIntExpressionForGeneration::cPtr_literalBigIntExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_mValue () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_literalBigIntExpressionForGeneration::cPtr_literalBigIntExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                                      const GGS_location & in_mLocation,
-                                                                                      const GGS_bigint & in_mValue,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_mValue () {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mValue = in_mValue ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_literalBigIntExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalBigIntExpressionForGeneration ;
-}
-
-void cPtr_literalBigIntExpressionForGeneration::description (String & ioString,
-                                                             const int32_t inIndentation) const {
-  ioString.appendCString ("[@literalBigIntExpressionForGeneration:") ;
-  mProperty_mResultType.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mValue.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_literalBigIntExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_literalBigIntExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mValue, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_literalBigIntExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mValue.printNonNullClassInstanceProperties ("mValue") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + literalBigIntExpressionForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_literalBigIntExpressionForGeneration ("literalBigIntExpressionForGeneration",
-                                                                                         & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_literalBigIntExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_literalBigIntExpressionForGeneration ;
+const GALGAS_TypeDescriptor * GGS_literalS_36__34_ExpressionForGeneration::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_literalS_36__34_ExpressionForGeneration ;
 }
 

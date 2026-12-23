@@ -30,6 +30,27 @@ mValue (inValue) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_bigint GGS_bigint::bigintFromU64 (const uint64_t inValue) {
+  const BigSigned v (true, inValue) ;
+  return GGS_bigint (v) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_bigint::bigintFromS64 (const int64_t inValue) {
+  const BigSigned v (inValue) ;
+  return GGS_bigint (v) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bigint GGS_bigint::bigintS64Min (void) {
+  const BigSigned v (INT64_MIN) ;
+  return GGS_bigint (v) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 static bool gOk ;
 
 GGS_bigint::GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -443,7 +464,7 @@ GGS_bigint GGS_bigint::getter_abs (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_ GGS_bigint::getter_u_38_ (Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) const {
+                                    COMMA_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid ()) {
     if (mValue.fitsInU8 ()) {
@@ -457,12 +478,27 @@ GGS_u_38_ GGS_bigint::getter_u_38_ (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_u_31__36_ GGS_bigint::getter_u_31__36_ (Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) const {
+  GGS_u_31__36_ result ;
+  if (isValid ()) {
+    if (mValue.fitsInU8 ()) {
+      result = GGS_u_31__36_ (mValue.u16 ()) ;
+    }else{
+      inCompiler->onTheFlyRunTimeError ("@bigint to @u16 conversion overflow" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS_bigint::getter_u_33__32_ (Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     if (mValue.fitsInUInt32 ()) {
-      result = GGS_u_33__32_ (mValue.uint32 ()) ;
+      result = GGS_u_33__32_ (mValue.u32 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @32 conversion overflow" COMMA_THERE) ;
     }
@@ -477,7 +513,7 @@ GGS_s_33__32_ GGS_bigint::getter_s_33__32_ (Compiler * inCompiler
   GGS_s_33__32_ result ;
   if (isValid ()) {
     if (mValue.fitsInSInt32 ()) {
-      result = GGS_s_33__32_ (mValue.int32 ()) ;
+      result = GGS_s_33__32_ (mValue.s32 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @sint conversion overflow" COMMA_THERE) ;
     }
@@ -492,7 +528,7 @@ GGS_u_36__34_ GGS_bigint::getter_u_36__34_ (Compiler * inCompiler
   GGS_u_36__34_ result ;
   if (isValid ()) {
     if (mValue.fitsInUInt64 ()) {
-      result = GGS_u_36__34_ (mValue.uint64 ()) ;
+      result = GGS_u_36__34_ (mValue.u64 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @uint64 conversion overflow" COMMA_THERE) ;
     }
@@ -507,7 +543,7 @@ GGS_s_36__34_ GGS_bigint::getter_s_36__34_ (Compiler * inCompiler
   GGS_s_36__34_ result ;
   if (isValid ()) {
     if (mValue.fitsInSInt64 ()) {
-      result = GGS_s_36__34_ (mValue.int64 ()) ;
+      result = GGS_s_36__34_ (mValue.s64 ()) ;
     }else{
       inCompiler->onTheFlyRunTimeError ("@bigint to @sint64 conversion overflow" COMMA_THERE) ;
     }
@@ -700,7 +736,7 @@ GGS_bigint GGS_bigint::left_shift_operation (const GGS_bigint inShiftOperand,
     }else if (!inShiftOperand.mValue.fitsInUInt32 ()) {
       inCompiler->onTheFlyRunTimeError ("@bigint left shift too large amount" COMMA_THERE) ;
     }else{
-      result = GGS_bigint (mValue << inShiftOperand.mValue.uint32 ()) ;
+      result = GGS_bigint (mValue << inShiftOperand.mValue.u32 ()) ;
     }
   }
   return result ;
@@ -731,7 +767,7 @@ GGS_bigint GGS_bigint::right_shift_operation (const GGS_bigint inShiftOperand,
     }else if (!inShiftOperand.mValue.fitsInUInt32 ()) {
       inCompiler->onTheFlyRunTimeError ("@bigint right shift too large amount" COMMA_THERE) ;
     }else{
-      result = GGS_bigint (mValue >> inShiftOperand.mValue.uint32 ()) ;
+      result = GGS_bigint (mValue >> inShiftOperand.mValue.u32 ()) ;
     }
   }
   return result ;

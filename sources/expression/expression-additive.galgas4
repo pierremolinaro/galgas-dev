@@ -165,7 +165,7 @@ override proc @rightShiftExpressionAST.analyzeSemanticExpression
 //--- Check operator availability
   let @unifiedTypeMapEntry leftType = leftExpression.mResultType
   if let left = leftExpression as @literalBigIntExpressionForGeneration,
-     let right = rightExpression as @literalUIntExpressionForGeneration then
+     let right = rightExpression as @literalU32ExpressionForGeneration then
      outExpression = @literalBigIntExpressionForGeneration (
        inAnalysisContext.predefinedTypes.mBigIntType,
        self.mOperatorLocation,
@@ -237,7 +237,7 @@ override proc @leftShiftExpressionAST.analyzeSemanticExpression
 //--- Check operator availability
   let @unifiedTypeMapEntry leftType = leftExpression.mResultType
   if let left = leftExpression as @literalBigIntExpressionForGeneration,
-     let right = rightExpression as @literalUIntExpressionForGeneration then
+     let right = rightExpression as @literalU32ExpressionForGeneration then
      outExpression = @literalBigIntExpressionForGeneration (
        inAnalysisContext.predefinedTypes.mBigIntType,
        self.mOperatorLocation,

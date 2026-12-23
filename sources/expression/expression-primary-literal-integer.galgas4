@@ -16,32 +16,6 @@
 // DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
-//!   AST
-//································································································
-
-final class @literalBigIntExpressionAST : @semanticExpressionAST {
-  private let @lbigint mValue
-}
-
-//--------------------------------------------------------------------------------------------------
-//! SYNTAX
-//--------------------------------------------------------------------------------------------------
-
-//syntax extension galgas3ExpressionSyntax {
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  rule <primary_ggs3> (?!@galgasDeclarationAST unused ioDeclarations,
-//                      !@semanticExpressionAST outExpression ) {
-//    $literalInt$ (?let @lbigint literalInt)
-//    outExpression = @literalBigIntExpressionAST (!literalInt)
-//  }
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//}
-
-//--------------------------------------------------------------------------------------------------
 
 syntax extension galgas4ExpressionSyntax {
 
@@ -58,55 +32,64 @@ syntax extension galgas4ExpressionSyntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! SEMANTICS
-//--------------------------------------------------------------------------------------------------
+//!   AST
+//································································································
 
-override proc @literalBigIntExpressionAST.enterExpressionInSemanticContext
-  (?!@unifiedTypeMap _ioTypeMap
-) {
-}
+final class @literalBigIntExpressionAST : @semanticExpressionAST {
+  private let @lbigint mValue
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap _ioTypeMap) {
+  }
 
 //································································································
 
-override proc @literalBigIntExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
-  ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let @unifiedTypeMapEntry _inType,
-  let @analysisContext inAnalysisContext,
-                                ?!@unifiedTypeMap _ioTypeMap,
-  ?!@localVarManager _ioVariableMap,
-  !@semanticExpressionForGeneration outExpression
-) {
-  outExpression = @literalBigIntExpressionForGeneration (
-    inAnalysisContext.predefinedTypes.mBigIntType,
-    self.mValue.location,
-    self.mValue.bigint
-  )
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring _inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap _ioTypeMap,
+                                           ?!@localVarManager _ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
+    outExpression = @literalBigIntExpressionForGeneration (
+      inAnalysisContext.predefinedTypes.mBigIntType,
+      self.mValue.location,
+      self.mValue.bigint
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @literalUIntExpressionForGeneration : @semanticExpressionForGeneration {
-  public let @u32 mValue
-}
+final class @literalU32ExpressionForGeneration : @semanticExpressionForGeneration {
+  let @u32 mValue
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @literalUIntExpressionForGeneration.generateExpression
-  (?!@string _ioGeneratedCode,
-  ?!@stringset _ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
-  ?!@stringset _ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
-  outCppExpression = "GGS_u_33__32_ (uint32_t (" + self.mValue.string + "U))"
+  override proc generateExpression (?!@string _ioGeneratedCode,
+                                    ?!@stringset _ioInclusionSet,
+                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@stringset _ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    outCppExpression = "GGS_u_33__32_ (uint32_t (" + self.mValue.string + "U))"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalUInt64ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @literalU64ExpressionForGeneration : @semanticExpressionForGeneration {
   private let @u64 mValue
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override proc generateExpression (?!@string _ioGeneratedCode,
                                     ?!@stringset _ioInclusionSet,
@@ -115,12 +98,17 @@ final class @literalUInt64ExpressionForGeneration : @semanticExpressionForGenera
                                     !@string outCppExpression) {
     outCppExpression = "GGS_u_36__34_ (uint64_t (" + self.mValue.string + "ULL))"
   }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration {
   private let @u8 mValue
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override proc generateExpression (?!@string _ioGeneratedCode,
                                     ?!@stringset _ioInclusionSet,
@@ -129,60 +117,96 @@ final class @literalU8ExpressionForGeneration : @semanticExpressionForGeneration
                                     !@string outCppExpression) {
     outCppExpression = "GGS_u_38_ (" + self.mValue.string + ")"
   }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalSIntExpressionForGeneration : @semanticExpressionForGeneration {
+final class @literalU16ExpressionForGeneration : @semanticExpressionForGeneration {
+  private let @u16 mValue
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  override proc generateExpression (?!@string _ioGeneratedCode,
+                                    ?!@stringset _ioInclusionSet,
+                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@stringset _ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    outCppExpression = "GGS_u_31__36_ (" + self.mValue.string + ")"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+final class @literalS32ExpressionForGeneration : @semanticExpressionForGeneration {
   private let @s32 mValue
-}
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @literalSIntExpressionForGeneration.generateExpression
-  (?!@string _ioGeneratedCode,
-  ?!@stringset _ioInclusionSet,
-  ?!@u32 _ioTemporaryVariableIndex,
-  ?!@stringset _ioUnusedVariableCppNameSet,
-  !@string outCppExpression ) {
-  outCppExpression = "GGS_s_33__32_ (int32_t (" + self.mValue.string + "L))"
+  override proc generateExpression (?!@string _ioGeneratedCode,
+                                    ?!@stringset _ioInclusionSet,
+                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@stringset _ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    outCppExpression = "GGS_s_33__32_ (int32_t (" + self.mValue.string + "L))"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @literalSInt64ExpressionForGeneration : @semanticExpressionForGeneration {
+final class @literalS64ExpressionForGeneration : @semanticExpressionForGeneration {
   private let @s64 mValue
-}
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @literalSInt64ExpressionForGeneration.generateExpression
-                                                          (?!@string _ioGeneratedCode,
-                                                          ?!@stringset _ioInclusionSet,
-                                                          ?!@u32 _ioTemporaryVariableIndex,
-                                                          ?!@stringset _ioUnusedVariableCppNameSet,
-                                                          !@string outCppExpression ) {
-  outCppExpression = "GGS_s_36__34_ (int64_t (" + self.mValue.string + "LL))"
+  override proc generateExpression (?!@string _ioGeneratedCode,
+                                    ?!@stringset _ioInclusionSet,
+                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@stringset _ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    outCppExpression = "GGS_s_36__34_ (int64_t (" + self.mValue.string + "LL))"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class @literalBigIntExpressionForGeneration : @semanticExpressionForGeneration {
   public let @bigint mValue
-}
 
-//································································································
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @literalBigIntExpressionForGeneration.generateExpression
-                                                          (?!@string _ioGeneratedCode,
-                                                          ?!@stringset _ioInclusionSet,
-                                                          ?!@u32 _ioTemporaryVariableIndex,
-                                                          ?!@stringset ioUnusedVariableCppNameSet,
-                                                          !@string outCppExpression ) {
-  outCppExpression = "GGS_bigint (\"" + self.mValue.string + "\", "
-  !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
-  outCppExpression += gCompilerCppName
-  outCppExpression += " " + self.mLocation.commaSourceFile + ")"
+  override proc generateExpression (?!@string _ioGeneratedCode,
+                                    ?!@stringset _ioInclusionSet,
+                                    ?!@u32 _ioTemporaryVariableIndex,
+                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+    if self.mValue >= 0, self.mValue <= @u64.max then
+      outCppExpression = "GGS_bigint::bigintFromU64 (" + self.mValue.string + "UL)"
+    elsif self.mValue == @s64.min then
+      outCppExpression = "GGS_bigint::bigintS64Min ()"
+    elsif self.mValue > @s64.min, self.mValue <= @s64.max then
+      outCppExpression = "GGS_bigint::bigintFromS64 (" + self.mValue.string + "L)"
+    else
+      outCppExpression = "GGS_bigint (\"" + self.mValue.string + "\", "
+      !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
+      outCppExpression += gCompilerCppName
+      outCppExpression += " " + self.mLocation.commaSourceFile + ")"
+    end
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

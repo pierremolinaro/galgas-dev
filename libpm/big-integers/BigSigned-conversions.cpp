@@ -79,19 +79,25 @@ uint8_t BigSigned::u8 (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-uint32_t BigSigned::uint32 (void) const {
-  return mUnsigned.uint32 () ;
+uint16_t BigSigned::u16 (void) const {
+  return mUnsigned.u16 () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-uint64_t BigSigned::uint64 (void) const {
-  return mUnsigned.uint64 () ;
+uint32_t BigSigned::u32 (void) const {
+  return mUnsigned.u32 () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-int32_t BigSigned::int32 (void) const {
+uint64_t BigSigned::u64 (void) const {
+  return mUnsigned.u64 () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t BigSigned::s32 (void) const {
   if (isZero ()) {
     return 0 ;
   }else if (mIsPositive) {
@@ -105,7 +111,7 @@ int32_t BigSigned::int32 (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-int64_t BigSigned::int64 (void) const {
+int64_t BigSigned::s64 (void) const {
   if (isZero ()) {
     return 0 ;
   }else if (mIsPositive) {

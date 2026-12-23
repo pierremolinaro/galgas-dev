@@ -99,8 +99,8 @@ static void rotateRight (cIndexEntryNode * & ioRootPtr) {
 //--------------------------------------------------------------------------------------------------
 
 cIndexEntryNode * IndexingDictionary::findOrAddEntry (cIndexEntryNode * & ioRootPtr,
-                                                       const String & inKey,
-                                                       bool & ioExtension) {
+                                                      const String & inKey,
+                                                      bool & ioExtension) {
   cIndexEntryNode * result = nullptr ;
   if (ioRootPtr == nullptr) {
     macroMyNew (ioRootPtr, cIndexEntryNode (inKey)) ;
@@ -168,11 +168,11 @@ IndexingDictionary::~ IndexingDictionary (void) {
 //--------------------------------------------------------------------------------------------------
 
 void IndexingDictionary::addIndexedKey (const uint32_t inIndexingKind,
-                                         const String & inIndexedString,
-                                         const String & inSourceFilePath,
-                                         const uint32_t inTokenLineInSource,
-                                         const uint32_t inTokenLocationInSource,
-                                         const uint32_t inTokenLengthInSource) {
+                                        const String & inIndexedString,
+                                        const String & inSourceFilePath,
+                                        const uint32_t inTokenLineInSource,
+                                        const uint32_t inTokenLocationInSource,
+                                        const uint32_t inTokenLengthInSource) {
 //--- Entry registering
   bool extension = false ;
   cIndexEntryNode * entryNode = findOrAddEntry (mEntryRoot, inIndexedString, extension) ;

@@ -85,65 +85,8 @@ proc checkAssignmentTypeWithImplicitGetterCall (let @unifiedTypeMapEntry inTarge
   end
 //--- Assignment from a @bigint ?
   var handled = false
-  if let bigIntSource = ioExpression as @literalBigIntExpressionForGeneration then
-    if "u32" == targetTypeForBigIntAssignment.typeName then
-      let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue >= (1 << 32)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u32"
-      end
-      ioExpression = @literalUIntExpressionForGeneration (
-        targetTypeForBigIntAssignment,
-        ioExpression.mLocation,
-        bigIntValue.u32
-      )
-      handled = true
-    elsif "s32" == targetTypeForBigIntAssignment.typeName then
-      let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s32"
-      end
-      ioExpression = @literalSIntExpressionForGeneration (
-        targetTypeForBigIntAssignment,
-        ioExpression.mLocation,
-        bigIntValue.s32
-      )
-      handled = true
-    elsif "u64" == targetTypeForBigIntAssignment.typeName then
-      let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue >= (1 << 64)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u64"
-      end
-      ioExpression = @literalUInt64ExpressionForGeneration (
-        targetTypeForBigIntAssignment,
-        ioExpression.mLocation,
-        bigIntValue.u64
-      )
-      handled = true
-    elsif "u8" == targetTypeForBigIntAssignment.typeName then
-      let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < 0) | (bigIntValue >= 256) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u8"
-      end
-      ioExpression = @literalU8ExpressionForGeneration (
-        targetTypeForBigIntAssignment,
-        ioExpression.mLocation,
-        bigIntValue.u8
-      )
-      handled = true
-    elsif "s64" == targetTypeForBigIntAssignment.typeName then
-      let bigIntValue = bigIntSource.mValue
-      if (bigIntValue < -(1 << 63)) | (bigIntValue >= (1 << 63)) then
-        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s64"
-      end
-      ioExpression = @literalSInt64ExpressionForGeneration (
-        targetTypeForBigIntAssignment,
-        ioExpression.mLocation,
-        bigIntValue.s64
-      )
-      handled = true
-    end
-  end
-//--- Assignment to optional from weak ?
+  convertBigInt (!?handled, !?ioExpression, !fromType: targetTypeForBigIntAssignment) 
+//--- Assignment to optional ?
   if not handled,
         not targetTypeDef.unwrappedType.isNull, // Target is optional
         not inSourceType.definition.unwrappedType.isNull then
@@ -169,14 +112,6 @@ proc checkAssignmentTypeWithImplicitGetterCall (let @unifiedTypeMapEntry inTarge
       sourceType = sourceType.definition.superType
       ok = inTargetType == sourceType
     end
-//    if not ok, let targetWeakRef = targetTypeDef.typeKind.getWeakReferenceType then
-//      sourceType = inSourceType
-//      ok = targetWeakRef.referenceType.typeName == sourceType.typeName
-//      loop (@u32.max) while (not ok) & (not sourceType.definition.superType.isNull) do
-//        sourceType = sourceType.definition.superType
-//        ok = targetWeakRef.referenceType.typeName == sourceType.typeName
-//      end
-//    end
   //--- Check for a direct property access or for a conversion func
     if not ok, let prop = inSourceType.definition.propertyMap [targetTypeDef.typeName.string] then
       prop.mAccessControl.checkSetAccess (.none, inErrorLocation)
@@ -231,7 +166,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
                           let @string inOperatorNameForErrorMessage,
                           let @location inErrorLocation,
                           ?!@semanticExpressionForGeneration ioLeftExpression,
-                          ?!@semanticExpressionForGeneration ioRightExpression ) {
+                          ?!@semanticExpressionForGeneration ioRightExpression) {
   let leftResultType  = ioLeftExpression.mResultType
   let rightResultType = ioRightExpression.mResultType
   if not inOperandIsHandled then
@@ -247,69 +182,9 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
       ok = leftResultType == rightType
     end
   //--- convert right bigint ?
-    if not ok, let bigIntSource = ioRightExpression as @literalBigIntExpressionForGeneration then
-      if "u32" == leftResultType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < 0) | (bigIntValue >= (1 << 32)) then
-          error ioRightExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u32"
-        end
-        ioRightExpression = @literalUIntExpressionForGeneration (leftResultType, ioRightExpression.mLocation, bigIntValue.u32)
-        ok = true
-      elsif "s32" == leftResultType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
-          error ioRightExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s32"
-        end
-        ioRightExpression = @literalSIntExpressionForGeneration (leftResultType, ioRightExpression.mLocation, bigIntValue.s32)
-        ok = true
-      elsif "u64" == leftResultType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < 0) | (bigIntValue >= (1 << 64)) then
-          error ioRightExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u64"
-        end
-        ioRightExpression = @literalUInt64ExpressionForGeneration (leftResultType, ioRightExpression.mLocation, bigIntValue.u64)
-        ok = true
-      elsif "s64" == leftResultType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < -(1 << 63)) | (bigIntValue >= (1 << 63)) then
-          error ioRightExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s64"
-        end
-        ioRightExpression = @literalSInt64ExpressionForGeneration (leftResultType, ioRightExpression.mLocation, bigIntValue.s64)
-        ok = true
-      end
-    end
+    convertBigInt (!?ok, !?ioRightExpression, !fromType: leftResultType) 
   //--- convert left bigint ?
-    if not ok, let bigIntSource = ioLeftExpression as @literalBigIntExpressionForGeneration then
-      if "u32" == rightType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < 0) | (bigIntValue >= (1 << 32)) then
-          error ioLeftExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u32"
-        end
-        ioLeftExpression = @literalUIntExpressionForGeneration (rightType, ioLeftExpression.mLocation, bigIntValue.u32)
-        ok = true
-      elsif "s32" == rightType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
-          error ioLeftExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s32"
-        end
-        ioLeftExpression = @literalSIntExpressionForGeneration (rightType, ioLeftExpression.mLocation, bigIntValue.s32)
-        ok = true
-      elsif "u64" == rightType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < 0) | (bigIntValue >= (1 << 64)) then
-          error ioLeftExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u64"
-        end
-        ioLeftExpression = @literalUInt64ExpressionForGeneration (rightType, ioLeftExpression.mLocation, bigIntValue.u64)
-        ok = true
-      elsif "s64" == rightType.definition.typeName then
-        let bigIntValue = bigIntSource.mValue
-        if (bigIntValue < -(1 << 63)) | (bigIntValue >= (1 << 63)) then
-          error ioLeftExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s64"
-        end
-        ioLeftExpression = @literalSInt64ExpressionForGeneration (rightType, ioLeftExpression.mLocation, bigIntValue.s64)
-        ok = true
-      end
-    end
+    convertBigInt (!?ok, !?ioLeftExpression, !fromType: rightType) 
   //--- Check for a direct property access or for a conversion func
     if not ok, let prop = rightType.definition.propertyMap [leftResultType.definition.typeName] then
       prop.mAccessControl.checkSetAccess (.none, inErrorLocation)
@@ -352,6 +227,58 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
       + "', it should be either the same, either inherits from left operand type, either have a '"
       + leftResultType.definition.typeName.string + "' func without argument that returns a '@" + leftResultType.definition.typeName.string + "' object"
       
+    end
+  end
+}
+
+//--------------------------------------------------------------------------------------------------
+
+private proc convertBigInt (?!@bool ioHandled,
+                            ?!@semanticExpressionForGeneration ioExpression,
+                            ?fromType: @unifiedTypeMapEntry inType) {
+  if not ioHandled, let bigIntSource = ioExpression as @literalBigIntExpressionForGeneration then
+    if "u8" == inType.definition.typeName then
+      let bigIntValue = bigIntSource.mValue
+      if (bigIntValue < 0) | (bigIntValue > @u8.max) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u8"
+      end
+      ioExpression = @literalU8ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u8)
+      ioHandled = true
+    elsif "u16" == inType.definition.typeName then
+      let bigIntValue = bigIntSource.mValue
+      if (bigIntValue < 0) | (bigIntValue > @u16.max) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u16"
+      end
+      ioExpression = @literalU16ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u16)
+      ioHandled = true
+    elsif "u32" == inType.definition.typeName then
+      let bigIntValue = bigIntSource.mValue
+      if (bigIntValue < 0) | (bigIntValue > @u32.max) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u32"
+      end
+      ioExpression = @literalU32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u32)
+      ioHandled = true
+    elsif "s32" == inType.definition.typeName then
+      let bigIntValue = bigIntSource.mValue
+      if (bigIntValue < -(1 << 31)) | (bigIntValue >= (1 << 31)) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s32"
+      end
+      ioExpression = @literalS32ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s32)
+      ioHandled = true
+    elsif "u64" == inType.definition.typeName then
+      let bigIntValue = bigIntSource.mValue
+      if (bigIntValue < 0) | (bigIntValue >= (1 << 64)) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @u64"
+      end
+      ioExpression = @literalU64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.u64)
+      ioHandled = true
+    elsif "s64" == inType.definition.typeName then
+      let bigIntValue = bigIntSource.mValue
+      if (bigIntValue < -(1 << 63)) | (bigIntValue >= (1 << 63)) then
+        error ioExpression.mLocation : "literal value (" + bigIntValue + ") does not fit in an @s64"
+      end
+      ioExpression = @literalS64ExpressionForGeneration (inType, ioExpression.mLocation, bigIntValue.s64)
+      ioHandled = true
     end
   end
 }

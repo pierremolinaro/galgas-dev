@@ -8937,19 +8937,25 @@ const char * gWrapperFileContent_200_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "uint32_t BigSigned::uint32 (void) const {\n"
-  "  return mUnsigned.uint32 () ;\n"
+  "uint16_t BigSigned::u16 (void) const {\n"
+  "  return mUnsigned.u16 () ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "uint64_t BigSigned::uint64 (void) const {\n"
-  "  return mUnsigned.uint64 () ;\n"
+  "uint32_t BigSigned::u32 (void) const {\n"
+  "  return mUnsigned.u32 () ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "int32_t BigSigned::int32 (void) const {\n"
+  "uint64_t BigSigned::u64 (void) const {\n"
+  "  return mUnsigned.u64 () ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "int32_t BigSigned::s32 (void) const {\n"
   "  if (isZero ()) {\n"
   "    return 0 ;\n"
   "  }else if (mIsPositive) {\n"
@@ -8963,7 +8969,7 @@ const char * gWrapperFileContent_200_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "int64_t BigSigned::int64 (void) const {\n"
+  "int64_t BigSigned::s64 (void) const {\n"
   "  if (isZero ()) {\n"
   "    return 0 ;\n"
   "  }else if (mIsPositive) {\n"
@@ -9020,7 +9026,7 @@ const RegularFileWrapper gWrapperFile_200_libpmFileWrapper (
   "BigSigned-conversions.cpp",
   "cpp",
   true, // Text file
- 5744, // Text length
+ 5900, // Text length
   gWrapperFileContent_200_libpmFileWrapper
 ) ;
 
@@ -9817,11 +9823,12 @@ const char * gWrapperFileContent_213_libpmFileWrapper =
   "  public: void printHex (const char * inName) const ;\n"
   "\n"
   "//--- Value access\n"
-  "  public: uint8_t  u8     (void) const ;\n"
-  "  public: uint32_t uint32 (void) const ;\n"
-  "  public: uint64_t uint64 (void) const ;\n"
-  "  public:  int32_t int32  (void) const ;\n"
-  "  public:  int64_t int64  (void) const ;\n"
+  "  public: uint8_t   u8 (void) const ;\n"
+  "  public: uint16_t u16 (void) const ;\n"
+  "  public: uint32_t u32 (void) const ;\n"
+  "  public: uint64_t u64 (void) const ;\n"
+  "  public:  int32_t s32 (void) const ;\n"
+  "  public:  int64_t s64 (void) const ;\n"
   "  public: void extractBytesForUnsignedRepresentation (GenericUniqueArray <uint8_t> & outValue) const ;\n"
   "  public: void extractBytesForSignedRepresentation (GenericUniqueArray <uint8_t> & outValue) const ;\n"
   "\n"
@@ -9867,7 +9874,7 @@ const RegularFileWrapper gWrapperFile_213_libpmFileWrapper (
   "BigSigned.h",
   "h",
   true, // Text file
- 8787, // Text length
+ 8810, // Text length
   gWrapperFileContent_213_libpmFileWrapper
 ) ;
 
@@ -10751,7 +10758,17 @@ const char * gWrapperFileContent_218_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "uint32_t BigUnsigned::uint32 (void) const {\n"
+  "uint16_t BigUnsigned::u16 (void) const {\n"
+  "  if (isZero ()) {\n"
+  "    return 0 ;\n"
+  "  }else{\n"
+  "    return uint16_t (u64AtIndex (0)) ;\n"
+  "  }\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "uint32_t BigUnsigned::u32 (void) const {\n"
   "  if (isZero ()) {\n"
   "    return 0 ;\n"
   "  }else{\n"
@@ -10761,7 +10778,7 @@ const char * gWrapperFileContent_218_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "uint64_t BigUnsigned::uint64 (void) const {\n"
+  "uint64_t BigUnsigned::u64 (void) const {\n"
   "  if (isZero ()) {\n"
   "    return 0 ;\n"
   "  }else{\n"
@@ -10776,7 +10793,7 @@ const RegularFileWrapper gWrapperFile_218_libpmFileWrapper (
   "BigUnsigned-conversions.cpp",
   "cpp",
   true, // Text file
- 3122, // Text length
+ 3348, // Text length
   gWrapperFileContent_218_libpmFileWrapper
 ) ;
 
@@ -12373,9 +12390,10 @@ const char * gWrapperFileContent_214_libpmFileWrapper =
   "  public: uint32_t requiredBitCountForUnsignedRepresentation (void) const ;\n"
   "\n"
   "//--- Value access (returns invalid values if receiver does not fit)\n"
-  "  public: uint8_t  u8     (void) const ;\n"
-  "  public: uint32_t uint32 (void) const ;\n"
-  "  public: uint64_t uint64 (void) const ;\n"
+  "  public: uint8_t   u8 (void) const ;\n"
+  "  public: uint16_t u16 (void) const ;\n"
+  "  public: uint32_t u32 (void) const ;\n"
+  "  public: uint64_t u64 (void) const ;\n"
   "  public: void extractBytesForUnsignedRepresentation (GenericUniqueArray <uint8_t> & outValue) const ;\n"
   "\n"
   "//--- Private property\n"
@@ -12431,7 +12449,7 @@ const RegularFileWrapper gWrapperFile_214_libpmFileWrapper (
   "BigUnsigned.h",
   "h",
   true, // Text file
- 10316, // Text length
+ 10345, // Text length
   gWrapperFileContent_214_libpmFileWrapper
 ) ;
 
@@ -20189,6 +20207,27 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
+  "GGS_bigint GGS_bigint::bigintFromU64 (const uint64_t inValue) {\n"
+  "  const BigSigned v (true, inValue) ;\n"
+  "  return GGS_bigint (v) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_bigint GGS_bigint::bigintFromS64 (const int64_t inValue) {\n"
+  "  const BigSigned v (inValue) ;\n"
+  "  return GGS_bigint (v) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "GGS_bigint GGS_bigint::bigintS64Min (void) {\n"
+  "  const BigSigned v (INT64_MIN) ;\n"
+  "  return GGS_bigint (v) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
   "static bool gOk ;\n"
   "\n"
   "GGS_bigint::GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) :\n"
@@ -20602,7 +20641,7 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_38_ GGS_bigint::getter_u_38_ (Compiler * inCompiler\n"
-  "                                COMMA_LOCATION_ARGS) const {\n"
+  "                                    COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_38_ result ;\n"
   "  if (isValid ()) {\n"
   "    if (mValue.fitsInU8 ()) {\n"
@@ -20616,12 +20655,27 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
+  "GGS_u_31__36_ GGS_bigint::getter_u_31__36_ (Compiler * inCompiler\n"
+  "                                            COMMA_LOCATION_ARGS) const {\n"
+  "  GGS_u_31__36_ result ;\n"
+  "  if (isValid ()) {\n"
+  "    if (mValue.fitsInU8 ()) {\n"
+  "      result = GGS_u_31__36_ (mValue.u16 ()) ;\n"
+  "    }else{\n"
+  "      inCompiler->onTheFlyRunTimeError (\"@bigint to @u16 conversion overflow\" COMMA_THERE) ;\n"
+  "    }\n"
+  "  }\n"
+  "  return result ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
   "GGS_u_33__32_ GGS_bigint::getter_u_33__32_ (Compiler * inCompiler\n"
   "                                            COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_33__32_ result ;\n"
   "  if (isValid ()) {\n"
   "    if (mValue.fitsInUInt32 ()) {\n"
-  "      result = GGS_u_33__32_ (mValue.uint32 ()) ;\n"
+  "      result = GGS_u_33__32_ (mValue.u32 ()) ;\n"
   "    }else{\n"
   "      inCompiler->onTheFlyRunTimeError (\"@bigint to @32 conversion overflow\" COMMA_THERE) ;\n"
   "    }\n"
@@ -20636,7 +20690,7 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid ()) {\n"
   "    if (mValue.fitsInSInt32 ()) {\n"
-  "      result = GGS_s_33__32_ (mValue.int32 ()) ;\n"
+  "      result = GGS_s_33__32_ (mValue.s32 ()) ;\n"
   "    }else{\n"
   "      inCompiler->onTheFlyRunTimeError (\"@bigint to @sint conversion overflow\" COMMA_THERE) ;\n"
   "    }\n"
@@ -20651,7 +20705,7 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid ()) {\n"
   "    if (mValue.fitsInUInt64 ()) {\n"
-  "      result = GGS_u_36__34_ (mValue.uint64 ()) ;\n"
+  "      result = GGS_u_36__34_ (mValue.u64 ()) ;\n"
   "    }else{\n"
   "      inCompiler->onTheFlyRunTimeError (\"@bigint to @uint64 conversion overflow\" COMMA_THERE) ;\n"
   "    }\n"
@@ -20666,7 +20720,7 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "  GGS_s_36__34_ result ;\n"
   "  if (isValid ()) {\n"
   "    if (mValue.fitsInSInt64 ()) {\n"
-  "      result = GGS_s_36__34_ (mValue.int64 ()) ;\n"
+  "      result = GGS_s_36__34_ (mValue.s64 ()) ;\n"
   "    }else{\n"
   "      inCompiler->onTheFlyRunTimeError (\"@bigint to @sint64 conversion overflow\" COMMA_THERE) ;\n"
   "    }\n"
@@ -20859,7 +20913,7 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "    }else if (!inShiftOperand.mValue.fitsInUInt32 ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@bigint left shift too large amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_bigint (mValue << inShiftOperand.mValue.uint32 ()) ;\n"
+  "      result = GGS_bigint (mValue << inShiftOperand.mValue.u32 ()) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -20890,7 +20944,7 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "    }else if (!inShiftOperand.mValue.fitsInUInt32 ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@bigint right shift too large amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_bigint (mValue >> inShiftOperand.mValue.uint32 ()) ;\n"
+  "      result = GGS_bigint (mValue >> inShiftOperand.mValue.u32 ()) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -20949,7 +21003,7 @@ const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
   "GGS_bigint.cpp",
   "cpp",
   true, // Text file
- 27944, // Text length
+ 29099, // Text length
   gWrapperFileContent_100_libpmFileWrapper
 ) ;
 
@@ -21981,7 +22035,7 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "    if (inLeftShiftCount.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@binaryset left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_binaryset (mBDD.bddByLeftShifting (inLeftShiftCount.bigintValue().uint32 ())) ;\n"
+  "      result = GGS_binaryset (mBDD.bddByLeftShifting (inLeftShiftCount.bigintValue().u32 ())) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -22009,7 +22063,7 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "    if (inRightShiftCount.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@binaryset right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_binaryset (mBDD.bddByRightShifting (inRightShiftCount.bigintValue ().uint32 ())) ;\n"
+  "      result = GGS_binaryset (mBDD.bddByRightShifting (inRightShiftCount.bigintValue ().u32 ())) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -22056,7 +22110,7 @@ const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
   "GGS_binaryset.cpp",
   "cpp",
   true, // Text file
- 50766, // Text length
+ 50760, // Text length
   gWrapperFileContent_126_libpmFileWrapper
 ) ;
 
@@ -24608,8 +24662,8 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_s_33__32_::plusAssignOperation (const GGS_s_33__32_ inOperand,\n"
-  "                                    Compiler * inCompiler\n"
-  "                                    COMMA_LOCATION_ARGS) {\n"
+  "                                         Compiler * inCompiler\n"
+  "                                         COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const int32_t r = mS32 + inOperand.mS32 ;\n"
   "    const bool signA = mS32 >= 0 ;\n"
@@ -24821,8 +24875,8 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::divide_operation (const GGS_s_33__32_ & inOperand,\n"
-  "                                     Compiler * inCompiler\n"
-  "                                     COMMA_LOCATION_ARGS) const {\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    if (mS32 == 0) {\n"
@@ -24839,7 +24893,7 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool GGS_s_33__32_::getter_canDivide (const GGS_s_33__32_ & inOperand\n"
-  "                                     COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const bool ok = (mS32 != 0) && !((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) ;\n"
@@ -24861,8 +24915,8 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::modulo_operation (const GGS_s_33__32_ & inOperand2,\n"
-  "                                     Compiler * inCompiler\n"
-  "                                     COMMA_LOCATION_ARGS) const {\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    if (mS32 == 0) {\n"
@@ -24877,7 +24931,7 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::operator_unary_minus (Compiler * inCompiler\n"
-  "                                         COMMA_LOCATION_ARGS) const {\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid ()) {\n"
   "    if (mS32 == INT32_MIN) {\n"
@@ -24904,8 +24958,8 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                         Compiler * /* inCompiler*/\n"
-  "                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                                   Compiler * /* inCompiler*/\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    result = GGS_s_33__32_ (mS32 << (inShiftOperand.u32 () & 31)) ;\n"
@@ -24916,14 +24970,14 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_bigint inShiftOperand,\n"
-  "                                         Compiler * inCompiler\n"
-  "                                         COMMA_LOCATION_ARGS) const {\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@s32 left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_s_33__32_ (mS32 << (inShiftOperand.bigintValue ().uint32 () & 31)) ;\n"
+  "      result = GGS_s_33__32_ (mS32 << (inShiftOperand.bigintValue ().u32 () & 31)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -24932,8 +24986,8 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                          Compiler * /* inCompiler*/\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                                    Compiler * /* inCompiler*/\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    result = GGS_s_33__32_ (mS32 >> (inShiftOperand.u32 () & 31)) ;\n"
@@ -24944,14 +24998,14 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_bigint inShiftOperand,\n"
-  "                                          Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) const {\n"
+  "                                                    Compiler * inCompiler\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@s32 right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_s_33__32_ (mS32 >> (inShiftOperand.bigintValue ().uint32 () & 31)) ;\n"
+  "      result = GGS_s_33__32_ (mS32 >> (inShiftOperand.bigintValue ().u32 () & 31)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -24960,7 +25014,7 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::operator_and (const GGS_s_33__32_ & inOperand2\n"
-  "                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    result = GGS_s_33__32_ (mS32 & inOperand2.mS32) ;\n"
@@ -24971,7 +25025,7 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::operator_or (const GGS_s_33__32_ & inOperand2\n"
-  "                                COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    result = GGS_s_33__32_ (mS32 | inOperand2.mS32) ;\n"
@@ -24982,7 +25036,7 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_ GGS_s_33__32_::operator_xor (const GGS_s_33__32_ & inOperand2\n"
-  "                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_s_33__32_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    result = GGS_s_33__32_ (mS32 ^ inOperand2.mS32) ;\n"
@@ -25007,7 +25061,7 @@ const RegularFileWrapper gWrapperFile_168_libpmFileWrapper (
   "GGS_s32.cpp",
   "cpp",
   true, // Text file
- 20482, // Text length
+ 20651, // Text length
   gWrapperFileContent_168_libpmFileWrapper
 ) ;
 
@@ -25524,7 +25578,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@sint64 left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_s_36__34_ (mS64 << (inShiftOperand.bigintValue().uint32() & 63)) ;\n"
+  "      result = GGS_s_36__34_ (mS64 << (inShiftOperand.bigintValue().u32() & 63)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -25552,7 +25606,7 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@sint64 right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_s_36__34_ (mS64 >> (inShiftOperand.bigintValue().uint32() & 63)) ;\n"
+  "      result = GGS_s_36__34_ (mS64 >> (inShiftOperand.bigintValue().u32() & 63)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -25608,7 +25662,7 @@ const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
   "GGS_s64.cpp",
   "cpp",
   true, // Text file
- 21645, // Text length
+ 21639, // Text length
   gWrapperFileContent_125_libpmFileWrapper
 ) ;
 
@@ -29565,7 +29619,7 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u16 left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_31__36_ (uint16_t (mU16 << (inShiftOperand.bigintValue().uint32 () & 15))) ;\n"
+  "      result = GGS_u_31__36_ (uint16_t (mU16 << (inShiftOperand.bigintValue().u32 () & 15))) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -29593,7 +29647,7 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u16 right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_31__36_ (mU16 >> (inShiftOperand.bigintValue().uint32 () & 15)) ;\n"
+  "      result = GGS_u_31__36_ (mU16 >> (inShiftOperand.bigintValue().u32 () & 15)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -29606,7 +29660,7 @@ const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
   "GGS_u16.cpp",
   "cpp",
   true, // Text file
- 20086, // Text length
+ 20080, // Text length
   gWrapperFileContent_109_libpmFileWrapper
 ) ;
 
@@ -30244,7 +30298,7 @@ const char * gWrapperFileContent_153_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u32 left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_33__32_ (mU32 << (inShiftOperand.bigintValue().uint32 () & 31)) ;\n"
+  "      result = GGS_u_33__32_ (mU32 << (inShiftOperand.bigintValue().u32 () & 31)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -30253,8 +30307,8 @@ const char * gWrapperFileContent_153_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_33__32_ GGS_u_33__32_::right_shift_operation (const GGS_u_33__32_ inOperand,\n"
-  "                                          Compiler * /* inCompiler*/\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                                    Compiler * /* inCompiler*/\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_33__32_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    result = GGS_u_33__32_ (mU32 >> (inOperand.mU32 & 31)) ;\n"
@@ -30265,14 +30319,14 @@ const char * gWrapperFileContent_153_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_33__32_ GGS_u_33__32_::right_shift_operation (const GGS_bigint inShiftOperand,\n"
-  "                                          Compiler * inCompiler\n"
-  "                                          COMMA_LOCATION_ARGS) const {\n"
+  "                                                    Compiler * inCompiler\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_33__32_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u32 right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_33__32_ (mU32 >> (inShiftOperand.bigintValue().uint32 () & 31)) ;\n"
+  "      result = GGS_u_33__32_ (mU32 >> (inShiftOperand.bigintValue().u32 () & 31)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -30285,7 +30339,7 @@ const RegularFileWrapper gWrapperFile_153_libpmFileWrapper (
   "GGS_u32.cpp",
   "cpp",
   true, // Text file
- 23245, // Text length
+ 23279, // Text length
   gWrapperFileContent_153_libpmFileWrapper
 ) ;
 
@@ -30331,8 +30385,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_MaskWithCompressedBitString (const GGS_string & inBitString,\n"
-  "                                                                                       Compiler * inCompiler\n"
-  "                                                                                       COMMA_LOCATION_ARGS) {\n"
+  "                                                                                 Compiler * inCompiler\n"
+  "                                                                                 COMMA_LOCATION_ARGS) {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (inBitString.isValid ()) {\n"
   "    const int32_t bitStringLength = inBitString.stringValue ().length () ;\n"
@@ -30359,8 +30413,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_BaseValueWithCompressedBitString (const GGS_string & inBitString,\n"
-  "                                                                                            Compiler * inCompiler\n"
-  "                                                                                            COMMA_LOCATION_ARGS) {\n"
+  "                                                                                      Compiler * inCompiler\n"
+  "                                                                                      COMMA_LOCATION_ARGS) {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (inBitString.isValid ()) {\n"
   "    bool ok = true ;\n"
@@ -30387,8 +30441,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::class_func_uint_36__34_WithBitString (const GGS_string & inBitString,\n"
-  "                                                                         Compiler * inCompiler\n"
-  "                                                                         COMMA_LOCATION_ARGS) {\n"
+  "                                                                   Compiler * inCompiler\n"
+  "                                                                   COMMA_LOCATION_ARGS) {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (inBitString.isValid ()) {\n"
   "    bool ok = true ;\n"
@@ -30421,7 +30475,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::operator_and (const GGS_u_36__34_ & inOperand2\n"
-  "                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    result = GGS_u_36__34_ (mU64 & inOperand2.mU64) ;\n"
@@ -30432,7 +30486,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::operator_or (const GGS_u_36__34_ & inOperand2\n"
-  "                                                COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    result = GGS_u_36__34_ (mU64 | inOperand2.mU64) ;\n"
@@ -30443,7 +30497,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::operator_xor (const GGS_u_36__34_ & inOperand2\n"
-  "                                                 COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                           COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    result = GGS_u_36__34_ (mU64 ^ inOperand2.mU64) ;\n"
@@ -30464,8 +30518,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::modulo_operation (const GGS_u_36__34_ & inOperand2,\n"
-  "                                                     Compiler * inCompiler\n"
-  "                                                     COMMA_LOCATION_ARGS) const {\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand2.isValid ()) {\n"
   "    if (inOperand2.mU64 == 0) {\n"
@@ -30480,8 +30534,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                                         Compiler * /* inCompiler*/\n"
-  "                                                         COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                                   Compiler * /* inCompiler*/\n"
+  "                                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    result = GGS_u_36__34_ (mU64 << (inShiftOperand.u32 () & 63)) ;\n"
@@ -30492,14 +30546,14 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::left_shift_operation (const GGS_bigint inShiftOperand,\n"
-  "                                                         Compiler * inCompiler\n"
-  "                                                         COMMA_LOCATION_ARGS) const {\n"
+  "                                                   Compiler * inCompiler\n"
+  "                                                   COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u64 left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_36__34_ (mU64 << (inShiftOperand.bigintValue ().uint32 () & 63)) ;\n"
+  "      result = GGS_u_36__34_ (mU64 << (inShiftOperand.bigintValue ().u32 () & 63)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -30508,8 +30562,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,\n"
-  "                                                          Compiler * /* inCompiler*/\n"
-  "                                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                                    Compiler * /* inCompiler*/\n"
+  "                                                    COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    result = GGS_u_36__34_ (mU64 >> (inShiftOperand.u32 () & 63)) ;\n"
@@ -30520,14 +30574,14 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::right_shift_operation (const GGS_bigint inShiftOperand,\n"
-  "                                                          Compiler * inCompiler\n"
-  "                                                          COMMA_LOCATION_ARGS) const {\n"
+  "                                                    Compiler * inCompiler\n"
+  "                                                    COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inShiftOperand.isValid ()) {\n"
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u64 right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_36__34_ (mU64 >> (inShiftOperand.bigintValue ().uint32 () & 63)) ;\n"
+  "      result = GGS_u_36__34_ (mU64 >> (inShiftOperand.bigintValue ().u32 () & 63)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -30536,8 +30590,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::multiply_operation (const GGS_u_36__34_ & inOperand,\n"
-  "                                                       Compiler * inCompiler\n"
-  "                                                       COMMA_LOCATION_ARGS) const {\n"
+  "                                                 Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 * inOperand.mU64 ;\n"
@@ -30554,7 +30608,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool GGS_u_36__34_::getter_canMultiply (const GGS_u_36__34_ & inOperand\n"
-  "                                               COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                            COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 * inOperand.mU64 ;\n"
@@ -30567,8 +30621,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::divide_operation (const GGS_u_36__34_ & inOperand,\n"
-  "                                                     Compiler * inCompiler\n"
-  "                                                     COMMA_LOCATION_ARGS) const {\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    if (inOperand.mU64 == 0) {\n"
@@ -30583,7 +30637,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool GGS_u_36__34_::getter_canDivide (const GGS_u_36__34_ & inOperand\n"
-  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    result = GGS_bool (inOperand.mU64 != 0) ;\n"
@@ -30614,8 +30668,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::add_operation (const GGS_u_36__34_ & inOperand,\n"
-  "                                                  Compiler * inCompiler\n"
-  "                                                  COMMA_LOCATION_ARGS) const {\n"
+  "                                            Compiler * inCompiler\n"
+  "                                            COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 + inOperand.mU64 ;\n"
@@ -30633,8 +30687,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_u_36__34_::plusAssignOperation (const GGS_u_36__34_ inOperand,\n"
-  "                                            Compiler * inCompiler\n"
-  "                                            COMMA_LOCATION_ARGS) {\n"
+  "                                         Compiler * inCompiler\n"
+  "                                         COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 + inOperand.mU64 ;\n"
   "    const bool ovf = r < mU64 ;\n"
@@ -30650,8 +30704,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_u_36__34_::minusAssignOperation (const GGS_u_36__34_ inOperand,\n"
-  "                                             Compiler * inCompiler\n"
-  "                                             COMMA_LOCATION_ARGS) {\n"
+  "                                          Compiler * inCompiler\n"
+  "                                          COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const bool ovf = mU64 < inOperand.mU64 ;\n"
   "    if (ovf) {\n"
@@ -30666,8 +30720,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_u_36__34_::mulAssignOperation (const GGS_u_36__34_ inOperand,\n"
-  "                                           Compiler * inCompiler\n"
-  "                                           COMMA_LOCATION_ARGS) {\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 * inOperand.mU64 ;\n"
   "    const bool ovf = (inOperand.mU64 != 0) && ((r / inOperand.mU64) != mU64) ;\n"
@@ -30683,8 +30737,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_u_36__34_::divAssignOperation (const GGS_u_36__34_ inOperand,\n"
-  "                                           Compiler * inCompiler\n"
-  "                                           COMMA_LOCATION_ARGS) {\n"
+  "                                        Compiler * inCompiler\n"
+  "                                        COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    if (inOperand.mU64 == 0) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u64 /= divide by zero\" COMMA_THERE) ;\n"
@@ -30698,7 +30752,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool GGS_u_36__34_::getter_canAdd (const GGS_u_36__34_ & inOperand\n"
-  "                                          COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                       COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 + inOperand.mU64 ;\n"
@@ -30731,8 +30785,8 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_ GGS_u_36__34_::subtract_operation (const GGS_u_36__34_ & inOperand,\n"
-  "                                                        Compiler * inCompiler\n"
-  "                                                        COMMA_LOCATION_ARGS) const {\n"
+  "                                                 Compiler * inCompiler\n"
+  "                                                 COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_36__34_ result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const uint64_t r = mU64 - inOperand.mU64 ;\n"
@@ -30749,7 +30803,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool GGS_u_36__34_::getter_canSubstract (const GGS_u_36__34_ & inOperand\n"
-  "                                                COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                             COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    result = GGS_bool (mU64 >= inOperand.mU64) ;\n"
@@ -30866,9 +30920,9 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_string GGS_u_36__34_::getter_hexStringSeparatedBy (const GGS_char & inSeparator,\n"
-  "                                                          const GGS_u_33__32_ & inGroup,\n"
-  "                                                          Compiler * inCompiler\n"
-  "                                                          COMMA_LOCATION_ARGS) const {\n"
+  "                                                       const GGS_u_33__32_ & inGroup,\n"
+  "                                                       Compiler * inCompiler\n"
+  "                                                       COMMA_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid () && inSeparator.isValid () && inGroup.isValid ()) {\n"
   "    const int group = (int) inGroup.u32 () ;\n"
@@ -30902,7 +30956,7 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_u_36__34_::description (String & ioString,\n"
-  "                                    const int32_t /* inIndentation */) const {\n"
+  "                                 const int32_t /* inIndentation */) const {\n"
   "  ioString.appendCString (\"<@u64:\") ;\n"
   "  if (isValid ()) {\n"
   "    ioString.appendUnsigned (mU64) ;\n"
@@ -30915,9 +30969,9 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_33__32_ GGS_u_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,\n"
-  "                                             const GGS_u_33__32_ & inBitCount,\n"
-  "                                             Compiler * inCompiler\n"
-  "                                             COMMA_LOCATION_ARGS) const {\n"
+  "                                               const GGS_u_33__32_ & inBitCount,\n"
+  "                                               Compiler * inCompiler\n"
+  "                                               COMMA_LOCATION_ARGS) const {\n"
   "  GGS_u_33__32_ result ;\n"
   "  if (inStartBit.isValid () && inBitCount.isValid ()) {\n"
   "    if (inBitCount.u32 () > 32) {\n"
@@ -30940,7 +30994,7 @@ const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
   "GGS_u64.cpp",
   "cpp",
   true, // Text file
- 23745, // Text length
+ 23533, // Text length
   gWrapperFileContent_119_libpmFileWrapper
 ) ;
 
@@ -31263,7 +31317,7 @@ const char * gWrapperFileContent_151_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool GGS_u_38_::getter_canAdd (const GGS_u_38_ & inOperand\n"
-  "                                  COMMA_UNUSED_LOCATION_ARGS) const {\n"
+  "                                   COMMA_UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_bool result ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    uint32_t r ;\n"
@@ -31276,8 +31330,8 @@ const char * gWrapperFileContent_151_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_u_38_::plusAssignOperation (const GGS_u_38_ inOperand,\n"
-  "                                    Compiler * inCompiler\n"
-  "                                    COMMA_LOCATION_ARGS) {\n"
+  "                                     Compiler * inCompiler\n"
+  "                                     COMMA_LOCATION_ARGS) {\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
   "    const bool ovf = __builtin_add_overflow (mU8, inOperand.mU8, &mU8) ;\n"
   "    if (ovf) {\n"
@@ -31496,7 +31550,7 @@ const char * gWrapperFileContent_151_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u8 left shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_38_ (uint8_t (mU8 << (inShiftOperand.bigintValue().uint32 () & 7))) ;\n"
+  "      result = GGS_u_38_ (uint8_t (mU8 << (inShiftOperand.bigintValue().u32 () & 7))) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -31524,7 +31578,7 @@ const char * gWrapperFileContent_151_libpmFileWrapper =
   "    if (inShiftOperand.bigintValue().isStrictlyNegative ()) {\n"
   "      inCompiler->onTheFlyRunTimeError (\"@u8 right shift by a negative amount\" COMMA_THERE) ;\n"
   "    }else{\n"
-  "      result = GGS_u_38_ (mU8 >> (inShiftOperand.bigintValue().uint32 () & 7)) ;\n"
+  "      result = GGS_u_38_ (mU8 >> (inShiftOperand.bigintValue().u32 () & 7)) ;\n"
   "    }\n"
   "  }\n"
   "  return result ;\n"
@@ -31537,7 +31591,7 @@ const RegularFileWrapper gWrapperFile_151_libpmFileWrapper (
   "GGS_u8.cpp",
   "cpp",
   true, // Text file
- 19226, // Text length
+ 19223, // Text length
   gWrapperFileContent_151_libpmFileWrapper
 ) ;
 
@@ -32895,8 +32949,8 @@ const char * gWrapperFileContent_159_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "cIndexEntryNode * IndexingDictionary::findOrAddEntry (cIndexEntryNode * & ioRootPtr,\n"
-  "                                                       const String & inKey,\n"
-  "                                                       bool & ioExtension) {\n"
+  "                                                      const String & inKey,\n"
+  "                                                      bool & ioExtension) {\n"
   "  cIndexEntryNode * result = nullptr ;\n"
   "  if (ioRootPtr == nullptr) {\n"
   "    macroMyNew (ioRootPtr, cIndexEntryNode (inKey)) ;\n"
@@ -32964,11 +33018,11 @@ const char * gWrapperFileContent_159_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void IndexingDictionary::addIndexedKey (const uint32_t inIndexingKind,\n"
-  "                                         const String & inIndexedString,\n"
-  "                                         const String & inSourceFilePath,\n"
-  "                                         const uint32_t inTokenLineInSource,\n"
-  "                                         const uint32_t inTokenLocationInSource,\n"
-  "                                         const uint32_t inTokenLengthInSource) {\n"
+  "                                        const String & inIndexedString,\n"
+  "                                        const String & inSourceFilePath,\n"
+  "                                        const uint32_t inTokenLineInSource,\n"
+  "                                        const uint32_t inTokenLocationInSource,\n"
+  "                                        const uint32_t inTokenLengthInSource) {\n"
   "//--- Entry registering\n"
   "  bool extension = false ;\n"
   "  cIndexEntryNode * entryNode = findOrAddEntry (mEntryRoot, inIndexedString, extension) ;\n"
@@ -33028,7 +33082,7 @@ const RegularFileWrapper gWrapperFile_159_libpmFileWrapper (
   "IndexingDictionary.cpp",
   "cpp",
   true, // Text file
- 8072, // Text length
+ 8065, // Text length
   gWrapperFileContent_159_libpmFileWrapper
 ) ;
 

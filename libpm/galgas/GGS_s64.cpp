@@ -508,7 +508,7 @@ GGS_s_36__34_ GGS_s_36__34_::left_shift_operation (const GGS_bigint inShiftOpera
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@sint64 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_s_36__34_ (mS64 << (inShiftOperand.bigintValue().uint32() & 63)) ;
+      result = GGS_s_36__34_ (mS64 << (inShiftOperand.bigintValue().u32() & 63)) ;
     }
   }
   return result ;
@@ -536,7 +536,7 @@ GGS_s_36__34_ GGS_s_36__34_::right_shift_operation (const GGS_bigint inShiftOper
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@sint64 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_s_36__34_ (mS64 >> (inShiftOperand.bigintValue().uint32() & 63)) ;
+      result = GGS_s_36__34_ (mS64 >> (inShiftOperand.bigintValue().u32() & 63)) ;
     }
   }
   return result ;

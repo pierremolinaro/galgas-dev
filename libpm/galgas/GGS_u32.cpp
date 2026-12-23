@@ -629,7 +629,7 @@ GGS_u_33__32_ GGS_u_33__32_::left_shift_operation (const GGS_bigint inShiftOpera
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u32 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ (mU32 << (inShiftOperand.bigintValue().uint32 () & 31)) ;
+      result = GGS_u_33__32_ (mU32 << (inShiftOperand.bigintValue().u32 () & 31)) ;
     }
   }
   return result ;
@@ -638,8 +638,8 @@ GGS_u_33__32_ GGS_u_33__32_::left_shift_operation (const GGS_bigint inShiftOpera
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_33__32_ GGS_u_33__32_::right_shift_operation (const GGS_u_33__32_ inOperand,
-                                          Compiler * /* inCompiler*/
-                                          COMMA_UNUSED_LOCATION_ARGS) const {
+                                                    Compiler * /* inCompiler*/
+                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid () && inOperand.isValid ()) {
     result = GGS_u_33__32_ (mU32 >> (inOperand.mU32 & 31)) ;
@@ -650,14 +650,14 @@ GGS_u_33__32_ GGS_u_33__32_::right_shift_operation (const GGS_u_33__32_ inOperan
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_33__32_ GGS_u_33__32_::right_shift_operation (const GGS_bigint inShiftOperand,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) const {
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u32 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_33__32_ (mU32 >> (inShiftOperand.bigintValue().uint32 () & 31)) ;
+      result = GGS_u_33__32_ (mU32 >> (inShiftOperand.bigintValue().u32 () & 31)) ;
     }
   }
   return result ;

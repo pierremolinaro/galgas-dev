@@ -541,6 +541,16 @@ class GGS_string function_programFileImplementation (const class GGS_string & co
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
+//   Routine convertBigInt&&?fromType
+//--------------------------------------------------------------------------------------------------
+
+void routine_convertBigInt_26__26__3F_fromType (class GGS_bool & ioArgument0,
+                                                class GGS_semanticExpressionForGeneration & ioArgument1,
+                                                const class GGS_unifiedTypeMapEntry constinArgument2,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
 //   Routine checkDiadicOperator?operatorIsHandled??&&
 //--------------------------------------------------------------------------------------------------
 

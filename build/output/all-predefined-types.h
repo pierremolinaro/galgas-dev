@@ -1040,8 +1040,11 @@ class GGS_bigint final : public AC_GALGAS_root {
 //--------------------------------- Default constructor
   public: GGS_bigint (void) ;
 
-//--------------------------------- Constructor
+//--------------------------------- Constructors
   public: GGS_bigint (const BigSigned & inValue) ;
+  public: static GGS_bigint bigintFromU64 (const uint64_t inValue) ;
+  public: static GGS_bigint bigintFromS64 (const int64_t inValue) ;
+  public: static GGS_bigint bigintS64Min (void) ;
   public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor
@@ -1210,6 +1213,9 @@ class GGS_bigint final : public AC_GALGAS_root {
                                                 COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_string (LOCATION_ARGS) const ;
+
+  public: class GGS_u_31__36_ getter_u_31__36_ (Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_u_33__32_ (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const ;

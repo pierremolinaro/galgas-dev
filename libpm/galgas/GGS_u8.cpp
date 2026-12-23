@@ -314,7 +314,7 @@ GGS_u_38_ GGS_u_38_::add_operation (const GGS_u_38_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_38_::getter_canAdd (const GGS_u_38_ & inOperand
-                                  COMMA_UNUSED_LOCATION_ARGS) const {
+                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     uint32_t r ;
@@ -327,8 +327,8 @@ GGS_bool GGS_u_38_::getter_canAdd (const GGS_u_38_ & inOperand
 //--------------------------------------------------------------------------------------------------
 
 void GGS_u_38_::plusAssignOperation (const GGS_u_38_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) {
+                                     Compiler * inCompiler
+                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     const bool ovf = __builtin_add_overflow (mU8, inOperand.mU8, &mU8) ;
     if (ovf) {
@@ -547,7 +547,7 @@ GGS_u_38_ GGS_u_38_::left_shift_operation (const GGS_bigint inShiftOperand,
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u8 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_38_ (uint8_t (mU8 << (inShiftOperand.bigintValue().uint32 () & 7))) ;
+      result = GGS_u_38_ (uint8_t (mU8 << (inShiftOperand.bigintValue().u32 () & 7))) ;
     }
   }
   return result ;
@@ -575,7 +575,7 @@ GGS_u_38_ GGS_u_38_::right_shift_operation (const GGS_bigint inShiftOperand,
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@u8 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_u_38_ (mU8 >> (inShiftOperand.bigintValue().uint32 () & 7)) ;
+      result = GGS_u_38_ (mU8 >> (inShiftOperand.bigintValue().u32 () & 7)) ;
     }
   }
   return result ;

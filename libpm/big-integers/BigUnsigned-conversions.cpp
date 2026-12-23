@@ -67,7 +67,17 @@ uint8_t BigUnsigned::u8 (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-uint32_t BigUnsigned::uint32 (void) const {
+uint16_t BigUnsigned::u16 (void) const {
+  if (isZero ()) {
+    return 0 ;
+  }else{
+    return uint16_t (u64AtIndex (0)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+uint32_t BigUnsigned::u32 (void) const {
   if (isZero ()) {
     return 0 ;
   }else{
@@ -77,7 +87,7 @@ uint32_t BigUnsigned::uint32 (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-uint64_t BigUnsigned::uint64 (void) const {
+uint64_t BigUnsigned::u64 (void) const {
   if (isZero ()) {
     return 0 ;
   }else{

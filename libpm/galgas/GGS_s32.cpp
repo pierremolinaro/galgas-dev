@@ -186,8 +186,8 @@ void GGS_s_33__32_::description (String & ioString,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_s_33__32_::plusAssignOperation (const GGS_s_33__32_ inOperand,
-                                    Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) {
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inOperand.isValid ()) {
     const int32_t r = mS32 + inOperand.mS32 ;
     const bool signA = mS32 >= 0 ;
@@ -399,8 +399,8 @@ GGS_bool GGS_s_33__32_::getter_canMultiply (const GGS_s_33__32_ & inOperand
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::divide_operation (const GGS_s_33__32_ & inOperand,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) const {
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inOperand.isValid ()) {
     if (mS32 == 0) {
@@ -417,7 +417,7 @@ GGS_s_33__32_ GGS_s_33__32_::divide_operation (const GGS_s_33__32_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_s_33__32_::getter_canDivide (const GGS_s_33__32_ & inOperand
-                                     COMMA_UNUSED_LOCATION_ARGS) const {
+                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     const bool ok = (mS32 != 0) && !((mS32 == INT32_MIN) && (inOperand.mS32 == -1)) ;
@@ -439,8 +439,8 @@ GGS_s_33__32_ GGS_s_33__32_::wrapping_divide_operation (const GGS_s_33__32_ & in
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::modulo_operation (const GGS_s_33__32_ & inOperand2,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) const {
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inOperand2.isValid ()) {
     if (mS32 == 0) {
@@ -455,7 +455,7 @@ GGS_s_33__32_ GGS_s_33__32_::modulo_operation (const GGS_s_33__32_ & inOperand2,
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::operator_unary_minus (Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) const {
+                                                   COMMA_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid ()) {
     if (mS32 == INT32_MIN) {
@@ -482,8 +482,8 @@ GGS_s_33__32_ GGS_s_33__32_::operator_unary_minus_no_ovf (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOperand,
-                                         Compiler * /* inCompiler*/
-                                         COMMA_UNUSED_LOCATION_ARGS) const {
+                                                   Compiler * /* inCompiler*/
+                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     result = GGS_s_33__32_ (mS32 << (inShiftOperand.u32 () & 31)) ;
@@ -494,14 +494,14 @@ GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_u_33__32_ inShiftOp
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_bigint inShiftOperand,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) const {
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@s32 left shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_s_33__32_ (mS32 << (inShiftOperand.bigintValue ().uint32 () & 31)) ;
+      result = GGS_s_33__32_ (mS32 << (inShiftOperand.bigintValue ().u32 () & 31)) ;
     }
   }
   return result ;
@@ -510,8 +510,8 @@ GGS_s_33__32_ GGS_s_33__32_::left_shift_operation (const GGS_bigint inShiftOpera
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftOperand,
-                                          Compiler * /* inCompiler*/
-                                          COMMA_UNUSED_LOCATION_ARGS) const {
+                                                    Compiler * /* inCompiler*/
+                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     result = GGS_s_33__32_ (mS32 >> (inShiftOperand.u32 () & 31)) ;
@@ -522,14 +522,14 @@ GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_u_33__32_ inShiftO
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_bigint inShiftOperand,
-                                          Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) const {
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inShiftOperand.isValid ()) {
     if (inShiftOperand.bigintValue().isStrictlyNegative ()) {
       inCompiler->onTheFlyRunTimeError ("@s32 right shift by a negative amount" COMMA_THERE) ;
     }else{
-      result = GGS_s_33__32_ (mS32 >> (inShiftOperand.bigintValue ().uint32 () & 31)) ;
+      result = GGS_s_33__32_ (mS32 >> (inShiftOperand.bigintValue ().u32 () & 31)) ;
     }
   }
   return result ;
@@ -538,7 +538,7 @@ GGS_s_33__32_ GGS_s_33__32_::right_shift_operation (const GGS_bigint inShiftOper
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::operator_and (const GGS_s_33__32_ & inOperand2
-                                 COMMA_UNUSED_LOCATION_ARGS) const {
+                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inOperand2.isValid ()) {
     result = GGS_s_33__32_ (mS32 & inOperand2.mS32) ;
@@ -549,7 +549,7 @@ GGS_s_33__32_ GGS_s_33__32_::operator_and (const GGS_s_33__32_ & inOperand2
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::operator_or (const GGS_s_33__32_ & inOperand2
-                                COMMA_UNUSED_LOCATION_ARGS) const {
+                                          COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inOperand2.isValid ()) {
     result = GGS_s_33__32_ (mS32 | inOperand2.mS32) ;
@@ -560,7 +560,7 @@ GGS_s_33__32_ GGS_s_33__32_::operator_or (const GGS_s_33__32_ & inOperand2
 //--------------------------------------------------------------------------------------------------
 
 GGS_s_33__32_ GGS_s_33__32_::operator_xor (const GGS_s_33__32_ & inOperand2
-                                 COMMA_UNUSED_LOCATION_ARGS) const {
+                                           COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_s_33__32_ result ;
   if (isValid () && inOperand2.isValid ()) {
     result = GGS_s_33__32_ (mS32 ^ inOperand2.mS32) ;
