@@ -45,7 +45,7 @@ struct @unifiedTypeDefinition {
   public let [@enumerationDescriptor] enumerationDescriptorList #initArgLabel // Empty List if cannot be enumerated
   public let @typeFeatures features #initArgLabel
   public let @bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
-  public let @unifiedTypeMapEntry typeForEnumeratedElement #initArgLabel
+  public let @unifiedTypeMapEntry typeForEnumeratedElement #initArgLabel // null if cannot be enumerated
   public let @string headerFileName #initArgLabel // Name of C++ header file that contains type declaration
   public let @headerKind headerKind #initArgLabel
 }
@@ -57,7 +57,7 @@ enum @typeKindEnum #equatable {
   case enumType (@constantIndexMap constantMap)
   case structType
   case valueType
-  case packageType
+  case nameSpaceType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -67,7 +67,7 @@ enum @typeKindEnum #equatable {
       case enumType (*) : result = "enumeration"
       case structType : result = "struct"
       case valueType : result = "value type"
-      case packageType : result = "package"
+      case nameSpaceType : result = "name space"
     end
   }
 
@@ -112,10 +112,10 @@ optionset @typeFeatures {
   case prefixMinusOperatorNoOVF
 
   case doNotGenererateObjectCompare
-  case generateDescriptionGetterUtilityMethod
-  case generateCopyConstructorAndAssignmentOperator
+  case generateDescriptionGetterDeclaration
   case generateSynthetizedInitializer
   case clonable
+  case noRootInheritance
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

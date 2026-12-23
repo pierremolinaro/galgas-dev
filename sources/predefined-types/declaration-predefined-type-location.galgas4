@@ -27,7 +27,7 @@ final class @locationPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .generateDescriptionGetterUtilityMethod | .equatable // | .isComparable
+    result = .generateDescriptionGetterDeclaration | .equatable // | .isComparable
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

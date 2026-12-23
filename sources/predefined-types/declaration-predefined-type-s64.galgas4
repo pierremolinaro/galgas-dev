@@ -31,7 +31,7 @@ final class @s64PredefinedTypeAST : @predefinedTypeAST {
       | .infixModOperator | .infixShiftOperator | .prefixPlusOperator
       | .prefixMinusOperator | .prefixMinusOperatorNoOVF
       | .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixTildeOperator
-      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
+      | .generateDescriptionGetterDeclaration | .comparable | .equatable
       | .infixAddOperatorNoOVF | .infixSubOperatorNoOVF | .infixMulOperatorNoOVF | .infixDivOperatorNoOVF
       | .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression
       | .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression

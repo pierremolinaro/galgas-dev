@@ -534,7 +534,6 @@ func unifiedClassBodyForType (?@string TYPE_IDENTIFIER,
                               @unifiedTypeMapEntry ENUMERATED_OBJECT_TYPE,
                               @bool SUPPORT_ARRAY_LITERAL_VALUE) -> @string {
   result = """
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 #(for (lkey, formalArgumentList, hasCompilerArgument) in INITIALIZER_MAP do
@@ -590,12 +589,6 @@ if CLASS_FUNC_MAP.count > 0 then
       )#LOCATION_ARGS) ;\n\n#(
     end
   end
-end
-
-if SUPPORTED_OPERATORS.contains (.generateCopyConstructorAndAssignmentOperator) then
-)#//--------------------------------- Handle copy
-  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
-  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;\n\n#(
 end
 
 if SUPPORTED_OPERATORS.contains (.infixShiftOperator) then
@@ -764,7 +757,7 @@ if SUPPORTED_OPERATORS.contains (.prefixMinusOperatorNoOVF) then
   )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_unary_minus_no_ovf (void) const ;\n\n#(
 end
 
-if SUPPORTED_OPERATORS.contains (.generateDescriptionGetterUtilityMethod) then
+if SUPPORTED_OPERATORS.contains (.generateDescriptionGetterDeclaration) then
   )#//--------------------------------- Implementation of func 'description'\n#(
   )#  public: void description (String & ioString,\n#(
   )#                            const int32_t inIndentation) const override ;\n#(
@@ -900,15 +893,15 @@ for (lkey, kind, argumentTypeList, *, hasCompilerArgument, returnedType, qualifi
       end
       if argumentTypeList.count == 0 then
         if hasCompilerArgument then
-          )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
+          )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS#(
         else
           )#LOCATION_ARGS#(
         end
       else
         if hasCompilerArgument then
-          )#,\n#( !^ )#Compiler * inCompiler\n#( !^ )#COMMA_LOCATION_ARGS#(
+          )#,\n#(!^)#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS#(
         else
-          )#\n#( !^ )#COMMA_LOCATION_ARGS#(
+          )#\n#(!^)#COMMA_LOCATION_ARGS#(
         end
       end
       )#) const ;\n\n#(
@@ -940,24 +933,22 @@ for (key, argumentList, resultType) in WRITE_SUBCRIPT_MAP do
   )#const class GGS_#(!resultType.identifierRepresentation)# inValue,\n#( !^
   )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
 end
-)#
-
-//--------------------------------- Introspection
+if not SUPPORTED_OPERATORS.contains (.noRootInheritance) then
+)#//--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 #(
-
-if ENUMERATION_DESCRIPTOR_LIST.count > 0 then
-)#//--------------------------------- Friend
+end
+if ENUMERATION_DESCRIPTOR_LIST.count > 0 then)#//--------------------------------- Friend
   friend class UpEnumerator_#(!TYPE_IDENTIFIER)# ;
   friend class DownEnumerator_#(!TYPE_IDENTIFIER)# ;
-#(end
-)#
+#(end)#
 } ;
 
-//--------------------------------------------------------------------------------------------------
+#(if not SUPPORTED_OPERATORS.contains (.noRootInheritance) then
+)#//--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;
-
+#(end)#
 """
 }
 
@@ -1033,8 +1024,12 @@ end
 //--------------------------------------------------------------------------------------------------
 
 private func genericTypeImplementation (@string TYPE_NAME,
-                                        ?@string TYPE_IDENTIFIER,
-                                        ?@unifiedTypeMapEntry SUPER_TYPE_INDEX) -> @string {
+                                        @string TYPE_IDENTIFIER,
+                                        @typeFeatures SUPPORTED_OPERATORS,
+                                        @unifiedTypeMapEntry SUPER_TYPE_INDEX) -> @string {
+  if SUPPORTED_OPERATORS.contains (.noRootInheritance) then
+    result = ""
+  else
   result = """
 //--------------------------------------------------------------------------------------------------
 // @" + #(!TYPE_NAME)# generic code implementation
@@ -1050,6 +1045,7 @@ const GALGAS_TypeDescriptor * GGS_#(!TYPE_IDENTIFIER)#::staticTypeDescriptor (vo
 }
 
 """
+  end
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1058,12 +1054,13 @@ const GALGAS_TypeDescriptor * GGS_#(!TYPE_IDENTIFIER)#::staticTypeDescriptor (vo
 
 override func @semanticTypeForGeneration.appendTypeGenericImplementation () -> @string {
   let selfTypeDefinition = self.mSelfTypeEntry.definition
-  if selfTypeDefinition.typeKind == .packageType then
+  if selfTypeDefinition.typeKind == .nameSpaceType then
     result = ""
   else
     result = genericTypeImplementation (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
+      selfTypeDefinition.features,
       selfTypeDefinition.superType
     )
   end
@@ -1158,14 +1155,14 @@ override proc @programComponentForGeneration.appendSpecificImplementation
 final class @primitiveTypeForGeneration : @semanticTypeForGeneration {
   public let @string mPredefinedTypeName
   public let @string mCppDeclarationString
-  public let @bool isPackage #initArgLabel
+  public let @bool isNameSpace #initArgLabel
 
   //----------------------------------------------------------------------------------------------
 
   override func appendPrimitiveTypeDeclaration () -> @string {
     result = self.mCppDeclarationString
     let selfTypeDefinition = self.mSelfTypeEntry.definition
-    if self.isPackage then
+    if self.isNameSpace then
       result += unifiedClassBodyForPackage (
         selfTypeDefinition.classFunctionMap,
         selfTypeDefinition.classMethodMap

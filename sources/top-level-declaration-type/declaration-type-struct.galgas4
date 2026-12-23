@@ -159,7 +159,7 @@ final class @structDeclarationAST : @semanticDeclarationAST {
       !?instanceMethodMap,
       !acceptSetters: true
     )
-    var features = @typeFeatures.generateDescriptionGetterUtilityMethod
+    var features = @typeFeatures.generateDescriptionGetterDeclaration
   //--- Synthetize an initializer, if the structure defines none
     if initializerMap.count == 0 then
       features |= .generateSynthetizedInitializer

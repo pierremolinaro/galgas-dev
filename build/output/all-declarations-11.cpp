@@ -15174,16 +15174,16 @@ GGS_semanticTypeForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_primitiveTypeForGeneration GGS_primitiveTypeForGeneration::
-init_21_infoMessage_21__21__21__21_isPackage (const GGS_string & in_infoMessage,
-                                              const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                              const GGS_string & in_mPredefinedTypeName,
-                                              const GGS_string & in_mCppDeclarationString,
-                                              const GGS_bool & in_isPackage,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) {
+init_21_infoMessage_21__21__21__21_isNameSpace (const GGS_string & in_infoMessage,
+                                                const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
+                                                const GGS_string & in_mPredefinedTypeName,
+                                                const GGS_string & in_mCppDeclarationString,
+                                                const GGS_bool & in_isNameSpace,
+                                                Compiler * inCompiler
+                                                COMMA_LOCATION_ARGS) {
   cPtr_primitiveTypeForGeneration * object = nullptr ;
   macroMyNew (object, cPtr_primitiveTypeForGeneration (inCompiler COMMA_THERE)) ;
-  object->primitiveTypeForGeneration_init_21_infoMessage_21__21__21__21_isPackage (in_infoMessage, in_mSelfTypeEntry, in_mPredefinedTypeName, in_mCppDeclarationString, in_isPackage, inCompiler) ;
+  object->primitiveTypeForGeneration_init_21_infoMessage_21__21__21__21_isNameSpace (in_infoMessage, in_mSelfTypeEntry, in_mPredefinedTypeName, in_mCppDeclarationString, in_isNameSpace, inCompiler) ;
   const GGS_primitiveTypeForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -15192,17 +15192,17 @@ init_21_infoMessage_21__21__21__21_isPackage (const GGS_string & in_infoMessage,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_primitiveTypeForGeneration::
-primitiveTypeForGeneration_init_21_infoMessage_21__21__21__21_isPackage (const GGS_string & in_infoMessage,
-                                                                         const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                                                         const GGS_string & in_mPredefinedTypeName,
-                                                                         const GGS_string & in_mCppDeclarationString,
-                                                                         const GGS_bool & in_isPackage,
-                                                                         Compiler * /* inCompiler */) {
+primitiveTypeForGeneration_init_21_infoMessage_21__21__21__21_isNameSpace (const GGS_string & in_infoMessage,
+                                                                           const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
+                                                                           const GGS_string & in_mPredefinedTypeName,
+                                                                           const GGS_string & in_mCppDeclarationString,
+                                                                           const GGS_bool & in_isNameSpace,
+                                                                           Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
   mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
   mProperty_mPredefinedTypeName = in_mPredefinedTypeName ;
   mProperty_mCppDeclarationString = in_mCppDeclarationString ;
-  mProperty_isPackage = in_isPackage ;
+  mProperty_isNameSpace = in_isNameSpace ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15237,13 +15237,13 @@ GGS_string GGS_primitiveTypeForGeneration::readProperty_mCppDeclarationString (v
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_primitiveTypeForGeneration::readProperty_isPackage (void) const {
+GGS_bool GGS_primitiveTypeForGeneration::readProperty_isNameSpace (void) const {
   if (nullptr == mObjectPtr) {
     return GGS_bool () ;
   }else{
     cPtr_primitiveTypeForGeneration * p = (cPtr_primitiveTypeForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_primitiveTypeForGeneration) ;
-    return p->mProperty_isPackage ;
+    return p->mProperty_isNameSpace ;
   }
 }
 
@@ -15255,7 +15255,7 @@ cPtr_primitiveTypeForGeneration::cPtr_primitiveTypeForGeneration (Compiler * inC
 cPtr_semanticTypeForGeneration (inCompiler COMMA_THERE),
 mProperty_mPredefinedTypeName (),
 mProperty_mCppDeclarationString (),
-mProperty_isPackage () {
+mProperty_isNameSpace () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15264,18 +15264,18 @@ cPtr_primitiveTypeForGeneration::cPtr_primitiveTypeForGeneration (const GGS_stri
                                                                   const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
                                                                   const GGS_string & in_mPredefinedTypeName,
                                                                   const GGS_string & in_mCppDeclarationString,
-                                                                  const GGS_bool & in_isPackage,
+                                                                  const GGS_bool & in_isNameSpace,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) :
 cPtr_semanticTypeForGeneration (in_infoMessage, in_mSelfTypeEntry, inCompiler COMMA_THERE),
 mProperty_mPredefinedTypeName (),
 mProperty_mCppDeclarationString (),
-mProperty_isPackage () {
+mProperty_isNameSpace () {
   mProperty_infoMessage = in_infoMessage ;
   mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
   mProperty_mPredefinedTypeName = in_mPredefinedTypeName ;
   mProperty_mCppDeclarationString = in_mCppDeclarationString ;
-  mProperty_isPackage = in_isPackage ;
+  mProperty_isNameSpace = in_isNameSpace ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15295,7 +15295,7 @@ void cPtr_primitiveTypeForGeneration::description (String & ioString,
   ioString.appendCString (", ") ;
   mProperty_mCppDeclarationString.description (ioString, inIndentation+1) ;
   ioString.appendCString (", ") ;
-  mProperty_isPackage.description (ioString, inIndentation+1) ;
+  mProperty_isNameSpace.description (ioString, inIndentation+1) ;
   ioString.appendCString ("]") ;
 }
 
@@ -15303,7 +15303,7 @@ void cPtr_primitiveTypeForGeneration::description (String & ioString,
 
 AbstractPtrClass * cPtr_primitiveTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_primitiveTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mPredefinedTypeName, mProperty_mCppDeclarationString, mProperty_isPackage, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_primitiveTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mPredefinedTypeName, mProperty_mCppDeclarationString, mProperty_isNameSpace, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -15315,7 +15315,7 @@ AbstractPtrClass * cPtr_primitiveTypeForGeneration::duplicate (Compiler * inComp
     cPtr_semanticTypeForGeneration::printNonNullClassInstanceProperties () ;
     mProperty_mPredefinedTypeName.printNonNullClassInstanceProperties ("mPredefinedTypeName") ;
     mProperty_mCppDeclarationString.printNonNullClassInstanceProperties ("mCppDeclarationString") ;
-    mProperty_isPackage.printNonNullClassInstanceProperties ("isPackage") ;
+    mProperty_isNameSpace.printNonNullClassInstanceProperties ("isNameSpace") ;
   }
 #endif
 

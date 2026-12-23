@@ -33,7 +33,6 @@ class GGS_overridingExtensionMethodAST : public GGS_semanticDeclarationAST {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_overridingExtensionMethodAST init_21_isPredefined_21__21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -59,8 +58,6 @@ class GGS_overridingExtensionMethodAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -200,7 +197,6 @@ class GGS_overridingExtensionMethodForGeneration : public GGS_semanticDeclaratio
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_overridingExtensionMethodForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -229,8 +225,6 @@ class GGS_overridingExtensionMethodForGeneration : public GGS_semanticDeclaratio
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -334,7 +328,6 @@ class GGS_abstractExtensionGetterAST : public GGS_semanticDeclarationAST {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractExtensionGetterAST init_21_isPredefined_21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -359,8 +352,6 @@ class GGS_abstractExtensionGetterAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -493,7 +484,6 @@ class GGS_abstractExtensionGetterForGeneration : public GGS_semanticDeclarationW
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractExtensionGetterForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const class GGS_string & inOperand0,
@@ -520,8 +510,6 @@ class GGS_abstractExtensionGetterForGeneration : public GGS_semanticDeclarationW
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -624,7 +612,6 @@ class GGS_overridingAbstractExtensionGetterAST : public GGS_semanticDeclarationA
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_overridingAbstractExtensionGetterAST init_21_isPredefined_21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -649,8 +636,6 @@ class GGS_overridingAbstractExtensionGetterAST : public GGS_semanticDeclarationA
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -779,7 +764,6 @@ class GGS_procDeclarationAST : public GGS_externProcedureDeclarationAST {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_procDeclarationAST init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure_21__21_ (const class GGS_bool & inOperand0,
@@ -806,8 +790,6 @@ class GGS_procDeclarationAST : public GGS_externProcedureDeclarationAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -910,7 +892,6 @@ class GGS_routineImplementationForGeneration : public GGS_routinePrototypeDeclar
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_routineImplementationForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21__21__21_ (const class GGS_string & inOperand0,
@@ -937,8 +918,6 @@ class GGS_routineImplementationForGeneration : public GGS_routinePrototypeDeclar
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1042,7 +1021,6 @@ class GGS_equatableComparableExtension final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -1069,8 +1047,6 @@ class GGS_equatableComparableExtension final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1125,7 +1101,6 @@ class GGS_equatableExtensionMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_equatableExtensionMap_2E_element & operator = (const GGS_equatableExtensionMap_2E_element & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_equatableExtensionMap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
@@ -1148,8 +1123,6 @@ class GGS_equatableExtensionMap_2E_element final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1202,7 +1175,6 @@ class GGS_equatableExtensionMap_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -1217,8 +1189,6 @@ class GGS_equatableExtensionMap_2E_element_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1246,7 +1216,6 @@ class GGS_equatableExtensionAST : public GGS_semanticDeclarationAST {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_equatableExtensionAST init_21_isPredefined_21__21_ (const class GGS_bool & inOperand0,
@@ -1269,8 +1238,6 @@ class GGS_equatableExtensionAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1384,7 +1351,6 @@ class GGS_extensionMethodAST : public GGS_semanticDeclarationAST {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionMethodAST init_21_isPredefined_21__21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -1410,8 +1376,6 @@ class GGS_extensionMethodAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1551,7 +1515,6 @@ class GGS_extensionMethodForGeneration : public GGS_semanticDeclarationWithHeade
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionMethodForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -1580,8 +1543,6 @@ class GGS_extensionMethodForGeneration : public GGS_semanticDeclarationWithHeade
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 

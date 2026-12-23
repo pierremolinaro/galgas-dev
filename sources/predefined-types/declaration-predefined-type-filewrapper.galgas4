@@ -27,7 +27,7 @@ final class @filewrapperPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .generateDescriptionGetterUtilityMethod
+    result = .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

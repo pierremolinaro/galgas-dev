@@ -93,7 +93,6 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_actualParameterAST_5D_ init (Compiler * inCompiler
@@ -179,8 +178,6 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -204,7 +201,6 @@ class GGS_actualParameterAST : public AC_GALGAS_reference_class {
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_actualParameterAST init (Compiler * inCompiler
@@ -224,8 +220,6 @@ class GGS_actualParameterAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -381,7 +375,6 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_semanticInstructionForGeneration_5D_ init (Compiler * inCompiler
@@ -467,8 +460,6 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -492,7 +483,6 @@ class GGS_semanticInstructionForGeneration : public AC_GALGAS_reference_class {
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_semanticInstructionForGeneration init (Compiler * inCompiler
@@ -512,8 +502,6 @@ class GGS_semanticInstructionForGeneration : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -659,7 +647,6 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_actualParameterForGeneration_5D_ init (Compiler * inCompiler
@@ -745,8 +732,6 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -772,7 +757,6 @@ class GGS_actualParameterForGeneration : public AC_GALGAS_reference_class {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_actualParameterForGeneration init_21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -793,8 +777,6 @@ class GGS_actualParameterForGeneration : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -840,7 +822,6 @@ class GGS_unifiedTypeMapEntry final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -876,8 +857,6 @@ class GGS_unifiedTypeMapEntry final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -958,7 +937,6 @@ class GGS_unifiedTypeMapElementClass : public AC_GALGAS_reference_class {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unifiedTypeMapElementClass init_21_ (const class GGS_typeDefinition & inOperand0,
@@ -979,8 +957,6 @@ class GGS_unifiedTypeMapElementClass : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1025,7 +1001,6 @@ class GGS_unifiedTypeMapEntry_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_unifiedTypeMapEntry_2E_element & operator = (const GGS_unifiedTypeMapEntry_2E_element & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unifiedTypeMapEntry_2E_element init_21_ (const class GGS_unifiedTypeMapElementClass & inOperand0,
@@ -1049,8 +1024,6 @@ class GGS_unifiedTypeMapEntry_2E_element final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1103,7 +1076,6 @@ class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- Comparison
@@ -1120,8 +1092,6 @@ class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1216,7 +1186,6 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ init (Compiler * inCompiler
@@ -1302,8 +1271,6 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1329,7 +1296,6 @@ class GGS_abstractSyntaxInstructionForGrammarAnalysis : public AC_GALGAS_referen
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractSyntaxInstructionForGrammarAnalysis init_21_ (const class GGS_location & inOperand0,
@@ -1350,8 +1316,6 @@ class GGS_abstractSyntaxInstructionForGrammarAnalysis : public AC_GALGAS_referen
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1379,7 +1343,6 @@ class GGS_syntaxInstructionAST : public AC_GALGAS_reference_class {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_syntaxInstructionAST init_21_ (const class GGS_location & inOperand0,
@@ -1400,8 +1363,6 @@ class GGS_syntaxInstructionAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1487,7 +1448,6 @@ class GGS_semanticExpressionAST : public AC_GALGAS_reference_class {
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_semanticExpressionAST init (Compiler * inCompiler
@@ -1507,8 +1467,6 @@ class GGS_semanticExpressionAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1582,7 +1540,6 @@ class GGS_syntaxInstructionForGeneration : public GGS_semanticInstructionForGene
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_syntaxInstructionForGeneration init_21_ (const class GGS_location & inOperand0,
@@ -1603,8 +1560,6 @@ class GGS_syntaxInstructionForGeneration : public GGS_semanticInstructionForGene
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1671,7 +1626,6 @@ class GGS_semanticExpressionForGeneration : public AC_GALGAS_reference_class {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_semanticExpressionForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -1693,8 +1647,6 @@ class GGS_semanticExpressionForGeneration : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1800,7 +1752,6 @@ class GGS_fixitElementAST final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -1862,8 +1813,6 @@ class GGS_fixitElementAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1918,7 +1867,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_fixitElementAST_2E_fixItInsertAfter & operator = (const GGS_fixitElementAST_2E_fixItInsertAfter & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_fixitElementAST_2E_fixItInsertAfter init_21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -1941,8 +1889,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1995,7 +1941,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -2010,8 +1955,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2066,7 +2009,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_fixitElementAST_2E_fixItInsertBefore & operator = (const GGS_fixitElementAST_2E_fixItInsertBefore & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_fixitElementAST_2E_fixItInsertBefore init_21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -2089,8 +2031,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2143,7 +2083,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -2158,8 +2097,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2214,7 +2151,6 @@ class GGS_fixitElementAST_2E_fixItReplace final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_fixitElementAST_2E_fixItReplace & operator = (const GGS_fixitElementAST_2E_fixItReplace & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_fixitElementAST_2E_fixItReplace init_21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -2237,8 +2173,6 @@ class GGS_fixitElementAST_2E_fixItReplace final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2291,7 +2225,6 @@ class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -2306,8 +2239,6 @@ class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2402,7 +2333,6 @@ class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_fixitElementAST_5D_ init (Compiler * inCompiler
@@ -2487,8 +2417,6 @@ class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
                                     const class GGS_fixitElementAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -2615,7 +2543,6 @@ class GGS_unifiedTypeMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unifiedTypeMap init (Compiler * inCompiler
@@ -2679,8 +2606,6 @@ class GGS_unifiedTypeMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -2742,7 +2667,6 @@ class GGS_fixitElementForGeneration final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -2798,8 +2722,6 @@ class GGS_fixitElementForGeneration final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2844,7 +2766,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter final : public AC_GALGAS
 //--------------------------------- Assignment operator
   public: GGS_fixitElementForGeneration_2E_fixItInsertAfter & operator = (const GGS_fixitElementForGeneration_2E_fixItInsertAfter & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_fixitElementForGeneration_2E_fixItInsertAfter init_21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
@@ -2866,8 +2787,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter final : public AC_GALGAS
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2920,7 +2839,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_r
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -2935,8 +2853,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_r
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2981,7 +2897,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore final : public AC_GALGA
 //--------------------------------- Assignment operator
   public: GGS_fixitElementForGeneration_2E_fixItInsertBefore & operator = (const GGS_fixitElementForGeneration_2E_fixItInsertBefore & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_fixitElementForGeneration_2E_fixItInsertBefore init_21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
@@ -3003,8 +2918,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore final : public AC_GALGA
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3057,7 +2970,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -3072,8 +2984,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3118,7 +3028,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace final : public AC_GALGAS_roo
 //--------------------------------- Assignment operator
   public: GGS_fixitElementForGeneration_2E_fixItReplace & operator = (const GGS_fixitElementForGeneration_2E_fixItReplace & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_fixitElementForGeneration_2E_fixItReplace init_21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
@@ -3140,8 +3049,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace final : public AC_GALGAS_roo
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3194,7 +3101,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -3209,8 +3115,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root 
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3305,7 +3209,6 @@ class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_fixitElementForGeneration_5D_ init (Compiler * inCompiler
@@ -3391,8 +3294,6 @@ class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3453,7 +3354,6 @@ class GGS_errorInstructionForGeneration : public GGS_semanticInstructionForGener
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_errorInstructionForGeneration init_21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -3478,8 +3378,6 @@ class GGS_errorInstructionForGeneration : public GGS_semanticInstructionForGener
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3636,7 +3534,6 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_formalParameterSignatureElement_5D_ init (Compiler * inCompiler
@@ -3722,8 +3619,6 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3768,7 +3663,6 @@ class GGS_formalArgumentPassingModeAST final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -3805,8 +3699,6 @@ class GGS_formalArgumentPassingModeAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3881,7 +3773,6 @@ class GGS_formalParameterSignatureElement final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_formalParameterSignatureElement & operator = (const GGS_formalParameterSignatureElement & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_formalParameterSignatureElement init_21__21__21__21_ (const class GGS_lstring & inOperand0,
@@ -3906,8 +3797,6 @@ class GGS_formalParameterSignatureElement final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3935,7 +3824,6 @@ class GGS_procCallInstructionForGeneration : public GGS_semanticInstructionForGe
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_procCallInstructionForGeneration init_21_routineMangledName_21_ (const class GGS_lstring & inOperand0,
@@ -3957,8 +3845,6 @@ class GGS_procCallInstructionForGeneration : public GGS_semanticInstructionForGe
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4059,7 +3945,6 @@ class GGS_opAssignmentOperator final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -4106,8 +3991,6 @@ class GGS_opAssignmentOperator final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4161,7 +4044,6 @@ class GGS_opAssignInstructionForGeneration : public GGS_semanticInstructionForGe
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_opAssignInstructionForGeneration init_21__21__21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -4188,8 +4070,6 @@ class GGS_opAssignInstructionForGeneration : public GGS_semanticInstructionForGe
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4293,7 +4173,6 @@ class GGS_plusPlusAssignInstructionForGeneration : public GGS_semanticInstructio
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_plusPlusAssignInstructionForGeneration init_21__21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -4319,8 +4198,6 @@ class GGS_plusPlusAssignInstructionForGeneration : public GGS_semanticInstructio
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4417,7 +4294,6 @@ class GGS_warningInstructionForGeneration : public GGS_semanticInstructionForGen
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_warningInstructionForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
@@ -4441,8 +4317,6 @@ class GGS_warningInstructionForGeneration : public GGS_semanticInstructionForGen
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4525,7 +4399,6 @@ class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult init (Compiler * inCompiler
@@ -4545,8 +4418,6 @@ class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4662,7 +4533,6 @@ class GGS_selfAvailability final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -4700,8 +4570,6 @@ class GGS_selfAvailability final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4956,7 +4824,6 @@ class GGS_predefinedTypes final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_predefinedTypes & operator = (const GGS_predefinedTypes & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_predefinedTypes init_21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -4999,8 +4866,6 @@ class GGS_predefinedTypes final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5129,7 +4994,6 @@ class GGS_filewrapperMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_filewrapperMap init (Compiler * inCompiler
@@ -5242,8 +5106,6 @@ class GGS_filewrapperMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -5369,7 +5231,6 @@ class GGS_functionMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_functionMap init (Compiler * inCompiler
@@ -5460,8 +5321,6 @@ class GGS_functionMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -5584,7 +5443,6 @@ class GGS_globalConstantMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_globalConstantMap init (Compiler * inCompiler
@@ -5658,8 +5516,6 @@ class GGS_globalConstantMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -5785,7 +5641,6 @@ class GGS_grammarMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarMap init (Compiler * inCompiler
@@ -5876,8 +5731,6 @@ class GGS_grammarMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -6009,7 +5862,6 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_lexiqueComponentMapForSemanticAnalysis init (Compiler * inCompiler
@@ -6122,8 +5974,6 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -6252,7 +6102,6 @@ class GGS_syntaxComponentMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_syntaxComponentMap init (Compiler * inCompiler
@@ -6354,8 +6203,6 @@ class GGS_syntaxComponentMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -6453,7 +6300,6 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_projectBuildOption_5D_ init (Compiler * inCompiler
@@ -6538,8 +6384,6 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
                                     const class GGS_projectBuildOption inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -6635,7 +6479,6 @@ class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_projectBuildSource_5D_ init (Compiler * inCompiler
@@ -6720,8 +6563,6 @@ class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
                                     const class GGS_projectBuildSource inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -6842,7 +6683,6 @@ class GGS_lexicalStyleMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_lexicalStyleMap init (Compiler * inCompiler
@@ -6922,8 +6762,6 @@ class GGS_lexicalStyleMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -6955,7 +6793,6 @@ class GGS_projectTargets final : public AC_GALGAS_root {
 //--------------------------------- Private constructor
   private: GGS_projectTargets (const uint64_t inFlags) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_projectTargets init (Compiler * inCompiler
@@ -7040,8 +6877,6 @@ class GGS_projectTargets final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7206,7 +7041,6 @@ class GGS_projectSettings final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_projectSettings & operator = (const GGS_projectSettings & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_projectSettings init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray_21_projectBuildSourceArray (const class GGS_string & inOperand0,
@@ -7240,8 +7074,6 @@ class GGS_projectSettings final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7358,7 +7190,6 @@ class GGS_internalRoutineMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_internalRoutineMap init (Compiler * inCompiler
@@ -7431,8 +7262,6 @@ class GGS_internalRoutineMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -7480,7 +7309,6 @@ class GGS_routineMap final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_routineMap & operator = (const GGS_routineMap & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_routineMap init (Compiler * inCompiler
@@ -7501,8 +7329,6 @@ class GGS_routineMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7617,7 +7443,6 @@ class GGS_semanticContext final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_semanticContext & operator = (const GGS_semanticContext & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_semanticContext init_21_ (const class GGS_projectSettings & inOperand0,
@@ -7639,8 +7464,6 @@ class GGS_semanticContext final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7725,7 +7548,6 @@ class GGS_analysisContext final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_analysisContext & operator = (const GGS_analysisContext & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_analysisContext init_21__21__21_selfObjectCppName_21_selfAvailability_21_selfObjectCppPrefixForAccessingProperty (const class GGS_semanticContext & inOperand0,
@@ -7751,8 +7573,6 @@ class GGS_analysisContext final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7847,7 +7667,6 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_overrideKind_5D_ init (Compiler * inCompiler
@@ -7932,8 +7751,6 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
                                     const class GGS_overrideKind inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -8029,7 +7846,6 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_scopeLocalVarMap_5D_ init (Compiler * inCompiler
@@ -8114,8 +7930,6 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
                                     const class GGS_scopeLocalVarMap inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -8245,7 +8059,6 @@ class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
   protected: void findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_scopeLocalVarMap init (Compiler * inCompiler
@@ -8367,8 +8180,6 @@ class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
@@ -8426,7 +8237,6 @@ class GGS_currentVarManager final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_currentVarManager & operator = (const GGS_currentVarManager & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_currentVarManager init (Compiler * inCompiler
@@ -8447,8 +8257,6 @@ class GGS_currentVarManager final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8503,7 +8311,6 @@ class GGS_localVarManager final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_localVarManager & operator = (const GGS_localVarManager & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_localVarManager init_21_ (const class GGS_globalConstantMap & inOperand0,
@@ -8525,8 +8332,6 @@ class GGS_localVarManager final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8564,7 +8369,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultNone : public GGS_abs
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionSyntaxDirectedTranslationResultNone init (Compiler * inCompiler
@@ -8584,8 +8388,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultNone : public GGS_abs
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8671,7 +8473,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationDropResult : public GGS_abs
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionSyntaxDirectedTranslationDropResult init_21_ (const class GGS_location & inOperand0,
@@ -8692,8 +8493,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationDropResult : public GGS_abs
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8784,7 +8583,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_ab
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionSyntaxDirectedTranslationResultInVar init_21_ (const class GGS_lstring & inOperand0,
@@ -8805,8 +8603,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_ab
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8899,7 +8695,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publi
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar init_21__21_ (const class GGS_lstring & inOperand0,
@@ -8921,8 +8716,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publi
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9018,7 +8811,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pub
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst init_21__21_ (const class GGS_lstring & inOperand0,
@@ -9040,8 +8832,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pub
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9149,7 +8939,6 @@ class GGS_grammarInstructionWithSourceFileForGeneration : public GGS_semanticIns
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionWithSourceFileForGeneration init_21__21__21__21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -9177,8 +8966,6 @@ class GGS_grammarInstructionWithSourceFileForGeneration : public GGS_semanticIns
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9291,7 +9078,6 @@ class GGS_grammarInstructionWithSourceExpressionForGeneration : public GGS_seman
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_grammarInstructionWithSourceExpressionForGeneration init_21__21__21__21__21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -9320,8 +9106,6 @@ class GGS_grammarInstructionWithSourceExpressionForGeneration : public GGS_seman
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9490,7 +9274,6 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_semanticInstructionAST_5D_ init (Compiler * inCompiler
@@ -9576,8 +9359,6 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9601,7 +9382,6 @@ class GGS_semanticInstructionAST : public GGS_syntaxInstructionAST {
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_semanticInstructionAST init_21_ (const class GGS_location & inOperand0,
@@ -9622,8 +9402,6 @@ class GGS_semanticInstructionAST : public GGS_syntaxInstructionAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9731,7 +9509,6 @@ class GGS_loopInstructionWithVariantForGeneration : public GGS_semanticInstructi
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_loopInstructionWithVariantForGeneration init_21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -9756,8 +9533,6 @@ class GGS_loopInstructionWithVariantForGeneration : public GGS_semanticInstructi
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9862,7 +9637,6 @@ class GGS_methodKind final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -9891,8 +9665,6 @@ class GGS_methodKind final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9987,7 +9759,6 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_CommaSeparatedExpressionElement_5D_ init (Compiler * inCompiler
@@ -10073,8 +9844,6 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10126,7 +9895,6 @@ class GGS_ifExpressionKind final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -10177,8 +9945,6 @@ class GGS_ifExpressionKind final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10223,7 +9989,6 @@ class GGS_CommaSeparatedExpressionElement final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_CommaSeparatedExpressionElement & operator = (const GGS_CommaSeparatedExpressionElement & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_CommaSeparatedExpressionElement init_21_ (const class GGS_ifExpressionKind & inOperand0,
@@ -10245,8 +10010,6 @@ class GGS_CommaSeparatedExpressionElement final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10341,7 +10104,6 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_ifTestForGeneration_5D_ init (Compiler * inCompiler
@@ -10427,8 +10189,6 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10483,7 +10243,6 @@ class GGS_ifTestForGeneration final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -10547,8 +10306,6 @@ class GGS_ifTestForGeneration final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10623,7 +10380,6 @@ class GGS_ifTestForGeneration_2E_letVarExp final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_ifTestForGeneration_2E_letVarExp & operator = (const GGS_ifTestForGeneration_2E_letVarExp & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_ifTestForGeneration_2E_letVarExp init_21__21__21__21_ (const class GGS_string & inOperand0,
@@ -10648,8 +10404,6 @@ class GGS_ifTestForGeneration_2E_letVarExp final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10702,7 +10456,6 @@ class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -10717,8 +10470,6 @@ class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10793,7 +10544,6 @@ class GGS_ifTestForGeneration_2E_optionalExp final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_ifTestForGeneration_2E_optionalExp & operator = (const GGS_ifTestForGeneration_2E_optionalExp & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_ifTestForGeneration_2E_optionalExp init_21__21__21__21_ (const class GGS_string & inOperand0,
@@ -10818,8 +10568,6 @@ class GGS_ifTestForGeneration_2E_optionalExp final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10872,7 +10620,6 @@ class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -10887,8 +10634,6 @@ class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -10933,7 +10678,6 @@ class GGS_ifTestForGeneration_2E_regular final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_ifTestForGeneration_2E_regular & operator = (const GGS_ifTestForGeneration_2E_regular & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_ifTestForGeneration_2E_regular init_21_ (const class GGS_semanticExpressionForGeneration & inOperand0,
@@ -10955,8 +10699,6 @@ class GGS_ifTestForGeneration_2E_regular final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11009,7 +10751,6 @@ class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -11024,8 +10765,6 @@ class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11057,7 +10796,6 @@ class GGS_ifInstructionForGeneration : public GGS_semanticInstructionForGenerati
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_ifInstructionForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
@@ -11081,8 +10819,6 @@ class GGS_ifInstructionForGeneration : public GGS_semanticInstructionForGenerati
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11236,7 +10972,6 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ init (Compiler * inCompiler
@@ -11322,8 +11057,6 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11388,7 +11121,6 @@ class GGS_forInstructionEnumeratedObjectElementAST final : public AC_GALGAS_root
 //--------------------------------- Assignment operator
   public: GGS_forInstructionEnumeratedObjectElementAST & operator = (const GGS_forInstructionEnumeratedObjectElementAST & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_forInstructionEnumeratedObjectElementAST init_21__21__21_ (const class GGS_lstring & inOperand0,
@@ -11412,8 +11144,6 @@ class GGS_forInstructionEnumeratedObjectElementAST final : public AC_GALGAS_root
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11508,7 +11238,6 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_forInstructionEnumeratedObjectAST_5D_ init (Compiler * inCompiler
@@ -11594,8 +11323,6 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11619,7 +11346,6 @@ class GGS_abstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
 //--------------------------------- Property access
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractEnumeratedCollectionAST init (Compiler * inCompiler
@@ -11639,8 +11365,6 @@ class GGS_abstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11695,7 +11419,6 @@ class GGS_forInstructionEnumeratedObjectAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_forInstructionEnumeratedObjectAST & operator = (const GGS_forInstructionEnumeratedObjectAST & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_forInstructionEnumeratedObjectAST init_21__21_ (const class GGS_bool & inOperand0,
@@ -11718,8 +11441,6 @@ class GGS_forInstructionEnumeratedObjectAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -11863,7 +11584,6 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_localConstant_5D_ init (Compiler * inCompiler
@@ -11949,8 +11669,6 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12025,7 +11743,6 @@ class GGS_localConstant final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_localConstant & operator = (const GGS_localConstant & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_localConstant init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -12050,8 +11767,6 @@ class GGS_localConstant final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12204,7 +11919,6 @@ class GGS_usefulEntitiesGraph final : public AC_GALGAS_root {
   friend class SharedGraph_usefulEntitiesGraph ;
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_usefulEntitiesGraph init (Compiler * inCompiler
@@ -12267,8 +11981,6 @@ class GGS_usefulEntitiesGraph final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12300,7 +12012,6 @@ class GGS_enumeratedCollectionVarInExpAST : public GGS_abstractEnumeratedCollect
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_enumeratedCollectionVarInExpAST init_21__21__21__21_ (const class GGS_lstring & inOperand0,
@@ -12324,8 +12035,6 @@ class GGS_enumeratedCollectionVarInExpAST : public GGS_abstractEnumeratedCollect
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12421,7 +12130,6 @@ class GGS_enumeratedCollectionCstListInExpAST : public GGS_abstractEnumeratedCol
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_enumeratedCollectionCstListInExpAST init_21__21__21_ (const class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ & inOperand0,
@@ -12444,8 +12152,6 @@ class GGS_enumeratedCollectionCstListInExpAST : public GGS_abstractEnumeratedCol
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12603,7 +12309,6 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ init (Compiler * inCompiler
@@ -12689,8 +12394,6 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12755,7 +12458,6 @@ class GGS_forInstructionEnumeratedObjectForGeneration final : public AC_GALGAS_r
 //--------------------------------- Assignment operator
   public: GGS_forInstructionEnumeratedObjectForGeneration & operator = (const GGS_forInstructionEnumeratedObjectForGeneration & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_forInstructionEnumeratedObjectForGeneration init_21__21__21_ (const class GGS_string & inOperand0,
@@ -12779,8 +12481,6 @@ class GGS_forInstructionEnumeratedObjectForGeneration final : public AC_GALGAS_r
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -12820,7 +12520,6 @@ class GGS_forInstructionForGeneration : public GGS_semanticInstructionForGenerat
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_forInstructionForGeneration init_21__21__21__21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -12848,8 +12547,6 @@ class GGS_forInstructionForGeneration : public GGS_semanticInstructionForGenerat
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -13015,7 +12712,6 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_switchBranchAST_5D_ init (Compiler * inCompiler
@@ -13100,8 +12796,6 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
                                     const class GGS_switchBranchAST inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -13197,7 +12891,6 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_switchExtractedValuesAST_5D_ init (Compiler * inCompiler
@@ -13283,8 +12976,6 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -13359,7 +13050,6 @@ class GGS_switchBranchAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_switchBranchAST & operator = (const GGS_switchBranchAST & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_switchBranchAST init_21__21__21__21_ (const class GGS__5B_lstring_5D_ & inOperand0,
@@ -13384,8 +13074,6 @@ class GGS_switchBranchAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -13450,7 +13138,6 @@ class GGS_switchExtractedValuesAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_switchExtractedValuesAST & operator = (const GGS_switchExtractedValuesAST & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_switchExtractedValuesAST init_21__21__21_ (const class GGS_lstring & inOperand0,
@@ -13474,8 +13161,6 @@ class GGS_switchExtractedValuesAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -13570,7 +13255,6 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_switchBranchForGeneration_5D_ init (Compiler * inCompiler
@@ -13655,8 +13339,6 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
                                     const class GGS_switchBranchForGeneration inValue,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
@@ -13752,7 +13434,6 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_extractedAssociatedValueForGeneration_5D_ init (Compiler * inCompiler
@@ -13838,8 +13519,6 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -13914,7 +13593,6 @@ class GGS_switchBranchForGeneration final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_switchBranchForGeneration & operator = (const GGS_switchBranchForGeneration & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_switchBranchForGeneration init_21__21__21__21_ (const class GGS__5B_lstring_5D_ & inOperand0,
@@ -13939,8 +13617,6 @@ class GGS_switchBranchForGeneration final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14005,7 +13681,6 @@ class GGS_extractedAssociatedValueForGeneration final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_extractedAssociatedValueForGeneration & operator = (const GGS_extractedAssociatedValueForGeneration & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extractedAssociatedValueForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -14029,8 +13704,6 @@ class GGS_extractedAssociatedValueForGeneration final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14060,7 +13733,6 @@ class GGS_switchInstructionForGeneration : public GGS_semanticInstructionForGene
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_switchInstructionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -14083,8 +13755,6 @@ class GGS_switchInstructionForGeneration : public GGS_semanticInstructionForGene
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14184,7 +13854,6 @@ class GGS_setterCallInstructionForGeneration : public GGS_semanticInstructionFor
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_setterCallInstructionForGeneration init_21__21__21__21__21__21__21__21__21__21_ (const class GGS_location & inOperand0,
@@ -14214,8 +13883,6 @@ class GGS_setterCallInstructionForGeneration : public GGS_semanticInstructionFor
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14328,7 +13995,6 @@ class GGS_selfSetterCallInstructionForGeneration : public GGS_semanticInstructio
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_selfSetterCallInstructionForGeneration init_21__21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -14354,8 +14020,6 @@ class GGS_selfSetterCallInstructionForGeneration : public GGS_semanticInstructio
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14452,7 +14116,6 @@ class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstru
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_loopInstructionWithoutVariantForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
@@ -14476,8 +14139,6 @@ class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstru
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14564,7 +14225,6 @@ class GGS_undefinedLocalConstantDeclarationForGeneration : public GGS_semanticIn
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_undefinedLocalConstantDeclarationForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -14586,8 +14246,6 @@ class GGS_undefinedLocalConstantDeclarationForGeneration : public GGS_semanticIn
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14672,7 +14330,6 @@ class GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration : 
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -14696,8 +14353,6 @@ class GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration : 
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14784,7 +14439,6 @@ class GGS_localVariableDeclarationForGeneration : public GGS_semanticInstruction
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_localVariableDeclarationForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -14806,8 +14460,6 @@ class GGS_localVariableDeclarationForGeneration : public GGS_semanticInstruction
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -14909,7 +14561,6 @@ class GGS_assignmentSupplementAST final : public AC_GALGAS_root {
     return mEnum ;
   }
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -14956,8 +14607,6 @@ class GGS_assignmentSupplementAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -15002,7 +14651,6 @@ class GGS_assignmentSupplementAST_2E_property final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_assignmentSupplementAST_2E_property & operator = (const GGS_assignmentSupplementAST_2E_property & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_assignmentSupplementAST_2E_property init_21_ (const class GGS_lstring & inOperand0,
@@ -15024,8 +14672,6 @@ class GGS_assignmentSupplementAST_2E_property final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -15078,7 +14724,6 @@ class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -15093,8 +14738,6 @@ class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -15189,7 +14832,6 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS__5B_actualOutputArgumentAST_5D_ init (Compiler * inCompiler
@@ -15275,8 +14917,6 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -15331,7 +14971,6 @@ class GGS_assignmentSupplementAST_2E_subcript final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_assignmentSupplementAST_2E_subcript & operator = (const GGS_assignmentSupplementAST_2E_subcript & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_assignmentSupplementAST_2E_subcript init_21__21_ (const class GGS__5B_actualOutputArgumentAST_5D_ & inOperand0,
@@ -15354,8 +14993,6 @@ class GGS_assignmentSupplementAST_2E_subcript final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -15408,7 +15045,6 @@ class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
 
@@ -15423,8 +15059,6 @@ class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -15489,7 +15123,6 @@ class GGS_actualOutputArgumentAST final : public AC_GALGAS_root {
 //--------------------------------- Assignment operator
   public: GGS_actualOutputArgumentAST & operator = (const GGS_actualOutputArgumentAST & inSource) ;
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_actualOutputArgumentAST init_21__21__21_ (const class GGS_lstring & inOperand0,
@@ -15513,8 +15146,6 @@ class GGS_actualOutputArgumentAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 

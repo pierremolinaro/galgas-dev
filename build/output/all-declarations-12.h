@@ -1322,7 +1322,6 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 
 
-//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_superMethodCallInstructionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -1345,8 +1344,6 @@ class GGS_superMethodCallInstructionAST : public GGS_semanticInstructionAST {
 
 
 //--------------------------------- Write subcripts
-
-
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 

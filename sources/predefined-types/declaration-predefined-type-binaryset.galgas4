@@ -44,7 +44,7 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .infixAndOperator | .infixOrOperator | .infixXorOperator
       | .prefixTildeOperator | .infixShiftOperator
-      | .generateDescriptionGetterUtilityMethod | .equatable
+      | .generateDescriptionGetterDeclaration | .equatable
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

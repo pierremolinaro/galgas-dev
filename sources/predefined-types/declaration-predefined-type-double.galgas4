@@ -29,7 +29,7 @@ final class @doublePredefinedTypeAST : @predefinedTypeAST {
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .infixAddOperator | .infixSubOperator | .infixMulOperator | .infixDivOperator
       | .prefixPlusOperator | .prefixMinusOperator | .infixModOperator | .infixDivOperatorNoOVF
-      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
+      | .generateDescriptionGetterDeclaration | .comparable | .equatable
       | .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression
       | .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
   }
