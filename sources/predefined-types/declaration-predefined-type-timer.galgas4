@@ -90,9 +90,9 @@ final class @timerPredefinedTypeAST : @predefinedTypeAST {
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !name:"start",
-      !resultTypeName:"timer",
-      !hasLexiqueArg:false
+      !name: "start",
+      !resultTypeName: "timer",
+      !hasLexiqueArg: false
     )
   }
 

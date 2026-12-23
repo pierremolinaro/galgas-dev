@@ -40,8 +40,8 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
       !?outMap,
       !?ioUnifiedTypeMap,
       !name: "zero",
-      !resultTypeName:"bigint",
-      !hasLexiqueArg:false
+      !resultTypeName: "bigint",
+      !hasLexiqueArg: false
     )
   }
 

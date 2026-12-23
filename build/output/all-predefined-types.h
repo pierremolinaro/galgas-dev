@@ -1274,81 +1274,81 @@ class GGS_binaryset final : public AC_GALGAS_root {
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
-  public: static class GGS_binaryset class_func_binarySetWithEqualComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                              const class GGS_u_33__32_ & inOperand1,
-                                                                              const class GGS_u_33__32_ & inOperand2,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_empty (LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithEqualToConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                              const class GGS_u_33__32_ & inOperand1,
-                                                                              const class GGS_u_36__34_ & inOperand2,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_full (LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithGreaterOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                       const class GGS_u_33__32_ & inOperand1,
-                                                                                       const class GGS_u_33__32_ & inOperand2,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromEqualComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                        const class GGS_u_33__32_ & inOperand1,
+                                                                        const class GGS_u_33__32_ & inOperand2,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithGreaterOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                       const class GGS_u_33__32_ & inOperand1,
-                                                                                       const class GGS_u_36__34_ & inOperand2,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                        const class GGS_u_33__32_ & inOperand1,
+                                                                        const class GGS_u_36__34_ & inOperand2,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithLowerOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                     const class GGS_u_33__32_ & inOperand1,
-                                                                                     const class GGS_u_33__32_ & inOperand2,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithLowerOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                     const class GGS_u_33__32_ & inOperand1,
-                                                                                     const class GGS_u_36__34_ & inOperand2,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: static class GGS_binaryset class_func_binarySetWithNotEqualComparison (const class GGS_u_33__32_ & inOperand0,
+  public: static class GGS_binaryset class_func_setFromGreaterOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
                                                                                  const class GGS_u_33__32_ & inOperand1,
                                                                                  const class GGS_u_33__32_ & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithNotEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+  public: static class GGS_binaryset class_func_setFromGreaterOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
                                                                                  const class GGS_u_33__32_ & inOperand1,
                                                                                  const class GGS_u_36__34_ & inOperand2,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithStrictGreaterComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                      const class GGS_u_33__32_ & inOperand1,
-                                                                                      const class GGS_u_33__32_ & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromLowerOrEqualComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                               const class GGS_u_33__32_ & inOperand1,
+                                                                               const class GGS_u_33__32_ & inOperand2,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithStrictGreaterThanConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                        const class GGS_u_33__32_ & inOperand1,
-                                                                                        const class GGS_u_36__34_ & inOperand2,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromLowerOrEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                               const class GGS_u_33__32_ & inOperand1,
+                                                                               const class GGS_u_36__34_ & inOperand2,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithStrictLowerComparison (const class GGS_u_33__32_ & inOperand0,
-                                                                                    const class GGS_u_33__32_ & inOperand1,
-                                                                                    const class GGS_u_33__32_ & inOperand2,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromNotEqualComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                           const class GGS_u_33__32_ & inOperand1,
+                                                                           const class GGS_u_33__32_ & inOperand2,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_binarySetWithStrictLowerThanConstant (const class GGS_u_33__32_ & inOperand0,
-                                                                                      const class GGS_u_33__32_ & inOperand1,
-                                                                                      const class GGS_u_36__34_ & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromNotEqualToConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                           const class GGS_u_33__32_ & inOperand1,
+                                                                           const class GGS_u_36__34_ & inOperand2,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_empty (LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromStrictGreaterComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                                const class GGS_u_33__32_ & inOperand1,
+                                                                                const class GGS_u_33__32_ & inOperand2,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_binaryset class_func_full (LOCATION_ARGS) ;
+  public: static class GGS_binaryset class_func_setFromStrictGreaterThanConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                                  const class GGS_u_33__32_ & inOperand1,
+                                                                                  const class GGS_u_36__34_ & inOperand2,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromStrictLowerComparison (const class GGS_u_33__32_ & inOperand0,
+                                                                              const class GGS_u_33__32_ & inOperand1,
+                                                                              const class GGS_u_33__32_ & inOperand2,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) ;
+
+  public: static class GGS_binaryset class_func_setFromStrictLowerThanConstant (const class GGS_u_33__32_ & inOperand0,
+                                                                                const class GGS_u_33__32_ & inOperand1,
+                                                                                const class GGS_u_36__34_ & inOperand2,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- << and >> shift operators
   public: GGS_binaryset left_shift_operation (const class GGS_u_33__32_ inShiftOperand,
@@ -1671,9 +1671,6 @@ class GGS_char final : public AC_GALGAS_root {
   public: static class GGS_char class_func_nul (LOCATION_ARGS) ;
 
   public: static class GGS_char class_func_replacementCharacter (LOCATION_ARGS) ;
-
-  public: static class GGS_char class_func_unicodeCharacterFromRawKeyboard (Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_char class_func_unicodeCharacterWithUnsigned (const class GGS_u_33__32_ & inOperand0
                                                                          COMMA_LOCATION_ARGS) ;

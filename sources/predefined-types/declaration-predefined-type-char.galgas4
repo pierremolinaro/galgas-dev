@@ -205,13 +205,13 @@ final class @charPredefinedTypeAST : @predefinedTypeAST {
       !resultTypeName:"char",
       !hasLexiqueArg:false
     )
-    enterClassFunctionWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !name: "unicodeCharacterFromRawKeyboard",
-      !resultTypeName: "char",
-      !hasLexiqueArg: true
-    )
+//    enterClassFunctionWithoutArgument (
+//      !?outMap,
+//      !?ioUnifiedTypeMap,
+//      !name: "unicodeCharacterFromRawKeyboard",
+//      !resultTypeName: "char",
+//      !hasLexiqueArg: true
+//    )
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,

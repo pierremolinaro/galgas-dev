@@ -175,7 +175,7 @@ final class @doublePredefinedTypeAST : @predefinedTypeAST {
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !name:"pi",
+      !name: "pi",
       !resultTypeName: "f64",
       !hasLexiqueArg:false
     )

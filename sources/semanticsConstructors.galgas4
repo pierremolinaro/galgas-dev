@@ -92,10 +92,13 @@ proc enterClassFunctionWith2Arguments (?!@classFunctionMap ioClassFunctionMap,
 proc enterClassFunctionWith3Arguments (?!@classFunctionMap ioClassFunctionMap,
                                        ?!@unifiedTypeMap ioUnifiedTypeMap,
                                        ?name:let @string inClassFunctionName,
+                                       ?label1:let @string inLabel1,
                                        ?argTypeName1:let @string inArgument1TypeName,
                                        ?argName1:let @string inArgument1Name,
+                                       ?label2:let @string inLabel2,
                                        ?argTypeName2:let @string inArgument2TypeName,
                                        ?argName2:let @string inArgument2Name,
+                                       ?label3:let @string inLabel3,
                                        ?argTypeName3:let @string inArgument3TypeName,
                                        ?argName3:let @string inArgument3Name,
                                        ?resultTypeName:let @string inReturnedTypeName,
@@ -103,11 +106,11 @@ proc enterClassFunctionWith3Arguments (?!@classFunctionMap ioClassFunctionMap,
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?var t)
   var [@functionSignatureElement] argumentTypeList = @()
-  argumentTypeList ++= @("".nowhere, t, inArgument1Name, true)
+  argumentTypeList ++= @(inLabel1.nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argumentTypeList ++= @("".nowhere, t, inArgument2Name, true)
+  argumentTypeList ++= @(inLabel2.nowhere, t, inArgument2Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument3TypeName, ?t)
-  argumentTypeList ++= @("".nowhere, t, inArgument3Name, true)
+  argumentTypeList ++= @(inLabel3.nowhere, t, inArgument3Name, true)
   !?ioClassFunctionMap.insertOrReplace (
     inClassFunctionName.here,
     !argumentTypeList: argumentTypeList,

@@ -1238,42 +1238,45 @@ void routine_enterClassFunctionWith_32_Arguments_26__26__3F_name_3F_argLabel_31_
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine enterClassFunctionWith3Arguments&&?name?argTypeName1?argName1?argTypeName2?argName2?argTypeName3?argName3?resultTypeName?hasLexiqueArg
+//   Routine enterClassFunctionWith3Arguments&&?name?label1?argTypeName1?argName1?label2?argTypeName2?argName2?label3?argTypeName3?argName3?resultTypeName?hasLexiqueArg
 //--------------------------------------------------------------------------------------------------
 
-void routine_enterClassFunctionWith_33_Arguments_26__26__3F_name_3F_argTypeName_31__3F_argName_31__3F_argTypeName_32__3F_argName_32__3F_argTypeName_33__3F_argName_33__3F_resultTypeName_3F_hasLexiqueArg (GGS_classFunctionMap & ioArgument_ioClassFunctionMap,
-                                                                                                                                                                                                           GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
-                                                                                                                                                                                                           const GGS_string constinArgument_inClassFunctionName,
-                                                                                                                                                                                                           const GGS_string constinArgument_inArgument_31_TypeName,
-                                                                                                                                                                                                           const GGS_string constinArgument_inArgument_31_Name,
-                                                                                                                                                                                                           const GGS_string constinArgument_inArgument_32_TypeName,
-                                                                                                                                                                                                           const GGS_string constinArgument_inArgument_32_Name,
-                                                                                                                                                                                                           const GGS_string constinArgument_inArgument_33_TypeName,
-                                                                                                                                                                                                           const GGS_string constinArgument_inArgument_33_Name,
-                                                                                                                                                                                                           const GGS_string constinArgument_inReturnedTypeName,
-                                                                                                                                                                                                           const GGS_bool constinArgument_inHasLexiqueArgument,
-                                                                                                                                                                                                           Compiler * inCompiler
-                                                                                                                                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_unifiedTypeMapEntry var_returnedTypeIndex_5588 ;
+void routine_enterClassFunctionWith_33_Arguments_26__26__3F_name_3F_label_31__3F_argTypeName_31__3F_argName_31__3F_label_32__3F_argTypeName_32__3F_argName_32__3F_label_33__3F_argTypeName_33__3F_argName_33__3F_resultTypeName_3F_hasLexiqueArg (GGS_classFunctionMap & ioArgument_ioClassFunctionMap,
+                                                                                                                                                                                                                                                  GGS_unifiedTypeMap & ioArgument_ioUnifiedTypeMap,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inClassFunctionName,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inLabel_31_,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inArgument_31_TypeName,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inArgument_31_Name,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inLabel_32_,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inArgument_32_TypeName,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inArgument_32_Name,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inLabel_33_,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inArgument_33_TypeName,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inArgument_33_Name,
+                                                                                                                                                                                                                                                  const GGS_string constinArgument_inReturnedTypeName,
+                                                                                                                                                                                                                                                  const GGS_bool constinArgument_inHasLexiqueArgument,
+                                                                                                                                                                                                                                                  Compiler * inCompiler
+                                                                                                                                                                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_unifiedTypeMapEntry var_returnedTypeIndex_5795 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_5588, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 103)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_5795, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 106)) ;
   }
-  GGS_unifiedTypeMapEntry var_t_5675 ;
+  GGS_unifiedTypeMapEntry var_t_5882 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_5675, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 104)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_5882, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 107)) ;
   }
-  GGS__5B_functionSignatureElement_5D_ var_argumentTypeList_5712 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
-  var_argumentTypeList_5712.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsConstructors.galgas4", 106)), var_t_5675, constinArgument_inArgument_31_Name, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 106)) ;
+  GGS__5B_functionSignatureElement_5D_ var_argumentTypeList_5919 = GGS__5B_functionSignatureElement_5D_::init (inCompiler COMMA_HERE) ;
+  var_argumentTypeList_5919.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (constinArgument_inLabel_31_.getter_nowhere (SOURCE_FILE ("semanticsConstructors.galgas4", 109)), var_t_5882, constinArgument_inArgument_31_Name, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 109)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_5675, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 107)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_5882, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 110)) ;
   }
-  var_argumentTypeList_5712.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsConstructors.galgas4", 108)), var_t_5675, constinArgument_inArgument_32_Name, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 108)) ;
+  var_argumentTypeList_5919.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (constinArgument_inLabel_32_.getter_nowhere (SOURCE_FILE ("semanticsConstructors.galgas4", 111)), var_t_5882, constinArgument_inArgument_32_Name, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 111)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_33_TypeName, var_t_5675, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 109)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_33_TypeName, var_t_5882, inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 112)) ;
   }
-  var_argumentTypeList_5712.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (GGS_string::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsConstructors.galgas4", 110)), var_t_5675, constinArgument_inArgument_33_Name, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 110)) ;
+  var_argumentTypeList_5919.plusPlusAssignOperation (GGS_functionSignatureElement::init_21__21__21__21_ (constinArgument_inLabel_33_.getter_nowhere (SOURCE_FILE ("semanticsConstructors.galgas4", 113)), var_t_5882, constinArgument_inArgument_33_Name, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 113)) ;
   {
-  ioArgument_ioClassFunctionMap.setter_insertOrReplace (constinArgument_inClassFunctionName.getter_here (inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 112)), var_argumentTypeList_5712, constinArgument_inHasLexiqueArgument, var_returnedTypeIndex_5588 COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 111)) ;
+  ioArgument_ioClassFunctionMap.setter_insertOrReplace (constinArgument_inClassFunctionName.getter_here (inCompiler COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 115)), var_argumentTypeList_5919, constinArgument_inHasLexiqueArgument, var_returnedTypeIndex_5795 COMMA_SOURCE_FILE ("semanticsConstructors.galgas4", 114)) ;
   }
 }
 

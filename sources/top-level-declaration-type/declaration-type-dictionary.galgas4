@@ -149,7 +149,7 @@ override proc @dictionaryDeclarationAST.enterDeclarationInSemanticContext (
     !acceptSetters: true
   )
 //--- Features
-  var features = @typeFeatures.doNotGenererateObjectCompare | .plusEqualOperatorWithFieldListNeedsCompilerArg
+  var features = @typeFeatures.doNotGenererateObjectCompare
   if self.equatable then
     features |= .equatable
   end

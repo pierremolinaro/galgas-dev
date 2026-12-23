@@ -517,8 +517,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !hasCompilerArgument: true
     )
   //--- Features
-    var features = @typeFeatures.plusEqualOperatorWithFieldListNeedsCompilerArg
-             | .doNotGenererateObjectCompare
+    var features = @typeFeatures.doNotGenererateObjectCompare
     if self.equatable then
       features |= .equatable
     end

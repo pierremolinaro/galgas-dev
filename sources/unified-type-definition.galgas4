@@ -59,7 +59,7 @@ enum @typeKindEnum #equatable {
   case valueType
   case packageType
 
-  //----------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func string () -> @string {
     switch self
@@ -71,7 +71,7 @@ enum @typeKindEnum #equatable {
     end
   }
 
-  //----------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
 
@@ -111,20 +111,19 @@ optionset @typeFeatures {
   case infixDivOperatorNoOVF
   case prefixMinusOperatorNoOVF
 
-  case plusEqualOperatorWithFieldListNeedsCompilerArg
   case doNotGenererateObjectCompare
   case generateDescriptionGetterUtilityMethod
   case generateCopyConstructorAndAssignmentOperator
   case generateSynthetizedInitializer
   case clonable
 
-  //----------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func generateCppObjectComparison () -> @bool {
     result = self.contains (.equatable | .referenceEquatable | .comparable)
   }
 
-  //----------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 }
 

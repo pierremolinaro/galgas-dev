@@ -5165,38 +5165,32 @@ GGS_typeFeatures GGS_typeFeatures::class_func_prefixMinusOperatorNoOVF (UNUSED_L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_plusEqualOperatorWithFieldListNeedsCompilerArg (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_doNotGenererateObjectCompare (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 28) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_doNotGenererateObjectCompare (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 29) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateCopyConstructorAndAssignmentOperator (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 30) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateCopyConstructorAndAssignmentOperator (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 31) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UNUSED_LOCATION_ARGS) {
-  return GGS_typeFeatures (uint64_t (1) << 32) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_typeFeatures GGS_typeFeatures::class_func_clonable (UNUSED_LOCATION_ARGS) {
-  return GGS_typeFeatures (uint64_t (1) << 33) ;
+  return GGS_typeFeatures (uint64_t (1) << 32) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5306,7 +5300,7 @@ GGS_typeFeatures GGS_typeFeatures::subtract_operation (const GGS_typeFeatures & 
 GGS_typeFeatures GGS_typeFeatures::operator_tilde (UNUSED_LOCATION_ARGS) const {
   GGS_typeFeatures result ;
   if (mIsValid) {
-    result = GGS_typeFeatures (uint64_t (0x3FFFFFFFF) ^ mFlags) ;
+    result = GGS_typeFeatures (uint64_t (0x1FFFFFFFF) ^ mFlags) ;
   }
   return result ;
 }
@@ -5404,21 +5398,18 @@ void GGS_typeFeatures::description (String & ioString,
       ioString.appendCString (" prefixMinusOperatorNoOVF") ;
     }
     if ((mFlags & (uint64_t (1) << 28)) != 0) {
-      ioString.appendCString (" plusEqualOperatorWithFieldListNeedsCompilerArg") ;
-    }
-    if ((mFlags & (uint64_t (1) << 29)) != 0) {
       ioString.appendCString (" doNotGenererateObjectCompare") ;
     }
-    if ((mFlags & (uint64_t (1) << 30)) != 0) {
+    if ((mFlags & (uint64_t (1) << 29)) != 0) {
       ioString.appendCString (" generateDescriptionGetterUtilityMethod") ;
     }
-    if ((mFlags & (uint64_t (1) << 31)) != 0) {
+    if ((mFlags & (uint64_t (1) << 30)) != 0) {
       ioString.appendCString (" generateCopyConstructorAndAssignmentOperator") ;
     }
-    if ((mFlags & (uint64_t (1) << 32)) != 0) {
+    if ((mFlags & (uint64_t (1) << 31)) != 0) {
       ioString.appendCString (" generateSynthetizedInitializer") ;
     }
-    if ((mFlags & (uint64_t (1) << 33)) != 0) {
+    if ((mFlags & (uint64_t (1) << 32)) != 0) {
       ioString.appendCString (" clonable") ;
     }
   }
@@ -5561,8 +5552,8 @@ GGS_string extensionGetter_string (const GGS_typeKindEnum & inObject,
     break ;
   case GGS_typeKindEnum::Enumeration::enum_enumType:
     {
-      GGS_constantIndexMap extractedValue_3551__0 ;
-      temp_0.getAssociatedValuesFor_enumType (extractedValue_3551__0) ;
+      GGS_constantIndexMap extractedValue_3553__0 ;
+      temp_0.getAssociatedValuesFor_enumType (extractedValue_3553__0) ;
       result = GGS_string ("enumeration") ;
     }
     break ;
@@ -5597,7 +5588,7 @@ GGS_bool extensionGetter_generateCppObjectComparison (const GGS_typeFeatures & i
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_bool result ; // Returned variable
   const GGS_typeFeatures temp_0 = inObject ;
-  result = temp_0.getter_contains (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("unified-type-definition.galgas4", 124)).operator_or (GGS_typeFeatures::class_func_referenceEquatable (SOURCE_FILE ("unified-type-definition.galgas4", 124)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 124)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("unified-type-definition.galgas4", 124)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 124)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 124)) ;
+  result = temp_0.getter_contains (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("unified-type-definition.galgas4", 123)).operator_or (GGS_typeFeatures::class_func_referenceEquatable (SOURCE_FILE ("unified-type-definition.galgas4", 123)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 123)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("unified-type-definition.galgas4", 123)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 123)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 123)) ;
 //---
   return result ;
 }

@@ -3609,8 +3609,6 @@ class GGS_typeFeatures final : public AC_GALGAS_root {
 
   public: static class GGS_typeFeatures class_func_plusAssignOperatorWithExpression (LOCATION_ARGS) ;
 
-  public: static class GGS_typeFeatures class_func_plusEqualOperatorWithFieldListNeedsCompilerArg (LOCATION_ARGS) ;
-
   public: static class GGS_typeFeatures class_func_prefixMinusOperator (LOCATION_ARGS) ;
 
   public: static class GGS_typeFeatures class_func_prefixMinusOperatorNoOVF (LOCATION_ARGS) ;
