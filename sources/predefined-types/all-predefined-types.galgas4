@@ -226,7 +226,7 @@ abstract class @predefinedTypeAST : @semanticDeclarationAST {
       selfType,
       self.mPredefinedTypeName,
       self.cppDeclarationString,
-      !isNameSpace: self.typeKind == .nameSpaceType
+      !isPackage: self.typeKind == .packageType
     )
   }
 

@@ -15885,9 +15885,9 @@ GGS_typeKindEnum GGS_typeKindEnum::class_func_valueType (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeKindEnum GGS_typeKindEnum::class_func_nameSpaceType (UNUSED_LOCATION_ARGS) {
+GGS_typeKindEnum GGS_typeKindEnum::class_func_packageType (UNUSED_LOCATION_ARGS) {
   GGS_typeKindEnum result ;
-  result.mEnum = Enumeration::enum_nameSpaceType ;
+  result.mEnum = Enumeration::enum_packageType ;
   return result ;
 }
 
@@ -15941,7 +15941,7 @@ static const char * gEnumNameArrayFor_typeKindEnum [6] = {
   "enumType",
   "structType",
   "valueType",
-  "nameSpaceType"
+  "packageType"
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -15970,8 +15970,8 @@ GGS_bool GGS_typeKindEnum::getter_isValueType (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_typeKindEnum::getter_isNameSpaceType (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_nameSpaceType == mEnum) ;
+GGS_bool GGS_typeKindEnum::getter_isPackageType (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_packageType == mEnum) ;
 }
 
 //--------------------------------------------------------------------------------------------------

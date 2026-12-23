@@ -505,7 +505,7 @@ end
     case enumType (*) : )#enum#(
     case structType : )#struct#(
     case valueType : )#value type#(
-    case nameSpaceType : )#name space#(
+    case packageType : )#package#(
     end)#
 </td></tr>
 #(if not element.definition.superType.isNull then

@@ -295,7 +295,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Features
-    var features = @typeFeatures.generateDescriptionGetterDeclaration
+    var features = @typeFeatures.generateDescriptionGetterUtilityMethod
   //--- Comparison
     switch self.comparison
     case none :
@@ -679,7 +679,7 @@ end
 )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
-#(                                         !^)#const int32_t #(
+#(                                       !^)#const int32_t #(
 if HAS_ASSOCIATED_VALUES then
   )#inIndentation#(
 else

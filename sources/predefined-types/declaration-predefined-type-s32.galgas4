@@ -58,7 +58,7 @@ class GGS_s_33__32_ final : public AC_GALGAS_root {
       | .infixModOperator | .infixShiftOperator | .prefixPlusOperator
       | .prefixMinusOperator | .prefixMinusOperatorNoOVF
       | .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixTildeOperator
-      | .generateDescriptionGetterDeclaration | .comparable | .equatable
+      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
       | .infixAddOperatorNoOVF | .infixSubOperatorNoOVF | .infixMulOperatorNoOVF | .infixDivOperatorNoOVF
       | .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression
       | .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression

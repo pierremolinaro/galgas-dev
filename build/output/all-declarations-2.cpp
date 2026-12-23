@@ -5171,25 +5171,25 @@ GGS_typeFeatures GGS_typeFeatures::class_func_doNotGenererateObjectCompare (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterDeclaration (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 29) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateCopyConstructorAndAssignmentOperator (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 30) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_clonable (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 31) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_noRootInheritance (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_clonable (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 32) ;
 }
 
@@ -5401,16 +5401,16 @@ void GGS_typeFeatures::description (String & ioString,
       ioString.appendCString (" doNotGenererateObjectCompare") ;
     }
     if ((mFlags & (uint64_t (1) << 29)) != 0) {
-      ioString.appendCString (" generateDescriptionGetterDeclaration") ;
+      ioString.appendCString (" generateDescriptionGetterUtilityMethod") ;
     }
     if ((mFlags & (uint64_t (1) << 30)) != 0) {
-      ioString.appendCString (" generateSynthetizedInitializer") ;
+      ioString.appendCString (" generateCopyConstructorAndAssignmentOperator") ;
     }
     if ((mFlags & (uint64_t (1) << 31)) != 0) {
-      ioString.appendCString (" clonable") ;
+      ioString.appendCString (" generateSynthetizedInitializer") ;
     }
     if ((mFlags & (uint64_t (1) << 32)) != 0) {
-      ioString.appendCString (" noRootInheritance") ;
+      ioString.appendCString (" clonable") ;
     }
   }
   ioString.appendCString (">") ;
@@ -5552,8 +5552,8 @@ GGS_string extensionGetter_string (const GGS_typeKindEnum & inObject,
     break ;
   case GGS_typeKindEnum::Enumeration::enum_enumType:
     {
-      GGS_constantIndexMap extractedValue_3587__0 ;
-      temp_0.getAssociatedValuesFor_enumType (extractedValue_3587__0) ;
+      GGS_constantIndexMap extractedValue_3553__0 ;
+      temp_0.getAssociatedValuesFor_enumType (extractedValue_3553__0) ;
       result = GGS_string ("enumeration") ;
     }
     break ;
@@ -5567,9 +5567,9 @@ GGS_string extensionGetter_string (const GGS_typeKindEnum & inObject,
       result = GGS_string ("value type") ;
     }
     break ;
-  case GGS_typeKindEnum::Enumeration::enum_nameSpaceType:
+  case GGS_typeKindEnum::Enumeration::enum_packageType:
     {
-      result = GGS_string ("name space") ;
+      result = GGS_string ("package") ;
     }
     break ;
   }

@@ -226,8 +226,7 @@ class GGS_string function_unifiedClassBodyForPackage (const class GGS_classFunct
 
 class GGS_string function_genericTypeImplementation (const class GGS_string & constinArgument0,
                                                      const class GGS_string & constinArgument1,
-                                                     const class GGS_typeFeatures & constinArgument2,
-                                                     const class GGS_unifiedTypeMapEntry & constinArgument3,
+                                                     const class GGS_unifiedTypeMapEntry & constinArgument2,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
 

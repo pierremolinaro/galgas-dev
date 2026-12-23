@@ -60,8 +60,9 @@ final class @stringsetPredefinedTypeAST : @predefinedTypeAST {
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .infixSubOperator
       | .infixAndOperator | .infixOrOperator
-      | .generateDescriptionGetterDeclaration | .plusAssignOperatorWithExpression
+      | .generateDescriptionGetterUtilityMethod | .plusAssignOperatorWithExpression
       | .equatable | .comparable
+      | .generateCopyConstructorAndAssignmentOperator
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -301,10 +302,6 @@ class GGS_stringset final : public AC_GALGAS_root {
 
 //--------------------------------- Virtual constructor
   public: virtual ~ GGS_stringset (void) = default ;
-
-//--------------------------------- Handle copy
-  public: GGS_stringset (const GGS_stringset & inSource) ;
-  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
 
 """
   }

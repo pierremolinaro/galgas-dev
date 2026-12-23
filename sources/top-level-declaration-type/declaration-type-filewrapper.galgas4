@@ -207,7 +207,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       !?instanceMethodMap,
       !acceptSetters: true
     )
-    let features = @typeFeatures.generateDescriptionGetterDeclaration 
+    let features = @typeFeatures.generateDescriptionGetterUtilityMethod 
  //--- Enter in type map
     let typeDefinition = @unifiedTypeDefinition (
       !typeName: self.mFilewrapperName,
@@ -215,7 +215,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       !isConcrete: true,
       !isFinal: true,
       !superType: .null,
-      !typeKind: .nameSpaceType,
+      !typeKind: .packageType,
       !supportArrayLiteral: false,
       !allTypedPropertyList: [],
       !propertyMap: @(),

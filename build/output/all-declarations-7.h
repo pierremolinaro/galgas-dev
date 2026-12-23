@@ -25,6 +25,7 @@ class GGS_literalBigIntExpressionForGeneration : public GGS_semanticExpressionFo
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_literalBigIntExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -47,6 +48,8 @@ class GGS_literalBigIntExpressionForGeneration : public GGS_semanticExpressionFo
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -128,6 +131,7 @@ class GGS_literalStringExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_literalStringExpressionAST init_21__21_ (const class GGS_location & inOperand0,
@@ -149,6 +153,8 @@ class GGS_literalStringExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -233,6 +239,7 @@ class GGS_literalStringExpressionForGeneration : public GGS_semanticExpressionFo
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_literalStringExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -255,6 +262,8 @@ class GGS_literalStringExpressionForGeneration : public GGS_semanticExpressionFo
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -336,6 +345,7 @@ class GGS_unaryMinusExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unaryMinusExpressionAST init_21__21_ (const class GGS_location & inOperand0,
@@ -357,6 +367,8 @@ class GGS_unaryMinusExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -441,6 +453,7 @@ class GGS_unaryMinusExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unaryMinusExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -463,6 +476,8 @@ class GGS_unaryMinusExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -544,6 +559,7 @@ class GGS_notExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_notExpressionAST init_21__21_ (const class GGS_location & inOperand0,
@@ -565,6 +581,8 @@ class GGS_notExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -649,6 +667,7 @@ class GGS_notExpressionForGeneration : public GGS_semanticExpressionForGeneratio
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_notExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -671,6 +690,8 @@ class GGS_notExpressionForGeneration : public GGS_semanticExpressionForGeneratio
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -752,6 +773,7 @@ class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unaryWrappingMinusExpressionAST init_21__21_ (const class GGS_location & inOperand0,
@@ -773,6 +795,8 @@ class GGS_unaryWrappingMinusExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -857,6 +881,7 @@ class GGS_unaryWrappingMinusExpressionForGeneration : public GGS_semanticExpress
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unaryWrappingMinusExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -879,6 +904,8 @@ class GGS_unaryWrappingMinusExpressionForGeneration : public GGS_semanticExpress
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -960,6 +987,7 @@ class GGS_filewrapperInExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_filewrapperInExpressionAST init_21__21_ (const class GGS_lstring & inOperand0,
@@ -981,6 +1009,8 @@ class GGS_filewrapperInExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1071,6 +1101,7 @@ class GGS_filewrapperStaticPathInExpressionForGeneration : public GGS_semanticEx
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_filewrapperStaticPathInExpressionForGeneration init_21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -1096,6 +1127,8 @@ class GGS_filewrapperStaticPathInExpressionForGeneration : public GGS_semanticEx
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1188,6 +1221,7 @@ class GGS_initializerCallAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_initializerCallAST init_21__21__21_ (const class GGS_lstring & inOperand0,
@@ -1210,6 +1244,8 @@ class GGS_initializerCallAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1301,6 +1337,7 @@ class GGS_initializerCallForGeneration : public GGS_semanticExpressionForGenerat
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_initializerCallForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -1325,6 +1362,8 @@ class GGS_initializerCallForGeneration : public GGS_semanticExpressionForGenerat
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1414,6 +1453,7 @@ class GGS_multiplicationExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_multiplicationExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -1436,6 +1476,8 @@ class GGS_multiplicationExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1527,6 +1569,7 @@ class GGS_multiplicationExpressionNoOverflowAST : public GGS_semanticExpressionA
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_multiplicationExpressionNoOverflowAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -1549,6 +1592,8 @@ class GGS_multiplicationExpressionNoOverflowAST : public GGS_semanticExpressionA
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1640,6 +1685,7 @@ class GGS_divisionExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_divisionExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -1662,6 +1708,8 @@ class GGS_divisionExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1753,6 +1801,7 @@ class GGS_divisionExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_divisionExpressionNoOverflowAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -1775,6 +1824,8 @@ class GGS_divisionExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1866,6 +1917,7 @@ class GGS_moduloExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_moduloExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -1888,6 +1940,8 @@ class GGS_moduloExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -1975,6 +2029,7 @@ class GGS_selfInExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_selfInExpressionAST init_21_ (const class GGS_location & inOperand0,
@@ -1995,6 +2050,8 @@ class GGS_selfInExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2076,6 +2133,7 @@ class GGS_selfInExpressionForGeneration : public GGS_semanticExpressionForGenera
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_selfInExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -2098,6 +2156,8 @@ class GGS_selfInExpressionForGeneration : public GGS_semanticExpressionForGenera
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2177,6 +2237,7 @@ class GGS_trueExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_trueExpressionAST init_21_ (const class GGS_location & inOperand0,
@@ -2197,6 +2258,8 @@ class GGS_trueExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2278,6 +2341,7 @@ class GGS_falseExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_falseExpressionAST init_21_ (const class GGS_location & inOperand0,
@@ -2298,6 +2362,8 @@ class GGS_falseExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2377,6 +2443,7 @@ class GGS_trueExpressionForGeneration : public GGS_semanticExpressionForGenerati
 //--------------------------------- Property access
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_trueExpressionForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -2398,6 +2465,8 @@ class GGS_trueExpressionForGeneration : public GGS_semanticExpressionForGenerati
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2475,6 +2544,7 @@ class GGS_falseExpressionForGeneration : public GGS_semanticExpressionForGenerat
 //--------------------------------- Property access
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_falseExpressionForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -2496,6 +2566,8 @@ class GGS_falseExpressionForGeneration : public GGS_semanticExpressionForGenerat
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2582,6 +2654,7 @@ class GGS_unaryPlusExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_unaryPlusExpressionAST init_21__21_ (const class GGS_location & inOperand0,
@@ -2603,6 +2676,8 @@ class GGS_unaryPlusExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2691,6 +2766,7 @@ class GGS_asCastingInExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_asCastingInExpressionAST init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -2713,6 +2789,8 @@ class GGS_asCastingInExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2804,6 +2882,7 @@ class GGS_testDynamicClassInExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_testDynamicClassInExpressionAST init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -2826,6 +2905,8 @@ class GGS_testDynamicClassInExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -2915,6 +2996,7 @@ class GGS_testDynamicClassInExpressionForGeneration : public GGS_semanticExpress
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_testDynamicClassInExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -2938,6 +3020,8 @@ class GGS_testDynamicClassInExpressionForGeneration : public GGS_semanticExpress
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3024,6 +3108,7 @@ class GGS_asCastingInExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_asCastingInExpressionForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -3048,6 +3133,8 @@ class GGS_asCastingInExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3137,6 +3224,7 @@ class GGS_rightShiftExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_rightShiftExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -3159,6 +3247,8 @@ class GGS_rightShiftExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3250,6 +3340,7 @@ class GGS_leftShiftExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_leftShiftExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -3272,6 +3363,8 @@ class GGS_leftShiftExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3363,6 +3456,7 @@ class GGS_addExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_addExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -3385,6 +3479,8 @@ class GGS_addExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3476,6 +3572,7 @@ class GGS_addExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_addExpressionNoOverflowAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -3498,6 +3595,8 @@ class GGS_addExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3589,6 +3688,7 @@ class GGS_subExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_subExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -3611,6 +3711,8 @@ class GGS_subExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3702,6 +3804,7 @@ class GGS_subExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_subExpressionNoOverflowAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -3724,6 +3827,8 @@ class GGS_subExpressionNoOverflowAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3840,6 +3945,7 @@ class GGS_binaryOperator final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -3914,6 +4020,8 @@ class GGS_binaryOperator final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -3943,6 +4051,7 @@ class GGS_binaryOperatorExpressionForGeneration : public GGS_semanticExpressionF
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_binaryOperatorExpressionForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -3967,6 +4076,8 @@ class GGS_binaryOperatorExpressionForGeneration : public GGS_semanticExpressionF
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4056,6 +4167,7 @@ class GGS_orExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_orExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -4078,6 +4190,8 @@ class GGS_orExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4169,6 +4283,7 @@ class GGS_orShortExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_orShortExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -4191,6 +4306,8 @@ class GGS_orShortExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4282,6 +4399,7 @@ class GGS_xorExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_xorExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -4304,6 +4422,8 @@ class GGS_xorExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4395,6 +4515,7 @@ class GGS_closedSliceExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_closedSliceExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -4417,6 +4538,8 @@ class GGS_closedSliceExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4508,6 +4631,7 @@ class GGS_openedSliceExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_openedSliceExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -4530,6 +4654,8 @@ class GGS_openedSliceExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4619,6 +4745,7 @@ class GGS_orShortExpressionForGeneration : public GGS_semanticExpressionForGener
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_orShortExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -4642,6 +4769,8 @@ class GGS_orShortExpressionForGeneration : public GGS_semanticExpressionForGener
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4726,6 +4855,7 @@ class GGS_openedSliceExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_openedSliceExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -4749,6 +4879,8 @@ class GGS_openedSliceExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4833,6 +4965,7 @@ class GGS_closedSliceExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_closedSliceExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -4856,6 +4989,8 @@ class GGS_closedSliceExpressionForGeneration : public GGS_semanticExpressionForG
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -4942,6 +5077,7 @@ class GGS_structPropertyAccessExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_structPropertyAccessExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -4964,6 +5100,8 @@ class GGS_structPropertyAccessExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5053,6 +5191,7 @@ class GGS_propertyAccessExpressionForGeneration : public GGS_semanticExpressionF
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_propertyAccessExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -5076,6 +5215,8 @@ class GGS_propertyAccessExpressionForGeneration : public GGS_semanticExpressionF
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5162,6 +5303,7 @@ class GGS_subcriptReadAccessExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_subcriptReadAccessExpressionAST init_21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -5184,6 +5326,8 @@ class GGS_subcriptReadAccessExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5275,6 +5419,7 @@ class GGS_subcriptReadAccessExpressionForGeneration : public GGS_semanticExpress
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_subcriptReadAccessExpressionForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -5299,6 +5444,8 @@ class GGS_subcriptReadAccessExpressionForGeneration : public GGS_semanticExpress
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5386,6 +5533,7 @@ class GGS_tildeExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_tildeExpressionAST init_21__21_ (const class GGS_location & inOperand0,
@@ -5407,6 +5555,8 @@ class GGS_tildeExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5491,6 +5641,7 @@ class GGS_tildeExpressionForGeneration : public GGS_semanticExpressionForGenerat
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_tildeExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -5513,6 +5664,8 @@ class GGS_tildeExpressionForGeneration : public GGS_semanticExpressionForGenerat
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5615,6 +5768,7 @@ class GGS_comparison final : public AC_GALGAS_root {
     return mEnum ;
   }
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
@@ -5665,6 +5819,8 @@ class GGS_comparison final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5696,6 +5852,7 @@ class GGS_comparisonExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_comparisonExpressionAST init_21__21__21__21_ (const class GGS_location & inOperand0,
@@ -5719,6 +5876,8 @@ class GGS_comparisonExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5813,6 +5972,7 @@ class GGS_comparisonExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_comparisonExpressionForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -5837,6 +5997,8 @@ class GGS_comparisonExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -5922,6 +6084,7 @@ class GGS_literalDoubleExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_literalDoubleExpressionAST init_21_ (const class GGS_lf_36__34_ & inOperand0,
@@ -5942,6 +6105,8 @@ class GGS_literalDoubleExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6023,6 +6188,7 @@ class GGS_literalDoubleExpressionForGeneration : public GGS_semanticExpressionFo
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_literalDoubleExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -6045,6 +6211,8 @@ class GGS_literalDoubleExpressionForGeneration : public GGS_semanticExpressionFo
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6126,6 +6294,7 @@ class GGS_functionCallExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_functionCallExpressionAST init_21__21_ (const class GGS_lstring & inOperand0,
@@ -6147,6 +6316,8 @@ class GGS_functionCallExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6233,6 +6404,7 @@ class GGS_functionCallExpressionForGeneration : public GGS_semanticExpressionFor
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_functionCallExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -6256,6 +6428,8 @@ class GGS_functionCallExpressionForGeneration : public GGS_semanticExpressionFor
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6342,6 +6516,7 @@ class GGS_andShortExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_andShortExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -6364,6 +6539,8 @@ class GGS_andShortExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6455,6 +6632,7 @@ class GGS_andExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_andExpressionAST init_21__21__21_ (const class GGS_location & inOperand0,
@@ -6477,6 +6655,8 @@ class GGS_andExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6566,6 +6746,7 @@ class GGS_andShortExpressionForGeneration : public GGS_semanticExpressionForGene
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_andShortExpressionForGeneration init_21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -6589,6 +6770,8 @@ class GGS_andShortExpressionForGeneration : public GGS_semanticExpressionForGene
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6677,6 +6860,7 @@ class GGS_ifExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_ifExpressionAST init_21__21__21__21_ (const class GGS_location & inOperand0,
@@ -6700,6 +6884,8 @@ class GGS_ifExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6794,6 +6980,7 @@ class GGS_ifExpressionForGeneration : public GGS_semanticExpressionForGeneration
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_ifExpressionForGeneration init_21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -6818,6 +7005,8 @@ class GGS_ifExpressionForGeneration : public GGS_semanticExpressionForGeneration
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -6903,6 +7092,7 @@ class GGS_nilExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_nilExpressionAST init_21_ (const class GGS_location & inOperand0,
@@ -6923,6 +7113,8 @@ class GGS_nilExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7002,6 +7194,7 @@ class GGS_nilExpressionForGeneration : public GGS_semanticExpressionForGeneratio
 //--------------------------------- Property access
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_nilExpressionForGeneration init_21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -7023,6 +7216,8 @@ class GGS_nilExpressionForGeneration : public GGS_semanticExpressionForGeneratio
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7105,6 +7300,7 @@ class GGS_getterCallExpressionAST : public GGS_semanticExpressionAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_getterCallExpressionAST init_21__21__21__21_ (const class GGS_semanticExpressionAST & inOperand0,
@@ -7128,6 +7324,8 @@ class GGS_getterCallExpressionAST : public GGS_semanticExpressionAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7228,6 +7426,7 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_getterCallExpressionForGeneration init_21__21__21__21__21__21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
@@ -7255,6 +7454,8 @@ class GGS_getterCallExpressionForGeneration : public GGS_semanticExpressionForGe
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7357,6 +7558,7 @@ class GGS_externFunctionDeclarationAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_externFunctionDeclarationAST init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate (const class GGS_bool & inOperand0,
@@ -7382,6 +7584,8 @@ class GGS_externFunctionDeclarationAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7500,6 +7704,7 @@ class GGS_functionPrototypeDeclarationForGeneration : public GGS_semanticDeclara
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_functionPrototypeDeclarationForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const class GGS_string & inOperand0,
@@ -7525,6 +7730,8 @@ class GGS_functionPrototypeDeclarationForGeneration : public GGS_semanticDeclara
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7622,6 +7829,7 @@ class GGS_overridingExtensionGetterAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_overridingExtensionGetterAST init_21_isPredefined_21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -7648,6 +7856,8 @@ class GGS_overridingExtensionGetterAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7794,6 +8004,7 @@ class GGS_overrideExtensionGetterForGeneration : public GGS_semanticDeclarationW
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_overrideExtensionGetterForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -7824,6 +8035,8 @@ class GGS_overrideExtensionGetterForGeneration : public GGS_semanticDeclarationW
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -7937,6 +8150,7 @@ class GGS_globalConstantDeclarationAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_globalConstantDeclarationAST init_21_isPredefined_21__21__21__21__21_isPrivate_21_ (const class GGS_bool & inOperand0,
@@ -7963,6 +8177,8 @@ class GGS_globalConstantDeclarationAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8086,6 +8302,7 @@ class GGS_globalConstantDeclarationForGeneration : public GGS_semanticDeclaratio
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_globalConstantDeclarationForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21_ (const class GGS_string & inOperand0,
@@ -8112,6 +8329,8 @@ class GGS_globalConstantDeclarationForGeneration : public GGS_semanticDeclaratio
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8212,6 +8431,7 @@ class GGS_abstractExtensionMethodAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractExtensionMethodAST init_21_isPredefined_21__21__21_ (const class GGS_bool & inOperand0,
@@ -8235,6 +8455,8 @@ class GGS_abstractExtensionMethodAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8362,6 +8584,7 @@ class GGS_abstractExtensionMethodForGeneration : public GGS_semanticDeclarationW
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_abstractExtensionMethodForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21_ (const class GGS_string & inOperand0,
@@ -8387,6 +8610,8 @@ class GGS_abstractExtensionMethodForGeneration : public GGS_semanticDeclarationW
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8484,6 +8709,7 @@ class GGS_overridingAbstractExtensionMethodAST : public GGS_semanticDeclarationA
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_overridingAbstractExtensionMethodAST init_21_isPredefined_21__21__21_ (const class GGS_bool & inOperand0,
@@ -8507,6 +8733,8 @@ class GGS_overridingAbstractExtensionMethodAST : public GGS_semanticDeclarationA
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8638,6 +8866,7 @@ class GGS_extensionSetterAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionSetterAST init_21_isPredefined_21__21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -8663,6 +8892,8 @@ class GGS_extensionSetterAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8800,6 +9031,7 @@ class GGS_extensionSetterForGeneration : public GGS_semanticDeclarationWithHeade
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionSetterForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -8827,6 +9059,8 @@ class GGS_extensionSetterForGeneration : public GGS_semanticDeclarationWithHeade
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -8932,6 +9166,7 @@ class GGS_externProcedureDeclarationAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_externProcedureDeclarationAST init_21_isPredefined_21_isFilePrivate_21__21__21_usefullProcedure (const class GGS_bool & inOperand0,
@@ -8956,6 +9191,8 @@ class GGS_externProcedureDeclarationAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9069,6 +9306,7 @@ class GGS_routinePrototypeDeclarationForGeneration : public GGS_semanticDeclarat
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_routinePrototypeDeclarationForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21_routineMangledName_21_ (const class GGS_string & inOperand0,
@@ -9093,6 +9331,8 @@ class GGS_routinePrototypeDeclarationForGeneration : public GGS_semanticDeclarat
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9179,6 +9419,7 @@ class GGS_functionDeclarationAST : public GGS_externFunctionDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_functionDeclarationAST init_21_isPredefined_21__21__21__21_usefullFunc_21_isPrivate_21__21_ (const class GGS_bool & inOperand0,
@@ -9206,6 +9447,8 @@ class GGS_functionDeclarationAST : public GGS_externFunctionDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9300,6 +9543,7 @@ class GGS_functionImplementationForGeneration : public GGS_functionPrototypeDecl
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_functionImplementationForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -9327,6 +9571,8 @@ class GGS_functionImplementationForGeneration : public GGS_functionPrototypeDecl
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9421,6 +9667,7 @@ class GGS_initializerAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_initializerAST init_21_isPredefined_21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -9445,6 +9692,8 @@ class GGS_initializerAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9564,6 +9813,7 @@ class GGS_extensionInitializerForGeneration : public GGS_semanticDeclarationWith
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionInitializerForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -9591,6 +9841,8 @@ class GGS_extensionInitializerForGeneration : public GGS_semanticDeclarationWith
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9695,6 +9947,7 @@ class GGS_extensionGetterAST : public GGS_semanticDeclarationAST {
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionGetterAST init_21_isPredefined_21__21__21__21__21__21_ (const class GGS_bool & inOperand0,
@@ -9721,6 +9974,8 @@ class GGS_extensionGetterAST : public GGS_semanticDeclarationAST {
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
@@ -9867,6 +10122,7 @@ class GGS_extensionGetterForGeneration : public GGS_semanticDeclarationWithHeade
 
 
 
+//-- Start of type generic part
 
 //--------------------------------- Initializers
   public: static GGS_extensionGetterForGeneration init_21_infoMessage_21_generateHeader_21_implementationCppFileName_21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
@@ -9897,6 +10153,8 @@ class GGS_extensionGetterForGeneration : public GGS_semanticDeclarationWithHeade
 
 
 //--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 

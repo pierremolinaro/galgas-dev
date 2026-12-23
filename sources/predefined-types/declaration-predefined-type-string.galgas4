@@ -1039,7 +1039,7 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .plusAssignOperatorWithExpression | .infixAddOperator
-      | .generateDescriptionGetterDeclaration | .comparable | .equatable
+      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
