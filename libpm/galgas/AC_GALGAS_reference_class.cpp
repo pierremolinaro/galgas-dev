@@ -70,7 +70,7 @@ void AC_GALGAS_reference_class::description (String & ioString,
 GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (isValid ()) {
-    s = String ("@") + mObjectPtr->internalDescription () ;
+    s = mObjectPtr->internalDescription () ;
   }else{
     s = "<not built>" ;
   }

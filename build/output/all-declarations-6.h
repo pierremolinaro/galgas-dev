@@ -1971,7 +1971,7 @@ class cPtr_lexicalExplicitRuleAST : public cPtr_abstractLexicalRuleAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalExplicitRuleAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalExplicitRuleAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -2272,7 +2272,7 @@ class cPtr_unifiedTypeMapElementClass : public AbstractStrongPtrClass {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "unifiedTypeMapElementClass" ; }
+  public: virtual const char * internalDescription (void) const override { return "@unifiedTypeMapElementClass" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -3945,7 +3945,7 @@ class cPtr_inputParameterAnonymousVariable : public cPtr_abstractInputParameter 
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputParameterAnonymousVariable" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputParameterAnonymousVariable" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4047,7 +4047,7 @@ class cPtr_inputParameterVariable : public cPtr_abstractInputParameter {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputParameterVariable" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputParameterVariable" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4155,7 +4155,7 @@ class cPtr_inputParameterDeclaredVariable : public cPtr_abstractInputParameter {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputParameterDeclaredVariable" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputParameterDeclaredVariable" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4263,7 +4263,7 @@ class cPtr_inputParameterDeclaredConstant : public cPtr_abstractInputParameter {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputParameterDeclaredConstant" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputParameterDeclaredConstant" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4961,7 +4961,7 @@ class cPtr_galgas_33_SyntaxComponentAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "galgas3SyntaxComponentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@galgas3SyntaxComponentAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5541,7 +5541,7 @@ class cPtr_lexicalAttributeInputArgumentAST : public cPtr_lexicalRoutineOrFuncti
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalAttributeInputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalAttributeInputArgumentAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5650,7 +5650,7 @@ class cPtr_lexicalCharacterInputArgumentAST : public cPtr_lexicalRoutineOrFuncti
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalCharacterInputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalCharacterInputArgumentAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5759,7 +5759,7 @@ class cPtr_lexicalUnsignedInputArgumentAST : public cPtr_lexicalRoutineOrFunctio
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalUnsignedInputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalUnsignedInputArgumentAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5868,7 +5868,7 @@ class cPtr_lexicalCurrentCharacterInputArgumentAST : public cPtr_lexicalRoutineO
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalCurrentCharacterInputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalCurrentCharacterInputArgumentAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5983,7 +5983,7 @@ class cPtr_lexicalFunctionInputArgumentAST : public cPtr_lexicalRoutineOrFunctio
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalFunctionInputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalFunctionInputArgumentAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -7459,7 +7459,7 @@ class cPtr_classFuncExpressionAST : public cPtr_semanticExpressionAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "classFuncExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@classFuncExpressionAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -7590,7 +7590,7 @@ class cPtr_classFuncExpressionForGeneration : public cPtr_semanticExpressionForG
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "classFuncExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@classFuncExpressionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -7976,7 +7976,7 @@ class cPtr_collectionValueAST : public cPtr_semanticExpressionAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "collectionValueAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@collectionValueAST" ; }
 
 //--- Attribute accessors
 //--- Description

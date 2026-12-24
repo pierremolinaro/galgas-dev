@@ -169,7 +169,7 @@ class cPtr_externTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "externTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@externTypeDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -285,7 +285,7 @@ class cPtr_externTypeDeclarationForGeneration : public cPtr_semanticTypeForGener
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "externTypeDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@externTypeDeclarationForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1986,7 +1986,7 @@ class cPtr_semanticBlockInstructionForGeneration : public cPtr_semanticInstructi
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "semanticBlockInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@semanticBlockInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -2194,7 +2194,7 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "programComponentForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@programComponentForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description

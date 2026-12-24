@@ -894,7 +894,7 @@ class cPtr_s_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "s32PredefinedTypeAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@s32PredefinedTypeAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1327,7 +1327,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1747,7 +1747,7 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "outputActualParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@outputActualParameterForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1870,7 +1870,7 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "outputInputActualParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@outputInputActualParameterForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1987,7 +1987,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputActualParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputActualParameterForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -2104,7 +2104,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputJokerParameterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputJokerParameterForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description

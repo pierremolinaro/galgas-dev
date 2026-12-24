@@ -30,7 +30,7 @@ class AbstractStrongPtrClass : public AbstractPtrClass {
   private: AbstractStrongPtrClass & operator = (const AbstractStrongPtrClass &) = delete ;
 
 //--- Description
-  public: virtual String internalDescription (void) const = 0 ;
+  public: virtual const char * internalDescription (void) const = 0 ;
 
 //--- Print all existing objects
   #ifndef DO_NOT_GENERATE_CHECKINGS

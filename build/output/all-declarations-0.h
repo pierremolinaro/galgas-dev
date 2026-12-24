@@ -3615,7 +3615,7 @@ class cPtr_errorInstructionForGeneration : public cPtr_semanticInstructionForGen
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "errorInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@errorInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4098,7 +4098,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "procCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@procCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4351,7 +4351,7 @@ class cPtr_opAssignInstructionForGeneration : public cPtr_semanticInstructionFor
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "opAssignInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@opAssignInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4482,7 +4482,7 @@ class cPtr_plusPlusAssignInstructionForGeneration : public cPtr_semanticInstruct
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "plusPlusAssignInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@plusPlusAssignInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4601,7 +4601,7 @@ class cPtr_warningInstructionForGeneration : public cPtr_semanticInstructionForG
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "warningInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@warningInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -8800,7 +8800,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_a
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionSyntaxDirectedTranslationResultNone" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultNone" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -8916,7 +8916,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_a
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionSyntaxDirectedTranslationDropResult" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationDropResult" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9032,7 +9032,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionSyntaxDirectedTranslationResultInVar" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInVar" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9154,7 +9154,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9276,7 +9276,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9419,7 +9419,7 @@ class cPtr_grammarInstructionWithSourceFileForGeneration : public cPtr_semanticI
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionWithSourceFileForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionWithSourceFileForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9568,7 +9568,7 @@ class cPtr_grammarInstructionWithSourceExpressionForGeneration : public cPtr_sem
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "grammarInstructionWithSourceExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@grammarInstructionWithSourceExpressionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9997,7 +9997,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "loopInstructionWithVariantForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithVariantForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -11363,7 +11363,7 @@ class cPtr_ifInstructionForGeneration : public cPtr_semanticInstructionForGenera
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "ifInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@ifInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -12636,7 +12636,7 @@ class cPtr_enumeratedCollectionVarInExpAST : public cPtr_abstractEnumeratedColle
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "enumeratedCollectionVarInExpAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@enumeratedCollectionVarInExpAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -12756,7 +12756,7 @@ class cPtr_enumeratedCollectionCstListInExpAST : public cPtr_abstractEnumeratedC
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "enumeratedCollectionCstListInExpAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@enumeratedCollectionCstListInExpAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -13177,7 +13177,7 @@ class cPtr_forInstructionForGeneration : public cPtr_semanticInstructionForGener
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "forInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@forInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -14424,7 +14424,7 @@ class cPtr_switchInstructionForGeneration : public cPtr_semanticInstructionForGe
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "switchInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@switchInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -14579,7 +14579,7 @@ class cPtr_setterCallInstructionForGeneration : public cPtr_semanticInstructionF
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "setterCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@setterCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -14710,7 +14710,7 @@ class cPtr_selfSetterCallInstructionForGeneration : public cPtr_semanticInstruct
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "selfSetterCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@selfSetterCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -14829,7 +14829,7 @@ class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInst
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "loopInstructionWithoutVariantForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithoutVariantForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -14936,7 +14936,7 @@ class cPtr_undefinedLocalConstantDeclarationForGeneration : public cPtr_semantic
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "undefinedLocalConstantDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@undefinedLocalConstantDeclarationForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -15055,7 +15055,7 @@ class cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration :
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "localVariableOrConstantDeclarationWithSourceExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@localVariableOrConstantDeclarationWithSourceExpressionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -15162,7 +15162,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "localVariableDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@localVariableDeclarationForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description

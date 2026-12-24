@@ -9731,7 +9731,7 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexicalImplicitRuleAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexicalImplicitRuleAST" ; }
 
 //--- Attribute accessors
 //--- Description

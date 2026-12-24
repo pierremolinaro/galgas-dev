@@ -151,7 +151,7 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "syntaxDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@syntaxDeclarationForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -297,7 +297,7 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexiqueDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexiqueDeclarationForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -411,7 +411,7 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "primitiveTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@primitiveTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1829,7 +1829,7 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "superMethodCallInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@superMethodCallInstructionAST" ; }
 
 //--- Attribute accessors
 //--- Description

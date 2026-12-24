@@ -3833,7 +3833,7 @@ class cPtr_outputActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "outputActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@outputActualParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4149,7 +4149,7 @@ class cPtr_outputInputActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "outputInputActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@outputInputActualParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4275,7 +4275,7 @@ class cPtr_outputInputJokerParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "outputInputJokerParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@outputInputJokerParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4395,7 +4395,7 @@ class cPtr_outputInputSelfParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "outputInputSelfParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@outputInputSelfParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4527,7 +4527,7 @@ class cPtr_inputActualExistingVariableParameterAST : public cPtr_actualParameter
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputActualExistingVariableParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputActualExistingVariableParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4659,7 +4659,7 @@ class cPtr_inputActualSelfPropertyParameterAST : public cPtr_actualParameterAST 
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputActualSelfPropertyParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputActualSelfPropertyParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4791,7 +4791,7 @@ class cPtr_inputActualSelfParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputActualSelfParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputActualSelfParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4929,7 +4929,7 @@ class cPtr_inputActualNewVariableParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputActualNewVariableParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputActualNewVariableParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5073,7 +5073,7 @@ class cPtr_inputActualNewConstantParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputActualNewConstantParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputActualNewConstantParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5199,7 +5199,7 @@ class cPtr_inputSingleJokerActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputSingleJokerActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputSingleJokerActualParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5325,7 +5325,7 @@ class cPtr_inputJokerActualParameterAST : public cPtr_actualParameterAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "inputJokerActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@inputJokerActualParameterAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9012,7 +9012,7 @@ class cPtr_nonterminalCallInstruction : public cPtr_syntaxInstructionAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "nonterminalCallInstruction" ; }
+  public: virtual const char * internalDescription (void) const override { return "@nonterminalCallInstruction" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9143,7 +9143,7 @@ class cPtr_nonterminalInstructionForGeneration : public cPtr_syntaxInstructionFo
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "nonterminalInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@nonterminalInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -9831,7 +9831,7 @@ class cPtr_terminalCheckInstructionAST : public cPtr_syntaxInstructionAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "terminalCheckInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@terminalCheckInstructionAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -10028,7 +10028,7 @@ class cPtr_terminalCheckInstructionForGeneration : public cPtr_syntaxInstruction
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "terminalCheckInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@terminalCheckInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -10420,7 +10420,7 @@ class cPtr_selectInstruction : public cPtr_syntaxInstructionAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "selectInstruction" ; }
+  public: virtual const char * internalDescription (void) const override { return "@selectInstruction" ; }
 
 //--- Attribute accessors
 //--- Description

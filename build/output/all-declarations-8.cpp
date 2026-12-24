@@ -19457,7 +19457,7 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
-  "    s = String (\"@\") + mObjectPtr->internalDescription () ;\n"
+  "    s = mObjectPtr->internalDescription () ;\n"
   "  }else{\n"
   "    s = \"<not built>\" ;\n"
   "  }\n"
@@ -19481,7 +19481,7 @@ const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
   "AC_GALGAS_reference_class.cpp",
   "cpp",
   true, // Text file
- 3367, // Text length
+ 3352, // Text length
   gWrapperFileContent_115_libpmFileWrapper
 ) ;
 
@@ -19925,7 +19925,7 @@ const char * gWrapperFileContent_133_libpmFileWrapper =
   "  private: AbstractStrongPtrClass & operator = (const AbstractStrongPtrClass &) = delete ;\n"
   "\n"
   "//--- Description\n"
-  "  public: virtual String internalDescription (void) const = 0 ;\n"
+  "  public: virtual const char * internalDescription (void) const = 0 ;\n"
   "\n"
   "//--- Print all existing objects\n"
   "  #ifndef DO_NOT_GENERATE_CHECKINGS\n"
@@ -19941,7 +19941,7 @@ const RegularFileWrapper gWrapperFile_133_libpmFileWrapper (
   "AbstractStrongPtrClass.h",
   "h",
   true, // Text file
- 1501, // Text length
+ 1507, // Text length
   gWrapperFileContent_133_libpmFileWrapper
 ) ;
 

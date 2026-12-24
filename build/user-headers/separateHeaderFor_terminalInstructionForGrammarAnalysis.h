@@ -71,7 +71,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "terminalInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "@terminalInstructionForGrammarAnalysis" ; }
 
 //--- Attribute accessors
 //--- Description

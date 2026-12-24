@@ -72,7 +72,7 @@ class cPtr_repeatInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "repeatInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "@repeatInstructionForGrammarAnalysis" ; }
 
 //--- Attribute accessors
 //--- Description

@@ -72,7 +72,7 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "selectInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "@selectInstructionForGrammarAnalysis" ; }
 
 //--- Attribute accessors
 //--- Description

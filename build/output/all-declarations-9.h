@@ -1097,7 +1097,7 @@ class cPtr_arrayTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "arrayTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@arrayTypeDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1207,7 +1207,7 @@ class cPtr_arrayTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "arrayTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@arrayTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1358,7 +1358,7 @@ class cPtr_dictionaryDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "dictionaryDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@dictionaryDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1480,7 +1480,7 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "dictionaryTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@dictionaryTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1713,7 +1713,7 @@ class cPtr_structDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "structDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@structDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1847,7 +1847,7 @@ class cPtr_structTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "structTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@structTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -2826,7 +2826,7 @@ class cPtr_enumDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "enumDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@enumDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -2942,7 +2942,7 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "enumTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@enumTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -3083,7 +3083,7 @@ class cPtr_optionSetDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "optionSetDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@optionSetDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -3199,7 +3199,7 @@ class cPtr_optionSetTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "optionSetTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@optionSetTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -3613,7 +3613,7 @@ class cPtr_graphDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "graphDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@graphDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -3747,7 +3747,7 @@ class cPtr_graphDeclarationForGeneration : public cPtr_semanticTypeForGeneration
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "graphDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@graphDeclarationForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -3892,7 +3892,7 @@ class cPtr_optionalTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "optionalTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@optionalTypeDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -4008,7 +4008,7 @@ class cPtr_optionalTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "optionalTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@optionalTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5736,7 +5736,7 @@ class cPtr_mapDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "mapDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@mapDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5900,7 +5900,7 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "mapTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@mapTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -6741,7 +6741,7 @@ class cPtr_filewrapperDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "filewrapperDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@filewrapperDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -6857,7 +6857,7 @@ class cPtr_filewrapperTypeForGeneration : public cPtr_semanticTypeForGeneration 
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "filewrapperTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@filewrapperTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -7547,7 +7547,7 @@ class cPtr_sortedArrayTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "sortedArrayTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@sortedArrayTypeDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -7663,7 +7663,7 @@ class cPtr_sortedArrayTypeForGeneration : public cPtr_semanticTypeForGeneration 
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "sortedArrayTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@sortedArrayTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -7828,7 +7828,7 @@ class cPtr_classDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "classDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@classDeclarationAST" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -8004,7 +8004,7 @@ class cPtr_classTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "classTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@classTypeForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description

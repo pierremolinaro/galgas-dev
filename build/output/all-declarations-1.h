@@ -566,7 +566,7 @@ class cPtr_superInitInstructionForGeneration : public cPtr_semanticInstructionFo
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "superInitInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@superInitInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -685,7 +685,7 @@ class cPtr_typeMethodCallInstructionForGeneration : public cPtr_semanticInstruct
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "typeMethodCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@typeMethodCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -1222,7 +1222,7 @@ class cPtr_assignmentInstructionForGeneration : public cPtr_semanticInstructionF
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "assignmentInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "@assignmentInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Description
@@ -5766,7 +5766,7 @@ class cPtr_lexiqueComponentAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual String internalDescription (void) const override { return "lexiqueComponentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@lexiqueComponentAST" ; }
 
 //--- Attribute accessors
 //--- Description
