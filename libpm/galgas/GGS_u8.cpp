@@ -198,6 +198,18 @@ GGS_string GGS_u_38_::getter_string (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_u_38_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendUnsigned (mU8) ;
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_u_38_::getter_hexString (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
@@ -395,8 +407,8 @@ GGS_u_38_ GGS_u_38_::wrapping_add_operation (const GGS_u_38_ & inOperand) const 
 //--------------------------------------------------------------------------------------------------
 
 GGS_u_38_ GGS_u_38_::subtract_operation (const GGS_u_38_ & inOperand,
-                                        Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) const {
+                                         Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid () && inOperand.isValid ()) {
     const uint8_t r = mU8 - inOperand.mU8 ;
@@ -413,7 +425,7 @@ GGS_u_38_ GGS_u_38_::subtract_operation (const GGS_u_38_ & inOperand,
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_u_38_::getter_canSubstract (const GGS_u_38_ & inOperand
-                                        COMMA_UNUSED_LOCATION_ARGS) const {
+                                         COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid () && inOperand.isValid ()) {
     result = GGS_bool (mU8 >= inOperand.mU8) ;

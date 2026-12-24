@@ -45,6 +45,7 @@ final class @binarysetPredefinedTypeAST : @predefinedTypeAST {
     result = .infixAndOperator | .infixOrOperator | .infixXorOperator
       | .prefixTildeOperator | .infixShiftOperator
       | .generateDescriptionGetterUtilityMethod | .equatable
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

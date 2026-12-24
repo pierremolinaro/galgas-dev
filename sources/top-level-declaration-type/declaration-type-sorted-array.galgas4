@@ -193,7 +193,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.sortedArrayTypeName),
       emptyArgumentList,
-      !hasCompilerArgument: true
+      !hasCompilerArgument: false
     )
   //--- Read subcripts
     var @readSubscriptMap readSubscriptMap = @()
@@ -221,6 +221,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
     )
   //--- features
     var features = @typeFeatures.infixAddOperator | .plusAssignOperatorWithExpression
+      | .generateDescriptionGetterDeclaration
     handleEquatableComparableExtension (
       !?ioEquatableExtensionMap,
       self.sortedArrayTypeName,
@@ -536,7 +537,7 @@ GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TY
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (UNUSED_LOCATION_ARGS) {
   GGS_#(!TYPE_IDENTIFIER)# result ;
   result.mIsValid = true ;
   return result ;
@@ -554,6 +555,23 @@ void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
 void GGS_#(!TYPE_IDENTIFIER)#::removeAll (void) {
   mSharedArray.removeAll () ;
   mIsValid = true ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -711,7 +729,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_removingFirst (#(?^)#c
       inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
     }else{
       const int32_t lastIndex = int32_t (count ()) - 1 ;
-      result = GGS_#(!TYPE_IDENTIFIER)#::init (inCompiler COMMA_THERE) ;
+      result = GGS_#(!TYPE_IDENTIFIER)#::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
     }
   }
@@ -729,7 +747,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_sublist (#(?^)#const G
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS_#(!TYPE_IDENTIFIER)#::init (inCompiler COMMA_THERE) ;
+      result = GGS_#(!TYPE_IDENTIFIER)#::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -749,7 +767,7 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_sublist (#(?^)#const G
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS_#(!TYPE_IDENTIFIER)#::init (inCompiler COMMA_THERE) ;
+        result = GGS_#(!TYPE_IDENTIFIER)#::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }

@@ -170,6 +170,28 @@ ComparisonResult GGS_location::objectCompare (const GGS_location & inOperand) co
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_location::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s.appendCString ("<not built>") ;
+  }else{
+    if (!mInternalLocation->mSourceText.isValid ()) {
+      s.appendCString ("nowhere") ;
+    }else{
+      s.appendCString ("'") ;
+      s.appendString (mInternalLocation->mSourceText.sourceFilePath ()) ;
+      s.appendCString ("'") ;
+    }
+    s.appendCString (":") ;
+    s.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;
+    s.appendCString (":") ;
+    s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_location::description (String & ioString,
                                 const int32_t /* inIndentation */) const {
   ioString.appendCString ("<@location:") ;

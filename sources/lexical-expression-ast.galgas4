@@ -227,7 +227,7 @@ final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
       do result += lstr.string.utf8RepresentationEscapingQuestionMark
       between result += ", "
     end
-    result += "], advanceOnMatch: " + self.advanceOnMatch.cString + ", error: &scanningOk)"
+    result += "], advanceOnMatch: " + self.advanceOnMatch.string + ", error: &scanningOk)"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -241,7 +241,7 @@ final class @lexicalStringNotMatchAST : @lexicalExpressionAST {
     between
       result += ", "
     end
-    result += "}, " + self.advanceOnMatch.cString + ", gLexicalMessage_"
+    result += "}, " + self.advanceOnMatch.string + ", gLexicalMessage_"
     result += inLexiqueAnalysisContext.mLexiqueName.identifierRepresentation + "_"
     result += self.mErrorMessage.string
     result += " COMMA_LINE_AND_SOURCE_FILE)"

@@ -160,6 +160,7 @@ final class @structDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
     var features = @typeFeatures.generateDescriptionGetterUtilityMethod
+      | .generateDescriptionGetterDeclaration
   //--- Synthetize an initializer, if the structure defines none
     if initializerMap.count == 0 then
       features |= .generateSynthetizedInitializer
@@ -565,6 +566,18 @@ void GGS_#(!TYPE_IDENTIFIER)#::drop (void) {
     do )#  mProperty_#(!property.name.string.identifierRepresentation)#.drop () ;\n#(
   end
 )#}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@#(!TYPE_NAME)#" ;
+  }
+  return GGS_string (s) ;
+}
 
 //--------------------------------------------------------------------------------------------------
 

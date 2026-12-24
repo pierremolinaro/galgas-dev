@@ -1,8 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Generate predefined types
-//
-//  Copyright (C) 2010, ..., 2025 Pierre Molinaro.
+//  Copyright (C) 2010, ..., 2026 Pierre Molinaro.
 //
 //  MIT License
 //
@@ -28,6 +26,14 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations ) {
     !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: @("bigint", .nowhere), !isPredefined: true)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func getSupportedOperatorFlags () -> @typeFeatures {
+    result = .plusAssignOperatorWithExpression | .infixAddOperator
+      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -180,19 +186,6 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !resultTypeName:"string",
       !hasLexiqueArg:false
     )
-//    enterClassFunctionWith2Arguments (
-//      !?outMap,
-//      !?ioUnifiedTypeMap,
-//      !name:"stringByRepeatingString",
-//      !argLabel1: "",
-//      !argTypeName1:"string",
-//      !argName1:"inString",
-//      !argLabel2: "",
-//      !argTypeName2:"u32",
-//      !argName2:"inCount",
-//      !resultTypeName:"string",
-//      !hasLexiqueArg:false
-//    )
     enterClassFunctionWith2Arguments (
       !?outMap,
       !?ioUnifiedTypeMap,
@@ -1033,13 +1026,6 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       !returnedTypeName:"[string]",
       !hasCompilerArgument:false
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .plusAssignOperatorWithExpression | .infixAddOperator
-      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -150,10 +150,27 @@ GGS_stringset GGS_stringset::subtract_operation (const GGS_stringset & inOperand
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_stringset::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s.appendCString ("<not built>") ;
+  }else{
+    const int32_t n = mSharedMap.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS__5B_string_5D_ GGS_stringset::getter_array (LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     const GenericArray <String> array = mSharedMap.sortedKeyArray () ;
     for (int32_t i=0 ; i<array.count () ; i++) {
       result.plusPlusAssignOperation (GGS_string (array (i COMMA_HERE)) COMMA_HERE) ;

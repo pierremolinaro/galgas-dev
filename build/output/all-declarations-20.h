@@ -37,9 +37,10 @@ class GGS_string function_referenceClassTypeHeader_32_part_31_ (const class GGS_
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string function_referenceClassTypeHeader_32_part_32_ (const class GGS_string & constinArgument0,
-                                                                const class GGS__5B_typedProperty_5D_ & constinArgument1,
-                                                                const class GGS_bool & constinArgument2,
-                                                                const class GGS__5B_typedProperty_5D_ & constinArgument3,
+                                                                const class GGS_string & constinArgument1,
+                                                                const class GGS__5B_typedProperty_5D_ & constinArgument2,
+                                                                const class GGS_bool & constinArgument3,
+                                                                const class GGS__5B_typedProperty_5D_ & constinArgument4,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 

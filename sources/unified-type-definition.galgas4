@@ -57,7 +57,7 @@ enum @typeKindEnum #equatable {
   case enumType (@constantIndexMap constantMap)
   case structType
   case valueType
-  case packageType
+  case nameSpaceType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -67,7 +67,7 @@ enum @typeKindEnum #equatable {
       case enumType (*) : result = "enumeration"
       case structType : result = "struct"
       case valueType : result = "value type"
-      case packageType : result = "package"
+      case nameSpaceType : result = "name space"
     end
   }
 
@@ -113,7 +113,7 @@ optionset @typeFeatures {
 
   case doNotGenererateObjectCompare
   case generateDescriptionGetterUtilityMethod
-  case generateCopyConstructorAndAssignmentOperator
+  case generateDescriptionGetterDeclaration
   case generateSynthetizedInitializer
   case clonable
 

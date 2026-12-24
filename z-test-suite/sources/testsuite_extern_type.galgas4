@@ -20,8 +20,8 @@ proc testsuite_extern_type() {
   println ("*************************************** begin of extern type test")
   let complex = @complex (1.0, -1.0)
   println (complex.description)
-  print ("real") ; println (complex.real.description)
-  print ("imaginary") ; println (complex.imaginary.description)
+  print ("real ") ; println (complex.real.description)
+  print ("imaginary ") ; println (complex.imaginary.description)
 }
 
 //--------------------------------------------------------------------------*

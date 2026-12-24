@@ -31,6 +31,18 @@
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_string::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s.appendCString ("<not built>") ;
+  }else{
+    s = stringValue () ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_bool GGS_string::getter_hasPrefix (const GGS_string & inPrefix
                                        COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
@@ -688,7 +700,7 @@ GGS__5B_string_5D_ GGS_string::getter_componentsSeparatedByString (const GGS_str
                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inSeparator.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     GenericUniqueArray <String> components ;
     mString.componentsSeparatedByString (inSeparator.mString, components) ;
     for (int32_t i=0 ; i<components.count () ; i++) {
@@ -785,7 +797,7 @@ GGS__5B_string_5D_ GGS_string::getter_regularFiles (const GGS_bool & inRecursive
                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inRecursiveSearch.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     recursiveSearchForRegularFiles (
       mString,
       inRecursiveSearch.boolValue (),
@@ -837,7 +849,7 @@ GGS__5B_string_5D_ GGS_string::getter_hiddenFiles (const GGS_bool & inRecursiveS
                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inRecursiveSearch.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     recursiveSearchForHiddenFiles (
       mString,
       inRecursiveSearch.boolValue (),
@@ -888,7 +900,7 @@ GGS__5B_string_5D_ GGS_string::getter_directories (const GGS_bool & inRecursiveS
                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (inRecursiveSearch.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     if (FileManager::directoryExists (mString)) {
       recursiveSearchForDirectories (
         mString,
@@ -954,7 +966,7 @@ GGS__5B_string_5D_ GGS_string::getter_regularFilesWithExtensions (const GGS_bool
                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if ((inRecursiveSearch.isValid ()) && (inExtensionList.isValid ())) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     if (FileManager::directoryExists (mString)) {
       recursiveSearchForRegularFiles (
         mString,
@@ -1022,7 +1034,7 @@ GGS__5B_string_5D_ GGS_string::getter_directoriesWithExtensions (const GGS_bool 
                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (isValid () && inRecursiveSearch.isValid () && inExtensionList.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     if (FileManager::directoryExists (mString)) {
       recursiveSearchForDirectories (
         mString,

@@ -27,7 +27,7 @@ GGS__5B_actualParameterAST_5D_ & GGS__5B_actualParameterAST_5D_::operator = (con
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_actualParameterAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -54,6 +54,23 @@ void GGS__5B_actualParameterAST_5D_::plusPlusAssignOperation (const GGS_actualPa
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_actualParameterAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -213,10 +230,10 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingFi
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_actualParameterAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_actualParameterAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -242,10 +259,10 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_removingLa
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_actualParameterAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_actualParameterAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -270,7 +287,7 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_sublist (c
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_actualParameterAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -290,7 +307,7 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::getter_sublist (c
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_actualParameterAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_actualParameterAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -514,7 +531,7 @@ GGS__5B_semanticInstructionForGeneration_5D_ & GGS__5B_semanticInstructionForGen
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_semanticInstructionForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -541,6 +558,23 @@ void GGS__5B_semanticInstructionForGeneration_5D_::plusPlusAssignOperation (cons
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_semanticInstructionForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -700,10 +734,10 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_semanticInstructionForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_semanticInstructionForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -729,10 +763,10 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_semanticInstructionForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_semanticInstructionForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -757,7 +791,7 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_semanticInstructionForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -777,7 +811,7 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_semanticInstructionForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_semanticInstructionForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -1001,7 +1035,7 @@ GGS__5B_actualParameterForGeneration_5D_ & GGS__5B_actualParameterForGeneration_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_actualParameterForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -1028,6 +1062,23 @@ void GGS__5B_actualParameterForGeneration_5D_::plusPlusAssignOperation (const GG
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_actualParameterForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1187,10 +1238,10 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -1216,10 +1267,10 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -1244,7 +1295,7 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualParameterForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -1264,7 +1315,7 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_actualParameterForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_actualParameterForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -1479,6 +1530,18 @@ GGS_bool GGS_unifiedTypeMapEntry::getter_isElement (UNUSED_LOCATION_ARGS) const 
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_unifiedTypeMapEntry::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_unifiedTypeMapEntry [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_unifiedTypeMapEntry::description (String & ioString,
                                            const int32_t inIndentation) const {
   ioString.appendCString ("<enum @unifiedTypeMapEntry: ") ;
@@ -1554,7 +1617,7 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & GGS__5B_abstractSyntax
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -1581,6 +1644,23 @@ void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::plusPlusAssignOper
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1740,10 +1820,10 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -1769,10 +1849,10 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -1797,7 +1877,7 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -1817,7 +1897,7 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -2624,6 +2704,18 @@ GGS_bool GGS_fixitElementAST::getter_isFixItInsertBefore (UNUSED_LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementAST::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_fixitElementAST [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementAST::description (String & ioString,
                                        const int32_t inIndentation) const {
   ioString.appendCString ("<enum @fixitElementAST: ") ;
@@ -2675,7 +2767,7 @@ GGS__5B_fixitElementAST_5D_ & GGS__5B_fixitElementAST_5D_::operator = (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_fixitElementAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -2702,6 +2794,23 @@ void GGS__5B_fixitElementAST_5D_::plusPlusAssignOperation (const GGS_fixitElemen
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_fixitElementAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2861,10 +2970,10 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingFirst (c
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_fixitElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_fixitElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -2890,10 +2999,10 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_removingLast (co
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_fixitElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_fixitElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -2918,7 +3027,7 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_sublist (const G
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_fixitElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -2938,7 +3047,7 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::getter_sublist (const G
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_fixitElementAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_fixitElementAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -3311,6 +3420,18 @@ GGS_bool GGS_fixitElementForGeneration::getter_isFixItInsertAfter (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_fixitElementForGeneration [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementForGeneration::description (String & ioString,
                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<enum @fixitElementForGeneration: ") ;
@@ -3362,7 +3483,7 @@ GGS__5B_fixitElementForGeneration_5D_ & GGS__5B_fixitElementForGeneration_5D_::o
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_fixitElementForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -3389,6 +3510,23 @@ void GGS__5B_fixitElementForGeneration_5D_::plusPlusAssignOperation (const GGS_f
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_fixitElementForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3548,10 +3686,10 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::get
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_fixitElementForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_fixitElementForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -3577,10 +3715,10 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::get
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_fixitElementForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_fixitElementForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -3605,7 +3743,7 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::get
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_fixitElementForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_fixitElementForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -3625,7 +3763,7 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::get
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_fixitElementForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_fixitElementForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -4056,7 +4194,7 @@ GGS__5B_formalParameterSignatureElement_5D_ & GGS__5B_formalParameterSignatureEl
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_formalParameterSignatureElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -4083,6 +4221,23 @@ void GGS__5B_formalParameterSignatureElement_5D_::plusPlusAssignOperation (const
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_formalParameterSignatureElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4242,10 +4397,10 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_formalParameterSignatureElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_formalParameterSignatureElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -4271,10 +4426,10 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_formalParameterSignatureElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_formalParameterSignatureElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -4299,7 +4454,7 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_formalParameterSignatureElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -4319,7 +4474,7 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_formalParameterSignatureElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_formalParameterSignatureElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -4726,6 +4881,18 @@ GGS_bool GGS_opAssignmentOperator::getter_isMulAssign (UNUSED_LOCATION_ARGS) con
 
 GGS_bool GGS_opAssignmentOperator::getter_isDivAssign (UNUSED_LOCATION_ARGS) const {
   return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_divAssign == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_opAssignmentOperator::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_opAssignmentOperator [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6946,7 +7113,7 @@ GGS__5B_semanticInstructionAST_5D_ & GGS__5B_semanticInstructionAST_5D_::operato
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_semanticInstructionAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -6973,6 +7140,23 @@ void GGS__5B_semanticInstructionAST_5D_::plusPlusAssignOperation (const GGS_sema
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_semanticInstructionAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7132,10 +7316,10 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_re
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_semanticInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_semanticInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -7161,10 +7345,10 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_re
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_semanticInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_semanticInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -7189,7 +7373,7 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_su
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_semanticInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_semanticInstructionAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -7209,7 +7393,7 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::getter_su
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_semanticInstructionAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_semanticInstructionAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -7601,6 +7785,18 @@ GGS_bool GGS_methodKind::getter_isDefinedAsExtension (UNUSED_LOCATION_ARGS) cons
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_methodKind::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_methodKind [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_methodKind::description (String & ioString,
                                   const int32_t /* inIndentation */) const {
   ioString.appendCString ("<enum @methodKind: ") ;
@@ -7666,7 +7862,7 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ & GGS__5B_CommaSeparatedExpressionEl
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_CommaSeparatedExpressionElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -7693,6 +7889,23 @@ void GGS__5B_CommaSeparatedExpressionElement_5D_::plusPlusAssignOperation (const
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_CommaSeparatedExpressionElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7852,10 +8065,10 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -7881,10 +8094,10 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -7909,7 +8122,7 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -7929,7 +8142,7 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_CommaSeparatedExpressionElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -8082,7 +8295,7 @@ GGS__5B_ifTestForGeneration_5D_ & GGS__5B_ifTestForGeneration_5D_::operator = (c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_ifTestForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -8109,6 +8322,23 @@ void GGS__5B_ifTestForGeneration_5D_::plusPlusAssignOperation (const GGS_ifTestF
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_ifTestForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8268,10 +8498,10 @@ GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::getter_removing
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_ifTestForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_ifTestForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_ifTestForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_ifTestForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -8297,10 +8527,10 @@ GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::getter_removing
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_ifTestForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_ifTestForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_ifTestForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_ifTestForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -8325,7 +8555,7 @@ GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::getter_sublist 
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_ifTestForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_ifTestForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -8345,7 +8575,7 @@ GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::getter_sublist 
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_ifTestForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_ifTestForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -8691,6 +8921,18 @@ GGS_bool GGS_ifTestForGeneration::getter_isOptionalExp (UNUSED_LOCATION_ARGS) co
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_ifTestForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_ifTestForGeneration [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_ifTestForGeneration::description (String & ioString,
                                            const int32_t inIndentation) const {
   ioString.appendCString ("<enum @ifTestForGeneration: ") ;
@@ -8937,7 +9179,7 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ & GGS__5B_forInstructionEnu
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -8964,6 +9206,23 @@ void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::plusPlusAssignOperati
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9123,10 +9382,10 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -9152,10 +9411,10 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -9180,7 +9439,7 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -9200,7 +9459,7 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -9396,6 +9655,18 @@ void GGS_forInstructionEnumeratedObjectElementAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_forInstructionEnumeratedObjectElementAST::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@forInstructionEnumeratedObjectElementAST" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_forInstructionEnumeratedObjectElementAST::description (String & ioString,
                                                                 const int32_t inIndentation) const {
   ioString.appendCString ("<struct @forInstructionEnumeratedObjectElementAST:") ;
@@ -9452,7 +9723,7 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ & GGS__5B_forInstructionEnumerated
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_forInstructionEnumeratedObjectAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -9479,6 +9750,23 @@ void GGS__5B_forInstructionEnumeratedObjectAST_5D_::plusPlusAssignOperation (con
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_forInstructionEnumeratedObjectAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9638,10 +9926,10 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -9667,10 +9955,10 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -9695,7 +9983,7 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -9715,7 +10003,7 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_forInstructionEnumeratedObjectAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -9939,7 +10227,7 @@ GGS__5B_localConstant_5D_ & GGS__5B_localConstant_5D_::operator = (const GGS__5B
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_localConstant_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -9966,6 +10254,23 @@ void GGS__5B_localConstant_5D_::plusPlusAssignOperation (const GGS_localConstant
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_localConstant_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10125,10 +10430,10 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingFirst (const
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_localConstant_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_localConstant_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_localConstant_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_localConstant_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -10154,10 +10459,10 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_removingLast (const 
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_localConstant_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_localConstant_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_localConstant_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_localConstant_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -10182,7 +10487,7 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_sublist (const GGS_u
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_localConstant_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_localConstant_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -10202,7 +10507,7 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::getter_sublist (const GGS_u
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_localConstant_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_localConstant_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -10402,6 +10707,18 @@ void GGS_localConstant::drop (void) {
   mProperty_mName.drop () ;
   mProperty_mNoWarningIfUnused.drop () ;
   mProperty_mCppName.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_localConstant::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@localConstant" ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10857,7 +11174,7 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ & GGS__5B_forInstruction
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -10884,6 +11201,23 @@ void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::plusPlusAssignOper
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11043,10 +11377,10 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -11072,10 +11406,10 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -11100,7 +11434,7 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -11120,7 +11454,7 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -11312,6 +11646,18 @@ void GGS_forInstructionEnumeratedObjectForGeneration::drop (void) {
   mProperty_mEnumerationOrder.drop () ;
   mProperty_mEnumeratedExpression.drop () ;
   mProperty_mEnumeratorCppName.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_forInstructionEnumeratedObjectForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@forInstructionEnumeratedObjectForGeneration" ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11655,7 +12001,7 @@ GGS__5B_switchBranchAST_5D_ & GGS__5B_switchBranchAST_5D_::operator = (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_switchBranchAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -11682,6 +12028,23 @@ void GGS__5B_switchBranchAST_5D_::plusPlusAssignOperation (const GGS_switchBranc
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_switchBranchAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11841,10 +12204,10 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingFirst (c
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_switchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_switchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -11870,10 +12233,10 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_removingLast (co
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_switchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_switchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -11898,7 +12261,7 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_sublist (const G
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_switchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -11918,7 +12281,7 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::getter_sublist (const G
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_switchBranchAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_switchBranchAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -12071,7 +12434,7 @@ GGS__5B_switchExtractedValuesAST_5D_ & GGS__5B_switchExtractedValuesAST_5D_::ope
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_switchExtractedValuesAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -12098,6 +12461,23 @@ void GGS__5B_switchExtractedValuesAST_5D_::plusPlusAssignOperation (const GGS_sw
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_switchExtractedValuesAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12257,10 +12637,10 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::gette
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_switchExtractedValuesAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchExtractedValuesAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_switchExtractedValuesAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchExtractedValuesAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -12286,10 +12666,10 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::gette
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_switchExtractedValuesAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchExtractedValuesAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_switchExtractedValuesAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchExtractedValuesAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -12314,7 +12694,7 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::gette
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_switchExtractedValuesAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchExtractedValuesAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -12334,7 +12714,7 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::gette
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_switchExtractedValuesAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_switchExtractedValuesAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -12530,6 +12910,18 @@ void GGS_switchExtractedValuesAST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_switchExtractedValuesAST::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@switchExtractedValuesAST" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_switchExtractedValuesAST::description (String & ioString,
                                                 const int32_t inIndentation) const {
   ioString.appendCString ("<struct @switchExtractedValuesAST:") ;
@@ -12586,7 +12978,7 @@ GGS__5B_switchBranchForGeneration_5D_ & GGS__5B_switchBranchForGeneration_5D_::o
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_switchBranchForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -12613,6 +13005,23 @@ void GGS__5B_switchBranchForGeneration_5D_::plusPlusAssignOperation (const GGS_s
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_switchBranchForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12772,10 +13181,10 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::get
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_switchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_switchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -12801,10 +13210,10 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::get
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_switchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_switchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -12829,7 +13238,7 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::get
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_switchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_switchBranchForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -12849,7 +13258,7 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::get
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_switchBranchForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_switchBranchForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -13002,7 +13411,7 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ & GGS__5B_extractedAssociatedV
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedValueForGeneration_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_extractedAssociatedValueForGeneration_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -13029,6 +13438,23 @@ void GGS__5B_extractedAssociatedValueForGeneration_5D_::plusPlusAssignOperation 
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_extractedAssociatedValueForGeneration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13188,10 +13614,10 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -13217,10 +13643,10 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -13245,7 +13671,7 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -13265,7 +13691,7 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_extractedAssociatedValueForGeneration_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -13457,6 +13883,18 @@ void GGS_extractedAssociatedValueForGeneration::drop (void) {
   mProperty_mType.drop () ;
   mProperty_mCppName.drop () ;
   mProperty_name.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extractedAssociatedValueForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extractedAssociatedValueForGeneration" ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15072,6 +15510,18 @@ GGS_bool GGS_assignmentSupplementAST::getter_isSubcript (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_assignmentSupplementAST::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_assignmentSupplementAST [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_assignmentSupplementAST::description (String & ioString,
                                                const int32_t inIndentation) const {
   ioString.appendCString ("<enum @assignmentSupplementAST: ") ;
@@ -15123,7 +15573,7 @@ GGS__5B_actualOutputArgumentAST_5D_ & GGS__5B_actualOutputArgumentAST_5D_::opera
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_actualOutputArgumentAST_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -15150,6 +15600,23 @@ void GGS__5B_actualOutputArgumentAST_5D_::plusPlusAssignOperation (const GGS_act
   if (isValid ()) {
     mSharedArray.appendObject (inValue) ;
   }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_actualOutputArgumentAST_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15309,10 +15776,10 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_actualOutputArgumentAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualOutputArgumentAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_actualOutputArgumentAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualOutputArgumentAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -15338,10 +15805,10 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_actualOutputArgumentAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualOutputArgumentAST_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_actualOutputArgumentAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualOutputArgumentAST_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -15366,7 +15833,7 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_actualOutputArgumentAST_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_actualOutputArgumentAST_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -15386,7 +15853,7 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::getter_
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_actualOutputArgumentAST_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_actualOutputArgumentAST_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }

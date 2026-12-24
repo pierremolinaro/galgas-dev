@@ -125,14 +125,14 @@ GGS_bool GGS_bool::operator_xor (const GGS_bool & inOperand2
 GGS_bool GGS_bool::operator_not (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
   if (isValid ()) {
-    result = GGS_bool (! mBoolValue) ;
+    result = GGS_bool (!mBoolValue) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bool::getter_cString (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_bool::getter_string (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     result = GGS_string (mBoolValue ? "true" : "false") ;
@@ -142,12 +142,14 @@ GGS_string GGS_bool::getter_cString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bool::getter_ocString (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
+GGS_string GGS_bool::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
   if (isValid ()) {
-    result = GGS_string (mBoolValue ? "YES" : "NO") ;
+    s = mBoolValue ? "true" : "false" ;
+  }else{
+    s.appendCString ("<not built>") ;
   }
-  return result ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

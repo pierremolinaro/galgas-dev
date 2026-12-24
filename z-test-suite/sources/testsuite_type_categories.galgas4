@@ -8,7 +8,7 @@ proc testsuite_type_categories() {
   !?aList.append (2)
   !?aList.append (3)
   !?aList.append (4)
-  print ("Sum 1 + 2 + 3 + 4") ; println (aList.sum.description)
+  print ("Sum 1 + 2 + 3 + 4 = ") ; println (aList.sum.description)
   print ("Hello !") ; println (@lstring ("Hello", .here).op.description)
   let @u64 v
   let cst = 7

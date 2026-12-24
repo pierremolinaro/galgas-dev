@@ -149,7 +149,7 @@ override proc @dictionaryDeclarationAST.enterDeclarationInSemanticContext (
     !acceptSetters: true
   )
 //--- Features
-  var features = @typeFeatures.doNotGenererateObjectCompare
+  var features = @typeFeatures.doNotGenererateObjectCompare | .generateDescriptionGetterDeclaration
   if self.equatable then
     features |= .equatable
   end
@@ -473,6 +473,23 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::buildEmptyDictionary (LOCATIO
 
 GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_LOCATION_ARGS) {
   return GGS_#(!TYPE_IDENTIFIER)#::buildEmptyDictionary (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

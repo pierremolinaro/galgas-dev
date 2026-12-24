@@ -340,7 +340,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
         "" // No Error message
       )
     end
-    var features = @typeFeatures ()
+    var features = @typeFeatures.generateDescriptionGetterDeclaration
     handleEquatableComparableExtension (
       !?ioEquatableExtensionMap,
       self.mExternTypeName,
@@ -381,44 +381,40 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-}
-
-//--------------------------------------------------------------------------------------------------
-//   SEMANTIC ANALYSIS
-//--------------------------------------------------------------------------------------------------
-
-override proc @externTypeDeclarationAST.semanticAnalysis (
-  ?![@lstring] ioUsefulnessRootEntities,
-  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @string _inProductDirectory,
-  let @semanticContext _inSemanticContext,
-                                ?!@unifiedTypeMap ioTypeMap,
-  let @predefinedTypes _inPredefinedTypes,
-  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration
-) {
-//--- Useful entities graph
-  let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mExternTypeName)
-  !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
-  if self.isPredefined  then
-    ioUsefulnessRootEntities ++= nameForUsefulness
-  end
-//--- Initializers
-  for initializer in self.externTypeInitializerList do
-    let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
-      self.mExternTypeName,
-      initializer.initializerSignature
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let @string _inProductDirectory,
+                                  let @semanticContext _inSemanticContext,
+                                  ?!@unifiedTypeMap ioTypeMap,
+                                  let @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  //--- Useful entities graph
+    let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mExternTypeName)
+    !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
+    if self.isPredefined  then
+      ioUsefulnessRootEntities ++= nameForUsefulness
+    end
+  //--- Initializers
+    for initializer in self.externTypeInitializerList do
+      let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+        self.mExternTypeName,
+        initializer.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
+      !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness, !to: nameForUsefulness)
+    end
+  //---
+    ioSemanticDeclarationListForGeneration ++= @externTypeDeclarationForGeneration (
+      !infoMessage: "extern type " + self.mExternTypeName,
+      ioTypeMap.typeMapEntryForLKey (self.mExternTypeName),
+      self.mExternTypeName.string,
+      self.mCppPreDeclarationCode,
+      self.mCppClassCode
     )
-    !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
-    !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness, !to: nameForUsefulness)
-  end
-//---
-  ioSemanticDeclarationListForGeneration ++= @externTypeDeclarationForGeneration (
-    !infoMessage: "extern type " + self.mExternTypeName,
-    ioTypeMap.typeMapEntryForLKey (self.mExternTypeName),
-    self.mExternTypeName.string,
-    self.mCppPreDeclarationCode,
-    self.mCppClassCode
-  )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -429,35 +425,37 @@ final class @externTypeDeclarationForGeneration : @semanticTypeForGeneration {
   private let @string mExternTypeName
   private let @string mCppPreDeclarationCode
   private let @string mCppClassCode
-}
 
-//--------------------------------------------------------------------------------------------------
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-override proc @externTypeDeclarationForGeneration.appendDeclaration1
-  (?!@stringset _ioInclusionSet,
-  !@string outHeader) {
-  let selfTypeDefinition = self.mSelfTypeEntry.definition
-  outHeader = externTypeHeader1 (
-    selfTypeDefinition.typeName.string,
-    self.mSelfTypeEntry.identifierRepresentation,
-    self.mCppPreDeclarationCode,
-    self.mCppClassCode
-  )
-  outHeader += unifiedClassBodyForType (
-    self.mSelfTypeEntry.identifierRepresentation,
-    selfTypeDefinition.initializerMap,
-    selfTypeDefinition.classFunctionMap,
-    selfTypeDefinition.getterMap,
-    selfTypeDefinition.setterMap,
-    selfTypeDefinition.instanceMethodMap,
-    selfTypeDefinition.classMethodMap,
-    selfTypeDefinition.readSubscriptMap,
-    selfTypeDefinition.writeSubscriptMap,
-    selfTypeDefinition.enumerationDescriptorList,
-    selfTypeDefinition.features,
-    selfTypeDefinition.typeForEnumeratedElement,
-    selfTypeDefinition.supportArrayLiteral
-  )
+  override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
+                                    !@string outHeader) {
+    let selfTypeDefinition = self.mSelfTypeEntry.definition
+    outHeader = externTypeHeader1 (
+      selfTypeDefinition.typeName.string,
+      self.mSelfTypeEntry.identifierRepresentation,
+      self.mCppPreDeclarationCode,
+      self.mCppClassCode
+    )
+    outHeader += unifiedClassBodyForType (
+      self.mSelfTypeEntry.identifierRepresentation,
+      selfTypeDefinition.initializerMap,
+      selfTypeDefinition.classFunctionMap,
+      selfTypeDefinition.getterMap,
+      selfTypeDefinition.setterMap,
+      selfTypeDefinition.instanceMethodMap,
+      selfTypeDefinition.classMethodMap,
+      selfTypeDefinition.readSubscriptMap,
+      selfTypeDefinition.writeSubscriptMap,
+      selfTypeDefinition.enumerationDescriptorList,
+      selfTypeDefinition.features,
+      selfTypeDefinition.typeForEnumeratedElement,
+      selfTypeDefinition.supportArrayLiteral
+    )
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

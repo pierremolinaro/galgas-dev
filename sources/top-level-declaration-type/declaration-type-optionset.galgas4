@@ -138,7 +138,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.mOptionSetTypeName),
       emptyArgumentList,
-      !hasCompilerArgument: true
+      !hasCompilerArgument: false
     )
   //--- Add extensions
     var @setterMap setterMap = @()
@@ -166,6 +166,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
       | .orAssignOperatorWithExpression // var |= exp
       | .xorAssignOperatorWithExpression // var ^= exp
       | .minusAssignOperatorWithExpression // var -= exp
+      | .generateDescriptionGetterDeclaration
     if self.isEquatable then
       features |= .equatable
     end
@@ -355,7 +356,7 @@ mIsValid (true) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (UNUSED_LOCATION_ARGS) {
   return GGS_#(!TYPE_IDENTIFIER)# (0) ;
 }
 
@@ -388,6 +389,31 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 
 bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
   return mIsValid ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    bool first = true ;
+    s = "[" ;
+#(
+for mValue in SLOT_LIST do (idx)
+   )#    if ((mFlags & (uint64_t (1) << #(!idx.string)#)) != 0) {
+      if (first) {
+        first = false ;
+      }else{
+        s.appendCString (", ") ;
+      }
+      s.appendCString ("#(!mValue.string)#") ;
+    }\n
+#(end
+)#    s.appendCString ("]") ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

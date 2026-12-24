@@ -164,6 +164,10 @@ class GGS_u_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_36__34_ & inOperand) const ;
 
@@ -333,6 +337,10 @@ class GGS_string final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_string & inOperand) const ;
 
@@ -783,6 +791,10 @@ class GGS_u_38_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_38_ & inOperand) const ;
 
@@ -962,6 +974,10 @@ class GGS_u_31__36_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_31__36_ & inOperand) const ;
 
@@ -1141,6 +1157,10 @@ class GGS_bigint final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bigint & inOperand) const ;
 
@@ -1391,6 +1411,10 @@ class GGS_binaryset final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_binaryset & inOperand) const ;
 
@@ -1612,6 +1636,10 @@ class GGS_bool final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bool & inOperand) const ;
 
@@ -1623,13 +1651,11 @@ class GGS_bool final : public AC_GALGAS_root {
 //--------------------------------- Getters
   public: class GGS_bigint getter_bigint (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_cString (LOCATION_ARGS) const ;
-
-  public: class GGS_string getter_ocString (LOCATION_ARGS) const ;
-
   public: class GGS_s_33__32_ getter_s_33__32_ (LOCATION_ARGS) const ;
 
   public: class GGS_s_36__34_ getter_s_36__34_ (LOCATION_ARGS) const ;
+
+  public: class GGS_string getter_string (LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_u_33__32_ (LOCATION_ARGS) const ;
 
@@ -1684,6 +1710,10 @@ class GGS_char final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_char & inOperand) const ;
 
@@ -1832,6 +1862,10 @@ class GGS_data final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_data & inOperand) const ;
 
@@ -1981,6 +2015,10 @@ class GGS_f_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_f_36__34_ & inOperand) const ;
 
@@ -2080,6 +2118,7 @@ class GGS_filewrapper final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
 
 //--------------------------------- Setters
   public: void setter_setCurrentDirectory (class GGS_string constinArgument0,
@@ -2203,6 +2242,10 @@ class GGS_location : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_location & inOperand) const ;
 
@@ -2393,6 +2436,10 @@ class GGS_s_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_s_33__32_ & inOperand) const ;
 
@@ -2579,6 +2626,10 @@ class GGS_s_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_s_36__34_ & inOperand) const ;
 
@@ -2766,6 +2817,10 @@ class GGS_u_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_u_33__32_ & inOperand) const ;
 
@@ -2998,6 +3053,10 @@ class GGS_stringset final : public AC_GALGAS_root {
 //--------------------------------- Default constructor
   public: GGS_stringset (void) ;
 
+//--------------------------------- Handle copy
+  public: GGS_stringset (const GGS_stringset & inSource) ;
+  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
+
 //--------------------------------- Virtual constructor
   public: virtual ~ GGS_stringset (void) = default ;
 //-- Start of type generic part
@@ -3013,10 +3072,6 @@ class GGS_stringset final : public AC_GALGAS_root {
 
   public: static GGS_stringset init_21_stringArray (const class GGS__5B_string_5D_ & inOperand0
                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Handle copy
-  public: GGS_stringset (const GGS_stringset & inSource) ;
-  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS_stringset inOperand,
@@ -3042,6 +3097,10 @@ class GGS_stringset final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_stringset & inOperand) const ;
 
@@ -3105,8 +3164,7 @@ class GGS_timer final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_timer init (Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS_timer init (LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
   public: static class GGS_timer class_func_start (LOCATION_ARGS) ;
@@ -3114,6 +3172,10 @@ class GGS_timer final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 
 //--------------------------------- Setters
   public: void setter_resume (LOCATION_ARGS) ;
@@ -3271,8 +3333,7 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_u_36__34__5D_ init (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_u_36__34__5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_u_36__34__5D_ inOperand,
@@ -3286,6 +3347,9 @@ class GGS__5B_u_36__34__5D_ final : public AC_GALGAS_root {
   public: GGS__5B_u_36__34__5D_ add_operation (const GGS__5B_u_36__34__5D_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
 
 
 //--------------------------------- Setters
@@ -3453,8 +3517,7 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_stringString_5D_ init (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_stringString_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_stringString_5D_ inOperand,
@@ -3468,6 +3531,9 @@ class GGS__5B_stringString_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_stringString_5D_ add_operation (const GGS__5B_stringString_5D_ & inOperand,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
 
 
 //--------------------------------- Setters
@@ -3635,8 +3701,7 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_string_5D_ init (Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_string_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_string_5D_ inOperand,
@@ -3650,6 +3715,9 @@ class GGS__5B_string_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_string_5D_ add_operation (const GGS__5B_string_5D_ & inOperand,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
 
 
 //--------------------------------- Setters
@@ -3785,6 +3853,10 @@ class GGS_lstring final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lstring & inOperand) const ;
 
@@ -3898,8 +3970,7 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_lstring_5D_ init (Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_lstring_5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_lstring_5D_ inOperand,
@@ -3913,6 +3984,9 @@ class GGS__5B_lstring_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_lstring_5D_ add_operation (const GGS__5B_lstring_5D_ & inOperand,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
 
 
 //--------------------------------- Setters
@@ -4080,8 +4154,7 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_u_33__32__5D_ init (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_u_33__32__5D_ init (LOCATION_ARGS) ;
 
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_u_33__32__5D_ inOperand,
@@ -4095,6 +4168,9 @@ class GGS__5B_u_33__32__5D_ final : public AC_GALGAS_root {
   public: GGS__5B_u_33__32__5D_ add_operation (const GGS__5B_u_33__32__5D_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
 
 
 //--------------------------------- Setters
@@ -4230,6 +4306,10 @@ class GGS_lbool final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lbool & inOperand) const ;
 
@@ -4311,6 +4391,10 @@ class GGS_lbigint final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lbigint & inOperand) const ;
 
@@ -4392,6 +4476,10 @@ class GGS_lchar final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lchar & inOperand) const ;
 
@@ -4473,6 +4561,10 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lf_36__34_ & inOperand) const ;
 
@@ -4554,6 +4646,10 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ls_33__32_ & inOperand) const ;
 
@@ -4635,6 +4731,10 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ls_36__34_ & inOperand) const ;
 
@@ -4716,6 +4816,10 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lu_33__32_ & inOperand) const ;
 
@@ -4797,6 +4901,10 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lu_36__34_ & inOperand) const ;
 
@@ -4878,6 +4986,10 @@ class GGS_range final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_range & inOperand) const ;
 
@@ -5143,6 +5255,9 @@ class GGS_bigint_3F_ : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_bigint_3F_ & inOperand) const ;
 
@@ -5224,6 +5339,10 @@ class GGS_stringString final : public AC_GALGAS_root {
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_stringString & inOperand) const ;
 

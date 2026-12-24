@@ -68,7 +68,7 @@ class AC_GALGAS_root {
                                     const int32_t inIndentation) const = 0 ;
 
 //--- Readers implemented in this class
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const ;
+  public: virtual GGS_string getter_description (LOCATION_ARGS) const ;
 
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void checkIsValid (LOCATION_ARGS) const ;

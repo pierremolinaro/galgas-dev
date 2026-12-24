@@ -390,6 +390,27 @@ GGS_binaryset GGS_binaryset::operator_tilde (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_binaryset::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s.appendCString ("<not built>") ;
+  }else if (mBDD.isFalse ()) {
+    s = "false" ;
+  }else if (mBDD.isTrue ()) {
+    s = "true" ;
+  }else{
+    const uint32_t nodeCount = mBDD.getBDDnodesCount () ;
+    s.appendUnsigned (nodeCount) ;
+    s.appendCString (" node") ;
+    if (nodeCount > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_binaryset::description (String & ioString,
                                  const int32_t /* inIndentation */) const {
   ioString.appendCString ("<@binaryset: ") ;
@@ -594,12 +615,12 @@ GGS_u_36__34_ GGS_binaryset::getter_compressedValueCount (UNUSED_LOCATION_ARGS) 
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_u_36__34__5D_ GGS_binaryset::getter_uint_36__34_ValueList (const GGS_u_33__32_ & inVariableCount
-                                                                      COMMA_LOCATION_ARGS) const {
+                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_u_36__34__5D_ result ;
   if (isValid () && inVariableCount.isValid ()) {
     GenericUniqueArray <uint64_t> valuesArray ;
     mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;
-    result = GGS__5B_u_36__34__5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_u_36__34__5D_::init (THERE) ;
     for (int32_t i=0 ; i<valuesArray.count () ; i++) {
       const uint64_t v = valuesArray (i COMMA_HERE) ;
       result.plusPlusAssignOperation (GGS_u_36__34_ (v) COMMA_HERE) ;
@@ -618,7 +639,7 @@ GGS__5B_string_5D_ GGS_binaryset::getter_stringValueListWithNameList (const GGS_
   if (isValid () && inVariableCount.isValid () && inStringList.isValid ()) {
     GenericUniqueArray <uint64_t> valuesArray ;
     mBDD.buildValue64Array (valuesArray, inVariableCount.u32 ()) ;
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     for (int32_t i=0 ; i<valuesArray.count () ; i++) {
       const uint32_t v = (uint32_t) (valuesArray (i COMMA_HERE) & UINT32_MAX) ;
       GGS_u_33__32_ object = GGS_u_33__32_ (v) ;
@@ -648,7 +669,7 @@ GGS__5B_string_5D_ GGS_binaryset::getter_compressedStringValueList (const GGS_u_
     }else{
       GenericUniqueArray <String> valuesArray ;
       mBDD.buildCompressedBigEndianStringValueArray (valuesArray, variableCount COMMA_THERE) ;
-      result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+      result = GGS__5B_string_5D_::init (THERE) ;
       for (int32_t i=0 ; i<valuesArray.count () ; i++) {
         const String v = valuesArray (i COMMA_HERE) ;
         result.plusPlusAssignOperation (GGS_string (v) COMMA_HERE) ;
@@ -666,7 +687,7 @@ GGS__5B_string_5D_ GGS_binaryset::getter_stringValueList (const GGS_u_33__32_ & 
   if (isValid () && inVariableCount.isValid ()) {
     GenericUniqueArray <String> valuesArray ;
     mBDD.buildBigEndianStringValueArray (valuesArray, inVariableCount.u32 ()) ;
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     for (int32_t i=0 ; i<valuesArray.count () ; i++) {
       const String v = valuesArray (i COMMA_HERE) ;
       result.plusPlusAssignOperation (GGS_string (v) COMMA_HERE) ;

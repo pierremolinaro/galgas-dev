@@ -1,13 +1,8 @@
 //--------------------------------------------------------------------------------------------------
-//
-//  Copyright (C) 2021, ..., 2021 Pierre Molinaro.
-//
+//  Copyright (C) 2021, ..., 2026 Pierre Molinaro.
 //--------------------------------------------------------------------------------------------------
 
-#include "AC_GALGAS_reference_class.h"
-#include "AbstractStrongPtrClass.h"
-#include "GALGAS_TypeDescriptor.h"
-#include "String-class.h"
+#include "all-predefined-types.h"
 
 //--------------------------------------------------------------------------------------------------
 
@@ -68,6 +63,18 @@ void AC_GALGAS_reference_class::description (String & ioString,
     ioString.appendCString ("not built") ;
   }
   ioString.appendCString (">") ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s = String ("@") + mObjectPtr->internalDescription () ;
+  }else{
+    s = "<not built>" ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------

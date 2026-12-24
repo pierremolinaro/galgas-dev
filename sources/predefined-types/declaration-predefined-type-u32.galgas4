@@ -63,6 +63,7 @@ class GGS_u_33__32_ final : public AC_GALGAS_root {
       | .infixAddOperatorNoOVF | .infixSubOperatorNoOVF | .infixMulOperatorNoOVF | .infixDivOperatorNoOVF
       | .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression
       | .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

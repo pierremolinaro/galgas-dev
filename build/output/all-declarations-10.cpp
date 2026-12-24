@@ -70,6 +70,18 @@ void GGS_externTypeMethod::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_externTypeMethod::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@externTypeMethod" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_externTypeMethod::description (String & ioString,
                                         const int32_t inIndentation) const {
   ioString.appendCString ("<struct @externTypeMethod:") ;
@@ -590,6 +602,23 @@ GGS__5B_string_3A__5B_lstring_5D__5D_ GGS__5B_string_3A__5B_lstring_5D__5D_::ini
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_string_3A__5B_lstring_5D__5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS__5B_string_3A__5B_lstring_5D__5D_::description (String & ioString,
                                           const int32_t /* inIndentation */) const {
   ioString.appendCString ("<dict @_5B_string_3A__5B_lstring_5D__5D_: ") ;
@@ -843,6 +872,18 @@ void GGS_genericExtensionMethodListMap::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_genericExtensionMethodListMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@genericExtensionMethodListMap" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_genericExtensionMethodListMap::description (String & ioString,
                                                      const int32_t inIndentation) const {
   ioString.appendCString ("<struct @genericExtensionMethodListMap:") ;
@@ -877,7 +918,7 @@ GGS__5B_lstring_5D_ extensionGetter_listForKey (const GGS_genericExtensionMethod
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_lstring_5D_ result ; // Returned variable
   const GGS_genericExtensionMethodListMap temp_0 = inObject ;
-  GGS__5B_lstring_5D_ temp_1 = GGS__5B_lstring_5D_::init (inCompiler COMMA_SOURCE_FILE ("projectGlobalCheckings.galgas4", 44)) ;
+  GGS__5B_lstring_5D_ temp_1 = GGS__5B_lstring_5D_::init (SOURCE_FILE ("projectGlobalCheckings.galgas4", 44)) ;
   result = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
 //---
   return result ;
@@ -940,6 +981,23 @@ GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ GGS__5B_string_3A__5B_unifiedT
 
 GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_::init (Compiler * COMMA_LOCATION_ARGS) {
   return GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_::buildEmptyDictionary (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1197,6 +1255,18 @@ void GGS_descendantClassListMap::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_descendantClassListMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@descendantClassListMap" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_descendantClassListMap::description (String & ioString,
                                               const int32_t inIndentation) const {
   ioString.appendCString ("<struct @descendantClassListMap:") ;
@@ -1231,7 +1301,7 @@ GGS__5B_unifiedTypeMapEntry_5D_ extensionGetter_listForKey (const GGS_descendant
                                                             COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_unifiedTypeMapEntry_5D_ result ; // Returned variable
   const GGS_descendantClassListMap temp_0 = inObject ;
-  result = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, GGS__5B_unifiedTypeMapEntry_5D_::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
+  result = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, GGS__5B_unifiedTypeMapEntry_5D_::init (HERE), inCompiler COMMA_HERE) ;
 //---
   return result ;
 }
@@ -1270,10 +1340,27 @@ GGS_extensionMethodMapForGlobalCheckings & GGS_extensionMethodMapForGlobalChecki
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionMethodMapForGlobalCheckings GGS_extensionMethodMapForGlobalCheckings::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_extensionMethodMapForGlobalCheckings GGS_extensionMethodMapForGlobalCheckings::init (LOCATION_ARGS) {
   GGS_extensionMethodMapForGlobalCheckings result ;
   result.build (THERE) ;
   return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionMethodMapForGlobalCheckings::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1341,11 +1428,10 @@ GGS_location GGS_extensionMethodMapForGlobalCheckings::getter_locationForKey (co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_extensionMethodMapForGlobalCheckings::getter_keyList (Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_extensionMethodMapForGlobalCheckings::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -1646,10 +1732,27 @@ GGS_extensionSetterMapForGlobalCheckings & GGS_extensionSetterMapForGlobalChecki
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::init (LOCATION_ARGS) {
   GGS_extensionSetterMapForGlobalCheckings result ;
   result.build (THERE) ;
   return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionSetterMapForGlobalCheckings::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1717,11 +1820,10 @@ GGS_location GGS_extensionSetterMapForGlobalCheckings::getter_locationForKey (co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_extensionSetterMapForGlobalCheckings::getter_keyList (Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_extensionSetterMapForGlobalCheckings::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -2022,10 +2124,27 @@ GGS_extensionGetterMapForGlobalCheckings & GGS_extensionGetterMapForGlobalChecki
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::init (LOCATION_ARGS) {
   GGS_extensionGetterMapForGlobalCheckings result ;
   result.build (THERE) ;
   return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionGetterMapForGlobalCheckings::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2093,11 +2212,10 @@ GGS_location GGS_extensionGetterMapForGlobalCheckings::getter_locationForKey (co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_extensionGetterMapForGlobalCheckings::getter_keyList (Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_extensionGetterMapForGlobalCheckings::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -6477,7 +6595,7 @@ GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value
 //--------------------------------------------------------------------------------------------------
 
  GGS__5B_string_5D_ Lexique_galgasScanner_34_::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (THERE) ;
   result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("literalDouble") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("literalInt") COMMA_HERE) ;
@@ -7077,6 +7195,18 @@ void GGS_fixitElementAST_2E_fixItReplace::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementAST_2E_fixItReplace::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@fixitElementAST.fixItReplace" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementAST_2E_fixItReplace::description (String & ioString,
                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<struct @fixitElementAST.fixItReplace:") ;
@@ -7157,6 +7287,24 @@ bool GGS_fixitElementAST_2E_fixItReplace_3F_::isValuated (void) const {
 void GGS_fixitElementAST_2E_fixItReplace_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_fixitElementAST_2E_fixItReplace () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_fixitElementAST_2E_fixItReplace_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7256,6 +7404,18 @@ void GGS_fixitElementAST_2E_fixItInsertAfter::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementAST_2E_fixItInsertAfter::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@fixitElementAST.fixItInsertAfter" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementAST_2E_fixItInsertAfter::description (String & ioString,
                                                            const int32_t inIndentation) const {
   ioString.appendCString ("<struct @fixitElementAST.fixItInsertAfter:") ;
@@ -7336,6 +7496,24 @@ bool GGS_fixitElementAST_2E_fixItInsertAfter_3F_::isValuated (void) const {
 void GGS_fixitElementAST_2E_fixItInsertAfter_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_fixitElementAST_2E_fixItInsertAfter () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_fixitElementAST_2E_fixItInsertAfter_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7435,6 +7613,18 @@ void GGS_fixitElementAST_2E_fixItInsertBefore::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementAST_2E_fixItInsertBefore::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@fixitElementAST.fixItInsertBefore" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementAST_2E_fixItInsertBefore::description (String & ioString,
                                                             const int32_t inIndentation) const {
   ioString.appendCString ("<struct @fixitElementAST.fixItInsertBefore:") ;
@@ -7515,6 +7705,24 @@ bool GGS_fixitElementAST_2E_fixItInsertBefore_3F_::isValuated (void) const {
 void GGS_fixitElementAST_2E_fixItInsertBefore_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_fixitElementAST_2E_fixItInsertBefore () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_fixitElementAST_2E_fixItInsertBefore_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7606,6 +7814,18 @@ void GGS_fixitElementForGeneration_2E_fixItReplace::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementForGeneration_2E_fixItReplace::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@fixitElementForGeneration.fixItReplace" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementForGeneration_2E_fixItReplace::description (String & ioString,
                                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<struct @fixitElementForGeneration.fixItReplace:") ;
@@ -7684,6 +7904,24 @@ bool GGS_fixitElementForGeneration_2E_fixItReplace_3F_::isValuated (void) const 
 void GGS_fixitElementForGeneration_2E_fixItReplace_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_fixitElementForGeneration_2E_fixItReplace () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_fixitElementForGeneration_2E_fixItReplace_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7775,6 +8013,18 @@ void GGS_fixitElementForGeneration_2E_fixItInsertBefore::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementForGeneration_2E_fixItInsertBefore::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@fixitElementForGeneration.fixItInsertBefore" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementForGeneration_2E_fixItInsertBefore::description (String & ioString,
                                                                       const int32_t inIndentation) const {
   ioString.appendCString ("<struct @fixitElementForGeneration.fixItInsertBefore:") ;
@@ -7853,6 +8103,24 @@ bool GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::isValuated (void) c
 void GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_fixitElementForGeneration_2E_fixItInsertBefore () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7944,6 +8212,18 @@ void GGS_fixitElementForGeneration_2E_fixItInsertAfter::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_fixitElementForGeneration_2E_fixItInsertAfter::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@fixitElementForGeneration.fixItInsertAfter" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_fixitElementForGeneration_2E_fixItInsertAfter::description (String & ioString,
                                                                      const int32_t inIndentation) const {
   ioString.appendCString ("<struct @fixitElementForGeneration.fixItInsertAfter:") ;
@@ -8022,6 +8302,24 @@ bool GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::isValuated (void) co
 void GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_fixitElementForGeneration_2E_fixItInsertAfter () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8113,6 +8411,18 @@ void GGS_assignmentSupplementAST_2E_property::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_assignmentSupplementAST_2E_property::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@assignmentSupplementAST.property" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_assignmentSupplementAST_2E_property::description (String & ioString,
                                                            const int32_t inIndentation) const {
   ioString.appendCString ("<struct @assignmentSupplementAST.property:") ;
@@ -8191,6 +8501,24 @@ bool GGS_assignmentSupplementAST_2E_property_3F_::isValuated (void) const {
 void GGS_assignmentSupplementAST_2E_property_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_assignmentSupplementAST_2E_property () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_assignmentSupplementAST_2E_property_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8290,6 +8618,18 @@ void GGS_assignmentSupplementAST_2E_subcript::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_assignmentSupplementAST_2E_subcript::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@assignmentSupplementAST.subcript" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_assignmentSupplementAST_2E_subcript::description (String & ioString,
                                                            const int32_t inIndentation) const {
   ioString.appendCString ("<struct @assignmentSupplementAST.subcript:") ;
@@ -8370,6 +8710,24 @@ bool GGS_assignmentSupplementAST_2E_subcript_3F_::isValuated (void) const {
 void GGS_assignmentSupplementAST_2E_subcript_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_assignmentSupplementAST_2E_subcript () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_assignmentSupplementAST_2E_subcript_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8461,6 +8819,18 @@ void GGS_assignmentSupplementIR_2E_property::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_assignmentSupplementIR_2E_property::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@assignmentSupplementIR.property" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_assignmentSupplementIR_2E_property::description (String & ioString,
                                                           const int32_t inIndentation) const {
   ioString.appendCString ("<struct @assignmentSupplementIR.property:") ;
@@ -8539,6 +8909,24 @@ bool GGS_assignmentSupplementIR_2E_property_3F_::isValuated (void) const {
 void GGS_assignmentSupplementIR_2E_property_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_assignmentSupplementIR_2E_property () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_assignmentSupplementIR_2E_property_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8638,6 +9026,18 @@ void GGS_assignmentSupplementIR_2E_subcript::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_assignmentSupplementIR_2E_subcript::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@assignmentSupplementIR.subcript" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_assignmentSupplementIR_2E_subcript::description (String & ioString,
                                                           const int32_t inIndentation) const {
   ioString.appendCString ("<struct @assignmentSupplementIR.subcript:") ;
@@ -8718,6 +9118,24 @@ bool GGS_assignmentSupplementIR_2E_subcript_3F_::isValuated (void) const {
 void GGS_assignmentSupplementIR_2E_subcript_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_assignmentSupplementIR_2E_subcript () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_assignmentSupplementIR_2E_subcript_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8825,6 +9243,18 @@ void GGS_lexicalStyleMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalStyleMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalStyleMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalStyleMap_2E_element::description (String & ioString,
                                                   const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalStyleMap.element:") ;
@@ -8907,6 +9337,24 @@ bool GGS_lexicalStyleMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalStyleMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalStyleMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalStyleMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9008,6 +9456,18 @@ void GGS_typeKindEnum_2E_enumType::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_typeKindEnum_2E_enumType::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@typeKindEnum.enumType" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_typeKindEnum_2E_enumType::description (String & ioString,
                                                 const int32_t inIndentation) const {
   ioString.appendCString ("<struct @typeKindEnum.enumType:") ;
@@ -9105,6 +9565,24 @@ ComparisonResult GGS_typeKindEnum_2E_enumType_3F_::objectCompare (const GGS_type
   }
   return result ;
 }
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_typeKindEnum_2E_enumType_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
 //--------------------------------------------------------------------------------------------------
 
 void GGS_typeKindEnum_2E_enumType_3F_::description (String & ioString,
@@ -9210,6 +9688,18 @@ void GGS_readSubscriptMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_readSubscriptMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@readSubscriptMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_readSubscriptMap_2E_element::description (String & ioString,
                                                    const int32_t inIndentation) const {
   ioString.appendCString ("<struct @readSubscriptMap.element:") ;
@@ -9292,6 +9782,24 @@ bool GGS_readSubscriptMap_2E_element_3F_::isValuated (void) const {
 void GGS_readSubscriptMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_readSubscriptMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_readSubscriptMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9399,6 +9907,18 @@ void GGS_writeSubscriptMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_writeSubscriptMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@writeSubscriptMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_writeSubscriptMap_2E_element::description (String & ioString,
                                                     const int32_t inIndentation) const {
   ioString.appendCString ("<struct @writeSubscriptMap.element:") ;
@@ -9481,6 +10001,24 @@ bool GGS_writeSubscriptMap_2E_element_3F_::isValuated (void) const {
 void GGS_writeSubscriptMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_writeSubscriptMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_writeSubscriptMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9588,6 +10126,18 @@ void GGS_uselessEntityLocationMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_uselessEntityLocationMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@uselessEntityLocationMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_uselessEntityLocationMap_2E_element::description (String & ioString,
                                                            const int32_t inIndentation) const {
   ioString.appendCString ("<struct @uselessEntityLocationMap.element:") ;
@@ -9670,6 +10220,24 @@ bool GGS_uselessEntityLocationMap_2E_element_3F_::isValuated (void) const {
 void GGS_uselessEntityLocationMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_uselessEntityLocationMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_uselessEntityLocationMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9777,6 +10345,18 @@ void GGS_headerCompositionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_headerCompositionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@headerCompositionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_headerCompositionMap_2E_element::description (String & ioString,
                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<struct @headerCompositionMap.element:") ;
@@ -9859,6 +10439,24 @@ bool GGS_headerCompositionMap_2E_element_3F_::isValuated (void) const {
 void GGS_headerCompositionMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_headerCompositionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_headerCompositionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9958,6 +10556,18 @@ void GGS_headerRepartitionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_headerRepartitionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@headerRepartitionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_headerRepartitionMap_2E_element::description (String & ioString,
                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<struct @headerRepartitionMap.element:") ;
@@ -10038,6 +10648,24 @@ bool GGS_headerRepartitionMap_2E_element_3F_::isValuated (void) const {
 void GGS_headerRepartitionMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_headerRepartitionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_headerRepartitionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10145,6 +10773,18 @@ void GGS_lexicalExplicitTokenListMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalExplicitTokenListMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalExplicitTokenListMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalExplicitTokenListMap_2E_element::description (String & ioString,
                                                               const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalExplicitTokenListMap.element:") ;
@@ -10227,6 +10867,24 @@ bool GGS_lexicalExplicitTokenListMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalExplicitTokenListMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalExplicitTokenListMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalExplicitTokenListMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10342,6 +11000,18 @@ void GGS_lexicalExplicitTokenListMapMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalExplicitTokenListMapMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalExplicitTokenListMapMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalExplicitTokenListMapMap_2E_element::description (String & ioString,
                                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalExplicitTokenListMapMap.element:") ;
@@ -10426,6 +11096,24 @@ bool GGS_lexicalExplicitTokenListMapMap_2E_element_3F_::isValuated (void) const 
 void GGS_lexicalExplicitTokenListMapMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalExplicitTokenListMapMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalExplicitTokenListMapMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10533,6 +11221,18 @@ void GGS_lexicalMessageMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalMessageMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalMessageMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalMessageMap_2E_element::description (String & ioString,
                                                     const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalMessageMap.element:") ;
@@ -10615,6 +11315,24 @@ bool GGS_lexicalMessageMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalMessageMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalMessageMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalMessageMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10722,6 +11440,18 @@ void GGS_lexicalFunctionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalFunctionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalFunctionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalFunctionMap_2E_element::description (String & ioString,
                                                      const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalFunctionMap.element:") ;
@@ -10804,6 +11534,24 @@ bool GGS_lexicalFunctionMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalFunctionMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalFunctionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalFunctionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10895,6 +11643,18 @@ void GGS_lexicalTagMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalTagMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalTagMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalTagMap_2E_element::description (String & ioString,
                                                 const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalTagMap.element:") ;
@@ -10973,6 +11733,24 @@ bool GGS_lexicalTagMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalTagMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalTagMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalTagMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11080,6 +11858,18 @@ void GGS_extensionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionMap_2E_element::description (String & ioString,
                                                const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionMap.element:") ;
@@ -11162,6 +11952,24 @@ bool GGS_extensionMap_2E_element_3F_::isValuated (void) const {
 void GGS_extensionMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11261,6 +12069,18 @@ void GGS_optionComponentMapForGeneration_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_optionComponentMapForGeneration_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@optionComponentMapForGeneration.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_optionComponentMapForGeneration_2E_element::description (String & ioString,
                                                                   const int32_t inIndentation) const {
   ioString.appendCString ("<struct @optionComponentMapForGeneration.element:") ;
@@ -11341,6 +12161,24 @@ bool GGS_optionComponentMapForGeneration_2E_element_3F_::isValuated (void) const
 void GGS_optionComponentMapForGeneration_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_optionComponentMapForGeneration_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_optionComponentMapForGeneration_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11453,6 +12291,18 @@ void GGS_selfAvailability_2E_available::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_selfAvailability_2E_available::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@selfAvailability.available" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_selfAvailability_2E_available::description (String & ioString,
                                                      const int32_t inIndentation) const {
   ioString.appendCString ("<struct @selfAvailability.available:") ;
@@ -11552,6 +12402,24 @@ ComparisonResult GGS_selfAvailability_2E_available_3F_::objectCompare (const GGS
   }
   return result ;
 }
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_selfAvailability_2E_available_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
 //--------------------------------------------------------------------------------------------------
 
 void GGS_selfAvailability_2E_available_3F_::description (String & ioString,
@@ -11665,6 +12533,18 @@ void GGS_classFunctionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_classFunctionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@classFunctionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_classFunctionMap_2E_element::description (String & ioString,
                                                    const int32_t inIndentation) const {
   ioString.appendCString ("<struct @classFunctionMap.element:") ;
@@ -11749,6 +12629,24 @@ bool GGS_classFunctionMap_2E_element_3F_::isValuated (void) const {
 void GGS_classFunctionMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_classFunctionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_classFunctionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11856,6 +12754,18 @@ void GGS_initializerMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_initializerMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@initializerMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_initializerMap_2E_element::description (String & ioString,
                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<struct @initializerMap.element:") ;
@@ -11938,6 +12848,24 @@ bool GGS_initializerMap_2E_element_3F_::isValuated (void) const {
 void GGS_initializerMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_initializerMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_initializerMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12077,6 +13005,18 @@ void GGS_getterMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_getterMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@getterMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_getterMap_2E_element::description (String & ioString,
                                             const int32_t inIndentation) const {
   ioString.appendCString ("<struct @getterMap.element:") ;
@@ -12167,6 +13107,24 @@ bool GGS_getterMap_2E_element_3F_::isValuated (void) const {
 void GGS_getterMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_getterMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_getterMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12298,6 +13256,18 @@ void GGS_setterMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_setterMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@setterMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_setterMap_2E_element::description (String & ioString,
                                             const int32_t inIndentation) const {
   ioString.appendCString ("<struct @setterMap.element:") ;
@@ -12386,6 +13356,24 @@ bool GGS_setterMap_2E_element_3F_::isValuated (void) const {
 void GGS_setterMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_setterMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_setterMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12525,6 +13513,18 @@ void GGS_instanceMethodMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_instanceMethodMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@instanceMethodMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_instanceMethodMap_2E_element::description (String & ioString,
                                                     const int32_t inIndentation) const {
   ioString.appendCString ("<struct @instanceMethodMap.element:") ;
@@ -12615,6 +13615,24 @@ bool GGS_instanceMethodMap_2E_element_3F_::isValuated (void) const {
 void GGS_instanceMethodMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_instanceMethodMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_instanceMethodMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12722,6 +13740,18 @@ void GGS_classMethodMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_classMethodMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@classMethodMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_classMethodMap_2E_element::description (String & ioString,
                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<struct @classMethodMap.element:") ;
@@ -12804,6 +13834,24 @@ bool GGS_classMethodMap_2E_element_3F_::isValuated (void) const {
 void GGS_classMethodMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_classMethodMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_classMethodMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12919,6 +13967,18 @@ void GGS_propertyMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_propertyMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@propertyMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_propertyMap_2E_element::description (String & ioString,
                                               const int32_t inIndentation) const {
   ioString.appendCString ("<struct @propertyMap.element:") ;
@@ -13003,6 +14063,24 @@ bool GGS_propertyMap_2E_element_3F_::isValuated (void) const {
 void GGS_propertyMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_propertyMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_propertyMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13126,6 +14204,18 @@ void GGS_constantIndexMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_constantIndexMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@constantIndexMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_constantIndexMap_2E_element::description (String & ioString,
                                                    const int32_t inIndentation) const {
   ioString.appendCString ("<struct @constantIndexMap.element:") ;
@@ -13229,6 +14319,24 @@ ComparisonResult GGS_constantIndexMap_2E_element_3F_::objectCompare (const GGS_c
 }
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_constantIndexMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_constantIndexMap_2E_element_3F_::description (String & ioString,
                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<optional @") ;
@@ -13324,6 +14432,18 @@ void GGS_terminalMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_terminalMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@terminalMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_terminalMap_2E_element::description (String & ioString,
                                               const int32_t inIndentation) const {
   ioString.appendCString ("<struct @terminalMap.element:") ;
@@ -13404,6 +14524,24 @@ bool GGS_terminalMap_2E_element_3F_::isValuated (void) const {
 void GGS_terminalMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_terminalMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_terminalMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13503,6 +14641,18 @@ void GGS_lexicalTypeMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalTypeMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalTypeMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalTypeMap_2E_element::description (String & ioString,
                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalTypeMap.element:") ;
@@ -13583,6 +14733,24 @@ bool GGS_lexicalTypeMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalTypeMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalTypeMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalTypeMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13682,6 +14850,18 @@ void GGS_lexicalAttributeMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexicalAttributeMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalAttributeMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexicalAttributeMap_2E_element::description (String & ioString,
                                                       const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexicalAttributeMap.element:") ;
@@ -13762,6 +14942,24 @@ bool GGS_lexicalAttributeMap_2E_element_3F_::isValuated (void) const {
 void GGS_lexicalAttributeMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexicalAttributeMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalAttributeMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13861,6 +15059,18 @@ void GGS_grammarLabelMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_grammarLabelMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@grammarLabelMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_grammarLabelMap_2E_element::description (String & ioString,
                                                   const int32_t inIndentation) const {
   ioString.appendCString ("<struct @grammarLabelMap.element:") ;
@@ -13941,6 +15151,24 @@ bool GGS_grammarLabelMap_2E_element_3F_::isValuated (void) const {
 void GGS_grammarLabelMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_grammarLabelMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_grammarLabelMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14056,6 +15284,18 @@ void GGS_grammarMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_grammarMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@grammarMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_grammarMap_2E_element::description (String & ioString,
                                              const int32_t inIndentation) const {
   ioString.appendCString ("<struct @grammarMap.element:") ;
@@ -14140,6 +15380,24 @@ bool GGS_grammarMap_2E_element_3F_::isValuated (void) const {
 void GGS_grammarMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_grammarMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_grammarMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14255,6 +15513,18 @@ void GGS_functionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_functionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@functionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_functionMap_2E_element::description (String & ioString,
                                               const int32_t inIndentation) const {
   ioString.appendCString ("<struct @functionMap.element:") ;
@@ -14339,6 +15609,24 @@ bool GGS_functionMap_2E_element_3F_::isValuated (void) const {
 void GGS_functionMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_functionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_functionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14470,6 +15758,18 @@ void GGS_lexiqueComponentMapForSemanticAnalysis_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_lexiqueComponentMapForSemanticAnalysis_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexiqueComponentMapForSemanticAnalysis.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_lexiqueComponentMapForSemanticAnalysis_2E_element::description (String & ioString,
                                                                          const int32_t inIndentation) const {
   ioString.appendCString ("<struct @lexiqueComponentMapForSemanticAnalysis.element:") ;
@@ -14558,6 +15858,24 @@ bool GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::isValuated (void
 void GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_lexiqueComponentMapForSemanticAnalysis_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14681,6 +15999,18 @@ void GGS_syntaxComponentMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_syntaxComponentMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@syntaxComponentMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_syntaxComponentMap_2E_element::description (String & ioString,
                                                      const int32_t inIndentation) const {
   ioString.appendCString ("<struct @syntaxComponentMap.element:") ;
@@ -14767,6 +16097,24 @@ bool GGS_syntaxComponentMap_2E_element_3F_::isValuated (void) const {
 void GGS_syntaxComponentMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_syntaxComponentMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_syntaxComponentMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14874,6 +16222,18 @@ void GGS_globalConstantMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_globalConstantMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@globalConstantMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_globalConstantMap_2E_element::description (String & ioString,
                                                     const int32_t inIndentation) const {
   ioString.appendCString ("<struct @globalConstantMap.element:") ;
@@ -14956,6 +16316,24 @@ bool GGS_globalConstantMap_2E_element_3F_::isValuated (void) const {
 void GGS_globalConstantMap_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_globalConstantMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_globalConstantMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15055,6 +16433,18 @@ void GGS_extensionInitializerMapForType_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionInitializerMapForType_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionInitializerMapForType.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionInitializerMapForType_2E_element::description (String & ioString,
                                                                  const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionInitializerMapForType.element:") ;
@@ -15135,6 +16525,24 @@ bool GGS_extensionInitializerMapForType_2E_element_3F_::isValuated (void) const 
 void GGS_extensionInitializerMapForType_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionInitializerMapForType_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionInitializerMapForType_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15234,6 +16642,18 @@ void GGS_extensionInitializerForBuildingContext_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionInitializerForBuildingContext_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionInitializerForBuildingContext.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionInitializerForBuildingContext_2E_element::description (String & ioString,
                                                                          const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionInitializerForBuildingContext.element:") ;
@@ -15314,6 +16734,24 @@ bool GGS_extensionInitializerForBuildingContext_2E_element_3F_::isValuated (void
 void GGS_extensionInitializerForBuildingContext_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionInitializerForBuildingContext_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionInitializerForBuildingContext_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15421,6 +16859,18 @@ void GGS_extensionMethodMapForType_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionMethodMapForType_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionMethodMapForType.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionMethodMapForType_2E_element::description (String & ioString,
                                                             const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionMethodMapForType.element:") ;
@@ -15503,6 +16953,24 @@ bool GGS_extensionMethodMapForType_2E_element_3F_::isValuated (void) const {
 void GGS_extensionMethodMapForType_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionMethodMapForType_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionMethodMapForType_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15602,6 +17070,18 @@ void GGS_extensionMethodMapForBuildingContext_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionMethodMapForBuildingContext_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionMethodMapForBuildingContext.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionMethodMapForBuildingContext_2E_element::description (String & ioString,
                                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionMethodMapForBuildingContext.element:") ;
@@ -15682,6 +17162,24 @@ bool GGS_extensionMethodMapForBuildingContext_2E_element_3F_::isValuated (void) 
 void GGS_extensionMethodMapForBuildingContext_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionMethodMapForBuildingContext_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionMethodMapForBuildingContext_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15781,6 +17279,18 @@ void GGS_extensionSetterMapForType_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionSetterMapForType_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionSetterMapForType.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionSetterMapForType_2E_element::description (String & ioString,
                                                             const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionSetterMapForType.element:") ;
@@ -15861,6 +17371,24 @@ bool GGS_extensionSetterMapForType_2E_element_3F_::isValuated (void) const {
 void GGS_extensionSetterMapForType_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionSetterMapForType_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionSetterMapForType_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15960,6 +17488,18 @@ void GGS_extensionSetterMapForBuildingContext_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionSetterMapForBuildingContext_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionSetterMapForBuildingContext.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionSetterMapForBuildingContext_2E_element::description (String & ioString,
                                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionSetterMapForBuildingContext.element:") ;
@@ -16040,6 +17580,24 @@ bool GGS_extensionSetterMapForBuildingContext_2E_element_3F_::isValuated (void) 
 void GGS_extensionSetterMapForBuildingContext_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionSetterMapForBuildingContext_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionSetterMapForBuildingContext_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -16155,6 +17713,18 @@ void GGS_extensionGetterMapForType_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionGetterMapForType_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionGetterMapForType.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionGetterMapForType_2E_element::description (String & ioString,
                                                             const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionGetterMapForType.element:") ;
@@ -16239,6 +17809,24 @@ bool GGS_extensionGetterMapForType_2E_element_3F_::isValuated (void) const {
 void GGS_extensionGetterMapForType_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionGetterMapForType_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionGetterMapForType_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -16338,6 +17926,18 @@ void GGS_extensionGetterMapForBuildingContext_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_extensionGetterMapForBuildingContext_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@extensionGetterMapForBuildingContext.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_extensionGetterMapForBuildingContext_2E_element::description (String & ioString,
                                                                        const int32_t inIndentation) const {
   ioString.appendCString ("<struct @extensionGetterMapForBuildingContext.element:") ;
@@ -16418,6 +18018,24 @@ bool GGS_extensionGetterMapForBuildingContext_2E_element_3F_::isValuated (void) 
 void GGS_extensionGetterMapForBuildingContext_2E_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
   mValue = GGS_extensionGetterMapForBuildingContext_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionGetterMapForBuildingContext_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -16519,6 +18137,18 @@ void GGS_localVarValuation_2E_declared::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_localVarValuation_2E_declared::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@localVarValuation.declared" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_localVarValuation_2E_declared::description (String & ioString,
                                                      const int32_t inIndentation) const {
   ioString.appendCString ("<struct @localVarValuation.declared:") ;
@@ -16616,6 +18246,24 @@ ComparisonResult GGS_localVarValuation_2E_declared_3F_::objectCompare (const GGS
   }
   return result ;
 }
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_localVarValuation_2E_declared_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
 //--------------------------------------------------------------------------------------------------
 
 void GGS_localVarValuation_2E_declared_3F_::description (String & ioString,
@@ -16745,6 +18393,18 @@ void GGS_scopeLocalVarMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_scopeLocalVarMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@scopeLocalVarMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_scopeLocalVarMap_2E_element::description (String & ioString,
                                                    const int32_t inIndentation) const {
   ioString.appendCString ("<struct @scopeLocalVarMap.element:") ;
@@ -16777,1110 +18437,5 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element (
 
 const GALGAS_TypeDescriptor * GGS_scopeLocalVarMap_2E_element::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @scopeLocalVarMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_scopeLocalVarMap_2E_element_3F_::GGS_scopeLocalVarMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_scopeLocalVarMap_2E_element_3F_::GGS_scopeLocalVarMap_2E_element_3F_ (const GGS_scopeLocalVarMap_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_scopeLocalVarMap_2E_element_3F_ GGS_scopeLocalVarMap_2E_element_3F_::init_nil (void) {
-  GGS_scopeLocalVarMap_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_scopeLocalVarMap_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_scopeLocalVarMap_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_scopeLocalVarMap_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_scopeLocalVarMap_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_scopeLocalVarMap_2E_element_3F_::description (String & ioString,
-                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + scopeLocalVarMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element_3F_ ("scopeLocalVarMap.element?",
-                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_scopeLocalVarMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element::GGS_internalRoutineMap_2E_element (void) :
-mProperty_lkey (),
-mProperty_mArgumentMap () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element::GGS_internalRoutineMap_2E_element (const GGS_internalRoutineMap_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mArgumentMap (inSource.mProperty_mArgumentMap) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element & GGS_internalRoutineMap_2E_element::operator = (const GGS_internalRoutineMap_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mArgumentMap = inSource.mProperty_mArgumentMap ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element GGS_internalRoutineMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                                   const GGS_routineArgumentMap & in_mArgumentMap,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_internalRoutineMap_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mArgumentMap = in_mArgumentMap ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_internalRoutineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element::GGS_internalRoutineMap_2E_element (const GGS_lstring & inOperand0,
-                                                                      const GGS_routineArgumentMap & inOperand1) :
-mProperty_lkey (inOperand0),
-mProperty_mArgumentMap (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_internalRoutineMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mArgumentMap.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_internalRoutineMap_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mArgumentMap.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_internalRoutineMap_2E_element::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @internalRoutineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mArgumentMap.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + internalRoutineMap.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap_2E_element ("internalRoutineMap.element",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_internalRoutineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_internalRoutineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @internalRoutineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element_3F_::GGS_internalRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element_3F_::GGS_internalRoutineMap_2E_element_3F_ (const GGS_internalRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_internalRoutineMap_2E_element_3F_ GGS_internalRoutineMap_2E_element_3F_::init_nil (void) {
-  GGS_internalRoutineMap_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_internalRoutineMap_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_internalRoutineMap_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_internalRoutineMap_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_internalRoutineMap_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_internalRoutineMap_2E_element_3F_::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + internalRoutineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap_2E_element_3F_ ("internalRoutineMap.element?",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_internalRoutineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_internalRoutineMap_2E_element_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element::GGS_routineArgumentMap_2E_element (void) :
-mProperty_lkey (),
-mProperty_mRoutineSignature (),
-mProperty_mIsFilePrivate () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element::GGS_routineArgumentMap_2E_element (const GGS_routineArgumentMap_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mRoutineSignature (inSource.mProperty_mRoutineSignature),
-mProperty_mIsFilePrivate (inSource.mProperty_mIsFilePrivate) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element & GGS_routineArgumentMap_2E_element::operator = (const GGS_routineArgumentMap_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mRoutineSignature = inSource.mProperty_mRoutineSignature ;
-  mProperty_mIsFilePrivate = inSource.mProperty_mIsFilePrivate ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element GGS_routineArgumentMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                       const GGS__5B_formalParameterSignatureElement_5D_ & in_mRoutineSignature,
-                                                                                       const GGS_bool & in_mIsFilePrivate,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_routineArgumentMap_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mRoutineSignature = in_mRoutineSignature ;
-  result.mProperty_mIsFilePrivate = in_mIsFilePrivate ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_routineArgumentMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element::GGS_routineArgumentMap_2E_element (const GGS_lstring & inOperand0,
-                                                                      const GGS__5B_formalParameterSignatureElement_5D_ & inOperand1,
-                                                                      const GGS_bool & inOperand2) :
-mProperty_lkey (inOperand0),
-mProperty_mRoutineSignature (inOperand1),
-mProperty_mIsFilePrivate (inOperand2) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_routineArgumentMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mRoutineSignature.isValid () && mProperty_mIsFilePrivate.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_routineArgumentMap_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mRoutineSignature.drop () ;
-  mProperty_mIsFilePrivate.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_routineArgumentMap_2E_element::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @routineArgumentMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRoutineSignature.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIsFilePrivate.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + routineArgumentMap.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap_2E_element ("routineArgumentMap.element",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineArgumentMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineArgumentMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @routineArgumentMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element_3F_::GGS_routineArgumentMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element_3F_::GGS_routineArgumentMap_2E_element_3F_ (const GGS_routineArgumentMap_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineArgumentMap_2E_element_3F_ GGS_routineArgumentMap_2E_element_3F_::init_nil (void) {
-  GGS_routineArgumentMap_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_routineArgumentMap_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_routineArgumentMap_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_routineArgumentMap_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_routineArgumentMap_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_routineArgumentMap_2E_element_3F_::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + routineArgumentMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap_2E_element_3F_ ("routineArgumentMap.element?",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineArgumentMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineArgumentMap_2E_element_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @[galgas3SyntaxExtensionAST]?
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ (const GGS__5B_galgas_33_SyntaxExtensionAST_5D_ & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::init_nil (void) {
-  GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS__5B_galgas_33_SyntaxExtensionAST_5D_ () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::description (String & ioString,
-                                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [galgas3SyntaxExtensionAST]? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ ("[galgas3SyntaxExtensionAST]?",
-                                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element::GGS_lexicalRoutineMap_2E_element (void) :
-mProperty_lkey (),
-mProperty_mLexicalRoutineFormalArgumentList (),
-mProperty_mErrorMessageList (),
-mProperty_tokenArgument () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element::GGS_lexicalRoutineMap_2E_element (const GGS_lexicalRoutineMap_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mLexicalRoutineFormalArgumentList (inSource.mProperty_mLexicalRoutineFormalArgumentList),
-mProperty_mErrorMessageList (inSource.mProperty_mErrorMessageList),
-mProperty_tokenArgument (inSource.mProperty_tokenArgument) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element & GGS_lexicalRoutineMap_2E_element::operator = (const GGS_lexicalRoutineMap_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mLexicalRoutineFormalArgumentList = inSource.mProperty_mLexicalRoutineFormalArgumentList ;
-  mProperty_mErrorMessageList = inSource.mProperty_mErrorMessageList ;
-  mProperty_tokenArgument = inSource.mProperty_tokenArgument ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element GGS_lexicalRoutineMap_2E_element::init_21__21__21__21_tokenArgument (const GGS_lstring & in_lkey,
-                                                                                                      const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & in_mLexicalRoutineFormalArgumentList,
-                                                                                                      const GGS__5B_string_5D_ & in_mErrorMessageList,
-                                                                                                      const GGS_bool & in_tokenArgument,
-                                                                                                      Compiler * inCompiler
-                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lexicalRoutineMap_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mLexicalRoutineFormalArgumentList = in_mLexicalRoutineFormalArgumentList ;
-  result.mProperty_mErrorMessageList = in_mErrorMessageList ;
-  result.mProperty_tokenArgument = in_tokenArgument ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element::GGS_lexicalRoutineMap_2E_element (const GGS_lstring & inOperand0,
-                                                                    const GGS__5B_lexicalRoutineFormalArgumentAST_5D_ & inOperand1,
-                                                                    const GGS__5B_string_5D_ & inOperand2,
-                                                                    const GGS_bool & inOperand3) :
-mProperty_lkey (inOperand0),
-mProperty_mLexicalRoutineFormalArgumentList (inOperand1),
-mProperty_mErrorMessageList (inOperand2),
-mProperty_tokenArgument (inOperand3) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_lexicalRoutineMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mLexicalRoutineFormalArgumentList.isValid () && mProperty_mErrorMessageList.isValid () && mProperty_tokenArgument.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineMap_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mLexicalRoutineFormalArgumentList.drop () ;
-  mProperty_mErrorMessageList.drop () ;
-  mProperty_tokenArgument.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineMap_2E_element::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lexicalRoutineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mLexicalRoutineFormalArgumentList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mErrorMessageList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_tokenArgument.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + lexicalRoutineMap.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element ("lexicalRoutineMap.element",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_lexicalRoutineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @lexicalRoutineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element_3F_::GGS_lexicalRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element_3F_::GGS_lexicalRoutineMap_2E_element_3F_ (const GGS_lexicalRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalRoutineMap_2E_element_3F_ GGS_lexicalRoutineMap_2E_element_3F_::init_nil (void) {
-  GGS_lexicalRoutineMap_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_lexicalRoutineMap_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_lexicalRoutineMap_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineMap_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_lexicalRoutineMap_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineMap_2E_element_3F_::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + lexicalRoutineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element_3F_ ("lexicalRoutineMap.element?",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_lexicalRoutineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element (void) :
-mProperty_lkey (),
-mProperty_mNonTerminalIndex () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element (const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mNonTerminalIndex (inSource.mProperty_mNonTerminalIndex) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element & GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::operator = (const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mNonTerminalIndex = inSource.mProperty_mNonTerminalIndex ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                                                                                       const GGS_u_33__32_ & in_mNonTerminalIndex,
-                                                                                                                                       Compiler * inCompiler
-                                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mNonTerminalIndex = in_mNonTerminalIndex ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element (const GGS_lstring & inOperand0,
-                                                                                                                          const GGS_u_33__32_ & inOperand1) :
-mProperty_lkey (inOperand0),
-mProperty_mNonTerminalIndex (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mNonTerminalIndex.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mNonTerminalIndex.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::description (String & ioString,
-                                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @unusedNonTerminalSymbolMapForGrammarAnalysis.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mNonTerminalIndex.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + unusedNonTerminalSymbolMapForGrammarAnalysis.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element ("unusedNonTerminalSymbolMapForGrammarAnalysis.element",
-                                                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @unusedNonTerminalSymbolMapForGrammarAnalysis.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ (const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::init_nil (void) {
-  GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::description (String & ioString,
-                                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + unusedNonTerminalSymbolMapForGrammarAnalysis.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ ("unusedNonTerminalSymbolMapForGrammarAnalysis.element?",
-                                                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (void) :
-mProperty_lkey (),
-mProperty_mTerminalIndex () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mTerminalIndex (inSource.mProperty_mTerminalIndex) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::operator = (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mTerminalIndex = inSource.mProperty_mTerminalIndex ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                                                                       const GGS_u_33__32_ & in_mTerminalIndex,
-                                                                                                                       Compiler * inCompiler
-                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_terminalSymbolsMapForGrammarAnalysis_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mTerminalIndex = in_mTerminalIndex ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (const GGS_lstring & inOperand0,
-                                                                                                          const GGS_u_33__32_ & inOperand1) :
-mProperty_lkey (inOperand0),
-mProperty_mTerminalIndex (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mTerminalIndex.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mTerminalIndex.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::description (String & ioString,
-                                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @terminalSymbolsMapForGrammarAnalysis.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTerminalIndex.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + terminalSymbolsMapForGrammarAnalysis.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element ("terminalSymbolsMapForGrammarAnalysis.element",
-                                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_terminalSymbolsMapForGrammarAnalysis_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @terminalSymbolsMapForGrammarAnalysis.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::init_nil (void) {
-  GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_terminalSymbolsMapForGrammarAnalysis_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::description (String & ioString,
-                                                                           const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + terminalSymbolsMapForGrammarAnalysis.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ ("terminalSymbolsMapForGrammarAnalysis.element?",
-                                                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ ;
 }
 

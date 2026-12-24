@@ -27,7 +27,7 @@ final class @applicationPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func typeKind () -> @typeKindEnum {
-    result = .packageType
+    result = .nameSpaceType
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

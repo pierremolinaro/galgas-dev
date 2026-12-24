@@ -358,7 +358,7 @@ GGS__5B_string_5D_ GGS_application::class_func_keywordListForIdentifier (const G
                                                                          COMMA_LOCATION_ARGS) {
   GGS__5B_string_5D_ result ;
   if (inIdentifier.isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     GenericUniqueArray <String> list ;
     bool found = false ;
     LexiqueIntrospection::getKeywordListForIdentifier (inIdentifier.stringValue(), found, list) ;

@@ -207,7 +207,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       !?instanceMethodMap,
       !acceptSetters: true
     )
-    let features = @typeFeatures.generateDescriptionGetterUtilityMethod 
+    let features = @typeFeatures.generateDescriptionGetterUtilityMethod
  //--- Enter in type map
     let typeDefinition = @unifiedTypeDefinition (
       !typeName: self.mFilewrapperName,
@@ -215,7 +215,7 @@ final class @filewrapperDeclarationAST : @semanticDeclarationAST {
       !isConcrete: true,
       !isFinal: true,
       !superType: .null,
-      !typeKind: .packageType,
+      !typeKind: .nameSpaceType,
       !supportArrayLiteral: false,
       !allTypedPropertyList: [],
       !propertyMap: @(),
@@ -393,9 +393,8 @@ class GGS_#(!FILEWRAPPER_NAME.identifierRepresentation)# final {
 //   Filewrapper #(!FILEWRAPPER_NAME)#
 //--------------------------------------------------------------------------------------------------
 
-#(!filewrapperImplementation)#
-
-//--------------------------------------------------------------------------------------------------
+#(!filewrapperImplementation
+)#//--------------------------------------------------------------------------------------------------
 
 GGS_filewrapper GGS_#(!TYPE_IDENTIFIER)#::class_func_contents (UNUSED_LOCATION_ARGS) {
   return GGS_filewrapper (gWrapperDirectory_0_#(!TYPE_IDENTIFIER)#) ;

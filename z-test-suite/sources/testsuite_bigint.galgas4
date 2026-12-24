@@ -272,12 +272,12 @@ proc testsuite_bigint_type() {
   println ((~  0x1234).hexString) // -0x1235
   println ((~ -0x1234).hexString) // 0x1233
   println ("--- bitAtIndex")
-  println ((0x1234).bitAtIndex (7).ocString) // NO
-  println ((0x1234).bitAtIndex (5).ocString) // YES
-  println ((0x1234).bitAtIndex (25).ocString) // NO
-  println ((-0x1234).bitAtIndex (7).ocString) // YES
-  println ((-0x1234).bitAtIndex (5).ocString) // NO
-  println ((-0x1234).bitAtIndex (25).ocString) // YES
+  println ((0x1234).bitAtIndex (7).string) // NO
+  println ((0x1234).bitAtIndex (5).string) // YES
+  println ((0x1234).bitAtIndex (25).string) // NO
+  println ((-0x1234).bitAtIndex (7).string) // YES
+  println ((-0x1234).bitAtIndex (5).string) // NO
+  println ((-0x1234).bitAtIndex (25).string) // YES
   println ("--- setBitAtIndex")
   var b = 0x1234
   !?b.setBitAtIndex (true, 14)

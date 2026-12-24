@@ -307,7 +307,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "keyList",
       !returnedTypeName: "[lstring]",
-      !hasCompilerArgument: true
+      !hasCompilerArgument: false
     )
     enterBaseGetterWithArgument (
       !?getterMap,
@@ -514,10 +514,11 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.mMapTypeName),
       emptyArgumentList,
-      !hasCompilerArgument: true
+      !hasCompilerArgument: false
     )
   //--- Features
     var features = @typeFeatures.doNotGenererateObjectCompare
+      | .generateDescriptionGetterDeclaration
     if self.equatable then
       features |= .equatable
     end
@@ -553,8 +554,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--- Read subcripts
     var @readSubscriptMap readSubcriptMap = @()
     let [@functionSignatureElement] argumentTypeList = [@("".nowhere, stringTypeIndex, "inKey", true)]
-    !?readSubcriptMap.insertKey
-      (@(argumentTypeList.subcriptSignature, .nowhere),
+    !?readSubcriptMap.insertKey (
+      @(argumentTypeList.subcriptSignature, .nowhere),
       argumentTypeList,
       optionalElementTypeEntry
     )
@@ -599,8 +600,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis
-    (?![@lstring] ioUsefulnessRootEntities,
+  override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
     ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
     let @string _inProductDirectory,
     let @semanticContext _inSemanticContext,
@@ -993,10 +993,27 @@ GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TY
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (LOCATION_ARGS) {
   GGS_#(!TYPE_IDENTIFIER)# result ;
   result.build (THERE) ;
   return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1064,11 +1081,10 @@ GGS_location GGS_#(!TYPE_IDENTIFIER)#::getter_locationForKey (#(?^)#const GGS_st
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_#(!TYPE_IDENTIFIER)#::getter_keyList (#(?^)#Compiler * inCompiler
-      #(!^)#COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_#(!TYPE_IDENTIFIER)#::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;

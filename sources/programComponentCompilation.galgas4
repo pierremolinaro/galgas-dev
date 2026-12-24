@@ -126,7 +126,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
       labelMap.searchKey ("".nowhere, ?let startSymbolFormalArgumentList)
       if src.mPerformParsing then
         for startSymbolFormalArgument in startSymbolFormalArgumentList do
-          switch startSymbolFormalArgument.mFormalArgumentPassingMode 
+          switch startSymbolFormalArgument.mFormalArgumentPassingMode
           case argumentConstantIn, argumentVarIn, argumentInOut :
             error src.mProcedureName : "the grammar start symbol should only have out formal parameters"
           case argumentOut :
@@ -157,7 +157,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
       let grammarUsefulnessName = grammarNameForUsefulEntitiesGraph (src.mGrammar)
       ioUsefulnessRootEntities ++= grammarUsefulnessName
 //      !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: grammarUsefulnessName)
-    //---  
+    //---
       buildRuleGenerationArray ++= @(
         src.mSourceExtension.string,
         src.mGrammar.string,
@@ -167,7 +167,7 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
         startSymbolFormalArgumentList
       )
     end
-  end 
+  end
 //----------- Build Implementation File
   var @stringset inclusionSet = @()
   var beforeAfterRulesString = ""
@@ -217,7 +217,7 @@ private func programFileImplementation (?@string BEFORE_AFTER_RULE_IMPLEMENTATIO
 #include "F_DisplayException.h"
 
 //--------------------------------------------------------------------------------------------------
-//                      print_tool_help_message                                                  
+//                      print_tool_help_message
 //--------------------------------------------------------------------------------------------------
 
 static void print_tool_help_message (void) {
@@ -231,11 +231,11 @@ static const std::initializer_list <const char *> kSourceFileExtensions = {
 for buildRule in BUILD_RULE_ARRAY
 do
   )#  #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark
-between 
+between
   )#,\n#(
 end
 )#
-} ;    
+} ;
 #(
 for buildRule in BUILD_RULE_ARRAY do
 )#
@@ -301,7 +301,7 @@ const char * projectVersionString (void) {
 
 #(!BEFORE_AFTER_RULE_IMPLEMENTATION_STRING
 )#//--------------------------------------------------------------------------------------------------
-//   MAIN FOR LIBPM                                          
+//   MAIN FOR LIBPM
 //--------------------------------------------------------------------------------------------------
 
 int mainForLIBPM (int inArgc, const char * inArgv []) {
@@ -337,46 +337,9 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
 #(if BUILD_RULE_ARRAY.count > 0 then
 )#        int r = 0 ;
         #(
-          for buildRule in BUILD_RULE_ARRAY do (IDX)
+          for buildRule in BUILD_RULE_ARRAY do
             )#if (fileExtension == #(!buildRule.mSourceFileExtension.utf8RepresentationEscapingQuestionMark)#) {\n#(
             )#          buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
-            if buildRule.mGrammarName == "" then
-            )#          /* switch (executionMode ()) {\n#(
-            )#          case kExecutionModeNormal :\n#(
-            )#            routine_#(!("programRule_" + IDX.string).identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeLexicalAnalysisOnly :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=lexical-only\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeSyntaxAnalysisOnly :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=syntax-only\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeIndexing :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=indexing\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeLatex :\n#(
-            )#            commonCompiler->onTheFlyRunTimeError ("Cannot handle \\"--mode=latex\\" option: no grammar in program RULE" COMMA_HERE) ;\n#(
-            )#            break ;\n#(
-            )#          } */\n#(
-            else
-            )#          /* switch (executionMode ()) {\n#(
-            )#          case kExecutionModeNormal :\n#(
-            )#            routine_#(!("programRule_" + IDX.string).identifierRepresentation)# (sourceFilePath, commonCompiler COMMA_HERE) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeLexicalAnalysisOnly :\n#(
-            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeSyntaxAnalysisOnly :\n#(
-            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeIndexing :\n#(
-            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
-            )#            break ;\n#(
-            )#          case kExecutionModeLatex :\n#(
-            )#            cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;\n#(
-            )#            break ;\n#(
-            )#          } */\n#(
-            end
           between )#        }else #(
           end
 )#        }else{

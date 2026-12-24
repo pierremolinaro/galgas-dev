@@ -33,6 +33,19 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  override func getSupportedOperatorFlags () -> @typeFeatures {
+    result = .generateDescriptionGetterUtilityMethod | .prefixPlusOperator | .prefixMinusOperator |
+               .infixAddOperator | .infixSubOperator | .infixMulOperator | .infixDivOperator |
+               .infixShiftOperator | .infixModOperator |
+               .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixTildeOperator |
+               .comparable | .equatable |
+               .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression |
+               .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
+      | .generateDescriptionGetterDeclaration
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   override proc getClassFunctionMap (?!@unifiedTypeMap ioUnifiedTypeMap,
                                      !@classFunctionMap outMap) {
     outMap = @()
@@ -293,18 +306,6 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
       !returnedTypeName:"[u64]",
       !hasCompilerArgument:false
     )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .generateDescriptionGetterUtilityMethod | .prefixPlusOperator | .prefixMinusOperator |
-               .infixAddOperator | .infixSubOperator | .infixMulOperator | .infixDivOperator |
-               .infixShiftOperator | .infixModOperator |
-               .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixTildeOperator |
-               .comparable | .equatable |
-               .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression |
-               .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

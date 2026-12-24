@@ -72,6 +72,22 @@ ComparisonResult GGS_data::objectCompare (const GGS_data & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS_data::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (isValid ()) {
+    s.appendSigned (mData.count ()) ;
+    s.appendCString (" element") ;
+    if (mData.count () > 1) {
+      s.appendCString ("s") ;
+    }
+  }else{
+    s.appendCString ("<not built>") ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void GGS_data::description (String & ioString,
                             const int32_t /* inIndentation */) const {
   ioString.appendCString ("<@data:") ;

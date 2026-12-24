@@ -285,8 +285,8 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation (let @unifiedTypeMap _inTypeMap,
-                                                ?!@stringset ioInclusionSet,
-                                                !@string outImplementation) {
+                                              ?!@stringset ioInclusionSet,
+                                              !@string outImplementation) {
     for entry in self.mExtensionGetterFormalParameterList do
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end

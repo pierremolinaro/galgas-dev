@@ -27,7 +27,7 @@ final class @timerPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func initializers () -> [@initializerDescriptionAST] {
-    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: true)
+    let defaultInitializer = @initializerDescriptionAST (!args: [], !hasCompilerArg: false)
     result = [defaultInitializer]
   }
 
@@ -35,6 +35,7 @@ final class @timerPredefinedTypeAST : @predefinedTypeAST {
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .generateDescriptionGetterUtilityMethod
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

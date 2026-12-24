@@ -296,6 +296,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     )
   //--- Features
     var features = @typeFeatures.generateDescriptionGetterUtilityMethod
+      | .generateDescriptionGetterDeclaration
   //--- Comparison
     switch self.comparison
     case none :
@@ -677,6 +678,18 @@ GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_is#(!cst.name.capitalizingFirstCharact
 end
 
 )#//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
 #(                                       !^)#const int32_t #(

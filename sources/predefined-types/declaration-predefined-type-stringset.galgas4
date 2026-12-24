@@ -62,7 +62,7 @@ final class @stringsetPredefinedTypeAST : @predefinedTypeAST {
       | .infixAndOperator | .infixOrOperator
       | .generateDescriptionGetterUtilityMethod | .plusAssignOperatorWithExpression
       | .equatable | .comparable
-      | .generateCopyConstructorAndAssignmentOperator
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -299,6 +299,10 @@ class GGS_stringset final : public AC_GALGAS_root {
 
 //--------------------------------- Default constructor
   public: GGS_stringset (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS_stringset (const GGS_stringset & inSource) ;
+  public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
 
 //--------------------------------- Virtual constructor
   public: virtual ~ GGS_stringset (void) = default ;

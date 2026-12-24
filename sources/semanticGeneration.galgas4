@@ -359,7 +359,7 @@ proc generateExtensionGetter (let @string inFunctionCppRepresentationName,
                                 let @string inCompilerTypeName,
                                 let @unifiedTypeMapEntry inResultType,
                                 let @string inResultVariableCppName,
-                                !@string outGeneratedCode ) {
+                                !@string outGeneratedCode) {
   outGeneratedCode = ""
   inResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Build unused variable set
@@ -592,12 +592,6 @@ if CLASS_FUNC_MAP.count > 0 then
   end
 end
 
-if SUPPORTED_OPERATORS.contains (.generateCopyConstructorAndAssignmentOperator) then
-)#//--------------------------------- Handle copy
-  public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
-  public: GGS_#(!TYPE_IDENTIFIER)# & operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;\n\n#(
-end
-
 if SUPPORTED_OPERATORS.contains (.infixShiftOperator) then
   )#//--------------------------------- << and >> shift operators\n#(
   )#  public: GGS_#(!TYPE_IDENTIFIER)# left_shift_operation (#(?^)#const class GGS_u_33__32_ inShiftOperand,\n#(
@@ -767,7 +761,12 @@ end
 if SUPPORTED_OPERATORS.contains (.generateDescriptionGetterUtilityMethod) then
   )#//--------------------------------- Implementation of func 'description'\n#(
   )#  public: void description (String & ioString,\n#(
-  )#                            const int32_t inIndentation) const override ;\n#(
+  )#                            const int32_t inIndentation) const override ;\n\n#(
+end
+
+if SUPPORTED_OPERATORS.contains (.generateDescriptionGetterDeclaration) then
+  )#//--------------------------------- 'description' getter\n#(
+  )#  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;\n\n#(
 end
 
 if SUPPORTED_OPERATORS.generateCppObjectComparison, not SUPPORTED_OPERATORS.contains (.doNotGenererateObjectCompare) then
@@ -1058,7 +1057,7 @@ const GALGAS_TypeDescriptor * GGS_#(!TYPE_IDENTIFIER)#::staticTypeDescriptor (vo
 
 override func @semanticTypeForGeneration.appendTypeGenericImplementation () -> @string {
   let selfTypeDefinition = self.mSelfTypeEntry.definition
-  if selfTypeDefinition.typeKind == .packageType then
+  if selfTypeDefinition.typeKind == .nameSpaceType then
     result = ""
   else
     result = genericTypeImplementation (

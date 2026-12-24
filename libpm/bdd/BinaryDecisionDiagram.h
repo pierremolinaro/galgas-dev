@@ -150,11 +150,11 @@ class BinaryDecisionDiagram final {
 
 //--- Get nth BDD value
   public: BinaryDecisionDiagram getNthBDD (const uint64_t inNthBDDvalue,
-                            const uint32_t inVariableCount) const ;
+                                           const uint32_t inVariableCount) const ;
 
 //--- Get BDD range in 'inOperand' BDD
   public: uint64_t getBDDrange (const BinaryDecisionDiagram & inOperand,
-                               const uint32_t inVariableCount) const ;
+                                const uint32_t inVariableCount) const ;
 
 //--- Get BDD absolute value
   public: uint64_t getBDDabsoluteValue (const uint32_t inVariableCount) const ;

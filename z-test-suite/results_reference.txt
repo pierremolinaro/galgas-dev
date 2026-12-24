@@ -133,51 +133,37 @@ Delete Test Done
   do '7' (idx: 6)
   do '8' (idx: 7)
 *************************************** begin of list direct access
-<@string:"a">
-<@string:"b">
-<@string:"c">
-<@string:"d">
-<array [@string], 4 objects>
+a
+b
+c
+d
+4 elements
 --- test .= operator on list
-<@string:"d">
+d
 *************************************** begin of list compare
-<@bool:true>
+true
 *************************************** begin of collection value
-<array [@string], 5 objects>
-<array [@string], 5 objects>
+5 elements
+5 elements
 *************************************** begin of sorted list test
   index 0 : d
   index 1 : c
   index 2 : b
   index 3 : a
 *************************************** begin of struct logging
-<struct @structTest:<@string:"az">, <@u32:34>>
+@structTest
 *************************************** begin of map
-<map @aMap (1 object):
-|-at 0: key 'g'
-| | value:<@u32:37>>
-<map @aMap (1 object):
-|-at 0: key 'g'
-| | value:<@u32:56>>
-<map @aMap (0 object):
-|  override #1 (1 object):
-|-at 0: key 'g'
-| | value:<@u32:56>>
-<@u32:56>
-<map @aMap (1 object):
-|-at 0: key 'g'
-| | value:<@u32:11>
-|  override #1 (1 object):
-|-at 0: key 'g'
-| | value:<@u32:56>>
-<@u32:11>
-<map @aMap (1 object):
-|-at 0: key 'g'
-| | value:<@u32:56>>
-levelCount<@u32:1>
-hasKeyAtLevel<@bool:true>
-hasKeyAtLevel<@bool:false>
-<@location:nowhere:1:1>
+1 element
+1 element
+0 element
+56
+1 element
+11
+1 element
+levelCount 1
+hasKeyAtLevel true
+hasKeyAtLevel false
+nowhere:1:1
   key 'A', value: 1
   key 'B', value: 2
   key 'C', value: 3
@@ -229,41 +215,42 @@ hasKeyAtLevel<@bool:false>
   key 'y', value: 49
   key 'z', value: 50
 *************************************** begin of function test
-<@u32:5>
-<@u32:5>
+5
+5
 *************************************** begin of extension reader test
-<@string:"-3-4-4">
+@B_B
+-3-4-4
 Carré de 9: 81
 *************************************** begin of extension procs
 2
 *************************************** begin of extension setter test
-<@u32:3>
-<@TestExtensionSetter:[@TestExtensionSetter:<@u32:3>, <@string:"Hello World">]>
+3
+@TestExtensionSetter
 Appel @inheritedClassForTypeCastInSetterCall unSetter
 *************************************** begin of mutating proc test
 v = 179
 v = 183
 v = 752
 *************************************** begin of type extension test
-Square of 7<@u64:49>
-Sum 1 + 2 + 3 + 4<@u32:10>
-Hello !<@string:"Hello !">
-<@u64:49>
-<@u32:10>
-<@string:"Hello !">
-<struct @lstring:<@string:"Hello3">, <@location:nowhere:1:1>>
-<array [@u_33__32_], 5 objects>
+Square of 749
+Sum 1 + 2 + 3 + 4 = 10
+Hello !Hello !
+49
+10
+Hello !
+@lstring
+5 elements
 *************************************** begin of string test
-<@string:"echo accentué">
-<@string:"accentué
-">
+echo accentué
+accentué
+
 *************************************** begin of range test
-<@string:"Range [4, 3] enumeration: 4 5 6">
-<@string:"Range [4, 3] reverse enumeration: 6 5 4">
+Range [4, 3] enumeration: 4 5 6
+Range [4, 3] reverse enumeration: 6 5 4
 *************************************** begin of extern type test
-<@complex:1, -1>
-real<@f64:1>
-imaginary<@f64:-1>
+{1, -1}
+real 1
+imaginary -1
 *************************************** begin of @bigint test
 --- construction
 0
@@ -377,12 +364,12 @@ imaginary<@f64:-1>
 -0x1235
 0x1233
 --- bitAtIndex
-NO
-YES
-NO
-YES
-NO
-YES
+false
+true
+false
+true
+false
+true
 --- setBitAtIndex
 0x5234
 0x10000005234
@@ -404,7 +391,5 @@ PGCD = 8936582237915716659950962253358945635793453256935559
 7
 5
 *************************************** end of reference classe test
-<map @myMap (1 object):
-|-at 0: key 'var'
-| | value:<@string:"Hello">>
+1 element
 No warning, no error.

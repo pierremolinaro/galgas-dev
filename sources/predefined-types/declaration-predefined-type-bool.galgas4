@@ -29,6 +29,7 @@ final class @boolPredefinedTypeAST : @predefinedTypeAST {
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixNotOperator
       | .generateDescriptionGetterUtilityMethod | .equatable | .comparable
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -79,23 +80,16 @@ class GGS_bool final : public AC_GALGAS_root {
     enterBaseFinalGetterWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !getterName:"cString",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:false
+      !getterName: "string",
+      !returnedTypeName: "string",
+      !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
-      !getterName:"ocString",
-      !returnedTypeName:"string",
-      !hasCompilerArgument:false
-    )
-    enterBaseFinalGetterWithoutArgument (
-      !?outMap,
-      !?ioUnifiedTypeMap,
-      !getterName:"u32",
-      !returnedTypeName:"u32",
-      !hasCompilerArgument:false
+      !getterName: "u32",
+      !returnedTypeName: "u32",
+      !hasCompilerArgument: false
     )
     enterBaseFinalGetterWithoutArgument (
       !?outMap,

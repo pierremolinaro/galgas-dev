@@ -32,6 +32,7 @@ final class @doublePredefinedTypeAST : @predefinedTypeAST {
       | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
       | .plusAssignOperatorWithExpression | .minusAssignOperatorWithExpression
       | .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
+      | .generateDescriptionGetterDeclaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

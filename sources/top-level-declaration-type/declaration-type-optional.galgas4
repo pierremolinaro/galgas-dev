@@ -46,8 +46,7 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext
-    (?!@equatableExtensionMap ioEquatableExtensionMap,
+  override proc enterDeclarationInSemanticContext (?!@equatableExtensionMap ioEquatableExtensionMap,
     let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
     let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
     let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
@@ -93,7 +92,7 @@ final class @optionalTypeDeclarationAST : @semanticDeclarationAST {
   //--- unwrapped type index
     !?ioTypeMap.makeEntry (self.unwrappedTypeName, ?let unwrappedType)
   //--- features
-    var features = @typeFeatures ()
+    var features = @typeFeatures.generateDescriptionGetterDeclaration
     if unwrappedType.definition.features.contains ((.equatable | .comparable | .referenceEquatable)) then
       features |= .equatable
     end
@@ -369,6 +368,24 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 #(
 end
 )#//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
      #(!^)#const int32_t inIndentation) const {

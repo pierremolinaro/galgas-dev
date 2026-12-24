@@ -972,7 +972,7 @@ void Lexique_#(!LEXIQUE_IDENTIFIER)#::enterToken (cTokenFor_#(!LEXIQUE_IDENTIFIE
 //--------------------------------------------------------------------------------------------------
 
  GGS__5B_string_5D_ Lexique_#(!LEXIQUE_IDENTIFIER)#::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (THERE) ;
 #(for terminal in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList
   do )#  result.plusPlusAssignOperation (GGS_string (#(!terminal.mTerminalName.string.utf8RepresentationEscapingQuestionMark)#) COMMA_HERE) ;\n#(
   end
@@ -1147,7 +1147,7 @@ end
       false, // Default
 #(
 for terminal in LEXIQUE_ANALYSIS_CONTEXT.mTerminalList do (idx)
-  )#      #(!terminal.atomicSelection.cString)#, // #(!(idx+1).string)# : #(!LEXIQUE_CLASS_NAME)#_1_#(!terminal.mTerminalName.string.identifierRepresentation)#\n#(
+  )#      #(!terminal.atomicSelection.string)#, // #(!(idx+1).string)# : #(!LEXIQUE_CLASS_NAME)#_1_#(!terminal.mTerminalName.string.identifierRepresentation)#\n#(
 end
 )#      false // #(!(LEXIQUE_ANALYSIS_CONTEXT.mTerminalList.count +1).string)# : #(!LEXIQUE_CLASS_NAME)#_2_ERROR
     ]

@@ -29,6 +29,7 @@ func @u32.carré () -> @u32 {
 proc testsuite_extension_readers() {
   println ("*************************************** begin of extension reader test")
   let @B_B b = @()
+  println (b.description)
   let @string s = b.otherReader (2, "-")
   println (s.description)
   if false then

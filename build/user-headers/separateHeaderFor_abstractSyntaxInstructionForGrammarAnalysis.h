@@ -66,7 +66,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
                                                             COMMA_LOCATION_ARGS) ;
 
 //--- Attribute accessors
-//--- Description
+//--- Description (old)
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override = 0 ;
 

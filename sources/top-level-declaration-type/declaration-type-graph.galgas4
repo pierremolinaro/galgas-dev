@@ -418,7 +418,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
     !?initializerMap.insertKey (
       @(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
       constructorPropertyTypeList,
-      !hasCompilerArgument: true
+      !hasCompilerArgument: false
     )
   //--- Add Extensions
     addExtensions (
@@ -437,6 +437,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
     var features = @typeFeatures.doNotGenererateObjectCompare
+      | .generateDescriptionGetterDeclaration
     handleEquatableComparableExtension (
       !?ioEquatableExtensionMap,
       self.mGraphTypeName,
@@ -815,6 +816,8 @@ class SharedGraph_#(!TYPE_IDENTIFIER)# : public SharedObject {
                                           COMMA_LOCATION_ARGS) const ;
 
 //--- Internal methods
+  public: String description (void) const ;
+
   public: void description (String & ioString,
                             const int32_t inIndentation) const ;
 
@@ -966,6 +969,26 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::copyFrom (const SharedGraph_#(!TYPE_IDENT
 
 //--------------------------------------------------------------------------------------------------
 
+String SharedGraph_#(!TYPE_IDENTIFIER)#::description (void) const {
+  String s ;
+  const uint32_t n = mDirectedGraph.nodeCount () ;
+  s.appendUnsigned (n) ;
+  s.appendCString (" node") ;
+  if (n > 1) {
+    s.appendCString ("s") ;
+  }
+  const uint32_t edgeCount = mDirectedGraph.edgeCount () ;
+  s.appendCString (", ") ;
+  s.appendUnsigned (edgeCount) ;
+  s.appendCString (" edge") ;
+  if (edgeCount > 1) {
+    s.appendCString ("s") ;
+  }
+  return s ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 void SharedGraph_#(!TYPE_IDENTIFIER)#::description (String & ioString,
                                 const int32_t /* inIndentation */) const {
   ioString.appendCString (" (") ;
@@ -1028,6 +1051,18 @@ GGS_#(!TYPE_IDENTIFIER)# & GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TY
 
 void GGS_#(!TYPE_IDENTIFIER)#::makeNewEmptyGraph (LOCATION_ARGS) {
   macroMyNew (mSharedGraph, SharedGraph_#(!TYPE_IDENTIFIER)# (THERE)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = mSharedGraph->description () ;
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1162,7 +1197,7 @@ GGS_location SharedGraph_#(!TYPE_IDENTIFIER)#::locationForKey (const String & in
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!STRING_ARRAY_TYPE.identifierRepresentation)# SharedGraph_#(!TYPE_IDENTIFIER)#::keyList (void) const {
-  GGS_#(!STRING_ARRAY_TYPE.identifierRepresentation)# result = GGS_#(!STRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  GGS_#(!STRING_ARRAY_TYPE.identifierRepresentation)# result = GGS_#(!STRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<mNodeArray.count () ; i++) {
     result.plusPlusAssignOperation (mNodeArray (i COMMA_HERE)->mKey COMMA_HERE) ;
   }
@@ -1188,7 +1223,7 @@ GGS_#(!STRING_ARRAY_TYPE.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::ge
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# SharedGraph_#(!TYPE_IDENTIFIER)#::lkeyList (void) const {
-  GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# result = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# result = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<mNodeArray.count () ; i++) {
     const GraphNode_#(!TYPE_IDENTIFIER)# * p = mNodeArray (i COMMA_HERE) ;
     GGS_location loc = p->mDefinitionLocation ;
@@ -1722,7 +1757,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::edges (GGS__5B_stringString_5D_ & ioList)
 GGS__5B_stringString_5D_ GGS_#(!TYPE_IDENTIFIER)#::getter_edges (LOCATION_ARGS) const {
   GGS__5B_stringString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_stringString_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_stringString_5D_::init (THERE) ;
     mSharedGraph->edges (result) ;
   }
   return result ;
@@ -1781,7 +1816,7 @@ static void buildUndefinedNodeKeyList (const GraphNode_#(!TYPE_IDENTIFIER)# * in
 GGS__5B_string_5D_ GGS_#(!TYPE_IDENTIFIER)#::getter_undefinedNodeKeyList (LOCATION_ARGS) const {
   GGS__5B_string_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+    result = GGS__5B_string_5D_::init (THERE) ;
     buildUndefinedNodeKeyList (mSharedGraph->root (), result) ;
   }
   return result ;
@@ -1800,7 +1835,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalFindCircularities (GGS_#(!ASSOCIA
   GenericUniqueArray <uint32_t> nodeArray ; mDirectedGraph.getNodesInvolvedInCircularities (nodeArray) ;
 //--- Add nodes
   outInfoList.removeAll () ;
-  outNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<nodeArray.count () ; i++) {
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -1836,7 +1871,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalNodesWithNoPredecessor (GGS_#(!AS
   GenericUniqueArray <uint32_t> nodeArray ; mDirectedGraph.getNodesWithNoPredecessor (nodeArray) ;
 //--- Add nodes
   outInfoList.removeAll () ;
-  outNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<nodeArray.count () ; i++) {
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -1872,7 +1907,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalNodesWithNoSuccessor (GGS_#(!ASSO
   GenericUniqueArray <uint32_t> nodeArray ; mDirectedGraph.getNodesWithNoSuccessor (nodeArray) ;
 //--- Add nodes
   outInfoList.removeAll () ;
-  outNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<nodeArray.count () ; i++) {
     const uint32_t nodeIndex = nodeArray (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -1912,7 +1947,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalTopologicalSort (GGS_#(!ASSOCIATE
   mDirectedGraph.topologicalSort (sortedNodes, unsortedNodes) ;
 //--- Add sorted nodes
   outSortedList.removeAll () ;
-  outSortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outSortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<sortedNodes.count () ; i++) {
     const uint32_t nodeIndex = sortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -1924,7 +1959,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalTopologicalSort (GGS_#(!ASSOCIATE
   }
 //--- Add unsorted nodes
   outUnsortedList.removeAll () ;
-  outUnsortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outUnsortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<unsortedNodes.count () ; i++) {
     const uint32_t nodeIndex = unsortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -1982,7 +2017,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalDepthFirstTopologicalSort (GGS_#(
   mDirectedGraph.depthFirstTopologicalSort (sortedNodes, unsortedNodes) ;
 //--- Add sorted nodes
   outSortedList.removeAll () ;
-  outSortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outSortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<sortedNodes.count () ; i++) {
     const uint32_t nodeIndex = sortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -1994,7 +2029,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::internalDepthFirstTopologicalSort (GGS_#(
   }
 //--- Add unsorted nodes
   outUnsortedList.removeAll () ;
-  outUnsortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_HERE) ;
+  outUnsortedNodeKeyList = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (HERE) ;
   for (int32_t i=0 ; i<unsortedNodes.count () ; i++) {
     const uint32_t nodeIndex = unsortedNodes (i COMMA_HERE) ;
     const GraphNode_#(!TYPE_IDENTIFIER)# * nodePtr = mNodeArray ((int32_t) nodeIndex COMMA_HERE) ;
@@ -2064,7 +2099,7 @@ static void buildUndefinedNodeReferenceList (const GraphNode_#(!TYPE_IDENTIFIER)
 GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::getter_undefinedNodeReferenceList (LOCATION_ARGS) const {
   GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# result ;
   if (isValid ()) {
-    result = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (nullptr COMMA_THERE) ;
+    result = GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)#::init (THERE) ;
     buildUndefinedNodeReferenceList (mSharedGraph->root (), result) ;
   }
   return result ;
@@ -2145,7 +2180,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::removeEdgesToDominators (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (LOCATION_ARGS) {
   GGS_#(!TYPE_IDENTIFIER)# result ;
   result.makeNewEmptyGraph (THERE) ;
   return result ;
@@ -2262,11 +2297,13 @@ GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# GGS_#(!TYPE_IDENTIFIER)#::g
                                         #(!^)#COMMA_LOCATION_ARGS) const {
   GGS_#(!LSTRING_ARRAY_TYPE.identifierRepresentation)# result ;
   GGS_#(!TYPE_IDENTIFIER)# resultingGraph ;
-  subGraph (resultingGraph,
-            inStartKeyList,
-            inNodesToExclude,
-            inCompiler
-            COMMA_THERE) ;
+  subGraph (
+    resultingGraph,
+    inStartKeyList,
+    inNodesToExclude,
+    inCompiler
+    COMMA_THERE
+  ) ;
   if (resultingGraph.isValid ()) {
     result = resultingGraph.getter_lkeyList (THERE) ;
   }

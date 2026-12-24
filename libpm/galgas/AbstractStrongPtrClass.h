@@ -12,10 +12,6 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class PtrWeakReferenceProxy ;
-
-//--------------------------------------------------------------------------------------------------
-
 class AbstractStrongPtrClass : public AbstractPtrClass {
 //--- Properties
   #ifndef DO_NOT_GENERATE_CHECKINGS
@@ -33,8 +29,8 @@ class AbstractStrongPtrClass : public AbstractPtrClass {
   private: AbstractStrongPtrClass (const AbstractStrongPtrClass &) = delete ;
   private: AbstractStrongPtrClass & operator = (const AbstractStrongPtrClass &) = delete ;
 
-//--- Friend
-  friend class PtrWeakReferenceProxy ;
+//--- Description
+  public: virtual String internalDescription (void) const = 0 ;
 
 //--- Print all existing objects
   #ifndef DO_NOT_GENERATE_CHECKINGS

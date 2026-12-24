@@ -25,6 +25,22 @@ void GGS_complex::drop (void) {
 
 //----------------------------------------------------------------------------------------
 
+GGS_string GGS_complex::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (mIsValid) {
+    s = "{" ;
+    s.appendDouble (mReal) ;
+    s.appendCString (", ") ;
+    s.appendDouble (mImaginary) ;
+    s.appendCString ("}") ;
+  }else{
+    s = "<not built>" ;
+  }
+  return GGS_string (s) ;
+}
+
+//----------------------------------------------------------------------------------------
+
 void GGS_complex::description (String & ioString,
                                const int32_t /* inIndentation */) const {
   ioString.appendString ("<@complex:") ;
