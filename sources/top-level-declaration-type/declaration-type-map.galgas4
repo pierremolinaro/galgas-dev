@@ -914,10 +914,6 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 #(if GENERATE_COMPARISON then
 )#//--- Compare
   public: ComparisonResult objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;
@@ -1444,13 +1440,7 @@ void GGS_#(!TYPE_IDENTIFIER)#::setter_set#(!property.name.string.capitalizingFir
 #(
 end
 
-)#//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (String &,
-                                          const int32_t) const {
-}
-
-#(if GENERATE_COMPARISON then
+if GENERATE_COMPARISON then
 )#//--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {

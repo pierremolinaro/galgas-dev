@@ -296,19 +296,6 @@ ComparisonResult GGS_f_36__34_::objectCompare (const GGS_f_36__34_ & inOperand) 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_f_36__34_::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@f64:") ;
-  if (isValid ()) {
-    ioString.appendDouble (mF64) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_f_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {
   String s ;
   s.appendDouble (mF64) ;

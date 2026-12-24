@@ -411,32 +411,6 @@ GGS_string GGS_binaryset::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_binaryset::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@binaryset: ") ;
-  if (isValid ()) {
-    if (mBDD.isFalse ()){
-      ioString.appendCString ("false") ;
-    }else if (mBDD.isTrue ()){
-      ioString.appendCString ("true") ;
-    }else{
-      GenericUniqueArray <String> stringArray ;
-      mBDD.buildCompressedBigEndianStringValueArray (stringArray COMMA_HERE) ;
-      for (int32_t i=0 ; i<stringArray.count () ; i++) {
-        if (i != 0) {
-          ioString.appendCString (", ") ;
-        }
-        ioString.appendString (stringArray (i COMMA_HERE)) ;
-      }
-    }
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_bool GGS_binaryset::getter_containsValue (const GGS_u_36__34_ & inValue,
                                               const GGS_u_33__32_ & inFirstBit,
                                               const GGS_u_33__32_ & inBitCount

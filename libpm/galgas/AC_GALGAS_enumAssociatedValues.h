@@ -19,9 +19,6 @@ class EnumerationAssociatedValues : public SharedObject {
 
   public: EnumerationAssociatedValues (const AC_GALGAS_root * inValuePtr COMMA_LOCATION_ARGS) ;
 
-  public: virtual void description (class String & ioString,
-                                    const int32_t inIndentation) const ;
-
   public: virtual ~ EnumerationAssociatedValues (void) ;
 
 //--- No copy
@@ -46,8 +43,6 @@ class AC_GALGAS_enumerationAssociatedValues final {
 
 //--- Destructor
   public: ~ AC_GALGAS_enumerationAssociatedValues (void) ;
-
-  public: void description (String & ioString, const int32_t inIndentation) const ;
 
   public: void drop (void) ;
 

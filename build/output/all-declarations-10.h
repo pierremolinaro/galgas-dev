@@ -124,10 +124,6 @@ class cPtr_superMethodCallInstructionForGeneration : public cPtr_semanticInstruc
   public: virtual const char * internalDescription (void) const override { return "@superMethodCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -243,10 +239,6 @@ class cPtr_syntaxSendInstructionAST : public cPtr_syntaxInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@syntaxSendInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -347,10 +339,6 @@ class cPtr_syntaxSendInstructionForGeneration : public cPtr_syntaxInstructionFor
   public: virtual const char * internalDescription (void) const override { return "@syntaxSendInstructionForGeneration" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -474,10 +462,6 @@ class cPtr_errorInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@errorInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -589,10 +573,6 @@ class cPtr_procCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@procCallInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -698,10 +678,6 @@ class cPtr_selfDivEqualExpressionInstructionAST : public cPtr_semanticInstructio
   public: virtual const char * internalDescription (void) const override { return "@selfDivEqualExpressionInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -807,10 +783,6 @@ class cPtr_selfPlusEqualExpressionInstructionAST : public cPtr_semanticInstructi
   public: virtual const char * internalDescription (void) const override { return "@selfPlusEqualExpressionInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -916,10 +888,6 @@ class cPtr_selfMinusEqualExpressionInstructionAST : public cPtr_semanticInstruct
   public: virtual const char * internalDescription (void) const override { return "@selfMinusEqualExpressionInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1025,10 +993,6 @@ class cPtr_selfMulEqualExpressionInstructionAST : public cPtr_semanticInstructio
   public: virtual const char * internalDescription (void) const override { return "@selfMulEqualExpressionInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1166,10 +1130,6 @@ class cPtr_opAssignExpressionInstructionAST : public cPtr_semanticInstructionAST
   public: virtual const char * internalDescription (void) const override { return "@opAssignExpressionInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1293,10 +1253,6 @@ class cPtr_plusPlusEqualElementInstructionAST : public cPtr_semanticInstructionA
   public: virtual const char * internalDescription (void) const override { return "@plusPlusEqualElementInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1414,10 +1370,6 @@ class cPtr_warningInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@warningInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1565,10 +1517,6 @@ class cPtr_grammarInFileInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@grammarInFileInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1716,10 +1664,6 @@ class cPtr_grammarInStringInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@grammarInStringInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1873,10 +1817,6 @@ class cPtr_loopInstructionWithVariantAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithVariantAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -1994,10 +1934,6 @@ class cPtr_methodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@methodCallInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2137,10 +2073,6 @@ class cPtr_methodCallInstructionForGeneration : public cPtr_semanticInstructionF
   public: virtual const char * internalDescription (void) const override { return "@methodCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2270,10 +2202,6 @@ class cPtr_ifInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@ifInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2460,10 +2388,6 @@ class cPtr_forInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@forInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2587,10 +2511,6 @@ class cPtr_switchInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@switchInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2720,10 +2640,6 @@ class cPtr_setterCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@setterCallInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2835,10 +2751,6 @@ class cPtr_selfSetterCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@selfSetterCallInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2980,10 +2892,6 @@ class cPtr_loopInstructionWithoutVariantAST : public cPtr_semanticInstructionAST
   public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithoutVariantAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3107,10 +3015,6 @@ class cPtr_localVariableOrConstantDeclarationWithAssignmentAST : public cPtr_sem
   public: virtual const char * internalDescription (void) const override { return "@localVariableOrConstantDeclarationWithAssignmentAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3222,10 +3126,6 @@ class cPtr_undefinedLocalConstantDeclarationAST : public cPtr_semanticInstructio
   public: virtual const char * internalDescription (void) const override { return "@undefinedLocalConstantDeclarationAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3337,10 +3237,6 @@ class cPtr_localConstantDeclarationWithAssignmentAST : public cPtr_semanticInstr
   public: virtual const char * internalDescription (void) const override { return "@localConstantDeclarationWithAssignmentAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3446,10 +3342,6 @@ class cPtr_dropInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@dropInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3561,10 +3453,6 @@ class cPtr_localVariableDeclarationWithAssignmentAST : public cPtr_semanticInstr
   public: virtual const char * internalDescription (void) const override { return "@localVariableDeclarationWithAssignmentAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3676,10 +3564,6 @@ class cPtr_localVariableDeclarationNoAssignmentAST : public cPtr_semanticInstruc
   public: virtual const char * internalDescription (void) const override { return "@localVariableDeclarationNoAssignmentAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3791,10 +3675,6 @@ class cPtr_selfAssignmentInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@selfAssignmentInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -3900,10 +3780,6 @@ class cPtr_superInitInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@superInitInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -4021,10 +3897,6 @@ class cPtr_typeMethodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@typeMethodCallInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -4142,10 +4014,6 @@ class cPtr_assignmentInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@assignmentInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -4263,10 +4131,6 @@ class cPtr_selfPropertyAssignmentInstructionAST : public cPtr_semanticInstructio
   public: virtual const char * internalDescription (void) const override { return "@selfPropertyAssignmentInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -4474,10 +4338,6 @@ class cPtr_syntaxDeclarationForGeneration : public cPtr_semanticDeclarationForGe
   public: virtual const char * internalDescription (void) const override { return "@syntaxDeclarationForGeneration" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -4620,10 +4480,6 @@ class cPtr_lexiqueDeclarationForGeneration : public cPtr_semanticDeclarationWith
   public: virtual const char * internalDescription (void) const override { return "@lexiqueDeclarationForGeneration" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -4734,10 +4590,6 @@ class cPtr_primitiveTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: virtual const char * internalDescription (void) const override { return "@primitiveTypeForGeneration" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 

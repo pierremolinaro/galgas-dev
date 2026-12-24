@@ -446,10 +446,6 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public GenericDictionary <GGS_#(!KEY_TYPE
 //--------------------------------- Build
   protected: static GGS_#(!TYPE_IDENTIFIER)# buildEmptyDictionary (LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of reader 'description'
-  public: VIRTUAL_IN_DEBUG void description (String & ioString,
-                                             const int32_t inIndentation) const override ;
-
 """
 }
 
@@ -490,12 +486,6 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
     }
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (String &,
-                                          const int32_t /* inIndentation */) const {
 }
 
 //--------------------------------------------------------------------------------------------------

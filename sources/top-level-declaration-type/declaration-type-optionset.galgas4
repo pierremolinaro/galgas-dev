@@ -522,12 +522,6 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_tilde (UNUSED_LOCATI
   return result ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,
-                              #(!^)#const int32_t /* inIndentation */) const {
-}
-
 """
 }
 

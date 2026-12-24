@@ -1,1421 +1,5 @@
 #include "all-declarations-7.h"
 //--------------------------------------------------------------------------------------------------
-// @divisionExpressionNoOverflowAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_divisionExpressionNoOverflowAST::objectCompare (const GGS_divisionExpressionNoOverflowAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_divisionExpressionNoOverflowAST::GGS_divisionExpressionNoOverflowAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_divisionExpressionNoOverflowAST GGS_divisionExpressionNoOverflowAST::
-init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_divisionExpressionNoOverflowAST * object = nullptr ;
-  macroMyNew (object, cPtr_divisionExpressionNoOverflowAST (inCompiler COMMA_THERE)) ;
-  object->divisionExpressionNoOverflowAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_divisionExpressionNoOverflowAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_divisionExpressionNoOverflowAST::
-divisionExpressionNoOverflowAST_init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                                                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                  const GGS_semanticExpressionAST & in_mRightExpression,
-                                                  Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_divisionExpressionNoOverflowAST::GGS_divisionExpressionNoOverflowAST (const cPtr_divisionExpressionNoOverflowAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_divisionExpressionNoOverflowAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_divisionExpressionNoOverflowAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_divisionExpressionNoOverflowAST * p = (cPtr_divisionExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionNoOverflowAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_divisionExpressionNoOverflowAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_divisionExpressionNoOverflowAST * p = (cPtr_divisionExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionNoOverflowAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_divisionExpressionNoOverflowAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_divisionExpressionNoOverflowAST * p = (cPtr_divisionExpressionNoOverflowAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_divisionExpressionNoOverflowAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @divisionExpressionNoOverflowAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_divisionExpressionNoOverflowAST::cPtr_divisionExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_divisionExpressionNoOverflowAST::cPtr_divisionExpressionNoOverflowAST (const GGS_location & in_mOperatorLocation,
-                                                                            const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                                            const GGS_semanticExpressionAST & in_mRightExpression,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_divisionExpressionNoOverflowAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_divisionExpressionNoOverflowAST ;
-}
-
-void cPtr_divisionExpressionNoOverflowAST::description (String &,
-                                                        const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_divisionExpressionNoOverflowAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_divisionExpressionNoOverflowAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_divisionExpressionNoOverflowAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mOperatorLocation.printNonNullClassInstanceProperties ("mOperatorLocation") ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + divisionExpressionNoOverflowAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_divisionExpressionNoOverflowAST ("divisionExpressionNoOverflowAST",
-                                                                                    & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_divisionExpressionNoOverflowAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_divisionExpressionNoOverflowAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @moduloExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_moduloExpressionAST::objectCompare (const GGS_moduloExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_moduloExpressionAST::GGS_moduloExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_moduloExpressionAST GGS_moduloExpressionAST::
-init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                  const GGS_semanticExpressionAST & in_mLeftExpression,
-                  const GGS_semanticExpressionAST & in_mRightExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_moduloExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_moduloExpressionAST (inCompiler COMMA_THERE)) ;
-  object->moduloExpressionAST_init_21__21__21_ (in_mOperatorLocation, in_mLeftExpression, in_mRightExpression, inCompiler) ;
-  const GGS_moduloExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_moduloExpressionAST::
-moduloExpressionAST_init_21__21__21_ (const GGS_location & in_mOperatorLocation,
-                                      const GGS_semanticExpressionAST & in_mLeftExpression,
-                                      const GGS_semanticExpressionAST & in_mRightExpression,
-                                      Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_moduloExpressionAST::GGS_moduloExpressionAST (const cPtr_moduloExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_moduloExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_moduloExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_moduloExpressionAST * p = (cPtr_moduloExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_moduloExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_moduloExpressionAST::readProperty_mLeftExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_moduloExpressionAST * p = (cPtr_moduloExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_moduloExpressionAST) ;
-    return p->mProperty_mLeftExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_moduloExpressionAST::readProperty_mRightExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_moduloExpressionAST * p = (cPtr_moduloExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_moduloExpressionAST) ;
-    return p->mProperty_mRightExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @moduloExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_moduloExpressionAST::cPtr_moduloExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_moduloExpressionAST::cPtr_moduloExpressionAST (const GGS_location & in_mOperatorLocation,
-                                                    const GGS_semanticExpressionAST & in_mLeftExpression,
-                                                    const GGS_semanticExpressionAST & in_mRightExpression,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mLeftExpression (),
-mProperty_mRightExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mLeftExpression = in_mLeftExpression ;
-  mProperty_mRightExpression = in_mRightExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_moduloExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_moduloExpressionAST ;
-}
-
-void cPtr_moduloExpressionAST::description (String &,
-                                            const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_moduloExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_moduloExpressionAST (mProperty_mOperatorLocation, mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_moduloExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mOperatorLocation.printNonNullClassInstanceProperties ("mOperatorLocation") ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + moduloExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_moduloExpressionAST ("moduloExpressionAST",
-                                                                        & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_moduloExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_moduloExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @selfInExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_selfInExpressionAST::objectCompare (const GGS_selfInExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionAST::GGS_selfInExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_selfInExpressionAST GGS_selfInExpressionAST::
-init_21_ (const GGS_location & in_mSelfLocation,
-          Compiler * inCompiler
-          COMMA_LOCATION_ARGS) {
-  cPtr_selfInExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_selfInExpressionAST (inCompiler COMMA_THERE)) ;
-  object->selfInExpressionAST_init_21_ (in_mSelfLocation, inCompiler) ;
-  const GGS_selfInExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_selfInExpressionAST::
-selfInExpressionAST_init_21_ (const GGS_location & in_mSelfLocation,
-                              Compiler * /* inCompiler */) {
-  mProperty_mSelfLocation = in_mSelfLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionAST::GGS_selfInExpressionAST (const cPtr_selfInExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_selfInExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_selfInExpressionAST::readProperty_mSelfLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_selfInExpressionAST * p = (cPtr_selfInExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_selfInExpressionAST) ;
-    return p->mProperty_mSelfLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @selfInExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionAST::cPtr_selfInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mSelfLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionAST::cPtr_selfInExpressionAST (const GGS_location & in_mSelfLocation,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mSelfLocation () {
-  mProperty_mSelfLocation = in_mSelfLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_selfInExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_selfInExpressionAST ;
-}
-
-void cPtr_selfInExpressionAST::description (String &,
-                                            const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_selfInExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_selfInExpressionAST (mProperty_mSelfLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_selfInExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mSelfLocation.printNonNullClassInstanceProperties ("mSelfLocation") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + selfInExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfInExpressionAST ("selfInExpressionAST",
-                                                                        & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_selfInExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_selfInExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @selfInExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_selfInExpressionForGeneration::objectCompare (const GGS_selfInExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionForGeneration::GGS_selfInExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_selfInExpressionForGeneration GGS_selfInExpressionForGeneration::
-init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                  const GGS_location & in_mLocation,
-                  const GGS_string & in_mSelfCppName,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_selfInExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_selfInExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->selfInExpressionForGeneration_init_21__21__21_ (in_mResultType, in_mLocation, in_mSelfCppName, inCompiler) ;
-  const GGS_selfInExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_selfInExpressionForGeneration::
-selfInExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                const GGS_location & in_mLocation,
-                                                const GGS_string & in_mSelfCppName,
-                                                Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mSelfCppName = in_mSelfCppName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_selfInExpressionForGeneration::GGS_selfInExpressionForGeneration (const cPtr_selfInExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_selfInExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_selfInExpressionForGeneration::readProperty_mSelfCppName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_string () ;
-  }else{
-    cPtr_selfInExpressionForGeneration * p = (cPtr_selfInExpressionForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_selfInExpressionForGeneration) ;
-    return p->mProperty_mSelfCppName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @selfInExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionForGeneration::cPtr_selfInExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE),
-mProperty_mSelfCppName () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_selfInExpressionForGeneration::cPtr_selfInExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                        const GGS_location & in_mLocation,
-                                                                        const GGS_string & in_mSelfCppName,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),
-mProperty_mSelfCppName () {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-  mProperty_mSelfCppName = in_mSelfCppName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_selfInExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_selfInExpressionForGeneration ;
-}
-
-void cPtr_selfInExpressionForGeneration::description (String &,
-                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_selfInExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_selfInExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, mProperty_mSelfCppName, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_selfInExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_mSelfCppName.printNonNullClassInstanceProperties ("mSelfCppName") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + selfInExpressionForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfInExpressionForGeneration ("selfInExpressionForGeneration",
-                                                                                  & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_selfInExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_selfInExpressionForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @trueExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_trueExpressionAST::objectCompare (const GGS_trueExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionAST::GGS_trueExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_trueExpressionAST GGS_trueExpressionAST::
-init_21_ (const GGS_location & in_mLocation,
-          Compiler * inCompiler
-          COMMA_LOCATION_ARGS) {
-  cPtr_trueExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_trueExpressionAST (inCompiler COMMA_THERE)) ;
-  object->trueExpressionAST_init_21_ (in_mLocation, inCompiler) ;
-  const GGS_trueExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_trueExpressionAST::
-trueExpressionAST_init_21_ (const GGS_location & in_mLocation,
-                            Compiler * /* inCompiler */) {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionAST::GGS_trueExpressionAST (const cPtr_trueExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_trueExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_trueExpressionAST::readProperty_mLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_trueExpressionAST * p = (cPtr_trueExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_trueExpressionAST) ;
-    return p->mProperty_mLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @trueExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionAST::cPtr_trueExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionAST::cPtr_trueExpressionAST (const GGS_location & in_mLocation,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_trueExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_trueExpressionAST ;
-}
-
-void cPtr_trueExpressionAST::description (String &,
-                                          const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_trueExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_trueExpressionAST (mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_trueExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mLocation.printNonNullClassInstanceProperties ("mLocation") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + trueExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_trueExpressionAST ("trueExpressionAST",
-                                                                      & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_trueExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_trueExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @falseExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_falseExpressionAST::objectCompare (const GGS_falseExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionAST::GGS_falseExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_falseExpressionAST GGS_falseExpressionAST::
-init_21_ (const GGS_location & in_mLocation,
-          Compiler * inCompiler
-          COMMA_LOCATION_ARGS) {
-  cPtr_falseExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_falseExpressionAST (inCompiler COMMA_THERE)) ;
-  object->falseExpressionAST_init_21_ (in_mLocation, inCompiler) ;
-  const GGS_falseExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_falseExpressionAST::
-falseExpressionAST_init_21_ (const GGS_location & in_mLocation,
-                             Compiler * /* inCompiler */) {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionAST::GGS_falseExpressionAST (const cPtr_falseExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_falseExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_falseExpressionAST::readProperty_mLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_falseExpressionAST * p = (cPtr_falseExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_falseExpressionAST) ;
-    return p->mProperty_mLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @falseExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionAST::cPtr_falseExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionAST::cPtr_falseExpressionAST (const GGS_location & in_mLocation,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mLocation () {
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_falseExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_falseExpressionAST ;
-}
-
-void cPtr_falseExpressionAST::description (String &,
-                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_falseExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_falseExpressionAST (mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_falseExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mLocation.printNonNullClassInstanceProperties ("mLocation") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + falseExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_falseExpressionAST ("falseExpressionAST",
-                                                                       & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_falseExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_falseExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @trueExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_trueExpressionForGeneration::objectCompare (const GGS_trueExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionForGeneration::GGS_trueExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_trueExpressionForGeneration GGS_trueExpressionForGeneration::
-init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-              const GGS_location & in_mLocation,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_trueExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_trueExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->trueExpressionForGeneration_init_21__21_ (in_mResultType, in_mLocation, inCompiler) ;
-  const GGS_trueExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_trueExpressionForGeneration::
-trueExpressionForGeneration_init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                          const GGS_location & in_mLocation,
-                                          Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_trueExpressionForGeneration::GGS_trueExpressionForGeneration (const cPtr_trueExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_trueExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @trueExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionForGeneration::cPtr_trueExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_trueExpressionForGeneration::cPtr_trueExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                    const GGS_location & in_mLocation,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_trueExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_trueExpressionForGeneration ;
-}
-
-void cPtr_trueExpressionForGeneration::description (String &,
-                                                    const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_trueExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_trueExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_trueExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + trueExpressionForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_trueExpressionForGeneration ("trueExpressionForGeneration",
-                                                                                & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_trueExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_trueExpressionForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @falseExpressionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_falseExpressionForGeneration::objectCompare (const GGS_falseExpressionForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionForGeneration::GGS_falseExpressionForGeneration (void) :
-GGS_semanticExpressionForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_falseExpressionForGeneration GGS_falseExpressionForGeneration::
-init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-              const GGS_location & in_mLocation,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_falseExpressionForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_falseExpressionForGeneration (inCompiler COMMA_THERE)) ;
-  object->falseExpressionForGeneration_init_21__21_ (in_mResultType, in_mLocation, inCompiler) ;
-  const GGS_falseExpressionForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_falseExpressionForGeneration::
-falseExpressionForGeneration_init_21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                           const GGS_location & in_mLocation,
-                                           Compiler * /* inCompiler */) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_falseExpressionForGeneration::GGS_falseExpressionForGeneration (const cPtr_falseExpressionForGeneration * inSourcePtr) :
-GGS_semanticExpressionForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_falseExpressionForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @falseExpressionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionForGeneration::cPtr_falseExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_falseExpressionForGeneration::cPtr_falseExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
-                                                                      const GGS_location & in_mLocation,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE) {
-  mProperty_mResultType = in_mResultType ;
-  mProperty_mLocation = in_mLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_falseExpressionForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_falseExpressionForGeneration ;
-}
-
-void cPtr_falseExpressionForGeneration::description (String &,
-                                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_falseExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_falseExpressionForGeneration (mProperty_mResultType, mProperty_mLocation, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_falseExpressionForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionForGeneration::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + falseExpressionForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_falseExpressionForGeneration ("falseExpressionForGeneration",
-                                                                                 & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_falseExpressionForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_falseExpressionForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Extension func @semanticExpressionForGeneration.isTrueExpression
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool cPtr_semanticExpressionForGeneration::getter_isTrueExpression (Compiler */* inCompiler */
-                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
-//---
-  return result ;
-}
-
-
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool callExtensionGetter_isTrueExpression (const cPtr_semanticExpressionForGeneration * inObject,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
-  if (nullptr != inObject) {
-    result = inObject->getter_isTrueExpression (inCompiler COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @unaryPlusExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_unaryPlusExpressionAST::objectCompare (const GGS_unaryPlusExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unaryPlusExpressionAST::GGS_unaryPlusExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_unaryPlusExpressionAST GGS_unaryPlusExpressionAST::
-init_21__21_ (const GGS_location & in_mOperatorLocation,
-              const GGS_semanticExpressionAST & in_mExpression,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_unaryPlusExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_unaryPlusExpressionAST (inCompiler COMMA_THERE)) ;
-  object->unaryPlusExpressionAST_init_21__21_ (in_mOperatorLocation, in_mExpression, inCompiler) ;
-  const GGS_unaryPlusExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_unaryPlusExpressionAST::
-unaryPlusExpressionAST_init_21__21_ (const GGS_location & in_mOperatorLocation,
-                                     const GGS_semanticExpressionAST & in_mExpression,
-                                     Compiler * /* inCompiler */) {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_unaryPlusExpressionAST::GGS_unaryPlusExpressionAST (const cPtr_unaryPlusExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_unaryPlusExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_unaryPlusExpressionAST::readProperty_mOperatorLocation (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_unaryPlusExpressionAST * p = (cPtr_unaryPlusExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_unaryPlusExpressionAST) ;
-    return p->mProperty_mOperatorLocation ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_unaryPlusExpressionAST::readProperty_mExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_unaryPlusExpressionAST * p = (cPtr_unaryPlusExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_unaryPlusExpressionAST) ;
-    return p->mProperty_mExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @unaryPlusExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_unaryPlusExpressionAST::cPtr_unaryPlusExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_unaryPlusExpressionAST::cPtr_unaryPlusExpressionAST (const GGS_location & in_mOperatorLocation,
-                                                          const GGS_semanticExpressionAST & in_mExpression,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mOperatorLocation (),
-mProperty_mExpression () {
-  mProperty_mOperatorLocation = in_mOperatorLocation ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_unaryPlusExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unaryPlusExpressionAST ;
-}
-
-void cPtr_unaryPlusExpressionAST::description (String &,
-                                               const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_unaryPlusExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_unaryPlusExpressionAST (mProperty_mOperatorLocation, mProperty_mExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_unaryPlusExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mOperatorLocation.printNonNullClassInstanceProperties ("mOperatorLocation") ;
-    mProperty_mExpression.printNonNullClassInstanceProperties ("mExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + unaryPlusExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unaryPlusExpressionAST ("unaryPlusExpressionAST",
-                                                                           & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_unaryPlusExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_unaryPlusExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @asCastingInExpressionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_asCastingInExpressionAST::objectCompare (const GGS_asCastingInExpressionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_asCastingInExpressionAST::GGS_asCastingInExpressionAST (void) :
-GGS_semanticExpressionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_asCastingInExpressionAST GGS_asCastingInExpressionAST::
-init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
-                  const GGS_location & in_mEndOfReceiverExpression,
-                  const GGS_lstring & in_mTypeName,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_asCastingInExpressionAST * object = nullptr ;
-  macroMyNew (object, cPtr_asCastingInExpressionAST (inCompiler COMMA_THERE)) ;
-  object->asCastingInExpressionAST_init_21__21__21_ (in_mReceiverExpression, in_mEndOfReceiverExpression, in_mTypeName, inCompiler) ;
-  const GGS_asCastingInExpressionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_asCastingInExpressionAST::
-asCastingInExpressionAST_init_21__21__21_ (const GGS_semanticExpressionAST & in_mReceiverExpression,
-                                           const GGS_location & in_mEndOfReceiverExpression,
-                                           const GGS_lstring & in_mTypeName,
-                                           Compiler * /* inCompiler */) {
-  mProperty_mReceiverExpression = in_mReceiverExpression ;
-  mProperty_mEndOfReceiverExpression = in_mEndOfReceiverExpression ;
-  mProperty_mTypeName = in_mTypeName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_asCastingInExpressionAST::GGS_asCastingInExpressionAST (const cPtr_asCastingInExpressionAST * inSourcePtr) :
-GGS_semanticExpressionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_asCastingInExpressionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_asCastingInExpressionAST::readProperty_mReceiverExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_asCastingInExpressionAST * p = (cPtr_asCastingInExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_asCastingInExpressionAST) ;
-    return p->mProperty_mReceiverExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_location GGS_asCastingInExpressionAST::readProperty_mEndOfReceiverExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_location () ;
-  }else{
-    cPtr_asCastingInExpressionAST * p = (cPtr_asCastingInExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_asCastingInExpressionAST) ;
-    return p->mProperty_mEndOfReceiverExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_asCastingInExpressionAST::readProperty_mTypeName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_asCastingInExpressionAST * p = (cPtr_asCastingInExpressionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_asCastingInExpressionAST) ;
-    return p->mProperty_mTypeName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @asCastingInExpressionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_asCastingInExpressionAST::cPtr_asCastingInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mReceiverExpression (),
-mProperty_mEndOfReceiverExpression (),
-mProperty_mTypeName () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_asCastingInExpressionAST::cPtr_asCastingInExpressionAST (const GGS_semanticExpressionAST & in_mReceiverExpression,
-                                                              const GGS_location & in_mEndOfReceiverExpression,
-                                                              const GGS_lstring & in_mTypeName,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) :
-cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
-mProperty_mReceiverExpression (),
-mProperty_mEndOfReceiverExpression (),
-mProperty_mTypeName () {
-  mProperty_mReceiverExpression = in_mReceiverExpression ;
-  mProperty_mEndOfReceiverExpression = in_mEndOfReceiverExpression ;
-  mProperty_mTypeName = in_mTypeName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_asCastingInExpressionAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_asCastingInExpressionAST ;
-}
-
-void cPtr_asCastingInExpressionAST::description (String &,
-                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_asCastingInExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_asCastingInExpressionAST (mProperty_mReceiverExpression, mProperty_mEndOfReceiverExpression, mProperty_mTypeName, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_asCastingInExpressionAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticExpressionAST::printNonNullClassInstanceProperties () ;
-    mProperty_mReceiverExpression.printNonNullClassInstanceProperties ("mReceiverExpression") ;
-    mProperty_mEndOfReceiverExpression.printNonNullClassInstanceProperties ("mEndOfReceiverExpression") ;
-    mProperty_mTypeName.printNonNullClassInstanceProperties ("mTypeName") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + asCastingInExpressionAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_asCastingInExpressionAST ("asCastingInExpressionAST",
-                                                                             & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_asCastingInExpressionAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_asCastingInExpressionAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @testDynamicClassInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -1542,10 +126,6 @@ mProperty_mTypeName () {
 
 const GALGAS_TypeDescriptor * cPtr_testDynamicClassInExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_testDynamicClassInExpressionAST ;
-}
-
-void cPtr_testDynamicClassInExpressionAST::description (String &,
-                                                        const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1699,10 +279,6 @@ mProperty_mCastType () {
 
 const GALGAS_TypeDescriptor * cPtr_testDynamicClassInExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_testDynamicClassInExpressionForGeneration ;
-}
-
-void cPtr_testDynamicClassInExpressionForGeneration::description (String &,
-                                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1876,10 +452,6 @@ const GALGAS_TypeDescriptor * cPtr_asCastingInExpressionForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_asCastingInExpressionForGeneration ;
 }
 
-void cPtr_asCastingInExpressionForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_asCastingInExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2040,10 +612,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_rightShiftExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_rightShiftExpressionAST ;
-}
-
-void cPtr_rightShiftExpressionAST::description (String &,
-                                                const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2208,10 +776,6 @@ const GALGAS_TypeDescriptor * cPtr_leftShiftExpressionAST::classDescriptor (void
   return & kTypeDescriptor_GALGAS_leftShiftExpressionAST ;
 }
 
-void cPtr_leftShiftExpressionAST::description (String &,
-                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_leftShiftExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2372,10 +936,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_addExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_addExpressionAST ;
-}
-
-void cPtr_addExpressionAST::description (String &,
-                                         const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2540,10 +1100,6 @@ const GALGAS_TypeDescriptor * cPtr_addExpressionNoOverflowAST::classDescriptor (
   return & kTypeDescriptor_GALGAS_addExpressionNoOverflowAST ;
 }
 
-void cPtr_addExpressionNoOverflowAST::description (String &,
-                                                   const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_addExpressionNoOverflowAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2706,10 +1262,6 @@ const GALGAS_TypeDescriptor * cPtr_subExpressionAST::classDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_subExpressionAST ;
 }
 
-void cPtr_subExpressionAST::description (String &,
-                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_subExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2870,10 +1422,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_subExpressionNoOverflowAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_subExpressionNoOverflowAST ;
-}
-
-void cPtr_subExpressionNoOverflowAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3173,12 +1721,6 @@ GGS_string GGS_binaryOperator::getter_description (UNUSED_LOCATION_ARGS) const {
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_binaryOperator::description (String &,
-                                      const int32_t) const {
-}
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3331,10 +1873,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_binaryOperatorExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_binaryOperatorExpressionForGeneration ;
-}
-
-void cPtr_binaryOperatorExpressionForGeneration::description (String &,
-                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3499,10 +2037,6 @@ const GALGAS_TypeDescriptor * cPtr_orExpressionAST::classDescriptor (void) const
   return & kTypeDescriptor_GALGAS_orExpressionAST ;
 }
 
-void cPtr_orExpressionAST::description (String &,
-                                        const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_orExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -3663,10 +2197,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_orShortExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_orShortExpressionAST ;
-}
-
-void cPtr_orShortExpressionAST::description (String &,
-                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3831,10 +2361,6 @@ const GALGAS_TypeDescriptor * cPtr_xorExpressionAST::classDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_xorExpressionAST ;
 }
 
-void cPtr_xorExpressionAST::description (String &,
-                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_xorExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -3995,10 +2521,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_closedSliceExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_closedSliceExpressionAST ;
-}
-
-void cPtr_closedSliceExpressionAST::description (String &,
-                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4163,10 +2685,6 @@ const GALGAS_TypeDescriptor * cPtr_openedSliceExpressionAST::classDescriptor (vo
   return & kTypeDescriptor_GALGAS_openedSliceExpressionAST ;
 }
 
-void cPtr_openedSliceExpressionAST::description (String &,
-                                                 const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_openedSliceExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -4318,10 +2836,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_orShortExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_orShortExpressionForGeneration ;
-}
-
-void cPtr_orShortExpressionForGeneration::description (String &,
-                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4476,10 +2990,6 @@ const GALGAS_TypeDescriptor * cPtr_openedSliceExpressionForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_openedSliceExpressionForGeneration ;
 }
 
-void cPtr_openedSliceExpressionForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_openedSliceExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -4630,10 +3140,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_closedSliceExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_closedSliceExpressionForGeneration ;
-}
-
-void cPtr_closedSliceExpressionForGeneration::description (String &,
-                                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4797,10 +3303,6 @@ const GALGAS_TypeDescriptor * cPtr_structPropertyAccessExpressionAST::classDescr
   return & kTypeDescriptor_GALGAS_structPropertyAccessExpressionAST ;
 }
 
-void cPtr_structPropertyAccessExpressionAST::description (String &,
-                                                          const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_structPropertyAccessExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -4952,10 +3454,6 @@ mProperty_structFieldName () {
 
 const GALGAS_TypeDescriptor * cPtr_propertyAccessExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_propertyAccessExpressionForGeneration ;
-}
-
-void cPtr_propertyAccessExpressionForGeneration::description (String &,
-                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5117,10 +3615,6 @@ mProperty_endOfArgsLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_subcriptReadAccessExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_subcriptReadAccessExpressionAST ;
-}
-
-void cPtr_subcriptReadAccessExpressionAST::description (String &,
-                                                        const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5295,10 +3789,6 @@ const GALGAS_TypeDescriptor * cPtr_subcriptReadAccessExpressionForGeneration::cl
   return & kTypeDescriptor_GALGAS_subcriptReadAccessExpressionForGeneration ;
 }
 
-void cPtr_subcriptReadAccessExpressionForGeneration::description (String &,
-                                                                  const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_subcriptReadAccessExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5442,10 +3932,6 @@ const GALGAS_TypeDescriptor * cPtr_tildeExpressionAST::classDescriptor (void) co
   return & kTypeDescriptor_GALGAS_tildeExpressionAST ;
 }
 
-void cPtr_tildeExpressionAST::description (String &,
-                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_tildeExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5577,10 +4063,6 @@ mProperty_mExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_tildeExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_tildeExpressionForGeneration ;
-}
-
-void cPtr_tildeExpressionForGeneration::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5776,12 +4258,6 @@ GGS_string GGS_comparison::getter_description (UNUSED_LOCATION_ARGS) const {
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_comparison::description (String &,
-                                  const int32_t) const {
-}
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5943,10 +4419,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_comparisonExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_comparisonExpressionAST ;
-}
-
-void cPtr_comparisonExpressionAST::description (String &,
-                                                const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6122,10 +4594,6 @@ const GALGAS_TypeDescriptor * cPtr_comparisonExpressionForGeneration::classDescr
   return & kTypeDescriptor_GALGAS_comparisonExpressionForGeneration ;
 }
 
-void cPtr_comparisonExpressionForGeneration::description (String &,
-                                                          const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_comparisonExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6248,10 +4716,6 @@ mProperty_mValue () {
 
 const GALGAS_TypeDescriptor * cPtr_literalDoubleExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_literalDoubleExpressionAST ;
-}
-
-void cPtr_literalDoubleExpressionAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6384,10 +4848,6 @@ mProperty_mValue () {
 
 const GALGAS_TypeDescriptor * cPtr_literalDoubleExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_literalDoubleExpressionForGeneration ;
-}
-
-void cPtr_literalDoubleExpressionForGeneration::description (String &,
-                                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6529,10 +4989,6 @@ mProperty_mExpressionList () {
 
 const GALGAS_TypeDescriptor * cPtr_functionCallExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_functionCallExpressionAST ;
-}
-
-void cPtr_functionCallExpressionAST::description (String &,
-                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6685,10 +5141,6 @@ mProperty_mExpressions () {
 
 const GALGAS_TypeDescriptor * cPtr_functionCallExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_functionCallExpressionForGeneration ;
-}
-
-void cPtr_functionCallExpressionForGeneration::description (String &,
-                                                            const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6850,10 +5302,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_andShortExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_andShortExpressionAST ;
-}
-
-void cPtr_andShortExpressionAST::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7018,10 +5466,6 @@ const GALGAS_TypeDescriptor * cPtr_andExpressionAST::classDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_andExpressionAST ;
 }
 
-void cPtr_andExpressionAST::description (String &,
-                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_andExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7173,10 +5617,6 @@ mProperty_mRightExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_andShortExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_andShortExpressionForGeneration ;
-}
-
-void cPtr_andShortExpressionForGeneration::description (String &,
-                                                        const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7359,10 +5799,6 @@ const GALGAS_TypeDescriptor * cPtr_ifExpressionAST::classDescriptor (void) const
   return & kTypeDescriptor_GALGAS_ifExpressionAST ;
 }
 
-void cPtr_ifExpressionAST::description (String &,
-                                        const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_ifExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7536,10 +5972,6 @@ const GALGAS_TypeDescriptor * cPtr_ifExpressionForGeneration::classDescriptor (v
   return & kTypeDescriptor_GALGAS_ifExpressionForGeneration ;
 }
 
-void cPtr_ifExpressionForGeneration::description (String &,
-                                                  const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_ifExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7664,10 +6096,6 @@ const GALGAS_TypeDescriptor * cPtr_nilExpressionAST::classDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_nilExpressionAST ;
 }
 
-void cPtr_nilExpressionAST::description (String &,
-                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_nilExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7779,10 +6207,6 @@ cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler C
 
 const GALGAS_TypeDescriptor * cPtr_nilExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_nilExpressionForGeneration ;
-}
-
-void cPtr_nilExpressionForGeneration::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7961,10 +6385,6 @@ mProperty_mExpressionLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_getterCallExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_getterCallExpressionAST ;
-}
-
-void cPtr_getterCallExpressionAST::description (String &,
-                                                const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8197,10 +6617,6 @@ const GALGAS_TypeDescriptor * cPtr_getterCallExpressionForGeneration::classDescr
   return & kTypeDescriptor_GALGAS_getterCallExpressionForGeneration ;
 }
 
-void cPtr_getterCallExpressionForGeneration::description (String &,
-                                                          const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_getterCallExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -8409,10 +6825,6 @@ const GALGAS_TypeDescriptor * cPtr_externFunctionDeclarationAST::classDescriptor
   return & kTypeDescriptor_GALGAS_externFunctionDeclarationAST ;
 }
 
-void cPtr_externFunctionDeclarationAST::description (String &,
-                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_externFunctionDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -8590,10 +7002,6 @@ mProperty_mReturnType () {
 
 const GALGAS_TypeDescriptor * cPtr_functionPrototypeDeclarationForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_functionPrototypeDeclarationForGeneration ;
-}
-
-void cPtr_functionPrototypeDeclarationForGeneration::description (String &,
-                                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8818,10 +7226,6 @@ mProperty_mEndOfReaderLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_overridingExtensionGetterAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_overridingExtensionGetterAST ;
-}
-
-void cPtr_overridingExtensionGetterAST::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9099,10 +7503,6 @@ const GALGAS_TypeDescriptor * cPtr_overrideExtensionGetterForGeneration::classDe
   return & kTypeDescriptor_GALGAS_overrideExtensionGetterForGeneration ;
 }
 
-void cPtr_overrideExtensionGetterForGeneration::description (String &,
-                                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_overrideExtensionGetterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -9332,10 +7732,6 @@ const GALGAS_TypeDescriptor * cPtr_globalConstantDeclarationAST::classDescriptor
   return & kTypeDescriptor_GALGAS_globalConstantDeclarationAST ;
 }
 
-void cPtr_globalConstantDeclarationAST::description (String &,
-                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_globalConstantDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -9535,10 +7931,6 @@ const GALGAS_TypeDescriptor * cPtr_globalConstantDeclarationForGeneration::class
   return & kTypeDescriptor_GALGAS_globalConstantDeclarationForGeneration ;
 }
 
-void cPtr_globalConstantDeclarationForGeneration::description (String &,
-                                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_globalConstantDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -9705,10 +8097,6 @@ mProperty_mAbstractExtensionMethodFormalParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_abstractExtensionMethodAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_abstractExtensionMethodAST ;
-}
-
-void cPtr_abstractExtensionMethodAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9888,10 +8276,6 @@ const GALGAS_TypeDescriptor * cPtr_abstractExtensionMethodForGeneration::classDe
   return & kTypeDescriptor_GALGAS_abstractExtensionMethodForGeneration ;
 }
 
-void cPtr_abstractExtensionMethodForGeneration::description (String &,
-                                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_abstractExtensionMethodForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10057,10 +8441,6 @@ mProperty_mOverridingExtensionMethodFormalParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_overridingAbstractExtensionMethodAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_overridingAbstractExtensionMethodAST ;
-}
-
-void cPtr_overridingAbstractExtensionMethodAST::description (String &,
-                                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10266,10 +8646,6 @@ mProperty_mEndOfSetterDeclarationLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_extensionSetterAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionSetterAST ;
-}
-
-void cPtr_extensionSetterAST::description (String &,
-                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10489,10 +8865,6 @@ const GALGAS_TypeDescriptor * cPtr_extensionSetterForGeneration::classDescriptor
   return & kTypeDescriptor_GALGAS_extensionSetterForGeneration ;
 }
 
-void cPtr_extensionSetterForGeneration::description (String &,
-                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_extensionSetterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10681,10 +9053,6 @@ const GALGAS_TypeDescriptor * cPtr_externProcedureDeclarationAST::classDescripto
   return & kTypeDescriptor_GALGAS_externProcedureDeclarationAST ;
 }
 
-void cPtr_externProcedureDeclarationAST::description (String &,
-                                                      const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_externProcedureDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10842,10 +9210,6 @@ mProperty_mFormalArgumentList () {
 
 const GALGAS_TypeDescriptor * cPtr_routinePrototypeDeclarationForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration ;
-}
-
-void cPtr_routinePrototypeDeclarationForGeneration::description (String &,
-                                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11020,10 +9384,6 @@ const GALGAS_TypeDescriptor * cPtr_functionDeclarationAST::classDescriptor (void
   return & kTypeDescriptor_GALGAS_functionDeclarationAST ;
 }
 
-void cPtr_functionDeclarationAST::description (String &,
-                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_functionDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11194,10 +9554,6 @@ mProperty_mFunctionInstructionList () {
 
 const GALGAS_TypeDescriptor * cPtr_functionImplementationForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_functionImplementationForGeneration ;
-}
-
-void cPtr_functionImplementationForGeneration::description (String &,
-                                                            const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11383,10 +9739,6 @@ mProperty_mEndOfInitializerLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_initializerAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_initializerAST ;
-}
-
-void cPtr_initializerAST::description (String &,
-                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11603,10 +9955,6 @@ mProperty_semanticInstructionListForGeneration () {
 
 const GALGAS_TypeDescriptor * cPtr_extensionInitializerForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionInitializerForGeneration ;
-}
-
-void cPtr_extensionInitializerForGeneration::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11833,10 +10181,6 @@ mProperty_mEndOfReaderLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_extensionGetterAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionGetterAST ;
-}
-
-void cPtr_extensionGetterAST::description (String &,
-                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12114,10 +10458,6 @@ const GALGAS_TypeDescriptor * cPtr_extensionGetterForGeneration::classDescriptor
   return & kTypeDescriptor_GALGAS_extensionGetterForGeneration ;
 }
 
-void cPtr_extensionGetterForGeneration::description (String &,
-                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_extensionGetterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -12326,10 +10666,6 @@ mProperty_mEndOfMethodLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_overridingExtensionMethodAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_overridingExtensionMethodAST ;
-}
-
-void cPtr_overridingExtensionMethodAST::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12568,10 +10904,6 @@ const GALGAS_TypeDescriptor * cPtr_overridingExtensionMethodForGeneration::class
   return & kTypeDescriptor_GALGAS_overridingExtensionMethodForGeneration ;
 }
 
-void cPtr_overridingExtensionMethodForGeneration::description (String &,
-                                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_overridingExtensionMethodForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -12759,10 +11091,6 @@ mProperty_mAbstractExtensionGetterReturnedTypeName () {
 
 const GALGAS_TypeDescriptor * cPtr_abstractExtensionGetterAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_abstractExtensionGetterAST ;
-}
-
-void cPtr_abstractExtensionGetterAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12962,10 +11290,6 @@ const GALGAS_TypeDescriptor * cPtr_abstractExtensionGetterForGeneration::classDe
   return & kTypeDescriptor_GALGAS_abstractExtensionGetterForGeneration ;
 }
 
-void cPtr_abstractExtensionGetterForGeneration::description (String &,
-                                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_abstractExtensionGetterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13153,10 +11477,6 @@ const GALGAS_TypeDescriptor * cPtr_overridingAbstractExtensionGetterAST::classDe
   return & kTypeDescriptor_GALGAS_overridingAbstractExtensionGetterAST ;
 }
 
-void cPtr_overridingAbstractExtensionGetterAST::description (String &,
-                                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_overridingAbstractExtensionGetterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13326,10 +11646,6 @@ const GALGAS_TypeDescriptor * cPtr_procDeclarationAST::classDescriptor (void) co
   return & kTypeDescriptor_GALGAS_procDeclarationAST ;
 }
 
-void cPtr_procDeclarationAST::description (String &,
-                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_procDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13497,10 +11813,6 @@ const GALGAS_TypeDescriptor * cPtr_routineImplementationForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_routineImplementationForGeneration ;
 }
 
-void cPtr_routineImplementationForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_routineImplementationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13591,12 +11903,6 @@ GGS_string GGS_equatableComparableExtension::getter_description (UNUSED_LOCATION
     s = gEnumNameArrayFor_equatableComparableExtension [size_t (mEnum)] ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_equatableComparableExtension::description (String &,
-                                                    const int32_t) const {
 }
 
 
@@ -13965,12 +12271,6 @@ void GGS_equatableExtensionMap::setter_setMExtensionForKey (GGS_equatableCompara
   }
 }
 //--------------------------------------------------------------------------------------------------
-
-void GGS_equatableExtensionMap::description (String &,
-                                          const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @equatableExtensionMap
 //--------------------------------------------------------------------------------------------------
 
@@ -14153,10 +12453,6 @@ mProperty_mExtension () {
 
 const GALGAS_TypeDescriptor * cPtr_equatableExtensionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_equatableExtensionAST ;
-}
-
-void cPtr_equatableExtensionAST::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14361,10 +12657,6 @@ mProperty_mEndOfMethodLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_extensionMethodAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionMethodAST ;
-}
-
-void cPtr_extensionMethodAST::description (String &,
-                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14601,10 +12893,6 @@ mProperty_mSemanticInstructionListForGeneration () {
 
 const GALGAS_TypeDescriptor * cPtr_extensionMethodForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_extensionMethodForGeneration ;
-}
-
-void cPtr_extensionMethodForGeneration::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -29461,12 +27749,6 @@ const char * gWrapperFileContent_116_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void EnumerationAssociatedValues::description (class String & /* ioString */,\n"
-  "                                               const int32_t /* inIndentation */) const {\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "AC_GALGAS_enumerationAssociatedValues::AC_GALGAS_enumerationAssociatedValues (void) :\n"
   "mSharedPtr (nullptr) {\n"
   "}\n"
@@ -29506,23 +27788,13 @@ const char * gWrapperFileContent_116_libpmFileWrapper =
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void AC_GALGAS_enumerationAssociatedValues::description (String & ioString,\n"
-  "                                                         const int32_t inIndentation) const {\n"
-  "  if (nullptr != mSharedPtr) {\n"
-  "    macroValidSharedObject (mSharedPtr, EnumerationAssociatedValues) ;\n"
-  "    mSharedPtr->description (ioString, inIndentation) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
    ;
 
 const RegularFileWrapper gWrapperFile_116_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.cpp",
   "cpp",
   true, // Text file
- 3303, // Text length
+ 2593, // Text length
   gWrapperFileContent_116_libpmFileWrapper
 ) ;
 
@@ -29550,9 +27822,6 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "\n"
   "  public: EnumerationAssociatedValues (const AC_GALGAS_root * inValuePtr COMMA_LOCATION_ARGS) ;\n"
   "\n"
-  "  public: virtual void description (class String & ioString,\n"
-  "                                    const int32_t inIndentation) const ;\n"
-  "\n"
   "  public: virtual ~ EnumerationAssociatedValues (void) ;\n"
   "\n"
   "//--- No copy\n"
@@ -29578,8 +27847,6 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "//--- Destructor\n"
   "  public: ~ AC_GALGAS_enumerationAssociatedValues (void) ;\n"
   "\n"
-  "  public: void description (String & ioString, const int32_t inIndentation) const ;\n"
-  "\n"
   "  public: void drop (void) ;\n"
   "\n"
   "  public: const AC_GALGAS_root * associatedValuesPointer (void) const {\n"
@@ -29596,7 +27863,7 @@ const RegularFileWrapper gWrapperFile_137_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.h",
   "h",
   true, // Text file
- 2304, // Text length
+ 2084, // Text length
   gWrapperFileContent_137_libpmFileWrapper
 ) ;
 
@@ -29657,21 +27924,6 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void AC_GALGAS_reference_class::description (String & ioString,\n"
-  "                                             const int32_t inIndentation) const {\n"
-  "  ioString.appendCString (\"<@\") ;\n"
-  "  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;\n"
-  "  ioString.appendCString (\":\") ;\n"
-  "  if (isValid ()) {\n"
-  "    mObjectPtr->description (ioString, inIndentation) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  if (isValid ()) {\n"
@@ -29699,7 +27951,7 @@ const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
   "AC_GALGAS_reference_class.cpp",
   "cpp",
   true, // Text file
- 3352, // Text length
+ 2800, // Text length
   gWrapperFileContent_115_libpmFileWrapper
 ) ;
 
@@ -29744,7 +27996,7 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "  public: virtual bool isValid (void) const override { return nullptr != mObjectPtr ; }\n"
   "\n"
   "//--- Description\n"
-  " public: virtual GGS_string getter_description (UNUSED_LOCATION_ARGS) const override ;\n"
+  " public: virtual GGS_string getter_description (UNUSED_LOCATION_ARGS) const ;\n"
   "\n"
   "//--- Drop\n"
   "  public: virtual void drop (void) override ;\n"
@@ -29752,9 +28004,6 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "//--- Handle copy\n"
   "  protected: AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) ;\n"
   "  protected: AC_GALGAS_reference_class & operator = (const AC_GALGAS_reference_class & inSource) ;\n"
-  "\n"
-  "  public: virtual void description (String & ioString,\n"
-  "                                    const int32_t inIndentation) const override;\n"
   "\n"
   "  #ifndef DO_NOT_GENERATE_CHECKINGS\n"
   "    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;\n"
@@ -29768,7 +28017,7 @@ const RegularFileWrapper gWrapperFile_99_libpmFileWrapper (
   "AC_GALGAS_reference_class.h",
   "h",
   true, // Text file
- 2091, // Text length
+ 1945, // Text length
   gWrapperFileContent_99_libpmFileWrapper
 ) ;
 
@@ -29788,17 +28037,17 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void AC_GALGAS_root::log (const char * inMessage COMMA_LOCATION_ARGS) const {\n"
+  "/* void AC_GALGAS_root::log (const char * inMessage COMMA_LOCATION_ARGS) const {\n"
   "  String s = \"LOGGING \" ;\n"
   "  s.appendString (inMessage) ;\n"
   "  s.appendCString (\": \") ;\n"
   "  description (s, 0) ;\n"
   "  ggs_printMessageLn (s COMMA_THERE) ;\n"
-  "}\n"
+  "} */\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "GGS_string AC_GALGAS_root::getter_description (UNUSED_LOCATION_ARGS) const {\n"
+  "/* GGS_string AC_GALGAS_root::getter_description (UNUSED_LOCATION_ARGS) const {\n"
   "  GGS_string result ;\n"
   "  if (isValid ()) {\n"
   "    String s ;\n"
@@ -29806,7 +28055,7 @@ const char * gWrapperFileContent_142_libpmFileWrapper =
   "    result = GGS_string (s) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
+  "} */\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -29830,7 +28079,7 @@ const RegularFileWrapper gWrapperFile_142_libpmFileWrapper (
   "AC_GALGAS_root.cpp",
   "cpp",
   true, // Text file
- 1634, // Text length
+ 1646, // Text length
   gWrapperFileContent_142_libpmFileWrapper
 ) ;
 
@@ -29901,14 +28150,6 @@ const char * gWrapperFileContent_134_libpmFileWrapper =
   "\n"
   "  public: virtual const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const = 0 ;\n"
   "\n"
-  "  public: VIRTUAL_IN_DEBUG void log (const char * inMessage COMMA_LOCATION_ARGS) const ;\n"
-  "\n"
-  "  public: virtual void description (String & ioString,\n"
-  "                                    const int32_t inIndentation) const = 0 ;\n"
-  "\n"
-  "//--- Readers implemented in this class\n"
-  "  public: virtual GGS_string getter_description (LOCATION_ARGS) const ;\n"
-  "\n"
   "  #ifndef DO_NOT_GENERATE_CHECKINGS\n"
   "    public: virtual void checkIsValid (LOCATION_ARGS) const ;\n"
   "    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const ;\n"
@@ -29928,7 +28169,7 @@ const RegularFileWrapper gWrapperFile_134_libpmFileWrapper (
   "AC_GALGAS_root.h",
   "h",
   true, // Text file
- 3097, // Text length
+ 2761, // Text length
   gWrapperFileContent_134_libpmFileWrapper
 ) ;
 
@@ -29986,9 +28227,6 @@ const char * gWrapperFileContent_145_libpmFileWrapper =
   "class AbstractPtrClass : public SharedObject {\n"
   "  public: AbstractPtrClass (LOCATION_ARGS) ;\n"
   "\n"
-  "  public: virtual void description (String & ioString,\n"
-  "                                    const int32_t inIndentation) const = 0 ;\n"
-  "\n"
   "  public: virtual ComparisonResult dynamicObjectCompare (const AbstractPtrClass * /* inOperandPtr */) const {\n"
   "    return ComparisonResult::invalid ;\n"
   "  }\n"
@@ -30005,7 +28243,7 @@ const RegularFileWrapper gWrapperFile_145_libpmFileWrapper (
   "AbstractPtrClass.h",
   "h",
   true, // Text file
- 1358, // Text length
+ 1225, // Text length
   gWrapperFileContent_145_libpmFileWrapper
 ) ;
 
@@ -32261,19 +30499,6 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_bigint::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@bigint: \") ;\n"
-  "  if (!mIsValid) {\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }else{\n"
-  "    ioString.appendString (mValue.decimalString ()) ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "ComparisonResult GGS_bigint::objectCompare (const GGS_bigint & inOperand) const {\n"
   "  ComparisonResult result = ComparisonResult::invalid ;\n"
   "  if (isValid () && inOperand.isValid ()) {\n"
@@ -33017,7 +31242,7 @@ const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
   "GGS_bigint.cpp",
   "cpp",
   true, // Text file
- 29337, // Text length
+ 28903, // Text length
   gWrapperFileContent_100_libpmFileWrapper
 ) ;
 
@@ -33433,32 +31658,6 @@ const char * gWrapperFileContent_126_libpmFileWrapper =
   "    }\n"
   "  }\n"
   "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_binaryset::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@binaryset: \") ;\n"
-  "  if (isValid ()) {\n"
-  "    if (mBDD.isFalse ()){\n"
-  "      ioString.appendCString (\"false\") ;\n"
-  "    }else if (mBDD.isTrue ()){\n"
-  "      ioString.appendCString (\"true\") ;\n"
-  "    }else{\n"
-  "      GenericUniqueArray <String> stringArray ;\n"
-  "      mBDD.buildCompressedBigEndianStringValueArray (stringArray COMMA_HERE) ;\n"
-  "      for (int32_t i=0 ; i<stringArray.count () ; i++) {\n"
-  "        if (i != 0) {\n"
-  "          ioString.appendCString (\", \") ;\n"
-  "        }\n"
-  "        ioString.appendString (stringArray (i COMMA_HERE)) ;\n"
-  "      }\n"
-  "    }\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -34145,7 +32344,7 @@ const RegularFileWrapper gWrapperFile_126_libpmFileWrapper (
   "GGS_binaryset.cpp",
   "cpp",
   true, // Text file
- 51275, // Text length
+ 50406, // Text length
   gWrapperFileContent_126_libpmFileWrapper
 ) ;
 
@@ -34357,26 +32556,13 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_bool::description (String & ioString,\n"
-  "                               const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@bool:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendString (mBoolValue \? \"true\" : \"false\") ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
    ;
 
 const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
   "GGS_bool.cpp",
   "cpp",
   true, // Text file
- 7685, // Text length
+ 7251, // Text length
   gWrapperFileContent_107_libpmFileWrapper
 ) ;
 
@@ -34436,25 +32622,6 @@ const char * gWrapperFileContent_149_libpmFileWrapper =
   "    }\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_char::description (String & ioString,\n"
-  "                            const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@char:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    if (isprint (int (mCharValue.u32 ()))) {\n"
-  "      ioString.appendCString (\"'\") ;\n"
-  "      ioString.appendChar (mCharValue) ;\n"
-  "      ioString.appendCString (\"'\") ;\n"
-  "    }else{\n"
-  "      ioString.appendString (mCharValue.unicodeName ()) ;\n"
-  "    }\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -34719,7 +32886,7 @@ const RegularFileWrapper gWrapperFile_149_libpmFileWrapper (
   "GGS_char.cpp",
   "cpp",
   true, // Text file
- 10274, // Text length
+ 9668, // Text length
   gWrapperFileContent_149_libpmFileWrapper
 ) ;
 
@@ -34812,20 +32979,6 @@ const char * gWrapperFileContent_138_libpmFileWrapper =
   "    s.appendCString (\"<not built>\") ;\n"
   "  }\n"
   "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_data::description (String & ioString,\n"
-  "                            const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@data:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendCString (\"length=\") ;\n"
-  "    ioString.appendSigned (mData.count ()) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -35120,7 +33273,7 @@ const RegularFileWrapper gWrapperFile_138_libpmFileWrapper (
   "GGS_data.cpp",
   "cpp",
   true, // Text file
- 15271, // Text length
+ 14814, // Text length
   gWrapperFileContent_138_libpmFileWrapper
 ) ;
 
@@ -35425,19 +33578,6 @@ const char * gWrapperFileContent_131_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_f_36__34_::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@f64:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendDouble (mF64) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "GGS_string GGS_f_36__34_::getter_string (UNUSED_LOCATION_ARGS) const {\n"
   "  String s ;\n"
   "  s.appendDouble (mF64) ;\n"
@@ -35600,7 +33740,7 @@ const RegularFileWrapper gWrapperFile_131_libpmFileWrapper (
   "GGS_f64.cpp",
   "cpp",
   true, // Text file
- 16020, // Text length
+ 15605, // Text length
   gWrapperFileContent_131_libpmFileWrapper
 ) ;
 
@@ -35763,47 +33903,6 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "    internalEnumerateFilesWithExtension (* mRootDirectoryPtr, \"/\", result, inExtension.stringValue ()) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "static void enumerateWrapper (String & ioString,\n"
-  "                              const DirectoryWrapper * inDir,\n"
-  "                              const String & inPath,\n"
-  "                              const int32_t inIndentation) {\n"
-  "  const String currentPath = inPath + inDir->mDirectoryName + \"/\" ;\n"
-  "  ioString.appendCString (\"\\n\") ;\n"
-  "  for (int32_t i=0 ; i<inIndentation ; i++) { ioString.appendCString (\" \") ; }\n"
-  "  ioString.appendCString (\"'\") ;\n"
-  "  ioString.appendString (currentPath) ;\n"
-  "  ioString.appendCString (\"'\") ;\n"
-  "  for (uint32_t i=0 ; i<inDir->mFileCount ; i++) {\n"
-  "    ioString.appendCString (\"\\n\") ;\n"
-  "    for (int32_t j=0 ; j<inIndentation ; j++) { ioString.appendCString (\" \") ; }\n"
-  "    ioString.appendCString (\"'\") ;\n"
-  "    ioString.appendString (currentPath) ;\n"
-  "    ioString.appendString (inDir->mFiles [i]->mName) ;\n"
-  "    ioString.appendCString (\"'\") ;\n"
-  "  }\n"
-  "  for (uint32_t i=0 ; i<inDir->mDirectoryCount ; i++) {\n"
-  "    enumerateWrapper (ioString,\n"
-  "                      inDir->mDirectories [i],\n"
-  "                      currentPath,\n"
-  "                      inIndentation) ;\n"
-  "  }\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_filewrapper::description (String & ioString,\n"
-  "                                   const int32_t inIndentation) const {\n"
-  "  ioString.appendCString (\"<@filewrapper\") ;\n"
-  "  if (isValid ()) {\n"
-  "    enumerateWrapper (ioString, mRootDirectoryPtr, \"\", inIndentation + 2) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\" (not built)\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -36135,7 +34234,7 @@ const RegularFileWrapper gWrapperFile_104_libpmFileWrapper (
   "GGS_filewrapper.cpp",
   "cpp",
   true, // Text file
- 21584, // Text length
+ 19951, // Text length
   gWrapperFileContent_104_libpmFileWrapper
 ) ;
 
@@ -36332,29 +34431,6 @@ const char * gWrapperFileContent_117_libpmFileWrapper =
   "    s.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;\n"
   "  }\n"
   "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_location::description (String & ioString,\n"
-  "                                const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@location:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    if (!mInternalLocation->mSourceText.isValid ()) {\n"
-  "      ioString.appendCString (\"nowhere\") ;\n"
-  "    }else{\n"
-  "      ioString.appendCString (\"'\") ;\n"
-  "      ioString.appendString (mInternalLocation->mSourceText.sourceFilePath ()) ;\n"
-  "      ioString.appendCString (\"'\") ;\n"
-  "    }\n"
-  "    ioString.appendCString (\":\") ;\n"
-  "    ioString.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;\n"
-  "    ioString.appendCString (\":\") ;\n"
-  "    ioString.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -36566,7 +34642,7 @@ const RegularFileWrapper gWrapperFile_117_libpmFileWrapper (
   "GGS_location.cpp",
   "cpp",
   true, // Text file
- 16847, // Text length
+ 15967, // Text length
   gWrapperFileContent_117_libpmFileWrapper
 ) ;
 
@@ -36755,19 +34831,6 @@ const char * gWrapperFileContent_168_libpmFileWrapper =
   "    result = GGS_string (s) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_s_33__32_::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@s32:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendSigned (mS32) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -37172,7 +35235,7 @@ const RegularFileWrapper gWrapperFile_168_libpmFileWrapper (
   "GGS_s32.cpp",
   "cpp",
   true, // Text file
- 20970, // Text length
+ 20555, // Text length
   gWrapperFileContent_168_libpmFileWrapper
 ) ;
 
@@ -37370,15 +35433,6 @@ const char * gWrapperFileContent_125_libpmFileWrapper =
   "    result = GGS_string (s) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_s_36__34_::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@s64:\") ;\n"
-  "  ioString.appendSigned (mS64) ;\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -37785,7 +35839,7 @@ const RegularFileWrapper gWrapperFile_125_libpmFileWrapper (
   "GGS_s64.cpp",
   "cpp",
   true, // Text file
- 21958, // Text length
+ 21621, // Text length
   gWrapperFileContent_125_libpmFileWrapper
 ) ;
 
@@ -39325,30 +37379,6 @@ const char * gWrapperFileContent_124_libpmFileWrapper =
   "  return result ;\n"
   "}\n"
   "\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_string::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@string:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendCString (\"\\\"\") ;\n"
-  "    ioString.appendString (mString) ;\n"
-  "    ioString.appendCString (\"\\\"\") ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "//     Template String Methods\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "#ifdef PRAGMA_MARK_ALLOWED\n"
-  "  #pragma mark Template String Methods\n"
-  "#endif\n"
-  "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void GGS_string::appendCString (const char * inCString) {\n"
@@ -40283,7 +38313,7 @@ const RegularFileWrapper gWrapperFile_124_libpmFileWrapper (
   "GGS_string.cpp",
   "cpp",
   true, // Text file
- 43209, // Text length
+ 42410, // Text length
   gWrapperFileContent_124_libpmFileWrapper
 ) ;
 
@@ -40320,21 +38350,6 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "GGS_stringset & GGS_stringset::operator = (const GGS_stringset & inSource) {\n"
   "  mSharedMap = inSource.mSharedMap ;\n"
   "  return * this ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_stringset::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@stringset: \") ;\n"
-  "  if (!mSharedMap.isValid ()) {\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }else{\n"
-  "    const int32_t n = mSharedMap.count () ;\n"
-  "    ioString.appendSigned (n) ;\n"
-  "    ioString.appendCString ((n > 1) \? \" values\" : \" value\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -41110,7 +39125,7 @@ const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
   "GGS_stringset.cpp",
   "cpp",
   true, // Text file
- 30738, // Text length
+ 30201, // Text length
   gWrapperFileContent_110_libpmFileWrapper
 ) ;
 
@@ -41143,19 +39158,6 @@ const char * gWrapperFileContent_128_libpmFileWrapper =
   "    s.appendString (mTimer.timeString ()) ;\n"
   "  }\n"
   "  return GGS_string (s) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_timer::description (String & ioString,\n"
-  "                             const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@timer: \") ;\n"
-  "  if (!mIsValid) {\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }else{\n"
-  "    ioString.appendString (mTimer.timeString ()) ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -41227,7 +39229,7 @@ const RegularFileWrapper gWrapperFile_128_libpmFileWrapper (
   "GGS_timer.cpp",
   "cpp",
   true, // Text file
- 3075, // Text length
+ 2650, // Text length
   gWrapperFileContent_128_libpmFileWrapper
 ) ;
 
@@ -41467,19 +39469,6 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "    result = GGS_string (s) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_u_31__36_::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@u16:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendUnsigned (mU16) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -41836,7 +39825,7 @@ const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
   "GGS_u16.cpp",
   "cpp",
   true, // Text file
- 20401, // Text length
+ 19984, // Text length
   gWrapperFileContent_109_libpmFileWrapper
 ) ;
 
@@ -42154,19 +40143,6 @@ const char * gWrapperFileContent_153_libpmFileWrapper =
   "    result = GGS_string (s) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_u_33__32_::description (String & ioString,\n"
-  "                            const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@u32:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendUnsigned (mU32) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -42527,7 +40503,7 @@ const RegularFileWrapper gWrapperFile_153_libpmFileWrapper (
   "GGS_u32.cpp",
   "cpp",
   true, // Text file
- 23600, // Text length
+ 23188, // Text length
   gWrapperFileContent_153_libpmFileWrapper
 ) ;
 
@@ -43155,19 +41131,6 @@ const char * gWrapperFileContent_119_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void GGS_u_36__34_::description (String & ioString,\n"
-  "                                 const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@u64:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendUnsigned (mU64) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "GGS_u_33__32_ GGS_u_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,\n"
   "                                               const GGS_u_33__32_ & inBitCount,\n"
   "                                               Compiler * inCompiler\n"
@@ -43194,7 +41157,7 @@ const RegularFileWrapper gWrapperFile_119_libpmFileWrapper (
   "GGS_u64.cpp",
   "cpp",
   true, // Text file
- 23854, // Text length
+ 23437, // Text length
   gWrapperFileContent_119_libpmFileWrapper
 ) ;
 
@@ -43434,19 +41397,6 @@ const char * gWrapperFileContent_151_libpmFileWrapper =
   "    result = GGS_string (s) ;\n"
   "  }\n"
   "  return result ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "void GGS_u_38_::description (String & ioString,\n"
-  "                             const int32_t /* inIndentation */) const {\n"
-  "  ioString.appendCString (\"<@u8:\") ;\n"
-  "  if (isValid ()) {\n"
-  "    ioString.appendUnsigned (mU8) ;\n"
-  "  }else{\n"
-  "    ioString.appendCString (\"not built\") ;\n"
-  "  }\n"
-  "  ioString.appendCString (\">\") ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -43803,7 +41753,7 @@ const RegularFileWrapper gWrapperFile_151_libpmFileWrapper (
   "GGS_u8.cpp",
   "cpp",
   true, // Text file
- 19542, // Text length
+ 19135, // Text length
   gWrapperFileContent_151_libpmFileWrapper
 ) ;
 

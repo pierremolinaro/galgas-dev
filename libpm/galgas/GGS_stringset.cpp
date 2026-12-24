@@ -32,21 +32,6 @@ GGS_stringset & GGS_stringset::operator = (const GGS_stringset & inSource) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringset::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@stringset: ") ;
-  if (!mSharedMap.isValid ()) {
-    ioString.appendCString ("not built") ;
-  }else{
-    const int32_t n = mSharedMap.count () ;
-    ioString.appendSigned (n) ;
-    ioString.appendCString ((n > 1) ? " values" : " value") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS_stringset::setter_insert (const GGS_string inKey,
                                    Compiler * /* inCompiler */
                                    COMMA_UNUSED_LOCATION_ARGS) {

@@ -235,19 +235,6 @@ GGS_string GGS_u_38_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_38_::description (String & ioString,
-                             const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@u8:") ;
-  if (isValid ()) {
-    ioString.appendUnsigned (mU8) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_u_38_ GGS_u_38_::getter_significantBitCount (UNUSED_LOCATION_ARGS) const {
   GGS_u_38_ result ;
   if (isValid ()) {

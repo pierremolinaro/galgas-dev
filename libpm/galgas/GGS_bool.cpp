@@ -203,16 +203,3 @@ GGS_s_36__34_ GGS_bool::getter_s_36__34_ (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_bool::description (String & ioString,
-                               const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@bool:") ;
-  if (isValid ()) {
-    ioString.appendString (mBoolValue ? "true" : "false") ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------

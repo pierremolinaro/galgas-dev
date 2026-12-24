@@ -105,10 +105,6 @@ class GGS_getterMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -141,7 +137,7 @@ class GGS_getterMap final : public AC_GALGAS_root {
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -335,12 +331,8 @@ class GGS_methodQualifier final : public AC_GALGAS_root {
 
   public: static class GGS_methodQualifier class_func_isVirtualOverridingAbstract (LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_methodQualifier & inOperand) const ;
@@ -489,12 +481,8 @@ class GGS_getterMap_2E_element final : public AC_GALGAS_root {
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -559,14 +547,11 @@ class GGS_getterMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -684,10 +669,6 @@ class GGS_setterMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -720,7 +701,7 @@ class GGS_setterMap final : public AC_GALGAS_root {
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -943,12 +924,8 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1013,14 +990,11 @@ class GGS_setterMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1141,10 +1115,6 @@ class GGS_instanceMethodMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -1177,7 +1147,7 @@ class GGS_instanceMethodMap final : public AC_GALGAS_root {
                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1424,12 +1394,8 @@ class GGS_instanceMethodMap_2E_element final : public AC_GALGAS_root {
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1494,14 +1460,11 @@ class GGS_instanceMethodMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1610,10 +1573,6 @@ class GGS_classMethodMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -1646,7 +1605,7 @@ class GGS_classMethodMap final : public AC_GALGAS_root {
                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1800,12 +1759,8 @@ class GGS_classMethodMap_2E_element final : public AC_GALGAS_root {
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1870,14 +1825,11 @@ class GGS_classMethodMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1986,10 +1938,6 @@ class GGS_readSubscriptMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -2022,7 +1970,7 @@ class GGS_readSubscriptMap final : public AC_GALGAS_root {
                                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2171,12 +2119,8 @@ class GGS_readSubscriptMap_2E_element final : public AC_GALGAS_root {
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2241,14 +2185,11 @@ class GGS_readSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2357,10 +2298,6 @@ class GGS_writeSubscriptMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -2393,7 +2330,7 @@ class GGS_writeSubscriptMap final : public AC_GALGAS_root {
                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2542,12 +2479,8 @@ class GGS_writeSubscriptMap_2E_element final : public AC_GALGAS_root {
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2612,14 +2545,11 @@ class GGS_writeSubscriptMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2775,12 +2705,8 @@ class GGS_typeFeatures final : public AC_GALGAS_root {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2852,12 +2778,8 @@ class GGS_headerKind final : public AC_GALGAS_root {
 
   public: static class GGS_headerKind class_func_twoHeaders (LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_headerKind & inOperand) const ;
@@ -2981,12 +2903,8 @@ class GGS_functionSignatureElement final : public AC_GALGAS_root {
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3093,9 +3011,6 @@ class GGS__5B_nonTerminalLabelAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3115,7 +3030,7 @@ class GGS__5B_nonTerminalLabelAST_5D_ final : public AC_GALGAS_root {
                                                          COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3259,12 +3174,8 @@ class GGS_nonTerminalLabelAST final : public AC_GALGAS_root {
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3371,9 +3282,6 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final : public AC_GALGAS_ro
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3393,7 +3301,7 @@ class GGS__5B_signatureElementForGrammarAnalysis_5D_ final : public AC_GALGAS_ro
                                                                         COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3526,12 +3434,8 @@ class GGS_signatureElementForGrammarAnalysis final : public AC_GALGAS_root {
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3638,9 +3542,6 @@ class GGS__5B_syntaxInstructionAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3660,7 +3561,7 @@ class GGS__5B_syntaxInstructionAST_5D_ final : public AC_GALGAS_root {
                                                           COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3822,9 +3723,6 @@ class GGS__5B_ruleDeclarationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3844,7 +3742,7 @@ class GGS__5B_ruleDeclarationAST_5D_ final : public AC_GALGAS_root {
                                                         COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4006,9 +3904,6 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4028,7 +3923,7 @@ class GGS__5B_ruleLabelImplementationAST_5D_ final : public AC_GALGAS_root {
                                                                 COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4172,12 +4067,8 @@ class GGS_ruleDeclarationAST final : public AC_GALGAS_root {
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4284,9 +4175,6 @@ class GGS__5B_formalParameterForGeneration_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -4306,7 +4194,7 @@ class GGS__5B_formalParameterForGeneration_5D_ final : public AC_GALGAS_root {
                                                                   COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4472,12 +4360,8 @@ class GGS_formalParameterForGeneration final : public AC_GALGAS_root {
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4583,10 +4467,6 @@ class GGS_nonterminalMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -4619,7 +4499,7 @@ class GGS_nonterminalMap final : public AC_GALGAS_root {
                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4780,10 +4660,6 @@ class GGS_nonterminalLabelMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -4816,7 +4692,7 @@ class GGS_nonterminalLabelMap final : public AC_GALGAS_root {
                                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4965,12 +4841,8 @@ class GGS_nonterminalMap_2E_element final : public AC_GALGAS_root {
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5035,14 +4907,11 @@ class GGS_nonterminalMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5149,9 +5018,6 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final : public AC_GALGAS_roo
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5171,7 +5037,7 @@ class GGS__5B_formalInputParameterForGeneration_5D_ final : public AC_GALGAS_roo
                                                                        COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5337,12 +5203,8 @@ class GGS_formalInputParameterForGeneration final : public AC_GALGAS_root {
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5465,10 +5327,6 @@ class cPtr_semanticDeclarationWithHeaderForGeneration : public cPtr_semanticDecl
                                                            COMMA_LOCATION_ARGS) ;
 
 //--- Attribute accessors
-//--- Description (old)
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
@@ -5570,10 +5428,6 @@ class cPtr_semanticTypeForGeneration : public cPtr_semanticDeclarationForGenerat
                                           COMMA_LOCATION_ARGS) ;
 
 //--- Attribute accessors
-//--- Description (old)
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
@@ -5662,9 +5516,6 @@ class GGS__5B_actualInputParameterAST_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5684,7 +5535,7 @@ class GGS__5B_actualInputParameterAST_5D_ final : public AC_GALGAS_root {
                                                              COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5862,12 +5713,8 @@ class GGS_actualInputParameterAST final : public AC_GALGAS_root {
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5974,9 +5821,6 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final : public AC_GALGAS_roo
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -5996,7 +5840,7 @@ class GGS__5B_syntaxComponentForGrammarAnalysis_5D_ final : public AC_GALGAS_roo
                                                                        COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6158,9 +6002,6 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final : public AC_GALGAS_root
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6180,7 +6021,7 @@ class GGS__5B_productionRuleForGrammarAnalysis_5D_ final : public AC_GALGAS_root
                                                                       COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6313,12 +6154,8 @@ class GGS_syntaxComponentForGrammarAnalysis final : public AC_GALGAS_root {
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6425,9 +6262,6 @@ class GGS__5B_row_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6447,7 +6281,7 @@ class GGS__5B_row_5D_ final : public AC_GALGAS_root {
                                          COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6609,9 +6443,6 @@ class GGS__5B__32_string_5D_ final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -6631,7 +6462,7 @@ class GGS__5B__32_string_5D_ final : public AC_GALGAS_root {
                                                 COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6753,12 +6584,8 @@ class GGS_row final : public AC_GALGAS_root {
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6858,12 +6685,8 @@ class GGS_productionRuleForGrammarAnalysis final : public AC_GALGAS_root {
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -6987,12 +6810,8 @@ class GGS__32_string final : public AC_GALGAS_root {
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7133,10 +6952,6 @@ class GGS_uselessEntityLocationMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -7169,7 +6984,7 @@ class GGS_uselessEntityLocationMap final : public AC_GALGAS_root {
                                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7312,12 +7127,8 @@ class GGS_uselessEntityLocationMap_2E_element final : public AC_GALGAS_root {
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7382,14 +7193,11 @@ class GGS_uselessEntityLocationMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7498,10 +7306,6 @@ class GGS_headerCompositionMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -7534,7 +7338,7 @@ class GGS_headerCompositionMap final : public AC_GALGAS_root {
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7683,12 +7487,8 @@ class GGS_headerCompositionMap_2E_element final : public AC_GALGAS_root {
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7753,14 +7553,11 @@ class GGS_headerCompositionMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -7866,10 +7663,6 @@ class GGS_headerRepartitionMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -7902,7 +7695,7 @@ class GGS_headerRepartitionMap final : public AC_GALGAS_root {
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8029,12 +7822,8 @@ class GGS_headerRepartitionMap_2E_element final : public AC_GALGAS_root {
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8099,14 +7888,11 @@ class GGS_headerRepartitionMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8231,10 +8017,6 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
   public: virtual const char * internalDescription (void) const override { return "@lexicalImplicitRuleAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -8325,10 +8107,6 @@ class GGS_lexicalExplicitTokenListMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -8361,7 +8139,7 @@ class GGS_lexicalExplicitTokenListMap final : public AC_GALGAS_root {
                                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8510,12 +8288,8 @@ class GGS_lexicalExplicitTokenListMap_2E_element final : public AC_GALGAS_root {
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8580,14 +8354,11 @@ class GGS_lexicalExplicitTokenListMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8676,12 +8447,8 @@ class GGS_sortedToken final : public AC_GALGAS_root {
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8788,9 +8555,6 @@ class GGS_sortedTokenArray final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -8810,7 +8574,7 @@ class GGS_sortedTokenArray final : public AC_GALGAS_root {
                                               COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -8963,10 +8727,6 @@ class GGS_lexicalExplicitTokenListMapMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -8999,7 +8759,7 @@ class GGS_lexicalExplicitTokenListMapMap final : public AC_GALGAS_root {
                                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9170,12 +8930,8 @@ class GGS_lexicalExplicitTokenListMapMap_2E_element final : public AC_GALGAS_roo
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9240,14 +8996,11 @@ class GGS_lexicalExplicitTokenListMapMap_2E_element_3F_ : public AC_GALGAS_root 
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9356,10 +9109,6 @@ class GGS_lexicalMessageMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -9392,7 +9141,7 @@ class GGS_lexicalMessageMap final : public AC_GALGAS_root {
                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9549,12 +9298,8 @@ class GGS_lexicalMessageMap_2E_element final : public AC_GALGAS_root {
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9619,14 +9364,11 @@ class GGS_lexicalMessageMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9692,12 +9434,8 @@ class GGS_lexicalArgumentModeAST final : public AC_GALGAS_root {
 
   public: static class GGS_lexicalArgumentModeAST class_func_lexicalInputOutputMode (LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_lexicalArgumentModeAST & inOperand) const ;
@@ -9781,12 +9519,8 @@ class GGS_lexicalFunctionFormalArgumentAST final : public AC_GALGAS_root {
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -9893,9 +9627,6 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final : public AC_GALGAS_root
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -9915,7 +9646,7 @@ class GGS__5B_lexicalFunctionFormalArgumentAST_5D_ final : public AC_GALGAS_root
                                                                       COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10079,10 +9810,6 @@ class GGS_lexicalFunctionMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -10115,7 +9842,7 @@ class GGS_lexicalFunctionMap final : public AC_GALGAS_root {
                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10264,12 +9991,8 @@ class GGS_lexicalFunctionMap_2E_element final : public AC_GALGAS_root {
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10334,14 +10057,11 @@ class GGS_lexicalFunctionMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10444,10 +10164,6 @@ class GGS_lexicalTagMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -10480,7 +10196,7 @@ class GGS_lexicalTagMap final : public AC_GALGAS_root {
                                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10585,12 +10301,8 @@ class GGS_lexicalTagMap_2E_element final : public AC_GALGAS_root {
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10655,14 +10367,11 @@ class GGS_lexicalTagMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10774,10 +10483,6 @@ class GGS_lexicalRoutineMap final : public AC_GALGAS_root {
 //--- Drop
   public: void drop (void) override ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 
 
 //--- performInsert
@@ -10810,7 +10515,7 @@ class GGS_lexicalRoutineMap final : public AC_GALGAS_root {
                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -10988,9 +10693,6 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final : public AC_GALGAS_root 
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -11010,7 +10712,7 @@ class GGS__5B_lexicalRoutineFormalArgumentAST_5D_ final : public AC_GALGAS_root 
                                                                      COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -11165,12 +10867,8 @@ class GGS_lexicalRoutineMap_2E_element final : public AC_GALGAS_root {
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -11235,14 +10933,11 @@ class GGS_lexicalRoutineMap_2E_element_3F_ : public AC_GALGAS_root {
   
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -11266,4 +10961,339 @@ class GGS_lexicalRoutineMap_2E_element_3F_ : public AC_GALGAS_root {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element_3F_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @terminalMap map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_terminalMap final {
+
+  public: DownEnumerator_terminalMap (const class GGS_terminalMap & inMap) ;
+
+  public: ~ DownEnumerator_terminalMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalSentValue_5D_ current_mSentAttributeList (LOCATION_ARGS) const ;
+
+  public: class GGS_terminalMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_terminalMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_terminalMap (const DownEnumerator_terminalMap &) = delete ;
+  private: DownEnumerator_terminalMap & operator = (const DownEnumerator_terminalMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_terminalMap final {
+  public: UpEnumerator_terminalMap (const class GGS_terminalMap & inMap)  ;
+
+  public: ~ UpEnumerator_terminalMap (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS__5B_lexicalSentValue_5D_ current_mSentAttributeList (LOCATION_ARGS) const ;
+  public: class GGS_terminalMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_terminalMap_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_terminalMap (const UpEnumerator_terminalMap &) = delete ;
+  private: UpEnumerator_terminalMap & operator = (const UpEnumerator_terminalMap &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_terminalMap final : public AC_GALGAS_root {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_terminalMap_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_terminalMap (void) ;
+
+//--- Virtual destructor
+  public: virtual ~ GGS_terminalMap (void) ;
+
+//--- Handle copy
+  public: GGS_terminalMap (const GGS_terminalMap & inSource) ;
+  public: GGS_terminalMap & operator = (const GGS_terminalMap & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const override ;
+
+//--- Drop
+  public: void drop (void) override ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_terminalMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_terminalMap_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_terminalMap_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_terminalMap init (LOCATION_ARGS) ;
+
+//--------------------------------- GALGAS class functions
+  public: static class GGS_terminalMap class_func_mapWithMapToOverride (const class GGS_terminalMap & inOperand0
+                                                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 class GGS__5B_lexicalSentValue_5D_ constinArgument1,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_setMSentAttributeListForKey (class GGS__5B_lexicalSentValue_5D_ constinArgument0,
+                                                   class GGS_string constinArgument1,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+  public: void method_searchKey (class GGS_lstring constinArgument0,
+                                 class GGS__5B_lexicalSentValue_5D_ & outArgument1,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalSentValue_5D_ getter_mSentAttributeListForKey (const class GGS_string & constinOperand0,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_terminalMap getter_overriddenMap (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_terminalMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+//--------------------------------- Friend
+  friend class UpEnumerator_terminalMap ;
+  friend class DownEnumerator_terminalMap ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @terminalMap.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_terminalMap_2E_element final : public AC_GALGAS_root {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+  public: GGS__5B_lexicalSentValue_5D_ mProperty_mSentAttributeList ;
+  public: inline GGS__5B_lexicalSentValue_5D_ readProperty_mSentAttributeList (void) const {
+    return mProperty_mSentAttributeList ;
+  }
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
+  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+
+//--------------------------------- Default constructor
+  public: GGS_terminalMap_2E_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+  public: inline void setter_setMSentAttributeList (const GGS__5B_lexicalSentValue_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mSentAttributeList = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_terminalMap_2E_element (const GGS_lstring & in_lkey,
+                                      const GGS__5B_lexicalSentValue_5D_ & in_mSentAttributeList) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_terminalMap_2E_element (const GGS_terminalMap_2E_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_terminalMap_2E_element & operator = (const GGS_terminalMap_2E_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_terminalMap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
+                                                          const class GGS__5B_lexicalSentValue_5D_ & inOperand1,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap_2E_element ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: terminalMap.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_terminalMap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_terminalMap_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_terminalMap_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_terminalMap_2E_element_3F_ (const GGS_terminalMap_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_terminalMap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_terminalMap_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap_2E_element_3F_ ;
 

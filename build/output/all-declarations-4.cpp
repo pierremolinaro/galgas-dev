@@ -1,544 +1,5 @@
 #include "all-declarations-4.h"
 //--------------------------------------------------------------------------------------------------
-// @locationPredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_locationPredefinedTypeAST::objectCompare (const GGS_locationPredefinedTypeAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_locationPredefinedTypeAST::GGS_locationPredefinedTypeAST (void) :
-GGS_predefinedTypeAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_locationPredefinedTypeAST GGS_locationPredefinedTypeAST::
-init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
-                          const GGS_string & in_mPredefinedTypeName,
-                          Compiler * inCompiler
-                          COMMA_LOCATION_ARGS) {
-  cPtr_locationPredefinedTypeAST * object = nullptr ;
-  macroMyNew (object, cPtr_locationPredefinedTypeAST (inCompiler COMMA_THERE)) ;
-  object->locationPredefinedTypeAST_init_21_isPredefined_21_ (in_isPredefined, in_mPredefinedTypeName, inCompiler) ;
-  const GGS_locationPredefinedTypeAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_locationPredefinedTypeAST::
-locationPredefinedTypeAST_init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
-                                                    const GGS_string & in_mPredefinedTypeName,
-                                                    Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mPredefinedTypeName = in_mPredefinedTypeName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_locationPredefinedTypeAST::GGS_locationPredefinedTypeAST (const cPtr_locationPredefinedTypeAST * inSourcePtr) :
-GGS_predefinedTypeAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_locationPredefinedTypeAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @locationPredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_locationPredefinedTypeAST::cPtr_locationPredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_predefinedTypeAST (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_locationPredefinedTypeAST::cPtr_locationPredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                                                const GGS_string & in_mPredefinedTypeName,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) :
-cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMMA_THERE) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mPredefinedTypeName = in_mPredefinedTypeName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_locationPredefinedTypeAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_locationPredefinedTypeAST ;
-}
-
-void cPtr_locationPredefinedTypeAST::description (String &,
-                                                  const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_locationPredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_locationPredefinedTypeAST (mProperty_isPredefined, mProperty_mPredefinedTypeName, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_locationPredefinedTypeAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_predefinedTypeAST::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + locationPredefinedTypeAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_locationPredefinedTypeAST ("locationPredefinedTypeAST",
-                                                                              & kTypeDescriptor_GALGAS_predefinedTypeAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_locationPredefinedTypeAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_locationPredefinedTypeAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @buildOptionValueDeclarationAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_buildOptionValueDeclarationAST::objectCompare (const GGS_buildOptionValueDeclarationAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_buildOptionValueDeclarationAST::GGS_buildOptionValueDeclarationAST (void) :
-GGS_semanticDeclarationAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_buildOptionValueDeclarationAST GGS_buildOptionValueDeclarationAST::
-init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
-                          const GGS_lstring & in_buildOptionValueName,
-                          Compiler * inCompiler
-                          COMMA_LOCATION_ARGS) {
-  cPtr_buildOptionValueDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_buildOptionValueDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->buildOptionValueDeclarationAST_init_21_isPredefined_21_ (in_isPredefined, in_buildOptionValueName, inCompiler) ;
-  const GGS_buildOptionValueDeclarationAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionValueDeclarationAST::
-buildOptionValueDeclarationAST_init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
-                                                         const GGS_lstring & in_buildOptionValueName,
-                                                         Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_buildOptionValueName = in_buildOptionValueName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_buildOptionValueDeclarationAST::GGS_buildOptionValueDeclarationAST (const cPtr_buildOptionValueDeclarationAST * inSourcePtr) :
-GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_buildOptionValueDeclarationAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_buildOptionValueDeclarationAST::readProperty_buildOptionValueName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_buildOptionValueDeclarationAST * p = (cPtr_buildOptionValueDeclarationAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionValueDeclarationAST) ;
-    return p->mProperty_buildOptionValueName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @buildOptionValueDeclarationAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_buildOptionValueDeclarationAST::cPtr_buildOptionValueDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (inCompiler COMMA_THERE),
-mProperty_buildOptionValueName () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_buildOptionValueDeclarationAST::cPtr_buildOptionValueDeclarationAST (const GGS_bool & in_isPredefined,
-                                                                          const GGS_lstring & in_buildOptionValueName,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) :
-cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
-mProperty_buildOptionValueName () {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_buildOptionValueName = in_buildOptionValueName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_buildOptionValueDeclarationAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_buildOptionValueDeclarationAST ;
-}
-
-void cPtr_buildOptionValueDeclarationAST::description (String &,
-                                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_buildOptionValueDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_buildOptionValueDeclarationAST (mProperty_isPredefined, mProperty_buildOptionValueName, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_buildOptionValueDeclarationAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticDeclarationAST::printNonNullClassInstanceProperties () ;
-    mProperty_buildOptionValueName.printNonNullClassInstanceProperties ("buildOptionValueName") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + buildOptionValueDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_buildOptionValueDeclarationAST ("buildOptionValueDeclarationAST",
-                                                                                   & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_buildOptionValueDeclarationAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_buildOptionValueDeclarationAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @buildOptionTypeForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_buildOptionTypeForGeneration::objectCompare (const GGS_buildOptionTypeForGeneration & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_buildOptionTypeForGeneration::GGS_buildOptionTypeForGeneration (void) :
-GGS_semanticTypeForGeneration () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_buildOptionTypeForGeneration GGS_buildOptionTypeForGeneration::
-init_21_infoMessage_21__21_boolBuildOptionArray_21_u_33__32_BuildOptionArray_21_stringBuildOptionArray (const GGS_string & in_infoMessage,
-                                                                                                        const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                                                                                        const GGS__5B_projectBuildOption_5D_ & in_boolBuildOptionArray,
-                                                                                                        const GGS__5B_projectBuildOption_5D_ & in_u_33__32_BuildOptionArray,
-                                                                                                        const GGS__5B_projectBuildOption_5D_ & in_stringBuildOptionArray,
-                                                                                                        Compiler * inCompiler
-                                                                                                        COMMA_LOCATION_ARGS) {
-  cPtr_buildOptionTypeForGeneration * object = nullptr ;
-  macroMyNew (object, cPtr_buildOptionTypeForGeneration (inCompiler COMMA_THERE)) ;
-  object->buildOptionTypeForGeneration_init_21_infoMessage_21__21_boolBuildOptionArray_21_u_33__32_BuildOptionArray_21_stringBuildOptionArray (in_infoMessage, in_mSelfTypeEntry, in_boolBuildOptionArray, in_u_33__32_BuildOptionArray, in_stringBuildOptionArray, inCompiler) ;
-  const GGS_buildOptionTypeForGeneration result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_buildOptionTypeForGeneration::
-buildOptionTypeForGeneration_init_21_infoMessage_21__21_boolBuildOptionArray_21_u_33__32_BuildOptionArray_21_stringBuildOptionArray (const GGS_string & in_infoMessage,
-                                                                                                                                     const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                                                                                                                     const GGS__5B_projectBuildOption_5D_ & in_boolBuildOptionArray,
-                                                                                                                                     const GGS__5B_projectBuildOption_5D_ & in_u_33__32_BuildOptionArray,
-                                                                                                                                     const GGS__5B_projectBuildOption_5D_ & in_stringBuildOptionArray,
-                                                                                                                                     Compiler * /* inCompiler */) {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
-  mProperty_boolBuildOptionArray = in_boolBuildOptionArray ;
-  mProperty_u_33__32_BuildOptionArray = in_u_33__32_BuildOptionArray ;
-  mProperty_stringBuildOptionArray = in_stringBuildOptionArray ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_buildOptionTypeForGeneration::GGS_buildOptionTypeForGeneration (const cPtr_buildOptionTypeForGeneration * inSourcePtr) :
-GGS_semanticTypeForGeneration (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_buildOptionTypeForGeneration) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_projectBuildOption_5D_ GGS_buildOptionTypeForGeneration::readProperty_boolBuildOptionArray (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_projectBuildOption_5D_ () ;
-  }else{
-    cPtr_buildOptionTypeForGeneration * p = (cPtr_buildOptionTypeForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionTypeForGeneration) ;
-    return p->mProperty_boolBuildOptionArray ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_projectBuildOption_5D_ GGS_buildOptionTypeForGeneration::readProperty_u_33__32_BuildOptionArray (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_projectBuildOption_5D_ () ;
-  }else{
-    cPtr_buildOptionTypeForGeneration * p = (cPtr_buildOptionTypeForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionTypeForGeneration) ;
-    return p->mProperty_u_33__32_BuildOptionArray ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_projectBuildOption_5D_ GGS_buildOptionTypeForGeneration::readProperty_stringBuildOptionArray (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_projectBuildOption_5D_ () ;
-  }else{
-    cPtr_buildOptionTypeForGeneration * p = (cPtr_buildOptionTypeForGeneration *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_buildOptionTypeForGeneration) ;
-    return p->mProperty_stringBuildOptionArray ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @buildOptionTypeForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_buildOptionTypeForGeneration::cPtr_buildOptionTypeForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticTypeForGeneration (inCompiler COMMA_THERE),
-mProperty_boolBuildOptionArray (),
-mProperty_u_33__32_BuildOptionArray (),
-mProperty_stringBuildOptionArray () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_buildOptionTypeForGeneration::cPtr_buildOptionTypeForGeneration (const GGS_string & in_infoMessage,
-                                                                      const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                                                      const GGS__5B_projectBuildOption_5D_ & in_boolBuildOptionArray,
-                                                                      const GGS__5B_projectBuildOption_5D_ & in_u_33__32_BuildOptionArray,
-                                                                      const GGS__5B_projectBuildOption_5D_ & in_stringBuildOptionArray,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) :
-cPtr_semanticTypeForGeneration (in_infoMessage, in_mSelfTypeEntry, inCompiler COMMA_THERE),
-mProperty_boolBuildOptionArray (),
-mProperty_u_33__32_BuildOptionArray (),
-mProperty_stringBuildOptionArray () {
-  mProperty_infoMessage = in_infoMessage ;
-  mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
-  mProperty_boolBuildOptionArray = in_boolBuildOptionArray ;
-  mProperty_u_33__32_BuildOptionArray = in_u_33__32_BuildOptionArray ;
-  mProperty_stringBuildOptionArray = in_stringBuildOptionArray ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_buildOptionTypeForGeneration::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_buildOptionTypeForGeneration ;
-}
-
-void cPtr_buildOptionTypeForGeneration::description (String &,
-                                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_buildOptionTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_buildOptionTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_boolBuildOptionArray, mProperty_u_33__32_BuildOptionArray, mProperty_stringBuildOptionArray, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_buildOptionTypeForGeneration::printNonNullClassInstanceProperties (void) const {
-    cPtr_semanticTypeForGeneration::printNonNullClassInstanceProperties () ;
-    mProperty_boolBuildOptionArray.printNonNullClassInstanceProperties ("boolBuildOptionArray") ;
-    mProperty_u_33__32_BuildOptionArray.printNonNullClassInstanceProperties ("u32BuildOptionArray") ;
-    mProperty_stringBuildOptionArray.printNonNullClassInstanceProperties ("stringBuildOptionArray") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + buildOptionTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_buildOptionTypeForGeneration ("buildOptionTypeForGeneration",
-                                                                                 & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_buildOptionTypeForGeneration::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_buildOptionTypeForGeneration ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @u_31__36_PredefinedTypeAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_u_31__36_PredefinedTypeAST::objectCompare (const GGS_u_31__36_PredefinedTypeAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_31__36_PredefinedTypeAST::GGS_u_31__36_PredefinedTypeAST (void) :
-GGS_predefinedTypeAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_u_31__36_PredefinedTypeAST GGS_u_31__36_PredefinedTypeAST::
-init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
-                          const GGS_string & in_mPredefinedTypeName,
-                          Compiler * inCompiler
-                          COMMA_LOCATION_ARGS) {
-  cPtr_u_31__36_PredefinedTypeAST * object = nullptr ;
-  macroMyNew (object, cPtr_u_31__36_PredefinedTypeAST (inCompiler COMMA_THERE)) ;
-  object->u_31__36_PredefinedTypeAST_init_21_isPredefined_21_ (in_isPredefined, in_mPredefinedTypeName, inCompiler) ;
-  const GGS_u_31__36_PredefinedTypeAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_u_31__36_PredefinedTypeAST::
-u_31__36_PredefinedTypeAST_init_21_isPredefined_21_ (const GGS_bool & in_isPredefined,
-                                                     const GGS_string & in_mPredefinedTypeName,
-                                                     Compiler * /* inCompiler */) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mPredefinedTypeName = in_mPredefinedTypeName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_31__36_PredefinedTypeAST::GGS_u_31__36_PredefinedTypeAST (const cPtr_u_31__36_PredefinedTypeAST * inSourcePtr) :
-GGS_predefinedTypeAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_u_31__36_PredefinedTypeAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @u16PredefinedTypeAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_u_31__36_PredefinedTypeAST::cPtr_u_31__36_PredefinedTypeAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_predefinedTypeAST (inCompiler COMMA_THERE) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_u_31__36_PredefinedTypeAST::cPtr_u_31__36_PredefinedTypeAST (const GGS_bool & in_isPredefined,
-                                                                  const GGS_string & in_mPredefinedTypeName,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) :
-cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMMA_THERE) {
-  mProperty_isPredefined = in_isPredefined ;
-  mProperty_mPredefinedTypeName = in_mPredefinedTypeName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * cPtr_u_31__36_PredefinedTypeAST::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_u_31__36_PredefinedTypeAST ;
-}
-
-void cPtr_u_31__36_PredefinedTypeAST::description (String &,
-                                                   const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_u_31__36_PredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_u_31__36_PredefinedTypeAST (mProperty_isPredefined, mProperty_mPredefinedTypeName, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_u_31__36_PredefinedTypeAST::printNonNullClassInstanceProperties (void) const {
-    cPtr_predefinedTypeAST::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + u16PredefinedTypeAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_PredefinedTypeAST ("u16PredefinedTypeAST",
-                                                                               & kTypeDescriptor_GALGAS_predefinedTypeAST) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_u_31__36_PredefinedTypeAST::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_u_31__36_PredefinedTypeAST ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @buildOptionInvocationStringDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -651,10 +112,6 @@ mProperty_buildOptionValueName () {
 
 const GALGAS_TypeDescriptor * cPtr_buildOptionInvocationStringDeclarationAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_buildOptionInvocationStringDeclarationAST ;
-}
-
-void cPtr_buildOptionInvocationStringDeclarationAST::description (String &,
-                                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -828,10 +285,6 @@ const GALGAS_TypeDescriptor * cPtr_buildOptionStringTypeForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_buildOptionStringTypeForGeneration ;
 }
 
-void cPtr_buildOptionStringTypeForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_buildOptionStringTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -945,10 +398,6 @@ cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMM
 
 const GALGAS_TypeDescriptor * cPtr_u_36__34_PredefinedTypeAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_u_36__34_PredefinedTypeAST ;
-}
-
-void cPtr_u_36__34_PredefinedTypeAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1356,12 +805,6 @@ GGS__5B_propertyInCollectionAST_5D_ GGS__5B_propertyInCollectionAST_5D_::add_ope
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_propertyInCollectionAST_5D_::description (String &,
-                                                       const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_propertyInCollectionAST_5D_::plusAssignOperation (const GGS__5B_propertyInCollectionAST_5D_ inOperand,
                                                                Compiler * /* inCompiler */
                                                                COMMA_UNUSED_LOCATION_ARGS) {
@@ -1764,10 +1207,6 @@ const GALGAS_TypeDescriptor * cPtr_doublePredefinedTypeAST::classDescriptor (voi
   return & kTypeDescriptor_GALGAS_doublePredefinedTypeAST ;
 }
 
-void cPtr_doublePredefinedTypeAST::description (String &,
-                                                const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_doublePredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -1878,10 +1317,6 @@ cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMM
 
 const GALGAS_TypeDescriptor * cPtr_s_36__34_PredefinedTypeAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_s_36__34_PredefinedTypeAST ;
-}
-
-void cPtr_s_36__34_PredefinedTypeAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1996,10 +1431,6 @@ const GALGAS_TypeDescriptor * cPtr_charPredefinedTypeAST::classDescriptor (void)
   return & kTypeDescriptor_GALGAS_charPredefinedTypeAST ;
 }
 
-void cPtr_charPredefinedTypeAST::description (String &,
-                                              const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_charPredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2110,10 +1541,6 @@ cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMM
 
 const GALGAS_TypeDescriptor * cPtr_filewrapperPredefinedTypeAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_filewrapperPredefinedTypeAST ;
-}
-
-void cPtr_filewrapperPredefinedTypeAST::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2228,10 +1655,6 @@ const GALGAS_TypeDescriptor * cPtr_applicationPredefinedTypeAST::classDescriptor
   return & kTypeDescriptor_GALGAS_applicationPredefinedTypeAST ;
 }
 
-void cPtr_applicationPredefinedTypeAST::description (String &,
-                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_applicationPredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2342,10 +1765,6 @@ cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMM
 
 const GALGAS_TypeDescriptor * cPtr_boolPredefinedTypeAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_boolPredefinedTypeAST ;
-}
-
-void cPtr_boolPredefinedTypeAST::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2460,10 +1879,6 @@ const GALGAS_TypeDescriptor * cPtr_dataPredefinedTypeAST::classDescriptor (void)
   return & kTypeDescriptor_GALGAS_dataPredefinedTypeAST ;
 }
 
-void cPtr_dataPredefinedTypeAST::description (String &,
-                                              const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_dataPredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -2574,10 +1989,6 @@ cPtr_predefinedTypeAST (in_isPredefined, in_mPredefinedTypeName, inCompiler COMM
 
 const GALGAS_TypeDescriptor * cPtr_stringsetPredefinedTypeAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_stringsetPredefinedTypeAST ;
-}
-
-void cPtr_stringsetPredefinedTypeAST::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2709,12 +2120,6 @@ GGS__5B_nonterminalDeclarationAST_5D_ GGS__5B_nonterminalDeclarationAST_5D_::add
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_nonterminalDeclarationAST_5D_::description (String &,
-                                                         const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3112,12 +2517,6 @@ GGS_string GGS_nonterminalDeclarationAST::getter_description (UNUSED_LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalDeclarationAST::description (String &,
-                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + nonterminalDeclarationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3229,12 +2628,6 @@ GGS__5B_syntaxRuleAST_5D_ GGS__5B_syntaxRuleAST_5D_::add_operation (const GGS__5
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_syntaxRuleAST_5D_::description (String &,
-                                             const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3660,12 +3053,6 @@ GGS__5B_productionRuleForGrammarAnalysis_5D_ GGS__5B_productionRuleForGrammarAna
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_productionRuleForGrammarAnalysis_5D_::description (String &,
-                                                                const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_productionRuleForGrammarAnalysis_5D_::plusAssignOperation (const GGS__5B_productionRuleForGrammarAnalysis_5D_ inOperand,
                                                                         Compiler * /* inCompiler */
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
@@ -4088,12 +3475,6 @@ GGS__5B_prologueEpilogueAST_5D_ GGS__5B_prologueEpilogueAST_5D_::add_operation (
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_prologueEpilogueAST_5D_::description (String &,
-                                                   const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_prologueEpilogueAST_5D_::plusAssignOperation (const GGS__5B_prologueEpilogueAST_5D_ inOperand,
                                                            Compiler * /* inCompiler */
                                                            COMMA_UNUSED_LOCATION_ARGS) {
@@ -4488,12 +3869,6 @@ GGS_string GGS_prologueEpilogueAST::getter_description (UNUSED_LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_prologueEpilogueAST::description (String &,
-                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + prologueEpilogueAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4612,12 +3987,6 @@ GGS_string GGS_buildRuleGeneration::getter_description (UNUSED_LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_buildRuleGeneration::description (String &,
-                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + buildRuleGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4729,12 +4098,6 @@ GGS__5B_buildRuleGeneration_5D_ GGS__5B_buildRuleGeneration_5D_::add_operation (
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_buildRuleGeneration_5D_::description (String &,
-                                                   const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -5239,12 +4602,6 @@ GGS_string GGS_selfMutability::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_selfMutability::description (String &,
-                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_selfMutability::objectCompare (const GGS_selfMutability & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
@@ -5408,12 +4765,6 @@ GGS_string GGS_selfAvailability::getter_description (UNUSED_LOCATION_ARGS) const
     s = gEnumNameArrayFor_selfAvailability [size_t (mEnum)] ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_selfAvailability::description (String &,
-                                        const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5689,12 +5040,6 @@ GGS_string GGS_predefinedTypes::getter_description (UNUSED_LOCATION_ARGS) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_predefinedTypes::description (String &,
-                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + predefinedTypes generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -5806,12 +5151,6 @@ GGS__5B_nonTerminalToAdd_5D_ GGS__5B_nonTerminalToAdd_5D_::add_operation (const 
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_nonTerminalToAdd_5D_::description (String &,
-                                                const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -6209,12 +5548,6 @@ GGS_string GGS_nonTerminalToAdd::getter_description (UNUSED_LOCATION_ARGS) const
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_nonTerminalToAdd::description (String &,
-                                        const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + nonTerminalToAdd generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -6454,10 +5787,6 @@ mProperty_mHasTranslateFeature () {
 
 const GALGAS_TypeDescriptor * cPtr_galgas_33_GrammarComponentAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_galgas_33_GrammarComponentAST ;
-}
-
-void cPtr_galgas_33_GrammarComponentAST::description (String &,
-                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6825,10 +6154,6 @@ const GALGAS_TypeDescriptor * cPtr_lexicalOrExpressionAST::classDescriptor (void
   return & kTypeDescriptor_GALGAS_lexicalOrExpressionAST ;
 }
 
-void cPtr_lexicalOrExpressionAST::description (String &,
-                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_lexicalOrExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6952,10 +6277,6 @@ const GALGAS_TypeDescriptor * cPtr_lexicalCharacterSetMatchAST::classDescriptor 
   return & kTypeDescriptor_GALGAS_lexicalCharacterSetMatchAST ;
 }
 
-void cPtr_lexicalCharacterSetMatchAST::description (String &,
-                                                    const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_lexicalCharacterSetMatchAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7076,10 +6397,6 @@ mProperty_mCharacter () {
 
 const GALGAS_TypeDescriptor * cPtr_lexicalCharacterMatchAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalCharacterMatchAST ;
-}
-
-void cPtr_lexicalCharacterMatchAST::description (String &,
-                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7223,10 +6540,6 @@ const GALGAS_TypeDescriptor * cPtr_lexicalCharacterIntervalMatchAST::classDescri
   return & kTypeDescriptor_GALGAS_lexicalCharacterIntervalMatchAST ;
 }
 
-void cPtr_lexicalCharacterIntervalMatchAST::description (String &,
-                                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_lexicalCharacterIntervalMatchAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7348,10 +6661,6 @@ mProperty_mString () {
 
 const GALGAS_TypeDescriptor * cPtr_lexicalStringMatchAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_lexicalStringMatchAST ;
-}
-
-void cPtr_lexicalStringMatchAST::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7514,10 +6823,6 @@ const GALGAS_TypeDescriptor * cPtr_lexicalStringNotMatchAST::classDescriptor (vo
   return & kTypeDescriptor_GALGAS_lexicalStringNotMatchAST ;
 }
 
-void cPtr_lexicalStringNotMatchAST::description (String &,
-                                                 const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_lexicalStringNotMatchAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7650,12 +6955,6 @@ GGS__5B_templateStringAbstractInstructionAST_5D_ GGS__5B_templateStringAbstractI
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_templateStringAbstractInstructionAST_5D_::description (String &,
-                                                                    const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8149,12 +7448,6 @@ GGS__5B_templateStringInstructionForGeneration_5D_ GGS__5B_templateStringInstruc
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_templateStringInstructionForGeneration_5D_::description (String &,
-                                                                      const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8678,10 +7971,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringBlockInstructionAST::classDescr
   return & kTypeDescriptor_GALGAS_templateStringBlockInstructionAST ;
 }
 
-void cPtr_templateStringBlockInstructionAST::description (String &,
-                                                          const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringBlockInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -8844,10 +8133,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringBlockInstructionForGeneration::
   return & kTypeDescriptor_GALGAS_templateStringBlockInstructionForGeneration ;
 }
 
-void cPtr_templateStringBlockInstructionForGeneration::description (String &,
-                                                                    const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringBlockInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -8980,12 +8265,6 @@ GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_ GGS__5B_templateStri
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_templateStringForInstructionEnumeratedObjectAST_5D_::description (String &,
-                                                                               const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9411,12 +8690,6 @@ GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ GGS__5B_templateStr
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_::description (String &,
-                                                                                const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_::plusAssignOperation (const GGS__5B_templateStringForInstructionEnumeratedElementAST_5D_ inOperand,
                                                                                         Compiler * /* inCompiler */
                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
@@ -9819,12 +9092,6 @@ GGS_string GGS_templateStringForInstructionEnumeratedElementAST::getter_descript
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_templateStringForInstructionEnumeratedElementAST::description (String &,
-                                                                        const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + templateStringForInstructionEnumeratedElementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -10081,10 +9348,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringEnumeratedCollectionVarInExpAST
   return & kTypeDescriptor_GALGAS_templateStringEnumeratedCollectionVarInExpAST ;
 }
 
-void cPtr_templateStringEnumeratedCollectionVarInExpAST::description (String &,
-                                                                      const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringEnumeratedCollectionVarInExpAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10248,10 +9511,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringEnumeratedCollectionCstListInEx
   return & kTypeDescriptor_GALGAS_templateStringEnumeratedCollectionCstListInExpAST ;
 }
 
-void cPtr_templateStringEnumeratedCollectionCstListInExpAST::description (String &,
-                                                                          const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringEnumeratedCollectionCstListInExpAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10384,12 +9643,6 @@ GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_te
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_templateStringForInstructionEnumeratedObjectForGeneration_5D_::description (String &,
-                                                                                         const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10795,12 +10048,6 @@ GGS_string GGS_templateStringForInstructionEnumeratedObjectForGeneration::getter
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_templateStringForInstructionEnumeratedObjectForGeneration::description (String &,
-                                                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + templateStringForInstructionEnumeratedObjectForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -11151,10 +10398,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringForInstructionAST::classDescrip
   return & kTypeDescriptor_GALGAS_templateStringForInstructionAST ;
 }
 
-void cPtr_templateStringForInstructionAST::description (String &,
-                                                        const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringForInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11423,10 +10666,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringForInstructionForGeneration::cl
   return & kTypeDescriptor_GALGAS_templateStringForInstructionForGeneration ;
 }
 
-void cPtr_templateStringForInstructionForGeneration::description (String &,
-                                                                  const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringForInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11564,12 +10803,6 @@ GGS__5B_templateStringInstructionSwitchBranchAST_5D_ GGS__5B_templateStringInstr
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_templateStringInstructionSwitchBranchAST_5D_::description (String &,
-                                                                        const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11983,12 +11216,6 @@ GGS_string GGS_templateStringInstructionSwitchBranchAST::getter_description (UNU
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_templateStringInstructionSwitchBranchAST::description (String &,
-                                                                const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + templateStringInstructionSwitchBranchAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -12100,12 +11327,6 @@ GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_ GGS__5B_templateS
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_templateStringInstructionSwitchBranchForGeneration_5D_::description (String &,
-                                                                                  const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -12519,12 +11740,6 @@ GGS_string GGS_templateStringInstructionSwitchBranchForGeneration::getter_descri
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_templateStringInstructionSwitchBranchForGeneration::description (String &,
-                                                                          const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + templateStringInstructionSwitchBranchForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -12636,12 +11851,6 @@ GGS__5B_associatedValueDescriptor_5D_ GGS__5B_associatedValueDescriptor_5D_::add
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_associatedValueDescriptor_5D_::description (String &,
-                                                         const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13073,12 +12282,6 @@ GGS_string GGS_associatedValueDescriptor::getter_description (UNUSED_LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_associatedValueDescriptor::description (String &,
-                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + associatedValueDescriptor generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -13218,10 +12421,6 @@ mProperty_templateInstructionSwitchBranchList () {
 
 const GALGAS_TypeDescriptor * cPtr_templateStringInstructionSwitchAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringInstructionSwitchAST ;
-}
-
-void cPtr_templateStringInstructionSwitchAST::description (String &,
-                                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13386,10 +12585,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringInstructionSwitchForGeneration:
   return & kTypeDescriptor_GALGAS_templateStringInstructionSwitchForGeneration ;
 }
 
-void cPtr_templateStringInstructionSwitchForGeneration::description (String &,
-                                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringInstructionSwitchForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13533,10 +12728,6 @@ const GALGAS_TypeDescriptor * cPtr_templateEmitExpressionAST::classDescriptor (v
   return & kTypeDescriptor_GALGAS_templateEmitExpressionAST ;
 }
 
-void cPtr_templateEmitExpressionAST::description (String &,
-                                                  const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateEmitExpressionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13658,10 +12849,6 @@ mProperty_mExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_templateEmitExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateEmitExpressionForGeneration ;
-}
-
-void cPtr_templateEmitExpressionForGeneration::description (String &,
-                                                            const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13822,10 +13009,6 @@ mProperty_mClosingString () {
 
 const GALGAS_TypeDescriptor * cPtr_templateStringExpressionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringExpressionAST ;
-}
-
-void cPtr_templateStringExpressionAST::description (String &,
-                                                    const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13998,10 +13181,6 @@ mProperty_mClosingString () {
 
 const GALGAS_TypeDescriptor * cPtr_templateStringExpressionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringExpressionForGeneration ;
-}
-
-void cPtr_templateStringExpressionForGeneration::description (String &,
-                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14188,10 +13367,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringInstructionAcquireColumnAST::cl
   return & kTypeDescriptor_GALGAS_templateStringInstructionAcquireColumnAST ;
 }
 
-void cPtr_templateStringInstructionAcquireColumnAST::description (String &,
-                                                                  const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringInstructionAcquireColumnAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14289,10 +13464,6 @@ cPtr_templateStringInstructionForGeneration (inCompiler COMMA_THERE) {
 
 const GALGAS_TypeDescriptor * cPtr_templateStringInstructionAcquireColumnForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringInstructionAcquireColumnForGeneration ;
-}
-
-void cPtr_templateStringInstructionAcquireColumnForGeneration::description (String &,
-                                                                            const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14394,10 +13565,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringInstructionApplyColumnAST::clas
   return & kTypeDescriptor_GALGAS_templateStringInstructionApplyColumnAST ;
 }
 
-void cPtr_templateStringInstructionApplyColumnAST::description (String &,
-                                                                const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringInstructionApplyColumnAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14495,10 +13662,6 @@ cPtr_templateStringInstructionForGeneration (inCompiler COMMA_THERE) {
 
 const GALGAS_TypeDescriptor * cPtr_templateStringInstructionApplyColumnForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringInstructionApplyColumnForGeneration ;
-}
-
-void cPtr_templateStringInstructionApplyColumnForGeneration::description (String &,
-                                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14698,10 +13861,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringIfInstructionAST::classDescript
   return & kTypeDescriptor_GALGAS_templateStringIfInstructionAST ;
 }
 
-void cPtr_templateStringIfInstructionAST::description (String &,
-                                                       const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringIfInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14885,10 +14044,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringIfInstructionForGeneration::cla
   return & kTypeDescriptor_GALGAS_templateStringIfInstructionForGeneration ;
 }
 
-void cPtr_templateStringIfInstructionForGeneration::description (String &,
-                                                                 const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringIfInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -15014,10 +14169,6 @@ const GALGAS_TypeDescriptor * cPtr_templateStringEmitStringAST::classDescriptor 
   return & kTypeDescriptor_GALGAS_templateStringEmitStringAST ;
 }
 
-void cPtr_templateStringEmitStringAST::description (String &,
-                                                    const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_templateStringEmitStringAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -15138,10 +14289,6 @@ mProperty_mString () {
 
 const GALGAS_TypeDescriptor * cPtr_templateStringEmitStringForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_templateStringEmitStringForGeneration ;
-}
-
-void cPtr_templateStringEmitStringForGeneration::description (String &,
-                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15364,12 +14511,6 @@ GGS_string GGS_methodQualifier::getter_description (UNUSED_LOCATION_ARGS) const 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_methodQualifier::description (String &,
-                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_methodQualifier::objectCompare (const GGS_methodQualifier & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
@@ -15488,12 +14629,6 @@ GGS_string GGS_optionalMethodSignatureElement::getter_description (UNUSED_LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_optionalMethodSignatureElement::description (String &,
-                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + optionalMethodSignatureElement generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -15608,12 +14743,6 @@ GGS_string GGS_propertyInCollectionInitializationAST::getter_description (UNUSED
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_propertyInCollectionInitializationAST::description (String &,
-                                                             const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_propertyInCollectionInitializationAST::objectCompare (const GGS_propertyInCollectionInitializationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
@@ -15649,5 +14778,931 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionInitializ
 
 const GALGAS_TypeDescriptor * GGS_propertyInCollectionInitializationAST::staticTypeDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_propertyInCollectionInitializationAST ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @[typedProperty].initializerSignature
+//--------------------------------------------------------------------------------------------------
+
+GGS_string extensionGetter_initializerSignature (const GGS__5B_typedProperty_5D_ & inObject,
+                                                 Compiler * inCompiler
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_string result ; // Returned variable
+  result = GGS_string ("init") ;
+  const GGS__5B_typedProperty_5D_ temp_0 = inObject ;
+  UpEnumerator__5B_typedProperty_5D_ enumerator_8467 (temp_0) ;
+  while (enumerator_8467.hasCurrentObject ()) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      test_1 = GGS_bool (ComparisonKind::equal, enumerator_8467.current (HERE).readProperty_initialization ().objectCompare (GGS_propertyInCollectionInitializationAST::class_func_none (SOURCE_FILE ("semanticsTypes.galgas4", 214)))).boolEnum () ;
+      if (GalgasBool::boolTrue == test_1) {
+        result.plusAssignOperation(GGS_string ("!"), inCompiler  COMMA_SOURCE_FILE ("semanticsTypes.galgas4", 215)) ;
+        GalgasBool test_2 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_2) {
+          test_2 = enumerator_8467.current (HERE).readProperty_hasSelector ().boolEnum () ;
+          if (GalgasBool::boolTrue == test_2) {
+            result.plusAssignOperation(enumerator_8467.current (HERE).readProperty_name ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("semanticsTypes.galgas4", 217)) ;
+          }
+        }
+      }
+    }
+    enumerator_8467.gotoNextObject () ;
+  }
+//---
+  return result ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//  Enum AccessControl
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl::GGS_AccessControl (void) :
+mAssociatedValues (),
+mEnum (Enumeration::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_publicAccess (UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_publicAccess ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_protectedAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_protectedAccess ;
+  AC_GALGAS_root * p = nullptr ;
+  macroMyNew (p, GGS_AccessControl_2E_protectedAccess (inAssociatedValue0)) ;
+  EnumerationAssociatedValues * eav = nullptr ;
+  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
+  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
+  macroDetachSharedObject (eav) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_protectedSetAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                                    COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_protectedSetAccess ;
+  AC_GALGAS_root * p = nullptr ;
+  macroMyNew (p, GGS_AccessControl_2E_protectedSetAccess (inAssociatedValue0)) ;
+  EnumerationAssociatedValues * eav = nullptr ;
+  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
+  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
+  macroDetachSharedObject (eav) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_privateAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_privateAccess ;
+  AC_GALGAS_root * p = nullptr ;
+  macroMyNew (p, GGS_AccessControl_2E_privateAccess (inAssociatedValue0)) ;
+  EnumerationAssociatedValues * eav = nullptr ;
+  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
+  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
+  macroDetachSharedObject (eav) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_privateSetAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_privateSetAccess ;
+  AC_GALGAS_root * p = nullptr ;
+  macroMyNew (p, GGS_AccessControl_2E_privateSetAccess (inAssociatedValue0)) ;
+  EnumerationAssociatedValues * eav = nullptr ;
+  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
+  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
+  macroDetachSharedObject (eav) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_fileprivateAccess (const GGS_location & inAssociatedValue0
+                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_fileprivateAccess ;
+  AC_GALGAS_root * p = nullptr ;
+  macroMyNew (p, GGS_AccessControl_2E_fileprivateAccess (inAssociatedValue0)) ;
+  EnumerationAssociatedValues * eav = nullptr ;
+  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
+  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
+  macroDetachSharedObject (eav) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl GGS_AccessControl::class_func_fileprivateSetAccess (const GGS_location & inAssociatedValue0
+                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_AccessControl result ;
+  result.mEnum = Enumeration::enum_fileprivateSetAccess ;
+  AC_GALGAS_root * p = nullptr ;
+  macroMyNew (p, GGS_AccessControl_2E_fileprivateSetAccess (inAssociatedValue0)) ;
+  EnumerationAssociatedValues * eav = nullptr ;
+  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
+  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
+  macroDetachSharedObject (eav) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::method_extractProtectedAccess (GGS_unifiedTypeMapEntry & outAssociatedValue_declaringType,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const {
+  if (mEnum != Enumeration::enum_protectedAccess) {
+    outAssociatedValue_declaringType.drop () ;
+    String s ;
+    s.appendCString ("proc @AccessControl.protectedAccess invoked with an invalid enum value") ;
+    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+  }else{
+    const auto ptr = (GGS_AccessControl_2E_protectedAccess *) mAssociatedValues.associatedValuesPointer () ;
+    outAssociatedValue_declaringType = ptr->mProperty_declaringType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::method_extractProtectedSetAccess (GGS_unifiedTypeMapEntry & outAssociatedValue_declaringType,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) const {
+  if (mEnum != Enumeration::enum_protectedSetAccess) {
+    outAssociatedValue_declaringType.drop () ;
+    String s ;
+    s.appendCString ("proc @AccessControl.protectedSetAccess invoked with an invalid enum value") ;
+    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+  }else{
+    const auto ptr = (GGS_AccessControl_2E_protectedSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+    outAssociatedValue_declaringType = ptr->mProperty_declaringType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::method_extractPrivateAccess (GGS_unifiedTypeMapEntry & outAssociatedValue_declaringType,
+                                                     Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const {
+  if (mEnum != Enumeration::enum_privateAccess) {
+    outAssociatedValue_declaringType.drop () ;
+    String s ;
+    s.appendCString ("proc @AccessControl.privateAccess invoked with an invalid enum value") ;
+    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+  }else{
+    const auto ptr = (GGS_AccessControl_2E_privateAccess *) mAssociatedValues.associatedValuesPointer () ;
+    outAssociatedValue_declaringType = ptr->mProperty_declaringType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::method_extractPrivateSetAccess (GGS_unifiedTypeMapEntry & outAssociatedValue_declaringType,
+                                                        Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) const {
+  if (mEnum != Enumeration::enum_privateSetAccess) {
+    outAssociatedValue_declaringType.drop () ;
+    String s ;
+    s.appendCString ("proc @AccessControl.privateSetAccess invoked with an invalid enum value") ;
+    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+  }else{
+    const auto ptr = (GGS_AccessControl_2E_privateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+    outAssociatedValue_declaringType = ptr->mProperty_declaringType ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::method_extractFileprivateAccess (GGS_location & outAssociatedValue_declarationLocation,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  if (mEnum != Enumeration::enum_fileprivateAccess) {
+    outAssociatedValue_declarationLocation.drop () ;
+    String s ;
+    s.appendCString ("proc @AccessControl.fileprivateAccess invoked with an invalid enum value") ;
+    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+  }else{
+    const auto ptr = (GGS_AccessControl_2E_fileprivateAccess *) mAssociatedValues.associatedValuesPointer () ;
+    outAssociatedValue_declarationLocation = ptr->mProperty_declarationLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::method_extractFileprivateSetAccess (GGS_location & outAssociatedValue_declarationLocation,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) const {
+  if (mEnum != Enumeration::enum_fileprivateSetAccess) {
+    outAssociatedValue_declarationLocation.drop () ;
+    String s ;
+    s.appendCString ("proc @AccessControl.fileprivateSetAccess invoked with an invalid enum value") ;
+    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
+  }else{
+    const auto ptr = (GGS_AccessControl_2E_fileprivateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+    outAssociatedValue_declarationLocation = ptr->mProperty_declarationLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl_2E_protectedAccess_3F_ GGS_AccessControl::getter_getProtectedAccess (UNUSED_LOCATION_ARGS) const {
+  GGS_AccessControl_2E_protectedAccess_3F_ result ;
+  if (mEnum == Enumeration::enum_protectedAccess) {
+    const auto ptr = (const GGS_AccessControl_2E_protectedAccess *) mAssociatedValues.associatedValuesPointer () ;
+    result = GGS_AccessControl_2E_protectedAccess (*ptr) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::getAssociatedValuesFor_protectedAccess (GGS_unifiedTypeMapEntry & out_declaringType) const {
+  const auto ptr = (const GGS_AccessControl_2E_protectedAccess *) mAssociatedValues.associatedValuesPointer () ;
+  out_declaringType = ptr->mProperty_declaringType ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl_2E_protectedSetAccess_3F_ GGS_AccessControl::getter_getProtectedSetAccess (UNUSED_LOCATION_ARGS) const {
+  GGS_AccessControl_2E_protectedSetAccess_3F_ result ;
+  if (mEnum == Enumeration::enum_protectedSetAccess) {
+    const auto ptr = (const GGS_AccessControl_2E_protectedSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+    result = GGS_AccessControl_2E_protectedSetAccess (*ptr) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::getAssociatedValuesFor_protectedSetAccess (GGS_unifiedTypeMapEntry & out_declaringType) const {
+  const auto ptr = (const GGS_AccessControl_2E_protectedSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+  out_declaringType = ptr->mProperty_declaringType ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl_2E_privateAccess_3F_ GGS_AccessControl::getter_getPrivateAccess (UNUSED_LOCATION_ARGS) const {
+  GGS_AccessControl_2E_privateAccess_3F_ result ;
+  if (mEnum == Enumeration::enum_privateAccess) {
+    const auto ptr = (const GGS_AccessControl_2E_privateAccess *) mAssociatedValues.associatedValuesPointer () ;
+    result = GGS_AccessControl_2E_privateAccess (*ptr) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::getAssociatedValuesFor_privateAccess (GGS_unifiedTypeMapEntry & out_declaringType) const {
+  const auto ptr = (const GGS_AccessControl_2E_privateAccess *) mAssociatedValues.associatedValuesPointer () ;
+  out_declaringType = ptr->mProperty_declaringType ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl_2E_privateSetAccess_3F_ GGS_AccessControl::getter_getPrivateSetAccess (UNUSED_LOCATION_ARGS) const {
+  GGS_AccessControl_2E_privateSetAccess_3F_ result ;
+  if (mEnum == Enumeration::enum_privateSetAccess) {
+    const auto ptr = (const GGS_AccessControl_2E_privateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+    result = GGS_AccessControl_2E_privateSetAccess (*ptr) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::getAssociatedValuesFor_privateSetAccess (GGS_unifiedTypeMapEntry & out_declaringType) const {
+  const auto ptr = (const GGS_AccessControl_2E_privateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+  out_declaringType = ptr->mProperty_declaringType ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl_2E_fileprivateAccess_3F_ GGS_AccessControl::getter_getFileprivateAccess (UNUSED_LOCATION_ARGS) const {
+  GGS_AccessControl_2E_fileprivateAccess_3F_ result ;
+  if (mEnum == Enumeration::enum_fileprivateAccess) {
+    const auto ptr = (const GGS_AccessControl_2E_fileprivateAccess *) mAssociatedValues.associatedValuesPointer () ;
+    result = GGS_AccessControl_2E_fileprivateAccess (*ptr) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::getAssociatedValuesFor_fileprivateAccess (GGS_location & out_declarationLocation) const {
+  const auto ptr = (const GGS_AccessControl_2E_fileprivateAccess *) mAssociatedValues.associatedValuesPointer () ;
+  out_declarationLocation = ptr->mProperty_declarationLocation ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControl_2E_fileprivateSetAccess_3F_ GGS_AccessControl::getter_getFileprivateSetAccess (UNUSED_LOCATION_ARGS) const {
+  GGS_AccessControl_2E_fileprivateSetAccess_3F_ result ;
+  if (mEnum == Enumeration::enum_fileprivateSetAccess) {
+    const auto ptr = (const GGS_AccessControl_2E_fileprivateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+    result = GGS_AccessControl_2E_fileprivateSetAccess (*ptr) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_AccessControl::getAssociatedValuesFor_fileprivateSetAccess (GGS_location & out_declarationLocation) const {
+  const auto ptr = (const GGS_AccessControl_2E_fileprivateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
+  out_declarationLocation = ptr->mProperty_declarationLocation ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+static const char * gEnumNameArrayFor_AccessControl [8] = {
+  "(not built)",
+  "publicAccess",
+  "protectedAccess",
+  "protectedSetAccess",
+  "privateAccess",
+  "privateSetAccess",
+  "fileprivateAccess",
+  "fileprivateSetAccess"
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isPublicAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_publicAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isProtectedAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_protectedAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isProtectedSetAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_protectedSetAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isPrivateAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_privateAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isPrivateSetAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_privateSetAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isFileprivateAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fileprivateAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_AccessControl::getter_isFileprivateSetAccess (UNUSED_LOCATION_ARGS) const {
+  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fileprivateSetAccess == mEnum) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_AccessControl::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = gEnumNameArrayFor_AccessControl [size_t (mEnum)] ;
+  }
+  return GGS_string (s) ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+// @" + AccessControl generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl ("AccessControl",
+                                                                  nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_AccessControl::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_AccessControl ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Map type @constantIndexMap
+//--------------------------------------------------------------------------------------------------
+
+#include "GenericMapRoot.h"
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap::GGS_constantIndexMap (void) :
+mSharedRoot () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap::~ GGS_constantIndexMap (void) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap::GGS_constantIndexMap (const GGS_constantIndexMap & inSource) :
+mSharedRoot (inSource.mSharedRoot) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap & GGS_constantIndexMap::operator = (const GGS_constantIndexMap & inSource) {
+  mSharedRoot = inSource.mSharedRoot ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap GGS_constantIndexMap::init (LOCATION_ARGS) {
+  GGS_constantIndexMap result ;
+  result.build (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_constantIndexMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_constantIndexMap::getter_contains (const GGS_string & inKey
+                                                COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_constantIndexMap::getter_hasKeyAtLevel (const GGS_string & inKey,
+                                                     const GGS_u_33__32_ & inLevel
+                                                     COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_constantIndexMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_constantIndexMap::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_constantIndexMap::getter_locationForKey (const GGS_string & inKey,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) const {
+  GGS_location result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      String message = "'locationForKey' map reader run-time error: the '" ;
+      message.appendString (inKey.stringValue ()) ;
+      message.appendCString ("' does not exist in map") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_lkey.mProperty_location ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ GGS_constantIndexMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_lstring_5D_ result ;
+  if (isValid ()) {
+    result = GGS__5B_lstring_5D_::init (THERE) ;
+    mSharedRoot->populateKeyList (result) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_constantIndexMap::isValid (void) const {
+  return mSharedRoot.isNotNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::drop (void)  {
+  mSharedRoot.setToNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::build (LOCATION_ARGS) {
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_constantIndexMap_2E_element>>::make (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::performInsert (const GGS_constantIndexMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inElement.mProperty_lkey.isValid ()) {
+    OptionalSharedRef <GenericMapNode <GGS_constantIndexMap_2E_element>> existingNode ;
+    const bool allowReplacing = false ;
+    mSharedRoot.insulate (THERE) ;
+    mSharedRoot->insertOrReplaceInfo (
+      inElement,
+      allowReplacing,
+      existingNode
+      COMMA_THERE
+    ) ;
+    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    if (existingNode.isNotNil ()) {
+      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
+      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
+      if (existingInfo.isNotNil ()) {
+        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element>
+GGS_constantIndexMap::infoForKey (const String & inKey) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->infoForKey (inKey) ;
+  }else{
+    return SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t GGS_constantIndexMap::count (void) const  {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->count () ;
+  }else{
+    return 0 ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element>>
+GGS_constantIndexMap::sortedInfoArray (void) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->sortedInfoArray () ;
+  }else{
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element>> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringset GGS_constantIndexMap::getter_keySet (Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) const {
+  GGS_stringset result ;
+  if (isValid ()) {
+    result = GGS_stringset::init (THERE) ;
+    mSharedRoot->populateKeySet (result, inCompiler) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const {
+  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap_2E_element_3F_ GGS_constantIndexMap::readSubscript__3F_ (const class GGS_string & inKey,
+                      Compiler * /* inCompiler */
+                      COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_constantIndexMap_2E_element_3F_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      result = GGS_constantIndexMap_2E_element_3F_::init_nil () ;
+    }else{
+      GGS_constantIndexMap_2E_element element ;
+      element.mProperty_lkey = info->mProperty_lkey ;
+      element.mProperty_mIndex = info->mProperty_mIndex ;
+      element.mProperty_mAssociatedTypeList = info->mProperty_mAssociatedTypeList ;
+      result = element ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap GGS_constantIndexMap::class_func_mapWithMapToOverride (const GGS_constantIndexMap & inMapToOverride
+                                                                            COMMA_LOCATION_ARGS) {
+  GGS_constantIndexMap result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_constantIndexMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap GGS_constantIndexMap::getter_overriddenMap (Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) const {
+  GGS_constantIndexMap result ;
+  if (isValid ()) {
+    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
+    if (result.mSharedRoot.isNil ()) {
+      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::setter_insertKey (GGS_lstring inLKey,
+                                             GGS_u_33__32_ inArgument0,
+                                             GGS__5B_associatedValueDescriptor_5D_ inArgument1,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) {
+  const GGS_constantIndexMap_2E_element element (inLKey, inArgument0, inArgument1) ;
+  const char * kInsertErrorMessage = "the '%K' constant is already declared" ;
+  const char * kShadowErrorMessage = nullptr ;
+  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::method_searchKey (GGS_lstring inLKey,
+                                             GGS_u_33__32_ & outArgument0,
+                                             GGS__5B_associatedValueDescriptor_5D_ & outArgument1,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const {
+  SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element> info ;
+  if (isValid () && inLKey.isValid ()) {
+    const String key = inLKey.mProperty_string.stringValue () ;
+    info = infoForKey (key) ;
+    if (info.isNil ()) {
+      GenericUniqueArray <String> nearestKeyArray ;
+      findNearestKey (key, nearestKeyArray) ;
+      const char * kSearchErrorMessage = "the '%K' constant is not declared" ;
+      inCompiler->semanticErrorWith_K_message (inLKey, nearestKeyArray, kSearchErrorMessage COMMA_THERE) ;
+    }
+  }
+  if (info.isNil ()) {
+    outArgument0.drop () ;
+    outArgument1.drop () ;
+  }else{
+    outArgument0 = info->mProperty_mIndex ;
+    outArgument1 = info->mProperty_mAssociatedTypeList ;
+  }
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_constantIndexMap::getter_mIndexForKey (const GGS_string & inKey,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    const SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element> info = infoForKey (key) ;
+    if (info.isNil ()) {
+      String message = "cannot read property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_mIndex ;
+    }
+  }
+  return result ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_associatedValueDescriptor_5D_ GGS_constantIndexMap::getter_mAssociatedTypeListForKey (const GGS_string & inKey,
+                                                                                              Compiler * inCompiler
+                                                                                              COMMA_LOCATION_ARGS) const {
+  GGS__5B_associatedValueDescriptor_5D_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    const SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element> info = infoForKey (key) ;
+    if (info.isNil ()) {
+      String message = "cannot read property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_mAssociatedTypeList ;
+    }
+  }
+  return result ;
+}
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
+                                                   GGS_string inKey,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) {
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    mSharedRoot.insulate (HERE) ;
+    OptionalSharedRef <GenericMapNode <GGS_constantIndexMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    if (node.isNil ()) {
+      String message = "cannot write property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      node->mSharedInfo->mProperty_mIndex = inValue ;
+    }
+  }
+}
+//--------------------------------------------------------------------------------------------------
+
+void GGS_constantIndexMap::setter_setMAssociatedTypeListForKey (GGS__5B_associatedValueDescriptor_5D_ inValue,
+                                                                GGS_string inKey,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) {
+  if (isValid () && inKey.isValid ()) {
+    const String key = inKey.stringValue () ;
+    mSharedRoot.insulate (HERE) ;
+    OptionalSharedRef <GenericMapNode <GGS_constantIndexMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    if (node.isNil ()) {
+      String message = "cannot write property in map: the '" ;
+      message.appendString (key) ;
+      message.appendCString ("' key does not exist") ;
+      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
+    }else{
+      node->mSharedInfo->mProperty_mAssociatedTypeList = inValue ;
+    }
+  }
+}
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_constantIndexMap::objectCompare (const GGS_constantIndexMap & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    if (count () < inOperand.count ()) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (count () > inOperand.count ()) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element>> left = sortedInfoArray () ;
+      const GenericArray <SharedGenericPtrWithValueSemantics <GGS_constantIndexMap_2E_element>> right = inOperand.sortedInfoArray () ;
+      for (int32_t i = 0 ; (i < count ()) && (result == ComparisonResult::operandEqual) ; i++) {
+        result = left (i COMMA_HERE).value ().objectCompare (right (i COMMA_HERE).value ()) ;
+      }
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Down Enumerator for @constantIndexMap
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_constantIndexMap::DownEnumerator_constantIndexMap (const GGS_constantIndexMap & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+  mIndex = mInfoArray.count () - 1 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap_2E_element DownEnumerator_constantIndexMap::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring DownEnumerator_constantIndexMap::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ DownEnumerator_constantIndexMap::current_mIndex (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_associatedValueDescriptor_5D_ DownEnumerator_constantIndexMap::current_mAssociatedTypeList (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mAssociatedTypeList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Up Enumerator for @constantIndexMap
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_constantIndexMap::UpEnumerator_constantIndexMap (const GGS_constantIndexMap & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_constantIndexMap_2E_element UpEnumerator_constantIndexMap::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring UpEnumerator_constantIndexMap::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ UpEnumerator_constantIndexMap::current_mIndex (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mIndex ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_associatedValueDescriptor_5D_ UpEnumerator_constantIndexMap::current_mAssociatedTypeList (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_mAssociatedTypeList ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+// @" + constantIndexMap generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap ("constantIndexMap",
+                                                                     nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * GGS_constantIndexMap::staticTypeDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_constantIndexMap ;
 }
 

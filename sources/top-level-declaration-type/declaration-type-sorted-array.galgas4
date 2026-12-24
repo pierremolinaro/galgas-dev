@@ -476,9 +476,6 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
 
   public: virtual void drop (void) override ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 """
 }
 
@@ -609,12 +606,6 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::add_operation (#(?^)#const GG
     result.mSharedArray.quickSortUsingFunction (compareForSorting_#(!TYPE_IDENTIFIER)#) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,
-     #(!^)#const int32_t /* inIndentation */) const {
 }
 
 //--------------------------------------------------------------------------------------------------

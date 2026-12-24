@@ -82,19 +82,6 @@ void GGS_bigint::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bigint::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@bigint: ") ;
-  if (!mIsValid) {
-    ioString.appendCString ("not built") ;
-  }else{
-    ioString.appendString (mValue.decimalString ()) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_bigint::objectCompare (const GGS_bigint & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {

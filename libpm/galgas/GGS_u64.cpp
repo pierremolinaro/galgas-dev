@@ -619,19 +619,6 @@ GGS_string GGS_u_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_36__34_::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@u64:") ;
-  if (isValid ()) {
-    ioString.appendUnsigned (mU64) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_u_33__32_ GGS_u_36__34_::getter_uintSlice (const GGS_u_33__32_ & inStartBit,
                                                const GGS_u_33__32_ & inBitCount,
                                                Compiler * inCompiler

@@ -193,15 +193,6 @@ GGS_string GGS_s_36__34_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_s_36__34_::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@s64:") ;
-  ioString.appendSigned (mS64) ;
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS_s_36__34_::plusAssignOperation (const GGS_s_36__34_ inOperand,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {

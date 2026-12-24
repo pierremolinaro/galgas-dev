@@ -101,12 +101,6 @@ GGS__5B_actualParameterAST_5D_ GGS__5B_actualParameterAST_5D_::add_operation (co
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_actualParameterAST_5D_::description (String &,
-                                                  const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_actualParameterAST_5D_::plusAssignOperation (const GGS__5B_actualParameterAST_5D_ inOperand,
                                                           Compiler * /* inCompiler */
                                                           COMMA_UNUSED_LOCATION_ARGS) {
@@ -597,12 +591,6 @@ GGS__5B_semanticInstructionForGeneration_5D_ GGS__5B_semanticInstructionForGener
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_semanticInstructionForGeneration_5D_::description (String &,
-                                                                const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1099,12 +1087,6 @@ GGS__5B_actualParameterForGeneration_5D_ GGS__5B_actualParameterForGeneration_5D
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_actualParameterForGeneration_5D_::description (String &,
-                                                            const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_actualParameterForGeneration_5D_::plusAssignOperation (const GGS__5B_actualParameterForGeneration_5D_ inOperand,
                                                                     Compiler * /* inCompiler */
                                                                     COMMA_UNUSED_LOCATION_ARGS) {
@@ -1527,12 +1509,6 @@ GGS_string GGS_unifiedTypeMapEntry::getter_description (UNUSED_LOCATION_ARGS) co
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_unifiedTypeMapEntry::description (String &,
-                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 ComparisonResult GGS_unifiedTypeMapEntry::objectCompare (const GGS_unifiedTypeMapEntry & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
@@ -1669,12 +1645,6 @@ GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ GGS__5B_abstractSyntaxIn
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_::description (String &,
-                                                                           const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2690,12 +2660,6 @@ GGS_string GGS_fixitElementAST::getter_description (UNUSED_LOCATION_ARGS) const 
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_fixitElementAST::description (String &,
-                                       const int32_t) const {
-}
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -2810,12 +2774,6 @@ GGS__5B_fixitElementAST_5D_ GGS__5B_fixitElementAST_5D_::add_operation (const GG
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_fixitElementAST_5D_::description (String &,
-                                               const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3397,12 +3355,6 @@ GGS_string GGS_fixitElementForGeneration::getter_description (UNUSED_LOCATION_AR
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_fixitElementForGeneration::description (String &,
-                                                 const int32_t) const {
-}
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -3517,12 +3469,6 @@ GGS__5B_fixitElementForGeneration_5D_ GGS__5B_fixitElementForGeneration_5D_::add
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_fixitElementForGeneration_5D_::description (String &,
-                                                         const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4074,10 +4020,6 @@ const GALGAS_TypeDescriptor * cPtr_errorInstructionForGeneration::classDescripto
   return & kTypeDescriptor_GALGAS_errorInstructionForGeneration ;
 }
 
-void cPtr_errorInstructionForGeneration::description (String &,
-                                                      const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_errorInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -4212,12 +4154,6 @@ GGS__5B_formalParameterSignatureElement_5D_ GGS__5B_formalParameterSignatureElem
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_formalParameterSignatureElement_5D_::description (String &,
-                                                               const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4651,10 +4587,6 @@ const GALGAS_TypeDescriptor * cPtr_procCallInstructionForGeneration::classDescri
   return & kTypeDescriptor_GALGAS_procCallInstructionForGeneration ;
 }
 
-void cPtr_procCallInstructionForGeneration::description (String &,
-                                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_procCallInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -4830,12 +4762,6 @@ GGS_string GGS_opAssignmentOperator::getter_description (UNUSED_LOCATION_ARGS) c
     s = gEnumNameArrayFor_opAssignmentOperator [size_t (mEnum)] ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_opAssignmentOperator::description (String &,
-                                            const int32_t) const {
 }
 
 
@@ -5166,10 +5092,6 @@ const GALGAS_TypeDescriptor * cPtr_opAssignInstructionForGeneration::classDescri
   return & kTypeDescriptor_GALGAS_opAssignInstructionForGeneration ;
 }
 
-void cPtr_opAssignInstructionForGeneration::description (String &,
-                                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_opAssignInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5393,10 +5315,6 @@ const GALGAS_TypeDescriptor * cPtr_plusPlusAssignInstructionForGeneration::class
   return & kTypeDescriptor_GALGAS_plusPlusAssignInstructionForGeneration ;
 }
 
-void cPtr_plusPlusAssignInstructionForGeneration::description (String &,
-                                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_plusPlusAssignInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5579,10 +5497,6 @@ mProperty_mFixitListForGeneration () {
 
 const GALGAS_TypeDescriptor * cPtr_warningInstructionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_warningInstructionForGeneration ;
-}
-
-void cPtr_warningInstructionForGeneration::description (String &,
-                                                        const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5799,10 +5713,6 @@ const GALGAS_TypeDescriptor * cPtr_grammarInstructionSyntaxDirectedTranslationRe
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultNone ;
 }
 
-void cPtr_grammarInstructionSyntaxDirectedTranslationResultNone::description (String &,
-                                                                              const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationResultNone::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5922,10 +5832,6 @@ mProperty_mLocation () {
 
 const GALGAS_TypeDescriptor * cPtr_grammarInstructionSyntaxDirectedTranslationDropResult::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationDropResult ;
-}
-
-void cPtr_grammarInstructionSyntaxDirectedTranslationDropResult::description (String &,
-                                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6048,10 +5954,6 @@ mProperty_mActualParameterName () {
 
 const GALGAS_TypeDescriptor * cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInVar ;
-}
-
-void cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar::description (String &,
-                                                                               const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6195,10 +6097,6 @@ const GALGAS_TypeDescriptor * cPtr_grammarInstructionSyntaxDirectedTranslationRe
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar ;
 }
 
-void cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar::description (String &,
-                                                                                       const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6339,10 +6237,6 @@ mProperty_mActualParameterName () {
 
 const GALGAS_TypeDescriptor * cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst ;
-}
-
-void cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst::description (String &,
-                                                                                         const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6599,10 +6493,6 @@ mProperty_mSyntaxDirectedTranslationResultVarName () {
 
 const GALGAS_TypeDescriptor * cPtr_grammarInstructionWithSourceFileForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInstructionWithSourceFileForGeneration ;
-}
-
-void cPtr_grammarInstructionWithSourceFileForGeneration::description (String &,
-                                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6886,10 +6776,6 @@ const GALGAS_TypeDescriptor * cPtr_grammarInstructionWithSourceExpressionForGene
   return & kTypeDescriptor_GALGAS_grammarInstructionWithSourceExpressionForGeneration ;
 }
 
-void cPtr_grammarInstructionWithSourceExpressionForGeneration::description (String &,
-                                                                            const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_grammarInstructionWithSourceExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7028,12 +6914,6 @@ GGS__5B_semanticInstructionAST_5D_ GGS__5B_semanticInstructionAST_5D_::add_opera
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_semanticInstructionAST_5D_::description (String &,
-                                                      const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7524,10 +7404,6 @@ const GALGAS_TypeDescriptor * cPtr_loopInstructionWithVariantForGeneration::clas
   return & kTypeDescriptor_GALGAS_loopInstructionWithVariantForGeneration ;
 }
 
-void cPtr_loopInstructionWithVariantForGeneration::description (String &,
-                                                                const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_loopInstructionWithVariantForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7621,12 +7497,6 @@ GGS_string GGS_methodKind::getter_description (UNUSED_LOCATION_ARGS) const {
     s = gEnumNameArrayFor_methodKind [size_t (mEnum)] ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_methodKind::description (String &,
-                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7758,12 +7628,6 @@ GGS__5B_CommaSeparatedExpressionElement_5D_ GGS__5B_CommaSeparatedExpressionElem
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_CommaSeparatedExpressionElement_5D_::description (String &,
-                                                               const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8186,12 +8050,6 @@ GGS__5B_ifTestForGeneration_5D_ GGS__5B_ifTestForGeneration_5D_::add_operation (
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_ifTestForGeneration_5D_::description (String &,
-                                                   const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8746,12 +8604,6 @@ GGS_string GGS_ifTestForGeneration::getter_description (UNUSED_LOCATION_ARGS) co
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_ifTestForGeneration::description (String &,
-                                           const int32_t) const {
-}
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -8915,10 +8767,6 @@ const GALGAS_TypeDescriptor * cPtr_ifInstructionForGeneration::classDescriptor (
   return & kTypeDescriptor_GALGAS_ifInstructionForGeneration ;
 }
 
-void cPtr_ifInstructionForGeneration::description (String &,
-                                                   const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_ifInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -9052,12 +8900,6 @@ GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ GGS__5B_forInstructionEnume
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_forInstructionEnumeratedObjectElementAST_5D_::description (String &,
-                                                                        const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9463,12 +9305,6 @@ GGS_string GGS_forInstructionEnumeratedObjectElementAST::getter_description (UNU
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_forInstructionEnumeratedObjectElementAST::description (String &,
-                                                                const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + forInstructionEnumeratedObjectElementAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -9580,12 +9416,6 @@ GGS__5B_forInstructionEnumeratedObjectAST_5D_ GGS__5B_forInstructionEnumeratedOb
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_forInstructionEnumeratedObjectAST_5D_::description (String &,
-                                                                 const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10082,12 +9912,6 @@ GGS__5B_localConstant_5D_ GGS__5B_localConstant_5D_::add_operation (const GGS__5
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_localConstant_5D_::description (String &,
-                                             const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_localConstant_5D_::plusAssignOperation (const GGS__5B_localConstant_5D_ inOperand,
                                                      Compiler * /* inCompiler */
                                                      COMMA_UNUSED_LOCATION_ARGS) {
@@ -10498,12 +10322,6 @@ GGS_string GGS_localConstant::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_localConstant::description (String &,
-                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + localConstant generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -10689,10 +10507,6 @@ const GALGAS_TypeDescriptor * cPtr_enumeratedCollectionVarInExpAST::classDescrip
   return & kTypeDescriptor_GALGAS_enumeratedCollectionVarInExpAST ;
 }
 
-void cPtr_enumeratedCollectionVarInExpAST::description (String &,
-                                                        const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_enumeratedCollectionVarInExpAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10856,10 +10670,6 @@ const GALGAS_TypeDescriptor * cPtr_enumeratedCollectionCstListInExpAST::classDes
   return & kTypeDescriptor_GALGAS_enumeratedCollectionCstListInExpAST ;
 }
 
-void cPtr_enumeratedCollectionCstListInExpAST::description (String &,
-                                                            const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_enumeratedCollectionCstListInExpAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10992,12 +10802,6 @@ GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ GGS__5B_forInstructionEn
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_::description (String &,
-                                                                           const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11403,12 +11207,6 @@ GGS_string GGS_forInstructionEnumeratedObjectForGeneration::getter_description (
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_forInstructionEnumeratedObjectForGeneration::description (String &,
-                                                                   const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + forInstructionEnumeratedObjectForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -11645,10 +11443,6 @@ const GALGAS_TypeDescriptor * cPtr_forInstructionForGeneration::classDescriptor 
   return & kTypeDescriptor_GALGAS_forInstructionForGeneration ;
 }
 
-void cPtr_forInstructionForGeneration::description (String &,
-                                                    const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_forInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11786,12 +11580,6 @@ GGS__5B_switchBranchAST_5D_ GGS__5B_switchBranchAST_5D_::add_operation (const GG
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_switchBranchAST_5D_::description (String &,
-                                               const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -12217,12 +12005,6 @@ GGS__5B_switchExtractedValuesAST_5D_ GGS__5B_switchExtractedValuesAST_5D_::add_o
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_switchExtractedValuesAST_5D_::description (String &,
-                                                        const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_switchExtractedValuesAST_5D_::plusAssignOperation (const GGS__5B_switchExtractedValuesAST_5D_ inOperand,
                                                                 Compiler * /* inCompiler */
                                                                 COMMA_UNUSED_LOCATION_ARGS) {
@@ -12625,12 +12407,6 @@ GGS_string GGS_switchExtractedValuesAST::getter_description (UNUSED_LOCATION_ARG
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_switchExtractedValuesAST::description (String &,
-                                                const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + switchExtractedValuesAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -12742,12 +12518,6 @@ GGS__5B_switchBranchForGeneration_5D_ GGS__5B_switchBranchForGeneration_5D_::add
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_switchBranchForGeneration_5D_::description (String &,
-                                                         const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13173,12 +12943,6 @@ GGS__5B_extractedAssociatedValueForGeneration_5D_ GGS__5B_extractedAssociatedVal
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_extractedAssociatedValueForGeneration_5D_::description (String &,
-                                                                     const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_extractedAssociatedValueForGeneration_5D_::plusAssignOperation (const GGS__5B_extractedAssociatedValueForGeneration_5D_ inOperand,
                                                                              Compiler * /* inCompiler */
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
@@ -13581,12 +13345,6 @@ GGS_string GGS_extractedAssociatedValueForGeneration::getter_description (UNUSED
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_extractedAssociatedValueForGeneration::description (String &,
-                                                             const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + extractedAssociatedValueForGeneration generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -13726,10 +13484,6 @@ mProperty_mBranches () {
 
 const GALGAS_TypeDescriptor * cPtr_switchInstructionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_switchInstructionForGeneration ;
-}
-
-void cPtr_switchInstructionForGeneration::description (String &,
-                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14027,10 +13781,6 @@ const GALGAS_TypeDescriptor * cPtr_setterCallInstructionForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_setterCallInstructionForGeneration ;
 }
 
-void cPtr_setterCallInstructionForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_setterCallInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14257,10 +14007,6 @@ const GALGAS_TypeDescriptor * cPtr_selfSetterCallInstructionForGeneration::class
   return & kTypeDescriptor_GALGAS_selfSetterCallInstructionForGeneration ;
 }
 
-void cPtr_selfSetterCallInstructionForGeneration::description (String &,
-                                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_selfSetterCallInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14445,10 +14191,6 @@ const GALGAS_TypeDescriptor * cPtr_loopInstructionWithoutVariantForGeneration::c
   return & kTypeDescriptor_GALGAS_loopInstructionWithoutVariantForGeneration ;
 }
 
-void cPtr_loopInstructionWithoutVariantForGeneration::description (String &,
-                                                                   const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_loopInstructionWithoutVariantForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14591,10 +14333,6 @@ mProperty_mCppVariableName () {
 
 const GALGAS_TypeDescriptor * cPtr_undefinedLocalConstantDeclarationForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_undefinedLocalConstantDeclarationForGeneration ;
-}
-
-void cPtr_undefinedLocalConstantDeclarationForGeneration::description (String &,
-                                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14777,10 +14515,6 @@ const GALGAS_TypeDescriptor * cPtr_localVariableOrConstantDeclarationWithSourceE
   return & kTypeDescriptor_GALGAS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration ;
 }
 
-void cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration::description (String &,
-                                                                                            const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14923,10 +14657,6 @@ mProperty_mCppVariableName () {
 
 const GALGAS_TypeDescriptor * cPtr_localVariableDeclarationForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_localVariableDeclarationForGeneration ;
-}
-
-void cPtr_localVariableDeclarationForGeneration::description (String &,
-                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15123,12 +14853,6 @@ GGS_string GGS_assignmentSupplementAST::getter_description (UNUSED_LOCATION_ARGS
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_assignmentSupplementAST::description (String &,
-                                               const int32_t) const {
-}
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -15243,12 +14967,6 @@ GGS__5B_actualOutputArgumentAST_5D_ GGS__5B_actualOutputArgumentAST_5D_::add_ope
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_actualOutputArgumentAST_5D_::description (String &,
-                                                       const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15654,12 +15372,6 @@ GGS_string GGS_actualOutputArgumentAST::getter_description (UNUSED_LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_actualOutputArgumentAST::description (String &,
-                                               const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + actualOutputArgumentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -15771,12 +15483,6 @@ GGS__5B_collectionValueElementForGeneration_5D_ GGS__5B_collectionValueElementFo
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_collectionValueElementForGeneration_5D_::description (String &,
-                                                                   const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 

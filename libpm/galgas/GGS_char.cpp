@@ -55,25 +55,6 @@ ComparisonResult GGS_char::objectCompare (const GGS_char & inOperand) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_char::description (String & ioString,
-                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@char:") ;
-  if (isValid ()) {
-    if (isprint (int (mCharValue.u32 ()))) {
-      ioString.appendCString ("'") ;
-      ioString.appendChar (mCharValue) ;
-      ioString.appendCString ("'") ;
-    }else{
-      ioString.appendString (mCharValue.unicodeName ()) ;
-    }
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_char::getter_string (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {

@@ -62,14 +62,6 @@ class AC_GALGAS_root {
 
   public: virtual const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const = 0 ;
 
-  public: VIRTUAL_IN_DEBUG void log (const char * inMessage COMMA_LOCATION_ARGS) const ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const = 0 ;
-
-//--- Readers implemented in this class
-  public: virtual GGS_string getter_description (LOCATION_ARGS) const ;
-
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void checkIsValid (LOCATION_ARGS) const ;
     public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const ;

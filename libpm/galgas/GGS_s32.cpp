@@ -184,19 +184,6 @@ GGS_string GGS_s_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_s_33__32_::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@s32:") ;
-  if (isValid ()) {
-    ioString.appendSigned (mS32) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS_s_33__32_::plusAssignOperation (const GGS_s_33__32_ inOperand,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) {

@@ -192,29 +192,6 @@ GGS_string GGS_location::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_location::description (String & ioString,
-                                const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@location:") ;
-  if (isValid ()) {
-    if (!mInternalLocation->mSourceText.isValid ()) {
-      ioString.appendCString ("nowhere") ;
-    }else{
-      ioString.appendCString ("'") ;
-      ioString.appendString (mInternalLocation->mSourceText.sourceFilePath ()) ;
-      ioString.appendCString ("'") ;
-    }
-    ioString.appendCString (":") ;
-    ioString.appendSigned (mInternalLocation->mStartLocation.lineNumber ()) ;
-    ioString.appendCString (":") ;
-    ioString.appendSigned (mInternalLocation->mStartLocation.columnNumber ()) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_location::getter_startLocationString (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   GGS_string result ;

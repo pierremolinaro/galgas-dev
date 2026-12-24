@@ -11,17 +11,17 @@
 
 //--------------------------------------------------------------------------------------------------
 
-void AC_GALGAS_root::log (const char * inMessage COMMA_LOCATION_ARGS) const {
+/* void AC_GALGAS_root::log (const char * inMessage COMMA_LOCATION_ARGS) const {
   String s = "LOGGING " ;
   s.appendString (inMessage) ;
   s.appendCString (": ") ;
   description (s, 0) ;
   ggs_printMessageLn (s COMMA_THERE) ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string AC_GALGAS_root::getter_description (UNUSED_LOCATION_ARGS) const {
+/* GGS_string AC_GALGAS_root::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid ()) {
     String s ;
@@ -29,7 +29,7 @@ GGS_string AC_GALGAS_root::getter_description (UNUSED_LOCATION_ARGS) const {
     result = GGS_string (s) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 

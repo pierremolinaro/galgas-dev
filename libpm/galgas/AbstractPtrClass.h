@@ -21,9 +21,6 @@ class GALGAS_TypeDescriptor ;
 class AbstractPtrClass : public SharedObject {
   public: AbstractPtrClass (LOCATION_ARGS) ;
 
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const = 0 ;
-
   public: virtual ComparisonResult dynamicObjectCompare (const AbstractPtrClass * /* inOperandPtr */) const {
     return ComparisonResult::invalid ;
   }

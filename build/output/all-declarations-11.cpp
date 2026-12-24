@@ -8820,12 +8820,6 @@ GGS_string GGS_lexicalRoutineFormalArgumentAST::getter_description (UNUSED_LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineFormalArgumentAST::description (String &,
-                                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + lexicalRoutineFormalArgumentAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -8973,12 +8967,6 @@ GGS_string GGS_lexiqueAnalysisContext::getter_description (UNUSED_LOCATION_ARGS)
     s = "@lexiqueAnalysisContext" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexiqueAnalysisContext::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9203,12 +9191,6 @@ GGS_string GGS_XcodeProjectDescriptor::getter_description (UNUSED_LOCATION_ARGS)
     s = "@XcodeProjectDescriptor" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_XcodeProjectDescriptor::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10058,10 +10040,6 @@ const GALGAS_TypeDescriptor * cPtr_s_33__32_PredefinedTypeAST::classDescriptor (
   return & kTypeDescriptor_GALGAS_s_33__32_PredefinedTypeAST ;
 }
 
-void cPtr_s_33__32_PredefinedTypeAST::description (String &,
-                                                   const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_s_33__32_PredefinedTypeAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10198,12 +10176,6 @@ GGS_string GGS_propertyInCollectionAST::getter_description (UNUSED_LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_propertyInCollectionAST::description (String &,
-                                               const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + propertyInCollectionAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -10287,12 +10259,6 @@ GGS_string GGS_syntaxRuleAST::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@syntaxRuleAST" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxRuleAST::description (String &,
-                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10444,12 +10410,6 @@ GGS_string GGS_templateStringForInstructionEnumeratedObjectAST::getter_descripti
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_templateStringForInstructionEnumeratedObjectAST::description (String &,
-                                                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + templateStringForInstructionEnumeratedObjectAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -10543,12 +10503,6 @@ GGS_string GGS_routineMap::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_routineMap::description (String &,
-                                  const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + routineMap generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -10630,12 +10584,6 @@ GGS_string GGS_currentVarManager::getter_description (UNUSED_LOCATION_ARGS) cons
     s = "@currentVarManager" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_currentVarManager::description (String &,
-                                         const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11184,10 +11132,6 @@ mProperty_mDefinition () {
 
 const GALGAS_TypeDescriptor * cPtr_unifiedTypeMapElementClass::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_unifiedTypeMapElementClass ;
-}
-
-void cPtr_unifiedTypeMapElementClass::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------

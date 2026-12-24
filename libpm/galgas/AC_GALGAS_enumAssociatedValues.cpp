@@ -25,12 +25,6 @@ EnumerationAssociatedValues::~ EnumerationAssociatedValues (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void EnumerationAssociatedValues::description (class String & /* ioString */,
-                                               const int32_t /* inIndentation */) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 AC_GALGAS_enumerationAssociatedValues::AC_GALGAS_enumerationAssociatedValues (void) :
 mSharedPtr (nullptr) {
 }
@@ -67,16 +61,6 @@ AC_GALGAS_enumerationAssociatedValues::~ AC_GALGAS_enumerationAssociatedValues (
 
 void AC_GALGAS_enumerationAssociatedValues::drop (void) {
   macroDetachSharedObject (mSharedPtr) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void AC_GALGAS_enumerationAssociatedValues::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  if (nullptr != mSharedPtr) {
-    macroValidSharedObject (mSharedPtr, EnumerationAssociatedValues) ;
-    mSharedPtr->description (ioString, inIndentation) ;
-  }
 }
 
 //--------------------------------------------------------------------------------------------------

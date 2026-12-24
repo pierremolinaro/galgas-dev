@@ -158,47 +158,6 @@ GGS__5B_string_5D_ GGS_filewrapper::getter_allFilePathsWithExtension (const GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-static void enumerateWrapper (String & ioString,
-                              const DirectoryWrapper * inDir,
-                              const String & inPath,
-                              const int32_t inIndentation) {
-  const String currentPath = inPath + inDir->mDirectoryName + "/" ;
-  ioString.appendCString ("\n") ;
-  for (int32_t i=0 ; i<inIndentation ; i++) { ioString.appendCString (" ") ; }
-  ioString.appendCString ("'") ;
-  ioString.appendString (currentPath) ;
-  ioString.appendCString ("'") ;
-  for (uint32_t i=0 ; i<inDir->mFileCount ; i++) {
-    ioString.appendCString ("\n") ;
-    for (int32_t j=0 ; j<inIndentation ; j++) { ioString.appendCString (" ") ; }
-    ioString.appendCString ("'") ;
-    ioString.appendString (currentPath) ;
-    ioString.appendString (inDir->mFiles [i]->mName) ;
-    ioString.appendCString ("'") ;
-  }
-  for (uint32_t i=0 ; i<inDir->mDirectoryCount ; i++) {
-    enumerateWrapper (ioString,
-                      inDir->mDirectories [i],
-                      currentPath,
-                      inIndentation) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_filewrapper::description (String & ioString,
-                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<@filewrapper") ;
-  if (isValid ()) {
-    enumerateWrapper (ioString, mRootDirectoryPtr, "", inIndentation + 2) ;
-  }else{
-    ioString.appendCString (" (not built)") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_filewrapper::getter_currentDirectory (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (mRootDirectoryPtr != nullptr) {

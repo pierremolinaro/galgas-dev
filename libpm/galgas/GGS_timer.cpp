@@ -28,19 +28,6 @@ GGS_string GGS_timer::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_timer::description (String & ioString,
-                             const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@timer: ") ;
-  if (!mIsValid) {
-    ioString.appendCString ("not built") ;
-  }else{
-    ioString.appendString (mTimer.timeString ()) ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_timer GGS_timer::class_func_start (UNUSED_LOCATION_ARGS) {
   GGS_timer result ;
   result.mIsValid = true ;

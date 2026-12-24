@@ -356,10 +356,6 @@ const GALGAS_TypeDescriptor * cPtr_grammarForGeneration::classDescriptor (void) 
   return & kTypeDescriptor_GALGAS_grammarForGeneration ;
 }
 
-void cPtr_grammarForGeneration::description (String &,
-                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_grammarForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -477,12 +473,6 @@ GGS_string GGS_sortedNonTerminalSymbolForGrammarAnalysis::getter_description (UN
     s = "@sortedNonTerminalSymbolForGrammarAnalysis" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_sortedNonTerminalSymbolForGrammarAnalysis::description (String &,
-                                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -609,12 +599,6 @@ GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis GGS_nonTerminalSymbolSortedAr
     result.mSharedArray.quickSortUsingFunction (compareForSorting_nonTerminalSymbolSortedArrayForGrammarAnalysis) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::description (String &,
-                                                                      const int32_t /* inIndentation */) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -985,12 +969,6 @@ GGS_string GGS_enumConstant::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_enumConstant::description (String &,
-                                    const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + enumConstant generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1172,10 +1150,6 @@ const GALGAS_TypeDescriptor * cPtr_outputActualParameterForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_outputActualParameterForGeneration ;
 }
 
-void cPtr_outputActualParameterForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_outputActualParameterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -1341,10 +1315,6 @@ const GALGAS_TypeDescriptor * cPtr_outputInputActualParameterForGeneration::clas
   return & kTypeDescriptor_GALGAS_outputInputActualParameterForGeneration ;
 }
 
-void cPtr_outputInputActualParameterForGeneration::description (String &,
-                                                                const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_outputInputActualParameterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -1491,10 +1461,6 @@ mProperty_mPoisonedVarNameList () {
 
 const GALGAS_TypeDescriptor * cPtr_inputActualParameterForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_inputActualParameterForGeneration ;
-}
-
-void cPtr_inputActualParameterForGeneration::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1644,10 +1610,6 @@ const GALGAS_TypeDescriptor * cPtr_inputJokerParameterForGeneration::classDescri
   return & kTypeDescriptor_GALGAS_inputJokerParameterForGeneration ;
 }
 
-void cPtr_inputJokerParameterForGeneration::description (String &,
-                                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_inputJokerParameterForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -1746,12 +1708,6 @@ GGS_string GGS_overrideKind_2E_selectOverrideFirstBranch::getter_description (UN
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_overrideKind_2E_selectOverrideFirstBranch::description (String &,
-                                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + overrideKind.selectOverrideFirstBranch generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1839,12 +1795,6 @@ GGS_string GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::getter_description
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::description (String &,
-                                                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + overrideKind.selectOverrideFirstBranch? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1928,12 +1878,6 @@ GGS_string GGS_overrideKind_2E_selectOverrideNextBranches::getter_description (U
     s = "@overrideKind.selectOverrideNextBranches" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_overrideKind_2E_selectOverrideNextBranches::description (String &,
-                                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2024,12 +1968,6 @@ GGS_string GGS_overrideKind_2E_selectOverrideNextBranches_3F_::getter_descriptio
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_overrideKind_2E_selectOverrideNextBranches_3F_::description (String &,
-                                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + overrideKind.selectOverrideNextBranches? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2113,12 +2051,6 @@ GGS_string GGS_unifiedTypeMap_2E_element::getter_description (UNUSED_LOCATION_AR
     s = "@unifiedTypeMap.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeMap_2E_element::description (String &,
-                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2209,12 +2141,6 @@ GGS_string GGS_unifiedTypeMap_2E_element_3F_::getter_description (UNUSED_LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeMap_2E_element_3F_::description (String &,
-                                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + unifiedTypeMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2290,12 +2216,6 @@ GGS_string GGS_typeDefinition_2E_solved::getter_description (UNUSED_LOCATION_ARG
     s = "@typeDefinition.solved" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typeDefinition_2E_solved::description (String &,
-                                                const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2386,12 +2306,6 @@ GGS_string GGS_typeDefinition_2E_solved_3F_::getter_description (UNUSED_LOCATION
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_typeDefinition_2E_solved_3F_::description (String &,
-                                                    const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + typeDefinition.solved? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2477,12 +2391,6 @@ GGS_string GGS_unifiedTypeMapEntry_2E_element::getter_description (UNUSED_LOCATI
     s = "@unifiedTypeMapEntry.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeMapEntry_2E_element::description (String &,
-                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2587,12 +2495,6 @@ GGS_string GGS_unifiedTypeMapEntry_2E_element_3F_::getter_description (UNUSED_LO
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeMapEntry_2E_element_3F_::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2721,10 +2623,6 @@ mProperty_mActualParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_superMethodCallInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_superMethodCallInstructionAST ;
-}
-
-void cPtr_superMethodCallInstructionAST::description (String &,
-                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------

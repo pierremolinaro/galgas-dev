@@ -159,12 +159,6 @@ GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::add_operation (const GGS__5B_u_36__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_u_36__34__5D_::description (String &,
-                                         const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_u_36__34__5D_::plusAssignOperation (const GGS__5B_u_36__34__5D_ inOperand,
                                                  Compiler * /* inCompiler */
                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -597,12 +591,6 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::add_operation (const GGS__5B_
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_stringString_5D_::description (String &,
-                                            const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1184,12 +1172,6 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::add_operation (const GGS__5B_string_5D_ &
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::description (String &,
-                                      const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_string_5D_::plusAssignOperation (const GGS__5B_string_5D_ inOperand,
                                               Compiler * /* inCompiler */
                                               COMMA_UNUSED_LOCATION_ARGS) {
@@ -1597,12 +1579,6 @@ GGS_string GGS_lstring::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lstring::description (String &,
-                               const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [lstring] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1714,12 +1690,6 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::add_operation (const GGS__5B_lstring_5D
   }
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_lstring_5D_::description (String &,
-                                       const int32_t) const {
- }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2158,12 +2128,6 @@ GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::add_operation (const GGS__5B_u_33__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_u_33__32__5D_::description (String &,
-                                         const int32_t) const {
- }
-
-//--------------------------------------------------------------------------------------------------
-
 void GGS__5B_u_33__32__5D_::plusAssignOperation (const GGS__5B_u_33__32__5D_ inOperand,
                                                  Compiler * /* inCompiler */
                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -2597,12 +2561,6 @@ GGS_string GGS_lbool::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lbool::description (String &,
-                              const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + lbigint generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2699,12 +2657,6 @@ GGS_string GGS_lbigint::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@lbigint" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lbigint::description (String &,
-                               const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2807,12 +2759,6 @@ GGS_string GGS_lchar::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lchar::description (String &,
-                              const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + lf64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2909,12 +2855,6 @@ GGS_string GGS_lf_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@lf64" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lf_36__34_::description (String &,
-                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3017,12 +2957,6 @@ GGS_string GGS_ls_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_ls_33__32_::description (String &,
-                                  const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + ls64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3119,12 +3053,6 @@ GGS_string GGS_ls_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@ls64" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_ls_36__34_::description (String &,
-                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3227,12 +3155,6 @@ GGS_string GGS_lu_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lu_33__32_::description (String &,
-                                  const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + lu64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3332,12 +3254,6 @@ GGS_string GGS_lu_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lu_36__34_::description (String &,
-                                  const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + range generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3434,12 +3350,6 @@ GGS_string GGS_range::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@range" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_range::description (String &,
-                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4133,12 +4043,6 @@ GGS_string GGS_bigint_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_bigint_3F_::description (String &,
-                                  const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + stringString generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4235,12 +4139,6 @@ GGS_string GGS_stringString::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@stringString" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_stringString::description (String &,
-                                    const int32_t) const {
 }
 
 //--- START OF USER ZONE 2

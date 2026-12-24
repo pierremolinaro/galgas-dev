@@ -66,10 +66,6 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
                                                             COMMA_LOCATION_ARGS) ;
 
 //--- Attribute accessors
-//--- Description (old)
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 

@@ -313,19 +313,6 @@ GGS_string GGS_u_33__32_::getter_xString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_u_33__32_::description (String & ioString,
-                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@u32:") ;
-  if (isValid ()) {
-    ioString.appendUnsigned (mU32) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_u_33__32_ GGS_u_33__32_::getter_significantBitCount (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {

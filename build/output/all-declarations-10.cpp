@@ -1,1168 +1,5 @@
 #include "all-declarations-10.h"
 //--------------------------------------------------------------------------------------------------
-//Optional @ifTestForGeneration.optionalExp?
-//--------------------------------------------------------------------------------------------------
-
-GGS_ifTestForGeneration_2E_optionalExp_3F_::GGS_ifTestForGeneration_2E_optionalExp_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_ifTestForGeneration_2E_optionalExp_3F_::GGS_ifTestForGeneration_2E_optionalExp_3F_ (const GGS_ifTestForGeneration_2E_optionalExp & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_ifTestForGeneration_2E_optionalExp_3F_ GGS_ifTestForGeneration_2E_optionalExp_3F_::init_nil (void) {
-  GGS_ifTestForGeneration_2E_optionalExp_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_ifTestForGeneration_2E_optionalExp_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_ifTestForGeneration_2E_optionalExp_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_ifTestForGeneration_2E_optionalExp_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_ifTestForGeneration_2E_optionalExp () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_ifTestForGeneration_2E_optionalExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_ifTestForGeneration_2E_optionalExp_3F_::description (String &,
-                                                              const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + ifTestForGeneration.optionalExp? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_optionalExp_3F_ ("ifTestForGeneration.optionalExp?",
-                                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_ifTestForGeneration_2E_optionalExp_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ifTestForGeneration_2E_optionalExp_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element::GGS_equatableExtensionMap_2E_element (void) :
-mProperty_lkey (),
-mProperty_mExtension () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element::GGS_equatableExtensionMap_2E_element (const GGS_equatableExtensionMap_2E_element & inSource) :
-mProperty_lkey (inSource.mProperty_lkey),
-mProperty_mExtension (inSource.mProperty_mExtension) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element & GGS_equatableExtensionMap_2E_element::operator = (const GGS_equatableExtensionMap_2E_element & inSource) {
-  mProperty_lkey = inSource.mProperty_lkey ;
-  mProperty_mExtension = inSource.mProperty_mExtension ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element GGS_equatableExtensionMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
-                                                                                         const GGS_equatableComparableExtension & in_mExtension,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_equatableExtensionMap_2E_element result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_lkey = in_lkey ;
-  result.mProperty_mExtension = in_mExtension ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_equatableExtensionMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element::GGS_equatableExtensionMap_2E_element (const GGS_lstring & inOperand0,
-                                                                            const GGS_equatableComparableExtension & inOperand1) :
-mProperty_lkey (inOperand0),
-mProperty_mExtension (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_equatableExtensionMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mExtension.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_equatableExtensionMap_2E_element::drop (void) {
-  mProperty_lkey.drop () ;
-  mProperty_mExtension.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_equatableExtensionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@equatableExtensionMap.element" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_equatableExtensionMap_2E_element::description (String &,
-                                                        const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + equatableExtensionMap.element generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element ("equatableExtensionMap.element",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_equatableExtensionMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @equatableExtensionMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element_3F_::GGS_equatableExtensionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element_3F_::GGS_equatableExtensionMap_2E_element_3F_ (const GGS_equatableExtensionMap_2E_element & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_equatableExtensionMap_2E_element_3F_ GGS_equatableExtensionMap_2E_element_3F_::init_nil (void) {
-  GGS_equatableExtensionMap_2E_element_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_equatableExtensionMap_2E_element_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_equatableExtensionMap_2E_element_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_equatableExtensionMap_2E_element_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_equatableExtensionMap_2E_element () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_equatableExtensionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_equatableExtensionMap_2E_element_3F_::description (String &,
-                                                            const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + equatableExtensionMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element_3F_ ("equatableExtensionMap.element?",
-                                                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_equatableExtensionMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_equatableExtensionMap_2E_element_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess::GGS_AccessControlAST_2E_fileprivateAccess (void) :
-mProperty_declarationLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess::GGS_AccessControlAST_2E_fileprivateAccess (const GGS_AccessControlAST_2E_fileprivateAccess & inSource) :
-mProperty_declarationLocation (inSource.mProperty_declarationLocation) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess & GGS_AccessControlAST_2E_fileprivateAccess::operator = (const GGS_AccessControlAST_2E_fileprivateAccess & inSource) {
-  mProperty_declarationLocation = inSource.mProperty_declarationLocation ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess GGS_AccessControlAST_2E_fileprivateAccess::init_21_ (const GGS_location & in_declarationLocation,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControlAST_2E_fileprivateAccess result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_declarationLocation = in_declarationLocation ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateAccess::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess::GGS_AccessControlAST_2E_fileprivateAccess (const GGS_location & inOperand0) :
-mProperty_declarationLocation (inOperand0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControlAST_2E_fileprivateAccess::isValid (void) const {
-  return mProperty_declarationLocation.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateAccess::drop (void) {
-  mProperty_declarationLocation.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControlAST_2E_fileprivateAccess::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@AccessControlAST.fileprivateAccess" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateAccess::description (String &,
-                                                             const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControlAST.fileprivateAccess generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateAccess ("AccessControlAST.fileprivateAccess",
-                                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControlAST_2E_fileprivateAccess::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateAccess ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @AccessControlAST.fileprivateAccess?
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess_3F_::GGS_AccessControlAST_2E_fileprivateAccess_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess_3F_::GGS_AccessControlAST_2E_fileprivateAccess_3F_ (const GGS_AccessControlAST_2E_fileprivateAccess & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateAccess_3F_ GGS_AccessControlAST_2E_fileprivateAccess_3F_::init_nil (void) {
-  GGS_AccessControlAST_2E_fileprivateAccess_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControlAST_2E_fileprivateAccess_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControlAST_2E_fileprivateAccess_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateAccess_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_AccessControlAST_2E_fileprivateAccess () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControlAST_2E_fileprivateAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateAccess_3F_::description (String &,
-                                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControlAST.fileprivateAccess? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateAccess_3F_ ("AccessControlAST.fileprivateAccess?",
-                                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControlAST_2E_fileprivateAccess_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateAccess_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess::GGS_AccessControlAST_2E_fileprivateSetAccess (void) :
-mProperty_declarationLocation () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess::GGS_AccessControlAST_2E_fileprivateSetAccess (const GGS_AccessControlAST_2E_fileprivateSetAccess & inSource) :
-mProperty_declarationLocation (inSource.mProperty_declarationLocation) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess & GGS_AccessControlAST_2E_fileprivateSetAccess::operator = (const GGS_AccessControlAST_2E_fileprivateSetAccess & inSource) {
-  mProperty_declarationLocation = inSource.mProperty_declarationLocation ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess GGS_AccessControlAST_2E_fileprivateSetAccess::init_21_ (const GGS_location & in_declarationLocation,
-                                                                                                     Compiler * inCompiler
-                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControlAST_2E_fileprivateSetAccess result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_declarationLocation = in_declarationLocation ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateSetAccess::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess::GGS_AccessControlAST_2E_fileprivateSetAccess (const GGS_location & inOperand0) :
-mProperty_declarationLocation (inOperand0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControlAST_2E_fileprivateSetAccess::isValid (void) const {
-  return mProperty_declarationLocation.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateSetAccess::drop (void) {
-  mProperty_declarationLocation.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControlAST_2E_fileprivateSetAccess::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@AccessControlAST.fileprivateSetAccess" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateSetAccess::description (String &,
-                                                                const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControlAST.fileprivateSetAccess generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateSetAccess ("AccessControlAST.fileprivateSetAccess",
-                                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControlAST_2E_fileprivateSetAccess::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateSetAccess ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @AccessControlAST.fileprivateSetAccess?
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ (const GGS_AccessControlAST_2E_fileprivateSetAccess & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::init_nil (void) {
-  GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_AccessControlAST_2E_fileprivateSetAccess () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::description (String &,
-                                                                    const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControlAST.fileprivateSetAccess? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateSetAccess_3F_ ("AccessControlAST.fileprivateSetAccess?",
-                                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateSetAccess_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess::GGS_AccessControl_2E_protectedAccess (void) :
-mProperty_declaringType () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess::GGS_AccessControl_2E_protectedAccess (const GGS_AccessControl_2E_protectedAccess & inSource) :
-mProperty_declaringType (inSource.mProperty_declaringType) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess & GGS_AccessControl_2E_protectedAccess::operator = (const GGS_AccessControl_2E_protectedAccess & inSource) {
-  mProperty_declaringType = inSource.mProperty_declaringType ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess GGS_AccessControl_2E_protectedAccess::init_21_ (const GGS_unifiedTypeMapEntry & in_declaringType,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2E_protectedAccess result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_declaringType = in_declaringType ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedAccess::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess::GGS_AccessControl_2E_protectedAccess (const GGS_unifiedTypeMapEntry & inOperand0) :
-mProperty_declaringType (inOperand0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_protectedAccess::isValid (void) const {
-  return mProperty_declaringType.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedAccess::drop (void) {
-  mProperty_declaringType.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControl_2E_protectedAccess::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@AccessControl.protectedAccess" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedAccess::description (String &,
-                                                        const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControl.protectedAccess generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_protectedAccess ("AccessControl.protectedAccess",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControl_2E_protectedAccess::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControl_2E_protectedAccess ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @AccessControl.protectedAccess?
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess_3F_::GGS_AccessControl_2E_protectedAccess_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess_3F_::GGS_AccessControl_2E_protectedAccess_3F_ (const GGS_AccessControl_2E_protectedAccess & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedAccess_3F_ GGS_AccessControl_2E_protectedAccess_3F_::init_nil (void) {
-  GGS_AccessControl_2E_protectedAccess_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_protectedAccess_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_protectedAccess_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedAccess_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2E_protectedAccess () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControl_2E_protectedAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedAccess_3F_::description (String &,
-                                                            const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControl.protectedAccess? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_protectedAccess_3F_ ("AccessControl.protectedAccess?",
-                                                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControl_2E_protectedAccess_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControl_2E_protectedAccess_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess::GGS_AccessControl_2E_protectedSetAccess (void) :
-mProperty_declaringType () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess::GGS_AccessControl_2E_protectedSetAccess (const GGS_AccessControl_2E_protectedSetAccess & inSource) :
-mProperty_declaringType (inSource.mProperty_declaringType) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess & GGS_AccessControl_2E_protectedSetAccess::operator = (const GGS_AccessControl_2E_protectedSetAccess & inSource) {
-  mProperty_declaringType = inSource.mProperty_declaringType ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess GGS_AccessControl_2E_protectedSetAccess::init_21_ (const GGS_unifiedTypeMapEntry & in_declaringType,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2E_protectedSetAccess result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_declaringType = in_declaringType ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedSetAccess::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess::GGS_AccessControl_2E_protectedSetAccess (const GGS_unifiedTypeMapEntry & inOperand0) :
-mProperty_declaringType (inOperand0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_protectedSetAccess::isValid (void) const {
-  return mProperty_declaringType.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedSetAccess::drop (void) {
-  mProperty_declaringType.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControl_2E_protectedSetAccess::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@AccessControl.protectedSetAccess" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedSetAccess::description (String &,
-                                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControl.protectedSetAccess generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_protectedSetAccess ("AccessControl.protectedSetAccess",
-                                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControl_2E_protectedSetAccess::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControl_2E_protectedSetAccess ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @AccessControl.protectedSetAccess?
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess_3F_::GGS_AccessControl_2E_protectedSetAccess_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess_3F_::GGS_AccessControl_2E_protectedSetAccess_3F_ (const GGS_AccessControl_2E_protectedSetAccess & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_protectedSetAccess_3F_ GGS_AccessControl_2E_protectedSetAccess_3F_::init_nil (void) {
-  GGS_AccessControl_2E_protectedSetAccess_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_protectedSetAccess_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_protectedSetAccess_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedSetAccess_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2E_protectedSetAccess () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControl_2E_protectedSetAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_protectedSetAccess_3F_::description (String &,
-                                                               const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControl.protectedSetAccess? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_protectedSetAccess_3F_ ("AccessControl.protectedSetAccess?",
-                                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControl_2E_protectedSetAccess_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControl_2E_protectedSetAccess_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess::GGS_AccessControl_2E_privateAccess (void) :
-mProperty_declaringType () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess::GGS_AccessControl_2E_privateAccess (const GGS_AccessControl_2E_privateAccess & inSource) :
-mProperty_declaringType (inSource.mProperty_declaringType) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess & GGS_AccessControl_2E_privateAccess::operator = (const GGS_AccessControl_2E_privateAccess & inSource) {
-  mProperty_declaringType = inSource.mProperty_declaringType ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess GGS_AccessControl_2E_privateAccess::init_21_ (const GGS_unifiedTypeMapEntry & in_declaringType,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_AccessControl_2E_privateAccess result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_declaringType = in_declaringType ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateAccess::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess::GGS_AccessControl_2E_privateAccess (const GGS_unifiedTypeMapEntry & inOperand0) :
-mProperty_declaringType (inOperand0) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_privateAccess::isValid (void) const {
-  return mProperty_declaringType.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateAccess::drop (void) {
-  mProperty_declaringType.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControl_2E_privateAccess::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@AccessControl.privateAccess" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateAccess::description (String &,
-                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControl.privateAccess generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_privateAccess ("AccessControl.privateAccess",
-                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControl_2E_privateAccess::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControl_2E_privateAccess ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @AccessControl.privateAccess?
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess_3F_::GGS_AccessControl_2E_privateAccess_3F_ (void) :
-AC_GALGAS_root (),
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess_3F_::GGS_AccessControl_2E_privateAccess_3F_ (const GGS_AccessControl_2E_privateAccess & inSource) :
-AC_GALGAS_root (),
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControl_2E_privateAccess_3F_ GGS_AccessControl_2E_privateAccess_3F_::init_nil (void) {
-  GGS_AccessControl_2E_privateAccess_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_privateAccess_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_AccessControl_2E_privateAccess_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateAccess_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_AccessControl_2E_privateAccess () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_AccessControl_2E_privateAccess_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateAccess_3F_::description (String &,
-                                                          const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + AccessControl.privateAccess? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_privateAccess_3F_ ("AccessControl.privateAccess?",
-                                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AccessControl_2E_privateAccess_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AccessControl_2E_privateAccess_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_privateSetAccess::GGS_AccessControl_2E_privateSetAccess (void) :
 mProperty_declaringType () {
@@ -1225,12 +62,6 @@ GGS_string GGS_AccessControl_2E_privateSetAccess::getter_description (UNUSED_LOC
     s = "@AccessControl.privateSetAccess" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateSetAccess::description (String &,
-                                                         const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1321,12 +152,6 @@ GGS_string GGS_AccessControl_2E_privateSetAccess_3F_::getter_description (UNUSED
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_privateSetAccess_3F_::description (String &,
-                                                             const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + AccessControl.privateSetAccess? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1402,12 +227,6 @@ GGS_string GGS_AccessControl_2E_fileprivateAccess::getter_description (UNUSED_LO
     s = "@AccessControl.fileprivateAccess" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_fileprivateAccess::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1498,12 +317,6 @@ GGS_string GGS_AccessControl_2E_fileprivateAccess_3F_::getter_description (UNUSE
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_fileprivateAccess_3F_::description (String &,
-                                                              const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + AccessControl.fileprivateAccess? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1579,12 +392,6 @@ GGS_string GGS_AccessControl_2E_fileprivateSetAccess::getter_description (UNUSED
     s = "@AccessControl.fileprivateSetAccess" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_fileprivateSetAccess::description (String &,
-                                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1675,12 +482,6 @@ GGS_string GGS_AccessControl_2E_fileprivateSetAccess_3F_::getter_description (UN
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_AccessControl_2E_fileprivateSetAccess_3F_::description (String &,
-                                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + AccessControl.fileprivateSetAccess? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1764,12 +565,6 @@ GGS_string GGS_propertyIndexMap_2E_element::getter_description (UNUSED_LOCATION_
     s = "@propertyIndexMap.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_propertyIndexMap_2E_element::description (String &,
-                                                   const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1857,12 +652,6 @@ GGS_string GGS_propertyIndexMap_2E_element_3F_::getter_description (UNUSED_LOCAT
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_propertyIndexMap_2E_element_3F_::description (String &,
-                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1968,12 +757,6 @@ GGS_string GGS_nonterminalLabelMap_2E_element::getter_description (UNUSED_LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalLabelMap_2E_element::description (String &,
-                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + nonterminalLabelMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2061,12 +844,6 @@ GGS_string GGS_nonterminalLabelMap_2E_element_3F_::getter_description (UNUSED_LO
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalLabelMap_2E_element_3F_::description (String &,
-                                                          const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + nonterminalLabelMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2150,12 +927,6 @@ GGS_string GGS_nonterminalMap_2E_element::getter_description (UNUSED_LOCATION_AR
     s = "@nonterminalMap.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalMap_2E_element::description (String &,
-                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2246,12 +1017,6 @@ GGS_string GGS_nonterminalMap_2E_element_3F_::getter_description (UNUSED_LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalMap_2E_element_3F_::description (String &,
-                                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + nonterminalMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2337,12 +1102,6 @@ GGS_string GGS_propertyInCollectionInitializationAST_2E_some::getter_description
     s = "@propertyInCollectionInitializationAST.some" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_propertyInCollectionInitializationAST_2E_some::description (String &,
-                                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2450,12 +1209,6 @@ GGS_string GGS_propertyInCollectionInitializationAST_2E_some_3F_::getter_descrip
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_propertyInCollectionInitializationAST_2E_some_3F_::description (String &,
-                                                                         const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + propertyInCollectionInitializationAST.some? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2531,12 +1284,6 @@ GGS_string GGS_insertMethodMap_2E_element::getter_description (UNUSED_LOCATION_A
     s = "@insertMethodMap.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_insertMethodMap_2E_element::description (String &,
-                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2627,12 +1374,6 @@ GGS_string GGS_insertMethodMap_2E_element_3F_::getter_description (UNUSED_LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_insertMethodMap_2E_element_3F_::description (String &,
-                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + insertMethodMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2708,12 +1449,6 @@ GGS_string GGS_searchMethodMap_2E_element::getter_description (UNUSED_LOCATION_A
     s = "@searchMethodMap.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_searchMethodMap_2E_element::description (String &,
-                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2801,12 +1536,6 @@ GGS_string GGS_searchMethodMap_2E_element_3F_::getter_description (UNUSED_LOCATI
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_searchMethodMap_2E_element_3F_::description (String &,
-                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2928,12 +1657,6 @@ GGS_string GGS_filewrapperMap_2E_element::getter_description (UNUSED_LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_filewrapperMap_2E_element::description (String &,
-                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + filewrapperMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3021,12 +1744,6 @@ GGS_string GGS_filewrapperMap_2E_element_3F_::getter_description (UNUSED_LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_filewrapperMap_2E_element_3F_::description (String &,
-                                                     const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + filewrapperMap.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3102,12 +1819,6 @@ GGS_string GGS_wrapperExtensionMap_2E_element::getter_description (UNUSED_LOCATI
     s = "@wrapperExtensionMap.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_wrapperExtensionMap_2E_element::description (String &,
-                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3195,12 +1906,6 @@ GGS_string GGS_wrapperExtensionMap_2E_element_3F_::getter_description (UNUSED_LO
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_wrapperExtensionMap_2E_element_3F_::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3314,12 +2019,6 @@ GGS_string GGS_wrapperFileMap_2E_element::getter_description (UNUSED_LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_wrapperFileMap_2E_element::description (String &,
-                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + wrapperFileMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3404,12 +2103,6 @@ GGS_string GGS_wrapperFileMap_2E_element_3F_::getter_description (UNUSED_LOCATIO
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_wrapperFileMap_2E_element_3F_::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3515,12 +2208,6 @@ GGS_string GGS_wrapperDirectoryMap_2E_element::getter_description (UNUSED_LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_wrapperDirectoryMap_2E_element::description (String &,
-                                                      const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + wrapperDirectoryMap.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3605,12 +2292,6 @@ GGS_string GGS_wrapperDirectoryMap_2E_element_3F_::getter_description (UNUSED_LO
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_wrapperDirectoryMap_2E_element_3F_::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3701,12 +2382,6 @@ GGS_string GGS__5B_lstring_5D__3F_::getter_description (UNUSED_LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS__5B_lstring_5D__3F_::description (String &,
-                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [lstring]? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3794,12 +2469,6 @@ GGS_string GGS__5B_unifiedTypeMapEntry_5D__3F_::getter_description (UNUSED_LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS__5B_unifiedTypeMapEntry_5D__3F_::description (String &,
-                                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [unifiedTypeMapEntry]? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -3875,12 +2544,6 @@ GGS_string GGS_extensionMethodMapForGlobalCheckings_2E_element::getter_descripti
     s = "@extensionMethodMapForGlobalCheckings.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_extensionMethodMapForGlobalCheckings_2E_element::description (String &,
-                                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3971,12 +2634,6 @@ GGS_string GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_::getter_descr
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_::description (String &,
-                                                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + extensionMethodMapForGlobalCheckings.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4052,12 +2709,6 @@ GGS_string GGS_extensionSetterMapForGlobalCheckings_2E_element::getter_descripti
     s = "@extensionSetterMapForGlobalCheckings.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_extensionSetterMapForGlobalCheckings_2E_element::description (String &,
-                                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4148,12 +2799,6 @@ GGS_string GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_::getter_descr
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_::description (String &,
-                                                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + extensionSetterMapForGlobalCheckings.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4229,12 +2874,6 @@ GGS_string GGS_extensionGetterMapForGlobalCheckings_2E_element::getter_descripti
     s = "@extensionGetterMapForGlobalCheckings.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_extensionGetterMapForGlobalCheckings_2E_element::description (String &,
-                                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4325,12 +2964,6 @@ GGS_string GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_::getter_descr
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_::description (String &,
-                                                                           const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + extensionGetterMapForGlobalCheckings.element? generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4414,12 +3047,6 @@ GGS_string GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element::getter_de
     s = "@nonterminalSymbolLabelMapForGrammarAnalysis.element" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element::description (String &,
-                                                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4507,12 +3134,6 @@ GGS_string GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element_3F_::gette
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element_3F_::description (String &,
-                                                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4610,12 +3231,6 @@ GGS_string GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element::getter_descrip
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element::description (String &,
-                                                                         const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + nonTerminalSymbolMapForGrammarAnalysis.element generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -4700,12 +3315,6 @@ GGS_string GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::getter_des
     break ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::description (String &,
-                                                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5059,10 +3668,6 @@ const GALGAS_TypeDescriptor * cPtr_superMethodCallInstructionForGeneration::clas
   return & kTypeDescriptor_GALGAS_superMethodCallInstructionForGeneration ;
 }
 
-void cPtr_superMethodCallInstructionForGeneration::description (String &,
-                                                                const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_superMethodCallInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5194,10 +3799,6 @@ const GALGAS_TypeDescriptor * cPtr_syntaxSendInstructionAST::classDescriptor (vo
   return & kTypeDescriptor_GALGAS_syntaxSendInstructionAST ;
 }
 
-void cPtr_syntaxSendInstructionAST::description (String &,
-                                                 const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_syntaxSendInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5323,10 +3924,6 @@ mProperty_mExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_syntaxSendInstructionForGeneration::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_syntaxSendInstructionForGeneration ;
-}
-
-void cPtr_syntaxSendInstructionForGeneration::description (String &,
-                                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5513,10 +4110,6 @@ const GALGAS_TypeDescriptor * cPtr_errorInstructionAST::classDescriptor (void) c
   return & kTypeDescriptor_GALGAS_errorInstructionAST ;
 }
 
-void cPtr_errorInstructionAST::description (String &,
-                                            const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_errorInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5638,12 +4231,6 @@ GGS_string GGS_formalParameterSignatureElement::getter_description (UNUSED_LOCAT
     s = "@formalParameterSignatureElement" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_formalParameterSignatureElement::description (String &,
-                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5774,10 +4361,6 @@ const GALGAS_TypeDescriptor * cPtr_procCallInstructionAST::classDescriptor (void
   return & kTypeDescriptor_GALGAS_procCallInstructionAST ;
 }
 
-void cPtr_procCallInstructionAST::description (String &,
-                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_procCallInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -5904,10 +4487,6 @@ mProperty_mExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_selfDivEqualExpressionInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_selfDivEqualExpressionInstructionAST ;
-}
-
-void cPtr_selfDivEqualExpressionInstructionAST::description (String &,
-                                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6037,10 +4616,6 @@ const GALGAS_TypeDescriptor * cPtr_selfPlusEqualExpressionInstructionAST::classD
   return & kTypeDescriptor_GALGAS_selfPlusEqualExpressionInstructionAST ;
 }
 
-void cPtr_selfPlusEqualExpressionInstructionAST::description (String &,
-                                                              const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_selfPlusEqualExpressionInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6168,10 +4743,6 @@ const GALGAS_TypeDescriptor * cPtr_selfMinusEqualExpressionInstructionAST::class
   return & kTypeDescriptor_GALGAS_selfMinusEqualExpressionInstructionAST ;
 }
 
-void cPtr_selfMinusEqualExpressionInstructionAST::description (String &,
-                                                               const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_selfMinusEqualExpressionInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6297,10 +4868,6 @@ mProperty_mExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_selfMulEqualExpressionInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_selfMulEqualExpressionInstructionAST ;
-}
-
-void cPtr_selfMulEqualExpressionInstructionAST::description (String &,
-                                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6560,10 +5127,6 @@ const GALGAS_TypeDescriptor * cPtr_opAssignExpressionInstructionAST::classDescri
   return & kTypeDescriptor_GALGAS_opAssignExpressionInstructionAST ;
 }
 
-void cPtr_opAssignExpressionInstructionAST::description (String &,
-                                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_opAssignExpressionInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6752,10 +5315,6 @@ const GALGAS_TypeDescriptor * cPtr_plusPlusEqualElementInstructionAST::classDesc
   return & kTypeDescriptor_GALGAS_plusPlusEqualElementInstructionAST ;
 }
 
-void cPtr_plusPlusEqualElementInstructionAST::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_plusPlusEqualElementInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -6922,10 +5481,6 @@ mProperty_mFixitListAST () {
 
 const GALGAS_TypeDescriptor * cPtr_warningInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_warningInstructionAST ;
-}
-
-void cPtr_warningInstructionAST::description (String &,
-                                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7169,10 +5724,6 @@ mProperty_mAbstractGrammarInstructionSyntaxDirectedTranslationResult () {
 
 const GALGAS_TypeDescriptor * cPtr_grammarInFileInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInFileInstructionAST ;
-}
-
-void cPtr_grammarInFileInstructionAST::description (String &,
-                                                    const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7438,10 +5989,6 @@ mProperty_mAbstractGrammarInstructionSyntaxDirectedTranslationResult () {
 
 const GALGAS_TypeDescriptor * cPtr_grammarInStringInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_grammarInStringInstructionAST ;
-}
-
-void cPtr_grammarInStringInstructionAST::description (String &,
-                                                      const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7730,10 +6277,6 @@ const GALGAS_TypeDescriptor * cPtr_loopInstructionWithVariantAST::classDescripto
   return & kTypeDescriptor_GALGAS_loopInstructionWithVariantAST ;
 }
 
-void cPtr_loopInstructionWithVariantAST::description (String &,
-                                                      const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_loopInstructionWithVariantAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -7905,10 +6448,6 @@ mProperty_mActualParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_methodCallInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_methodCallInstructionAST ;
-}
-
-void cPtr_methodCallInstructionAST::description (String &,
-                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8168,10 +6707,6 @@ const GALGAS_TypeDescriptor * cPtr_methodCallInstructionForGeneration::classDesc
   return & kTypeDescriptor_GALGAS_methodCallInstructionForGeneration ;
 }
 
-void cPtr_methodCallInstructionForGeneration::description (String &,
-                                                           const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_methodCallInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -8273,12 +6808,6 @@ GGS_string GGS_CommaSeparatedExpressionElement::getter_description (UNUSED_LOCAT
     s = "@CommaSeparatedExpressionElement" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElement::description (String &,
-                                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8466,10 +6995,6 @@ const GALGAS_TypeDescriptor * cPtr_ifInstructionAST::classDescriptor (void) cons
   return & kTypeDescriptor_GALGAS_ifInstructionAST ;
 }
 
-void cPtr_ifInstructionAST::description (String &,
-                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_ifInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -8576,12 +7101,6 @@ GGS_string GGS_forInstructionEnumeratedObjectAST::getter_description (UNUSED_LOC
     s = "@forInstructionEnumeratedObjectAST" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_forInstructionEnumeratedObjectAST::description (String &,
-                                                         const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8937,10 +7456,6 @@ const GALGAS_TypeDescriptor * cPtr_forInstructionAST::classDescriptor (void) con
   return & kTypeDescriptor_GALGAS_forInstructionAST ;
 }
 
-void cPtr_forInstructionAST::description (String &,
-                                          const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_forInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -9074,12 +7589,6 @@ GGS_string GGS_switchBranchAST::getter_description (UNUSED_LOCATION_ARGS) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_switchBranchAST::description (String &,
-                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + switchBranchAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -9179,12 +7688,6 @@ GGS_string GGS_switchBranchForGeneration::getter_description (UNUSED_LOCATION_AR
     s = "@switchBranchForGeneration" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_switchBranchForGeneration::description (String &,
-                                                 const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9351,10 +7854,6 @@ mProperty_mEndOf_5F_switch_5F_instruction () {
 
 const GALGAS_TypeDescriptor * cPtr_switchInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_switchInstructionAST ;
-}
-
-void cPtr_switchInstructionAST::description (String &,
-                                             const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9563,10 +8062,6 @@ const GALGAS_TypeDescriptor * cPtr_setterCallInstructionAST::classDescriptor (vo
   return & kTypeDescriptor_GALGAS_setterCallInstructionAST ;
 }
 
-void cPtr_setterCallInstructionAST::description (String &,
-                                                 const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_setterCallInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -9715,10 +8210,6 @@ mProperty_mActualParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_selfSetterCallInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_selfSetterCallInstructionAST ;
-}
-
-void cPtr_selfSetterCallInstructionAST::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9963,10 +8454,6 @@ const GALGAS_TypeDescriptor * cPtr_loopInstructionWithoutVariantAST::classDescri
   return & kTypeDescriptor_GALGAS_loopInstructionWithoutVariantAST ;
 }
 
-void cPtr_loopInstructionWithoutVariantAST::description (String &,
-                                                         const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_loopInstructionWithoutVariantAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10157,10 +8644,6 @@ const GALGAS_TypeDescriptor * cPtr_localVariableOrConstantDeclarationWithAssignm
   return & kTypeDescriptor_GALGAS_localVariableOrConstantDeclarationWithAssignmentAST ;
 }
 
-void cPtr_localVariableOrConstantDeclarationWithAssignmentAST::description (String &,
-                                                                            const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_localVariableOrConstantDeclarationWithAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10310,10 +8793,6 @@ const GALGAS_TypeDescriptor * cPtr_undefinedLocalConstantDeclarationAST::classDe
   return & kTypeDescriptor_GALGAS_undefinedLocalConstantDeclarationAST ;
 }
 
-void cPtr_undefinedLocalConstantDeclarationAST::description (String &,
-                                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_undefinedLocalConstantDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10461,10 +8940,6 @@ const GALGAS_TypeDescriptor * cPtr_localConstantDeclarationWithAssignmentAST::cl
   return & kTypeDescriptor_GALGAS_localConstantDeclarationWithAssignmentAST ;
 }
 
-void cPtr_localConstantDeclarationWithAssignmentAST::description (String &,
-                                                                  const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_localConstantDeclarationWithAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -10591,10 +9066,6 @@ mProperty_mDropList () {
 
 const GALGAS_TypeDescriptor * cPtr_dropInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_dropInstructionAST ;
-}
-
-void cPtr_dropInstructionAST::description (String &,
-                                           const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10741,10 +9212,6 @@ mProperty_mSourceExpression () {
 
 const GALGAS_TypeDescriptor * cPtr_localVariableDeclarationWithAssignmentAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_localVariableDeclarationWithAssignmentAST ;
-}
-
-void cPtr_localVariableDeclarationWithAssignmentAST::description (String &,
-                                                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10894,10 +9361,6 @@ const GALGAS_TypeDescriptor * cPtr_localVariableDeclarationNoAssignmentAST::clas
   return & kTypeDescriptor_GALGAS_localVariableDeclarationNoAssignmentAST ;
 }
 
-void cPtr_localVariableDeclarationNoAssignmentAST::description (String &,
-                                                                const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_localVariableDeclarationNoAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11045,10 +9508,6 @@ const GALGAS_TypeDescriptor * cPtr_selfAssignmentInstructionAST::classDescriptor
   return & kTypeDescriptor_GALGAS_selfAssignmentInstructionAST ;
 }
 
-void cPtr_selfAssignmentInstructionAST::description (String &,
-                                                     const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_selfAssignmentInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11175,10 +9634,6 @@ mProperty_mActualParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_superInitInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_superInitInstructionAST ;
-}
-
-void cPtr_superInitInstructionAST::description (String &,
-                                                const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11344,10 +9799,6 @@ mProperty_mActualParameterList () {
 
 const GALGAS_TypeDescriptor * cPtr_typeMethodCallInstructionAST::classDescriptor (void) const {
   return & kTypeDescriptor_GALGAS_typeMethodCallInstructionAST ;
-}
-
-void cPtr_typeMethodCallInstructionAST::description (String &,
-                                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11517,10 +9968,6 @@ const GALGAS_TypeDescriptor * cPtr_assignmentInstructionAST::classDescriptor (vo
   return & kTypeDescriptor_GALGAS_assignmentInstructionAST ;
 }
 
-void cPtr_assignmentInstructionAST::description (String &,
-                                                 const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_assignmentInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11688,10 +10135,6 @@ const GALGAS_TypeDescriptor * cPtr_selfPropertyAssignmentInstructionAST::classDe
   return & kTypeDescriptor_GALGAS_selfPropertyAssignmentInstructionAST ;
 }
 
-void cPtr_selfPropertyAssignmentInstructionAST::description (String &,
-                                                             const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_selfPropertyAssignmentInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -11823,12 +10266,6 @@ GGS_string GGS_terminalDeclarationAST::getter_description (UNUSED_LOCATION_ARGS)
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_terminalDeclarationAST::description (String &,
-                                              const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + terminalDeclarationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -11939,12 +10376,6 @@ GGS_string GGS_lexicalListDeclarationAST::getter_description (UNUSED_LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalListDeclarationAST::description (String &,
-                                                 const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + lexicalListDeclarationAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -12028,12 +10459,6 @@ GGS_string GGS_lexicalRoutineAST::getter_description (UNUSED_LOCATION_ARGS) cons
     s = "@lexicalRoutineAST" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalRoutineAST::description (String &,
-                                         const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12128,12 +10553,6 @@ GGS_string GGS_lexicalSentValue::getter_description (UNUSED_LOCATION_ARGS) const
     s = "@lexicalSentValue" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalSentValue::description (String &,
-                                        const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12824,12 +11243,6 @@ GGS_string GGS_formalParameterAST::getter_description (UNUSED_LOCATION_ARGS) con
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_formalParameterAST::description (String &,
-                                          const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + formalParameterAST generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -12937,12 +11350,6 @@ GGS_string GGS_typedProperty::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@typedProperty" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_typedProperty::description (String &,
-                                     const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13216,12 +11623,6 @@ GGS_string GGS_unifiedTypeDefinition::getter_description (UNUSED_LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_unifiedTypeDefinition::description (String &,
-                                             const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + unifiedTypeDefinition generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -13305,12 +11706,6 @@ GGS_string GGS_signatureElementForGrammarAnalysis::getter_description (UNUSED_LO
     s = "@signatureElementForGrammarAnalysis" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_signatureElementForGrammarAnalysis::description (String &,
-                                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13405,12 +11800,6 @@ GGS_string GGS_ruleDeclarationAST::getter_description (UNUSED_LOCATION_ARGS) con
     s = "@ruleDeclarationAST" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_ruleDeclarationAST::description (String &,
-                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13521,12 +11910,6 @@ GGS_string GGS_formalParameterForGeneration::getter_description (UNUSED_LOCATION
     s = "@formalParameterForGeneration" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_formalParameterForGeneration::description (String &,
-                                                    const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13752,10 +12135,6 @@ const GALGAS_TypeDescriptor * cPtr_syntaxDeclarationForGeneration::classDescript
   return & kTypeDescriptor_GALGAS_syntaxDeclarationForGeneration ;
 }
 
-void cPtr_syntaxDeclarationForGeneration::description (String &,
-                                                       const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_syntaxDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -13975,10 +12354,6 @@ const GALGAS_TypeDescriptor * cPtr_lexiqueDeclarationForGeneration::classDescrip
   return & kTypeDescriptor_GALGAS_lexiqueDeclarationForGeneration ;
 }
 
-void cPtr_lexiqueDeclarationForGeneration::description (String &,
-                                                        const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_lexiqueDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14153,10 +12528,6 @@ const GALGAS_TypeDescriptor * cPtr_primitiveTypeForGeneration::classDescriptor (
   return & kTypeDescriptor_GALGAS_primitiveTypeForGeneration ;
 }
 
-void cPtr_primitiveTypeForGeneration::description (String &,
-                                                   const int32_t) const {
-}
-
 //--------------------------------------------------------------------------------------------------
 
 AbstractPtrClass * cPtr_primitiveTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
@@ -14261,12 +12632,6 @@ GGS_string GGS_actualInputParameterAST::getter_description (UNUSED_LOCATION_ARGS
     s = "@actualInputParameterAST" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_actualInputParameterAST::description (String &,
-                                               const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14395,12 +12760,6 @@ GGS_string GGS_syntaxComponentForGrammarAnalysis::getter_description (UNUSED_LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxComponentForGrammarAnalysis::description (String &,
-                                                         const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + syntaxComponentForGrammarAnalysis generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -14476,12 +12835,6 @@ GGS_string GGS_row::getter_description (UNUSED_LOCATION_ARGS) const {
     s = "@row" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_row::description (String &,
-                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------

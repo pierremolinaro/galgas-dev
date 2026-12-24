@@ -802,10 +802,6 @@ class cPtr_superMethodCallInstructionAST : public cPtr_semanticInstructionAST {
   public: virtual const char * internalDescription (void) const override { return "@superMethodCallInstructionAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
@@ -2417,12 +2413,8 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
   public: static GGS_XcodeProjectDescriptor init (Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--------------------------------- 'description' getter
-  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2810,10 +2802,6 @@ class cPtr_s_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
   public: virtual const char * internalDescription (void) const override { return "@s32PredefinedTypeAST" ; }
 
 //--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 

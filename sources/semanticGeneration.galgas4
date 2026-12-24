@@ -758,15 +758,9 @@ if SUPPORTED_OPERATORS.contains (.prefixMinusOperatorNoOVF) then
   )#  public: GGS_#(!TYPE_IDENTIFIER)# operator_unary_minus_no_ovf (void) const ;\n\n#(
 end
 
-if SUPPORTED_OPERATORS.contains (.generateDescriptionGetterUtilityMethod) then
-  )#//--------------------------------- Implementation of func 'description'\n#(
-  )#  public: void description (String & ioString,\n#(
-  )#                            const int32_t inIndentation) const override ;\n\n#(
-end
-
 if SUPPORTED_OPERATORS.contains (.generateDescriptionGetterDeclaration) then
   )#//--------------------------------- 'description' getter\n#(
-  )#  public: VIRTUAL_IN_DEBUG GGS_string getter_description (LOCATION_ARGS) const override ;\n\n#(
+  )#  public: GGS_string getter_description (LOCATION_ARGS) const ;\n\n#(
 end
 
 if SUPPORTED_OPERATORS.generateCppObjectComparison, not SUPPORTED_OPERATORS.contains (.doNotGenererateObjectCompare) then

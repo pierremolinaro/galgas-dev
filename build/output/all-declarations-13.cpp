@@ -131,12 +131,6 @@ GGS_string GGS_semanticContext::getter_description (UNUSED_LOCATION_ARGS) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-void GGS_semanticContext::description (String &,
-                                       const int32_t) const {
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + semanticContext generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -225,12 +219,6 @@ GGS_string GGS_localVarManager::getter_description (UNUSED_LOCATION_ARGS) const 
     s = "@localVarManager" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_localVarManager::description (String &,
-                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -865,12 +853,6 @@ GGS_string GGS_analysisContext::getter_description (UNUSED_LOCATION_ARGS) const 
     s = "@analysisContext" ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_analysisContext::description (String &,
-                                       const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------

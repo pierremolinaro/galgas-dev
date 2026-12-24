@@ -679,10 +679,6 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const ;
 
-//--- Description
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
 //--- Internal methods for handling graph
   protected: void reversedGraphFromGraph (const GGS_#(!TYPE_IDENTIFIER)# & inGraph
                                           COMMA_LOCATION_ARGS) ;
@@ -816,10 +812,7 @@ class SharedGraph_#(!TYPE_IDENTIFIER)# : public SharedObject {
                                           COMMA_LOCATION_ARGS) const ;
 
 //--- Internal methods
-  public: String description (void) const ;
-
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const ;
+  public: String internalDescription (void) const ;
 
   public: void copyFrom (const SharedGraph_#(!TYPE_IDENTIFIER)# * inSource) ;
 
@@ -969,7 +962,7 @@ void SharedGraph_#(!TYPE_IDENTIFIER)#::copyFrom (const SharedGraph_#(!TYPE_IDENT
 
 //--------------------------------------------------------------------------------------------------
 
-String SharedGraph_#(!TYPE_IDENTIFIER)#::description (void) const {
+String SharedGraph_#(!TYPE_IDENTIFIER)#::internalDescription (void) const {
   String s ;
   const uint32_t n = mDirectedGraph.nodeCount () ;
   s.appendUnsigned (n) ;
@@ -985,12 +978,6 @@ String SharedGraph_#(!TYPE_IDENTIFIER)#::description (void) const {
     s.appendCString ("s") ;
   }
   return s ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void SharedGraph_#(!TYPE_IDENTIFIER)#::description (String &,
-                                const int32_t /* inIndentation */) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1051,15 +1038,9 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = mSharedGraph->description () ;
+    s = mSharedGraph->internalDescription () ;
   }
   return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (String & ,
-                                          const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------

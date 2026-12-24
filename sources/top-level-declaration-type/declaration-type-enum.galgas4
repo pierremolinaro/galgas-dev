@@ -689,12 +689,6 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
   return GGS_string (s) ;
 }
 
-//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,
-#(                                       !^)#const int32_t) const {
-}
-
 #(if GENERATE_COMPARISON then
 )#//--------------------------------------------------------------------------------------------------
 

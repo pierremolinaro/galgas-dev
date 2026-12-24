@@ -480,10 +480,6 @@ class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
   public: virtual bool isValid (void) const override ;
   public: virtual void drop (void) override ;
 
-//--- For log instruction
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
 //--- Code (from GALGAS extern type declaration)
 #(!CODE)#
 

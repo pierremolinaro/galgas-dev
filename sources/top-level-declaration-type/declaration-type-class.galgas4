@@ -844,20 +844,12 @@ private func referenceClassTypeHeader2part2 (@string TYPE_NAME,
 #(
 
 if IS_ABSTRACT then
-)#//--- Description (old)
-  public: virtual void description (#(?^)#String & ioString,
-                           #(!^)#const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
+)#//--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 #(
 
 else
-)#//--- Description
-  public: virtual void description (#(?^)#String & ioString,
-                           #(!^)#const int32_t inIndentation) const override ;
-
-//--- Class descriptor
+)#//--- Class descriptor
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 #(
 end
@@ -1051,15 +1043,6 @@ if not IS_ABSTRACT then
   )#const GALGAS_TypeDescriptor * cPtr_#(!TYPE_IDENTIFIER)#::classDescriptor (void) const {\n#(
   )#  return & kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;\n#(
   )#}\n\n#(
-  if ALL_PROPERTY_LIST.count == 0 then
-    )#void cPtr_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,\n#(
-                               !^)#const int32_t) const {\n#(
-    )#}\n\n#(
-  else
-    )#void cPtr_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,\n#(
-                               !^)#const int32_t) const {\n#(
-    )#}\n\n#(
-  end
 end
 
 if not IS_ABSTRACT then

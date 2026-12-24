@@ -88,20 +88,6 @@ GGS_string GGS_data::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_data::description (String & ioString,
-                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@data:") ;
-  if (isValid ()) {
-    ioString.appendCString ("length=") ;
-    ioString.appendSigned (mData.count ()) ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_u_33__32_ GGS_data::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {

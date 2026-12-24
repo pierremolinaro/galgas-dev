@@ -92,30 +92,6 @@ ComparisonResult GGS_string::objectCompare (const GGS_string & inOperand) const 
   return result ;
 }
 
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_string::description (String & ioString,
-                                 const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<@string:") ;
-  if (isValid ()) {
-    ioString.appendCString ("\"") ;
-    ioString.appendString (mString) ;
-    ioString.appendCString ("\"") ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//     Template String Methods
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Template String Methods
-#endif
-
 //--------------------------------------------------------------------------------------------------
 
 void GGS_string::appendCString (const char * inCString) {

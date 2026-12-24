@@ -36,7 +36,7 @@ class AC_GALGAS_reference_class : public AC_GALGAS_root { // AC_GALGAS_reference
   public: virtual bool isValid (void) const override { return nullptr != mObjectPtr ; }
 
 //--- Description
- public: virtual GGS_string getter_description (UNUSED_LOCATION_ARGS) const override ;
+ public: virtual GGS_string getter_description (UNUSED_LOCATION_ARGS) const ;
 
 //--- Drop
   public: virtual void drop (void) override ;
@@ -44,9 +44,6 @@ class AC_GALGAS_reference_class : public AC_GALGAS_root { // AC_GALGAS_reference
 //--- Handle copy
   protected: AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) ;
   protected: AC_GALGAS_reference_class & operator = (const AC_GALGAS_reference_class & inSource) ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override;
 
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
