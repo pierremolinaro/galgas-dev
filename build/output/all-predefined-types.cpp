@@ -39,23 +39,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_36__34_ ("u64",
                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_u_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_u_36__34_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [u64] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ("[u64]",
                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_u_36__34__5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_u_36__34__5D_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_u_36__34__5D_' array
@@ -474,23 +462,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_string ("string",
                                                            nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_string::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_string ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [stringString] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_stringString_5D_ ("[stringString]",
                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_stringString_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_stringString_5D_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_stringString_5D_' array
@@ -909,23 +885,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_ ("u8",
                                                           nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_u_38_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_u_38_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + u16 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_ ("u16",
                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_u_31__36_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_u_31__36_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 // @" + bigint generic code implementation
@@ -935,23 +899,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ("bigint",
                                                            nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bigint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bigint ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + binaryset generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_binaryset ("binaryset",
                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_binaryset::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_binaryset ;
-}
 
 //--------------------------------------------------------------------------------------------------
 // @" + bool generic code implementation
@@ -961,23 +913,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bool ("bool",
                                                          nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bool::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bool ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + char generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_char ("char",
                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_char::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_char ;
-}
 
 //--------------------------------------------------------------------------------------------------
 // @" + data generic code implementation
@@ -987,23 +927,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_data ("data",
                                                          nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_data::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_data ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + f64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_f_36__34_ ("f64",
                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_f_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_f_36__34_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 // @" + filewrapper generic code implementation
@@ -1013,23 +941,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ("filewrapper",
                                                                 nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_filewrapper::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_filewrapper ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + location generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_location ("location",
                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_location::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_location ;
-}
 
 //--------------------------------------------------------------------------------------------------
 // @" + s32 generic code implementation
@@ -1039,12 +955,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_ ("s32",
                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_s_33__32_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_s_33__32_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + s64 generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -1052,23 +962,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_36__34_ ("s64",
                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_s_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_s_36__34_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [string] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D_ ("[string]",
                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_string_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_string_5D_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_string_5D_' array
@@ -1488,12 +1386,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lstring ("lstring",
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_lstring::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lstring ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_lstring::GGS_lstring (void) :
 mProperty_string (),
 mProperty_location () {
@@ -1584,12 +1476,6 @@ GGS_string GGS_lstring::getter_description (UNUSED_LOCATION_ARGS) const {
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D_ ("[lstring]",
                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_lstring_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_lstring_5D_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lstring_5D_' array
@@ -2008,23 +1894,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_33__32_ ("u32",
                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_u_33__32_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_u_33__32_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + [u32] generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ("[u32]",
                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_u_33__32__5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_u_33__32__5D_' array
@@ -2443,12 +2317,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringset ("stringset",
                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_stringset::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_stringset ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + timer generic code implementation
 //--------------------------------------------------------------------------------------------------
 
@@ -2456,23 +2324,11 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_timer ("timer",
                                                           nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_timer::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_timer ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // @" + lbool generic code implementation
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbool ("lbool",
                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_lbool::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lbool ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2569,12 +2425,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ("lbigint",
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_lbigint::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lbigint ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_lbigint::GGS_lbigint (void) :
 mProperty_bigint (),
 mProperty_location () {
@@ -2665,12 +2515,6 @@ GGS_string GGS_lbigint::getter_description (UNUSED_LOCATION_ARGS) const {
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lchar ("lchar",
                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_lchar::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lchar ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2767,12 +2611,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ("lf64",
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_lf_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lf_36__34_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_lf_36__34_::GGS_lf_36__34_ (void) :
 mProperty_f_36__34_ (),
 mProperty_location () {
@@ -2863,12 +2701,6 @@ GGS_string GGS_lf_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_33__32_ ("ls32",
                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_ls_33__32_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ls_33__32_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2965,12 +2797,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ("ls64",
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_ls_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ls_36__34_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_ls_36__34_::GGS_ls_36__34_ (void) :
 mProperty_s_36__34_ (),
 mProperty_location () {
@@ -3061,12 +2887,6 @@ GGS_string GGS_ls_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_33__32_ ("lu32",
                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_lu_33__32_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lu_33__32_ ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3163,12 +2983,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_36__34_ ("lu64",
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_lu_36__34_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_lu_36__34_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_lu_36__34_::GGS_lu_36__34_ (void) :
 mProperty_u_36__34_ (),
 mProperty_location () {
@@ -3259,12 +3073,6 @@ GGS_string GGS_lu_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_range ("range",
                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_range::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_range ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3946,12 +3754,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint_3F_ ("bigint?",
                                                                nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bigint_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bigint_3F_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Optional @bigint?
 //--------------------------------------------------------------------------------------------------
 
@@ -4048,12 +3850,6 @@ GGS_string GGS_bigint_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringString ("stringString",
                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_stringString::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_stringString ;
-}
 
 //--------------------------------------------------------------------------------------------------
 

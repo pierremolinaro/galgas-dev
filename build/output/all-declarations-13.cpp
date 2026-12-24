@@ -138,12 +138,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticContext ("semanticCon
                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_semanticContext::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_semanticContext ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //   Extension proc @semanticContext.removeAll
 //--------------------------------------------------------------------------------------------------
 
@@ -227,12 +221,6 @@ GGS_string GGS_localVarManager::getter_description (UNUSED_LOCATION_ARGS) const 
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVarManager ("localVarManager",
                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_localVarManager::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_localVarManager ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @localVarManager.insertDeclaredLocalVariable
@@ -861,12 +849,6 @@ GGS_string GGS_analysisContext::getter_description (UNUSED_LOCATION_ARGS) const 
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_analysisContext ("analysisContext",
                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_analysisContext::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_analysisContext ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //   INITIALIZER @localVarManager.init!

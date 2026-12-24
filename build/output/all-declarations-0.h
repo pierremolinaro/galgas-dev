@@ -179,10 +179,6 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -223,10 +219,6 @@ class GGS_actualParameterAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -462,10 +454,6 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -506,10 +494,6 @@ class GGS_semanticInstructionForGeneration : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -735,10 +719,6 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -782,10 +762,6 @@ class GGS_actualParameterForGeneration : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -865,10 +841,6 @@ class GGS_unifiedTypeMapEntry final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -965,10 +937,6 @@ class GGS_unifiedTypeMapElementClass : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1034,10 +1002,6 @@ class GGS_unifiedTypeMapEntry_2E_element final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -1105,10 +1069,6 @@ class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -1287,10 +1247,6 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1334,10 +1290,6 @@ class GGS_abstractSyntaxInstructionForGrammarAnalysis : public AC_GALGAS_referen
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -1384,10 +1336,6 @@ class GGS_syntaxInstructionAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -1488,10 +1436,6 @@ class GGS_semanticExpressionAST : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1580,10 +1524,6 @@ class GGS_syntaxInstructionForGeneration : public GGS_semanticInstructionForGene
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1665,10 +1605,6 @@ class GGS_semanticExpressionForGeneration : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -1831,10 +1767,6 @@ class GGS_fixitElementAST final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1910,10 +1842,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1978,10 +1906,6 @@ class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -2058,10 +1982,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2126,10 +2046,6 @@ class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -2206,10 +2122,6 @@ class GGS_fixitElementAST_2E_fixItReplace final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2274,10 +2186,6 @@ class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -2455,10 +2363,6 @@ class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -2643,10 +2547,6 @@ class GGS_unifiedTypeMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_unifiedTypeMap ;
   friend class DownEnumerator_unifiedTypeMap ;
@@ -2763,10 +2663,6 @@ class GGS_fixitElementForGeneration final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2830,10 +2726,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter final : public AC_GALGAS
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -2900,10 +2792,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_r
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2967,10 +2855,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore final : public AC_GALGA
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -3037,10 +2921,6 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3104,10 +2984,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace final : public AC_GALGAS_roo
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -3173,10 +3049,6 @@ class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -3355,10 +3227,6 @@ class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3441,10 +3309,6 @@ class GGS_errorInstructionForGeneration : public GGS_semanticInstructionForGener
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -3684,10 +3548,6 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3766,10 +3626,6 @@ class GGS_formalArgumentPassingModeAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -3868,10 +3724,6 @@ class GGS_formalParameterSignatureElement final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3918,10 +3770,6 @@ class GGS_procCallInstructionForGeneration : public GGS_semanticInstructionForGe
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -4067,10 +3915,6 @@ class GGS_opAssignmentOperator final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4148,10 +3992,6 @@ class GGS_opAssignInstructionForGeneration : public GGS_semanticInstructionForGe
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -4279,10 +4119,6 @@ class GGS_plusPlusAssignInstructionForGeneration : public GGS_semanticInstructio
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4400,10 +4236,6 @@ class GGS_warningInstructionForGeneration : public GGS_semanticInstructionForGen
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4502,10 +4334,6 @@ class GGS_abstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -4653,10 +4481,6 @@ class GGS_selfAvailability final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -4953,10 +4777,6 @@ class GGS_predefinedTypes final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5192,10 +5012,6 @@ class GGS_filewrapperMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_filewrapperMap ;
   friend class DownEnumerator_filewrapperMap ;
@@ -5407,10 +5223,6 @@ class GGS_functionMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_functionMap ;
   friend class DownEnumerator_functionMap ;
@@ -5602,10 +5414,6 @@ class GGS_globalConstantMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_globalConstantMap ;
   friend class DownEnumerator_globalConstantMap ;
@@ -5817,10 +5625,6 @@ class GGS_grammarMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_grammarMap ;
   friend class DownEnumerator_grammarMap ;
@@ -6060,10 +5864,6 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_lexiqueComponentMapForSemanticAnalysis ;
   friend class DownEnumerator_lexiqueComponentMapForSemanticAnalysis ;
@@ -6289,10 +6089,6 @@ class GGS_syntaxComponentMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_syntaxComponentMap ;
   friend class DownEnumerator_syntaxComponentMap ;
@@ -6474,10 +6270,6 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6654,10 +6446,6 @@ class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -6852,10 +6640,6 @@ class GGS_lexicalStyleMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_lexicalStyleMap ;
   friend class DownEnumerator_lexicalStyleMap ;
@@ -6969,10 +6753,6 @@ class GGS_projectTargets final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -7170,10 +6950,6 @@ class GGS_projectSettings final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7357,10 +7133,6 @@ class GGS_internalRoutineMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_internalRoutineMap ;
   friend class DownEnumerator_internalRoutineMap ;
@@ -7427,10 +7199,6 @@ class GGS_routineMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -7566,10 +7334,6 @@ class GGS_semanticContext final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7677,10 +7441,6 @@ class GGS_analysisContext final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -7859,10 +7619,6 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8039,10 +7795,6 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -8288,10 +8040,6 @@ class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_scopeLocalVarMap ;
   friend class DownEnumerator_scopeLocalVarMap ;
@@ -8369,10 +8117,6 @@ class GGS_currentVarManager final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8447,10 +8191,6 @@ class GGS_localVarManager final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8505,10 +8245,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultNone : public GGS_abs
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -8612,10 +8348,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationDropResult : public GGS_abs
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -8724,10 +8456,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_ab
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -8839,10 +8567,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publi
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -8957,10 +8681,6 @@ class GGS_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pub
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -9093,10 +8813,6 @@ class GGS_grammarInstructionWithSourceFileForGeneration : public GGS_semanticIns
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -9235,10 +8951,6 @@ class GGS_grammarInstructionWithSourceExpressionForGeneration : public GGS_seman
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -9490,10 +9202,6 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9535,10 +9243,6 @@ class GGS_semanticInstructionAST : public GGS_syntaxInstructionAST {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -9665,10 +9369,6 @@ class GGS_loopInstructionWithVariantForGeneration : public GGS_semanticInstructi
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -9799,10 +9499,6 @@ class GGS_methodKind final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -9981,10 +9677,6 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10085,10 +9777,6 @@ class GGS_ifExpressionKind final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10152,10 +9840,6 @@ class GGS_CommaSeparatedExpressionElement final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -10334,10 +10018,6 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10454,10 +10134,6 @@ class GGS_ifTestForGeneration final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10555,10 +10231,6 @@ class GGS_ifTestForGeneration_2E_letVarExp final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10623,10 +10295,6 @@ class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -10725,10 +10393,6 @@ class GGS_ifTestForGeneration_2E_optionalExp final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10794,10 +10458,6 @@ class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10861,10 +10521,6 @@ class GGS_ifTestForGeneration_2E_regular final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -10931,10 +10587,6 @@ class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10987,10 +10639,6 @@ class GGS_ifInstructionForGeneration : public GGS_semanticInstructionForGenerati
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -11227,10 +10875,6 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11316,10 +10960,6 @@ class GGS_forInstructionEnumeratedObjectElementAST final : public AC_GALGAS_root
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -11498,10 +11138,6 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11542,10 +11178,6 @@ class GGS_abstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -11621,10 +11253,6 @@ class GGS_forInstructionEnumeratedObjectAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -11848,10 +11476,6 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11948,10 +11572,6 @@ class GGS_localConstant final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -12164,10 +11784,6 @@ class GGS_usefulEntitiesGraph final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12220,10 +11836,6 @@ class GGS_enumeratedCollectionVarInExpAST : public GGS_abstractEnumeratedCollect
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -12339,10 +11951,6 @@ class GGS_enumeratedCollectionCstListInExpAST : public GGS_abstractEnumeratedCol
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -12583,10 +12191,6 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12673,10 +12277,6 @@ class GGS_forInstructionEnumeratedObjectForGeneration final : public AC_GALGAS_r
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12741,10 +12341,6 @@ class GGS_forInstructionForGeneration : public GGS_semanticInstructionForGenerat
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -12993,10 +12589,6 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13174,10 +12766,6 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13275,10 +12863,6 @@ class GGS_switchBranchAST final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13364,10 +12948,6 @@ class GGS_switchExtractedValuesAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -13546,10 +13126,6 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13727,10 +13303,6 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13828,10 +13400,6 @@ class GGS_switchBranchForGeneration final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13918,10 +13486,6 @@ class GGS_extractedAssociatedValueForGeneration final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -13971,10 +13535,6 @@ class GGS_switchInstructionForGeneration : public GGS_semanticInstructionForGene
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -14101,10 +13661,6 @@ class GGS_setterCallInstructionForGeneration : public GGS_semanticInstructionFor
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -14241,10 +13797,6 @@ class GGS_selfSetterCallInstructionForGeneration : public GGS_semanticInstructio
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -14362,10 +13914,6 @@ class GGS_loopInstructionWithoutVariantForGeneration : public GGS_semanticInstru
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -14470,10 +14018,6 @@ class GGS_undefinedLocalConstantDeclarationForGeneration : public GGS_semanticIn
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -14580,10 +14124,6 @@ class GGS_localVariableOrConstantDeclarationWithSourceExpressionForGeneration : 
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -14688,10 +14228,6 @@ class GGS_localVariableDeclarationForGeneration : public GGS_semanticInstruction
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -14838,10 +14374,6 @@ class GGS_assignmentSupplementAST final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -14905,10 +14437,6 @@ class GGS_assignmentSupplementAST_2E_property final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -14974,10 +14502,6 @@ class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -15156,10 +14680,6 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -15235,10 +14755,6 @@ class GGS_assignmentSupplementAST_2E_subcript final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -15303,10 +14819,6 @@ class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -15393,10 +14905,6 @@ class GGS_actualOutputArgumentAST final : public AC_GALGAS_root {
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 
 } ;
 
@@ -15575,10 +15083,6 @@ class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_r
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -15654,13 +15158,186 @@ class GGS_collectionValueElementForGeneration final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_collectionValueElementForGeneration ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: [semanticExpressionForGeneration] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_semanticExpressionForGeneration_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_semanticExpressionForGeneration_5D_ (const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_semanticExpressionForGeneration_5D_ (const DownEnumerator__5B_semanticExpressionForGeneration_5D_ &) = delete ;
+  private: DownEnumerator__5B_semanticExpressionForGeneration_5D_ & operator = (const DownEnumerator__5B_semanticExpressionForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_semanticExpressionForGeneration current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_semanticExpressionForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_semanticExpressionForGeneration_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_semanticExpressionForGeneration_5D_ (const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_semanticExpressionForGeneration_5D_ (const UpEnumerator__5B_semanticExpressionForGeneration_5D_ &) = delete ;
+  private: UpEnumerator__5B_semanticExpressionForGeneration_5D_ & operator = (const UpEnumerator__5B_semanticExpressionForGeneration_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_semanticExpressionForGeneration current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_semanticExpressionForGeneration> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_semanticExpressionForGeneration_5D_ final : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GenericArray <GGS_semanticExpressionForGeneration> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_semanticExpressionForGeneration_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_semanticExpressionForGeneration_5D_ (const GGS__5B_semanticExpressionForGeneration_5D_ & inSource) ;
+  public: GGS__5B_semanticExpressionForGeneration_5D_ & operator = (const GGS__5B_semanticExpressionForGeneration_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_semanticExpressionForGeneration_5D_ ;
+ friend class DownEnumerator__5B_semanticExpressionForGeneration_5D_ ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override { return mIsValid ; }
+
+  public: virtual void drop (void) override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_semanticExpressionForGeneration_5D_ init (LOCATION_ARGS) ;
+
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_semanticExpressionForGeneration_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_semanticExpressionForGeneration & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_semanticExpressionForGeneration_5D_ add_operation (const GGS__5B_semanticExpressionForGeneration_5D_ & inOperand,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_semanticExpressionForGeneration constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_semanticExpressionForGeneration constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_semanticExpressionForGeneration & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_semanticExpressionForGeneration & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_semanticExpressionForGeneration & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_semanticExpressionForGeneration getter_first (Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_semanticExpressionForGeneration getter_last (Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_semanticExpressionForGeneration_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_semanticExpressionForGeneration_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_semanticExpressionForGeneration_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                            const class GGS_u_33__32_ & constinOperand1,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_semanticExpressionForGeneration readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_semanticExpressionForGeneration inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticExpressionForGeneration_5D_ ;
 

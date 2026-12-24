@@ -933,11 +933,6 @@ for (key, argumentList, resultType) in WRITE_SUBCRIPT_MAP do
   )#const class GGS_#(!resultType.identifierRepresentation)# inValue,\n#( !^
   )#Compiler * inCompiler\n#(!^)#COMMA_LOCATION_ARGS) ;\n\n#(
 end
-)#
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-#(
 
 if ENUMERATION_DESCRIPTOR_LIST.count > 0 then
 )#//--------------------------------- Friend
@@ -1035,12 +1030,6 @@ private func genericTypeImplementation (@string TYPE_NAME,
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# (#(?^)#"#(!TYPE_NAME)#",
                        #(!^ if SUPER_TYPE_INDEX.isNull then )#nullptr#( else )#& kTypeDescriptor_GALGAS_#(!SUPER_TYPE_INDEX.identifierRepresentation end )#) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_#(!TYPE_IDENTIFIER)#::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;
-}
 
 """
 }
