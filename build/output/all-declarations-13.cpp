@@ -7156,7 +7156,7 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       }
       var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 550)) ;
       {
-      GGS_stringset temp_34 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 624)) ;
+      GGS_stringset temp_34 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 622)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("AC_GALGAS_reference_class.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 556)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("AC_GALGAS_reference_class.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 557)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("AC_GALGAS_enumAssociatedValues.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 558)) ;
@@ -7169,256 +7169,254 @@ void routine_updateGalgasTargets_3F_absoluteBuildDir_3F_buildDirName_3F__3F__3F_
       temp_34.plusPlusAssignOperation (GGS_string ("AbstractStrongPtrClass.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 565)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("Compiler.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 566)) ;
       temp_34.plusPlusAssignOperation (GGS_string ("Compiler.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 567)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("C_galgas_class_inspector.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 568)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("C_galgas_class_inspector.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 569)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("execution-mode.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 570)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("execution-mode.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 571)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("filewrapper-utilities.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 572)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("filewrapper-utilities.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 573)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("galgas-input-output.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 574)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("galgas-input-output.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 575)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_print.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 576)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_print.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 577)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_TypeDescriptor.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 578)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_TypeDescriptor.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 579)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("IssueWithFixIt.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 580)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("IssueWithFixIt.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 581)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("Lexique-parsing.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 582)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("Lexique.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 583)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("Lexique.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 584)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("LocationInSource.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 585)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("LocationInSource.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 586)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("SourceTextInString.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 587)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("SourceTextInString.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 588)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("Enumerator_range.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 589)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("Enumerator_range.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 590)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("IndexingDictionary.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 591)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("IndexingDictionary.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 592)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("IssueDescriptor.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 593)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("IssueDescriptor.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 594)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("LexiqueIntrospection.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 595)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("LexiqueIntrospection.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 596)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("TemplateDelimiter.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 597)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_application.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 598)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_binaryset.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 599)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_bigint.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 600)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_bool.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 601)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_char.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 602)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_data.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 603)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_f64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 604)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_filewrapper.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 605)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_location.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 606)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_s32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 607)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_s64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 608)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_string.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 609)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_string-getters.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 610)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_stringset.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 611)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_timer.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 612)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u8.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 613)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u16.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 614)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 615)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 616)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("ComparisonResult.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 617)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("ComparisonKind.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 618)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("EnumerationOrder.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 619)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GenericDictionary.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 620)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("GenericMapRoot.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 621)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("SharedGenericPtrWithValueSemantics.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 622)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("SharedObject.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 623)) ;
-      temp_34.plusPlusAssignOperation (GGS_string ("SharedObject.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 624)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("execution-mode.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 568)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("execution-mode.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 569)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("filewrapper-utilities.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 570)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("filewrapper-utilities.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 571)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("galgas-input-output.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 572)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("galgas-input-output.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 573)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_print.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 574)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_print.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 575)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_TypeDescriptor.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 576)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GALGAS_TypeDescriptor.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 577)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("IssueWithFixIt.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 578)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("IssueWithFixIt.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 579)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("Lexique-parsing.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 580)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("Lexique.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 581)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("Lexique.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 582)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("LocationInSource.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 583)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("LocationInSource.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 584)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("SourceTextInString.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 585)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("SourceTextInString.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 586)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("Enumerator_range.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 587)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("Enumerator_range.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 588)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("IndexingDictionary.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 589)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("IndexingDictionary.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 590)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("IssueDescriptor.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 591)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("IssueDescriptor.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 592)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("LexiqueIntrospection.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 593)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("LexiqueIntrospection.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 594)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("TemplateDelimiter.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 595)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_application.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 596)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_binaryset.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 597)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_bigint.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 598)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_bool.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 599)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_char.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 600)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_data.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 601)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_f64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 602)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_filewrapper.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 603)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_location.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 604)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_s32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 605)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_s64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 606)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_string.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 607)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_string-getters.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 608)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_stringset.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 609)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_timer.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 610)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u8.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 611)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u16.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 612)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 613)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GGS_u64.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 614)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("ComparisonResult.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 615)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("ComparisonKind.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 616)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("EnumerationOrder.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 617)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GenericDictionary.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 618)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("GenericMapRoot.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 619)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("SharedGenericPtrWithValueSemantics.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 620)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("SharedObject.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 621)) ;
+      temp_34.plusPlusAssignOperation (GGS_string ("SharedObject.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 622)) ;
       extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Galgas"), GGS_string ("galgas"), temp_34, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 552)) ;
       }
-      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 633)) ;
+      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 631)) ;
       {
-      GGS_stringset temp_35 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 644)) ;
-      temp_35.plusPlusAssignOperation (GGS_string ("AbstractOutputStream.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 639)) ;
-      temp_35.plusPlusAssignOperation (GGS_string ("AbstractOutputStream.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 640)) ;
-      temp_35.plusPlusAssignOperation (GGS_string ("ConsoleOut.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 641)) ;
-      temp_35.plusPlusAssignOperation (GGS_string ("ConsoleOut.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 642)) ;
-      temp_35.plusPlusAssignOperation (GGS_string ("ColoredConsole.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 643)) ;
-      temp_35.plusPlusAssignOperation (GGS_string ("ColoredConsole.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 644)) ;
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Streams"), GGS_string ("streams"), temp_35, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 635)) ;
+      GGS_stringset temp_35 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 642)) ;
+      temp_35.plusPlusAssignOperation (GGS_string ("AbstractOutputStream.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 637)) ;
+      temp_35.plusPlusAssignOperation (GGS_string ("AbstractOutputStream.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 638)) ;
+      temp_35.plusPlusAssignOperation (GGS_string ("ConsoleOut.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 639)) ;
+      temp_35.plusPlusAssignOperation (GGS_string ("ConsoleOut.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 640)) ;
+      temp_35.plusPlusAssignOperation (GGS_string ("ColoredConsole.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 641)) ;
+      temp_35.plusPlusAssignOperation (GGS_string ("ColoredConsole.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 642)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Streams"), GGS_string ("streams"), temp_35, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 633)) ;
       }
-      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 653)) ;
+      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 651)) ;
       {
-      GGS_stringset temp_36 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 665)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("String-class-getters.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 659)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("String-class.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 660)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("String-class.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 661)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("string_encodings.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 662)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("unicode-data.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 663)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("utf32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 664)) ;
-      temp_36.plusPlusAssignOperation (GGS_string ("utf32.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 665)) ;
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Strings"), GGS_string ("strings"), temp_36, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 655)) ;
+      GGS_stringset temp_36 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 663)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("String-class-getters.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 657)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("String-class.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 658)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("String-class.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 659)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("string_encodings.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 660)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("unicode-data.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 661)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("utf32.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 662)) ;
+      temp_36.plusPlusAssignOperation (GGS_string ("utf32.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 663)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Strings"), GGS_string ("strings"), temp_36, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 653)) ;
       }
-      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 674)) ;
+      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 672)) ;
       {
-      GGS_stringset temp_37 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 683)) ;
-      temp_37.plusPlusAssignOperation (GGS_string ("DateTime.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 680)) ;
-      temp_37.plusPlusAssignOperation (GGS_string ("DateTime.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 681)) ;
-      temp_37.plusPlusAssignOperation (GGS_string ("Timer.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 682)) ;
-      temp_37.plusPlusAssignOperation (GGS_string ("Timer.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 683)) ;
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Time"), GGS_string ("time"), temp_37, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 676)) ;
+      GGS_stringset temp_37 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 681)) ;
+      temp_37.plusPlusAssignOperation (GGS_string ("DateTime.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 678)) ;
+      temp_37.plusPlusAssignOperation (GGS_string ("DateTime.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 679)) ;
+      temp_37.plusPlusAssignOperation (GGS_string ("Timer.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 680)) ;
+      temp_37.plusPlusAssignOperation (GGS_string ("Timer.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 681)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Time"), GGS_string ("time"), temp_37, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 674)) ;
       }
-      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 692)) ;
+      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 690)) ;
       {
-      GGS_stringset temp_38 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 727)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("basic-allocation.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 698)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("basic-allocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 699)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("U8Data.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 700)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("U8Data.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 701)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("DirectedGraph.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 702)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("DirectedGraph.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 703)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("PrologueEpilogue.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 704)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("PrologueEpilogue.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 705)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("UInt32Set.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 706)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("UInt32Set.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 707)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("cpp-allocation.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 708)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("cpp-allocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 709)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("F_DisplayException.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 710)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("F_DisplayException.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 711)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("F_GetPrime.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 712)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("F_GetPrime.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 713)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("M_machine.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 714)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("M_SourceLocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 715)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("md5.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 716)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("md5.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 717)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("SHA256.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 718)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("SHA256.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 719)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("macroAssert.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 720)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("macroAssert.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 721)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("MF_MemoryControl.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 722)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("MF_MemoryControl.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 723)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("switch-fallthrough.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 724)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("TF_Swap.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 725)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("galgas-random.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 726)) ;
-      temp_38.plusPlusAssignOperation (GGS_string ("galgas-random.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 727)) ;
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Utilities"), GGS_string ("utilities"), temp_38, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 694)) ;
+      GGS_stringset temp_38 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 725)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("basic-allocation.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 696)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("basic-allocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 697)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("U8Data.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 698)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("U8Data.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 699)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("DirectedGraph.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 700)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("DirectedGraph.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 701)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("PrologueEpilogue.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 702)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("PrologueEpilogue.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 703)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("UInt32Set.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 704)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("UInt32Set.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 705)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("cpp-allocation.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 706)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("cpp-allocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 707)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("F_DisplayException.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 708)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("F_DisplayException.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 709)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("F_GetPrime.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 710)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("F_GetPrime.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 711)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("M_machine.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 712)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("M_SourceLocation.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 713)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("md5.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 714)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("md5.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 715)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("SHA256.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 716)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("SHA256.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 717)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("macroAssert.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 718)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("macroAssert.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 719)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("MF_MemoryControl.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 720)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("MF_MemoryControl.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 721)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("switch-fallthrough.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 722)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("TF_Swap.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 723)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("galgas-random.cpp")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 724)) ;
+      temp_38.plusPlusAssignOperation (GGS_string ("galgas-random.h")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 725)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Utilities"), GGS_string ("utilities"), temp_38, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_groupRef_16030, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 692)) ;
       }
-      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 736)) ;
-      GGS_string var_libpmGroupRef_28675 ;
+      var_libpmReferenceGroupList_16125.plusPlusAssignOperation (var_groupRef_16030  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 734)) ;
+      GGS_string var_libpmGroupRef_28597 ;
       {
-      extensionSetter_addGroup (var_xcodeProject_10241, GGS_string ("libpm"), GGS_string ("../").add_operation (constinArgument_inBuildDirectoryName, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 738)).add_operation (GGS_string ("/libpm"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 738)), var_libpmReferenceGroupList_16125, var_libpmGroupRef_28675, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 738)) ;
-      }
-      {
-      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_libpmGroupRef_28675, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 739)) ;
-      }
-      GGS_string var_resourcesGroupRef_29171 ;
-      {
-      GGS_stringset temp_39 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 744)) ;
-      temp_39.plusPlusAssignOperation (GGS_string ("Info.plist")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 744)) ;
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Resources"), GGS_string ("."), temp_39, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_resourcesGroupRef_29171, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 741)) ;
+      extensionSetter_addGroup (var_xcodeProject_10241, GGS_string ("libpm"), GGS_string ("../").add_operation (constinArgument_inBuildDirectoryName, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 736)).add_operation (GGS_string ("/libpm"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 736)), var_libpmReferenceGroupList_16125, var_libpmGroupRef_28597, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 736)) ;
       }
       {
-      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_resourcesGroupRef_29171, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 752)) ;
+      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_libpmGroupRef_28597, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 737)) ;
       }
-      GGS_string var_userResourcesGroupRef_29725 ;
+      GGS_string var_resourcesGroupRef_29093 ;
       {
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("User Resources"), GGS_string ("userResources"), GGS_stringset::init_21_stringArray (var_resourceFiles_9874 COMMA_HERE), var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_userResourcesGroupRef_29725, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 754)) ;
-      }
-      {
-      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_userResourcesGroupRef_29725, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 765)) ;
-      }
-      GGS_string var_frameworkGroupRef_30339 ;
-      {
-      GGS_stringset temp_40 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 772)) ;
-      temp_40.plusPlusAssignOperation (GGS_string ("AppKit.framework")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 771)) ;
-      temp_40.plusPlusAssignOperation (GGS_string ("Cocoa.framework")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 772)) ;
-      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Frameworks for App"), GGS_string ("/System/Library/Frameworks"), temp_40, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_frameworkGroupRef_30339, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 767)) ;
+      GGS_stringset temp_39 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 742)) ;
+      temp_39.plusPlusAssignOperation (GGS_string ("Info.plist")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 742)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Resources"), GGS_string ("."), temp_39, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_resourcesGroupRef_29093, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 739)) ;
       }
       {
-      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_frameworkGroupRef_30339, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 781)) ;
+      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_resourcesGroupRef_29093, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 750)) ;
       }
-      GGS__5B_string_5D_ var_codeSigningSettingList_30482 ;
+      GGS_string var_userResourcesGroupRef_29647 ;
+      {
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("User Resources"), GGS_string ("userResources"), GGS_stringset::init_21_stringArray (var_resourceFiles_9874 COMMA_HERE), var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_userResourcesGroupRef_29647, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 752)) ;
+      }
+      {
+      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_userResourcesGroupRef_29647, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 763)) ;
+      }
+      GGS_string var_frameworkGroupRef_30261 ;
+      {
+      GGS_stringset temp_40 = GGS_stringset::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 770)) ;
+      temp_40.plusPlusAssignOperation (GGS_string ("AppKit.framework")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 769)) ;
+      temp_40.plusPlusAssignOperation (GGS_string ("Cocoa.framework")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 770)) ;
+      extensionSetter_addGroupWithFiles (var_xcodeProject_10241, GGS_string ("Frameworks for App"), GGS_string ("/System/Library/Frameworks"), temp_40, var_buildCFileRefListForTool_14479, var_buildCppFileRefListForTool_14528, var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_frameworkGroupRef_30261, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 765)) ;
+      }
+      {
+      extensionSetter_placeGroupAsMainGroup (var_xcodeProject_10241, var_frameworkGroupRef_30261, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 779)) ;
+      }
+      GGS__5B_string_5D_ var_codeSigningSettingList_30404 ;
       GalgasBool test_41 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_41) {
         test_41 = GGS_bool (ComparisonKind::equal, var_macCodeSign_2993.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_41) {
-          GGS__5B_string_5D_ temp_42 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 785)) ;
-          temp_42.plusPlusAssignOperation (GGS_string ("CODE_SIGN_IDENTITY = \"-\"")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 785)) ;
-          var_codeSigningSettingList_30482 = temp_42 ;
+          GGS__5B_string_5D_ temp_42 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 783)) ;
+          temp_42.plusPlusAssignOperation (GGS_string ("CODE_SIGN_IDENTITY = \"-\"")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 783)) ;
+          var_codeSigningSettingList_30404 = temp_42 ;
         }
       }
       if (GalgasBool::boolFalse == test_41) {
-        GGS__5B_string_5D_ var_components_30623 = var_macCodeSign_2993.readProperty_string ().getter_componentsSeparatedByString (GGS_string (":") COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 787)) ;
+        GGS__5B_string_5D_ var_components_30545 = var_macCodeSign_2993.readProperty_string ().getter_componentsSeparatedByString (GGS_string (":") COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 785)) ;
         GalgasBool test_43 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_43) {
-          test_43 = GGS_bool (ComparisonKind::notEqual, var_components_30623.getter_count (SOURCE_FILE ("galgasTargetGeneration.galgas4", 788)).objectCompare (GGS_u_33__32_ (uint32_t (2U)))).boolEnum () ;
+          test_43 = GGS_bool (ComparisonKind::notEqual, var_components_30545.getter_count (SOURCE_FILE ("galgasTargetGeneration.galgas4", 786)).objectCompare (GGS_u_33__32_ (uint32_t (2U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_43) {
             GenericArray <FixItDescription> fixItArray44 ;
-            inCompiler->emitSemanticError (var_macCodeSign_2993.readProperty_location (), GGS_string ("the %macCodeSign attribute associated string should be \"key:value\""), fixItArray44  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 789)) ;
-            var_codeSigningSettingList_30482.drop () ; // Release error dropped variable
+            inCompiler->emitSemanticError (var_macCodeSign_2993.readProperty_location (), GGS_string ("the %macCodeSign attribute associated string should be \"key:value\""), fixItArray44  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 787)) ;
+            var_codeSigningSettingList_30404.drop () ; // Release error dropped variable
           }
         }
         if (GalgasBool::boolFalse == test_43) {
           GalgasBool test_45 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_45) {
-            test_45 = GGS_bool (ComparisonKind::equal, var_components_30623.getter_first (inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 790)).objectCompare (GGS_string ("MacDeveloper"))).boolEnum () ;
+            test_45 = GGS_bool (ComparisonKind::equal, var_components_30545.getter_first (inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 788)).objectCompare (GGS_string ("MacDeveloper"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_45) {
-              GGS__5B_string_5D_ temp_46 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 793)) ;
-              temp_46.plusPlusAssignOperation (GGS_string ("CODE_SIGN_IDENTITY = \"Mac Developer\"")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 792)) ;
-              temp_46.plusPlusAssignOperation (GGS_string ("DEVELOPMENT_TEAM = \"").add_operation (var_components_30623.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 793)).add_operation (GGS_string ("\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 793))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 793)) ;
-              var_codeSigningSettingList_30482 = temp_46 ;
+              GGS__5B_string_5D_ temp_46 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 791)) ;
+              temp_46.plusPlusAssignOperation (GGS_string ("CODE_SIGN_IDENTITY = \"Mac Developer\"")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 790)) ;
+              temp_46.plusPlusAssignOperation (GGS_string ("DEVELOPMENT_TEAM = \"").add_operation (var_components_30545.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 791)).add_operation (GGS_string ("\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 791))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 791)) ;
+              var_codeSigningSettingList_30404 = temp_46 ;
             }
           }
           if (GalgasBool::boolFalse == test_45) {
             GalgasBool test_47 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_47) {
-              test_47 = GGS_bool (ComparisonKind::equal, var_components_30623.getter_first (inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 795)).objectCompare (GGS_string ("Certificate"))).boolEnum () ;
+              test_47 = GGS_bool (ComparisonKind::equal, var_components_30545.getter_first (inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 793)).objectCompare (GGS_string ("Certificate"))).boolEnum () ;
               if (GalgasBool::boolTrue == test_47) {
-                GGS__5B_string_5D_ temp_48 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 796)) ;
-                temp_48.plusPlusAssignOperation (GGS_string ("CODE_SIGN_IDENTITY = \"").add_operation (var_components_30623.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 796)).add_operation (GGS_string ("\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 796))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 796)) ;
-                var_codeSigningSettingList_30482 = temp_48 ;
+                GGS__5B_string_5D_ temp_48 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 794)) ;
+                temp_48.plusPlusAssignOperation (GGS_string ("CODE_SIGN_IDENTITY = \"").add_operation (var_components_30545.readSubscript__3F_ (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 794)).add_operation (GGS_string ("\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 794))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 794)) ;
+                var_codeSigningSettingList_30404 = temp_48 ;
               }
             }
             if (GalgasBool::boolFalse == test_47) {
               GenericArray <FixItDescription> fixItArray49 ;
-              inCompiler->emitSemanticError (var_macCodeSign_2993.readProperty_location (), GGS_string ("the %macCodeSign attribute string is \"key:value\", but key should be 'MacDeveloper' or 'Certificate'"), fixItArray49  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 798)) ;
-              var_codeSigningSettingList_30482.drop () ; // Release error dropped variable
+              inCompiler->emitSemanticError (var_macCodeSign_2993.readProperty_location (), GGS_string ("the %macCodeSign attribute string is \"key:value\", but key should be 'MacDeveloper' or 'Certificate'"), fixItArray49  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 796)) ;
+              var_codeSigningSettingList_30404.drop () ; // Release error dropped variable
             }
           }
         }
       }
-      GGS__5B_string_5D_ temp_50 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 806)) ;
-      temp_50.plusPlusAssignOperation (GGS_string ("GCC_OPTIMIZATION_LEVEL = 2")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 803)) ;
-      temp_50.plusPlusAssignOperation (GGS_string ("GCC_PREPROCESSOR_DEFINITIONS = (DO_NOT_GENERATE_CHECKINGS)")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 804)) ;
-      temp_50.plusPlusAssignOperation (GGS_string ("GCC_WARN_UNUSED_PARAMETER = YES")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 805)) ;
-      temp_50.plusPlusAssignOperation (GGS_string ("PRODUCT_BUNDLE_IDENTIFIER = \"").add_operation (var_applicationBundleBase_8130, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 806)).add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 806)).add_operation (var_inTargetName_4329, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 806)).add_operation (GGS_string (".tool\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 806))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 806)) ;
-      GGS__5B_string_5D_ var_settingList_31437 = temp_50.add_operation (var_codeSigningSettingList_30482, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 807)) ;
-      GGS_string var_releaseTargetRef_32006 ;
-      GGS_string var_releaseProductFileRef_32050 ;
+      GGS__5B_string_5D_ temp_50 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 804)) ;
+      temp_50.plusPlusAssignOperation (GGS_string ("GCC_OPTIMIZATION_LEVEL = 2")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 801)) ;
+      temp_50.plusPlusAssignOperation (GGS_string ("GCC_PREPROCESSOR_DEFINITIONS = (DO_NOT_GENERATE_CHECKINGS)")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 802)) ;
+      temp_50.plusPlusAssignOperation (GGS_string ("GCC_WARN_UNUSED_PARAMETER = YES")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 803)) ;
+      temp_50.plusPlusAssignOperation (GGS_string ("PRODUCT_BUNDLE_IDENTIFIER = \"").add_operation (var_applicationBundleBase_8130, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 804)).add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 804)).add_operation (var_inTargetName_4329, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 804)).add_operation (GGS_string (".tool\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 804))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 804)) ;
+      GGS__5B_string_5D_ var_settingList_31359 = temp_50.add_operation (var_codeSigningSettingList_30404, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 805)) ;
+      GGS_string var_releaseTargetRef_31928 ;
+      GGS_string var_releaseProductFileRef_31972 ;
       {
-      GGS__5B_string_5D_ temp_51 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 812)) ;
-      extensionSetter_addToolTarget (var_xcodeProject_10241, var_inTargetName_4329.add_operation (GGS_string (" tool"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 809)), var_inTargetName_4329, var_buildCFileRefListForTool_14479.add_operation (var_buildCppFileRefListForTool_14528, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 811)), temp_51, var_settingList_31437, var_releaseTargetRef_32006, var_releaseProductFileRef_32050, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 808)) ;
+      GGS__5B_string_5D_ temp_51 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 810)) ;
+      extensionSetter_addToolTarget (var_xcodeProject_10241, var_inTargetName_4329.add_operation (GGS_string (" tool"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 807)), var_inTargetName_4329, var_buildCFileRefListForTool_14479.add_operation (var_buildCppFileRefListForTool_14528, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 809)), temp_51, var_settingList_31359, var_releaseTargetRef_31928, var_releaseProductFileRef_31972, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 806)) ;
       }
-      GGS__5B_string_5D_ temp_52 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 823)) ;
-      temp_52.plusPlusAssignOperation (GGS_string ("GCC_OPTIMIZATION_LEVEL = 0")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 819)) ;
-      temp_52.plusPlusAssignOperation (GGS_string ("GCC_GENERATE_DEBUGGING_SYMBOLS = YES")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 820)) ;
-      temp_52.plusPlusAssignOperation (GGS_string ("GCC_PREPROCESSOR_DEFINITIONS = ()")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 821)) ;
-      temp_52.plusPlusAssignOperation (GGS_string ("GCC_WARN_UNUSED_PARAMETER = YES")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 822)) ;
-      temp_52.plusPlusAssignOperation (GGS_string ("PRODUCT_BUNDLE_IDENTIFIER = \"").add_operation (var_applicationBundleBase_8130, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 823)).add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 823)).add_operation (var_inTargetName_4329, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 823)).add_operation (GGS_string (".tooldebug\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 823))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 823)) ;
-      var_settingList_31437 = temp_52.add_operation (var_codeSigningSettingList_30482, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 824)) ;
-      GGS_string var_debugTargetRef_32724 ;
-      GGS_string var_debugProductFileRef_32766 ;
+      GGS__5B_string_5D_ temp_52 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 821)) ;
+      temp_52.plusPlusAssignOperation (GGS_string ("GCC_OPTIMIZATION_LEVEL = 0")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 817)) ;
+      temp_52.plusPlusAssignOperation (GGS_string ("GCC_GENERATE_DEBUGGING_SYMBOLS = YES")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 818)) ;
+      temp_52.plusPlusAssignOperation (GGS_string ("GCC_PREPROCESSOR_DEFINITIONS = ()")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 819)) ;
+      temp_52.plusPlusAssignOperation (GGS_string ("GCC_WARN_UNUSED_PARAMETER = YES")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 820)) ;
+      temp_52.plusPlusAssignOperation (GGS_string ("PRODUCT_BUNDLE_IDENTIFIER = \"").add_operation (var_applicationBundleBase_8130, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 821)).add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 821)).add_operation (var_inTargetName_4329, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 821)).add_operation (GGS_string (".tooldebug\""), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 821))  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 821)) ;
+      var_settingList_31359 = temp_52.add_operation (var_codeSigningSettingList_30404, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 822)) ;
+      GGS_string var_debugTargetRef_32646 ;
+      GGS_string var_debugProductFileRef_32688 ;
       {
-      GGS__5B_string_5D_ temp_53 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 829)) ;
-      extensionSetter_addToolTarget (var_xcodeProject_10241, var_inTargetName_4329.add_operation (GGS_string (" tool debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 826)), var_inTargetName_4329.add_operation (GGS_string ("-debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 827)), var_buildCFileRefListForTool_14479.add_operation (var_buildCppFileRefListForTool_14528, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 828)), temp_53, var_settingList_31437, var_debugTargetRef_32724, var_debugProductFileRef_32766, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 825)) ;
+      GGS__5B_string_5D_ temp_53 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 827)) ;
+      extensionSetter_addToolTarget (var_xcodeProject_10241, var_inTargetName_4329.add_operation (GGS_string (" tool debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 824)), var_inTargetName_4329.add_operation (GGS_string ("-debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 825)), var_buildCFileRefListForTool_14479.add_operation (var_buildCppFileRefListForTool_14528, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 826)), temp_53, var_settingList_31359, var_debugTargetRef_32646, var_debugProductFileRef_32688, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 823)) ;
       }
-      GGS__5B_string_5D_ temp_54 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 837)) ;
-      temp_54.plusPlusAssignOperation (GGS_string ("GCC_OPTIMIZATION_LEVEL = 0")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 836)) ;
-      temp_54.plusPlusAssignOperation (GGS_string ("GCC_PREPROCESSOR_DEFINITIONS = ()")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 837)) ;
-      GGS__5B_string_5D_ var_cocoaConfigurationSettingList_32835 = temp_54.add_operation (var_codeSigningSettingList_30482, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 838)) ;
+      GGS__5B_string_5D_ temp_54 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 835)) ;
+      temp_54.plusPlusAssignOperation (GGS_string ("GCC_OPTIMIZATION_LEVEL = 0")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 834)) ;
+      temp_54.plusPlusAssignOperation (GGS_string ("GCC_PREPROCESSOR_DEFINITIONS = ()")  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 835)) ;
+      GGS__5B_string_5D_ var_cocoaConfigurationSettingList_32757 = temp_54.add_operation (var_codeSigningSettingList_30404, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 836)) ;
       {
-      GGS__5B_string_5D_ temp_55 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 846)) ;
-      temp_55.plusPlusAssignOperation (var_releaseTargetRef_32006  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 846)) ;
-      temp_55.plusPlusAssignOperation (var_debugTargetRef_32724  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 846)) ;
-      GGS__5B__32_string_5D_ temp_56 = GGS__5B__32_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 847)) ;
-      temp_56.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_releaseProductFileRef_32050, var_inTargetName_4329, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 847)) ;
-      temp_56.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_debugProductFileRef_32766, var_inTargetName_4329.add_operation (GGS_string ("-debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 847)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 847)) ;
-      GGS_string joker_33514 ; // Joker input parameter
-      extensionSetter_addAppTarget (var_xcodeProject_10241, var_inTargetName_4329.add_operation (GGS_string (" IDE"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 840)), var_inTargetName_4329.getter_capitalizingFirstCharacter (SOURCE_FILE ("galgasTargetGeneration.galgas4", 841)).add_operation (GGS_string (" IDE"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 841)), var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_cocoaConfigurationSettingList_32835, temp_55, temp_56, joker_33514, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 839)) ;
+      GGS__5B_string_5D_ temp_55 = GGS__5B_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 844)) ;
+      temp_55.plusPlusAssignOperation (var_releaseTargetRef_31928  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 844)) ;
+      temp_55.plusPlusAssignOperation (var_debugTargetRef_32646  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 844)) ;
+      GGS__5B__32_string_5D_ temp_56 = GGS__5B__32_string_5D_::init (SOURCE_FILE ("galgasTargetGeneration.galgas4", 845)) ;
+      temp_56.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_releaseProductFileRef_31972, var_inTargetName_4329, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 845)) ;
+      temp_56.plusPlusAssignOperation (GGS__32_string::init_21__21_ (var_debugProductFileRef_32688, var_inTargetName_4329.add_operation (GGS_string ("-debug"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 845)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 845)) ;
+      GGS_string joker_33436 ; // Joker input parameter
+      extensionSetter_addAppTarget (var_xcodeProject_10241, var_inTargetName_4329.add_operation (GGS_string (" IDE"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 838)), var_inTargetName_4329.getter_capitalizingFirstCharacter (SOURCE_FILE ("galgasTargetGeneration.galgas4", 839)).add_operation (GGS_string (" IDE"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 839)), var_swift_5F_FileRefList_14579, var_frameworksFileRefList_14621, var_resourceFileBuildRefs_14667, var_cocoaConfigurationSettingList_32757, temp_55, temp_56, joker_33436, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 837)) ;
       }
-      extensionMethod_generateAtPath (var_xcodeProject_10241, var_dir_8028.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 852)).add_operation (var_inTargetName_4329, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 852)).add_operation (GGS_string (".xcodeproj"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 852)), var_newIntermediateFilePath_9991, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 851)) ;
+      extensionMethod_generateAtPath (var_xcodeProject_10241, var_dir_8028.add_operation (GGS_string ("/"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 850)).add_operation (var_inTargetName_4329, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 850)).add_operation (GGS_string (".xcodeproj"), inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 850)), var_newIntermediateFilePath_9991, inCompiler COMMA_SOURCE_FILE ("galgasTargetGeneration.galgas4", 849)) ;
     }
     break ;
   }
@@ -7434,156 +7432,156 @@ GGS_string function_swiftUILexicalStyles (const GGS_sortedLexicalStyleArray & co
                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
   GGS_string str0 ("//--------------------------------------------------------------------------------------------------\n//   EDITOR SETTING VIEW\n//--------------------------------------------------------------------------------------------------\n\nimport SwiftUI\n\n//--------------------------------------------------------------------------------------------------\n\nfileprivate let PREFS_FontForSource = \"FontForSource\"\nfileprivate let PREFS_LineHeightForSource = \"LineHeightForSource\"\nfileprivate let PREFS_ColorForSource = \"ColorForSource\"\n") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_34740 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_34740.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_34662 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_34662.hasCurrentObject ()) {
   str0.appendCString ("\nfileprivate let PREFS_ColorForSource_") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = \"ColorForSource-") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("\"\nfileprivate let PREFS_BackColorForSource_") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = \"BackColorForSource-") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("\"\nfileprivate let PREFS_BoldForSource_") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = \"BoldForSource-") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("\"\nfileprivate let PREFS_ItalicForSource_") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = \"ItalicForSource-") ;
-  str0.plusAssignOperation (enumerator_34740.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_34662.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("\"\n") ;
-    enumerator_34740.gotoNextObject () ;
+    enumerator_34662.gotoNextObject () ;
   }
   str0.appendCString ("\n\nfileprivate let PREFS_ColorForSource_lexical_error = \"ColorForSource-lexical-error\"\nfileprivate let PREFS_BackColorForSource_lexical_error = \"BackColorForSource-lexical-error\"\nfileprivate let PREFS_BoldForSource_lexical_error = \"BoldForSource-lexical-error\"\nfileprivate let PREFS_ItalicForSource_lexical_error = \"ItalicForSource-lexical-error\"\n\n//--------------------------------------------------------------------------------------------------\n\nstruct EditorSettingView : View {\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  @State private var mUnused = false\n\n  @AppStorage(PREFS_FontForSource)\n  private var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))\n\n  @AppStorage(PREFS_LineHeightForSource)\n  private var mLineHeight : Int = 12\n\n  @AppStorage(PREFS_ColorForSource)\n  private var mDefaultColor : Color = .black\n\n") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_36080 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_36080.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_36002 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_36002.hasCurrentObject ()) {
   str0.appendCString ("  @AppStorage(PREFS_ColorForSource_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n  private var mColorFor_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Color = .black\n\n  @AppStorage(PREFS_BoldForSource_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n  private var mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Bool = false\n\n  @AppStorage(PREFS_BackColorForSource_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n  private var mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Color = .white\n\n  @AppStorage(PREFS_ItalicForSource_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n  private var mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_36080.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_36002.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Bool = false\n\n") ;
-    enumerator_36080.gotoNextObject () ;
+    enumerator_36002.gotoNextObject () ;
   }
   str0.appendCString ("  @AppStorage(PREFS_ColorForSource_lexical_error)\n  private var mColorFor_lexical_error : Color = .red\n\n  @AppStorage(PREFS_BackColorForSource_lexical_error)\n  private var mBackColorFor_lexical_error : Color = .white\n\n  @AppStorage(PREFS_BoldForSource_lexical_error)\n  private var mBoldFor_lexical_error : Bool = false\n\n  @AppStorage(PREFS_ItalicForSource_lexical_error)\n  private var mItalicFor_lexical_error : Bool = false\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  var body : some View {\n    Form {\n      LabeledContent (\"Font\") { CustomFontPicker (fontBinding: self.$mFont) }\n      Picker(\"Line Height\", selection: self.$mLineHeight) {\n        Text(\"1.0\").tag(10)\n        Text(\"1.1\").tag(11)\n        Text(\"1.2\").tag(12)\n        Text(\"1.5\").tag(15)\n        Text(\"1.7\").tag(17)\n        Text(\"2.0\").tag(20)\n      }.pickerStyle(.automatic)\n      LabeledContent (\"Default Color\") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mDefaultColor).labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mUnused).hidden () // Hidden, unused\n          Toggle (\"Italic\", isOn: self.$mUnused).hidden () // Hidden, unused\n        }\n      }\n") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_37783 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_37783.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_37705 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_37705.hasCurrentObject ()) {
   str0.appendCString ("      LabeledContent (") ;
-  str0.plusAssignOperation (enumerator_37783.current (HERE).readProperty_comment ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("galgasTargetGeneration.galgas4", 959)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_37705.current (HERE).readProperty_comment ().getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("galgasTargetGeneration.galgas4", 957)), inCompiler COMMA_HERE) ;
   str0.appendCString (") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mColorFor_") ;
-  str0.plusAssignOperation (enumerator_37783.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_37705.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (").labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_37783.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_37705.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n          Toggle (\"Italic\", isOn: self.$mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_37783.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_37705.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n          ColorPicker (\"\", selection: self.$mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_37783.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_37705.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (").labelsHidden ()\n        }\n      }\n") ;
-    enumerator_37783.gotoNextObject () ;
+    enumerator_37705.gotoNextObject () ;
   }
   str0.appendCString ("      LabeledContent (\"Lexical Error\") {\n        HStack {\n          ColorPicker (\"\", selection: self.$mColorFor_lexical_error).labelsHidden ()\n          Toggle (\"Bold\", isOn: self.$mBoldFor_lexical_error)\n          Toggle (\"Italic\", isOn: self.$mItalicFor_lexical_error)\n          ColorPicker (\"\", selection: self.$mBackColorFor_lexical_error).labelsHidden ()\n        }\n      }\n    }.padding (20)\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n}\n\n//--------------------------------------------------------------------------------------------------\n\nstruct LexicalStyleSnapShot {\n  fileprivate(set) var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))\n  fileprivate(set) var mLineHeight : Int = 12\n  fileprivate(set) var mDefaultColor : Color = .black\n") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_39117 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_39117.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_39039 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_39039.hasCurrentObject ()) {
   str0.appendCString ("  fileprivate var mColorFor_") ;
-  str0.plusAssignOperation (enumerator_39117.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_39039.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Color = .black\n  fileprivate var mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_39117.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_39039.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Color = .white\n  fileprivate var mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_39117.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_39039.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Bool = false\n  fileprivate var mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_39117.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_39039.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : Bool = false\n") ;
-    enumerator_39117.gotoNextObject () ;
+    enumerator_39039.gotoNextObject () ;
   }
   str0.appendCString ("  fileprivate var mColorFor_lexical_error : Color = .red\n  fileprivate var mBackColorFor_lexical_error : Color = .white\n  fileprivate var mBoldFor_lexical_error : Bool = false\n  fileprivate var mItalicFor_lexical_error : Bool = false\n  fileprivate(set) var mAttributeArray = [[NSAttributedString.Key : Any]?] ()\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  init () {\n    _ = self.stylesDidChange ()\n    self.buildAttributeArray ()\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  fileprivate mutating func buildAttributeArray () {\n    let fontManager = NSFontManager.shared\n    let boldFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .boldFontMask)\n    let italicFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .italicFontMask)\n    let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)\n    self.mAttributeArray.removeAll (keepingCapacity: true)\n    var attributes = [NSAttributedString.Key : Any] ()\n") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_40488 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_40488.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_40410 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_40410.hasCurrentObject ()) {
   str0.appendCString ("  //--- Attributes for ") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n    if self.mColorFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" != self.mDefaultColor {\n      attributes [.foregroundColor] = NSColor (self.mColorFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n    }\n    attributes [.backgroundColor] = NSColor (self.mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n    if self.mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" && self.mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n      attributes [.font] = boldItalicFont\n    }else if self.mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n      attributes [.font] = boldFont\n    }else if self.mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_40488.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_40410.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n      attributes [.font] = italicFont\n    }\n    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)\n    attributes.removeAll (keepingCapacity: true)\n") ;
-    enumerator_40488.gotoNextObject () ;
+    enumerator_40410.gotoNextObject () ;
   }
   str0.appendCString ("  //--- Lexical error\n    if self.mColorFor_lexical_error != self.mDefaultColor {\n      attributes [.foregroundColor] = NSColor (self.mColorFor_lexical_error)\n    }\n    attributes [.backgroundColor] = NSColor (self.mBackColorFor_lexical_error)\n    if self.mBoldFor_lexical_error && self.mItalicFor_lexical_error {\n      attributes [.font] = boldItalicFont\n    }else if self.mBoldFor_lexical_error {\n      attributes [.font] = boldFont\n    }else if self.mItalicFor_lexical_error {\n      attributes [.font] = italicFont\n    }\n    self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  mutating func stylesDidChange () -> Bool {\n    var didChange = false\n    let ud = UserDefaults.standard\n    if let s = ud.string (forKey: PREFS_FontForSource), let v = CustomFont (rawValue: s) {\n      if self.mFont != v {\n        self.mFont = v\n        didChange = true\n      }\n    }\n    if let s = ud.string (forKey: PREFS_LineHeightForSource), let v = Int (s) {\n      if self.mLineHeight != v {\n        self.mLineHeight = v\n        didChange = true\n      }\n    }\n    if let s = ud.string (forKey: PREFS_ColorForSource), let v = Color (rawValue: s) {\n      if self.mDefaultColor != v {\n        self.mDefaultColor = v\n        didChange = true\n      }\n    }\n  ") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_42583 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_42583.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_42505 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_42505.hasCurrentObject ()) {
   str0.appendCString ("  if let s = ud.string (forKey: PREFS_ColorForSource_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("), let v = Color (rawValue: s) {\n      if self.mColorFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" != v {\n        self.mColorFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = v\n        didChange = true\n      }\n    }\n    if let s = ud.string (forKey: PREFS_BackColorForSource_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("), let v = Color (rawValue: s) {\n      if self.mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" != v {\n        self.mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = v\n        didChange = true\n      }\n    }\n    if ud.string (forKey: PREFS_BoldForSource_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (") != nil {\n      let v = ud.bool (forKey: PREFS_BoldForSource_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n      if self.mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" != v {\n        self.mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = v\n        didChange = true\n      }\n    }\n    if ud.string (forKey: PREFS_ItalicForSource_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (") != nil {\n      let v = ud.bool (forKey: PREFS_ItalicForSource_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n      if self.mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" != v {\n        self.mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_42583.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_42505.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" = v\n        didChange = true\n      }\n    }\n  ") ;
-    enumerator_42583.gotoNextObject () ;
+    enumerator_42505.gotoNextObject () ;
   }
   str0.appendCString ("    if let s = ud.string (forKey: PREFS_ColorForSource_lexical_error), let v = Color (rawValue: s) {\n      if self.mColorFor_lexical_error != v {\n        self.mColorFor_lexical_error = v\n        didChange = true\n      }\n    }\n    if let s = ud.string (forKey: PREFS_BackColorForSource_lexical_error), let v = Color (rawValue: s) {\n      if self.mBackColorFor_lexical_error != v {\n        self.mBackColorFor_lexical_error = v\n        didChange = true\n      }\n    }\n    if ud.string (forKey: PREFS_BoldForSource_lexical_error) != nil {\n      let v = ud.bool (forKey: PREFS_BoldForSource_lexical_error)\n      if self.mBoldFor_lexical_error != v {\n        self.mBoldFor_lexical_error = v\n        didChange = true\n      }\n    }\n    if ud.string (forKey: PREFS_ItalicForSource_lexical_error) != nil {\n      let v = ud.bool (forKey: PREFS_BoldForSource_lexical_error)\n      if self.mItalicFor_lexical_error != v {\n        self.mItalicFor_lexical_error = v\n        didChange = true\n      }\n    }\n  //--- Update mAttributeArray ?\n    if didChange {\n      let fontManager = NSFontManager.shared\n      let boldFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .boldFontMask)\n      let italicFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .italicFontMask)\n      let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)\n      self.mAttributeArray.removeAll (keepingCapacity: true)\n      var attributes = [NSAttributedString.Key : Any] ()\n  ") ;
-  UpEnumerator_sortedLexicalStyleArray enumerator_45135 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
-  while (enumerator_45135.hasCurrentObject ()) {
+  UpEnumerator_sortedLexicalStyleArray enumerator_45057 (constinArgument_LEXICAL_5F_STYLE_5F_SORTED_5F_ARRAY) ;
+  while (enumerator_45057.hasCurrentObject ()) {
   str0.appendCString ("  //--- Attributes for ") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString ("\n      if self.mColorFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" != self.mDefaultColor {\n        attributes [.foregroundColor] = NSColor (self.mColorFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n      }\n      attributes [.backgroundColor] = NSColor (self.mBackColorFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (")\n      if self.mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" && self.mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n        attributes [.font] = boldItalicFont\n      }else if self.mBoldFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n        attributes [.font] = boldFont\n      }else if self.mItalicFor_") ;
-  str0.plusAssignOperation (enumerator_45135.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_45057.current (HERE).readProperty_name (), inCompiler COMMA_HERE) ;
   str0.appendCString (" {\n        attributes [.font] = italicFont\n      }\n      self.mAttributeArray.append (attributes.isEmpty ? nil : attributes)\n      attributes.removeAll (keepingCapacity: true)\n  ") ;
-    enumerator_45135.gotoNextObject () ;
+    enumerator_45057.gotoNextObject () ;
   }
   str0.appendCString ("  //--- Lexical error\n      if self.mColorFor_lexical_error != self.mDefaultColor {\n        attributes [.foregroundColor] = NSColor (self.mColorFor_lexical_error)\n      }\n      attributes [.backgroundColor] = NSColor (self.mBackColorFor_lexical_error)\n      if self.mBoldFor_lexical_error && self.mItalicFor_lexical_error {\n        attributes [.font] = boldItalicFont\n      }else if self.mBoldFor_lexical_error {\n        attributes [.font] = boldFont\n      }else if self.mItalicFor_lexical_error {\n        attributes [.font] = italicFont\n      }\n      self.mAttributeArray.append (attributes.isEmpty \? nil : attributes)\n    }\n  //---\n    return didChange\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n}\n\n//--------------------------------------------------------------------------------------------------\n") ;
   result = str0 ;
@@ -7630,30 +7628,30 @@ GGS_string function_makefile_5F_info_5F_plist (const GGS_string & constinArgumen
   str0.appendCString ("</string>\n <key>CFBundleShortVersionString</key>\n <string>") ;
   str0.plusAssignOperation (constinArgument_VERSION_5F_STRING, inCompiler COMMA_HERE) ;
   str0.appendCString ("</string>\n <key>NSMainNibFile</key>\n <string>MainMenu</string>\n <key>NSPrincipalClass</key>\n <string>NSApplication</string>\n <key>CFBundleDocumentTypes</key>\n <array>\n") ;
-  UpEnumerator_stringset enumerator_48874 (constinArgument_HANDLED_5F_EXTENSION_5F_SET) ;
-  while (enumerator_48874.hasCurrentObject ()) {
+  UpEnumerator_stringset enumerator_48796 (constinArgument_HANDLED_5F_EXTENSION_5F_SET) ;
+  while (enumerator_48796.hasCurrentObject ()) {
   str0.appendCString ("  <dict>\n			<key>CFBundleTypeIconFile</key>\n			<string>") ;
-  str0.plusAssignOperation (enumerator_48874.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_48796.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("_icns</string>\n      <key>CFBundleTypeIconSystemGenerated</key>\n      <integer>0</integer>\n      <key>CFBundleTypeName</key>\n      <string>") ;
-  str0.plusAssignOperation (enumerator_48874.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_48796.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString (" Source</string>\n      <key>CFBundleTypeRole</key>\n      <string>Editor</string>\n      <key>LSHandlerRank</key>\n      <string>Default</string>\n      <key>LSItemContentTypes</key>\n      <array>\n        <string>$(PRODUCT_BUNDLE_IDENTIFIER).") ;
-  str0.plusAssignOperation (enumerator_48874.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_48796.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("</string>\n      </array>\n  </dict>\n") ;
-    enumerator_48874.gotoNextObject () ;
+    enumerator_48796.gotoNextObject () ;
   }
   str0.appendCString ("\n </array>\n <key>UTExportedTypeDeclarations</key>\n <array>\n") ;
-  UpEnumerator_stringset enumerator_49471 (constinArgument_HANDLED_5F_EXTENSION_5F_SET) ;
-  while (enumerator_49471.hasCurrentObject ()) {
+  UpEnumerator_stringset enumerator_49393 (constinArgument_HANDLED_5F_EXTENSION_5F_SET) ;
+  while (enumerator_49393.hasCurrentObject ()) {
   str0.appendCString ("  <dict>\n    <key>UTTypeConformsTo</key>\n    <array>\n      <string>public.text</string>\n    </array>\n    <key>UTTypeDescription</key>\n    <string>") ;
-  str0.plusAssignOperation (enumerator_49471.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_49393.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("</string>\n    <key>UTTypeIcons</key>\n    <dict>\n      <key>UTTypeIconBadgeName</key>\n      <string>") ;
-  str0.plusAssignOperation (enumerator_49471.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_49393.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("_icns</string>\n    </dict>\n    <key>UTTypeIdentifier</key>\n    <string>$(PRODUCT_BUNDLE_IDENTIFIER).") ;
-  str0.plusAssignOperation (enumerator_49471.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_49393.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("</string>\n    <key>UTTypeTagSpecification</key>\n    <dict>\n      <key>public.filename-extension</key>\n      <array>\n        <string>") ;
-  str0.plusAssignOperation (enumerator_49471.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_49393.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("</string>\n      </array>\n    </dict>\n  </dict>\n") ;
-    enumerator_49471.gotoNextObject () ;
+    enumerator_49393.gotoNextObject () ;
   }
   str0.appendCString ("\n </array>\n</dict>\n</plist>\n") ;
   result = str0 ;
@@ -7702,36 +7700,36 @@ GGS_string function_json_5F_file_5F_list (const GGS_stringset & constinArgument_
   str0.appendCString ("/time\",\n     \"") ;
   str0.plusAssignOperation (constinArgument_LIBPM_5F_DIRECTORY_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/utilities\"") ;
-  UpEnumerator_stringset enumerator_51204 (constinArgument_HAND_5F_CODED_5F_SOURCE_5F_DIR_5F_SET) ;
-  while (enumerator_51204.hasCurrentObject ()) {
+  UpEnumerator_stringset enumerator_51126 (constinArgument_HAND_5F_CODED_5F_SOURCE_5F_DIR_5F_SET) ;
+  while (enumerator_51126.hasCurrentObject ()) {
   str0.appendCString (",\n         \"") ;
-  str0.plusAssignOperation (enumerator_51204.current_key (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_51126.current_key (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("\"") ;
-    enumerator_51204.gotoNextObject () ;
+    enumerator_51126.gotoNextObject () ;
   }
   str0.appendCString ("\n  ],\n  \"SOURCES\" : [\n") ;
-  UpEnumerator__5B_string_5D_ enumerator_51321 (constinArgument_MAKEFILE_5F_FILE_5F_LIST) ;
-  while (enumerator_51321.hasCurrentObject ()) {
+  UpEnumerator__5B_string_5D_ enumerator_51243 (constinArgument_MAKEFILE_5F_FILE_5F_LIST) ;
+  while (enumerator_51243.hasCurrentObject ()) {
   str0.appendCString ("    \"") ;
-  str0.plusAssignOperation (enumerator_51321.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_51243.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("\",\n") ;
-    enumerator_51321.gotoNextObject () ;
+    enumerator_51243.gotoNextObject () ;
   }
-  UpEnumerator__5B_string_5D_ enumerator_51392 (constinArgument_HAND_5F_CODED_5F_SOURCE_5F_FILE_5F_LIST) ;
-  while (enumerator_51392.hasCurrentObject ()) {
+  UpEnumerator__5B_string_5D_ enumerator_51314 (constinArgument_HAND_5F_CODED_5F_SOURCE_5F_FILE_5F_LIST) ;
+  while (enumerator_51314.hasCurrentObject ()) {
   str0.appendCString ("    \"") ;
-  str0.plusAssignOperation (enumerator_51392.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_51314.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("\",\n") ;
-    enumerator_51392.gotoNextObject () ;
+    enumerator_51314.gotoNextObject () ;
   }
-  str0.appendCString ("    \"AbstractCommandLineOption.cpp\",\n    \"BoolCommandLineOption.cpp\",\n    \"UIntCommandLineOption.cpp\",\n    \"StringCommandLineOption.cpp\",\n    \"analyzeCommandLineOptions.cpp\",\n    \"F_mainForLIBPM.cpp\",\n    \"BinaryDecisionDiagram.cpp\",\n    \"BinaryDecisionDiagramRelationSingleType.cpp\",\n    \"BinaryDecisionDiagramRelationConfiguration.cpp\",\n    \"BinaryDecisionDiagramRelation.cpp\",\n    \"FileManager.cpp\",\n    \"AbstractFileHandle.cpp\",\n    \"TextFileWrite.cpp\",\n    \"HTMLFileWrite.cpp\",\n    \"BinaryFileWrite.cpp\",\n    \"AbstractOutputStream.cpp\",\n    \"ColoredConsole.cpp\",\n    \"ConsoleOut.cpp\",\n    \"utf32.cpp\",\n    \"String-class-getters.cpp\",\n    \"String-class.cpp\",\n    \"HTMLString.cpp\",\n    \"GALGAS_print.cpp\",\n    \"Timer.cpp\",\n    \"DateTime.cpp\",\n    \"PrologueEpilogue.cpp\",\n    \"SharedObject.cpp\",\n    \"BigSigned-add.cpp\",\n    \"BigSigned-bit.cpp\",\n    \"BigSigned-chunk-operations.cpp\",\n    \"BigSigned-constructors.cpp\",\n    \"BigSigned-conversions.cpp\",\n    \"BigSigned-divide.cpp\",\n    \"BigSigned-logic-operations.cpp\",\n    \"BigSigned-multiply.cpp\",\n    \"BigSigned-print.cpp\",\n    \"BigSigned-shifts.cpp\",\n    \"BigSigned-subtract.cpp\",\n    \"BigSigned-utilities.cpp\",\n    \"BigSigned.cpp\",\n    \"BigUnsigned-add.cpp\",\n    \"BigUnsigned-bit.cpp\",\n    \"BigUnsigned-chunk-operations.cpp\",\n    \"BigUnsigned-constructors.cpp\",\n    \"BigUnsigned-conversions.cpp\",\n    \"BigUnsigned-divide-naive.cpp\",\n    \"BigUnsigned-divide.cpp\",\n    \"BigUnsigned-logic-operations.cpp\",\n    \"BigUnsigned-multiply.cpp\",\n    \"BigUnsigned-print.cpp\",\n    \"BigUnsigned-shifts.cpp\",\n    \"BigUnsigned-subtract.cpp\",\n    \"BigUnsigned-utilities.cpp\",\n    \"ChunkSharedArray.cpp\",\n    \"UInt128.cpp\",\n    \"U8Data.cpp\",\n    \"F_DisplayException.cpp\",\n    \"macroAssert.cpp\",\n    \"F_GetPrime.cpp\",\n    \"MF_MemoryControl.cpp\",\n    \"cpp-allocation.cpp\",\n    \"basic-allocation.cpp\",\n    \"UInt32Set.cpp\",\n    \"DirectedGraph.cpp\",\n    \"md5.cpp\",\n    \"SHA256.cpp\",\n    \"galgas-random.cpp\",\n    \"execution-mode.cpp\",\n    \"filewrapper-utilities.cpp\",\n    \"Compiler.cpp\",\n    \"Lexique.cpp\",\n    \"Lexique-parsing.cpp\",\n    \"LocationInSource.cpp\",\n    \"SourceTextInString.cpp\",\n    \"GALGAS_TypeDescriptor.cpp\",\n    \"galgas-input-output.cpp\",\n    \"C_galgas_class_inspector.cpp\",\n    \"IssueWithFixIt.cpp\",\n    \"Enumerator_range.cpp\",\n    \"IndexingDictionary.cpp\",\n    \"IssueDescriptor.cpp\",\n    \"LexiqueIntrospection.cpp\",\n    \"AC_GALGAS_root.cpp\",\n    \"AC_GALGAS_reference_class.cpp\",\n    \"AC_GALGAS_enumAssociatedValues.cpp\",\n    \"AbstractPtrClass.cpp\",\n    \"AbstractStrongPtrClass.cpp\",\n    \"GGS_application.cpp\",\n    \"GGS_bigint.cpp\",\n    \"GGS_binaryset.cpp\",\n    \"GGS_bool.cpp\",\n    \"GGS_char.cpp\",\n    \"GGS_data.cpp\",\n    \"GGS_f64.cpp\",\n    \"GGS_filewrapper.cpp\",\n    \"GGS_location.cpp\",\n    \"GGS_s32.cpp\",\n    \"GGS_s64.cpp\",\n    \"GGS_string.cpp\",\n    \"GGS_string-getters.cpp\",\n    \"GGS_stringset.cpp\",\n    \"GGS_timer.cpp\",\n    \"GGS_u8.cpp\",\n    \"GGS_u16.cpp\",\n    \"GGS_u32.cpp\",\n    \"GGS_u64.cpp\"\n  ],\n  \"USER_LINK_OPTIONS\" : [") ;
-  UpEnumerator__5B_string_5D_ enumerator_54452 (constinArgument_TOOL_5F_LINK_5F_LIST) ;
-  while (enumerator_54452.hasCurrentObject ()) {
+  str0.appendCString ("    \"AbstractCommandLineOption.cpp\",\n    \"BoolCommandLineOption.cpp\",\n    \"UIntCommandLineOption.cpp\",\n    \"StringCommandLineOption.cpp\",\n    \"analyzeCommandLineOptions.cpp\",\n    \"F_mainForLIBPM.cpp\",\n    \"BinaryDecisionDiagram.cpp\",\n    \"BinaryDecisionDiagramRelationSingleType.cpp\",\n    \"BinaryDecisionDiagramRelationConfiguration.cpp\",\n    \"BinaryDecisionDiagramRelation.cpp\",\n    \"FileManager.cpp\",\n    \"AbstractFileHandle.cpp\",\n    \"TextFileWrite.cpp\",\n    \"HTMLFileWrite.cpp\",\n    \"BinaryFileWrite.cpp\",\n    \"AbstractOutputStream.cpp\",\n    \"ColoredConsole.cpp\",\n    \"ConsoleOut.cpp\",\n    \"utf32.cpp\",\n    \"String-class-getters.cpp\",\n    \"String-class.cpp\",\n    \"HTMLString.cpp\",\n    \"GALGAS_print.cpp\",\n    \"Timer.cpp\",\n    \"DateTime.cpp\",\n    \"PrologueEpilogue.cpp\",\n    \"SharedObject.cpp\",\n    \"BigSigned-add.cpp\",\n    \"BigSigned-bit.cpp\",\n    \"BigSigned-chunk-operations.cpp\",\n    \"BigSigned-constructors.cpp\",\n    \"BigSigned-conversions.cpp\",\n    \"BigSigned-divide.cpp\",\n    \"BigSigned-logic-operations.cpp\",\n    \"BigSigned-multiply.cpp\",\n    \"BigSigned-print.cpp\",\n    \"BigSigned-shifts.cpp\",\n    \"BigSigned-subtract.cpp\",\n    \"BigSigned-utilities.cpp\",\n    \"BigSigned.cpp\",\n    \"BigUnsigned-add.cpp\",\n    \"BigUnsigned-bit.cpp\",\n    \"BigUnsigned-chunk-operations.cpp\",\n    \"BigUnsigned-constructors.cpp\",\n    \"BigUnsigned-conversions.cpp\",\n    \"BigUnsigned-divide-naive.cpp\",\n    \"BigUnsigned-divide.cpp\",\n    \"BigUnsigned-logic-operations.cpp\",\n    \"BigUnsigned-multiply.cpp\",\n    \"BigUnsigned-print.cpp\",\n    \"BigUnsigned-shifts.cpp\",\n    \"BigUnsigned-subtract.cpp\",\n    \"BigUnsigned-utilities.cpp\",\n    \"ChunkSharedArray.cpp\",\n    \"UInt128.cpp\",\n    \"U8Data.cpp\",\n    \"F_DisplayException.cpp\",\n    \"macroAssert.cpp\",\n    \"F_GetPrime.cpp\",\n    \"MF_MemoryControl.cpp\",\n    \"cpp-allocation.cpp\",\n    \"basic-allocation.cpp\",\n    \"UInt32Set.cpp\",\n    \"DirectedGraph.cpp\",\n    \"md5.cpp\",\n    \"SHA256.cpp\",\n    \"galgas-random.cpp\",\n    \"execution-mode.cpp\",\n    \"filewrapper-utilities.cpp\",\n    \"Compiler.cpp\",\n    \"Lexique.cpp\",\n    \"Lexique-parsing.cpp\",\n    \"LocationInSource.cpp\",\n    \"SourceTextInString.cpp\",\n    \"GALGAS_TypeDescriptor.cpp\",\n    \"galgas-input-output.cpp\",\n    \"IssueWithFixIt.cpp\",\n    \"Enumerator_range.cpp\",\n    \"IndexingDictionary.cpp\",\n    \"IssueDescriptor.cpp\",\n    \"LexiqueIntrospection.cpp\",\n    \"AC_GALGAS_root.cpp\",\n    \"AC_GALGAS_reference_class.cpp\",\n    \"AC_GALGAS_enumAssociatedValues.cpp\",\n    \"AbstractPtrClass.cpp\",\n    \"AbstractStrongPtrClass.cpp\",\n    \"GGS_application.cpp\",\n    \"GGS_bigint.cpp\",\n    \"GGS_binaryset.cpp\",\n    \"GGS_bool.cpp\",\n    \"GGS_char.cpp\",\n    \"GGS_data.cpp\",\n    \"GGS_f64.cpp\",\n    \"GGS_filewrapper.cpp\",\n    \"GGS_location.cpp\",\n    \"GGS_s32.cpp\",\n    \"GGS_s64.cpp\",\n    \"GGS_string.cpp\",\n    \"GGS_string-getters.cpp\",\n    \"GGS_stringset.cpp\",\n    \"GGS_timer.cpp\",\n    \"GGS_u8.cpp\",\n    \"GGS_u16.cpp\",\n    \"GGS_u32.cpp\",\n    \"GGS_u64.cpp\"\n  ],\n  \"USER_LINK_OPTIONS\" : [") ;
+  UpEnumerator__5B_string_5D_ enumerator_54338 (constinArgument_TOOL_5F_LINK_5F_LIST) ;
+  while (enumerator_54338.hasCurrentObject ()) {
   str0.appendCString ("\n    \"") ;
-  str0.plusAssignOperation (enumerator_54452.current (HERE), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_54338.current (HERE), inCompiler COMMA_HERE) ;
   str0.appendCString ("\"") ;
-    enumerator_54452.gotoNextObject () ;
-    if (enumerator_54452.hasCurrentObject ()) {
+    enumerator_54338.gotoNextObject () ;
+    if (enumerator_54338.hasCurrentObject ()) {
     str0.appendCString (",") ;
     }
   }

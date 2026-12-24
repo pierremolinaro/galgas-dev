@@ -8,7 +8,6 @@
 #include "ConsoleOut.h"
 #include "analyzeCommandLineOptions.h"
 #include "execution-mode.h"
-#include "C_galgas_class_inspector.h"
 #include "IssueDescriptor.h"
 #include "all-predefined-types.h"
 

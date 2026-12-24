@@ -4570,8 +4570,6 @@ GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_PR
   str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/galgas-input-output.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
-  str0.appendCString ("/galgas/C_galgas_class_inspector.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/IssueWithFixIt.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/Enumerator_range.cpp\" />\n   <Unit filename=\"") ;

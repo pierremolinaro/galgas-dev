@@ -710,14 +710,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "C_galgas_class_inspector.h" },
-            {
-              "path": "C_galgas_class_inspector.cpp",
-              "target-membership": [
-                "galgas4/compile-sources",
-                "galgas4-debug/compile-sources",
-              ],
-            },
             { "path": "ComparisonKind.h" },
             { "path": "ComparisonResult.h" },
             { "path": "Compiler.h" },

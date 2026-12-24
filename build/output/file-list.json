@@ -127,7 +127,6 @@
     "SourceTextInString.cpp",
     "GALGAS_TypeDescriptor.cpp",
     "galgas-input-output.cpp",
-    "C_galgas_class_inspector.cpp",
     "IssueWithFixIt.cpp",
     "Enumerator_range.cpp",
     "IndexingDictionary.cpp",
