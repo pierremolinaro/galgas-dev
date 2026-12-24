@@ -494,16 +494,8 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::description (String & ioString,
+void GGS_#(!TYPE_IDENTIFIER)#::description (String &,
                                           const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<dict @#(!TYPE_IDENTIFIER)#: ") ;
-  if (isValid ()) {
-    ioString.appendSigned (count ()) ;
-    ioString.appendCString (" node(s)") ;
-  }else{
-    ioString.appendCString ("not built") ;
-  }
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------

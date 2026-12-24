@@ -691,21 +691,8 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
-#(                                       !^)#const int32_t #(
-if HAS_ASSOCIATED_VALUES then
-  )#inIndentation#(
-else
-  )#/* inIndentation */#(
-end
-)#) const {
-  ioString.appendCString ("<enum @#(!TYPE_NAME)#: ") ;
-  ioString.appendCString (gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [size_t (mEnum)]) ;
-#(
-if HAS_ASSOCIATED_VALUES then
-  )#  mAssociatedValues.description (ioString, inIndentation) ;\n#(
-end
-)#  ioString.appendCString (">") ;
+void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,
+#(                                       !^)#const int32_t) const {
 }
 
 #(if GENERATE_COMPARISON then

@@ -159,14 +159,9 @@ GGS__5B_u_36__34__5D_ GGS__5B_u_36__34__5D_::add_operation (const GGS__5B_u_36__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_u_36__34__5D_::description (String & ioString,
-                                         const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@u_36__34_], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
-}
+void GGS__5B_u_36__34__5D_::description (String &,
+                                         const int32_t) const {
+ }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -605,14 +600,9 @@ GGS__5B_stringString_5D_ GGS__5B_stringString_5D_::add_operation (const GGS__5B_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_stringString_5D_::description (String & ioString,
-                                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@stringString], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
-}
+void GGS__5B_stringString_5D_::description (String &,
+                                            const int32_t) const {
+ }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1194,14 +1184,9 @@ GGS__5B_string_5D_ GGS__5B_string_5D_::add_operation (const GGS__5B_string_5D_ &
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D_::description (String & ioString,
-                                      const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@string], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
-}
+void GGS__5B_string_5D_::description (String &,
+                                      const int32_t) const {
+ }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1613,17 +1598,8 @@ GGS_string GGS_lstring::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lstring::description (String & ioString,
-                               const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lstring:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_string.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lstring::description (String &,
+                               const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1741,14 +1717,9 @@ GGS__5B_lstring_5D_ GGS__5B_lstring_5D_::add_operation (const GGS__5B_lstring_5D
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_lstring_5D_::description (String & ioString,
-                                       const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@lstring], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
-}
+void GGS__5B_lstring_5D_::description (String &,
+                                       const int32_t) const {
+ }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2187,14 +2158,9 @@ GGS__5B_u_33__32__5D_ GGS__5B_u_33__32__5D_::add_operation (const GGS__5B_u_33__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_u_33__32__5D_::description (String & ioString,
-                                         const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@u_33__32_], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
-}
+void GGS__5B_u_33__32__5D_::description (String &,
+                                         const int32_t) const {
+ }
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2632,17 +2598,8 @@ GGS_string GGS_lbool::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lbool::description (String & ioString,
-                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lbool:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_bool.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lbool::description (String &,
+                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2746,17 +2703,8 @@ GGS_string GGS_lbigint::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lbigint::description (String & ioString,
-                               const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lbigint:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_bigint.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lbigint::description (String &,
+                               const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2860,17 +2808,8 @@ GGS_string GGS_lchar::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lchar::description (String & ioString,
-                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lchar:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_char.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lchar::description (String &,
+                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2974,17 +2913,8 @@ GGS_string GGS_lf_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lf_36__34_::description (String & ioString,
-                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lf64:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_f_36__34_.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lf_36__34_::description (String &,
+                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3088,17 +3018,8 @@ GGS_string GGS_ls_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ls_33__32_::description (String & ioString,
-                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @ls32:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_s_33__32_.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_ls_33__32_::description (String &,
+                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3202,17 +3123,8 @@ GGS_string GGS_ls_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ls_36__34_::description (String & ioString,
-                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @ls64:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_s_36__34_.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_ls_36__34_::description (String &,
+                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3316,17 +3228,8 @@ GGS_string GGS_lu_33__32_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lu_33__32_::description (String & ioString,
-                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lu32:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_u_33__32_.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lu_33__32_::description (String &,
+                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3430,17 +3333,8 @@ GGS_string GGS_lu_36__34_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_lu_36__34_::description (String & ioString,
-                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @lu64:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_u_36__34_.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_location.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_lu_36__34_::description (String &,
+                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3544,17 +3438,8 @@ GGS_string GGS_range::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_range::description (String & ioString,
-                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @range:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_start.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_length.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_range::description (String &,
+                              const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4249,23 +4134,8 @@ GGS_string GGS_bigint_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bigint_3F_::description (String & ioString,
-                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
-  switch (mState) {
-  case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
-    break ;
-  case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
-    break ;
-  case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
-    break ;
-  }
-  ioString.appendCString (">") ;
+void GGS_bigint_3F_::description (String &,
+                                  const int32_t) const {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4369,17 +4239,8 @@ GGS_string GGS_stringString::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_stringString::description (String & ioString,
-                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @stringString:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-    mProperty_left.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_right.description (ioString, inIndentation+1) ;
-  }
-  ioString.appendCString (">") ;
+void GGS_stringString::description (String &,
+                                    const int32_t) const {
 }
 
 //--- START OF USER ZONE 2

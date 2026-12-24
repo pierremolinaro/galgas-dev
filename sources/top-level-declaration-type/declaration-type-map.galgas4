@@ -1446,59 +1446,8 @@ end
 
 )#//--------------------------------------------------------------------------------------------------
 
-static void GGS_#(!TYPE_IDENTIFIER)#_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-#(
-for property in PROPERTY_LIST do
-)#    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("#(!property.name.string)#:") ;
-    inArray (i COMMA_HERE)->mProperty_#(!property.name.string.identifierRepresentation)#.description (ioString, inIndentation + 1) ;
-#(end
-)#  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_#(!TYPE_IDENTIFIER)#::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @#(!TYPE_IDENTIFIER)#") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> array = sortedInfoArray () ;
-    GGS_#(!TYPE_IDENTIFIER)#_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_#(!TYPE_IDENTIFIER)#_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
+void GGS_#(!TYPE_IDENTIFIER)#::description (String &,
+                                          const int32_t) const {
 }
 
 #(if GENERATE_COMPARISON then

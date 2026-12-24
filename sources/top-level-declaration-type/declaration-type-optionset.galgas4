@@ -524,20 +524,8 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::operator_tilde (UNUSED_LOCATI
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
+void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,
                               #(!^)#const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<optionset @#(!TYPE_NAME)#:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-#(
-for mValue in SLOT_LIST do (idx)
-   )#    if ((mFlags & (uint64_t (1) << #(!idx.string)#)) != 0) {\n#(
-   )#      ioString.appendCString (" #(!mValue.string)#") ;\n#(
-   )#    }\n#(
-end
-)#  }
-  ioString.appendCString (">") ;
 }
 
 """

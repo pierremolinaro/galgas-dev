@@ -581,19 +581,8 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String & ioString,
-                              #(!^)#const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @#(!TYPE_NAME)#:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
-  }else{
-#(
-for property in PROPERTY_LIST
-  do)#    mProperty_#(!property.name.string.identifierRepresentation)#.description (ioString, inIndentation+1) ;\n#(
-  between )#    ioString.appendCString (", ") ;\n#(
-end
-)#  }
-  ioString.appendCString (">") ;
+void GGS_#(!TYPE_IDENTIFIER)#::description (#(?^)#String &,
+                              #(!^)#const int32_t) const {
 }
 
 """
