@@ -4342,7 +4342,7 @@ class cPtr_routineImplementationForGeneration : public cPtr_routinePrototypeDecl
 //   enum equatableComparableExtension
 //--------------------------------------------------------------------------------------------------
 
-class GGS_equatableComparableExtension final : public AC_GALGAS_root {
+class GGS_equatableComparableExtension final {
 //--------------------------------- Default constructor
   public: GGS_equatableComparableExtension (void) ;
 
@@ -4359,11 +4359,11 @@ class GGS_equatableComparableExtension final : public AC_GALGAS_root {
 //--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
   }
 
@@ -4484,7 +4484,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_
 // Phase 1: equatableExtensionMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_equatableExtensionMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_equatableExtensionMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_equatableExtensionMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -4516,9 +4516,9 @@ class GGS_equatableExtensionMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 

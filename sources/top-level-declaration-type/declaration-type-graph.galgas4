@@ -616,26 +616,26 @@ private func graphTypeHeader1 (@string TYPE_NAME,
 //#(!" Phase 1: @" + TYPE_NAME + " graph")#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# final {
 //--- Private Data member
   private: class SharedGraph_#(!TYPE_IDENTIFIER)# * mSharedGraph ;
 
 //--- Default constructor
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
+//--- Destructor
+  public: ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
 //--- count
   public: uint32_t count (void) const ;
 
 //--- isValid
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return mSharedGraph != nullptr ;
   }
 
 //--- drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 //--- Handle copy
   public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
@@ -1000,7 +1000,6 @@ String SharedGraph_#(!TYPE_IDENTIFIER)#::internalDescription (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
-AC_GALGAS_root (),
 mSharedGraph (nullptr) {
 }
 
@@ -1013,7 +1012,6 @@ GGS_#(!TYPE_IDENTIFIER)#::~ GGS_#(!TYPE_IDENTIFIER)# (void) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
-AC_GALGAS_root (),
 mSharedGraph (nullptr) {
   macroAssignSharedObject (mSharedGraph, inSource.mSharedGraph) ;
 }

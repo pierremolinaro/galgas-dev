@@ -65,7 +65,7 @@ class UpEnumerator__5B_actualParameterAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_actualParameterAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_actualParameterAST> mSharedArray ;
   private: bool mIsValid ;
@@ -86,9 +86,9 @@ class GGS__5B_actualParameterAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -336,7 +336,7 @@ class UpEnumerator__5B_semanticInstructionForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_semanticInstructionForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_semanticInstructionForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -357,9 +357,9 @@ class GGS__5B_semanticInstructionForGeneration_5D_ final : public AC_GALGAS_root
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -597,7 +597,7 @@ class UpEnumerator__5B_actualParameterForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_actualParameterForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_actualParameterForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -618,9 +618,9 @@ class GGS__5B_actualParameterForGeneration_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -765,7 +765,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterForGene
 //   enum unifiedTypeMapEntry
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMapEntry final : public AC_GALGAS_root {
+class GGS_unifiedTypeMapEntry final {
 //--------------------------------- Default constructor
   public: GGS_unifiedTypeMapEntry (void) ;
 
@@ -784,11 +784,11 @@ class GGS_unifiedTypeMapEntry final : public AC_GALGAS_root {
   public: void getAssociatedValuesFor_element (class GGS_unifiedTypeMapElementClass & out_weakElement) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -1001,7 +1001,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E
 // Phase 1: unifiedTypeMapEntry.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_unifiedTypeMapEntry_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_unifiedTypeMapEntry_2E_element mValue ;
   private: OptionalState mState ;
@@ -1033,9 +1033,9 @@ class GGS_unifiedTypeMapEntry_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1121,7 +1121,7 @@ class UpEnumerator__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_GALGAS_root {
+class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_abstractSyntaxInstructionForGrammarAnalysis> mSharedArray ;
   private: bool mIsValid ;
@@ -1142,9 +1142,9 @@ class GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ final : public AC_
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1637,7 +1637,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
 //   enum fixitElementAST
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementAST final : public AC_GALGAS_root {
+class GGS_fixitElementAST final {
 //--------------------------------- Default constructor
   public: GGS_fixitElementAST (void) ;
 
@@ -1663,11 +1663,11 @@ class GGS_fixitElementAST final : public AC_GALGAS_root {
                                                          class GGS_location & out_errorLocation) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -1824,7 +1824,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fix
 // Phase 1: fixitElementAST.fixItInsertAfter? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
+class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ {
 //--------------------------------- Private property
   private: GGS_fixitElementAST_2E_fixItInsertAfter mValue ;
   private: OptionalState mState ;
@@ -1856,9 +1856,9 @@ class GGS_fixitElementAST_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1964,7 +1964,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fix
 // Phase 1: fixitElementAST.fixItInsertBefore? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
+class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ {
 //--------------------------------- Private property
   private: GGS_fixitElementAST_2E_fixItInsertBefore mValue ;
   private: OptionalState mState ;
@@ -1996,9 +1996,9 @@ class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2104,7 +2104,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fix
 // Phase 1: fixitElementAST.fixItReplace? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
+class GGS_fixitElementAST_2E_fixItReplace_3F_ {
 //--------------------------------- Private property
   private: GGS_fixitElementAST_2E_fixItReplace mValue ;
   private: OptionalState mState ;
@@ -2136,9 +2136,9 @@ class GGS_fixitElementAST_2E_fixItReplace_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2222,7 +2222,7 @@ class UpEnumerator__5B_fixitElementAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_fixitElementAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_fixitElementAST> mSharedArray ;
   private: bool mIsValid ;
@@ -2243,9 +2243,9 @@ class GGS__5B_fixitElementAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2408,7 +2408,7 @@ class UpEnumerator_unifiedTypeMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMap final : public AC_GALGAS_root {
+class GGS_unifiedTypeMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_unifiedTypeMap_2E_element>> mSharedRoot ;
@@ -2416,8 +2416,8 @@ class GGS_unifiedTypeMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_unifiedTypeMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_unifiedTypeMap (void) ;
+//--- Destructor
+  public: ~ GGS_unifiedTypeMap (void) ;
 
 //--- Handle copy
   public: GGS_unifiedTypeMap (const GGS_unifiedTypeMap & inSource) ;
@@ -2427,10 +2427,10 @@ class GGS_unifiedTypeMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -2542,7 +2542,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticEx
 //   enum fixitElementForGeneration
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementForGeneration final : public AC_GALGAS_root {
+class GGS_fixitElementForGeneration final {
 //--------------------------------- Default constructor
   public: GGS_fixitElementForGeneration (void) ;
 
@@ -2565,11 +2565,11 @@ class GGS_fixitElementForGeneration final : public AC_GALGAS_root {
   public: void getAssociatedValuesFor_fixItInsertAfter (class GGS_semanticExpressionForGeneration & out_exp) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -2709,7 +2709,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGenerat
 // Phase 1: fixitElementForGeneration.fixItInsertAfter? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_root {
+class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ {
 //--------------------------------- Private property
   private: GGS_fixitElementForGeneration_2E_fixItInsertAfter mValue ;
   private: OptionalState mState ;
@@ -2741,9 +2741,9 @@ class GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ : public AC_GALGAS_r
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2838,7 +2838,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGenerat
 // Phase 1: fixitElementForGeneration.fixItInsertBefore? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_root {
+class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ {
 //--------------------------------- Private property
   private: GGS_fixitElementForGeneration_2E_fixItInsertBefore mValue ;
   private: OptionalState mState ;
@@ -2870,9 +2870,9 @@ class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ : public AC_GALGAS_
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2967,7 +2967,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGenerat
 // Phase 1: fixitElementForGeneration.fixItReplace? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root {
+class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ {
 //--------------------------------- Private property
   private: GGS_fixitElementForGeneration_2E_fixItReplace mValue ;
   private: OptionalState mState ;
@@ -2999,9 +2999,9 @@ class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ : public AC_GALGAS_root 
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3085,7 +3085,7 @@ class UpEnumerator__5B_fixitElementForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_fixitElementForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_fixitElementForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -3106,9 +3106,9 @@ class GGS__5B_fixitElementForGeneration_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3402,7 +3402,7 @@ class UpEnumerator__5B_formalParameterSignatureElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_formalParameterSignatureElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_formalParameterSignatureElement> mSharedArray ;
   private: bool mIsValid ;
@@ -3423,9 +3423,9 @@ class GGS__5B_formalParameterSignatureElement_5D_ final : public AC_GALGAS_root 
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3526,7 +3526,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterSig
 //   enum formalArgumentPassingModeAST
 //--------------------------------------------------------------------------------------------------
 
-class GGS_formalArgumentPassingModeAST final : public AC_GALGAS_root {
+class GGS_formalArgumentPassingModeAST final {
 //--------------------------------- Default constructor
   public: GGS_formalArgumentPassingModeAST (void) ;
 
@@ -3545,11 +3545,11 @@ class GGS_formalArgumentPassingModeAST final : public AC_GALGAS_root {
 //--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
   }
 
@@ -3797,7 +3797,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
 //   enum opAssignmentOperator
 //--------------------------------------------------------------------------------------------------
 
-class GGS_opAssignmentOperator final : public AC_GALGAS_root {
+class GGS_opAssignmentOperator final {
 //--------------------------------- Default constructor
   public: GGS_opAssignmentOperator (void) ;
 
@@ -3819,11 +3819,11 @@ class GGS_opAssignmentOperator final : public AC_GALGAS_root {
 //--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
   }
 
@@ -4358,7 +4358,7 @@ void callExtensionMethod_analyzeSDT (class cPtr_abstractGrammarInstructionSyntax
 //   enum selfAvailability
 //--------------------------------------------------------------------------------------------------
 
-class GGS_selfAvailability final : public AC_GALGAS_root {
+class GGS_selfAvailability final {
 //--------------------------------- Default constructor
   public: GGS_selfAvailability (void) ;
 
@@ -4378,11 +4378,11 @@ class GGS_selfAvailability final : public AC_GALGAS_root {
                                                  class GGS_selfMutability & out_selfMutability) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -4800,7 +4800,7 @@ class UpEnumerator_filewrapperMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapperMap final : public AC_GALGAS_root {
+class GGS_filewrapperMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_filewrapperMap_2E_element>> mSharedRoot ;
@@ -4808,8 +4808,8 @@ class GGS_filewrapperMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_filewrapperMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_filewrapperMap (void) ;
+//--- Destructor
+  public: ~ GGS_filewrapperMap (void) ;
 
 //--- Handle copy
   public: GGS_filewrapperMap (const GGS_filewrapperMap & inSource) ;
@@ -4819,10 +4819,10 @@ class GGS_filewrapperMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -5033,7 +5033,7 @@ class UpEnumerator_functionMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_functionMap final : public AC_GALGAS_root {
+class GGS_functionMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_functionMap_2E_element>> mSharedRoot ;
@@ -5041,8 +5041,8 @@ class GGS_functionMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_functionMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_functionMap (void) ;
+//--- Destructor
+  public: ~ GGS_functionMap (void) ;
 
 //--- Handle copy
   public: GGS_functionMap (const GGS_functionMap & inSource) ;
@@ -5052,10 +5052,10 @@ class GGS_functionMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -5241,7 +5241,7 @@ class UpEnumerator_globalConstantMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_globalConstantMap final : public AC_GALGAS_root {
+class GGS_globalConstantMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_globalConstantMap_2E_element>> mSharedRoot ;
@@ -5249,8 +5249,8 @@ class GGS_globalConstantMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_globalConstantMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_globalConstantMap (void) ;
+//--- Destructor
+  public: ~ GGS_globalConstantMap (void) ;
 
 //--- Handle copy
   public: GGS_globalConstantMap (const GGS_globalConstantMap & inSource) ;
@@ -5260,10 +5260,10 @@ class GGS_globalConstantMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -5435,7 +5435,7 @@ class UpEnumerator_grammarMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_grammarMap final : public AC_GALGAS_root {
+class GGS_grammarMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_grammarMap_2E_element>> mSharedRoot ;
@@ -5443,8 +5443,8 @@ class GGS_grammarMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_grammarMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_grammarMap (void) ;
+//--- Destructor
+  public: ~ GGS_grammarMap (void) ;
 
 //--- Handle copy
   public: GGS_grammarMap (const GGS_grammarMap & inSource) ;
@@ -5454,10 +5454,10 @@ class GGS_grammarMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -5652,7 +5652,7 @@ class UpEnumerator_lexiqueComponentMapForSemanticAnalysis final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
+class GGS_lexiqueComponentMapForSemanticAnalysis final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_lexiqueComponentMapForSemanticAnalysis_2E_element>> mSharedRoot ;
@@ -5660,8 +5660,8 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_lexiqueComponentMapForSemanticAnalysis (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_lexiqueComponentMapForSemanticAnalysis (void) ;
+//--- Destructor
+  public: ~ GGS_lexiqueComponentMapForSemanticAnalysis (void) ;
 
 //--- Handle copy
   public: GGS_lexiqueComponentMapForSemanticAnalysis (const GGS_lexiqueComponentMapForSemanticAnalysis & inSource) ;
@@ -5671,10 +5671,10 @@ class GGS_lexiqueComponentMapForSemanticAnalysis final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -5888,7 +5888,7 @@ class UpEnumerator_syntaxComponentMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_syntaxComponentMap final : public AC_GALGAS_root {
+class GGS_syntaxComponentMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_syntaxComponentMap_2E_element>> mSharedRoot ;
@@ -5896,8 +5896,8 @@ class GGS_syntaxComponentMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_syntaxComponentMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_syntaxComponentMap (void) ;
+//--- Destructor
+  public: ~ GGS_syntaxComponentMap (void) ;
 
 //--- Handle copy
   public: GGS_syntaxComponentMap (const GGS_syntaxComponentMap & inSource) ;
@@ -5907,10 +5907,10 @@ class GGS_syntaxComponentMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -6104,7 +6104,7 @@ class UpEnumerator__5B_projectBuildOption_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
+class GGS__5B_projectBuildOption_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_projectBuildOption> mSharedArray ;
   private: bool mIsValid ;
@@ -6125,9 +6125,9 @@ class GGS__5B_projectBuildOption_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -6281,7 +6281,7 @@ class UpEnumerator__5B_projectBuildSource_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
+class GGS__5B_projectBuildSource_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_projectBuildSource> mSharedArray ;
   private: bool mIsValid ;
@@ -6302,9 +6302,9 @@ class GGS__5B_projectBuildSource_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -6461,7 +6461,7 @@ class UpEnumerator_lexicalStyleMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalStyleMap final : public AC_GALGAS_root {
+class GGS_lexicalStyleMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_lexicalStyleMap_2E_element>> mSharedRoot ;
@@ -6469,8 +6469,8 @@ class GGS_lexicalStyleMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_lexicalStyleMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_lexicalStyleMap (void) ;
+//--- Destructor
+  public: ~ GGS_lexicalStyleMap (void) ;
 
 //--- Handle copy
   public: GGS_lexicalStyleMap (const GGS_lexicalStyleMap & inSource) ;
@@ -6480,10 +6480,10 @@ class GGS_lexicalStyleMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -6602,14 +6602,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap ;
 // Phase 1: optionset @projectTargets
 //--------------------------------------------------------------------------------------------------
 
-class GGS_projectTargets final : public AC_GALGAS_root {
+class GGS_projectTargets final {
 //--------------------------------- Properties
   private: uint64_t mFlags ;
   private: bool mIsValid ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_projectTargets (void) ;
@@ -6961,7 +6961,7 @@ class UpEnumerator_internalRoutineMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_internalRoutineMap final : public AC_GALGAS_root {
+class GGS_internalRoutineMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_internalRoutineMap_2E_element>> mSharedRoot ;
@@ -6969,8 +6969,8 @@ class GGS_internalRoutineMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_internalRoutineMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_internalRoutineMap (void) ;
+//--- Destructor
+  public: ~ GGS_internalRoutineMap (void) ;
 
 //--- Handle copy
   public: GGS_internalRoutineMap (const GGS_internalRoutineMap & inSource) ;
@@ -6980,10 +6980,10 @@ class GGS_internalRoutineMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -7453,7 +7453,7 @@ class UpEnumerator__5B_overrideKind_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
+class GGS__5B_overrideKind_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_overrideKind> mSharedArray ;
   private: bool mIsValid ;
@@ -7474,9 +7474,9 @@ class GGS__5B_overrideKind_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -7630,7 +7630,7 @@ class UpEnumerator__5B_scopeLocalVarMap_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
+class GGS__5B_scopeLocalVarMap_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_scopeLocalVarMap> mSharedArray ;
   private: bool mIsValid ;
@@ -7651,9 +7651,9 @@ class GGS__5B_scopeLocalVarMap_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -7819,7 +7819,7 @@ class UpEnumerator_scopeLocalVarMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
+class GGS_scopeLocalVarMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_scopeLocalVarMap_2E_element>> mSharedRoot ;
@@ -7827,8 +7827,8 @@ class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_scopeLocalVarMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_scopeLocalVarMap (void) ;
+//--- Destructor
+  public: ~ GGS_scopeLocalVarMap (void) ;
 
 //--- Handle copy
   public: GGS_scopeLocalVarMap (const GGS_scopeLocalVarMap & inSource) ;
@@ -7838,10 +7838,10 @@ class GGS_scopeLocalVarMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -9008,7 +9008,7 @@ class UpEnumerator__5B_semanticInstructionAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_semanticInstructionAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_semanticInstructionAST> mSharedArray ;
   private: bool mIsValid ;
@@ -9029,9 +9029,9 @@ class GGS__5B_semanticInstructionAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -9353,7 +9353,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
 //   enum methodKind
 //--------------------------------------------------------------------------------------------------
 
-class GGS_methodKind final : public AC_GALGAS_root {
+class GGS_methodKind final {
 //--------------------------------- Default constructor
   public: GGS_methodKind (void) ;
 
@@ -9370,11 +9370,11 @@ class GGS_methodKind final : public AC_GALGAS_root {
 //--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
   }
 
@@ -9475,7 +9475,7 @@ class UpEnumerator__5B_CommaSeparatedExpressionElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_CommaSeparatedExpressionElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_CommaSeparatedExpressionElement> mSharedArray ;
   private: bool mIsValid ;
@@ -9496,9 +9496,9 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final : public AC_GALGAS_root 
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -9599,7 +9599,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpr
 //   enum ifExpressionKind
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifExpressionKind final : public AC_GALGAS_root {
+class GGS_ifExpressionKind final {
 //--------------------------------- Default constructor
   public: GGS_ifExpressionKind (void) ;
 
@@ -9624,11 +9624,11 @@ class GGS_ifExpressionKind final : public AC_GALGAS_root {
                                                  class GGS_lstring & out_typeName) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -9816,7 +9816,7 @@ class UpEnumerator__5B_ifTestForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_ifTestForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_ifTestForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -9837,9 +9837,9 @@ class GGS__5B_ifTestForGeneration_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -9940,7 +9940,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ifTestForGeneratio
 //   enum ifTestForGeneration
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifTestForGeneration final : public AC_GALGAS_root {
+class GGS_ifTestForGeneration final {
 //--------------------------------- Default constructor
   public: GGS_ifTestForGeneration (void) ;
 
@@ -9968,11 +9968,11 @@ class GGS_ifTestForGeneration final : public AC_GALGAS_root {
                                                    class GGS_unifiedTypeMapEntry & out_targetType) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -10153,7 +10153,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E
 // Phase 1: ifTestForGeneration.letVarExp? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
+class GGS_ifTestForGeneration_2E_letVarExp_3F_ {
 //--------------------------------- Private property
   private: GGS_ifTestForGeneration_2E_letVarExp mValue ;
   private: OptionalState mState ;
@@ -10185,9 +10185,9 @@ class GGS_ifTestForGeneration_2E_letVarExp_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -10315,7 +10315,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E
 // Phase 1: ifTestForGeneration.optionalExp? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
+class GGS_ifTestForGeneration_2E_optionalExp_3F_ {
 //--------------------------------- Private property
   private: GGS_ifTestForGeneration_2E_optionalExp mValue ;
   private: OptionalState mState ;
@@ -10347,9 +10347,9 @@ class GGS_ifTestForGeneration_2E_optionalExp_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -10444,7 +10444,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E
 // Phase 1: ifTestForGeneration.regular? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
+class GGS_ifTestForGeneration_2E_regular_3F_ {
 //--------------------------------- Private property
   private: GGS_ifTestForGeneration_2E_regular mValue ;
   private: OptionalState mState ;
@@ -10476,9 +10476,9 @@ class GGS_ifTestForGeneration_2E_regular_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -10669,7 +10669,7 @@ class UpEnumerator__5B_forInstructionEnumeratedObjectElementAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_forInstructionEnumeratedObjectElementAST> mSharedArray ;
   private: bool mIsValid ;
@@ -10690,9 +10690,9 @@ class GGS__5B_forInstructionEnumeratedObjectElementAST_5D_ final : public AC_GAL
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -10932,7 +10932,7 @@ class UpEnumerator__5B_forInstructionEnumeratedObjectAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_forInstructionEnumeratedObjectAST> mSharedArray ;
   private: bool mIsValid ;
@@ -10953,9 +10953,9 @@ class GGS__5B_forInstructionEnumeratedObjectAST_5D_ final : public AC_GALGAS_roo
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -11266,7 +11266,7 @@ class UpEnumerator__5B_localConstant_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
+class GGS__5B_localConstant_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_localConstant> mSharedArray ;
   private: bool mIsValid ;
@@ -11287,9 +11287,9 @@ class GGS__5B_localConstant_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -11503,26 +11503,26 @@ void callExtensionMethod_analyzeEnumeration (class cPtr_abstractEnumeratedCollec
 // Phase 1: @usefulEntitiesGraph graph
 //--------------------------------------------------------------------------------------------------
 
-class GGS_usefulEntitiesGraph final : public AC_GALGAS_root {
+class GGS_usefulEntitiesGraph final {
 //--- Private Data member
   private: class SharedGraph_usefulEntitiesGraph * mSharedGraph ;
 
 //--- Default constructor
   public: GGS_usefulEntitiesGraph (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_usefulEntitiesGraph (void) ;
+//--- Destructor
+  public: ~ GGS_usefulEntitiesGraph (void) ;
 
 //--- count
   public: uint32_t count (void) const ;
 
 //--- isValid
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return mSharedGraph != nullptr ;
   }
 
 //--- drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 //--- Handle copy
   public: GGS_usefulEntitiesGraph (const GGS_usefulEntitiesGraph & inSource) ;
@@ -11973,7 +11973,7 @@ class UpEnumerator__5B_forInstructionEnumeratedObjectForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_forInstructionEnumeratedObjectForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -11994,9 +11994,9 @@ class GGS__5B_forInstructionEnumeratedObjectForGeneration_5D_ final : public AC_
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -12367,7 +12367,7 @@ class UpEnumerator__5B_switchBranchAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_switchBranchAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_switchBranchAST> mSharedArray ;
   private: bool mIsValid ;
@@ -12388,9 +12388,9 @@ class GGS__5B_switchBranchAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -12544,7 +12544,7 @@ class UpEnumerator__5B_switchExtractedValuesAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_switchExtractedValuesAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_switchExtractedValuesAST> mSharedArray ;
   private: bool mIsValid ;
@@ -12565,9 +12565,9 @@ class GGS__5B_switchExtractedValuesAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -12904,7 +12904,7 @@ class UpEnumerator__5B_switchBranchForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_switchBranchForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_switchBranchForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -12925,9 +12925,9 @@ class GGS__5B_switchBranchForGeneration_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -13081,7 +13081,7 @@ class UpEnumerator__5B_extractedAssociatedValueForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_extractedAssociatedValueForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_extractedAssociatedValueForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -13102,9 +13102,9 @@ class GGS__5B_extractedAssociatedValueForGeneration_5D_ final : public AC_GALGAS
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -14155,7 +14155,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
 //   enum assignmentSupplementAST
 //--------------------------------------------------------------------------------------------------
 
-class GGS_assignmentSupplementAST final : public AC_GALGAS_root {
+class GGS_assignmentSupplementAST final {
 //--------------------------------- Default constructor
   public: GGS_assignmentSupplementAST (void) ;
 
@@ -14177,11 +14177,11 @@ class GGS_assignmentSupplementAST final : public AC_GALGAS_root {
                                                 class GGS_location & out_errorLocation) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -14312,7 +14312,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAS
 // Phase 1: assignmentSupplementAST.property? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
+class GGS_assignmentSupplementAST_2E_property_3F_ {
 //--------------------------------- Private property
   private: GGS_assignmentSupplementAST_2E_property mValue ;
   private: OptionalState mState ;
@@ -14344,9 +14344,9 @@ class GGS_assignmentSupplementAST_2E_property_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -14430,7 +14430,7 @@ class UpEnumerator__5B_actualOutputArgumentAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_actualOutputArgumentAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_actualOutputArgumentAST> mSharedArray ;
   private: bool mIsValid ;
@@ -14451,9 +14451,9 @@ class GGS__5B_actualOutputArgumentAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -14629,7 +14629,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAS
 // Phase 1: assignmentSupplementAST.subcript? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
+class GGS_assignmentSupplementAST_2E_subcript_3F_ {
 //--------------------------------- Private property
   private: GGS_assignmentSupplementAST_2E_subcript mValue ;
   private: OptionalState mState ;
@@ -14661,9 +14661,9 @@ class GGS_assignmentSupplementAST_2E_subcript_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -14833,7 +14833,7 @@ class UpEnumerator__5B_collectionValueElementForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_collectionValueElementForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_collectionValueElementForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -14854,9 +14854,9 @@ class GGS__5B_collectionValueElementForGeneration_5D_ final : public AC_GALGAS_r
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -15085,7 +15085,7 @@ class UpEnumerator__5B_semanticExpressionForGeneration_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_semanticExpressionForGeneration_5D_ final : public AC_GALGAS_root {
+class GGS__5B_semanticExpressionForGeneration_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_semanticExpressionForGeneration> mSharedArray ;
   private: bool mIsValid ;
@@ -15106,9 +15106,9 @@ class GGS__5B_semanticExpressionForGeneration_5D_ final : public AC_GALGAS_root 
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 

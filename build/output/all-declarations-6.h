@@ -293,7 +293,7 @@ class UpEnumerator_nonterminalSymbolLabelMapForGrammarAnalysis final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalSymbolLabelMapForGrammarAnalysis final : public AC_GALGAS_root {
+class GGS_nonterminalSymbolLabelMapForGrammarAnalysis final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element>> mSharedRoot ;
@@ -301,8 +301,8 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis final : public AC_GALGAS_r
 //--- Default constructor
   public: GGS_nonterminalSymbolLabelMapForGrammarAnalysis (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_nonterminalSymbolLabelMapForGrammarAnalysis (void) ;
+//--- Destructor
+  public: ~ GGS_nonterminalSymbolLabelMapForGrammarAnalysis (void) ;
 
 //--- Handle copy
   public: GGS_nonterminalSymbolLabelMapForGrammarAnalysis (const GGS_nonterminalSymbolLabelMapForGrammarAnalysis & inSource) ;
@@ -312,10 +312,10 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis final : public AC_GALGAS_r
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -509,7 +509,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalSymbolMapFo
 // Phase 1: nonTerminalSymbolMapForGrammarAnalysis.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element mValue ;
   private: OptionalState mState ;
@@ -541,9 +541,9 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ : public AC_GALG
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1155,7 +1155,7 @@ class UpEnumerator_unusedNonTerminalSymbolMapForGrammarAnalysis final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis final : public AC_GALGAS_root {
+class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element>> mSharedRoot ;
@@ -1163,8 +1163,8 @@ class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis final : public AC_GALGAS_
 //--- Default constructor
   public: GGS_unusedNonTerminalSymbolMapForGrammarAnalysis (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_unusedNonTerminalSymbolMapForGrammarAnalysis (void) ;
+//--- Destructor
+  public: ~ GGS_unusedNonTerminalSymbolMapForGrammarAnalysis (void) ;
 
 //--- Handle copy
   public: GGS_unusedNonTerminalSymbolMapForGrammarAnalysis (const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis & inSource) ;
@@ -1174,10 +1174,10 @@ class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis final : public AC_GALGAS_
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -1355,7 +1355,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbo
 // Phase 1: unusedNonTerminalSymbolMapForGrammarAnalysis.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element mValue ;
   private: OptionalState mState ;
@@ -1387,9 +1387,9 @@ class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ : public A
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1495,7 +1495,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalSymbolLabel
 // Phase 1: nonterminalSymbolLabelMapForGrammarAnalysis.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element mValue ;
   private: OptionalState mState ;
@@ -1527,9 +1527,9 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element_3F_ : public AC
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1785,7 +1785,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForG
 // Phase 1: terminalSymbolsMapForGrammarAnalysis.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_terminalSymbolsMapForGrammarAnalysis_2E_element mValue ;
   private: OptionalState mState ;
@@ -1817,9 +1817,9 @@ class GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ : public AC_GALGAS
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2054,7 +2054,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionKind_2E_le
 // Phase 1: ifExpressionKind.letVarExp? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifExpressionKind_2E_letVarExp_3F_ : public AC_GALGAS_root {
+class GGS_ifExpressionKind_2E_letVarExp_3F_ {
 //--------------------------------- Private property
   private: GGS_ifExpressionKind_2E_letVarExp mValue ;
   private: OptionalState mState ;
@@ -2086,9 +2086,9 @@ class GGS_ifExpressionKind_2E_letVarExp_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2194,7 +2194,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionKind_2E_re
 // Phase 1: ifExpressionKind.regularExp? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ifExpressionKind_2E_regularExp_3F_ : public AC_GALGAS_root {
+class GGS_ifExpressionKind_2E_regularExp_3F_ {
 //--------------------------------- Private property
   private: GGS_ifExpressionKind_2E_regularExp mValue ;
   private: OptionalState mState ;
@@ -2226,9 +2226,9 @@ class GGS_ifExpressionKind_2E_regularExp_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2626,7 +2626,7 @@ class UpEnumerator__5B_collectionValueElementAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_collectionValueElementAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_collectionValueElementAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_collectionValueElementAST> mSharedArray ;
   private: bool mIsValid ;
@@ -2647,9 +2647,9 @@ class GGS__5B_collectionValueElementAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -7875,7 +7875,7 @@ class cPtr_subExpressionNoOverflowAST : public cPtr_semanticExpressionAST {
 //   enum binaryOperator
 //--------------------------------------------------------------------------------------------------
 
-class GGS_binaryOperator final : public AC_GALGAS_root {
+class GGS_binaryOperator final {
 //--------------------------------- Default constructor
   public: GGS_binaryOperator (void) ;
 
@@ -7904,11 +7904,11 @@ class GGS_binaryOperator final : public AC_GALGAS_root {
 //--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
   }
 
@@ -9565,7 +9565,7 @@ class cPtr_tildeExpressionForGeneration : public cPtr_semanticExpressionForGener
 //   enum comparison
 //--------------------------------------------------------------------------------------------------
 
-class GGS_comparison final : public AC_GALGAS_root {
+class GGS_comparison final {
 //--------------------------------- Default constructor
   public: GGS_comparison (void) ;
 
@@ -9588,11 +9588,11 @@ class GGS_comparison final : public AC_GALGAS_root {
 //--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
   }
 

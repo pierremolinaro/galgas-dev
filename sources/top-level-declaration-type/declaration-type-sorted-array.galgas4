@@ -451,7 +451,7 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# final {
 //--------------------------------- Private property
   private: GenericArray <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#> mSharedArray ;
   private: bool mIsValid ;
@@ -472,9 +472,9 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--------------------------------- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 """
 }
@@ -511,7 +511,6 @@ static int32_t compareForSorting_#(!TYPE_IDENTIFIER)# (#(?^)#const GGS_#(!ELEMEN
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -519,7 +518,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }

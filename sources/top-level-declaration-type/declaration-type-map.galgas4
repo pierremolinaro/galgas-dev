@@ -890,7 +890,7 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>> mSharedRoot ;
@@ -898,8 +898,8 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
+//--- Destructor
+  public: ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
 //--- Handle copy
   public: GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!TYPE_IDENTIFIER)# & inSource) ;
@@ -909,10 +909,10 @@ class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 #(if GENERATE_COMPARISON then
 )#//--- Compare

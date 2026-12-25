@@ -63,7 +63,7 @@ class UpEnumerator_extensionSetterMapForGlobalCheckings final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionSetterMapForGlobalCheckings final : public AC_GALGAS_root {
+class GGS_extensionSetterMapForGlobalCheckings final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_extensionSetterMapForGlobalCheckings_2E_element>> mSharedRoot ;
@@ -71,8 +71,8 @@ class GGS_extensionSetterMapForGlobalCheckings final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_extensionSetterMapForGlobalCheckings (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_extensionSetterMapForGlobalCheckings (void) ;
+//--- Destructor
+  public: ~ GGS_extensionSetterMapForGlobalCheckings (void) ;
 
 //--- Handle copy
   public: GGS_extensionSetterMapForGlobalCheckings (const GGS_extensionSetterMapForGlobalCheckings & inSource) ;
@@ -82,10 +82,10 @@ class GGS_extensionSetterMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -242,7 +242,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForG
 // Phase 1: extensionSetterMapForGlobalCheckings.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionSetterMapForGlobalCheckings_2E_element mValue ;
   private: OptionalState mState ;
@@ -274,9 +274,9 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -357,7 +357,7 @@ class UpEnumerator_extensionGetterMapForGlobalCheckings final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionGetterMapForGlobalCheckings final : public AC_GALGAS_root {
+class GGS_extensionGetterMapForGlobalCheckings final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_extensionGetterMapForGlobalCheckings_2E_element>> mSharedRoot ;
@@ -365,8 +365,8 @@ class GGS_extensionGetterMapForGlobalCheckings final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_extensionGetterMapForGlobalCheckings (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_extensionGetterMapForGlobalCheckings (void) ;
+//--- Destructor
+  public: ~ GGS_extensionGetterMapForGlobalCheckings (void) ;
 
 //--- Handle copy
   public: GGS_extensionGetterMapForGlobalCheckings (const GGS_extensionGetterMapForGlobalCheckings & inSource) ;
@@ -376,10 +376,10 @@ class GGS_extensionGetterMapForGlobalCheckings final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -536,7 +536,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForG
 // Phase 1: extensionGetterMapForGlobalCheckings.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionGetterMapForGlobalCheckings_2E_element mValue ;
   private: OptionalState mState ;
@@ -568,9 +568,9 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ : public AC_GALGAS
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 

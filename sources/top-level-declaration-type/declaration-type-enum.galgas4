@@ -500,7 +500,7 @@ private func enumTypeHeader1 (?@string TYPE_IDENTIFIER,
 //   enum #(!TYPE_IDENTIFIER)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# final {
 //--------------------------------- Default constructor
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
@@ -534,11 +534,11 @@ for cst in CONSTANT_LIST do
 end
 )#
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
 #(
 if HAS_ASSOCIATED_VALUES then

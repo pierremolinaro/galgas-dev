@@ -1229,9 +1229,9 @@ GGS_string function_externTypeHeader_31_ (const GGS_string & constinArgument_TYP
   str0.plusAssignOperation (constinArgument_PRE_5F_DECLARATION, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\nclass GGS_") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" : public AC_GALGAS_root {\n//--------------------------------- Default constructor\n  public: GGS_") ;
+  str0.appendCString (" {\n//--------------------------------- Default constructor\n  public: GGS_") ;
   str0.plusAssignOperation (constinArgument_TYPE_5F_IDENTIFIER, inCompiler COMMA_HERE) ;
-  str0.appendCString (" (void) ;\n\n//---\n  public: virtual bool isValid (void) const override ;\n  public: virtual void drop (void) override ;\n\n//--- Code (from GALGAS extern type declaration)\n") ;
+  str0.appendCString (" (void) ;\n\n//---\n  public: bool isValid (void) const ;\n  public: void drop (void) ;\n\n//--- Code (from GALGAS extern type declaration)\n") ;
   str0.plusAssignOperation (constinArgument_CODE, inCompiler COMMA_HERE) ;
   str0.appendCString ("\n\n") ;
   result = str0 ;

@@ -2161,7 +2161,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap ("writeSubs
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeFeatures::GGS_typeFeatures (void) :
-AC_GALGAS_root (),
 mFlags (0),
 mIsValid (false) {
 }
@@ -2169,7 +2168,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeFeatures::GGS_typeFeatures (const uint64_t inFlags) :
-AC_GALGAS_root (),
 mFlags (inFlags),
 mIsValid (true) {
 }
@@ -2376,12 +2374,6 @@ GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UN
 
 GGS_typeFeatures GGS_typeFeatures::class_func_clonable (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 32) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_typeFeatures::isValid (void) const {
-  return mIsValid ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2976,7 +2968,6 @@ GGS_bool extensionGetter_generateCppObjectComparison (const GGS_typeFeatures & i
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_functionSignatureElement_5D_::GGS__5B_functionSignatureElement_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -2984,7 +2975,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_functionSignatureElement_5D_::GGS__5B_functionSignatureElement_5D_ (const GGS__5B_functionSignatureElement_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -3488,7 +3478,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionSignatureElement ("fu
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_nonTerminalLabelAST_5D_::GGS__5B_nonTerminalLabelAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -3496,7 +3485,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_nonTerminalLabelAST_5D_::GGS__5B_nonTerminalLabelAST_5D_ (const GGS__5B_nonTerminalLabelAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -3992,7 +3980,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalLabelAST ("nonTerm
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_signatureElementForGrammarAnalysis_5D_::GGS__5B_signatureElementForGrammarAnalysis_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -4000,7 +3987,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_signatureElementForGrammarAnalysis_5D_::GGS__5B_signatureElementForGrammarAnalysis_5D_ (const GGS__5B_signatureElementForGrammarAnalysis_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -4408,7 +4394,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_signatureElementForGramma
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_syntaxInstructionAST_5D_::GGS__5B_syntaxInstructionAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -4416,7 +4401,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_syntaxInstructionAST_5D_::GGS__5B_syntaxInstructionAST_5D_ (const GGS__5B_syntaxInstructionAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -4824,7 +4808,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxInstructionAST_5D_ 
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ruleDeclarationAST_5D_::GGS__5B_ruleDeclarationAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -4832,7 +4815,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ruleDeclarationAST_5D_::GGS__5B_ruleDeclarationAST_5D_ (const GGS__5B_ruleDeclarationAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -5240,7 +5222,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleDeclarationAST_5D_ ("
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_formalParameterForGeneration_5D_::GGS__5B_formalParameterForGeneration_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -5248,7 +5229,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_formalParameterForGeneration_5D_::GGS__5B_formalParameterForGeneration_5D_ (const GGS__5B_formalParameterForGeneration_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -6069,7 +6049,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap ("nonterminalM
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_formalInputParameterForGeneration_5D_::GGS__5B_formalInputParameterForGeneration_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -6077,7 +6056,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_formalInputParameterForGeneration_5D_::GGS__5B_formalInputParameterForGeneration_5D_ (const GGS__5B_formalInputParameterForGeneration_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -6773,7 +6751,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticTypeForGeneration ("s
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_actualInputParameterAST_5D_::GGS__5B_actualInputParameterAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -6781,7 +6758,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_actualInputParameterAST_5D_::GGS__5B_actualInputParameterAST_5D_ (const GGS__5B_actualInputParameterAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -7307,7 +7283,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_formalArgumentPassingModeAST 
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_syntaxComponentForGrammarAnalysis_5D_::GGS__5B_syntaxComponentForGrammarAnalysis_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -7315,7 +7290,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_syntaxComponentForGrammarAnalysis_5D_::GGS__5B_syntaxComponentForGrammarAnalysis_5D_ (const GGS__5B_syntaxComponentForGrammarAnalysis_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -7723,7 +7697,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxComponentForGrammar
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_row_5D_::GGS__5B_row_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -7731,7 +7704,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_row_5D_::GGS__5B_row_5D_ (const GGS__5B_row_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -8345,7 +8317,6 @@ void extensionMethod_tikzNodeForSyntaxInstruction (const GGS__5B_abstractSyntaxI
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B__32_string_5D_::GGS__5B__32_string_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -8353,7 +8324,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B__32_string_5D_::GGS__5B__32_string_5D_ (const GGS__5B__32_string_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -9175,7 +9145,6 @@ String SharedGraph_usefulEntitiesGraph::internalDescription (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_usefulEntitiesGraph::GGS_usefulEntitiesGraph (void) :
-AC_GALGAS_root (),
 mSharedGraph (nullptr) {
 }
 
@@ -9188,7 +9157,6 @@ GGS_usefulEntitiesGraph::~ GGS_usefulEntitiesGraph (void) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_usefulEntitiesGraph::GGS_usefulEntitiesGraph (const GGS_usefulEntitiesGraph & inSource) :
-AC_GALGAS_root (),
 mSharedGraph (nullptr) {
   macroAssignSharedObject (mSharedGraph, inSource.mSharedGraph) ;
 }
@@ -12466,7 +12434,6 @@ static int32_t compareForSorting_sortedTokenArray (const GGS_sortedToken & inLef
 //--------------------------------------------------------------------------------------------------
 
 GGS_sortedTokenArray::GGS_sortedTokenArray (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -12474,7 +12441,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_sortedTokenArray::GGS_sortedTokenArray (const GGS_sortedTokenArray & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -14204,7 +14170,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_lexicalFunctionFormalArgumentAST_5D_::GGS__5B_lexicalFunctionFormalArgumentAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -14212,7 +14177,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_lexicalFunctionFormalArgumentAST_5D_::GGS__5B_lexicalFunctionFormalArgumentAST_5D_ (const GGS__5B_lexicalFunctionFormalArgumentAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -17311,7 +17275,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_BuildFile ("BuildFile",
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeGroup_5D_::GGS__5B_XCodeGroup_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -17319,7 +17282,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeGroup_5D_::GGS__5B_XCodeGroup_5D_ (const GGS__5B_XCodeGroup_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -17727,7 +17689,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_XCodeGroup_5D_ ("[XCodeGr
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeToolTarget_5D_::GGS__5B_XCodeToolTarget_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -17735,7 +17696,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeToolTarget_5D_::GGS__5B_XCodeToolTarget_5D_ (const GGS__5B_XCodeToolTarget_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }

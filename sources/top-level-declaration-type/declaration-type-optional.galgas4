@@ -241,7 +241,7 @@ private func optionalTypeHeader1 (@string TYPE_NAME,
 //#(!" Phase 1: " + TYPE_NAME + " optional")#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# {
 //--------------------------------- Private property
   private: GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# mValue ;
   private: OptionalState mState ;
@@ -273,9 +273,9 @@ class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 """
 }
@@ -292,7 +292,6 @@ private func optionalTypeSpecificImplementation (@string TYPE_NAME,
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -300,7 +299,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const GGS_#(!UNWRAPPED_TYPE_IDENTIFIER)# & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }

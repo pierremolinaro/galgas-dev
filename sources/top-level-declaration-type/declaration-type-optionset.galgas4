@@ -312,14 +312,14 @@ private func optionSetTypeHeader1 (@string TYPE_NAME,
 //#(!" Phase 1: optionset @" + TYPE_NAME)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# final {
 //--------------------------------- Properties
   private: uint64_t mFlags ;
   private: bool mIsValid ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
@@ -341,7 +341,6 @@ private func optionSetTypeSpecificImplementation (@string TYPE_NAME,
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
-AC_GALGAS_root (),
 mFlags (0),
 mIsValid (false) {
 }
@@ -349,7 +348,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (const uint64_t inFlags) :
-AC_GALGAS_root (),
 mFlags (inFlags),
 mIsValid (true) {
 }
@@ -386,12 +384,6 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 
 #(end
 )#//--------------------------------------------------------------------------------------------------
-
-bool GGS_#(!TYPE_IDENTIFIER)#::isValid (void) const {
-  return mIsValid ;
-}
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;

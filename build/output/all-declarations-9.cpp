@@ -5353,7 +5353,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItRepla
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItReplace_3F_::GGS_fixitElementAST_2E_fixItReplace_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -5361,7 +5360,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItReplace_3F_::GGS_fixitElementAST_2E_fixItReplace_3F_ (const GGS_fixitElementAST_2E_fixItReplace & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -5514,7 +5512,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInser
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItInsertAfter_3F_::GGS_fixitElementAST_2E_fixItInsertAfter_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -5522,7 +5519,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItInsertAfter_3F_::GGS_fixitElementAST_2E_fixItInsertAfter_3F_ (const GGS_fixitElementAST_2E_fixItInsertAfter & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -5675,7 +5671,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementAST_2E_fixItInser
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItInsertBefore_3F_::GGS_fixitElementAST_2E_fixItInsertBefore_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -5683,7 +5678,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItInsertBefore_3F_::GGS_fixitElementAST_2E_fixItInsertBefore_3F_ (const GGS_fixitElementAST_2E_fixItInsertBefore & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -5828,7 +5822,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItReplace_3F_::GGS_fixitElementForGeneration_2E_fixItReplace_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -5836,7 +5829,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItReplace_3F_::GGS_fixitElementForGeneration_2E_fixItReplace_3F_ (const GGS_fixitElementForGeneration_2E_fixItReplace & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -5981,7 +5973,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -5989,7 +5980,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ (const GGS_fixitElementForGeneration_2E_fixItInsertBefore & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -6134,7 +6124,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fixitElementForGeneration_2E_
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -6142,7 +6131,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ (const GGS_fixitElementForGeneration_2E_fixItInsertAfter & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -6287,7 +6275,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_pr
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST_2E_property_3F_::GGS_assignmentSupplementAST_2E_property_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -6295,7 +6282,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST_2E_property_3F_::GGS_assignmentSupplementAST_2E_property_3F_ (const GGS_assignmentSupplementAST_2E_property & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -6448,7 +6434,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementAST_2E_su
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST_2E_subcript_3F_::GGS_assignmentSupplementAST_2E_subcript_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -6456,7 +6441,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST_2E_subcript_3F_::GGS_assignmentSupplementAST_2E_subcript_3F_ (const GGS_assignmentSupplementAST_2E_subcript & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -6601,7 +6585,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_pro
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR_2E_property_3F_::GGS_assignmentSupplementIR_2E_property_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -6609,7 +6592,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR_2E_property_3F_::GGS_assignmentSupplementIR_2E_property_3F_ (const GGS_assignmentSupplementIR_2E_property & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -6762,7 +6744,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_assignmentSupplementIR_2E_sub
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR_2E_subcript_3F_::GGS_assignmentSupplementIR_2E_subcript_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -6770,7 +6751,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR_2E_subcript_3F_::GGS_assignmentSupplementIR_2E_subcript_3F_ (const GGS_assignmentSupplementIR_2E_subcript & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -6931,7 +6911,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalStyleMap_2E_element ("
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalStyleMap_2E_element_3F_::GGS_lexicalStyleMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -6939,7 +6918,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalStyleMap_2E_element_3F_::GGS_lexicalStyleMap_2E_element_3F_ (const GGS_lexicalStyleMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -7094,7 +7072,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeKindEnum_2E_enumType ("ty
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeKindEnum_2E_enumType_3F_::GGS_typeKindEnum_2E_enumType_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -7102,7 +7079,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeKindEnum_2E_enumType_3F_::GGS_typeKindEnum_2E_enumType_3F_ (const GGS_typeKindEnum_2E_enumType & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -7280,7 +7256,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_readSubscriptMap_2E_element (
 //--------------------------------------------------------------------------------------------------
 
 GGS_readSubscriptMap_2E_element_3F_::GGS_readSubscriptMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -7288,7 +7263,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_readSubscriptMap_2E_element_3F_::GGS_readSubscriptMap_2E_element_3F_ (const GGS_readSubscriptMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -7449,7 +7423,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_writeSubscriptMap_2E_element 
 //--------------------------------------------------------------------------------------------------
 
 GGS_writeSubscriptMap_2E_element_3F_::GGS_writeSubscriptMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -7457,7 +7430,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_writeSubscriptMap_2E_element_3F_::GGS_writeSubscriptMap_2E_element_3F_ (const GGS_writeSubscriptMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -7618,7 +7590,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_uselessEntityLocationMap_2E_e
 //--------------------------------------------------------------------------------------------------
 
 GGS_uselessEntityLocationMap_2E_element_3F_::GGS_uselessEntityLocationMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -7626,7 +7597,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_uselessEntityLocationMap_2E_element_3F_::GGS_uselessEntityLocationMap_2E_element_3F_ (const GGS_uselessEntityLocationMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -7787,7 +7757,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerCompositionMap_2E_eleme
 //--------------------------------------------------------------------------------------------------
 
 GGS_headerCompositionMap_2E_element_3F_::GGS_headerCompositionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -7795,7 +7764,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_headerCompositionMap_2E_element_3F_::GGS_headerCompositionMap_2E_element_3F_ (const GGS_headerCompositionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -7948,7 +7916,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_headerRepartitionMap_2E_eleme
 //--------------------------------------------------------------------------------------------------
 
 GGS_headerRepartitionMap_2E_element_3F_::GGS_headerRepartitionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -7956,7 +7923,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_headerRepartitionMap_2E_element_3F_::GGS_headerRepartitionMap_2E_element_3F_ (const GGS_headerRepartitionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -8117,7 +8083,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMap_2
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalExplicitTokenListMap_2E_element_3F_::GGS_lexicalExplicitTokenListMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -8125,7 +8090,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalExplicitTokenListMap_2E_element_3F_::GGS_lexicalExplicitTokenListMap_2E_element_3F_ (const GGS_lexicalExplicitTokenListMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -8294,7 +8258,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalExplicitTokenListMapMa
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalExplicitTokenListMapMap_2E_element_3F_::GGS_lexicalExplicitTokenListMapMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -8302,7 +8265,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalExplicitTokenListMapMap_2E_element_3F_::GGS_lexicalExplicitTokenListMapMap_2E_element_3F_ (const GGS_lexicalExplicitTokenListMapMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -8463,7 +8425,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap_2E_element 
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalMessageMap_2E_element_3F_::GGS_lexicalMessageMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -8471,7 +8432,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalMessageMap_2E_element_3F_::GGS_lexicalMessageMap_2E_element_3F_ (const GGS_lexicalMessageMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -8632,7 +8592,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalFunctionMap_2E_element
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalFunctionMap_2E_element_3F_::GGS_lexicalFunctionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -8640,7 +8599,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalFunctionMap_2E_element_3F_::GGS_lexicalFunctionMap_2E_element_3F_ (const GGS_lexicalFunctionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -8785,7 +8743,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTagMap_2E_element ("le
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalTagMap_2E_element_3F_::GGS_lexicalTagMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -8793,7 +8750,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalTagMap_2E_element_3F_::GGS_lexicalTagMap_2E_element_3F_ (const GGS_lexicalTagMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -8954,7 +8910,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMap_2E_element ("ext
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionMap_2E_element_3F_::GGS_extensionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -8962,7 +8917,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionMap_2E_element_3F_::GGS_extensionMap_2E_element_3F_ (const GGS_extensionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9115,7 +9069,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionComponentMapForGenerati
 //--------------------------------------------------------------------------------------------------
 
 GGS_optionComponentMapForGeneration_2E_element_3F_::GGS_optionComponentMapForGeneration_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9123,7 +9076,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_optionComponentMapForGeneration_2E_element_3F_::GGS_optionComponentMapForGeneration_2E_element_3F_ (const GGS_optionComponentMapForGeneration_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9289,7 +9241,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_selfAvailability_2E_available
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfAvailability_2E_available_3F_::GGS_selfAvailability_2E_available_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9297,7 +9248,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfAvailability_2E_available_3F_::GGS_selfAvailability_2E_available_3F_ (const GGS_selfAvailability_2E_available & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9483,7 +9433,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classFunctionMap_2E_element (
 //--------------------------------------------------------------------------------------------------
 
 GGS_classFunctionMap_2E_element_3F_::GGS_classFunctionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9491,7 +9440,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_classFunctionMap_2E_element_3F_::GGS_classFunctionMap_2E_element_3F_ (const GGS_classFunctionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9652,7 +9600,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_initializerMap_2E_element ("i
 //--------------------------------------------------------------------------------------------------
 
 GGS_initializerMap_2E_element_3F_::GGS_initializerMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9660,7 +9607,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_initializerMap_2E_element_3F_::GGS_initializerMap_2E_element_3F_ (const GGS_initializerMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9853,7 +9799,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap_2E_element ("getter
 //--------------------------------------------------------------------------------------------------
 
 GGS_getterMap_2E_element_3F_::GGS_getterMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9861,7 +9806,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_getterMap_2E_element_3F_::GGS_getterMap_2E_element_3F_ (const GGS_getterMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10046,7 +9990,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_setterMap_2E_element ("setter
 //--------------------------------------------------------------------------------------------------
 
 GGS_setterMap_2E_element_3F_::GGS_setterMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10054,7 +9997,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_setterMap_2E_element_3F_::GGS_setterMap_2E_element_3F_ (const GGS_setterMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10247,7 +10189,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_instanceMethodMap_2E_element 
 //--------------------------------------------------------------------------------------------------
 
 GGS_instanceMethodMap_2E_element_3F_::GGS_instanceMethodMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10255,7 +10196,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_instanceMethodMap_2E_element_3F_::GGS_instanceMethodMap_2E_element_3F_ (const GGS_instanceMethodMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10416,7 +10356,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classMethodMap_2E_element ("c
 //--------------------------------------------------------------------------------------------------
 
 GGS_classMethodMap_2E_element_3F_::GGS_classMethodMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10424,7 +10363,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_classMethodMap_2E_element_3F_::GGS_classMethodMap_2E_element_3F_ (const GGS_classMethodMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10593,7 +10531,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap_2E_element ("prop
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyMap_2E_element_3F_::GGS_propertyMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10601,7 +10538,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyMap_2E_element_3F_::GGS_propertyMap_2E_element_3F_ (const GGS_propertyMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10778,7 +10714,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap_2E_element (
 //--------------------------------------------------------------------------------------------------
 
 GGS_constantIndexMap_2E_element_3F_::GGS_constantIndexMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10786,7 +10721,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_constantIndexMap_2E_element_3F_::GGS_constantIndexMap_2E_element_3F_ (const GGS_constantIndexMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10956,7 +10890,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalMap_2E_element ("term
 //--------------------------------------------------------------------------------------------------
 
 GGS_terminalMap_2E_element_3F_::GGS_terminalMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10964,7 +10897,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_terminalMap_2E_element_3F_::GGS_terminalMap_2E_element_3F_ (const GGS_terminalMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -11117,7 +11049,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTypeMap_2E_element ("l
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalTypeMap_2E_element_3F_::GGS_lexicalTypeMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -11125,7 +11056,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalTypeMap_2E_element_3F_::GGS_lexicalTypeMap_2E_element_3F_ (const GGS_lexicalTypeMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -11278,7 +11208,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalAttributeMap_2E_elemen
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalAttributeMap_2E_element_3F_::GGS_lexicalAttributeMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -11286,7 +11215,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalAttributeMap_2E_element_3F_::GGS_lexicalAttributeMap_2E_element_3F_ (const GGS_lexicalAttributeMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -11439,7 +11367,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarLabelMap_2E_element ("
 //--------------------------------------------------------------------------------------------------
 
 GGS_grammarLabelMap_2E_element_3F_::GGS_grammarLabelMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -11447,7 +11374,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_grammarLabelMap_2E_element_3F_::GGS_grammarLabelMap_2E_element_3F_ (const GGS_grammarLabelMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -11616,7 +11542,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarMap_2E_element ("gramm
 //--------------------------------------------------------------------------------------------------
 
 GGS_grammarMap_2E_element_3F_::GGS_grammarMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -11624,7 +11549,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_grammarMap_2E_element_3F_::GGS_grammarMap_2E_element_3F_ (const GGS_grammarMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -11793,7 +11717,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionMap_2E_element ("func
 //--------------------------------------------------------------------------------------------------
 
 GGS_functionMap_2E_element_3F_::GGS_functionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -11801,7 +11724,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_functionMap_2E_element_3F_::GGS_functionMap_2E_element_3F_ (const GGS_functionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -11986,7 +11908,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentMapForSemanti
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -11994,7 +11915,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_::GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ (const GGS_lexiqueComponentMapForSemanticAnalysis_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -12171,7 +12091,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentMap_2E_element
 //--------------------------------------------------------------------------------------------------
 
 GGS_syntaxComponentMap_2E_element_3F_::GGS_syntaxComponentMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -12179,7 +12098,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_syntaxComponentMap_2E_element_3F_::GGS_syntaxComponentMap_2E_element_3F_ (const GGS_syntaxComponentMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -12340,7 +12258,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_globalConstantMap_2E_element 
 //--------------------------------------------------------------------------------------------------
 
 GGS_globalConstantMap_2E_element_3F_::GGS_globalConstantMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -12348,7 +12265,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_globalConstantMap_2E_element_3F_::GGS_globalConstantMap_2E_element_3F_ (const GGS_globalConstantMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -12501,7 +12417,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerMapForTyp
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionInitializerMapForType_2E_element_3F_::GGS_extensionInitializerMapForType_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -12509,7 +12424,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionInitializerMapForType_2E_element_3F_::GGS_extensionInitializerMapForType_2E_element_3F_ (const GGS_extensionInitializerMapForType_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -12662,7 +12576,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerForBuildi
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionInitializerForBuildingContext_2E_element_3F_::GGS_extensionInitializerForBuildingContext_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -12670,7 +12583,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionInitializerForBuildingContext_2E_element_3F_::GGS_extensionInitializerForBuildingContext_2E_element_3F_ (const GGS_extensionInitializerForBuildingContext_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -12831,7 +12743,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForType_2E_
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionMethodMapForType_2E_element_3F_::GGS_extensionMethodMapForType_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -12839,7 +12750,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionMethodMapForType_2E_element_3F_::GGS_extensionMethodMapForType_2E_element_3F_ (const GGS_extensionMethodMapForType_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -12992,7 +12902,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForBuilding
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionMethodMapForBuildingContext_2E_element_3F_::GGS_extensionMethodMapForBuildingContext_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -13000,7 +12909,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionMethodMapForBuildingContext_2E_element_3F_::GGS_extensionMethodMapForBuildingContext_2E_element_3F_ (const GGS_extensionMethodMapForBuildingContext_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -13153,7 +13061,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForType_2E_
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionSetterMapForType_2E_element_3F_::GGS_extensionSetterMapForType_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -13161,7 +13068,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionSetterMapForType_2E_element_3F_::GGS_extensionSetterMapForType_2E_element_3F_ (const GGS_extensionSetterMapForType_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -13314,7 +13220,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForBuilding
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionSetterMapForBuildingContext_2E_element_3F_::GGS_extensionSetterMapForBuildingContext_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -13322,7 +13227,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionSetterMapForBuildingContext_2E_element_3F_::GGS_extensionSetterMapForBuildingContext_2E_element_3F_ (const GGS_extensionSetterMapForBuildingContext_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -13491,7 +13395,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForType_2E_
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionGetterMapForType_2E_element_3F_::GGS_extensionGetterMapForType_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -13499,7 +13402,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionGetterMapForType_2E_element_3F_::GGS_extensionGetterMapForType_2E_element_3F_ (const GGS_extensionGetterMapForType_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -13652,7 +13554,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForBuilding
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionGetterMapForBuildingContext_2E_element_3F_::GGS_extensionGetterMapForBuildingContext_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -13660,7 +13561,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_extensionGetterMapForBuildingContext_2E_element_3F_::GGS_extensionGetterMapForBuildingContext_2E_element_3F_ (const GGS_extensionGetterMapForBuildingContext_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -13815,7 +13715,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVarValuation_2E_declared
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarValuation_2E_declared_3F_::GGS_localVarValuation_2E_declared_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -13823,7 +13722,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarValuation_2E_declared_3F_::GGS_localVarValuation_2E_declared_3F_ (const GGS_localVarValuation_2E_declared & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14025,7 +13923,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_element (
 //--------------------------------------------------------------------------------------------------
 
 GGS_scopeLocalVarMap_2E_element_3F_::GGS_scopeLocalVarMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14033,7 +13930,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_scopeLocalVarMap_2E_element_3F_::GGS_scopeLocalVarMap_2E_element_3F_ (const GGS_scopeLocalVarMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14186,7 +14082,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap_2E_element
 //--------------------------------------------------------------------------------------------------
 
 GGS_internalRoutineMap_2E_element_3F_::GGS_internalRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14194,7 +14089,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_internalRoutineMap_2E_element_3F_::GGS_internalRoutineMap_2E_element_3F_ (const GGS_internalRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14355,7 +14249,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap_2E_element
 //--------------------------------------------------------------------------------------------------
 
 GGS_routineArgumentMap_2E_element_3F_::GGS_routineArgumentMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14363,7 +14256,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_routineArgumentMap_2E_element_3F_::GGS_routineArgumentMap_2E_element_3F_ (const GGS_routineArgumentMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14436,7 +14328,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap_2E_element
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14444,7 +14335,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_::GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ (const GGS__5B_galgas_33_SyntaxExtensionAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14613,7 +14503,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRoutineMap_2E_element 
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalRoutineMap_2E_element_3F_::GGS_lexicalRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14621,7 +14510,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalRoutineMap_2E_element_3F_::GGS_lexicalRoutineMap_2E_element_3F_ (const GGS_lexicalRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14774,7 +14662,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbolMapFor
 //--------------------------------------------------------------------------------------------------
 
 GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14782,7 +14669,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_::GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element_3F_ (const GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -14935,7 +14821,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForGrammarA
 //--------------------------------------------------------------------------------------------------
 
 GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -14943,7 +14828,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_ (const GGS_terminalSymbolsMapForGrammarAnalysis_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -15096,7 +14980,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionKind_2E_regularEx
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifExpressionKind_2E_regularExp_3F_::GGS_ifExpressionKind_2E_regularExp_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -15104,7 +14987,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifExpressionKind_2E_regularExp_3F_::GGS_ifExpressionKind_2E_regularExp_3F_ (const GGS_ifExpressionKind_2E_regularExp & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -15281,7 +15163,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifExpressionKind_2E_letVarExp
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifExpressionKind_2E_letVarExp_3F_::GGS_ifExpressionKind_2E_letVarExp_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -15289,7 +15170,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifExpressionKind_2E_letVarExp_3F_::GGS_ifExpressionKind_2E_letVarExp_3F_ (const GGS_ifExpressionKind_2E_letVarExp & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -15434,7 +15314,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_regula
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifTestForGeneration_2E_regular_3F_::GGS_ifTestForGeneration_2E_regular_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -15442,7 +15321,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifTestForGeneration_2E_regular_3F_::GGS_ifTestForGeneration_2E_regular_3F_ (const GGS_ifTestForGeneration_2E_regular & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -15611,7 +15489,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_letVar
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifTestForGeneration_2E_letVarExp_3F_::GGS_ifTestForGeneration_2E_letVarExp_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -15619,7 +15496,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifTestForGeneration_2E_letVarExp_3F_::GGS_ifTestForGeneration_2E_letVarExp_3F_ (const GGS_ifTestForGeneration_2E_letVarExp & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -15788,7 +15664,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ifTestForGeneration_2E_option
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifTestForGeneration_2E_optionalExp_3F_::GGS_ifTestForGeneration_2E_optionalExp_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -15796,7 +15671,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_ifTestForGeneration_2E_optionalExp_3F_::GGS_ifTestForGeneration_2E_optionalExp_3F_ (const GGS_ifTestForGeneration_2E_optionalExp & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -15949,7 +15823,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableExtensionMap_2E_elem
 //--------------------------------------------------------------------------------------------------
 
 GGS_equatableExtensionMap_2E_element_3F_::GGS_equatableExtensionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -15957,7 +15830,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_equatableExtensionMap_2E_element_3F_::GGS_equatableExtensionMap_2E_element_3F_ (const GGS_equatableExtensionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -16102,7 +15974,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_filepriva
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_2E_fileprivateAccess_3F_::GGS_AccessControlAST_2E_fileprivateAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -16110,7 +15981,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_2E_fileprivateAccess_3F_::GGS_AccessControlAST_2E_fileprivateAccess_3F_ (const GGS_AccessControlAST_2E_fileprivateAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -16255,7 +16125,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_filepriva
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -16263,7 +16132,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ (const GGS_AccessControlAST_2E_fileprivateSetAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -16408,7 +16276,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_protectedAcc
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_protectedAccess_3F_::GGS_AccessControl_2E_protectedAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -16416,7 +16283,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_protectedAccess_3F_::GGS_AccessControl_2E_protectedAccess_3F_ (const GGS_AccessControl_2E_protectedAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -16561,7 +16427,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_protectedSet
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_protectedSetAccess_3F_::GGS_AccessControl_2E_protectedSetAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -16569,7 +16434,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_protectedSetAccess_3F_::GGS_AccessControl_2E_protectedSetAccess_3F_ (const GGS_AccessControl_2E_protectedSetAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -16714,7 +16578,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_privateAcces
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_privateAccess_3F_::GGS_AccessControl_2E_privateAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -16722,7 +16585,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_privateAccess_3F_::GGS_AccessControl_2E_privateAccess_3F_ (const GGS_AccessControl_2E_privateAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -16867,7 +16729,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_privateSetAc
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_privateSetAccess_3F_::GGS_AccessControl_2E_privateSetAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -16875,7 +16736,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_privateSetAccess_3F_::GGS_AccessControl_2E_privateSetAccess_3F_ (const GGS_AccessControl_2E_privateSetAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -17020,7 +16880,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_fileprivateA
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_fileprivateAccess_3F_::GGS_AccessControl_2E_fileprivateAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -17028,7 +16887,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_fileprivateAccess_3F_::GGS_AccessControl_2E_fileprivateAccess_3F_ (const GGS_AccessControl_2E_fileprivateAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -17173,7 +17031,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_fileprivateS
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_fileprivateSetAccess_3F_::GGS_AccessControl_2E_fileprivateSetAccess_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -17181,7 +17038,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_2E_fileprivateSetAccess_3F_::GGS_AccessControl_2E_fileprivateSetAccess_3F_ (const GGS_AccessControl_2E_fileprivateSetAccess & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -17334,7 +17190,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap_2E_element (
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyIndexMap_2E_element_3F_::GGS_propertyIndexMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -17342,7 +17197,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyIndexMap_2E_element_3F_::GGS_propertyIndexMap_2E_element_3F_ (const GGS_propertyIndexMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -17511,7 +17365,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap_2E_elemen
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonterminalLabelMap_2E_element_3F_::GGS_nonterminalLabelMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -17519,7 +17372,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonterminalLabelMap_2E_element_3F_::GGS_nonterminalLabelMap_2E_element_3F_ (const GGS_nonterminalLabelMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -17672,7 +17524,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalMap_2E_element ("n
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonterminalMap_2E_element_3F_::GGS_nonterminalMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -17680,7 +17531,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonterminalMap_2E_element_3F_::GGS_nonterminalMap_2E_element_3F_ (const GGS_nonterminalMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -17835,7 +17685,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyInCollectionInitializ
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyInCollectionInitializationAST_2E_some_3F_::GGS_propertyInCollectionInitializationAST_2E_some_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -17843,7 +17692,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyInCollectionInitializationAST_2E_some_3F_::GGS_propertyInCollectionInitializationAST_2E_some_3F_ (const GGS_propertyInCollectionInitializationAST_2E_some & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -18005,7 +17853,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap_2E_element ("
 //--------------------------------------------------------------------------------------------------
 
 GGS_insertMethodMap_2E_element_3F_::GGS_insertMethodMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -18013,7 +17860,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_insertMethodMap_2E_element_3F_::GGS_insertMethodMap_2E_element_3F_ (const GGS_insertMethodMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -18158,7 +18004,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap_2E_element ("
 //--------------------------------------------------------------------------------------------------
 
 GGS_searchMethodMap_2E_element_3F_::GGS_searchMethodMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -18166,7 +18011,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_searchMethodMap_2E_element_3F_::GGS_searchMethodMap_2E_element_3F_ (const GGS_searchMethodMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -18351,7 +18195,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap_2E_element ("f
 //--------------------------------------------------------------------------------------------------
 
 GGS_filewrapperMap_2E_element_3F_::GGS_filewrapperMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -18359,7 +18202,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_filewrapperMap_2E_element_3F_::GGS_filewrapperMap_2E_element_3F_ (const GGS_filewrapperMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -18504,7 +18346,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_elemen
 //--------------------------------------------------------------------------------------------------
 
 GGS_wrapperExtensionMap_2E_element_3F_::GGS_wrapperExtensionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -18512,7 +18353,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_wrapperExtensionMap_2E_element_3F_::GGS_wrapperExtensionMap_2E_element_3F_ (const GGS_wrapperExtensionMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -18683,4 +18523,83 @@ GGS_string GGS_wrapperFileMap_2E_element::getter_description (UNUSED_LOCATION_AR
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element ("wrapperFileMap.element",
                                                                               nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+//Optional @wrapperFileMap.element?
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element_3F_::GGS_wrapperFileMap_2E_element_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element_3F_::GGS_wrapperFileMap_2E_element_3F_ (const GGS_wrapperFileMap_2E_element & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element_3F_ GGS_wrapperFileMap_2E_element_3F_::init_nil (void) {
+  GGS_wrapperFileMap_2E_element_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperFileMap_2E_element_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperFileMap_2E_element_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperFileMap_2E_element_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_wrapperFileMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_wrapperFileMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + wrapperFileMap.element? generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element_3F_ ("wrapperFileMap.element?",
+                                                                                  nullptr) ;
 

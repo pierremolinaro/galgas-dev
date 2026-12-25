@@ -8433,7 +8433,6 @@ static int32_t compareForSorting_nonTerminalSymbolSortedArrayForGrammarAnalysis 
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -8441,7 +8440,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis::GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -9576,7 +9574,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_selectOverrid
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9584,7 +9581,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ (const GGS_overrideKind_2E_selectOverrideFirstBranch & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9737,7 +9733,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_selectOverrid
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind_2E_selectOverrideNextBranches_3F_::GGS_overrideKind_2E_selectOverrideNextBranches_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9745,7 +9740,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind_2E_selectOverrideNextBranches_3F_::GGS_overrideKind_2E_selectOverrideNextBranches_3F_ (const GGS_overrideKind_2E_selectOverrideNextBranches & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -9898,7 +9892,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMap_2E_element ("u
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMap_2E_element_3F_::GGS_unifiedTypeMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -9906,7 +9899,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMap_2E_element_3F_::GGS_unifiedTypeMap_2E_element_3F_ (const GGS_unifiedTypeMap_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10051,7 +10043,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDefinition_2E_solved ("ty
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition_2E_solved_3F_::GGS_typeDefinition_2E_solved_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10059,7 +10050,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition_2E_solved_3F_::GGS_typeDefinition_2E_solved_3F_ (const GGS_typeDefinition_2E_solved & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -10214,7 +10204,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMapEntry_2E_elemen
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry_2E_element_3F_::GGS_unifiedTypeMapEntry_2E_element_3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -10222,7 +10211,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry_2E_element_3F_::GGS_unifiedTypeMapEntry_2E_element_3F_ (const GGS_unifiedTypeMapEntry_2E_element & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }

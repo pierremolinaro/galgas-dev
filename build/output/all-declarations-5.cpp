@@ -366,7 +366,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalRewindInstructionAST (
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_lexicalWhileBranchAST_5D_::GGS__5B_lexicalWhileBranchAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -374,7 +373,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_lexicalWhileBranchAST_5D_::GGS__5B_lexicalWhileBranchAST_5D_ (const GGS__5B_lexicalWhileBranchAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -8905,7 +8903,6 @@ String SharedGraph_semanticTypePrecedenceGraph::internalDescription (void) const
 //--------------------------------------------------------------------------------------------------
 
 GGS_semanticTypePrecedenceGraph::GGS_semanticTypePrecedenceGraph (void) :
-AC_GALGAS_root (),
 mSharedGraph (nullptr) {
 }
 
@@ -8918,7 +8915,6 @@ GGS_semanticTypePrecedenceGraph::~ GGS_semanticTypePrecedenceGraph (void) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_semanticTypePrecedenceGraph::GGS_semanticTypePrecedenceGraph (const GGS_semanticTypePrecedenceGraph & inSource) :
-AC_GALGAS_root (),
 mSharedGraph (nullptr) {
   macroAssignSharedObject (mSharedGraph, inSource.mSharedGraph) ;
 }
@@ -10210,7 +10206,6 @@ void callExtensionMethod_addAssociatedElement (cPtr_semanticDeclarationAST * inO
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_overrideKind_5D_::GGS__5B_overrideKind_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -10218,7 +10213,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_overrideKind_5D_::GGS__5B_overrideKind_5D_ (const GGS__5B_overrideKind_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -10795,7 +10789,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind ("overrideKind",
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVariableAttributes::GGS_localVariableAttributes (void) :
-AC_GALGAS_root (),
 mFlags (0),
 mIsValid (false) {
 }
@@ -10803,7 +10796,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVariableAttributes::GGS_localVariableAttributes (const uint64_t inFlags) :
-AC_GALGAS_root (),
 mFlags (inFlags),
 mIsValid (true) {
 }
@@ -10848,12 +10840,6 @@ GGS_localVariableAttributes GGS_localVariableAttributes::class_func_warnsOnAnyAc
 
 GGS_localVariableAttributes GGS_localVariableAttributes::class_func_suggestDeclareUnusedParameterAsUnused (UNUSED_LOCATION_ARGS) {
   return GGS_localVariableAttributes (uint64_t (1) << 5) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_localVariableAttributes::isValid (void) const {
-  return mIsValid ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11903,7 +11889,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap ("scopeLocal
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_scopeLocalVarMap_5D_::GGS__5B_scopeLocalVarMap_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -11911,7 +11896,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_scopeLocalVarMap_5D_::GGS__5B_scopeLocalVarMap_5D_ (const GGS__5B_scopeLocalVarMap_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -14092,7 +14076,6 @@ void extensionMethod_addHeaderFileName_31_ (const GGS_unifiedTypeMapEntry inObje
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_acceptableParameter_5D_::GGS__5B_acceptableParameter_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -14100,7 +14083,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_acceptableParameter_5D_::GGS__5B_acceptableParameter_5D_ (const GGS__5B_acceptableParameter_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -15483,7 +15465,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap ("routineA
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_galgas_33_SyntaxExtensionAST_5D_::GGS__5B_galgas_33_SyntaxExtensionAST_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -15491,7 +15472,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_galgas_33_SyntaxExtensionAST_5D_::GGS__5B_galgas_33_SyntaxExtensionAST_5D_ (const GGS__5B_galgas_33_SyntaxExtensionAST_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }

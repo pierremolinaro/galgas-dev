@@ -2561,7 +2561,7 @@ class UpEnumerator_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGAS_root {
+class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 //--------------------------------- Private property
   private: GenericArray <GGS_sortedNonTerminalSymbolForGrammarAnalysis> mSharedArray ;
   private: bool mIsValid ;
@@ -2582,9 +2582,9 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final : public AC_GALGA
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--------------------------------- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 

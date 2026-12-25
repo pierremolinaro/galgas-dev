@@ -375,7 +375,7 @@ class UpEnumerator__5B_lexicalWhileBranchAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_lexicalWhileBranchAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_lexicalWhileBranchAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_lexicalWhileBranchAST> mSharedArray ;
   private: bool mIsValid ;
@@ -396,9 +396,9 @@ class GGS__5B_lexicalWhileBranchAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -994,7 +994,7 @@ class UpEnumerator_grammarLabelMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_grammarLabelMap final : public AC_GALGAS_root {
+class GGS_grammarLabelMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_grammarLabelMap_2E_element>> mSharedRoot ;
@@ -1002,8 +1002,8 @@ class GGS_grammarLabelMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_grammarLabelMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_grammarLabelMap (void) ;
+//--- Destructor
+  public: ~ GGS_grammarLabelMap (void) ;
 
 //--- Handle copy
   public: GGS_grammarLabelMap (const GGS_grammarLabelMap & inSource) ;
@@ -1013,10 +1013,10 @@ class GGS_grammarLabelMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -1199,7 +1199,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarLabelMap_2E_ele
 // Phase 1: grammarLabelMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_grammarLabelMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_grammarLabelMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_grammarLabelMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -1231,9 +1231,9 @@ class GGS_grammarLabelMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1361,7 +1361,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarMap_2E_element 
 // Phase 1: grammarMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_grammarMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_grammarMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_grammarMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -1393,9 +1393,9 @@ class GGS_grammarMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1523,7 +1523,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_functionMap_2E_element
 // Phase 1: functionMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_functionMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_functionMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_functionMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -1555,9 +1555,9 @@ class GGS_functionMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1707,7 +1707,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentMapFor
 // Phase 1: lexiqueComponentMapForSemanticAnalysis.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_lexiqueComponentMapForSemanticAnalysis_2E_element mValue ;
   private: OptionalState mState ;
@@ -1739,9 +1739,9 @@ class GGS_lexiqueComponentMapForSemanticAnalysis_2E_element_3F_ : public AC_GALG
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1880,7 +1880,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxComponentMap_2E_
 // Phase 1: syntaxComponentMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_syntaxComponentMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_syntaxComponentMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_syntaxComponentMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -1912,9 +1912,9 @@ class GGS_syntaxComponentMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2031,7 +2031,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_globalConstantMap_2E_e
 // Phase 1: globalConstantMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_globalConstantMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_globalConstantMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_globalConstantMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -2063,9 +2063,9 @@ class GGS_globalConstantMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2155,7 +2155,7 @@ class UpEnumerator_wrapperDirectoryMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_wrapperDirectoryMap final : public AC_GALGAS_root {
+class GGS_wrapperDirectoryMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_wrapperDirectoryMap_2E_element>> mSharedRoot ;
@@ -2163,8 +2163,8 @@ class GGS_wrapperDirectoryMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_wrapperDirectoryMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_wrapperDirectoryMap (void) ;
+//--- Destructor
+  public: ~ GGS_wrapperDirectoryMap (void) ;
 
 //--- Handle copy
   public: GGS_wrapperDirectoryMap (const GGS_wrapperDirectoryMap & inSource) ;
@@ -2174,10 +2174,10 @@ class GGS_wrapperDirectoryMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -2369,7 +2369,7 @@ class UpEnumerator_wrapperFileMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_wrapperFileMap final : public AC_GALGAS_root {
+class GGS_wrapperFileMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_wrapperFileMap_2E_element>> mSharedRoot ;
@@ -2377,8 +2377,8 @@ class GGS_wrapperFileMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_wrapperFileMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_wrapperFileMap (void) ;
+//--- Destructor
+  public: ~ GGS_wrapperFileMap (void) ;
 
 //--- Handle copy
   public: GGS_wrapperFileMap (const GGS_wrapperFileMap & inSource) ;
@@ -2388,10 +2388,10 @@ class GGS_wrapperFileMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -2651,7 +2651,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap_2E_elem
 // Phase 1: filewrapperMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapperMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_filewrapperMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_filewrapperMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -2683,9 +2683,9 @@ class GGS_filewrapperMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2769,7 +2769,7 @@ class UpEnumerator_extensionInitializerMapForType final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionInitializerMapForType final : public AC_GALGAS_root {
+class GGS_extensionInitializerMapForType final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_extensionInitializerMapForType_2E_element>> mSharedRoot ;
@@ -2777,8 +2777,8 @@ class GGS_extensionInitializerMapForType final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_extensionInitializerMapForType (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_extensionInitializerMapForType (void) ;
+//--- Destructor
+  public: ~ GGS_extensionInitializerMapForType (void) ;
 
 //--- Handle copy
   public: GGS_extensionInitializerMapForType (const GGS_extensionInitializerMapForType & inSource) ;
@@ -2788,10 +2788,10 @@ class GGS_extensionInitializerMapForType final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -2969,7 +2969,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerMa
 // Phase 1: extensionInitializerMapForType.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionInitializerMapForType_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionInitializerMapForType_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionInitializerMapForType_2E_element mValue ;
   private: OptionalState mState ;
@@ -3001,9 +3001,9 @@ class GGS_extensionInitializerMapForType_2E_element_3F_ : public AC_GALGAS_root 
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3109,7 +3109,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionInitializerFo
 // Phase 1: extensionInitializerForBuildingContext.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionInitializerForBuildingContext_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionInitializerForBuildingContext_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionInitializerForBuildingContext_2E_element mValue ;
   private: OptionalState mState ;
@@ -3141,9 +3141,9 @@ class GGS_extensionInitializerForBuildingContext_2E_element_3F_ : public AC_GALG
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3230,7 +3230,7 @@ class UpEnumerator_extensionMethodMapForType final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionMethodMapForType final : public AC_GALGAS_root {
+class GGS_extensionMethodMapForType final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_extensionMethodMapForType_2E_element>> mSharedRoot ;
@@ -3238,8 +3238,8 @@ class GGS_extensionMethodMapForType final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_extensionMethodMapForType (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_extensionMethodMapForType (void) ;
+//--- Destructor
+  public: ~ GGS_extensionMethodMapForType (void) ;
 
 //--- Handle copy
   public: GGS_extensionMethodMapForType (const GGS_extensionMethodMapForType & inSource) ;
@@ -3249,10 +3249,10 @@ class GGS_extensionMethodMapForType final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -3451,7 +3451,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForT
 // Phase 1: extensionMethodMapForType.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionMethodMapForType_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionMethodMapForType_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionMethodMapForType_2E_element mValue ;
   private: OptionalState mState ;
@@ -3483,9 +3483,9 @@ class GGS_extensionMethodMapForType_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3591,7 +3591,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForB
 // Phase 1: extensionMethodMapForBuildingContext.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionMethodMapForBuildingContext_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionMethodMapForBuildingContext_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionMethodMapForBuildingContext_2E_element mValue ;
   private: OptionalState mState ;
@@ -3623,9 +3623,9 @@ class GGS_extensionMethodMapForBuildingContext_2E_element_3F_ : public AC_GALGAS
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -3709,7 +3709,7 @@ class UpEnumerator_extensionSetterMapForType final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionSetterMapForType final : public AC_GALGAS_root {
+class GGS_extensionSetterMapForType final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_extensionSetterMapForType_2E_element>> mSharedRoot ;
@@ -3717,8 +3717,8 @@ class GGS_extensionSetterMapForType final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_extensionSetterMapForType (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_extensionSetterMapForType (void) ;
+//--- Destructor
+  public: ~ GGS_extensionSetterMapForType (void) ;
 
 //--- Handle copy
   public: GGS_extensionSetterMapForType (const GGS_extensionSetterMapForType & inSource) ;
@@ -3728,10 +3728,10 @@ class GGS_extensionSetterMapForType final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -3909,7 +3909,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForT
 // Phase 1: extensionSetterMapForType.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionSetterMapForType_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionSetterMapForType_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionSetterMapForType_2E_element mValue ;
   private: OptionalState mState ;
@@ -3941,9 +3941,9 @@ class GGS_extensionSetterMapForType_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -4049,7 +4049,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForB
 // Phase 1: extensionSetterMapForBuildingContext.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionSetterMapForBuildingContext_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionSetterMapForBuildingContext_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionSetterMapForBuildingContext_2E_element mValue ;
   private: OptionalState mState ;
@@ -4081,9 +4081,9 @@ class GGS_extensionSetterMapForBuildingContext_2E_element_3F_ : public AC_GALGAS
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -4173,7 +4173,7 @@ class UpEnumerator_extensionGetterMapForType final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionGetterMapForType final : public AC_GALGAS_root {
+class GGS_extensionGetterMapForType final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_extensionGetterMapForType_2E_element>> mSharedRoot ;
@@ -4181,8 +4181,8 @@ class GGS_extensionGetterMapForType final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_extensionGetterMapForType (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_extensionGetterMapForType (void) ;
+//--- Destructor
+  public: ~ GGS_extensionGetterMapForType (void) ;
 
 //--- Handle copy
   public: GGS_extensionGetterMapForType (const GGS_extensionGetterMapForType & inSource) ;
@@ -4192,10 +4192,10 @@ class GGS_extensionGetterMapForType final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -4415,7 +4415,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForT
 // Phase 1: extensionGetterMapForType.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionGetterMapForType_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionGetterMapForType_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionGetterMapForType_2E_element mValue ;
   private: OptionalState mState ;
@@ -4447,9 +4447,9 @@ class GGS_extensionGetterMapForType_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -4555,7 +4555,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForB
 // Phase 1: extensionGetterMapForBuildingContext.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionGetterMapForBuildingContext_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_extensionGetterMapForBuildingContext_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_extensionGetterMapForBuildingContext_2E_element mValue ;
   private: OptionalState mState ;
@@ -4587,9 +4587,9 @@ class GGS_extensionGetterMapForBuildingContext_2E_element_3F_ : public AC_GALGAS
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -4690,7 +4690,7 @@ class UpEnumerator__5B_galgas_33_SyntaxExtensionAST_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_galgas_33_SyntaxExtensionAST_5D_ final : public AC_GALGAS_root {
+class GGS__5B_galgas_33_SyntaxExtensionAST_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_galgas_33_SyntaxExtensionAST> mSharedArray ;
   private: bool mIsValid ;
@@ -4711,9 +4711,9 @@ class GGS__5B_galgas_33_SyntaxExtensionAST_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -4814,7 +4814,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_galgas_33_SyntaxEx
 // Phase 1: [galgas3SyntaxExtensionAST]? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ : public AC_GALGAS_root {
+class GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ {
 //--------------------------------- Private property
   private: GGS__5B_galgas_33_SyntaxExtensionAST_5D_ mValue ;
   private: OptionalState mState ;
@@ -4846,9 +4846,9 @@ class GGS__5B_galgas_33_SyntaxExtensionAST_5D__3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -5203,7 +5203,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_galgasDeclarationAST ;
 //   enum overrideKind
 //--------------------------------------------------------------------------------------------------
 
-class GGS_overrideKind final : public AC_GALGAS_root {
+class GGS_overrideKind final {
 //--------------------------------- Default constructor
   public: GGS_overrideKind (void) ;
 
@@ -5225,11 +5225,11 @@ class GGS_overrideKind final : public AC_GALGAS_root {
                                                                   class GGS_currentVarManager & out_referenceManager) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -5360,7 +5360,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_select
 // Phase 1: overrideKind.selectOverrideFirstBranch? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ : public AC_GALGAS_root {
+class GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ {
 //--------------------------------- Private property
   private: GGS_overrideKind_2E_selectOverrideFirstBranch mValue ;
   private: OptionalState mState ;
@@ -5392,9 +5392,9 @@ class GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ : public AC_GALGAS_root 
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -5500,7 +5500,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_select
 // Phase 1: overrideKind.selectOverrideNextBranches? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_overrideKind_2E_selectOverrideNextBranches_3F_ : public AC_GALGAS_root {
+class GGS_overrideKind_2E_selectOverrideNextBranches_3F_ {
 //--------------------------------- Private property
   private: GGS_overrideKind_2E_selectOverrideNextBranches mValue ;
   private: OptionalState mState ;
@@ -5532,9 +5532,9 @@ class GGS_overrideKind_2E_selectOverrideNextBranches_3F_ : public AC_GALGAS_root
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -5565,14 +5565,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_overrideKind_2E_select
 // Phase 1: optionset @localVariableAttributes
 //--------------------------------------------------------------------------------------------------
 
-class GGS_localVariableAttributes final : public AC_GALGAS_root {
+class GGS_localVariableAttributes final {
 //--------------------------------- Properties
   private: uint64_t mFlags ;
   private: bool mIsValid ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_localVariableAttributes (void) ;
@@ -5667,7 +5667,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableAttribute
 //   enum localVarValuation
 //--------------------------------------------------------------------------------------------------
 
-class GGS_localVarValuation final : public AC_GALGAS_root {
+class GGS_localVarValuation final {
 //--------------------------------- Default constructor
   public: GGS_localVarValuation (void) ;
 
@@ -5689,11 +5689,11 @@ class GGS_localVarValuation final : public AC_GALGAS_root {
   public: void getAssociatedValuesFor_declared (class GGS_bool & out_usedInSubscope) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -5827,7 +5827,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVarValuation_2E_d
 // Phase 1: localVarValuation.declared? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_localVarValuation_2E_declared_3F_ : public AC_GALGAS_root {
+class GGS_localVarValuation_2E_declared_3F_ {
 //--------------------------------- Private property
   private: GGS_localVarValuation_2E_declared mValue ;
   private: OptionalState mState ;
@@ -5859,9 +5859,9 @@ class GGS_localVarValuation_2E_declared_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -6013,7 +6013,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_scopeLocalVarMap_2E_el
 // Phase 1: scopeLocalVarMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_scopeLocalVarMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_scopeLocalVarMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_scopeLocalVarMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -6045,9 +6045,9 @@ class GGS_scopeLocalVarMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -6381,7 +6381,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unifiedTypeMap_2E_elem
 // Phase 1: unifiedTypeMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_unifiedTypeMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_unifiedTypeMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -6413,9 +6413,9 @@ class GGS_unifiedTypeMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -6456,7 +6456,7 @@ void extensionSetter_makeEntry (class GGS_unifiedTypeMap & ioObject,
 //   enum typeDefinition
 //--------------------------------------------------------------------------------------------------
 
-class GGS_typeDefinition final : public AC_GALGAS_root {
+class GGS_typeDefinition final {
 //--------------------------------- Default constructor
   public: GGS_typeDefinition (void) ;
 
@@ -6475,11 +6475,11 @@ class GGS_typeDefinition final : public AC_GALGAS_root {
   public: void getAssociatedValuesFor_solved (class GGS_unifiedTypeDefinition & out_definition) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override {
+  public: inline bool isValid (void) const {
     return Enumeration::invalid != mEnum ;
   }
 
-  public: inline void drop (void) override {
+  public: inline void drop (void) {
     mEnum = Enumeration::invalid ;
     mAssociatedValues.drop () ;
   }
@@ -7031,7 +7031,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDefinition_2E_solv
 // Phase 1: typeDefinition.solved? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_typeDefinition_2E_solved_3F_ : public AC_GALGAS_root {
+class GGS_typeDefinition_2E_solved_3F_ {
 //--------------------------------- Private property
   private: GGS_typeDefinition_2E_solved mValue ;
   private: OptionalState mState ;
@@ -7063,9 +7063,9 @@ class GGS_typeDefinition_2E_solved_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -7199,7 +7199,7 @@ class UpEnumerator__5B_acceptableParameter_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_acceptableParameter_5D_ final : public AC_GALGAS_root {
+class GGS__5B_acceptableParameter_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_acceptableParameter> mSharedArray ;
   private: bool mIsValid ;
@@ -7220,9 +7220,9 @@ class GGS__5B_acceptableParameter_5D_ final : public AC_GALGAS_root {
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -7454,7 +7454,7 @@ class UpEnumerator_routineArgumentMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_routineArgumentMap final : public AC_GALGAS_root {
+class GGS_routineArgumentMap final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_routineArgumentMap_2E_element>> mSharedRoot ;
@@ -7462,8 +7462,8 @@ class GGS_routineArgumentMap final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_routineArgumentMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_routineArgumentMap (void) ;
+//--- Destructor
+  public: ~ GGS_routineArgumentMap (void) ;
 
 //--- Handle copy
   public: GGS_routineArgumentMap (const GGS_routineArgumentMap & inSource) ;
@@ -7473,10 +7473,10 @@ class GGS_routineArgumentMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -7670,7 +7670,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_internalRoutineMap_2E_
 // Phase 1: internalRoutineMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_internalRoutineMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_internalRoutineMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_internalRoutineMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -7702,9 +7702,9 @@ class GGS_internalRoutineMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -7821,7 +7821,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineArgumentMap_2E_
 // Phase 1: routineArgumentMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_routineArgumentMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_routineArgumentMap_2E_element_3F_ {
 //--------------------------------- Private property
   private: GGS_routineArgumentMap_2E_element mValue ;
   private: OptionalState mState ;
@@ -7853,9 +7853,9 @@ class GGS_routineArgumentMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -8516,7 +8516,7 @@ class UpEnumerator_nonTerminalSymbolMapForGrammarAnalysis final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalSymbolMapForGrammarAnalysis final : public AC_GALGAS_root {
+class GGS_nonTerminalSymbolMapForGrammarAnalysis final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element>> mSharedRoot ;
@@ -8524,8 +8524,8 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_nonTerminalSymbolMapForGrammarAnalysis (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_nonTerminalSymbolMapForGrammarAnalysis (void) ;
+//--- Destructor
+  public: ~ GGS_nonTerminalSymbolMapForGrammarAnalysis (void) ;
 
 //--- Handle copy
   public: GGS_nonTerminalSymbolMapForGrammarAnalysis (const GGS_nonTerminalSymbolMapForGrammarAnalysis & inSource) ;
@@ -8535,10 +8535,10 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 
@@ -8710,7 +8710,7 @@ class UpEnumerator_terminalSymbolsMapForGrammarAnalysis final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalSymbolsMapForGrammarAnalysis final : public AC_GALGAS_root {
+class GGS_terminalSymbolsMapForGrammarAnalysis final {
 
 //--- Private property
   private: OptionalSharedRef <GenericMapRoot <GGS_terminalSymbolsMapForGrammarAnalysis_2E_element>> mSharedRoot ;
@@ -8718,8 +8718,8 @@ class GGS_terminalSymbolsMapForGrammarAnalysis final : public AC_GALGAS_root {
 //--- Default constructor
   public: GGS_terminalSymbolsMapForGrammarAnalysis (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_terminalSymbolsMapForGrammarAnalysis (void) ;
+//--- Destructor
+  public: ~ GGS_terminalSymbolsMapForGrammarAnalysis (void) ;
 
 //--- Handle copy
   public: GGS_terminalSymbolsMapForGrammarAnalysis (const GGS_terminalSymbolsMapForGrammarAnalysis & inSource) ;
@@ -8729,10 +8729,10 @@ class GGS_terminalSymbolsMapForGrammarAnalysis final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
+  public: void drop (void) ;
 
 
 

@@ -472,13 +472,13 @@ private func externTypeHeader1 (@string TYPE_NAME,
 #(!PRE_DECLARATION)#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# {
 //--------------------------------- Default constructor
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
 //---
-  public: virtual bool isValid (void) const override ;
-  public: virtual void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--- Code (from GALGAS extern type declaration)
 #(!CODE)#
