@@ -13,7 +13,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_data::GGS_data (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mData () {
 }
@@ -21,7 +20,6 @@ mData () {
 //--------------------------------------------------------------------------------------------------
 
 GGS_data::GGS_data (const U8Data & inData) :
-AC_GALGAS_root (),
 mIsValid (true),
 mData (inData) {
 }

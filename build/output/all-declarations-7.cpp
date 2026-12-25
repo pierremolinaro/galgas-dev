@@ -24300,7 +24300,6 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bigint::GGS_bigint (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mValue (0) {\n"
   "}\n"
@@ -24308,7 +24307,6 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bigint::GGS_bigint (const BigSigned & inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mValue (inValue) {\n"
   "}\n"
@@ -24339,7 +24337,6 @@ const char * gWrapperFileContent_100_libpmFileWrapper =
   "static bool gOk ;\n"
   "\n"
   "GGS_bigint::GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mValue (inDecimalString, BigUnsignedBase::ten, gOk) {\n"
   "  if (! gOk) {\n"
@@ -25110,7 +25107,7 @@ const RegularFileWrapper gWrapperFile_100_libpmFileWrapper (
   "GGS_bigint.cpp",
   "cpp",
   true, // Text file
- 28903, // Text length
+ 28846, // Text length
   gWrapperFileContent_100_libpmFileWrapper
 ) ;
 
@@ -26252,7 +26249,6 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool::GGS_bool (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mBoolValue (false) {\n"
   "}\n"
@@ -26260,7 +26256,6 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool::GGS_bool (const bool inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mBoolValue (inValue) {\n"
   "}\n"
@@ -26268,8 +26263,7 @@ const char * gWrapperFileContent_107_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_bool::GGS_bool (const bool inIsBuilt,\n"
-  "                          const bool inValue) :\n"
-  "AC_GALGAS_root (),\n"
+  "                    const bool inValue) :\n"
   "mIsValid (inIsBuilt),\n"
   "mBoolValue (inValue) {\n"
   "}\n"
@@ -26430,7 +26424,7 @@ const RegularFileWrapper gWrapperFile_107_libpmFileWrapper (
   "GGS_bool.cpp",
   "cpp",
   true, // Text file
- 7251, // Text length
+ 7188, // Text length
   gWrapperFileContent_107_libpmFileWrapper
 ) ;
 
@@ -26462,7 +26456,6 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_char::GGS_char (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mCharValue (utf32 (0)) {\n"
   "}\n"
@@ -26470,7 +26463,6 @@ const char * gWrapperFileContent_148_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_char::GGS_char (const utf32 inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mCharValue (inValue) {\n"
   "}\n"
@@ -26754,7 +26746,7 @@ const RegularFileWrapper gWrapperFile_148_libpmFileWrapper (
   "GGS_char.cpp",
   "cpp",
   true, // Text file
- 9668, // Text length
+ 9630, // Text length
   gWrapperFileContent_148_libpmFileWrapper
 ) ;
 
@@ -26776,7 +26768,6 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_data::GGS_data (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mData () {\n"
   "}\n"
@@ -26784,7 +26775,6 @@ const char * gWrapperFileContent_137_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_data::GGS_data (const U8Data & inData) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mData (inData) {\n"
   "}\n"
@@ -27141,7 +27131,7 @@ const RegularFileWrapper gWrapperFile_137_libpmFileWrapper (
   "GGS_data.cpp",
   "cpp",
   true, // Text file
- 14814, // Text length
+ 14776, // Text length
   gWrapperFileContent_137_libpmFileWrapper
 ) ;
 
@@ -27167,7 +27157,6 @@ const char * gWrapperFileContent_130_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_f_36__34_::GGS_f_36__34_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mF64 (0.0) {\n"
   "}\n"
@@ -27175,7 +27164,6 @@ const char * gWrapperFileContent_130_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_f_36__34_::GGS_f_36__34_ (const double inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mF64 (inValue) {\n"
   "}\n"
@@ -27608,7 +27596,7 @@ const RegularFileWrapper gWrapperFile_130_libpmFileWrapper (
   "GGS_f64.cpp",
   "cpp",
   true, // Text file
- 15605, // Text length
+ 15567, // Text length
   gWrapperFileContent_130_libpmFileWrapper
 ) ;
 
@@ -28157,7 +28145,6 @@ const char * gWrapperFileContent_116_libpmFileWrapper =
   "GGS_location::GGS_location (const LocationInSource & inStartLocationInSource,\n"
   "                            const LocationInSource & inEndLocationInSource,\n"
   "                            const SourceTextInString & inSourceText) :\n"
-  "AC_GALGAS_root (),\n"
   "mInternalLocation (nullptr) {\n"
   "  macroMyNew (mInternalLocation, InternalLocation (inSourceText, inStartLocationInSource, inEndLocationInSource))\n"
   "}\n"
@@ -28510,7 +28497,7 @@ const RegularFileWrapper gWrapperFile_116_libpmFileWrapper (
   "GGS_location.cpp",
   "cpp",
   true, // Text file
- 15967, // Text length
+ 15948, // Text length
   gWrapperFileContent_116_libpmFileWrapper
 ) ;
 
@@ -28528,7 +28515,6 @@ const char * gWrapperFileContent_166_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_::GGS_s_33__32_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mS32 (0) {\n"
   "}\n"
@@ -28536,7 +28522,6 @@ const char * gWrapperFileContent_166_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_33__32_::GGS_s_33__32_ (const int32_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mS32 (inValue) {\n"
   "}\n"
@@ -29103,7 +29088,7 @@ const RegularFileWrapper gWrapperFile_166_libpmFileWrapper (
   "GGS_s32.cpp",
   "cpp",
   true, // Text file
- 20555, // Text length
+ 20517, // Text length
   gWrapperFileContent_166_libpmFileWrapper
 ) ;
 
@@ -29125,7 +29110,6 @@ const char * gWrapperFileContent_124_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_36__34_::GGS_s_36__34_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mS64 (0) {\n"
   "}\n"
@@ -29133,7 +29117,6 @@ const char * gWrapperFileContent_124_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_s_36__34_::GGS_s_36__34_ (const int64_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mS64 (inValue) {\n"
   "}\n"
@@ -29707,7 +29690,7 @@ const RegularFileWrapper gWrapperFile_124_libpmFileWrapper (
   "GGS_s64.cpp",
   "cpp",
   true, // Text file
- 21621, // Text length
+ 21583, // Text length
   gWrapperFileContent_124_libpmFileWrapper
 ) ;
 
@@ -31202,7 +31185,6 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_string::GGS_string (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mString () {\n"
   "}\n"
@@ -31210,7 +31192,6 @@ const char * gWrapperFileContent_123_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_string::GGS_string (const String & inString) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mString (inString) {\n"
   "}\n"
@@ -32167,7 +32148,7 @@ const RegularFileWrapper gWrapperFile_123_libpmFileWrapper (
   "GGS_string.cpp",
   "cpp",
   true, // Text file
- 41954, // Text length
+ 41916, // Text length
   gWrapperFileContent_123_libpmFileWrapper
 ) ;
 
@@ -32188,14 +32169,12 @@ const char * gWrapperFileContent_110_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_stringset::GGS_stringset (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mSharedMap () {\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_stringset::GGS_stringset (const GGS_stringset & inSource) :\n"
-  "AC_GALGAS_root (),\n"
   "mSharedMap (inSource.mSharedMap) {\n"
   "}\n"
   "\n"
@@ -32979,7 +32958,7 @@ const RegularFileWrapper gWrapperFile_110_libpmFileWrapper (
   "GGS_stringset.cpp",
   "cpp",
   true, // Text file
- 30201, // Text length
+ 30163, // Text length
   gWrapperFileContent_110_libpmFileWrapper
 ) ;
 
@@ -32997,7 +32976,6 @@ const char * gWrapperFileContent_127_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_timer::GGS_timer (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mTimer () {\n"
   "}\n"
@@ -33083,7 +33061,7 @@ const RegularFileWrapper gWrapperFile_127_libpmFileWrapper (
   "GGS_timer.cpp",
   "cpp",
   true, // Text file
- 2650, // Text length
+ 2631, // Text length
   gWrapperFileContent_127_libpmFileWrapper
 ) ;
 
@@ -33111,7 +33089,6 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_31__36_::GGS_u_31__36_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mU16 (0) {\n"
   "}\n"
@@ -33119,7 +33096,6 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_31__36_::GGS_u_31__36_ (const uint16_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mU16 (inValue) {\n"
   "}\n"
@@ -33127,7 +33103,6 @@ const char * gWrapperFileContent_109_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_31__36_::GGS_u_31__36_ (const bool inValid, const uint16_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (inValid),\n"
   "mU16 (inValue) {\n"
   "}\n"
@@ -33679,7 +33654,7 @@ const RegularFileWrapper gWrapperFile_109_libpmFileWrapper (
   "GGS_u16.cpp",
   "cpp",
   true, // Text file
- 19984, // Text length
+ 19927, // Text length
   gWrapperFileContent_109_libpmFileWrapper
 ) ;
 
@@ -33710,7 +33685,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_33__32_::GGS_u_33__32_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mU32 (0) {\n"
   "}\n"
@@ -33718,7 +33692,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_33__32_::GGS_u_33__32_ (const uint32_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mU32 (inValue) {\n"
   "}\n"
@@ -33726,7 +33699,6 @@ const char * gWrapperFileContent_152_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_33__32_::GGS_u_33__32_ (const bool inValid, const uint32_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (inValid),\n"
   "mU32 (inValue) {\n"
   "}\n"
@@ -34357,7 +34329,7 @@ const RegularFileWrapper gWrapperFile_152_libpmFileWrapper (
   "GGS_u32.cpp",
   "cpp",
   true, // Text file
- 23188, // Text length
+ 23131, // Text length
   gWrapperFileContent_152_libpmFileWrapper
 ) ;
 
@@ -34381,7 +34353,6 @@ const char * gWrapperFileContent_118_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_::GGS_u_36__34_ (const uint64_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mU64 (inValue) {\n"
   "}\n"
@@ -34389,7 +34360,6 @@ const char * gWrapperFileContent_118_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_36__34_::GGS_u_36__34_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mU64 (0) {\n"
   "}\n"
@@ -35011,7 +34981,7 @@ const RegularFileWrapper gWrapperFile_118_libpmFileWrapper (
   "GGS_u64.cpp",
   "cpp",
   true, // Text file
- 23437, // Text length
+ 23399, // Text length
   gWrapperFileContent_118_libpmFileWrapper
 ) ;
 
@@ -35039,7 +35009,6 @@ const char * gWrapperFileContent_150_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_38_::GGS_u_38_ (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (false),\n"
   "mU8 (0) {\n"
   "}\n"
@@ -35047,7 +35016,6 @@ const char * gWrapperFileContent_150_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_38_::GGS_u_38_ (const uint8_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (true),\n"
   "mU8 (inValue) {\n"
   "}\n"
@@ -35055,7 +35023,6 @@ const char * gWrapperFileContent_150_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_u_38_::GGS_u_38_ (const bool inValid, const uint8_t inValue) :\n"
-  "AC_GALGAS_root (),\n"
   "mIsValid (inValid),\n"
   "mU8 (inValue) {\n"
   "}\n"
@@ -35607,7 +35574,7 @@ const RegularFileWrapper gWrapperFile_150_libpmFileWrapper (
   "GGS_u8.cpp",
   "cpp",
   true, // Text file
- 19135, // Text length
+ 19078, // Text length
   gWrapperFileContent_150_libpmFileWrapper
 ) ;
 

@@ -23,7 +23,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_char::GGS_char (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mCharValue (utf32 (0)) {
 }
@@ -31,7 +30,6 @@ mCharValue (utf32 (0)) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_char::GGS_char (const utf32 inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mCharValue (inValue) {
 }

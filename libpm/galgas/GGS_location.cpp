@@ -46,7 +46,6 @@ GGS_location::~ GGS_location (void) {
 GGS_location::GGS_location (const LocationInSource & inStartLocationInSource,
                             const LocationInSource & inEndLocationInSource,
                             const SourceTextInString & inSourceText) :
-AC_GALGAS_root (),
 mInternalLocation (nullptr) {
   macroMyNew (mInternalLocation, InternalLocation (inSourceText, inStartLocationInSource, inEndLocationInSource))
 }

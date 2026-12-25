@@ -32,14 +32,14 @@ final class @s32PredefinedTypeAST : @predefinedTypeAST {
 //   @s32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_33__32_ final : public AC_GALGAS_root {
+class GGS_s_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int32_t mS32 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline int32_t s32 (void) const { return mS32 ; }
 
 //--------------------------------- Default constructor

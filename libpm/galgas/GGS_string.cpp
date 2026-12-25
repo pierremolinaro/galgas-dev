@@ -47,7 +47,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_string::GGS_string (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mString () {
 }
@@ -55,7 +54,6 @@ mString () {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string::GGS_string (const String & inString) :
-AC_GALGAS_root (),
 mIsValid (true),
 mString (inString) {
 }

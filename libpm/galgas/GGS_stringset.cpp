@@ -12,14 +12,12 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset::GGS_stringset (void) :
-AC_GALGAS_root (),
 mSharedMap () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset::GGS_stringset (const GGS_stringset & inSource) :
-AC_GALGAS_root (),
 mSharedMap (inSource.mSharedMap) {
 }
 

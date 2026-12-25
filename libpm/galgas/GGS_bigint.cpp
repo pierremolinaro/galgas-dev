@@ -15,7 +15,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_bigint::GGS_bigint (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mValue (0) {
 }
@@ -23,7 +22,6 @@ mValue (0) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bigint::GGS_bigint (const BigSigned & inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mValue (inValue) {
 }
@@ -54,7 +52,6 @@ GGS_bigint GGS_bigint::bigintS64Min (void) {
 static bool gOk ;
 
 GGS_bigint::GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) :
-AC_GALGAS_root (),
 mIsValid (true),
 mValue (inDecimalString, BigUnsignedBase::ten, gOk) {
   if (! gOk) {

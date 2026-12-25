@@ -316,15 +316,15 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
 //   @bigint type
 //--------------------------------------------------------------------------------------------------
  
-class GGS_bigint final : public AC_GALGAS_root {
+class GGS_bigint final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: BigSigned mValue ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
   public: inline BigSigned bigintValue (void) const { return mValue ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_bigint (void) ;
@@ -337,7 +337,7 @@ class GGS_bigint final : public AC_GALGAS_root {
   public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor
-  public: virtual ~ GGS_bigint (void) ;
+  public: ~ GGS_bigint (void) ;
 
 """
   }

@@ -191,14 +191,14 @@ final class @locationPredefinedTypeAST : @predefinedTypeAST {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location : public AC_GALGAS_root {
+class GGS_location {
 //--------------------------------- Private properties
   private: class InternalLocation * mInternalLocation ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG bool isValidAndNotNowhere (void) const ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: bool isValidAndNotNowhere (void) const ;
+  public: void drop (void) ;
   public: LocationInSource startLocation (void) const ;
   public: LocationInSource endLocation (void) const ;
   public: SourceTextInString sourceText (void) const ;

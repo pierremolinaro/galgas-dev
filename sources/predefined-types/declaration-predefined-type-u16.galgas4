@@ -14,14 +14,14 @@ final class @u16PredefinedTypeAST : @predefinedTypeAST {
 //  @u16 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_31__36_ final : public AC_GALGAS_root {
+class GGS_u_31__36_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint16_t mU16 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint16_t u16 (void) const { return mU16 ; }
 
 //--------------------------------- Default constructor

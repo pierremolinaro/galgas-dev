@@ -39,14 +39,14 @@ String styleNameForIndex (const uint32_t inStyleIndex) ;
 //  @u64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_36__34_ final : public AC_GALGAS_root {
+class GGS_u_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint64_t mU64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint64_t u64 (void) const { return mU64 ; }
 
 //--------------------------------- Default constructor
@@ -230,14 +230,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_36__34_ ;
 //   @string type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string final : public AC_GALGAS_root {
+class GGS_string final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: String mString ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: void drop (void) ;
   public: inline String stringValue (void) const { return mString ; }
 
 //--------------------------------- Default constructor
@@ -657,14 +657,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_string ;
 //  @u8 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_38_ final : public AC_GALGAS_root {
+class GGS_u_38_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint8_t mU8 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint8_t u8 (void) const { return mU8 ; }
 
 //--------------------------------- Default constructor
@@ -832,14 +832,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_38_ ;
 //  @u16 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_31__36_ final : public AC_GALGAS_root {
+class GGS_u_31__36_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint16_t mU16 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint16_t u16 (void) const { return mU16 ; }
 
 //--------------------------------- Default constructor
@@ -1007,15 +1007,15 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_u_31__36_ ;
 //   @bigint type
 //--------------------------------------------------------------------------------------------------
  
-class GGS_bigint final : public AC_GALGAS_root {
+class GGS_bigint final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: BigSigned mValue ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
   public: inline BigSigned bigintValue (void) const { return mValue ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_bigint (void) ;
@@ -1028,7 +1028,7 @@ class GGS_bigint final : public AC_GALGAS_root {
   public: GGS_bigint (const char * inDecimalString, Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Destructor
-  public: virtual ~ GGS_bigint (void) ;
+  public: ~ GGS_bigint (void) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -1228,14 +1228,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_binaryset final : public AC_GALGAS_root {
+class GGS_binaryset final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: BinaryDecisionDiagram mBDD ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline BinaryDecisionDiagram bddValue (void) const { return mBDD ; }
 
 //--------------------------------- Default constructor
@@ -1539,19 +1539,19 @@ enum class GalgasBool {boolNotValid, boolFalse, boolTrue} ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool final : public AC_GALGAS_root {
+class GGS_bool final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: bool mBoolValue ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
   public: inline bool isValidAndTrue (void) const { return mIsValid && mBoolValue ; }
   public: inline bool boolValue (void) const { return mBoolValue ; }
   public: GalgasBool boolEnum (void) const ;
 
 //--------------------------------- Drop
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_bool (void) ;
@@ -1621,14 +1621,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bool ;
 //   @char type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_char final : public AC_GALGAS_root {
+class GGS_char final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: utf32 mCharValue ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline utf32 charValue (void) const { return mCharValue ; }
 
 //--------------------------------- Default constructor
@@ -1762,7 +1762,7 @@ class DownEnumerator_data final {
 //   @data type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_data final : public AC_GALGAS_root {
+class GGS_data final {
 
 //--------------------------------- Friends
   friend class UpEnumerator_data ;
@@ -1773,8 +1773,8 @@ class GGS_data final : public AC_GALGAS_root {
   private: U8Data mData ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline U8Data dataValue (void) const { return mData ; }
 
 //--------------------------------- Default constructor
@@ -1860,14 +1860,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_data ;
 //  @f64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_f_36__34_ final : public AC_GALGAS_root {
+class GGS_f_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: double mF64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline double f64 (void) const { return mF64 ; }
 
 //--------------------------------- Default constructor
@@ -2106,14 +2106,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapper ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_location : public AC_GALGAS_root {
+class GGS_location {
 //--------------------------------- Private properties
   private: class InternalLocation * mInternalLocation ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG bool isValidAndNotNowhere (void) const ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: bool isValidAndNotNowhere (void) const ;
+  public: void drop (void) ;
   public: LocationInSource startLocation (void) const ;
   public: LocationInSource endLocation (void) const ;
   public: SourceTextInString sourceText (void) const ;
@@ -2214,14 +2214,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_location ;
 //   @s32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_33__32_ final : public AC_GALGAS_root {
+class GGS_s_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int32_t mS32 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline int32_t s32 (void) const { return mS32 ; }
 
 //--------------------------------- Default constructor
@@ -2396,14 +2396,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_ ;
 //   @s64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_36__34_ final : public AC_GALGAS_root {
+class GGS_s_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: int64_t mS64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline int64_t s64 (void) const { return mS64 ; }
 
 //--------------------------------- Default constructor
@@ -2579,14 +2579,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_36__34_ ;
 //   @u32 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_33__32_ final : public AC_GALGAS_root {
+class GGS_u_33__32_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint32_t mU32 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint32_t u32 (void) const { return mU32 ; }
   public: inline void increment (void) { mU32 += 1 ; }
 
@@ -2918,13 +2918,13 @@ class DownEnumerator_stringset final {
 //   @stringset type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset final : public AC_GALGAS_root {
+class GGS_stringset final {
 //--------------------------------- Private data members
   private: SharedStringMap mSharedMap ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mSharedMap.isValid () ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mSharedMap.drop () ; }
+  public: inline bool isValid (void) const { return mSharedMap.isValid () ; }
+  public: void drop (void) { mSharedMap.drop () ; }
 
 //--------------------------------- Default constructor
   public: GGS_stringset (void) ;
@@ -2934,7 +2934,7 @@ class GGS_stringset final : public AC_GALGAS_root {
   public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
 
 //--------------------------------- Virtual constructor
-  public: virtual ~ GGS_stringset (void) = default ;
+  public: ~ GGS_stringset (void) = default ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
@@ -3018,14 +3018,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_stringset ;
 //   @timer type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_timer final : public AC_GALGAS_root {
+class GGS_timer final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: Timer mTimer ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_timer (void) ;

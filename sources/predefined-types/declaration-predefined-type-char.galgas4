@@ -206,13 +206,6 @@ final class @charPredefinedTypeAST : @predefinedTypeAST {
       !resultTypeName:"char",
       !hasLexiqueArg:false
     )
-//    enterClassFunctionWithoutArgument (
-//      !?outMap,
-//      !?ioUnifiedTypeMap,
-//      !name: "unicodeCharacterFromRawKeyboard",
-//      !resultTypeName: "char",
-//      !hasLexiqueArg: true
-//    )
     enterClassFunctionWithoutArgument (
       !?outMap,
       !?ioUnifiedTypeMap,
@@ -230,14 +223,14 @@ final class @charPredefinedTypeAST : @predefinedTypeAST {
 //   @char type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_char final : public AC_GALGAS_root {
+class GGS_char final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: utf32 mCharValue ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline utf32 charValue (void) const { return mCharValue ; }
 
 //--------------------------------- Default constructor

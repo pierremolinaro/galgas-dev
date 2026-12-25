@@ -30,14 +30,14 @@ final class @u64PredefinedTypeAST : @predefinedTypeAST {
 //  @u64 type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_36__34_ final : public AC_GALGAS_root {
+class GGS_u_36__34_ final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: uint64_t mU64 ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline uint64_t u64 (void) const { return mU64 ; }
 
 //--------------------------------- Default constructor

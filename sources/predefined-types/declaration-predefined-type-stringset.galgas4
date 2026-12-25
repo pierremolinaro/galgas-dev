@@ -289,13 +289,13 @@ class DownEnumerator_stringset final {
 //   @stringset type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset final : public AC_GALGAS_root {
+class GGS_stringset final {
 //--------------------------------- Private data members
   private: SharedStringMap mSharedMap ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mSharedMap.isValid () ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mSharedMap.drop () ; }
+  public: inline bool isValid (void) const { return mSharedMap.isValid () ; }
+  public: void drop (void) { mSharedMap.drop () ; }
 
 //--------------------------------- Default constructor
   public: GGS_stringset (void) ;
@@ -305,7 +305,7 @@ class GGS_stringset final : public AC_GALGAS_root {
   public: GGS_stringset & operator = (const GGS_stringset & inSource) ;
 
 //--------------------------------- Virtual constructor
-  public: virtual ~ GGS_stringset (void) = default ;
+  public: ~ GGS_stringset (void) = default ;
 
 """
   }

@@ -31,7 +31,6 @@ static bool boolValueFromComparisonKindAndComparisonResult (const ComparisonKind
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool::GGS_bool (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mBoolValue (false) {
 }
@@ -39,7 +38,6 @@ mBoolValue (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool::GGS_bool (const bool inValue) :
-AC_GALGAS_root (),
 mIsValid (true),
 mBoolValue (inValue) {
 }
@@ -47,8 +45,7 @@ mBoolValue (inValue) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool::GGS_bool (const bool inIsBuilt,
-                          const bool inValue) :
-AC_GALGAS_root (),
+                    const bool inValue) :
 mIsValid (inIsBuilt),
 mBoolValue (inValue) {
 }

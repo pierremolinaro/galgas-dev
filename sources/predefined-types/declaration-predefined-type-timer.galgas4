@@ -105,14 +105,14 @@ final class @timerPredefinedTypeAST : @predefinedTypeAST {
 //   @timer type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_timer final : public AC_GALGAS_root {
+class GGS_timer final {
 //--------------------------------- Private properties
   private: bool mIsValid ;
   private: Timer mTimer ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: void drop (void) { mIsValid = false ; }
 
 //--------------------------------- Default constructor
   public: GGS_timer (void) ;

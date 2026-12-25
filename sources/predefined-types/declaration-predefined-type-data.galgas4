@@ -227,7 +227,7 @@ class DownEnumerator_data final {
 //   @data type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_data final : public AC_GALGAS_root {
+class GGS_data final {
 
 //--------------------------------- Friends
   friend class UpEnumerator_data ;
@@ -238,8 +238,8 @@ class GGS_data final : public AC_GALGAS_root {
   private: U8Data mData ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return mIsValid ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mIsValid = false ; }
+  public: inline bool isValid (void) const { return mIsValid ; }
+  public: inline void drop (void) { mIsValid = false ; }
   public: inline U8Data dataValue (void) const { return mData ; }
 
 //--------------------------------- Default constructor
