@@ -1006,17 +1006,3 @@ void GGS_string::class_method_generateFileWithPattern (GGS_string inStartPath,
 }
 
 //--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void GGS_string::printNonNullClassInstanceProperties (const char * inPropertyName) const {
-    if (isValid ()) {
-      gCout.appendCString ("    ") ;
-      gCout.appendString (inPropertyName) ;
-      gCout.appendCString (" : ") ;
-      gCout.appendString (mString) ;
-      gCout.appendNewLine () ; ;
-    }
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------

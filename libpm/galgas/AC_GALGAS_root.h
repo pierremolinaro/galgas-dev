@@ -59,11 +59,6 @@ class AC_GALGAS_root {
   public: virtual bool isValid (void) const = 0 ;
   
   public: virtual void drop (void) = 0 ;
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void checkIsValid (LOCATION_ARGS) const ;
-    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const ;
-  #endif
 } ;
 
 //--------------------------------------------------------------------------------------------------

@@ -8,10 +8,6 @@
 
 class cPtr_repeatInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstructionForGrammarAnalysis {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void repeatInstructionForGrammarAnalysis_init_21__21__21_ (const class GGS_location & inOperand0,
                                                                      const class GGS__5B__5B_abstractSyntaxInstructionForGrammarAnalysis_5D__5D_ & inOperand1,

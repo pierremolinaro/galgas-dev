@@ -766,10 +766,6 @@ private func referenceClassTypeHeader2part1 (@string TYPE_NAME,
 
 class cPtr_#(!TYPE_IDENTIFIER)# : public #(if SUPER_TYPE_IDENTIFIER == "" then)#AbstractStrongPtrClass#(else)#cPtr_#(!SUPER_TYPE_IDENTIFIER end)# {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
 #( for (lkey, formalArgumentList, hasCompilerArgument) in INITIALIZER_MAP do
 )#  public: void #(!TYPE_IDENTIFIER)#_#(!lkey.string.identifierRepresentation)# (#(?^
@@ -1060,20 +1056,6 @@ AbstractPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler C
 
 #(end
 )#
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_#(!TYPE_IDENTIFIER)#::printNonNullClassInstanceProperties (void) const {
-  #(if SUPER_TYPE_IDENTIFIER == "" then
-     )#  AbstractStrongPtrClass::printNonNullClassInstanceProperties () ;\n#(
-  else
-    )#  cPtr_#(!SUPER_TYPE_IDENTIFIER)#::printNonNullClassInstanceProperties () ;\n#(
-  end
-  for property in CURRENT_PROPERTY_LIST do
-    )#    mProperty_#(!property.name.string.identifierRepresentation)#.printNonNullClassInstanceProperties ("#(!property.name.string)#") ;\n#(
-  end
-)#  }
-#endif
 
 """
 }

@@ -63,13 +63,3 @@ GGS_string AC_GALGAS_reference_class::getter_description (UNUSED_LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void AC_GALGAS_reference_class::printNonNullClassInstanceProperties (const char * inPropertyName) const {
-    if (mObjectPtr != nullptr) {
-      std::cout << "    " << inPropertyName << " : 0x" << std::hex << size_t (mObjectPtr) << std::dec << std::endl ;
-    }
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------

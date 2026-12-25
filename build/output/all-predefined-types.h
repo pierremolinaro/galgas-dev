@@ -249,10 +249,6 @@ class GGS_string final : public AC_GALGAS_root {
 //--------------------------------- Native constructor
   public: GGS_string (const String & inValue) ;
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
-  #endif
-
 //--------------------------------- Methods for Template String
   public: void appendCString (const char * inCString) ;
   public: uint32_t currentColumn (void) const ;

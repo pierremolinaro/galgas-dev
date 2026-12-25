@@ -35,7 +35,6 @@ class AbstractStrongPtrClass : public AbstractPtrClass {
 //--- Print all existing objects
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: static void printExistingClassInstances (void) ;
-    public: virtual void printNonNullClassInstanceProperties (void) const ;
   #endif
 } ;
 

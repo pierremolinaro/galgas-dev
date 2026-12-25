@@ -41,21 +41,6 @@ GGS_string GGS_complex::getter_description (UNUSED_LOCATION_ARGS) const {
 
 //----------------------------------------------------------------------------------------
 
-void GGS_complex::description (String & ioString,
-                               const int32_t /* inIndentation */) const {
-  ioString.appendString ("<@complex:") ;
-  if (mIsValid) {
-    ioString.appendDouble (mReal) ;
-    ioString.appendString (", ") ;
-    ioString.appendDouble (mImaginary) ;
-  }else{
-    ioString.appendString ("invalid") ;
-  }
-  ioString.appendString (">") ;
-}
-
-//----------------------------------------------------------------------------------------
-
 GGS_complex GGS_complex::init_21__21_ (const GGS_f_36__34_ & inReal,
                                        const GGS_f_36__34_ & inImaginary,
                                        Compiler * /* inCompiler */

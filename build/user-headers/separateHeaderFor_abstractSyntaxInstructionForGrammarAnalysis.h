@@ -11,10 +11,6 @@ class GrammarVocabulary ;
 
 class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPtrClass {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void abstractSyntaxInstructionForGrammarAnalysis_init_21_ (const class GGS_location & inOperand0,
                                                                      Compiler * inCompiler) ;

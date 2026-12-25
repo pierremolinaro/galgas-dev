@@ -15,7 +15,6 @@
          "../sources/tool-sources"
   ],
   "SOURCES" : [
-    "all-declarations-19.cpp",
     "all-declarations-18.cpp",
     "all-declarations-17.cpp",
     "all-declarations-16.cpp",

@@ -44,10 +44,6 @@ class AC_GALGAS_reference_class : public AC_GALGAS_root { // AC_GALGAS_reference
 //--- Handle copy
   protected: AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) ;
   protected: AC_GALGAS_reference_class & operator = (const AC_GALGAS_reference_class & inSource) ;
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (const char * inPropertyName) const override ;
-  #endif
 } ;
 
 //--------------------------------------------------------------------------------------------------

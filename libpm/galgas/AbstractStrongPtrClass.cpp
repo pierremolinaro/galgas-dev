@@ -60,13 +60,6 @@ AbstractStrongPtrClass::~ AbstractStrongPtrClass (void) {
 //--------------------------------------------------------------------------------------------------
 
 #ifndef DO_NOT_GENERATE_CHECKINGS
-  void AbstractStrongPtrClass::printNonNullClassInstanceProperties (void) const {
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
   void AbstractStrongPtrClass::printExistingClassInstances (void) {
     if (gFirstPtr != nullptr) {
       std::cout << "*** Unreleased class instances" << std::endl ;
@@ -74,8 +67,12 @@ AbstractStrongPtrClass::~ AbstractStrongPtrClass (void) {
       uint32_t count = 0 ;
       while (ptr != nullptr) {
         count += 1 ;
-        std::cout << "  Instance 0x" << std::hex << size_t (ptr) << std::dec << std::endl ;
-        ptr->printNonNullClassInstanceProperties () ;
+        std::cout << "  Instance 0x"
+                  << std::hex << size_t (ptr)
+                  << std::dec
+                  << " : "
+                  << ptr->internalDescription ()
+                  << std::endl ;
         ptr = ptr->mNextPtr ;
       }
       std::cout << count << " unreleased class instances" << std::endl ;
