@@ -184,8 +184,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
           superSetter.mKind,
           superSetter.mParameterList,
           superSetter.mHasCompilerArgument,
-          .isInherited,
-          "" // No error message
+          .isInherited
         )
       end
     //--- Mark all getters as inherited
@@ -204,14 +203,13 @@ final class @classDeclarationAST : @semanticDeclarationAST {
     //--- Mark all methods as inherited
       instanceMethodMap = @()
       for instanceMethod in superTypeDefinition.instanceMethodMap do
-        !?instanceMethodMap.insertKey
-          (instanceMethod.lkey,
+        !?instanceMethodMap.insertKey (
+          instanceMethod.lkey,
           instanceMethod.mKind,
           instanceMethod.mParameterList,
           instanceMethod.mDeclarationLocation,
           instanceMethod.mHasCompilerArgument,
-          .isInherited,
-          instanceMethod.mErrorMessage
+          .isInherited
         )
       end
     end
@@ -795,7 +793,7 @@ end)#
 for (lkey, *, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier) in GETTER_MAP do
   !generateClassGetterDeclaration (lkey, argumentTypeList, hasCompilerArgument, returnedType, qualifier)
 end
-for (lkey, *, argumentTypeList, *, hasCompilerArgument, qualifier, *) in INSTANCE_METHOD_MAP do
+for (lkey, *, argumentTypeList, *, hasCompilerArgument, qualifier) in INSTANCE_METHOD_MAP do
   !generateClassInstanceMethodDeclaration (lkey, argumentTypeList, hasCompilerArgument, qualifier)
 end
 )#

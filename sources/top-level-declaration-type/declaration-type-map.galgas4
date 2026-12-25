@@ -406,8 +406,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
           .definedAsMember,
           insertMethodFormalArgumentList,
           true,
-          .isBasic,
-          ""
+          .isBasic
         )
       end
     end
@@ -422,13 +421,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       let [@formalParameterSignatureElement] replaceSetterFormalArgumentList = [
         @("with".nowhere, elementTypeEntry, .argumentConstantIn, "inEntry")
       ]
-      !?setterMap.insertOrReplace
-        (entry.mName,
+      !?setterMap.insertOrReplace (
+        entry.mName,
         .definedAsMember,
         replaceSetterFormalArgumentList,
         true,
-        .isBasic,
-        ""
+        .isBasic
       )
     end
   //--- Handle remove setters
@@ -438,13 +436,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         : "the '" + entry.mName
                   + "' proc is already declared as an insert mutating proc or a remove mutating proc"
       else
-        !?setterMap.insertOrReplace
-          (entry.mName,
+        !?setterMap.insertOrReplace (
+          entry.mName,
           .definedAsMember,
           removeMethodFormalArgumentList,
           true,
-          .isBasic,
-          ""
+          .isBasic
         )
       end
     end
@@ -456,8 +453,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         removeMethodFormalArgumentList,
         searchMethod.mName.location,
         true,
-        .isBasic,
-        "" // No error message
+        .isBasic
       )
     end
   //--- Enter "attributeForKey" getters
@@ -477,13 +473,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--------- Handle "insertOrReplace" mutating proc
     if self.mInsertOrReplaceDeclarationListAST.count >= 1 then
       let insertOrReplaceLocation = self.mInsertOrReplaceDeclarationListAST.first
-      !?setterMap.insertOrReplace
-        (@lstring ("insertOrReplace", insertOrReplaceLocation),
+      !?setterMap.insertOrReplace (
+        @lstring ("insertOrReplace", insertOrReplaceLocation),
         .definedAsMember,
         insertMethodFormalArgumentList,
         false,
-        .isBasic,
-        "" // No error message
+        .isBasic
       )
     end
   //--------- Enter "set...Attribute...forKey" setters, and 'with' accessor
@@ -499,13 +494,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       var [@formalParameterSignatureElement] accessorFormalArgumentList = @()
       accessorFormalArgumentList ++= @("".nowhere, attributeTypeIndex, .argumentConstantIn, property.name.string)
       accessorFormalArgumentList ++= @("".nowhere, stringTypeIndex, .argumentConstantIn, "key")
-      !?setterMap.insertOrReplace
-        (accessorName,
+      !?setterMap.insertOrReplace (
+        accessorName,
         @methodKind.definedAsMember,
         accessorFormalArgumentList,
         true,
-        @methodQualifier.isBasic,
-        "" // No error message
+        @methodQualifier.isBasic
       )
     end
   //--- Add initializer without argument

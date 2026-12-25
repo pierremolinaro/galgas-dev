@@ -161,7 +161,7 @@ final class @optionSetDeclarationAST : @semanticDeclarationAST {
   //--- Operators
     var features = @typeFeatures.infixAndOperator | .infixOrOperator | .infixXorOperator
       | .prefixTildeOperator
-      | .generateDescriptionGetterUtilityMethod | .infixSubOperator
+      | .infixSubOperator
       | .andAssignOperatorWithExpression // var &= exp
       | .orAssignOperatorWithExpression // var |= exp
       | .xorAssignOperatorWithExpression // var ^= exp

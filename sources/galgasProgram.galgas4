@@ -631,7 +631,7 @@ end
 //--- Methods
 if element.definition.instanceMethodMap.count > 0 then
   )#<tr class="result_line"><td>Methods</td><td>#(
-  for (lkey, mKind, mParameterList, *, *, mQualifier, *) in element.definition.instanceMethodMap do
+  for (lkey, mKind, mParameterList, *, *, mQualifier) in element.definition.instanceMethodMap do
     switch mKind
     case definedAsMember :
     case definedAsExtension : )#(extension) #(
@@ -664,7 +664,7 @@ end
 //--- Modifiers
 if element.definition.setterMap.count > 0 then
   )#<tr class="result_line"><td>Setters</td><td>#(
-  for (lkey, mKind, mParameterList, *, mQualifier, *) in element.definition.setterMap do
+  for (lkey, mKind, mParameterList, *, mQualifier) in element.definition.setterMap do
     switch mKind
     case definedAsMember :
     case definedAsExtension : )#(extension) #(

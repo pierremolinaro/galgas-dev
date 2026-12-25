@@ -169,20 +169,16 @@ override proc @setterCallInstructionAST.analyzeSemanticInstruction (
     end
   end
 //--- Get mutating proc signature
-  receiverType.definition.setterMap.searchKey
-    (self.mSetterName,
+  receiverType.definition.setterMap.searchKey (
+    self.mSetterName,
     ?let kind,
     ?let routineSignature,
     ?let hasCompilerArgument,
-    ?*,
-    ?let setterErrorMessage
+    ?*
   )
-  if setterErrorMessage != "" then
-    error self.mSetterName : setterErrorMessage
-  end
 //--- Check effective parameters
-  self.mActualParameterList.analyzeRoutineArguments
-    (inUsefulnessCallerEntityName,
+  self.mActualParameterList.analyzeRoutineArguments (
+    inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
     inAnalysisContext,
     !?ioTypeMap,
@@ -241,7 +237,7 @@ override proc @selfSetterCallInstructionAST.analyzeSemanticInstruction (
   //--- Check self is not invoked before full initialization
     ioVariableMap.checkSelfObjectIsFullyInitialized (self.mSetterName.location)
   //--- Get mutating proc signature
-    selfAvailable.type.definition.setterMap.searchKey (self.mSetterName, ?let kind, ?let routineSignature, ?let hasCompilerArgument, ?*, ?*)
+    selfAvailable.type.definition.setterMap.searchKey (self.mSetterName, ?let kind, ?let routineSignature, ?let hasCompilerArgument, ?*)
   //--- Check effective parameters
     self.mActualParameterList.analyzeRoutineArguments
       (inUsefulnessCallerEntityName,

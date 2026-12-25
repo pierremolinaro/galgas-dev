@@ -247,8 +247,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
           argumentTypeList,
           constant.name.location,
           true,
-          .isBasicFinal,
-          ""
+          .isBasicFinal
         )
       end
     end
@@ -295,8 +294,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Features
-    var features = @typeFeatures.generateDescriptionGetterUtilityMethod
-      | .generateDescriptionGetterDeclaration
+    var features = @typeFeatures.generateDescriptionGetterDeclaration
   //--- Comparison
     switch self.comparison
     case none :

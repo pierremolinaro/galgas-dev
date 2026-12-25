@@ -315,8 +315,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
         @methodKind.definedAsMember,
         routineSignature,
         true, //inHasLexiqueAndLocationArguments
-        @methodQualifier.isBasicFinal,
-        "" // No Error message
+        .isBasicFinal
       )
     end
   //--- Methods
@@ -336,8 +335,7 @@ final class @externTypeDeclarationAST : @semanticDeclarationAST {
         routineSignature,
         aMethod.mDeclarationLocation,
         true, //inHasLexiqueAndLocationArguments
-        @methodQualifier.isBasicFinal,
-        "" // No Error message
+        @methodQualifier.isBasicFinal
       )
     end
     var features = @typeFeatures.generateDescriptionGetterDeclaration

@@ -1,13 +1,16 @@
 //--------------------------------------------------------------------------------------------------
-//
-//  Copyright (C) 2014, ..., 2024 Pierre Molinaro.
-//
+//  Copyright (C) 2014, ..., 2026 Pierre Molinaro.
 //--------------------------------------------------------------------------------------------------
 
 #include "AC_GALGAS_enumAssociatedValues.h"
 
-#include <typeinfo>
-#include <iostream>
+//--------------------------------------------------------------------------------------------------
+
+/* AbstractEnumerationAssociatedValues::AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue
+                                                                          COMMA_LOCATION_ARGS) :
+SharedObject (THERE),
+mEnumerationValue (inEnumerationValue) {
+} */
 
 //--------------------------------------------------------------------------------------------------
 

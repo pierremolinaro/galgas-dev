@@ -34,7 +34,7 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .generateDescriptionGetterUtilityMethod | .prefixPlusOperator | .prefixMinusOperator |
+    result = .prefixPlusOperator | .prefixMinusOperator |
                .infixAddOperator | .infixSubOperator | .infixMulOperator | .infixDivOperator |
                .infixShiftOperator | .infixModOperator |
                .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixTildeOperator |
@@ -69,14 +69,13 @@ final class @bigintPredefinedTypeAST : @predefinedTypeAST {
     argList ++= @("".nowhere, bigIntType, .argumentConstantIn, "inDivisor")
     argList ++= @("quotient".nowhere, bigIntType, .argumentOut, "outQuotient")
     argList ++= @("remainder".nowhere, bigIntType, .argumentOut, "outRemainder")
-    !?outInstanceMethodMap.insertKey
-      (@("divideBy", .here),
+    !?outInstanceMethodMap.insertKey (
+      "divideBy".nowhere,
       .definedAsMember,
       argList,
       .here,
       true,
-      .isBasic,
-      "" // No error message
+      .isBasic
     )
   }
 

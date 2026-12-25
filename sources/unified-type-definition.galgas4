@@ -112,7 +112,6 @@ optionset @typeFeatures {
   case prefixMinusOperatorNoOVF
 
   case doNotGenererateObjectCompare
-  case generateDescriptionGetterUtilityMethod
   case generateDescriptionGetterDeclaration
   case generateSynthetizedInitializer
   case clonable

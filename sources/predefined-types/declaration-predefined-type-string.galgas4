@@ -32,7 +32,7 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .plusAssignOperatorWithExpression | .infixAddOperator
-      | .generateDescriptionGetterUtilityMethod | .comparable | .equatable
+      | .comparable | .equatable
       | .generateDescriptionGetterDeclaration
   }
 
@@ -326,8 +326,7 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       argList,
       @location.here,
       true,
-      @methodQualifier.isBasic,
-      "" // No error message
+      @methodQualifier.isBasic
     )
     !?outInstanceMethodMap.insertKey
       (@("writeToExecutableFileWhenDifferentContents", .here),
@@ -335,8 +334,7 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
       argList,
       @location.here,
       true,
-      @methodQualifier.isBasic,
-      "" // No error message
+      @methodQualifier.isBasic
     )
   }
 

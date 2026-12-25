@@ -14,6 +14,20 @@
 
 //--------------------------------------------------------------------------------------------------
 
+/* class AbstractEnumerationAssociatedValues : public SharedObject {
+  public: const uint32_t mEnumerationValue ;
+
+  public: AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue COMMA_LOCATION_ARGS) ;
+
+  public: inline virtual ~ AbstractEnumerationAssociatedValues (void) { }
+
+//--- No copy
+  private: AbstractEnumerationAssociatedValues (const AbstractEnumerationAssociatedValues &) = delete ;
+  private: AbstractEnumerationAssociatedValues operator = (const AbstractEnumerationAssociatedValues &) = delete ;
+} ; */
+
+//--------------------------------------------------------------------------------------------------
+
 class EnumerationAssociatedValues : public SharedObject {
   public: const AC_GALGAS_root * mValuePtr ;
 

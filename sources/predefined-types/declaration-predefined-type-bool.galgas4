@@ -28,7 +28,7 @@ final class @boolPredefinedTypeAST : @predefinedTypeAST {
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .infixAndOperator | .infixOrOperator | .infixXorOperator | .prefixNotOperator
-      | .generateDescriptionGetterUtilityMethod | .equatable | .comparable
+      | .equatable | .comparable
       | .generateDescriptionGetterDeclaration
   }
 

@@ -356,8 +356,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
           formalArgumentList,
           extensionMethod.lkey.location,
           true,
-          .isVirtual,
-          "" // No Error message
+          .isVirtual
         )
       else
         !?ioInstanceMethodMap.insertKey (
@@ -366,8 +365,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
           formalArgumentList,
           extensionMethod.lkey.location,
           true,
-          extensionMethod.mQualifier,
-          "" // No error message
+          extensionMethod.mQualifier
         )
       end
     end
@@ -390,8 +388,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
         @methodKind.definedAsExtension,
         formalArgumentList,
         true,
-        @methodQualifier.isBasic,
-        "" // No Error message
+        .isBasic
       )
       if not inAcceptSetters then
         error extensionSetter.lkey : "a class does not accept any mutating proc; use proc instead"

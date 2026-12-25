@@ -31,13 +31,12 @@ proc enterModifierWithInputArgument (?!@setterMap ioSetterMap,
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
   var [@formalParameterSignatureElement] argList = @()
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgumentName)
-  !?ioSetterMap.insertOrReplace
-    (@lstring (inSetterName, @location.here),
-    @methodKind. definedAsMember,
+  !?ioSetterMap.insertOrReplace (
+    inSetterName.here,
+    @methodKind.definedAsMember,
     argList,
     inHasCompilerArgument,
-    @methodQualifier. isBasic,
-    ""
+    .isBasic
   )
 }
 
@@ -56,13 +55,12 @@ proc enterModifierWithOutputAndInputArguments (?!@setterMap ioSetterMap,
   var [@formalParameterSignatureElement] argList = @()
   argList ++= @("".nowhere, outputArgumentTypeIndex, .argumentOut, inOutputArgumentName)
   argList ++= @("".nowhere, inputArgumentTypeIndex, .argumentConstantIn, inInputArgumentName)
-  !?ioSetterMap.insertOrReplace
-    (@lstring (inSetterName, @location.here),
+  !?ioSetterMap.insertOrReplace (
+    inSetterName.here,
     @methodKind.definedAsMember,
     argList,
     inHasCompilerArgument,
-    @methodQualifier.isBasic,
-    ""
+    .isBasic
   )
 }
 
@@ -81,28 +79,26 @@ proc enterModifierWith2InputArguments (?!@setterMap ioSetterMap,
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument1Name)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument2TypeName, ?argumentTypeIndex)
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument2Name)
-  !?ioSetterMap.insertOrReplace
-    (@lstring (inSetterName, .here),
-    @methodKind. definedAsMember,
+  !?ioSetterMap.insertOrReplace (
+    inSetterName.here,
+    @methodKind.definedAsMember,
     argList,
     inHasCompilerArgument,
-    @methodQualifier.isBasic,
-    ""
+    .isBasic
   )
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc enterModifierWithoutArgument (?!@setterMap ioSetterMap,
-                                   let @string inSetterName,
-                                   ?compilerArg:let @bool inHasCompilerArgument) {
-  !?ioSetterMap.insertOrReplace
-    (@lstring (inSetterName, @location.here),
+                                   @string inSetterName,
+                                   ?compilerArg: @bool inHasCompilerArgument) {
+  !?ioSetterMap.insertOrReplace (
+    inSetterName.nowhere,
     @methodKind. definedAsMember,
     [@formalParameterSignatureElement] (),
     inHasCompilerArgument,
-    @methodQualifier. isBasic,
-    ""
+    .isBasic
   )
 }
 

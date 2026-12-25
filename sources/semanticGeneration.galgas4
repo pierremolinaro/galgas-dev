@@ -772,9 +772,9 @@ if SUPPORTED_OPERATORS.generateCppObjectComparison, not SUPPORTED_OPERATORS.cont
 )#
 //--------------------------------- Setters
 #(
-for (lkey, mKind, mParameterList, mHasCompilerArgument, mQualifier, mErrorMessage) in MODIFIER_MAP do
+for (lkey, mKind, mParameterList, mHasCompilerArgument, mQualifier) in MODIFIER_MAP do
   if mKind == .definedAsMember then
-    if (mErrorMessage == "") & ((mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal)) then
+    if (mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal) then
       )#  public: void setter_#(!lkey.string.identifierRepresentation)# (#(?^
       for parameter in mParameterList do (IDX)
         if parameter.mFormalArgumentPassingMode == .argumentConstantIn then
@@ -810,9 +810,9 @@ end
 )#
 //--------------------------------- Instance Methods
 #(
-for (lkey, mKind, mParameterList, *, mHasCompilerArgument, mQualifier, mErrorMessage) in INSTANCE_METHOD_MAP do
+for (lkey, mKind, mParameterList, *, mHasCompilerArgument, mQualifier) in INSTANCE_METHOD_MAP do
   if mKind == .definedAsMember then
-    if (mErrorMessage == "") & ((mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal)) then
+    if (mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal) then
       )#  public: void method_#(!lkey.string.identifierRepresentation)# (#(?^
       for parameter in mParameterList do (IDX)
         if parameter.mFormalArgumentPassingMode == .argumentConstantIn then

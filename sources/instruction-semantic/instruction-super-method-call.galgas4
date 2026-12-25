@@ -77,18 +77,14 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
       error self.mMethodName : "self type is not a class"
     end
   //--- Get type proc signature
-    selfType.definition.instanceMethodMap.searchKey
-      (self.mMethodName,
+    selfType.definition.instanceMethodMap.searchKey (
+      self.mMethodName,
       ?*, // let kind
       ?let routineSignature,
       ?*,
       ?let hasCompilerArgument,
-      ?*,
-      ?let errorMessage
+      ?*
     )
-    if errorMessage != "" then
-      error self.mMethodName : errorMessage
-    end
   //--- Check effective parameters
     self.mActualParameterList.analyzeRoutineArguments
       (inUsefulnessCallerEntityName,

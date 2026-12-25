@@ -145,7 +145,7 @@ map @setterMap {
   public let [@formalParameterSignatureElement] mParameterList
   public let @bool mHasCompilerArgument
   public let @methodQualifier mQualifier
-  public let @string mErrorMessage // If not empty, calling the mutating proc raises an error ith this message
+
   #insertOrReplaceSetter
   #insertSetter insertKey #errorMessage "the '%K' mutating proc is already declared"
   #searchMethod searchKey #errorMessage "the '%K' mutating proc is not declared"
@@ -163,7 +163,7 @@ map @instanceMethodMap {
   public let @location mDeclarationLocation
   public let @bool mHasCompilerArgument
   public let @methodQualifier mQualifier
-  public let @string mErrorMessage // If not empty, calling the proc raises an error with this message
+
   #insertSetter insertKey #errorMessage "the '%K' instance proc is already declared"
   #searchMethod searchKey #errorMessage "the '%K' instance proc is not declared"
   #searchMethod searchInheritedKey #errorMessage "as the '%K' proc is tagged as 'override', it should be declared in the super class"

@@ -150,32 +150,28 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
       .definedAsMember,
       [],
       true,
-      .isBasic,
-      ""
+      .isBasic
     )
     !?setterMap.insertKey (
       "append".here,
       .definedAsMember,
       [@("".nowhere, elementType, .argumentConstantIn, "inElement")],
       true,
-      .isBasic,
-      ""
+      .isBasic
     )
     !?setterMap.insertKey (
       "removeFirst".here,
       .definedAsMember,
       [@("".nowhere, elementType, .argumentOut, "outElement")],
       true,
-      .isBasic,
-      ""
+      .isBasic
     )
     !?setterMap.insertKey (
       "removeLast".here,
       .definedAsMember,
       [@("".nowhere, elementType, .argumentOut, "outElement")],
       true,
-      .isBasic,
-      ""
+      .isBasic
     )
     !?setterMap.insertKey (
       "remove".here,
@@ -184,8 +180,7 @@ final class @sortedArrayTypeDeclarationAST : @semanticDeclarationAST {
         @("at".nowhere, uintType, .argumentConstantIn, "inIndex")
       ],
       true,
-      .isBasic,
-      ""
+      .isBasic
     )
   //--- Add initializer without argument
     var @initializerMap initializerMap = @()

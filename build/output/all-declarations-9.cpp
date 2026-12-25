@@ -9880,8 +9880,7 @@ mProperty_lkey (),
 mProperty_mKind (),
 mProperty_mParameterList (),
 mProperty_mHasCompilerArgument (),
-mProperty_mQualifier (),
-mProperty_mErrorMessage () {
+mProperty_mQualifier () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9891,8 +9890,7 @@ mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mKind (inSource.mProperty_mKind),
 mProperty_mParameterList (inSource.mProperty_mParameterList),
 mProperty_mHasCompilerArgument (inSource.mProperty_mHasCompilerArgument),
-mProperty_mQualifier (inSource.mProperty_mQualifier),
-mProperty_mErrorMessage (inSource.mProperty_mErrorMessage) {
+mProperty_mQualifier (inSource.mProperty_mQualifier) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9903,20 +9901,18 @@ GGS_setterMap_2E_element & GGS_setterMap_2E_element::operator = (const GGS_sette
   mProperty_mParameterList = inSource.mProperty_mParameterList ;
   mProperty_mHasCompilerArgument = inSource.mProperty_mHasCompilerArgument ;
   mProperty_mQualifier = inSource.mProperty_mQualifier ;
-  mProperty_mErrorMessage = inSource.mProperty_mErrorMessage ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_setterMap_2E_element GGS_setterMap_2E_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                 const GGS_methodKind & in_mKind,
-                                                                                 const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                                                                 const GGS_bool & in_mHasCompilerArgument,
-                                                                                 const GGS_methodQualifier & in_mQualifier,
-                                                                                 const GGS_string & in_mErrorMessage,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+GGS_setterMap_2E_element GGS_setterMap_2E_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
+                                                                             const GGS_methodKind & in_mKind,
+                                                                             const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
+                                                                             const GGS_bool & in_mHasCompilerArgument,
+                                                                             const GGS_methodQualifier & in_mQualifier,
+                                                                             Compiler * inCompiler
+                                                                             COMMA_UNUSED_LOCATION_ARGS) {
   GGS_setterMap_2E_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
@@ -9924,7 +9920,6 @@ GGS_setterMap_2E_element GGS_setterMap_2E_element::init_21__21__21__21__21__21_ 
   result.mProperty_mParameterList = in_mParameterList ;
   result.mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
   result.mProperty_mQualifier = in_mQualifier ;
-  result.mProperty_mErrorMessage = in_mErrorMessage ;
   return result ;
 }
 
@@ -9939,20 +9934,18 @@ GGS_setterMap_2E_element::GGS_setterMap_2E_element (const GGS_lstring & inOperan
                                                     const GGS_methodKind & inOperand1,
                                                     const GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
                                                     const GGS_bool & inOperand3,
-                                                    const GGS_methodQualifier & inOperand4,
-                                                    const GGS_string & inOperand5) :
+                                                    const GGS_methodQualifier & inOperand4) :
 mProperty_lkey (inOperand0),
 mProperty_mKind (inOperand1),
 mProperty_mParameterList (inOperand2),
 mProperty_mHasCompilerArgument (inOperand3),
-mProperty_mQualifier (inOperand4),
-mProperty_mErrorMessage (inOperand5) {
+mProperty_mQualifier (inOperand4) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_setterMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mParameterList.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mQualifier.isValid () && mProperty_mErrorMessage.isValid () ;
+  return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mParameterList.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9963,7 +9956,6 @@ void GGS_setterMap_2E_element::drop (void) {
   mProperty_mParameterList.drop () ;
   mProperty_mHasCompilerArgument.drop () ;
   mProperty_mQualifier.drop () ;
-  mProperty_mErrorMessage.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10072,8 +10064,7 @@ mProperty_mKind (),
 mProperty_mParameterList (),
 mProperty_mDeclarationLocation (),
 mProperty_mHasCompilerArgument (),
-mProperty_mQualifier (),
-mProperty_mErrorMessage () {
+mProperty_mQualifier () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10084,8 +10075,7 @@ mProperty_mKind (inSource.mProperty_mKind),
 mProperty_mParameterList (inSource.mProperty_mParameterList),
 mProperty_mDeclarationLocation (inSource.mProperty_mDeclarationLocation),
 mProperty_mHasCompilerArgument (inSource.mProperty_mHasCompilerArgument),
-mProperty_mQualifier (inSource.mProperty_mQualifier),
-mProperty_mErrorMessage (inSource.mProperty_mErrorMessage) {
+mProperty_mQualifier (inSource.mProperty_mQualifier) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10097,21 +10087,19 @@ GGS_instanceMethodMap_2E_element & GGS_instanceMethodMap_2E_element::operator = 
   mProperty_mDeclarationLocation = inSource.mProperty_mDeclarationLocation ;
   mProperty_mHasCompilerArgument = inSource.mProperty_mHasCompilerArgument ;
   mProperty_mQualifier = inSource.mProperty_mQualifier ;
-  mProperty_mErrorMessage = inSource.mProperty_mErrorMessage ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_instanceMethodMap_2E_element GGS_instanceMethodMap_2E_element::init_21__21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
-                                                                                                     const GGS_methodKind & in_mKind,
-                                                                                                     const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
-                                                                                                     const GGS_location & in_mDeclarationLocation,
-                                                                                                     const GGS_bool & in_mHasCompilerArgument,
-                                                                                                     const GGS_methodQualifier & in_mQualifier,
-                                                                                                     const GGS_string & in_mErrorMessage,
-                                                                                                     Compiler * inCompiler
-                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+GGS_instanceMethodMap_2E_element GGS_instanceMethodMap_2E_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
+                                                                                                 const GGS_methodKind & in_mKind,
+                                                                                                 const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
+                                                                                                 const GGS_location & in_mDeclarationLocation,
+                                                                                                 const GGS_bool & in_mHasCompilerArgument,
+                                                                                                 const GGS_methodQualifier & in_mQualifier,
+                                                                                                 Compiler * inCompiler
+                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
   GGS_instanceMethodMap_2E_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
@@ -10120,7 +10108,6 @@ GGS_instanceMethodMap_2E_element GGS_instanceMethodMap_2E_element::init_21__21__
   result.mProperty_mDeclarationLocation = in_mDeclarationLocation ;
   result.mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
   result.mProperty_mQualifier = in_mQualifier ;
-  result.mProperty_mErrorMessage = in_mErrorMessage ;
   return result ;
 }
 
@@ -10136,21 +10123,19 @@ GGS_instanceMethodMap_2E_element::GGS_instanceMethodMap_2E_element (const GGS_ls
                                                                     const GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
                                                                     const GGS_location & inOperand3,
                                                                     const GGS_bool & inOperand4,
-                                                                    const GGS_methodQualifier & inOperand5,
-                                                                    const GGS_string & inOperand6) :
+                                                                    const GGS_methodQualifier & inOperand5) :
 mProperty_lkey (inOperand0),
 mProperty_mKind (inOperand1),
 mProperty_mParameterList (inOperand2),
 mProperty_mDeclarationLocation (inOperand3),
 mProperty_mHasCompilerArgument (inOperand4),
-mProperty_mQualifier (inOperand5),
-mProperty_mErrorMessage (inOperand6) {
+mProperty_mQualifier (inOperand5) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 bool GGS_instanceMethodMap_2E_element::isValid (void) const {
-  return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mParameterList.isValid () && mProperty_mDeclarationLocation.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mQualifier.isValid () && mProperty_mErrorMessage.isValid () ;
+  return mProperty_lkey.isValid () && mProperty_mKind.isValid () && mProperty_mParameterList.isValid () && mProperty_mDeclarationLocation.isValid () && mProperty_mHasCompilerArgument.isValid () && mProperty_mQualifier.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10162,7 +10147,6 @@ void GGS_instanceMethodMap_2E_element::drop (void) {
   mProperty_mDeclarationLocation.drop () ;
   mProperty_mHasCompilerArgument.drop () ;
   mProperty_mQualifier.drop () ;
-  mProperty_mErrorMessage.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -18602,4 +18586,100 @@ GGS_string GGS_wrapperFileMap_2E_element_3F_::getter_description (UNUSED_LOCATIO
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element_3F_ ("wrapperFileMap.element?",
                                                                                   nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperDirectoryMap_2E_element::GGS_wrapperDirectoryMap_2E_element (void) :
+mProperty_lkey (),
+mProperty_mRegularFileMap (),
+mProperty_mDirectoryMap (),
+mProperty_mWrapperDirectoryIndex () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperDirectoryMap_2E_element::GGS_wrapperDirectoryMap_2E_element (const GGS_wrapperDirectoryMap_2E_element & inSource) :
+mProperty_lkey (inSource.mProperty_lkey),
+mProperty_mRegularFileMap (inSource.mProperty_mRegularFileMap),
+mProperty_mDirectoryMap (inSource.mProperty_mDirectoryMap),
+mProperty_mWrapperDirectoryIndex (inSource.mProperty_mWrapperDirectoryIndex) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperDirectoryMap_2E_element & GGS_wrapperDirectoryMap_2E_element::operator = (const GGS_wrapperDirectoryMap_2E_element & inSource) {
+  mProperty_lkey = inSource.mProperty_lkey ;
+  mProperty_mRegularFileMap = inSource.mProperty_mRegularFileMap ;
+  mProperty_mDirectoryMap = inSource.mProperty_mDirectoryMap ;
+  mProperty_mWrapperDirectoryIndex = inSource.mProperty_mWrapperDirectoryIndex ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_wrapperDirectoryMap_2E_element GGS_wrapperDirectoryMap_2E_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
+                                                                                             const GGS_wrapperFileMap & in_mRegularFileMap,
+                                                                                             const GGS_wrapperDirectoryMap & in_mDirectoryMap,
+                                                                                             const GGS_u_33__32_ & in_mWrapperDirectoryIndex,
+                                                                                             Compiler * inCompiler
+                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_wrapperDirectoryMap_2E_element result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_lkey = in_lkey ;
+  result.mProperty_mRegularFileMap = in_mRegularFileMap ;
+  result.mProperty_mDirectoryMap = in_mDirectoryMap ;
+  result.mProperty_mWrapperDirectoryIndex = in_mWrapperDirectoryIndex ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperDirectoryMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperDirectoryMap_2E_element::GGS_wrapperDirectoryMap_2E_element (const GGS_lstring & inOperand0,
+                                                                        const GGS_wrapperFileMap & inOperand1,
+                                                                        const GGS_wrapperDirectoryMap & inOperand2,
+                                                                        const GGS_u_33__32_ & inOperand3) :
+mProperty_lkey (inOperand0),
+mProperty_mRegularFileMap (inOperand1),
+mProperty_mDirectoryMap (inOperand2),
+mProperty_mWrapperDirectoryIndex (inOperand3) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperDirectoryMap_2E_element::isValid (void) const {
+  return mProperty_lkey.isValid () && mProperty_mRegularFileMap.isValid () && mProperty_mDirectoryMap.isValid () && mProperty_mWrapperDirectoryIndex.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperDirectoryMap_2E_element::drop (void) {
+  mProperty_lkey.drop () ;
+  mProperty_mRegularFileMap.drop () ;
+  mProperty_mDirectoryMap.drop () ;
+  mProperty_mWrapperDirectoryIndex.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_wrapperDirectoryMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@wrapperDirectoryMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + wrapperDirectoryMap.element generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperDirectoryMap_2E_element ("wrapperDirectoryMap.element",
+                                                                                   nullptr) ;
 

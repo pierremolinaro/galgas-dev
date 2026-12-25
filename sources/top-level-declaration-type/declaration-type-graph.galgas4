@@ -172,8 +172,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       formalParameterList,
       .here,
       true, // Has Compiler Argument
-      .isBasic,
-      "" // No error message
+      .isBasic
     )
     !?instanceMethodMap.insertKey (
       @("depthFirstTopologicalSort", .here),
@@ -181,8 +180,7 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       formalParameterList,
       .here,
       true, // Has Compiler Argument
-      .isBasic,
-      "" // No error message
+      .isBasic
     )
   //--- Methods 'nodesWithNoSuccessor', 'nodesWithNoPredecessor'
     formalParameterList = @()
@@ -198,32 +196,29 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
       .argumentOut,
       "outLKeyList"
     )
-    !?instanceMethodMap.insertKey
-      (@("circularities", .here),
+    !?instanceMethodMap.insertKey (
+      "circularities".nowhere,
       .definedAsMember,
       formalParameterList,
       .here,
       false, // No Compiler Argument
-      .isBasic,
-      "" // No error message
+      .isBasic
     )
     !?instanceMethodMap.insertKey (
-      @("nodesWithNoSuccessor", .here),
+      "nodesWithNoSuccessor".nowhere,
       .definedAsMember,
       formalParameterList,
       .here,
       false, // No compiler argument
-      .isBasic,
-      "" // No error message
+      .isBasic
     )
     !?instanceMethodMap.insertKey (
-      @("nodesWithNoPredecessor", .here),
+      "nodesWithNoPredecessor".nowhere,
       .definedAsMember,
       formalParameterList,
       .here,
       false, // No Compiler Argument
-      .isBasic,
-      "" // No error message
+      .isBasic
     )
   //--- Getter 'nodeList'
     enterBaseFinalGetterWithoutArgument (
@@ -361,41 +356,37 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
         .definedAsMember,
         formalParameterList,
         true, // has compiler argument
-        .isBasic,
-        "" // No error message
+        .isBasic
       )
     end
   //--- mutating proc 'removeEdgeToDominators'
-    !?setterMap.insertKey
-      (@("removeEdgesToDominators", .here),
+    !?setterMap.insertKey (
+      "removeEdgesToDominators".nowhere,
       .definedAsMember,
       @(),
       false, // No compiler argument
-      .isInherited,
-      "" // No error message
+      .isInherited
     )
   //--- mutating proc 'removeEdgesToNode'
     formalParameterList = [@formalParameterSignatureElement] ()
     formalParameterList ++= @("".nowhere, stringTypeEntry, .argumentVarIn, "inNodeName")
     !?setterMap.insertKey (
-      @("removeEdgesToNode", .here),
+      "removeEdgesToNode".nowhere,
       .definedAsMember,
       formalParameterList,
       true, // Compiler argument
-      .isInherited,
-      "" // No error message
+      .isInherited
     )
   //--- mutating proc 'addEdge'
     formalParameterList = [@formalParameterSignatureElement] ()
     formalParameterList ++= @("from".nowhere, lstringTypeEntry, .argumentVarIn, "inSourceNodeLKey")
     formalParameterList ++= @("to".nowhere, lstringTypeEntry, .argumentVarIn, "inTargetNodeLKey")
     !?setterMap.insertKey (
-      "addEdge".here,
+      "addEdge".nowhere,
       .definedAsMember,
       formalParameterList,
       false, // No compiler argument
-      .isInherited,
-      "" // No error message
+      .isInherited
     )
   //--- mutating proc 'noteNode'
     formalParameterList = [@formalParameterSignatureElement] ()
@@ -403,14 +394,14 @@ final class @graphDeclarationAST : @semanticDeclarationAST {
        "".nowhere,
        lstringTypeEntry,
        .argumentVarIn,
-       "inNodeLKey")
-    !?setterMap.insertKey
-      (@("noteNode", .here),
+       "inNodeLKey"
+    )
+    !?setterMap.insertKey (
+      "noteNode".nowhere,
       .definedAsMember,
       formalParameterList,
       false, // No compiler argument
-      .isInherited,
-      "" // No error message
+      .isInherited
     )
   //--- Add initializer without argument
     var @initializerMap initializerMap = @()

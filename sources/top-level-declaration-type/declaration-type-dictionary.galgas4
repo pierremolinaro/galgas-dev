@@ -120,8 +120,7 @@ override proc @dictionaryDeclarationAST.enterDeclarationInSemanticContext (
     @methodKind.definedAsMember,
     [@("key".nowhere, keyType, .argumentConstantIn, "inKey")],
     true,
-    @methodQualifier.isBasic,
-    ""
+    @methodQualifier.isBasic
   )
 //--- Add initializer without argument
   var @initializerMap initializerMap = @()

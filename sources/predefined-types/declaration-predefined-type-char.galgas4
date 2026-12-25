@@ -27,7 +27,7 @@ final class @charPredefinedTypeAST : @predefinedTypeAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func getSupportedOperatorFlags () -> @typeFeatures {
-    result = .generateDescriptionGetterUtilityMethod | .comparable | .equatable
+    result = .comparable | .equatable
       | .generateDescriptionGetterDeclaration
   }
 

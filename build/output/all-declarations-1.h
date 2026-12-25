@@ -9218,8 +9218,6 @@ class DownEnumerator_setterMap final {
 
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
 
-  public: class GGS_string current_mErrorMessage (LOCATION_ARGS) const ;
-
   public: class GGS_setterMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_setterMap_2E_element>> mInfoArray ;
@@ -9247,7 +9245,6 @@ class UpEnumerator_setterMap final {
   public: class GGS__5B_formalParameterSignatureElement_5D_ current_mParameterList (LOCATION_ARGS) const ;
   public: class GGS_bool current_mHasCompilerArgument (LOCATION_ARGS) const ;
   public: class GGS_methodQualifier current_mQualifier (LOCATION_ARGS) const ;
-  public: class GGS_string current_mErrorMessage (LOCATION_ARGS) const ;
   public: class GGS_setterMap_2E_element current (LOCATION_ARGS) const ;
 
   private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_setterMap_2E_element>> mInfoArray ;
@@ -9324,7 +9321,6 @@ class GGS_setterMap final {
                                  class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
                                  class GGS_bool constinArgument3,
                                  class GGS_methodQualifier constinArgument4,
-                                 class GGS_string constinArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -9332,14 +9328,8 @@ class GGS_setterMap final {
                                        class GGS_methodKind constinArgument1,
                                        class GGS__5B_formalParameterSignatureElement_5D_ constinArgument2,
                                        class GGS_bool constinArgument3,
-                                       class GGS_methodQualifier constinArgument4,
-                                       class GGS_string constinArgument5
+                                       class GGS_methodQualifier constinArgument4
                                        COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMErrorMessageForKey (class GGS_string constinArgument0,
-                                              class GGS_string constinArgument1,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMHasCompilerArgumentForKey (class GGS_bool constinArgument0,
                                                      class GGS_string constinArgument1,
@@ -9368,7 +9358,6 @@ class GGS_setterMap final {
                                  class GGS__5B_formalParameterSignatureElement_5D_ & outArgument2,
                                  class GGS_bool & outArgument3,
                                  class GGS_methodQualifier & outArgument4,
-                                 class GGS_string & outArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -9394,10 +9383,6 @@ class GGS_setterMap final {
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_string getter_mErrorMessageForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_mHasCompilerArgumentForKey (const class GGS_string & constinOperand0,
                                                             Compiler * inCompiler
@@ -9468,11 +9453,6 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
     return mProperty_mQualifier ;
   }
 
-  public: GGS_string mProperty_mErrorMessage ;
-  public: inline GGS_string readProperty_mErrorMessage (void) const {
-    return mProperty_mErrorMessage ;
-  }
-
 //--------------------------------- Accessors
   public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
@@ -9501,10 +9481,6 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
     mProperty_mQualifier = inValue ;
   }
 
-  public: inline void setter_setMErrorMessage (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mErrorMessage = inValue ;
-  }
-
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
@@ -9513,8 +9489,7 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
                                     const GGS_methodKind & in_mKind,
                                     const GGS__5B_formalParameterSignatureElement_5D_ & in_mParameterList,
                                     const GGS_bool & in_mHasCompilerArgument,
-                                    const GGS_methodQualifier & in_mQualifier,
-                                    const GGS_string & in_mErrorMessage) ;
+                                    const GGS_methodQualifier & in_mQualifier) ;
 
 //--------------------------------- Copy constructor
   public: GGS_setterMap_2E_element (const GGS_setterMap_2E_element & inSource) ;
@@ -9525,14 +9500,13 @@ class GGS_setterMap_2E_element final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_setterMap_2E_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                        const class GGS_methodKind & inOperand1,
-                                                                        const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
-                                                                        const class GGS_bool & inOperand3,
-                                                                        const class GGS_methodQualifier & inOperand4,
-                                                                        const class GGS_string & inOperand5,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
+  public: static GGS_setterMap_2E_element init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                    const class GGS_methodKind & inOperand1,
+                                                                    const class GGS__5B_formalParameterSignatureElement_5D_ & inOperand2,
+                                                                    const class GGS_bool & inOperand3,
+                                                                    const class GGS_methodQualifier & inOperand4,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;

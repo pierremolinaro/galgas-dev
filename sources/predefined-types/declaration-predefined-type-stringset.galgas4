@@ -60,7 +60,7 @@ final class @stringsetPredefinedTypeAST : @predefinedTypeAST {
   override func getSupportedOperatorFlags () -> @typeFeatures {
     result = .infixSubOperator
       | .infixAndOperator | .infixOrOperator
-      | .generateDescriptionGetterUtilityMethod | .plusAssignOperatorWithExpression
+      | .plusAssignOperatorWithExpression
       | .equatable | .comparable
       | .generateDescriptionGetterDeclaration
   }
@@ -76,8 +76,7 @@ final class @stringsetPredefinedTypeAST : @predefinedTypeAST {
       .definedAsMember,
       [@formalParameterSignatureElement] [@("".nowhere, stringType, .argumentVarIn, "inKey")],
       false, // No Compiler argument
-      @methodQualifier. isBasic,
-      ""
+      .isBasic
     )
     enterModifierWithInputArgument (
       !?outSetterMap,

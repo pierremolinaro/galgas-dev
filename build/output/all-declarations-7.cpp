@@ -21745,15 +21745,18 @@ const DirectoryWrapper gWrapperDirectory_13_libpmFileWrapper (
 
 const char * gWrapperFileContent_115_libpmFileWrapper = 
   "//--------------------------------------------------------------------------------------------------\n"
-  "//\n"
-  "//  Copyright (C) 2014, ..., 2024 Pierre Molinaro.\n"
-  "//\n"
+  "//  Copyright (C) 2014, ..., 2026 Pierre Molinaro.\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "#include \"AC_GALGAS_enumAssociatedValues.h\"\n"
   "\n"
-  "#include <typeinfo>\n"
-  "#include <iostream>\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "/* AbstractEnumerationAssociatedValues::AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue\n"
+  "                                                                          COMMA_LOCATION_ARGS) :\n"
+  "SharedObject (THERE),\n"
+  "mEnumerationValue (inEnumerationValue) {\n"
+  "} */\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -21816,7 +21819,7 @@ const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.cpp",
   "cpp",
   true, // Text file
- 2593, // Text length
+ 2925, // Text length
   gWrapperFileContent_115_libpmFileWrapper
 ) ;
 
@@ -21836,6 +21839,20 @@ const char * gWrapperFileContent_136_libpmFileWrapper =
   "#include \"SharedObject.h\"\n"
   "#include \"AC_GALGAS_root.h\"\n"
   "#include \"ComparisonResult.h\"\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "/* class AbstractEnumerationAssociatedValues : public SharedObject {\n"
+  "  public: const uint32_t mEnumerationValue ;\n"
+  "\n"
+  "  public: AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue COMMA_LOCATION_ARGS) ;\n"
+  "\n"
+  "  public: inline virtual ~ AbstractEnumerationAssociatedValues (void) { }\n"
+  "\n"
+  "//--- No copy\n"
+  "  private: AbstractEnumerationAssociatedValues (const AbstractEnumerationAssociatedValues &) = delete ;\n"
+  "  private: AbstractEnumerationAssociatedValues operator = (const AbstractEnumerationAssociatedValues &) = delete ;\n"
+  "} ; */\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -21885,7 +21902,7 @@ const RegularFileWrapper gWrapperFile_136_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.h",
   "h",
   true, // Text file
- 2084, // Text length
+ 2722, // Text length
   gWrapperFileContent_136_libpmFileWrapper
 ) ;
 

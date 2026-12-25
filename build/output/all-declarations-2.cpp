@@ -246,7 +246,6 @@ GGS_instanceMethodMap_2E_element_3F_ GGS_instanceMethodMap::readSubscript__3F_ (
       element.mProperty_mDeclarationLocation = info->mProperty_mDeclarationLocation ;
       element.mProperty_mHasCompilerArgument = info->mProperty_mHasCompilerArgument ;
       element.mProperty_mQualifier = info->mProperty_mQualifier ;
-      element.mProperty_mErrorMessage = info->mProperty_mErrorMessage ;
       result = element ;
     }
   }
@@ -286,10 +285,9 @@ void GGS_instanceMethodMap::setter_insertKey (GGS_lstring inLKey,
                                               GGS_location inArgument2,
                                               GGS_bool inArgument3,
                                               GGS_methodQualifier inArgument4,
-                                              GGS_string inArgument5,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
-  const GGS_instanceMethodMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4, inArgument5) ;
+  const GGS_instanceMethodMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
   const char * kInsertErrorMessage = "the '%K' instance proc is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -303,7 +301,6 @@ void GGS_instanceMethodMap::method_searchKey (GGS_lstring inLKey,
                                               GGS_location & outArgument2,
                                               GGS_bool & outArgument3,
                                               GGS_methodQualifier & outArgument4,
-                                              GGS_string & outArgument5,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_instanceMethodMap_2E_element> info ;
@@ -323,14 +320,12 @@ void GGS_instanceMethodMap::method_searchKey (GGS_lstring inLKey,
     outArgument2.drop () ;
     outArgument3.drop () ;
     outArgument4.drop () ;
-    outArgument5.drop () ;
   }else{
     outArgument0 = info->mProperty_mKind ;
     outArgument1 = info->mProperty_mParameterList ;
     outArgument2 = info->mProperty_mDeclarationLocation ;
     outArgument3 = info->mProperty_mHasCompilerArgument ;
     outArgument4 = info->mProperty_mQualifier ;
-    outArgument5 = info->mProperty_mErrorMessage ;
   }
 }
 //--------------------------------------------------------------------------------------------------
@@ -341,7 +336,6 @@ void GGS_instanceMethodMap::method_searchInheritedKey (GGS_lstring inLKey,
                                                        GGS_location & outArgument2,
                                                        GGS_bool & outArgument3,
                                                        GGS_methodQualifier & outArgument4,
-                                                       GGS_string & outArgument5,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_instanceMethodMap_2E_element> info ;
@@ -361,14 +355,12 @@ void GGS_instanceMethodMap::method_searchInheritedKey (GGS_lstring inLKey,
     outArgument2.drop () ;
     outArgument3.drop () ;
     outArgument4.drop () ;
-    outArgument5.drop () ;
   }else{
     outArgument0 = info->mProperty_mKind ;
     outArgument1 = info->mProperty_mParameterList ;
     outArgument2 = info->mProperty_mDeclarationLocation ;
     outArgument3 = info->mProperty_mHasCompilerArgument ;
     outArgument4 = info->mProperty_mQualifier ;
-    outArgument5 = info->mProperty_mErrorMessage ;
   }
 }
 //--------------------------------------------------------------------------------------------------
@@ -467,26 +459,6 @@ GGS_methodQualifier GGS_instanceMethodMap::getter_mQualifierForKey (const GGS_st
       inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
     }else{
       result = info->mProperty_mQualifier ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_instanceMethodMap::getter_mErrorMessageForKey (const GGS_string & inKey,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_instanceMethodMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mErrorMessage ;
     }
   }
   return result ;
@@ -592,26 +564,6 @@ void GGS_instanceMethodMap::setter_setMQualifierForKey (GGS_methodQualifier inVa
   }
 }
 //--------------------------------------------------------------------------------------------------
-
-void GGS_instanceMethodMap::setter_setMErrorMessageForKey (GGS_string inValue,
-                                                           GGS_string inKey,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_instanceMethodMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mErrorMessage = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @instanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
@@ -664,12 +616,6 @@ GGS_methodQualifier DownEnumerator_instanceMethodMap::current_mQualifier (LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_string DownEnumerator_instanceMethodMap::current_mErrorMessage (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mErrorMessage ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //  Up Enumerator for @instanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
@@ -718,12 +664,6 @@ GGS_bool UpEnumerator_instanceMethodMap::current_mHasCompilerArgument (LOCATION_
 
 GGS_methodQualifier UpEnumerator_instanceMethodMap::current_mQualifier (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mQualifier ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string UpEnumerator_instanceMethodMap::current_mErrorMessage (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mErrorMessage ;
 }
 
 
@@ -2354,26 +2294,20 @@ GGS_typeFeatures GGS_typeFeatures::class_func_doNotGenererateObjectCompare (UNUS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterUtilityMethod (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterDeclaration (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 29) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateDescriptionGetterDeclaration (UNUSED_LOCATION_ARGS) {
+GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UNUSED_LOCATION_ARGS) {
   return GGS_typeFeatures (uint64_t (1) << 30) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeFeatures GGS_typeFeatures::class_func_generateSynthetizedInitializer (UNUSED_LOCATION_ARGS) {
-  return GGS_typeFeatures (uint64_t (1) << 31) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_typeFeatures GGS_typeFeatures::class_func_clonable (UNUSED_LOCATION_ARGS) {
-  return GGS_typeFeatures (uint64_t (1) << 32) ;
+  return GGS_typeFeatures (uint64_t (1) << 31) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2652,7 +2586,7 @@ GGS_string GGS_typeFeatures::getter_description (UNUSED_LOCATION_ARGS) const {
       }else{
         s.appendCString (", ") ;
       }
-      s.appendCString ("generateDescriptionGetterUtilityMethod") ;
+      s.appendCString ("generateDescriptionGetterDeclaration") ;
     }
 
     if ((mFlags & (uint64_t (1) << 30)) != 0) {
@@ -2661,19 +2595,10 @@ GGS_string GGS_typeFeatures::getter_description (UNUSED_LOCATION_ARGS) const {
       }else{
         s.appendCString (", ") ;
       }
-      s.appendCString ("generateDescriptionGetterDeclaration") ;
-    }
-
-    if ((mFlags & (uint64_t (1) << 31)) != 0) {
-      if (first) {
-        first = false ;
-      }else{
-        s.appendCString (", ") ;
-      }
       s.appendCString ("generateSynthetizedInitializer") ;
     }
 
-    if ((mFlags & (uint64_t (1) << 32)) != 0) {
+    if ((mFlags & (uint64_t (1) << 31)) != 0) {
       if (first) {
         first = false ;
       }else{
@@ -2788,7 +2713,7 @@ GGS_typeFeatures GGS_typeFeatures::subtract_operation (const GGS_typeFeatures & 
 GGS_typeFeatures GGS_typeFeatures::operator_tilde (UNUSED_LOCATION_ARGS) const {
   GGS_typeFeatures result ;
   if (mIsValid) {
-    result = GGS_typeFeatures (uint64_t (0x1FFFFFFFF) ^ mFlags) ;
+    result = GGS_typeFeatures (uint64_t (0xFFFFFFFF) ^ mFlags) ;
   }
   return result ;
 }
@@ -2956,7 +2881,7 @@ GGS_bool extensionGetter_generateCppObjectComparison (const GGS_typeFeatures & i
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_bool result ; // Returned variable
   const GGS_typeFeatures temp_0 = inObject ;
-  result = temp_0.getter_contains (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("unified-type-definition.galgas4", 123)).operator_or (GGS_typeFeatures::class_func_referenceEquatable (SOURCE_FILE ("unified-type-definition.galgas4", 123)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 123)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("unified-type-definition.galgas4", 123)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 123)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 123)) ;
+  result = temp_0.getter_contains (GGS_typeFeatures::class_func_equatable (SOURCE_FILE ("unified-type-definition.galgas4", 122)).operator_or (GGS_typeFeatures::class_func_referenceEquatable (SOURCE_FILE ("unified-type-definition.galgas4", 122)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 122)).operator_or (GGS_typeFeatures::class_func_comparable (SOURCE_FILE ("unified-type-definition.galgas4", 122)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 122)) COMMA_SOURCE_FILE ("unified-type-definition.galgas4", 122)) ;
 //---
   return result ;
 }

@@ -16753,7 +16753,6 @@ GGS_setterMap_2E_element_3F_ GGS_setterMap::readSubscript__3F_ (const class GGS_
       element.mProperty_mParameterList = info->mProperty_mParameterList ;
       element.mProperty_mHasCompilerArgument = info->mProperty_mHasCompilerArgument ;
       element.mProperty_mQualifier = info->mProperty_mQualifier ;
-      element.mProperty_mErrorMessage = info->mProperty_mErrorMessage ;
       result = element ;
     }
   }
@@ -16792,10 +16791,9 @@ void GGS_setterMap::setter_insertKey (GGS_lstring inLKey,
                                       GGS__5B_formalParameterSignatureElement_5D_ inArgument1,
                                       GGS_bool inArgument2,
                                       GGS_methodQualifier inArgument3,
-                                      GGS_string inArgument4,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
-  const GGS_setterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
+  const GGS_setterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
   const char * kInsertErrorMessage = "the '%K' mutating proc is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -16808,7 +16806,6 @@ void GGS_setterMap::method_searchKey (GGS_lstring inLKey,
                                       GGS__5B_formalParameterSignatureElement_5D_ & outArgument1,
                                       GGS_bool & outArgument2,
                                       GGS_methodQualifier & outArgument3,
-                                      GGS_string & outArgument4,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_setterMap_2E_element> info ;
@@ -16827,13 +16824,11 @@ void GGS_setterMap::method_searchKey (GGS_lstring inLKey,
     outArgument1.drop () ;
     outArgument2.drop () ;
     outArgument3.drop () ;
-    outArgument4.drop () ;
   }else{
     outArgument0 = info->mProperty_mKind ;
     outArgument1 = info->mProperty_mParameterList ;
     outArgument2 = info->mProperty_mHasCompilerArgument ;
     outArgument3 = info->mProperty_mQualifier ;
-    outArgument4 = info->mProperty_mErrorMessage ;
   }
 }
 //--------------------------------------------------------------------------------------------------
@@ -16842,10 +16837,9 @@ void GGS_setterMap::setter_insertOrReplace (GGS_lstring inLKey,
                                             GGS_methodKind inArgument0,
                                             GGS__5B_formalParameterSignatureElement_5D_ inArgument1,
                                             GGS_bool inArgument2,
-                                            GGS_methodQualifier inArgument3,
-                                            GGS_string inArgument4
+                                            GGS_methodQualifier inArgument3
                                             COMMA_LOCATION_ARGS) {
-  const GGS_setterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
+  const GGS_setterMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3) ;
   OptionalSharedRef <GenericMapNode <GGS_setterMap_2E_element>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;
@@ -16934,26 +16928,6 @@ GGS_methodQualifier GGS_setterMap::getter_mQualifierForKey (const GGS_string & i
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_setterMap::getter_mErrorMessageForKey (const GGS_string & inKey,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) const {
-  GGS_string result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_setterMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mErrorMessage ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
 void GGS_setterMap::setter_setMKindForKey (GGS_methodKind inValue,
                                            GGS_string inKey,
                                            Compiler * inCompiler
@@ -17033,26 +17007,6 @@ void GGS_setterMap::setter_setMQualifierForKey (GGS_methodQualifier inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-
-void GGS_setterMap::setter_setMErrorMessageForKey (GGS_string inValue,
-                                                   GGS_string inKey,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) {
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_setterMap_2E_element>> node = mSharedRoot->searchNode (key) ;
-    if (node.isNil ()) {
-      String message = "cannot write property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      node->mSharedInfo->mProperty_mErrorMessage = inValue ;
-    }
-  }
-}
-//--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @setterMap
 //--------------------------------------------------------------------------------------------------
 
@@ -17099,12 +17053,6 @@ GGS_methodQualifier DownEnumerator_setterMap::current_mQualifier (LOCATION_ARGS)
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_string DownEnumerator_setterMap::current_mErrorMessage (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mErrorMessage ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //  Up Enumerator for @setterMap
 //--------------------------------------------------------------------------------------------------
 
@@ -17147,12 +17095,6 @@ GGS_bool UpEnumerator_setterMap::current_mHasCompilerArgument (LOCATION_ARGS) co
 
 GGS_methodQualifier UpEnumerator_setterMap::current_mQualifier (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mQualifier ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string UpEnumerator_setterMap::current_mErrorMessage (LOCATION_ARGS) const {
-  return mInfoArray (mIndex COMMA_THERE)->mProperty_mErrorMessage ;
 }
 
 
