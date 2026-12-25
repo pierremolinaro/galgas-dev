@@ -62,24 +62,10 @@ func makeEmbeddedElementTypeLName (?let @lstring inTypeName ) -> @lstring {
 }
 
 //--------------------------------------------------------------------------------------------------
-//   WEAK TYPE NAME UTILITIES
-//--------------------------------------------------------------------------------------------------
-
-//func makeWeakTypeName (?let @string inTypeName ) -> @string {
-//  result = makeEmbeddedTypeName (!outer: inTypeName, !inner: "weak")
-//}
-
-//--------------------------------------------------------------------------------------------------
-
-//func makeWeakTypeLName (?let @lstring inTypeName ) -> @lstring {
-//  result = @(makeWeakTypeName (inTypeName), inTypeName)
-//}
-
-//--------------------------------------------------------------------------------------------------
 //   SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-syntax galgas4TypeDefinitionSyntax : galgasScanner4 {
+syntax extension galgas4Syntax {
 
    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

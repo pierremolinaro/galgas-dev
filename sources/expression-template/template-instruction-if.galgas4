@@ -19,7 +19,7 @@
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4ExpressionSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -122,7 +122,7 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
      inAnalysisContext,
      !?ioTypeMap,
      !?ioVariableMap,
-     ?let [@ifTestForGeneration] testListForGeneration
+     ?let [@CommaSeparatedExpressionElementForGeneration] testListForGeneration
    )
   //--- Then branch
     !?ioVariableMap.openOverrideForSelectBlock ()
@@ -186,7 +186,7 @@ final class @templateStringIfInstructionAST : @templateStringAbstractInstruction
 
 final class @templateStringIfInstructionForGeneration : @templateStringInstructionForGeneration {
   private let @location mInstructionLocation
-  private let [@ifTestForGeneration] mExpressions
+  private let [@CommaSeparatedExpressionElementForGeneration] mExpressions
   private let [@templateStringInstructionForGeneration] m_then_instructionList
   private let [@templateStringInstructionForGeneration] m_else_instructionList
 

@@ -4,7 +4,6 @@
 //----------------------------------------------------------------------------------------
 
 GGS_complex::GGS_complex (void) :
-AC_GALGAS_root (),
 mIsValid (false),
 mReal (0.0),
 mImaginary (0.0) {

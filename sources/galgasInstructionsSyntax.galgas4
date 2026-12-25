@@ -20,32 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-syntax galgas4InstructionsSyntax : galgasScanner4 {
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //          Rules prototypes
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <expression> (?!@galgasDeclarationAST ioDeclarations,
-                    !@semanticExpressionAST outExpression)
-
-  rule <comma_separated_expression> (?!@galgasDeclarationAST ioDeclarations,
-                                    ![@CommaSeparatedExpressionElement] outExpressionList)
-
-  rule <formal_parameter_list> (?!@galgasDeclarationAST ioDeclarations,
-                               ![@formalParameterAST] outFormalParameterList)
-
-  rule <formal_input_parameter_list> (?!@galgasDeclarationAST ioDeclarations,
-                                     ![@formalInputParameterAST] outFormalInputParameterList)
-
-  rule <type_definition> (?!@galgasDeclarationAST ioDeclarations,
-                          !@lstring outTypeName)
-
-  rule <non_empty_output_expression_list> (?!@galgasDeclarationAST ioDeclarations,
-                                          ![@actualOutputArgumentAST] outExpressionList)
-
-  rule <output_expression_list> (?!@galgasDeclarationAST ioDeclarations,
-                                ![@actualOutputArgumentAST] outExpressionList)
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //    S E M A N T I C    I N S T R U C T I O N    L I S T

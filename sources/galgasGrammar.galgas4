@@ -23,16 +23,7 @@
 //--------------------------------------------------------------------------------------------------
 
 indexing grammar galgas4Grammar "SLR" {
-  syntax galgas4ExpressionSyntax
-  syntax galgas4ParameterArgumentSyntax
-  syntax galgas4InstructionsSyntax
-  syntax galgas4DeclarationsSyntax
-  syntax galgas4LexiqueComponentSyntax
-  syntax galgas4GuiComponentSyntax
-  syntax galgas4SyntaxComponentSyntax
-  syntax galgas4GrammarComponentSyntax
-  syntax galgas4ProgramDeclarations
-  syntax galgas4TypeDefinitionSyntax
+  syntax galgas4Syntax
 
    <start_symbol> (?!@galgasDeclarationAST ioDeclarations)
 }

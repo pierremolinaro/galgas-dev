@@ -6490,7 +6490,7 @@ class GGS_templateStringIfInstructionForGeneration : public GGS_templateStringIn
 //--------------------------------- Property access
   public: class GGS_location readProperty_mInstructionLocation (void) const ;
 
-  public: class GGS__5B_ifTestForGeneration_5D_ readProperty_mExpressions (void) const ;
+  public: class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ readProperty_mExpressions (void) const ;
 
   public: class GGS__5B_templateStringInstructionForGeneration_5D_ readProperty_m_5F_then_5F_instructionList (void) const ;
 
@@ -6502,7 +6502,7 @@ class GGS_templateStringIfInstructionForGeneration : public GGS_templateStringIn
 
 //--------------------------------- Initializers
   public: static GGS_templateStringIfInstructionForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                    const class GGS__5B_ifTestForGeneration_5D_ & inOperand1,
+                                                                                    const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand1,
                                                                                     const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand2,
                                                                                     const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand3,
                                                                                     Compiler * inCompiler
@@ -6537,7 +6537,7 @@ class cPtr_templateStringIfInstructionForGeneration : public cPtr_templateString
 
 //--------------------------------- Initializers
   public: void templateStringIfInstructionForGeneration_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                              const class GGS__5B_ifTestForGeneration_5D_ & inOperand1,
+                                                                              const class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand1,
                                                                               const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand2,
                                                                               const class GGS__5B_templateStringInstructionForGeneration_5D_ & inOperand3,
                                                                               Compiler * inCompiler) ;
@@ -6556,7 +6556,7 @@ class cPtr_templateStringIfInstructionForGeneration : public cPtr_templateString
 
 //--- Properties
   public: GGS_location mProperty_mInstructionLocation ;
-  public: GGS__5B_ifTestForGeneration_5D_ mProperty_mExpressions ;
+  public: GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ mProperty_mExpressions ;
   public: GGS__5B_templateStringInstructionForGeneration_5D_ mProperty_m_5F_then_5F_instructionList ;
   public: GGS__5B_templateStringInstructionForGeneration_5D_ mProperty_m_5F_else_5F_instructionList ;
 
@@ -6566,7 +6566,7 @@ class cPtr_templateStringIfInstructionForGeneration : public cPtr_templateString
 
 //--- Constructor
   public: cPtr_templateStringIfInstructionForGeneration (const GGS_location & in_mInstructionLocation,
-                                                         const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                                                         const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & in_mExpressions,
                                                          const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
                                                          const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
                                                          Compiler * inCompiler

@@ -19,7 +19,7 @@
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4InstructionsSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -32,7 +32,7 @@ syntax extension galgas4InstructionsSyntax {
     var [@switchBranchAST] switchBranches = @()
     repeat
       $case$
-      <switch_case>(
+      <switch_case> (
         !?ioDeclarations,
         ?let [@lstring] constantNameList,
         ?let [@switchExtractedValuesAST] associatedValuesExtraction)
@@ -64,6 +64,13 @@ syntax extension galgas4InstructionsSyntax {
     while
       $,$
     end
+    <switch_extracted_values> (!?ioDeclarations, ?outAssociatedValuesExtraction)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  rule <switch_extracted_values> (?!@galgasDeclarationAST ioDeclarations,
+                                  ![@switchExtractedValuesAST] outAssociatedValuesExtraction) {
     outAssociatedValuesExtraction = @()
     select
     or
@@ -246,7 +253,8 @@ final class @switchInstructionAST : @semanticInstructionAST {
           branch.mSwitchConstantList,
           extractedAssociatedValuesForGeneration,
           branch.mEndOfBranch.startLocationIndex,
-          instructionList)
+          instructionList
+        )
       end
       !?ioVariableMap.closeOverride (self.mEndOf_switch_instruction)
     //--- Check all constants have been named

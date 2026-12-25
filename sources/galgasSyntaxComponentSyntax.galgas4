@@ -20,23 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-syntax galgas4SyntaxComponentSyntax : galgasScanner4 {
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //          Rules prototypes
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <expression> (?!@galgasDeclarationAST ioDeclarations,
-                    !@semanticExpressionAST outExpression)
-
-  rule <semantic_instruction> (?!@galgasDeclarationAST ioDeclarations,
-                              !@semanticInstructionAST outInstruction)
-
-  rule <formal_parameter_list> (?!@galgasDeclarationAST ioDeclarations,
-                               ![@formalParameterAST] outFormalParameterList)
-
-  rule <actual_parameter_list_with_parenthesis> (?!@galgasDeclarationAST ioDeclarations,
-                                                 ![@actualParameterAST] outActualParameterList)
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //      S Y N T A X    C O M P O N E N T

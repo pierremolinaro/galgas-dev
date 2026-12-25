@@ -108,7 +108,7 @@ final class @moduloExpressionAST : @semanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4ExpressionSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

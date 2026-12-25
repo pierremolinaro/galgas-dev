@@ -100,7 +100,7 @@ struct @galgasGUIComponentAST {
 
 //--------------------------------------------------------------------------------------------------
 
-syntax galgas4GuiComponentSyntax : galgasScanner4 {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

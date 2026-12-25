@@ -58,7 +58,7 @@ final class @ifExpressionAST : @semanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4ExpressionSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

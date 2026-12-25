@@ -55,7 +55,7 @@ proc [@actualOutputArgumentAST].enterInSemanticContext (?!@unifiedTypeMap ioType
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4ExpressionSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

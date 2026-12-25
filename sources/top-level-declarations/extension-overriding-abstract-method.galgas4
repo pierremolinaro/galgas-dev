@@ -29,7 +29,7 @@ final class @overridingAbstractExtensionMethodAST : @semanticDeclarationAST {
 //   SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4DeclarationsSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

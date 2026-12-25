@@ -19,7 +19,7 @@
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4ExpressionSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -48,27 +48,40 @@ syntax extension galgas4ExpressionSyntax {
         <expression_or> (!?ioDeclarations, ?let expression)
         let endOfReceiverExpression = @location.here
         select
-          outExpressionList ++= @(.letVarExp (
+          outExpressionList ++= .letVarExp (
             !varName: varName,
             !isConstant: isConstant,
             !exp: expression,
             !endOfExp: endOfReceiverExpression,
             !typeName: "".here
-          ))
+          )
         or
           $as$
           <type_definition> (!?ioDeclarations, ?let typeName)
-          outExpressionList ++= @(.letVarExp (
+          outExpressionList ++= .letVarExp (
             !varName: varName,
             !isConstant: isConstant,
             !exp: expression,
             !endOfExp: endOfReceiverExpression,
             !typeName: typeName
-          ))
+          )
         end
       or
+        $case$
+        $identifier$ (?let caseConstantName)
+        <switch_extracted_values> (!?ioDeclarations, ?let [@switchExtractedValuesAST] associatedElementList)
+        $=$
+        <expression_or> (!?ioDeclarations, ?let expression)
+        let endOfReceiverExpression = @location.here
+        outExpressionList ++= .caseExp (
+          !enumConstantName: caseConstantName,
+          !associatedFormalArguments: associatedElementList,
+          !exp: expression,
+          !endOfExp: endOfReceiverExpression
+        )
+      or
         <expression> (!?ioDeclarations, ?let expression)
-        outExpressionList ++= @(.regularExp (!exp: expression, !endOfExp: .here))
+        outExpressionList ++= .regularExp (!exp: expression, !endOfExp: .here)
       end
     while
       $,$
@@ -83,31 +96,31 @@ syntax extension galgas4ExpressionSyntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-enum @ifExpressionKind {
+enum @CommaSeparatedExpressionElement {
   case regularExp (@semanticExpressionAST exp, @location endOfExp)
   case letVarExp (@lstring varName,
                   @bool isConstant,
                   @semanticExpressionAST exp,
                   @location endOfExp,
                   @lstring typeName)
-}
-
-//--------------------------------------------------------------------------------------------------
-
-struct @CommaSeparatedExpressionElement {
-  public let @ifExpressionKind mExpression
+  case caseExp (@lstring enumConstantName,
+                [@switchExtractedValuesAST] associatedFormalArguments,
+                @semanticExpressionAST exp,
+                @location endOfExp)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc [@CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
   for entry in self do
-    switch entry.mExpression
-    case regularExp (exp, *) :
-      exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case letVarExp (2*, exp, *, @lstring typeName) :
-      exp.enterExpressionInSemanticContext (!?ioTypeMap)
+    switch entry
+    case regularExp (expression, *) :
+      expression.enterExpressionInSemanticContext (!?ioTypeMap)
+    case letVarExp (2*, expression, *, @lstring typeName) :
+      expression.enterExpressionInSemanticContext (!?ioTypeMap)
       !?ioTypeMap.makeEntry (typeName, ?*)
+    case caseExp (*, *, expression, *) :
+      expression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
 }
@@ -119,13 +132,13 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
                                      let @analysisContext inAnalysisContext,
                                      ?!@unifiedTypeMap ioTypeMap,
                                      ?!@localVarManager ioVariableMap,
-                                     ![@ifTestForGeneration] outTestListForGeneration) {
+                                     ![@CommaSeparatedExpressionElementForGeneration] outTestListForGeneration) {
   outTestListForGeneration = @()
   for entry in self do
-    switch entry.mExpression
+    switch entry
     case regularExp (exp, endOfExpression) :
-      exp.analyzeSemanticExpression
-        (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      exp.analyzeSemanticExpression (
+        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
         !inferenceType: .null,
         inAnalysisContext,
@@ -142,9 +155,89 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
       outTestListForGeneration ++= .regular (!exp: if_expression)
       !?ioVariableMap.openOverrideForSelectBlock ()
       !?ioVariableMap.openBranch ()
+    case caseExp (enumConstantName, associatedFormalArgs, expression, endOfExpression) :
+      expression.analyzeSemanticExpression (
+        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+        !?ioUsefulEntitiesGraph,
+        !inferenceType: .null,
+        inAnalysisContext,
+        !?ioTypeMap,
+        !?ioVariableMap,
+        ?let analyzedExpression
+      )
+    //--- Check result type is an enumeration
+      if let enumType = analyzedExpression.mResultType.definition.typeKind.getEnumType then
+        enumType.constantMap.searchKey (enumConstantName, ?*, ?let enumAssociatedTypeList)
+        var [@extractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
+        if (enumAssociatedTypeList.count > 0) & (associatedFormalArgs.count == 0) then
+          error enumConstantName : "the associated values of '" + enumConstantName + "' constant should be extracted"
+        elsif (enumAssociatedTypeList.count == 0) & (associatedFormalArgs.count > 0) then
+          error enumConstantName
+            :"the '" + enumConstantName + "' constant has no associated value"
+        elsif enumAssociatedTypeList.count != associatedFormalArgs.count then
+          error enumConstantName
+            :"the '" + enumConstantName + "' constant requires " + enumAssociatedTypeList.count
+            + "  associated value"
+            + if enumAssociatedTypeList.count > 1 then "s" else "" end
+        else
+          for descriptor in enumAssociatedTypeList, associatedValue in associatedFormalArgs do (IDX)
+            if associatedValue.mExtractedValueTypeName.string != "" then // Explicit type ?
+              if descriptor.type.definition.typeName.string
+                       != associatedValue.mExtractedValueTypeName.string then
+                error associatedValue.mExtractedValueTypeName
+                : "the required type is '@" + descriptor.type.definition.typeName.string + "'"
+                
+              end
+            end
+            let cppName = "extractedValue_"
+              + associatedValue.mExtractedValueName.location.startLocationIndex
+              + "_" + associatedValue.mExtractedValueName + "_" + IDX
+            extractedAssociatedValuesForGeneration ++= @(
+              descriptor.type,
+              cppName,
+              descriptor.name
+            )
+            if associatedValue.mExtractedValueName.string != "" then
+              if associatedValue.mMarkedAsUnused then
+                !?ioVariableMap.insertUsedLocalConstant (
+                  associatedValue.mExtractedValueName,
+                  descriptor.type,
+                  !cppName: cppName,
+                  !nameForCheckingVarUsing: cppName
+                )
+              else
+                !?ioVariableMap.insertInitializedLocalConstant (
+                  associatedValue.mExtractedValueName,
+                  descriptor.type,
+                  cppName,
+                  cppName
+                )
+              end
+            end
+          end
+        end
+        outTestListForGeneration ++= .caseExp (
+          !enumConstantName: enumConstantName.string,
+          !extractedValues: extractedAssociatedValuesForGeneration,
+          !exp: analyzedExpression
+        )
+        !?ioVariableMap.openOverrideForSelectBlock ()
+        !?ioVariableMap.openBranch ()
+      else
+        error endOfExpression: "this expression should be an enumeration instance"
+      end
+
+
+
+
+ 
+
+
+
+
     case letVarExp (varName, isConstant, exp, *, @lstring typeName) :
-      exp.analyzeSemanticExpression
-        (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      exp.analyzeSemanticExpression (
+        !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
         !inferenceType: .null,
         inAnalysisContext,
@@ -154,7 +247,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
       )
       var castType = @unifiedTypeMapEntry.null
       var testType = @unifiedTypeMapEntry.null
-    //--- Check this is an optional
+    //--- Check result type is an optional
       let unwrappedType = analyzedExpression.mResultType.definition.unwrappedType
       if not unwrappedType.isNull then
         !?ioVariableMap.openOverrideForSelectBlock ()
@@ -163,15 +256,15 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
               + "_" + varName.location.startLocationIndex
         if varName.string != "" then
           if isConstant then
-            !?ioVariableMap.insertInitializedLocalConstant
-              (varName,
+            !?ioVariableMap.insertInitializedLocalConstant (
+              varName,
               unwrappedType,
               targetVariableCppName,
               targetVariableCppName
             )
           else
-            !?ioVariableMap.insertInitializedLocalVariable
-              (varName,
+            !?ioVariableMap.insertInitializedLocalVariable (
+              varName,
               !warnsIfNotMutated: true,
               unwrappedType,
               targetVariableCppName,
@@ -216,15 +309,15 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
               + "_" + varName.location.startLocationIndex
         if varName.string != "" then
            if isConstant then
-            !?ioVariableMap.insertInitializedLocalConstant
-              (varName,
+            !?ioVariableMap.insertInitializedLocalConstant (
+              varName,
               castType,
               targetVariableCppName,
               targetVariableCppName
             )
           else
-            !?ioVariableMap.insertInitializedLocalVariable
-              (varName,
+            !?ioVariableMap.insertInitializedLocalVariable (
+              varName,
               !warnsIfNotMutated: true,
               castType,
               targetVariableCppName,
@@ -252,7 +345,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-enum @ifTestForGeneration {
+enum @CommaSeparatedExpressionElementForGeneration {
   case regular (@semanticExpressionForGeneration exp)
   case letVarExp (@string targetVarCppName,
                   @semanticExpressionForGeneration exp,
@@ -262,11 +355,14 @@ enum @ifTestForGeneration {
                     @bool isConstant,
                     @semanticExpressionForGeneration exp,
                     @unifiedTypeMapEntry targetType)
+  case caseExp (@string enumConstantName,
+                [@extractedAssociatedValueForGeneration] extractedValues,
+                @semanticExpressionForGeneration exp)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@ifTestForGeneration].generateInstruction (?!@stringset ioInclusionSet,
+proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@stringset ioInclusionSet,
                             ?!@u32 ioTemporaryVariableIndex,
                             ?!@stringset ioUnusedVariableCppNameSet,
                             ?!@string ioGeneratedCode,
@@ -293,8 +389,8 @@ proc [@ifTestForGeneration].generateInstruction (?!@stringset ioInclusionSet,
       testType.addHeaderFileName (!?ioInclusionSet)
       let targetTypeName = targetType.identifierRepresentation
       let testTypeName = testType.identifierRepresentation
-      exp.generateExpression
-        (!?ioGeneratedCode,
+      exp.generateExpression (
+        !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
         !?ioUnusedVariableCppNameSet,
@@ -307,8 +403,8 @@ proc [@ifTestForGeneration].generateInstruction (?!@stringset ioInclusionSet,
       ioGeneratedCode += "}\n"
     case optionalExp (targetVarCppName, isConstant, exp, targetType) :
       let targetTypeName = targetType.identifierRepresentation
-      exp.generateExpression
-        (!?ioGeneratedCode,
+      exp.generateExpression (
+        !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
         !?ioUnusedVariableCppNameSet,
@@ -322,6 +418,27 @@ proc [@ifTestForGeneration].generateInstruction (?!@stringset ioInclusionSet,
       ioGeneratedCode += "if (!" + cppVarName + ".isValuated ()) {\n"
       ioGeneratedCode += "  " + outTestVar + " = GalgasBool::boolFalse ;\n"
       ioGeneratedCode += "}\n"
+    case caseExp (enumConstantName, extractedValues, exp) :
+      exp.generateExpression (
+        !?ioGeneratedCode,
+        !?ioInclusionSet,
+        !?ioTemporaryVariableIndex,
+        !?ioUnusedVariableCppNameSet,
+        ?let cppVarName
+      )
+      let targetTypeIdentifier = exp.mResultType.identifierRepresentation
+      ioGeneratedCode += "if (" + cppVarName + ".enumValue () == GGS_" + targetTypeIdentifier + "::enum_" + enumConstantName + ") {\n"
+      ioGeneratedCode += "    " + cppVarName + ".getAssociatedValuesFor_"
+      ioGeneratedCode += enumConstantName.identifierRepresentation + " ("
+      for associatedTargetValue in extractedValues
+        do ioGeneratedCode += associatedTargetValue.mCppName
+        between ioGeneratedCode += ", "
+      end
+      ioGeneratedCode += ") ;\n"
+      ioGeneratedCode += "}else{\n"
+      ioGeneratedCode += "  " + outTestVar + " = GalgasBool::boolFalse ;\n"
+      ioGeneratedCode += "}\n"
+
     end
   end
 }

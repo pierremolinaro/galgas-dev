@@ -34,7 +34,7 @@ enum @propertyInCollectionInitializationAST #equatable {
 
 //--------------------------------------------------------------------------------------------------
 
-syntax extension galgas4DeclarationsSyntax {
+syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //    PROPERTY DECLARATION

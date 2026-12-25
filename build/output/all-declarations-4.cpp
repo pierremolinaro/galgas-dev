@@ -10210,10 +10210,10 @@ void extensionMethod_generateTemplateCode (const GGS__5B_templateStringInstructi
                                            Compiler * inCompiler
                                            COMMA_UNUSED_LOCATION_ARGS) {
   const GGS__5B_templateStringInstructionForGeneration_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_templateStringInstructionForGeneration_5D_ enumerator_4776 (temp_0) ;
-  while (enumerator_4776.hasCurrentObject ()) {
-    callExtensionMethod_templateCodeGeneration ((cPtr_templateStringInstructionForGeneration *) enumerator_4776.current (HERE).ptr (), constinArgument_inTargetVarCppName, constinArgument_inColumnVarCppName, ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, ioArgument_ioUseColumnMarker, inCompiler COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 100)) ;
-    enumerator_4776.gotoNextObject () ;
+  UpEnumerator__5B_templateStringInstructionForGeneration_5D_ enumerator_4766 (temp_0) ;
+  while (enumerator_4766.hasCurrentObject ()) {
+    callExtensionMethod_templateCodeGeneration ((cPtr_templateStringInstructionForGeneration *) enumerator_4766.current (HERE).ptr (), constinArgument_inTargetVarCppName, constinArgument_inColumnVarCppName, ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, ioArgument_ioUseColumnMarker, inCompiler COMMA_SOURCE_FILE ("template-instruction-list.galgas4", 100)) ;
+    enumerator_4766.gotoNextObject () ;
   }
 }
 
@@ -10776,7 +10776,7 @@ GGS_templateStringInstructionForGeneration () {
 
 GGS_templateStringIfInstructionForGeneration GGS_templateStringIfInstructionForGeneration::
 init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                      const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                      const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & in_mExpressions,
                       const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
                       const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
                       Compiler * inCompiler
@@ -10793,7 +10793,7 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 
 void cPtr_templateStringIfInstructionForGeneration::
 templateStringIfInstructionForGeneration_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                               const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                                                               const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & in_mExpressions,
                                                                const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
                                                                const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
                                                                Compiler * /* inCompiler */) {
@@ -10823,9 +10823,9 @@ GGS_location GGS_templateStringIfInstructionForGeneration::readProperty_mInstruc
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_ifTestForGeneration_5D_ GGS_templateStringIfInstructionForGeneration::readProperty_mExpressions (void) const {
+GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ GGS_templateStringIfInstructionForGeneration::readProperty_mExpressions (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_ifTestForGeneration_5D_ () ;
+    return GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ () ;
   }else{
     cPtr_templateStringIfInstructionForGeneration * p = (cPtr_templateStringIfInstructionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_templateStringIfInstructionForGeneration) ;
@@ -10872,7 +10872,7 @@ mProperty_m_5F_else_5F_instructionList () {
 //--------------------------------------------------------------------------------------------------
 
 cPtr_templateStringIfInstructionForGeneration::cPtr_templateStringIfInstructionForGeneration (const GGS_location & in_mInstructionLocation,
-                                                                                              const GGS__5B_ifTestForGeneration_5D_ & in_mExpressions,
+                                                                                              const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & in_mExpressions,
                                                                                               const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_then_5F_instructionList,
                                                                                               const GGS__5B_templateStringInstructionForGeneration_5D_ & in_m_5F_else_5F_instructionList,
                                                                                               Compiler * inCompiler
