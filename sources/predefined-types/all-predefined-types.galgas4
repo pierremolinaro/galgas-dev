@@ -461,7 +461,7 @@ enum class OptionalState {
 
 //--------------------------------------------------------------------------------------------------
 
-#include "GALGAS_TypeDescriptor.h"
+#include "MF_MemoryControl.h"
 #include "ComparisonResult.h"
 #include "ComparisonKind.h"
 #include "EnumerationOrder.h"

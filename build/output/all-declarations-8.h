@@ -70,10 +70,6 @@ class GGS_AccessControlAST_2E_fileprivateAccess final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateAccess ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: AccessControlAST.fileprivateAccess? optional
 //--------------------------------------------------------------------------------------------------
 
@@ -133,10 +129,6 @@ class GGS_AccessControlAST_2E_fileprivateAccess_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateAccess_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @AccessControlAST.fileprivateSetAccess struct
@@ -199,10 +191,6 @@ class GGS_AccessControlAST_2E_fileprivateSetAccess final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateSetAccess ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: AccessControlAST.fileprivateSetAccess? optional
 //--------------------------------------------------------------------------------------------------
 
@@ -262,10 +250,6 @@ class GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST_2E_fileprivateSetAccess_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension func @AccessControlAST.accessControl (as function)
@@ -476,10 +460,6 @@ class GGS_propertyIndexMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @propertyIndexMap.element struct
 //--------------------------------------------------------------------------------------------------
 
@@ -551,10 +531,6 @@ class GGS_propertyIndexMap_2E_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: propertyIndexMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
@@ -614,10 +590,6 @@ class GGS_propertyIndexMap_2E_element_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @nonterminalLabelMap.element struct
@@ -713,10 +685,6 @@ class GGS_nonterminalLabelMap_2E_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: nonterminalLabelMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
@@ -776,10 +744,6 @@ class GGS_nonterminalLabelMap_2E_element_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @ruleLabelImplementationAST struct
@@ -886,10 +850,6 @@ class GGS_ruleLabelImplementationAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @arrayTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -935,10 +895,6 @@ class GGS_arrayTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_arrayTypeDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @arrayTypeDeclarationAST class
@@ -1063,10 +1019,6 @@ class GGS_arrayTypeForGeneration : public GGS_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_arrayTypeForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @arrayTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -1165,10 +1117,6 @@ class GGS_dictionaryDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dictionaryDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @dictionaryDeclarationAST class
@@ -1302,10 +1250,6 @@ class GGS_dictionaryTypeForGeneration : public GGS_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dictionaryTypeForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @dictionaryTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -1428,10 +1372,6 @@ class GGS_structComparison final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structComparison ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @structDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -1483,10 +1423,6 @@ class GGS_structDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @structDeclarationAST class
@@ -1623,10 +1559,6 @@ class GGS_structTypeForGeneration : public GGS_semanticTypeForGeneration {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structTypeForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @structTypeForGeneration class
@@ -1897,10 +1829,6 @@ class GGS__5B_enumConstant_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumConstant_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: [associatedValue] array
 //--------------------------------------------------------------------------------------------------
 
@@ -2074,10 +2002,6 @@ class GGS__5B_associatedValue_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_associatedValue_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @enumConstant struct
 //--------------------------------------------------------------------------------------------------
 
@@ -2149,10 +2073,6 @@ class GGS_enumConstant final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumConstant ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @associatedValue struct
 //--------------------------------------------------------------------------------------------------
 
@@ -2222,10 +2142,6 @@ class GGS_associatedValue final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_associatedValue ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [enumConstantForGeneration] array
@@ -2401,10 +2317,6 @@ class GGS__5B_enumConstantForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumConstantForGeneration_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @enumConstantForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
@@ -2476,10 +2388,6 @@ class GGS_enumConstantForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumConstantForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @enumDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -2525,10 +2433,6 @@ class GGS_enumDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @enumDeclarationAST class
@@ -2656,10 +2560,6 @@ class GGS_enumTypeForGeneration : public GGS_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumTypeForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @enumTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -2758,10 +2658,6 @@ class GGS_optionSetDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionSetDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @optionSetDeclarationAST class
@@ -2883,10 +2779,6 @@ class GGS_optionSetTypeForGeneration : public GGS_semanticTypeForGeneration {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionSetTypeForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @optionSetTypeForGeneration class
@@ -3115,10 +3007,6 @@ class GGS__5B_graphInsertModifier_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_graphInsertModifier_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @graphInsertModifier struct
 //--------------------------------------------------------------------------------------------------
 
@@ -3190,10 +3078,6 @@ class GGS_graphInsertModifier final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_graphInsertModifier ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @graphDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -3242,10 +3126,6 @@ class GGS_graphDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_graphDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @graphDeclarationAST class
@@ -3381,10 +3261,6 @@ class GGS_graphDeclarationForGeneration : public GGS_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_graphDeclarationForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @graphDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -3492,10 +3368,6 @@ class GGS_optionalTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalTypeDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @optionalTypeDeclarationAST class
@@ -3621,10 +3493,6 @@ class GGS_optionalTypeForGeneration : public GGS_semanticTypeForGeneration {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalTypeForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @optionalTypeForGeneration class
@@ -3853,10 +3721,6 @@ class GGS__5B_insertSetterAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_insertSetterAST_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @insertSetterAST struct
 //--------------------------------------------------------------------------------------------------
 
@@ -3937,10 +3801,6 @@ class GGS_insertSetterAST final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertSetterAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [mapAccessorAST] array
@@ -4116,10 +3976,6 @@ class GGS__5B_mapAccessorAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_mapAccessorAST_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @mapAccessorAST struct
 //--------------------------------------------------------------------------------------------------
 
@@ -4189,10 +4045,6 @@ class GGS_mapAccessorAST final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_mapAccessorAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [location] array
@@ -4368,10 +4220,6 @@ class GGS__5B_location_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_location_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @insertMethodMap map
 //--------------------------------------------------------------------------------------------------
 
@@ -4533,10 +4381,6 @@ class GGS_insertMethodMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @insertMethodMap.element struct
 //--------------------------------------------------------------------------------------------------
 
@@ -4595,10 +4439,6 @@ class GGS_insertMethodMap_2E_element final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap_2E_element ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: insertMethodMap.element? optional
@@ -4660,10 +4500,6 @@ class GGS_insertMethodMap_2E_element_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @searchMethodMap map
@@ -4827,10 +4663,6 @@ class GGS_searchMethodMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @searchMethodMap.element struct
 //--------------------------------------------------------------------------------------------------
 
@@ -4889,10 +4721,6 @@ class GGS_searchMethodMap_2E_element final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap_2E_element ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: searchMethodMap.element? optional
@@ -4954,10 +4782,6 @@ class GGS_searchMethodMap_2E_element_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [optionalMethodSignatureElement] array
@@ -5133,10 +4957,6 @@ class GGS__5B_optionalMethodSignatureElement_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_optionalMethodSignatureElement_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @mapDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -5200,10 +5020,6 @@ class GGS_mapDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_mapDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @mapDeclarationAST class
@@ -5371,10 +5187,6 @@ class GGS_mapTypeForGeneration : public GGS_semanticTypeForGeneration {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_mapTypeForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @mapTypeForGeneration class
@@ -5558,10 +5370,6 @@ class GGS_wrapperFileMap_2E_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: wrapperFileMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
@@ -5621,10 +5429,6 @@ class GGS_wrapperFileMap_2E_element_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @wrapperDirectoryMap.element struct
@@ -5720,10 +5524,6 @@ class GGS_wrapperDirectoryMap_2E_element final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperDirectoryMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: wrapperDirectoryMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
@@ -5783,10 +5583,6 @@ class GGS_wrapperDirectoryMap_2E_element_3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperDirectoryMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @wrapperExtensionMap map
@@ -5950,10 +5746,6 @@ class GGS_wrapperExtensionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @wrapperExtensionMap.element struct
 //--------------------------------------------------------------------------------------------------
 
@@ -6012,10 +5804,6 @@ class GGS_wrapperExtensionMap_2E_element final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_element ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: wrapperExtensionMap.element? optional
@@ -6079,10 +5867,6 @@ class GGS_wrapperExtensionMap_2E_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_element_3F_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @filewrapperDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -6137,10 +5921,6 @@ class GGS_filewrapperDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @filewrapperDeclarationAST class
@@ -6271,10 +6051,6 @@ class GGS_filewrapperTypeForGeneration : public GGS_semanticTypeForGeneration {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperTypeForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @filewrapperTypeForGeneration class
@@ -6503,10 +6279,6 @@ class GGS__5B_sortedArraySortDescriptorAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_sortedArraySortDescriptorAST_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @sortedArraySortDescriptorAST struct
 //--------------------------------------------------------------------------------------------------
 
@@ -6576,10 +6348,6 @@ class GGS_sortedArraySortDescriptorAST final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArraySortDescriptorAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [sortedArraySortProperty] array
@@ -6755,10 +6523,6 @@ class GGS__5B_sortedArraySortProperty_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_sortedArraySortProperty_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @sortedArraySortProperty struct
 //--------------------------------------------------------------------------------------------------
 
@@ -6841,10 +6605,6 @@ class GGS_sortedArraySortProperty final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArraySortProperty ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @sortedArrayTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -6890,10 +6650,6 @@ class GGS_sortedArrayTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArrayTypeDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @sortedArrayTypeDeclarationAST class
@@ -7021,10 +6777,6 @@ class GGS_sortedArrayTypeForGeneration : public GGS_semanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArrayTypeForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @sortedArrayTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -7135,10 +6887,6 @@ class GGS_classDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @classDeclarationAST class
@@ -7299,10 +7047,6 @@ class GGS_classTypeForGeneration : public GGS_semanticTypeForGeneration {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classTypeForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @classTypeForGeneration class
@@ -7564,10 +7308,6 @@ class GGS__5B_typeNameFormalParameterName_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_typeNameFormalParameterName_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @typeNameFormalParameterName struct
 //--------------------------------------------------------------------------------------------------
 
@@ -7648,10 +7388,6 @@ class GGS_typeNameFormalParameterName final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeNameFormalParameterName ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [[typeNameFormalParameterName]] array
@@ -7827,10 +7563,6 @@ class GGS__5B__5B_typeNameFormalParameterName_5D__5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_typeNameFormalParameterName_5D__5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: [externTypeGetter] array
 //--------------------------------------------------------------------------------------------------
 
@@ -8004,10 +7736,6 @@ class GGS__5B_externTypeGetter_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeGetter_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeGetter struct
 //--------------------------------------------------------------------------------------------------
 
@@ -8088,10 +7816,6 @@ class GGS_externTypeGetter final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeGetter ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [externTypeSetter] array
@@ -8267,10 +7991,6 @@ class GGS__5B_externTypeSetter_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeSetter_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeSetter struct
 //--------------------------------------------------------------------------------------------------
 
@@ -8340,10 +8060,6 @@ class GGS_externTypeSetter final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeSetter ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [externTypeMethod] array
@@ -8519,10 +8235,6 @@ class GGS__5B_externTypeMethod_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeMethod_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @externTypeMethod struct
 //--------------------------------------------------------------------------------------------------
 
@@ -8605,10 +8317,6 @@ class GGS_externTypeMethod final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeMethod ;
-
-//--------------------------------------------------------------------------------------------------
 //  Extension func @[typeNameFormalParameterName].initializerSignature (as function)
 //--------------------------------------------------------------------------------------------------
 
@@ -8674,10 +8382,6 @@ class GGS_externTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @externTypeDeclarationAST class
@@ -8816,10 +8520,6 @@ class GGS_externTypeDeclarationForGeneration : public GGS_semanticTypeForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeDeclarationForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @externTypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -8929,10 +8629,6 @@ class GGS__5B_lstring_5D__3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lstring_5D__3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @_5B_string_3A__5B_lstring_5D__5D_ dictionary
@@ -9079,10 +8775,6 @@ class GGS__5B_string_3A__5B_lstring_5D__5D_ final : public GenericDictionary <GG
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_lstring_5D__5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @genericExtensionMethodListMap struct
 //--------------------------------------------------------------------------------------------------
 
@@ -9140,10 +8832,6 @@ class GGS_genericExtensionMethodListMap final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_genericExtensionMethodListMap ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension func @genericExtensionMethodListMap.listForKey (as function)
@@ -9234,10 +8922,6 @@ class GGS__5B_unifiedTypeMapEntry_5D__3F_ {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_unifiedTypeMapEntry_5D__3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @_5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ dictionary
@@ -9384,10 +9068,6 @@ class GGS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ final : public GenericDi
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @descendantClassListMap struct
 //--------------------------------------------------------------------------------------------------
 
@@ -9445,10 +9125,6 @@ class GGS_descendantClassListMap final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_descendantClassListMap ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension func @descendantClassListMap.listForKey (as function)
@@ -9621,10 +9297,6 @@ class GGS_extensionMethodMapForGlobalCheckings final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: @extensionMethodMapForGlobalCheckings.element struct
 //--------------------------------------------------------------------------------------------------
 
@@ -9683,10 +9355,6 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element final {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings_2E_element ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: extensionMethodMapForGlobalCheckings.element? optional
@@ -9750,6 +9418,566 @@ class GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: @extensionSetterMapForGlobalCheckings map
+//--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings_2E_element_3F_ ;
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_extensionSetterMapForGlobalCheckings final {
+
+  public: DownEnumerator_extensionSetterMapForGlobalCheckings (const class GGS_extensionSetterMapForGlobalCheckings & inMap) ;
+
+  public: ~ DownEnumerator_extensionSetterMapForGlobalCheckings (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS_extensionSetterMapForGlobalCheckings_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_extensionSetterMapForGlobalCheckings (const DownEnumerator_extensionSetterMapForGlobalCheckings &) = delete ;
+  private: DownEnumerator_extensionSetterMapForGlobalCheckings & operator = (const DownEnumerator_extensionSetterMapForGlobalCheckings &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_extensionSetterMapForGlobalCheckings final {
+  public: UpEnumerator_extensionSetterMapForGlobalCheckings (const class GGS_extensionSetterMapForGlobalCheckings & inMap)  ;
+
+  public: ~ UpEnumerator_extensionSetterMapForGlobalCheckings (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_extensionSetterMapForGlobalCheckings_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_extensionSetterMapForGlobalCheckings (const UpEnumerator_extensionSetterMapForGlobalCheckings &) = delete ;
+  private: UpEnumerator_extensionSetterMapForGlobalCheckings & operator = (const UpEnumerator_extensionSetterMapForGlobalCheckings &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_extensionSetterMapForGlobalCheckings final {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_extensionSetterMapForGlobalCheckings_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_extensionSetterMapForGlobalCheckings (void) ;
+
+//--- Destructor
+  public: ~ GGS_extensionSetterMapForGlobalCheckings (void) ;
+
+//--- Handle copy
+  public: GGS_extensionSetterMapForGlobalCheckings (const GGS_extensionSetterMapForGlobalCheckings & inSource) ;
+  public: GGS_extensionSetterMapForGlobalCheckings & operator = (const GGS_extensionSetterMapForGlobalCheckings & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const ;
+
+//--- Drop
+  public: void drop (void) ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_extensionSetterMapForGlobalCheckings_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_extensionSetterMapForGlobalCheckings init (LOCATION_ARGS) ;
+
+//--------------------------------- GALGAS class functions
+  public: static class GGS_extensionSetterMapForGlobalCheckings class_func_mapWithMapToOverride (const class GGS_extensionSetterMapForGlobalCheckings & inOperand0
+                                                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_extensionSetterMapForGlobalCheckings getter_overriddenMap (Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+//--------------------------------- Friend
+  friend class UpEnumerator_extensionSetterMapForGlobalCheckings ;
+  friend class DownEnumerator_extensionSetterMapForGlobalCheckings ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @extensionSetterMapForGlobalCheckings.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_extensionSetterMapForGlobalCheckings_2E_element final {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+//--------------------------------- Accessors
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
+
+//--------------------------------- Default constructor
+  public: GGS_extensionSetterMapForGlobalCheckings_2E_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_extensionSetterMapForGlobalCheckings_2E_element (const GGS_lstring & in_lkey) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_extensionSetterMapForGlobalCheckings_2E_element (const GGS_extensionSetterMapForGlobalCheckings_2E_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_extensionSetterMapForGlobalCheckings_2E_element & operator = (const GGS_extensionSetterMapForGlobalCheckings_2E_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_extensionSetterMapForGlobalCheckings_2E_element init_21_ (const class GGS_lstring & inOperand0,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: extensionSetterMapForGlobalCheckings.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ {
+//--------------------------------- Private property
+  private: GGS_extensionSetterMapForGlobalCheckings_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ (const GGS_extensionSetterMapForGlobalCheckings_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_extensionSetterMapForGlobalCheckings_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: bool isValid (void) const ;
+  
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @extensionGetterMapForGlobalCheckings map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_extensionGetterMapForGlobalCheckings final {
+
+  public: DownEnumerator_extensionGetterMapForGlobalCheckings (const class GGS_extensionGetterMapForGlobalCheckings & inMap) ;
+
+  public: ~ DownEnumerator_extensionGetterMapForGlobalCheckings (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+
+  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+
+  public: class GGS_extensionGetterMapForGlobalCheckings_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: DownEnumerator_extensionGetterMapForGlobalCheckings (const DownEnumerator_extensionGetterMapForGlobalCheckings &) = delete ;
+  private: DownEnumerator_extensionGetterMapForGlobalCheckings & operator = (const DownEnumerator_extensionGetterMapForGlobalCheckings &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator_extensionGetterMapForGlobalCheckings final {
+  public: UpEnumerator_extensionGetterMapForGlobalCheckings (const class GGS_extensionGetterMapForGlobalCheckings & inMap)  ;
+
+  public: ~ UpEnumerator_extensionGetterMapForGlobalCheckings (void) = default ;
+
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
+
+  public: inline void gotoNextObject (void) { mIndex += 1 ; }
+
+  public: inline void rewind (void) { mIndex = 0 ; }
+
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_extensionGetterMapForGlobalCheckings_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element>> mInfoArray ;
+  private: int32_t mIndex ;
+
+  private: UpEnumerator_extensionGetterMapForGlobalCheckings (const UpEnumerator_extensionGetterMapForGlobalCheckings &) = delete ;
+  private: UpEnumerator_extensionGetterMapForGlobalCheckings & operator = (const UpEnumerator_extensionGetterMapForGlobalCheckings &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_extensionGetterMapForGlobalCheckings final {
+
+//--- Private property
+  private: OptionalSharedRef <GenericMapRoot <GGS_extensionGetterMapForGlobalCheckings_2E_element>> mSharedRoot ;
+
+//--- Default constructor
+  public: GGS_extensionGetterMapForGlobalCheckings (void) ;
+
+//--- Destructor
+  public: ~ GGS_extensionGetterMapForGlobalCheckings (void) ;
+
+//--- Handle copy
+  public: GGS_extensionGetterMapForGlobalCheckings (const GGS_extensionGetterMapForGlobalCheckings & inSource) ;
+  public: GGS_extensionGetterMapForGlobalCheckings & operator = (const GGS_extensionGetterMapForGlobalCheckings & inSource) ;
+
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const ;
+
+//--- Drop
+  public: void drop (void) ;
+
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_extensionGetterMapForGlobalCheckings_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element> infoForKey (const String & inKey) const ;
+
+//--- Count
+  public: int32_t count (void) const ;
+
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element>> sortedInfoArray (void) const ;
+
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_extensionGetterMapForGlobalCheckings init (LOCATION_ARGS) ;
+
+//--------------------------------- GALGAS class functions
+  public: static class GGS_extensionGetterMapForGlobalCheckings class_func_mapWithMapToOverride (const class GGS_extensionGetterMapForGlobalCheckings & inOperand0
+                                                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_extensionGetterMapForGlobalCheckings getter_overriddenMap (Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+//--------------------------------- Friend
+  friend class UpEnumerator_extensionGetterMapForGlobalCheckings ;
+  friend class DownEnumerator_extensionGetterMapForGlobalCheckings ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @extensionGetterMapForGlobalCheckings.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_extensionGetterMapForGlobalCheckings_2E_element final {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+//--------------------------------- Accessors
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
+
+//--------------------------------- Default constructor
+  public: GGS_extensionGetterMapForGlobalCheckings_2E_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_extensionGetterMapForGlobalCheckings_2E_element (const GGS_lstring & in_lkey) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_extensionGetterMapForGlobalCheckings_2E_element (const GGS_extensionGetterMapForGlobalCheckings_2E_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_extensionGetterMapForGlobalCheckings_2E_element & operator = (const GGS_extensionGetterMapForGlobalCheckings_2E_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_extensionGetterMapForGlobalCheckings_2E_element init_21_ (const class GGS_lstring & inOperand0,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: extensionGetterMapForGlobalCheckings.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ {
+//--------------------------------- Private property
+  private: GGS_extensionGetterMapForGlobalCheckings_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ (const GGS_extensionGetterMapForGlobalCheckings_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_extensionGetterMapForGlobalCheckings_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: bool isValid (void) const ;
+  
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
 

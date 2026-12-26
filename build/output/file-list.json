@@ -124,7 +124,6 @@
     "Lexique-parsing.cpp",
     "LocationInSource.cpp",
     "SourceTextInString.cpp",
-    "GALGAS_TypeDescriptor.cpp",
     "galgas-input-output.cpp",
     "IssueWithFixIt.cpp",
     "Enumerator_range.cpp",

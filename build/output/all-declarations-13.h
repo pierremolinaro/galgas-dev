@@ -221,16 +221,6 @@ class GGS_string function_unifiedClassBodyForPackage (const class GGS_classFunct
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function genericTypeImplementation
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_genericTypeImplementation (const class GGS_string & constinArgument0,
-                                                     const class GGS_string & constinArgument1,
-                                                     const class GGS_unifiedTypeMapEntry & constinArgument2,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine generatePredefinedTypeFiles???&&&
 //--------------------------------------------------------------------------------------------------
 

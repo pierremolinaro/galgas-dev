@@ -729,14 +729,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "GALGAS_TypeDescriptor.h" },
-            {
-              "path": "GALGAS_TypeDescriptor.cpp",
-              "target-membership": [
-                "galgas4/compile-sources",
-                "galgas4-debug/compile-sources",
-              ],
-            },
             { "path": "galgas-input-output.h" },
             {
               "path": "galgas-input-output.cpp",

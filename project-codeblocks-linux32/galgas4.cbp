@@ -195,7 +195,6 @@
    <Unit filename="../libpm/galgas/Lexique-parsing.cpp" />
    <Unit filename="../libpm/galgas/LocationInSource.cpp" />
    <Unit filename="../libpm/galgas/SourceTextInString.cpp" />
-   <Unit filename="../libpm/galgas/GALGAS_TypeDescriptor.cpp" />
    <Unit filename="../libpm/galgas/galgas-input-output.cpp" />
    <Unit filename="../libpm/galgas/IssueWithFixIt.cpp" />
    <Unit filename="../libpm/galgas/Enumerator_range.cpp" />

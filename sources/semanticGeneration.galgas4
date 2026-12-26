@@ -942,10 +942,6 @@ if ENUMERATION_DESCRIPTOR_LIST.count > 0 then
 )#
 } ;
 
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;
-
 """
 }
 
@@ -1016,39 +1012,6 @@ end
 } ;
 
 """
-}
-
-//--------------------------------------------------------------------------------------------------
-
-private func genericTypeImplementation (@string TYPE_NAME,
-                                        ?@string TYPE_IDENTIFIER,
-                                        ?@unifiedTypeMapEntry SUPER_TYPE_INDEX) -> @string {
-  result = """
-//--------------------------------------------------------------------------------------------------
-// @" + #(!TYPE_NAME)# generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# (#(?^)#"#(!TYPE_NAME)#",
-                       #(!^ if SUPER_TYPE_INDEX == .null then )#nullptr#( else )#& kTypeDescriptor_GALGAS_#(!SUPER_TYPE_INDEX.identifierRepresentation end )#) ;
-
-"""
-}
-
-//--------------------------------------------------------------------------------------------------
-//! Semantic Type
-//--------------------------------------------------------------------------------------------------
-
-override func @semanticTypeForGeneration.appendTypeGenericImplementation () -> @string {
-  let selfTypeDefinition = self.mSelfTypeEntry.definition
-  if selfTypeDefinition.typeKind == .nameSpaceType then
-    result = ""
-  else
-    result = genericTypeImplementation (
-      selfTypeDefinition.typeName.string,
-      self.mSelfTypeEntry.identifierRepresentation,
-      selfTypeDefinition.superType
-    )
-  end
 }
 
 //--------------------------------------------------------------------------------------------------

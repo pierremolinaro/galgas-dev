@@ -275,13 +275,6 @@ GGS_string GGS_AccessControlAST::getter_description (UNUSED_LOCATION_ARGS) const
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + AccessControlAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST ("AccessControlAST",
-                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Extension Getter @AccessControlAST.accessControl
 //--------------------------------------------------------------------------------------------------
 
@@ -1073,13 +1066,6 @@ GGS_unifiedTypeMapEntry UpEnumerator_propertyIndexMap::current_mPropertyTypeInde
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + propertyIndexMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyIndexMap ("propertyIndexMap",
-                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @nonterminalLabelMap
 //--------------------------------------------------------------------------------------------------
 
@@ -1600,13 +1586,6 @@ GGS_location UpEnumerator_nonterminalLabelMap::current_mEndOfArgumentLocation (L
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + nonterminalLabelMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalLabelMap ("nonterminalLabelMap",
-                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_ruleLabelImplementationAST::GGS_ruleLabelImplementationAST (void) :
 mProperty_mLabelName (),
@@ -1702,13 +1681,6 @@ GGS_string GGS_ruleLabelImplementationAST::getter_description (UNUSED_LOCATION_A
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + ruleLabelImplementationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ruleLabelImplementationAST ("ruleLabelImplementationAST",
-                                                                               nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_ruleLabelImplementationAST_5D_' array
@@ -2118,13 +2090,6 @@ GGS_ruleLabelImplementationAST UpEnumerator__5B_ruleLabelImplementationAST_5D_::
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [ruleLabelImplementationAST] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_ruleLabelImplementationAST_5D_ ("[ruleLabelImplementationAST]",
-                                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 // @arrayTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -2263,13 +2228,6 @@ AbstractPtrClass * cPtr_arrayTypeDeclarationAST::duplicate (Compiler * inCompile
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + arrayTypeDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_arrayTypeDeclarationAST ("arrayTypeDeclarationAST",
-                                                                            & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @arrayTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -2373,13 +2331,6 @@ AbstractPtrClass * cPtr_arrayTypeForGeneration::duplicate (Compiler * inCompiler
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + arrayTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_arrayTypeForGeneration ("arrayTypeForGeneration",
-                                                                           & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 // @dictionaryDeclarationAST reference class
@@ -2539,13 +2490,6 @@ AbstractPtrClass * cPtr_dictionaryDeclarationAST::duplicate (Compiler * inCompil
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + dictionaryDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dictionaryDeclarationAST ("dictionaryDeclarationAST",
-                                                                             & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @dictionaryTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -2689,13 +2633,6 @@ AbstractPtrClass * cPtr_dictionaryTypeForGeneration::duplicate (Compiler * inCom
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + dictionaryTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dictionaryTypeForGeneration ("dictionaryTypeForGeneration",
-                                                                                & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Enum @structComparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
@@ -2767,13 +2704,6 @@ GGS_string GGS_structComparison::getter_description (UNUSED_LOCATION_ARGS) const
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + structComparison generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structComparison ("structComparison",
-                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 // @structDeclarationAST reference class
@@ -2950,13 +2880,6 @@ AbstractPtrClass * cPtr_structDeclarationAST::duplicate (Compiler * inCompiler C
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + structDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structDeclarationAST ("structDeclarationAST",
-                                                                         & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
 
 //--------------------------------------------------------------------------------------------------
 // @structTypeForGeneration reference class
@@ -3140,13 +3063,6 @@ AbstractPtrClass * cPtr_structTypeForGeneration::duplicate (Compiler * inCompile
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + structTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structTypeForGeneration ("structTypeForGeneration",
-                                                                            & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Enum @propertyMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
@@ -3203,13 +3119,6 @@ GGS_string GGS_propertyMutability::getter_description (UNUSED_LOCATION_ARGS) con
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + propertyMutability generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMutability ("propertyMutability",
-                                                                       nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //   Extension proc @[propertyInCollectionAST].buildPropertyInitializationCode
@@ -3673,13 +3582,6 @@ GGS_enumConstant UpEnumerator__5B_enumConstant_5D_::current (LOCATION_ARGS) cons
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [enumConstant] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumConstant_5D_ ("[enumConstant]",
-                                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_associatedValue_5D_' array
 //--------------------------------------------------------------------------------------------------
 
@@ -4087,13 +3989,6 @@ GGS_associatedValue UpEnumerator__5B_associatedValue_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [associatedValue] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_associatedValue_5D_ ("[associatedValue]",
-                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_associatedValue::GGS_associatedValue (void) :
 mProperty_typeName (),
@@ -4165,13 +4060,6 @@ GGS_string GGS_associatedValue::getter_description (UNUSED_LOCATION_ARGS) const 
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + associatedValue generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_associatedValue ("associatedValue",
-                                                                    nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_enumConstantForGeneration_5D_' array
@@ -4581,13 +4469,6 @@ GGS_enumConstantForGeneration UpEnumerator__5B_enumConstantForGeneration_5D_::cu
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [enumConstantForGeneration] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_enumConstantForGeneration_5D_ ("[enumConstantForGeneration]",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_enumConstantForGeneration::GGS_enumConstantForGeneration (void) :
 mProperty_name (),
@@ -4659,13 +4540,6 @@ GGS_string GGS_enumConstantForGeneration::getter_description (UNUSED_LOCATION_AR
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + enumConstantForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumConstantForGeneration ("enumConstantForGeneration",
-                                                                              nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 // @enumDeclarationAST reference class
@@ -4806,13 +4680,6 @@ AbstractPtrClass * cPtr_enumDeclarationAST::duplicate (Compiler * inCompiler COM
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + enumDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumDeclarationAST ("enumDeclarationAST",
-                                                                       & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @enumTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -4935,13 +4802,6 @@ AbstractPtrClass * cPtr_enumTypeForGeneration::duplicate (Compiler * inCompiler 
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + enumTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumTypeForGeneration ("enumTypeForGeneration",
-                                                                          & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 // @optionSetDeclarationAST reference class
@@ -5082,13 +4942,6 @@ AbstractPtrClass * cPtr_optionSetDeclarationAST::duplicate (Compiler * inCompile
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + optionSetDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionSetDeclarationAST ("optionSetDeclarationAST",
-                                                                            & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @optionSetTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -5211,13 +5064,6 @@ AbstractPtrClass * cPtr_optionSetTypeForGeneration::duplicate (Compiler * inComp
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + optionSetTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionSetTypeForGeneration ("optionSetTypeForGeneration",
-                                                                               & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_graphInsertModifier_5D_' array
@@ -5627,13 +5473,6 @@ GGS_graphInsertModifier UpEnumerator__5B_graphInsertModifier_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [graphInsertModifier] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_graphInsertModifier_5D_ ("[graphInsertModifier]",
-                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_graphInsertModifier::GGS_graphInsertModifier (void) :
 mProperty_mInsertModifierName (),
@@ -5705,13 +5544,6 @@ GGS_string GGS_graphInsertModifier::getter_description (UNUSED_LOCATION_ARGS) co
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + graphInsertModifier generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_graphInsertModifier ("graphInsertModifier",
-                                                                        nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 // @graphDeclarationAST reference class
@@ -5869,13 +5701,6 @@ AbstractPtrClass * cPtr_graphDeclarationAST::duplicate (Compiler * inCompiler CO
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + graphDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_graphDeclarationAST ("graphDeclarationAST",
-                                                                        & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
 
 //--------------------------------------------------------------------------------------------------
 // @graphDeclarationForGeneration reference class
@@ -6059,13 +5884,6 @@ AbstractPtrClass * cPtr_graphDeclarationForGeneration::duplicate (Compiler * inC
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + graphDeclarationForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_graphDeclarationForGeneration ("graphDeclarationForGeneration",
-                                                                                  & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
-
-//--------------------------------------------------------------------------------------------------
 // @optionalTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -6204,13 +6022,6 @@ AbstractPtrClass * cPtr_optionalTypeDeclarationAST::duplicate (Compiler * inComp
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + optionalTypeDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalTypeDeclarationAST ("optionalTypeDeclarationAST",
-                                                                               & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @optionalTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -6333,13 +6144,6 @@ AbstractPtrClass * cPtr_optionalTypeForGeneration::duplicate (Compiler * inCompi
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + optionalTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalTypeForGeneration ("optionalTypeForGeneration",
-                                                                              & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_insertSetterAST_5D_' array
@@ -6749,13 +6553,6 @@ GGS_insertSetterAST UpEnumerator__5B_insertSetterAST_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [insertSetterAST] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_insertSetterAST_5D_ ("[insertSetterAST]",
-                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_insertSetterAST::GGS_insertSetterAST (void) :
 mProperty_mInsertMethodName (),
@@ -6835,13 +6632,6 @@ GGS_string GGS_insertSetterAST::getter_description (UNUSED_LOCATION_ARGS) const 
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + insertSetterAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertSetterAST ("insertSetterAST",
-                                                                    nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_mapAccessorAST_5D_' array
@@ -7251,13 +7041,6 @@ GGS_mapAccessorAST UpEnumerator__5B_mapAccessorAST_5D_::current (LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [mapAccessorAST] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_mapAccessorAST_5D_ ("[mapAccessorAST]",
-                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_mapAccessorAST::GGS_mapAccessorAST (void) :
 mProperty_mName (),
@@ -7329,13 +7112,6 @@ GGS_string GGS_mapAccessorAST::getter_description (UNUSED_LOCATION_ARGS) const {
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + mapAccessorAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_mapAccessorAST ("mapAccessorAST",
-                                                                   nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_location_5D_' array
@@ -7745,13 +7521,6 @@ GGS_location UpEnumerator__5B_location_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [location] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_location_5D_ ("[location]",
-                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @insertMethodMap
 //--------------------------------------------------------------------------------------------------
 
@@ -8081,13 +7850,6 @@ GGS_lstring UpEnumerator_insertMethodMap::current_lkey (LOCATION_ARGS) const {
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + insertMethodMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_insertMethodMap ("insertMethodMap",
-                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @searchMethodMap
 //--------------------------------------------------------------------------------------------------
 
@@ -8415,13 +8177,6 @@ GGS_lstring UpEnumerator_searchMethodMap::current_lkey (LOCATION_ARGS) const {
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + searchMethodMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_searchMethodMap ("searchMethodMap",
-                                                                    nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_optionalMethodSignatureElement_5D_' array
@@ -8831,13 +8586,6 @@ GGS_optionalMethodSignatureElement UpEnumerator__5B_optionalMethodSignatureEleme
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [optionalMethodSignatureElement] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_optionalMethodSignatureElement_5D_ ("[optionalMethodSignatureElement]",
-                                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 // @mapDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -9088,13 +8836,6 @@ AbstractPtrClass * cPtr_mapDeclarationAST::duplicate (Compiler * inCompiler COMM
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + mapDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_mapDeclarationAST ("mapDeclarationAST",
-                                                                      & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
 
 //--------------------------------------------------------------------------------------------------
 // @mapTypeForGeneration reference class
@@ -9371,13 +9112,6 @@ AbstractPtrClass * cPtr_mapTypeForGeneration::duplicate (Compiler * inCompiler C
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + mapTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_mapTypeForGeneration ("mapTypeForGeneration",
-                                                                         & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @wrapperFileMap
@@ -9957,13 +9691,6 @@ GGS_u_33__32_ UpEnumerator_wrapperFileMap::current_mWrapperFileIndex (LOCATION_A
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + wrapperFileMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap ("wrapperFileMap",
-                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @wrapperDirectoryMap
 //--------------------------------------------------------------------------------------------------
 
@@ -10484,13 +10211,6 @@ GGS_u_33__32_ UpEnumerator_wrapperDirectoryMap::current_mWrapperDirectoryIndex (
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + wrapperDirectoryMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperDirectoryMap ("wrapperDirectoryMap",
-                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @wrapperExtensionMap
 //--------------------------------------------------------------------------------------------------
 
@@ -10820,13 +10540,6 @@ GGS_lstring UpEnumerator_wrapperExtensionMap::current_lkey (LOCATION_ARGS) const
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + wrapperExtensionMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap ("wrapperExtensionMap",
-                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 // @filewrapperDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -11022,13 +10735,6 @@ AbstractPtrClass * cPtr_filewrapperDeclarationAST::duplicate (Compiler * inCompi
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + filewrapperDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperDeclarationAST ("filewrapperDeclarationAST",
-                                                                              & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @filewrapperTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -11151,13 +10857,6 @@ AbstractPtrClass * cPtr_filewrapperTypeForGeneration::duplicate (Compiler * inCo
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + filewrapperTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperTypeForGeneration ("filewrapperTypeForGeneration",
-                                                                                 & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_sortedArraySortDescriptorAST_5D_' array
@@ -11567,13 +11266,6 @@ GGS_sortedArraySortDescriptorAST UpEnumerator__5B_sortedArraySortDescriptorAST_5
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [sortedArraySortDescriptorAST] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_sortedArraySortDescriptorAST_5D_ ("[sortedArraySortDescriptorAST]",
-                                                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_sortedArraySortDescriptorAST::GGS_sortedArraySortDescriptorAST (void) :
 mProperty_mSortedAttributeName (),
@@ -11645,13 +11337,6 @@ GGS_string GGS_sortedArraySortDescriptorAST::getter_description (UNUSED_LOCATION
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + sortedArraySortDescriptorAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArraySortDescriptorAST ("sortedArraySortDescriptorAST",
-                                                                                 nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_sortedArraySortProperty_5D_' array
@@ -12061,13 +11746,6 @@ GGS_sortedArraySortProperty UpEnumerator__5B_sortedArraySortProperty_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [sortedArraySortProperty] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_sortedArraySortProperty_5D_ ("[sortedArraySortProperty]",
-                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_sortedArraySortProperty::GGS_sortedArraySortProperty (void) :
 mProperty_ascending (),
@@ -12147,13 +11825,6 @@ GGS_string GGS_sortedArraySortProperty::getter_description (UNUSED_LOCATION_ARGS
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + sortedArraySortProperty generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArraySortProperty ("sortedArraySortProperty",
-                                                                            nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 // @sortedArrayTypeDeclarationAST reference class
@@ -12294,13 +11965,6 @@ AbstractPtrClass * cPtr_sortedArrayTypeDeclarationAST::duplicate (Compiler * inC
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + sortedArrayTypeDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArrayTypeDeclarationAST ("sortedArrayTypeDeclarationAST",
-                                                                                  & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @sortedArrayTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -12423,13 +12087,6 @@ AbstractPtrClass * cPtr_sortedArrayTypeForGeneration::duplicate (Compiler * inCo
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + sortedArrayTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedArrayTypeForGeneration ("sortedArrayTypeForGeneration",
-                                                                                 & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 // @classDeclarationAST reference class
@@ -12644,13 +12301,6 @@ AbstractPtrClass * cPtr_classDeclarationAST::duplicate (Compiler * inCompiler CO
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + classDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classDeclarationAST ("classDeclarationAST",
-                                                                        & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
 
 //--------------------------------------------------------------------------------------------------
 // @classTypeForGeneration reference class
@@ -12946,13 +12596,6 @@ AbstractPtrClass * cPtr_classTypeForGeneration::duplicate (Compiler * inCompiler
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + classTypeForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_classTypeForGeneration ("classTypeForGeneration",
-                                                                           & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_typeNameFormalParameterName_5D_' array
@@ -13362,13 +13005,6 @@ GGS_typeNameFormalParameterName UpEnumerator__5B_typeNameFormalParameterName_5D_
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [typeNameFormalParameterName] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_typeNameFormalParameterName_5D_ ("[typeNameFormalParameterName]",
-                                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_typeNameFormalParameterName::GGS_typeNameFormalParameterName (void) :
 mProperty_mFormalSelector (),
@@ -13448,13 +13084,6 @@ GGS_string GGS_typeNameFormalParameterName::getter_description (UNUSED_LOCATION_
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + typeNameFormalParameterName generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeNameFormalParameterName ("typeNameFormalParameterName",
-                                                                                nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B__5B_typeNameFormalParameterName_5D__5D_' array
@@ -13864,13 +13493,6 @@ GGS__5B_typeNameFormalParameterName_5D_ UpEnumerator__5B__5B_typeNameFormalParam
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [[typeNameFormalParameterName]] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B__5B_typeNameFormalParameterName_5D__5D_ ("[[typeNameFormalParameterName]]",
-                                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_externTypeGetter_5D_' array
 //--------------------------------------------------------------------------------------------------
 
@@ -14278,13 +13900,6 @@ GGS_externTypeGetter UpEnumerator__5B_externTypeGetter_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [externTypeGetter] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeGetter_5D_ ("[externTypeGetter]",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_externTypeGetter::GGS_externTypeGetter (void) :
 mProperty_mGetterName (),
@@ -14364,13 +13979,6 @@ GGS_string GGS_externTypeGetter::getter_description (UNUSED_LOCATION_ARGS) const
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + externTypeGetter generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeGetter ("externTypeGetter",
-                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_externTypeSetter_5D_' array
@@ -14780,13 +14388,6 @@ GGS_externTypeSetter UpEnumerator__5B_externTypeSetter_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [externTypeSetter] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeSetter_5D_ ("[externTypeSetter]",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_externTypeSetter::GGS_externTypeSetter (void) :
 mProperty_mSetterName (),
@@ -14858,13 +14459,6 @@ GGS_string GGS_externTypeSetter::getter_description (UNUSED_LOCATION_ARGS) const
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + externTypeSetter generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeSetter ("externTypeSetter",
-                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_externTypeMethod_5D_' array
@@ -15274,13 +14868,6 @@ GGS_externTypeMethod UpEnumerator__5B_externTypeMethod_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + [externTypeMethod] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_externTypeMethod_5D_ ("[externTypeMethod]",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_externTypeMethod::GGS_externTypeMethod (void) :
 mProperty_mMethodName (),
@@ -15360,13 +14947,6 @@ GGS_string GGS_externTypeMethod::getter_description (UNUSED_LOCATION_ARGS) const
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + externTypeMethod generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeMethod ("externTypeMethod",
-                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension Getter @[typeNameFormalParameterName].initializerSignature
@@ -15604,13 +15184,6 @@ AbstractPtrClass * cPtr_externTypeDeclarationAST::duplicate (Compiler * inCompil
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + externTypeDeclarationAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeDeclarationAST ("externTypeDeclarationAST",
-                                                                             & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
-
-//--------------------------------------------------------------------------------------------------
 // @externTypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -15752,13 +15325,6 @@ AbstractPtrClass * cPtr_externTypeDeclarationForGeneration::duplicate (Compiler 
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + externTypeDeclarationForGeneration generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_externTypeDeclarationForGeneration ("externTypeDeclarationForGeneration",
-                                                                                       & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15966,13 +15532,6 @@ GGS__5B_lstring_5D_ DownEnumerator__5B_string_3A__5B_lstring_5D__5D_::current_va
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + [string:[lstring]] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_lstring_5D__5D_ ("[string:[lstring]]",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_genericExtensionMethodListMap::GGS_genericExtensionMethodListMap (void) :
 mProperty_dictionary () {
@@ -16035,13 +15594,6 @@ GGS_string GGS_genericExtensionMethodListMap::getter_description (UNUSED_LOCATIO
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + genericExtensionMethodListMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_genericExtensionMethodListMap ("genericExtensionMethodListMap",
-                                                                                  nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension Getter @genericExtensionMethodListMap.listForKey
@@ -16310,13 +15862,6 @@ GGS__5B_unifiedTypeMapEntry_5D_ DownEnumerator__5B_string_3A__5B_unifiedTypeMapE
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + [string:[unifiedTypeMapEntry]] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_3A__5B_unifiedTypeMapEntry_5D__5D_ ("[string:[unifiedTypeMapEntry]]",
-                                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_descendantClassListMap::GGS_descendantClassListMap (void) :
 mProperty_dictionary () {
@@ -16379,13 +15924,6 @@ GGS_string GGS_descendantClassListMap::getter_description (UNUSED_LOCATION_ARGS)
   }
   return GGS_string (s) ;
 }
-
-//--------------------------------------------------------------------------------------------------
-// @" + descendantClassListMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_descendantClassListMap ("descendantClassListMap",
-                                                                           nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Extension Getter @descendantClassListMap.listForKey
@@ -16734,9 +16272,681 @@ GGS_lstring UpEnumerator_extensionMethodMapForGlobalCheckings::current_lkey (LOC
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + extensionMethodMapForGlobalCheckings generic code implementation
+//  Map type @extensionSetterMapForGlobalCheckings
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionMethodMapForGlobalCheckings ("extensionMethodMapForGlobalCheckings",
-                                                                                         nullptr) ;
+#include "GenericMapRoot.h"
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings::GGS_extensionSetterMapForGlobalCheckings (void) :
+mSharedRoot () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings::~ GGS_extensionSetterMapForGlobalCheckings (void) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings::GGS_extensionSetterMapForGlobalCheckings (const GGS_extensionSetterMapForGlobalCheckings & inSource) :
+mSharedRoot (inSource.mSharedRoot) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings & GGS_extensionSetterMapForGlobalCheckings::operator = (const GGS_extensionSetterMapForGlobalCheckings & inSource) {
+  mSharedRoot = inSource.mSharedRoot ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::init (LOCATION_ARGS) {
+  GGS_extensionSetterMapForGlobalCheckings result ;
+  result.build (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionSetterMapForGlobalCheckings::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_extensionSetterMapForGlobalCheckings::getter_contains (const GGS_string & inKey
+                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_extensionSetterMapForGlobalCheckings::getter_hasKeyAtLevel (const GGS_string & inKey,
+                                                                         const GGS_u_33__32_ & inLevel
+                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_extensionSetterMapForGlobalCheckings::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_extensionSetterMapForGlobalCheckings::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_extensionSetterMapForGlobalCheckings::getter_locationForKey (const GGS_string & inKey,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) const {
+  GGS_location result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      String message = "'locationForKey' map reader run-time error: the '" ;
+      message.appendString (inKey.stringValue ()) ;
+      message.appendCString ("' does not exist in map") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_lkey.mProperty_location ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ GGS_extensionSetterMapForGlobalCheckings::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_lstring_5D_ result ;
+  if (isValid ()) {
+    result = GGS__5B_lstring_5D_::init (THERE) ;
+    mSharedRoot->populateKeyList (result) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_extensionSetterMapForGlobalCheckings::isValid (void) const {
+  return mSharedRoot.isNotNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionSetterMapForGlobalCheckings::drop (void)  {
+  mSharedRoot.setToNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionSetterMapForGlobalCheckings::build (LOCATION_ARGS) {
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionSetterMapForGlobalCheckings_2E_element>>::make (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionSetterMapForGlobalCheckings::performInsert (const GGS_extensionSetterMapForGlobalCheckings_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inElement.mProperty_lkey.isValid ()) {
+    OptionalSharedRef <GenericMapNode <GGS_extensionSetterMapForGlobalCheckings_2E_element>> existingNode ;
+    const bool allowReplacing = false ;
+    mSharedRoot.insulate (THERE) ;
+    mSharedRoot->insertOrReplaceInfo (
+      inElement,
+      allowReplacing,
+      existingNode
+      COMMA_THERE
+    ) ;
+    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    if (existingNode.isNotNil ()) {
+      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
+      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
+      if (existingInfo.isNotNil ()) {
+        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element>
+GGS_extensionSetterMapForGlobalCheckings::infoForKey (const String & inKey) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->infoForKey (inKey) ;
+  }else{
+    return SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t GGS_extensionSetterMapForGlobalCheckings::count (void) const  {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->count () ;
+  }else{
+    return 0 ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element>>
+GGS_extensionSetterMapForGlobalCheckings::sortedInfoArray (void) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->sortedInfoArray () ;
+  }else{
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element>> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringset GGS_extensionSetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const {
+  GGS_stringset result ;
+  if (isValid ()) {
+    result = GGS_stringset::init (THERE) ;
+    mSharedRoot->populateKeySet (result, inCompiler) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionSetterMapForGlobalCheckings::findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const {
+  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ GGS_extensionSetterMapForGlobalCheckings::readSubscript__3F_ (const class GGS_string & inKey,
+                      Compiler * /* inCompiler */
+                      COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_extensionSetterMapForGlobalCheckings_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      result = GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_::init_nil () ;
+    }else{
+      GGS_extensionSetterMapForGlobalCheckings_2E_element element ;
+      element.mProperty_lkey = info->mProperty_lkey ;
+      result = element ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionSetterMapForGlobalCheckings & inMapToOverride
+                                                                                                                    COMMA_LOCATION_ARGS) {
+  GGS_extensionSetterMapForGlobalCheckings result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionSetterMapForGlobalCheckings_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::getter_overriddenMap (Compiler * inCompiler
+                                                                                                         COMMA_LOCATION_ARGS) const {
+  GGS_extensionSetterMapForGlobalCheckings result ;
+  if (isValid ()) {
+    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
+    if (result.mSharedRoot.isNil ()) {
+      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionSetterMapForGlobalCheckings::setter_insertKey (GGS_lstring inLKey,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) {
+  const GGS_extensionSetterMapForGlobalCheckings_2E_element element (inLKey) ;
+  const char * kInsertErrorMessage = "the '%K' extension mutating proc is already declared in %L" ;
+  const char * kShadowErrorMessage = nullptr ;
+  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Down Enumerator for @extensionSetterMapForGlobalCheckings
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_extensionSetterMapForGlobalCheckings::DownEnumerator_extensionSetterMapForGlobalCheckings (const GGS_extensionSetterMapForGlobalCheckings & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+  mIndex = mInfoArray.count () - 1 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings_2E_element DownEnumerator_extensionSetterMapForGlobalCheckings::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring DownEnumerator_extensionSetterMapForGlobalCheckings::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Up Enumerator for @extensionSetterMapForGlobalCheckings
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_extensionSetterMapForGlobalCheckings::UpEnumerator_extensionSetterMapForGlobalCheckings (const GGS_extensionSetterMapForGlobalCheckings & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionSetterMapForGlobalCheckings_2E_element UpEnumerator_extensionSetterMapForGlobalCheckings::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring UpEnumerator_extensionSetterMapForGlobalCheckings::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//  Map type @extensionGetterMapForGlobalCheckings
+//--------------------------------------------------------------------------------------------------
+
+#include "GenericMapRoot.h"
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings::GGS_extensionGetterMapForGlobalCheckings (void) :
+mSharedRoot () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings::~ GGS_extensionGetterMapForGlobalCheckings (void) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings::GGS_extensionGetterMapForGlobalCheckings (const GGS_extensionGetterMapForGlobalCheckings & inSource) :
+mSharedRoot (inSource.mSharedRoot) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings & GGS_extensionGetterMapForGlobalCheckings::operator = (const GGS_extensionGetterMapForGlobalCheckings & inSource) {
+  mSharedRoot = inSource.mSharedRoot ;
+  return * this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::init (LOCATION_ARGS) {
+  GGS_extensionGetterMapForGlobalCheckings result ;
+  result.build (THERE) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_extensionGetterMapForGlobalCheckings::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_extensionGetterMapForGlobalCheckings::getter_contains (const GGS_string & inKey
+                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_extensionGetterMapForGlobalCheckings::getter_hasKeyAtLevel (const GGS_string & inKey,
+                                                                         const GGS_u_33__32_ & inLevel
+                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_extensionGetterMapForGlobalCheckings::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_extensionGetterMapForGlobalCheckings::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_extensionGetterMapForGlobalCheckings::getter_locationForKey (const GGS_string & inKey,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) const {
+  GGS_location result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      String message = "'locationForKey' map reader run-time error: the '" ;
+      message.appendString (inKey.stringValue ()) ;
+      message.appendCString ("' does not exist in map") ;
+      inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
+    }else{
+      result = info->mProperty_lkey.mProperty_location ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_lstring_5D_ GGS_extensionGetterMapForGlobalCheckings::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_lstring_5D_ result ;
+  if (isValid ()) {
+    result = GGS__5B_lstring_5D_::init (THERE) ;
+    mSharedRoot->populateKeyList (result) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_extensionGetterMapForGlobalCheckings::isValid (void) const {
+  return mSharedRoot.isNotNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionGetterMapForGlobalCheckings::drop (void)  {
+  mSharedRoot.setToNil () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionGetterMapForGlobalCheckings::build (LOCATION_ARGS) {
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionGetterMapForGlobalCheckings_2E_element>>::make (THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionGetterMapForGlobalCheckings::performInsert (const GGS_extensionGetterMapForGlobalCheckings_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) {
+  if (isValid () && inElement.mProperty_lkey.isValid ()) {
+    OptionalSharedRef <GenericMapNode <GGS_extensionGetterMapForGlobalCheckings_2E_element>> existingNode ;
+    const bool allowReplacing = false ;
+    mSharedRoot.insulate (THERE) ;
+    mSharedRoot->insertOrReplaceInfo (
+      inElement,
+      allowReplacing,
+      existingNode
+      COMMA_THERE
+    ) ;
+    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    if (existingNode.isNotNil ()) {
+      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+    }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
+      const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
+      if (existingInfo.isNotNil ()) {
+        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element>
+GGS_extensionGetterMapForGlobalCheckings::infoForKey (const String & inKey) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->infoForKey (inKey) ;
+  }else{
+    return SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+int32_t GGS_extensionGetterMapForGlobalCheckings::count (void) const  {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->count () ;
+  }else{
+    return 0 ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element>>
+GGS_extensionGetterMapForGlobalCheckings::sortedInfoArray (void) const {
+  if (mSharedRoot.isNotNil ()) {
+    return mSharedRoot->sortedInfoArray () ;
+  }else{
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element>> () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_stringset GGS_extensionGetterMapForGlobalCheckings::getter_keySet (Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) const {
+  GGS_stringset result ;
+  if (isValid ()) {
+    result = GGS_stringset::init (THERE) ;
+    mSharedRoot->populateKeySet (result, inCompiler) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionGetterMapForGlobalCheckings::findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const {
+  mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ GGS_extensionGetterMapForGlobalCheckings::readSubscript__3F_ (const class GGS_string & inKey,
+                      Compiler * /* inCompiler */
+                      COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ result ;
+  if (isValid () && inKey.isValid ()) {
+    const SharedGenericPtrWithValueSemantics <GGS_extensionGetterMapForGlobalCheckings_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    if (info.isNil ()) {
+      result = GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_::init_nil () ;
+    }else{
+      GGS_extensionGetterMapForGlobalCheckings_2E_element element ;
+      element.mProperty_lkey = info->mProperty_lkey ;
+      result = element ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionGetterMapForGlobalCheckings & inMapToOverride
+                                                                                                                    COMMA_LOCATION_ARGS) {
+  GGS_extensionGetterMapForGlobalCheckings result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionGetterMapForGlobalCheckings_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::getter_overriddenMap (Compiler * inCompiler
+                                                                                                         COMMA_LOCATION_ARGS) const {
+  GGS_extensionGetterMapForGlobalCheckings result ;
+  if (isValid ()) {
+    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
+    if (result.mSharedRoot.isNil ()) {
+      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_extensionGetterMapForGlobalCheckings::setter_insertKey (GGS_lstring inLKey,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) {
+  const GGS_extensionGetterMapForGlobalCheckings_2E_element element (inLKey) ;
+  const char * kInsertErrorMessage = "the '%K' extension func is already declared in %L" ;
+  const char * kShadowErrorMessage = nullptr ;
+  performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Down Enumerator for @extensionGetterMapForGlobalCheckings
+//--------------------------------------------------------------------------------------------------
+
+DownEnumerator_extensionGetterMapForGlobalCheckings::DownEnumerator_extensionGetterMapForGlobalCheckings (const GGS_extensionGetterMapForGlobalCheckings & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+  mIndex = mInfoArray.count () - 1 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings_2E_element DownEnumerator_extensionGetterMapForGlobalCheckings::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring DownEnumerator_extensionGetterMapForGlobalCheckings::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Up Enumerator for @extensionGetterMapForGlobalCheckings
+//--------------------------------------------------------------------------------------------------
+
+UpEnumerator_extensionGetterMapForGlobalCheckings::UpEnumerator_extensionGetterMapForGlobalCheckings (const GGS_extensionGetterMapForGlobalCheckings & inMap) :
+mInfoArray (inMap.sortedInfoArray ()),
+mIndex (0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_extensionGetterMapForGlobalCheckings_2E_element UpEnumerator_extensionGetterMapForGlobalCheckings::current (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE).value () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring UpEnumerator_extensionGetterMapForGlobalCheckings::current_lkey (LOCATION_ARGS) const {
+  return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//  Abstract extension proc @semanticExpressionForGeneration.generateExpression
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_generateExpression (cPtr_semanticExpressionForGeneration * inObject,
+                                             GGS_string & io_ioGeneratedCode,
+                                             GGS_stringset & io_ioInclusionSet,
+                                             GGS_u_33__32_ & io_ioTemporaryVariableIndex,
+                                             GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                             GGS_string & out_outCppExpression,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) {
+//--- Drop output arguments
+  out_outCppExpression.drop () ;
+//--- Find proc
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_semanticExpressionForGeneration) ;
+    inObject->method_generateExpression (io_ioGeneratedCode, io_ioInclusionSet, io_ioTemporaryVariableIndex, io_ioUnusedVariableCppNameSet, out_outCppExpression, inCompiler COMMA_THERE) ;
+  }
+}
 

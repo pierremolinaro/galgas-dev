@@ -260,7 +260,6 @@ end
    <Unit filename="#(!LIBPM_PATH)#/galgas/Lexique-parsing.cpp" />
    <Unit filename="#(!LIBPM_PATH)#/galgas/LocationInSource.cpp" />
    <Unit filename="#(!LIBPM_PATH)#/galgas/SourceTextInString.cpp" />
-   <Unit filename="#(!LIBPM_PATH)#/galgas/GALGAS_TypeDescriptor.cpp" />
    <Unit filename="#(!LIBPM_PATH)#/galgas/galgas-input-output.cpp" />
    <Unit filename="#(!LIBPM_PATH)#/galgas/IssueWithFixIt.cpp" />
    <Unit filename="#(!LIBPM_PATH)#/galgas/Enumerator_range.cpp" />

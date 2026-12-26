@@ -25,7 +25,6 @@
 class GGS_location ;
 class GGS_string ;
 class GGS_lstring ;
-class GALGAS_TypeDescriptor ;
 
 //--------------------------------------------------------------------------------------------------
 //                 Compiler class

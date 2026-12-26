@@ -12,11 +12,6 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class String ;
-class GALGAS_TypeDescriptor ;
-
-//--------------------------------------------------------------------------------------------------
-
 class AC_GALGAS_reference_class {
 //--- Properties
   protected: AbstractStrongPtrClass * mObjectPtr ;

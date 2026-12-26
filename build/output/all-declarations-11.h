@@ -279,10 +279,6 @@ class GGS_XcodeProjectDescriptor final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_XcodeProjectDescriptor ;
-
-//--------------------------------------------------------------------------------------------------
 //   Extension mutating proc @XcodeProjectDescriptor.addTIFF_file
 //--------------------------------------------------------------------------------------------------
 
@@ -584,10 +580,6 @@ class GGS_s_33__32_PredefinedTypeAST : public GGS_predefinedTypeAST {
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_s_33__32_PredefinedTypeAST ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @s32PredefinedTypeAST class
@@ -972,10 +964,6 @@ class GGS_grammarForGeneration : public GGS_semanticDeclarationWithHeaderForGene
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_grammarForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @grammarForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -1143,10 +1131,6 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_sortedNonTerminalSymbolForGrammarAnalysis ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: nonTerminalSymbolSortedArrayForGrammarAnalysis array
 //--------------------------------------------------------------------------------------------------
 
@@ -1306,10 +1290,6 @@ class GGS_nonTerminalSymbolSortedArrayForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonTerminalSymbolSortedArrayForGrammarAnalysis ;
-
-//--------------------------------------------------------------------------------------------------
 //   Extension mutating proc @genericExtensionMethodListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
@@ -1394,10 +1374,6 @@ class GGS_outputActualParameterForGeneration : public GGS_actualParameterForGene
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputActualParameterForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @outputActualParameterForGeneration class
@@ -1497,10 +1473,6 @@ class GGS_outputInputActualParameterForGeneration : public GGS_actualParameterFo
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_outputInputActualParameterForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @outputInputActualParameterForGeneration class
@@ -1605,10 +1577,6 @@ class GGS_inputActualParameterForGeneration : public GGS_actualParameterForGener
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputActualParameterForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @inputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -1706,10 +1674,6 @@ class GGS_inputJokerParameterForGeneration : public GGS_actualParameterForGenera
 //--------------------------------- Write subcripts
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_inputJokerParameterForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 2: pointer class for @inputJokerParameterForGeneration class

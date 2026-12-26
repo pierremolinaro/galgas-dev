@@ -13,11 +13,6 @@
 
 //--------------------------------------------------------------------------------------------------
 
-class String ;
-class GALGAS_TypeDescriptor ;
-
-//--------------------------------------------------------------------------------------------------
-
 class AbstractPtrClass : public SharedObject {
   public: AbstractPtrClass (LOCATION_ARGS) ;
 
