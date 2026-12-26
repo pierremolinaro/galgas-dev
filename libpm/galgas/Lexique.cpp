@@ -27,33 +27,6 @@
 
 //--------------------------------------------------------------------------------------------------
 
-TemplateDelimiter::TemplateDelimiter (const std::initializer_list <utf32> & inStartString,
-    const int32_t inStartStringLength,
-    const std::initializer_list <utf32> & inEndString,
-    const int32_t inEndStringLength,
-    void (* inReplacementFunction) (Lexique & inLexique, const String & inElementString, String & ioTemplateString),
-    const bool inDiscardStartString) :
-mStartString (inStartString),
-mStartStringLength (inStartStringLength),
-mEndString (inEndString),
-mEndStringLength (inEndStringLength),
-mReplacementFunction (inReplacementFunction),
-mDiscardStartString (inDiscardStartString) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-TemplateDelimiter::TemplateDelimiter (const TemplateDelimiter & inOperand) :
-mStartString (inOperand.mStartString),
-mStartStringLength (inOperand.mStartStringLength),
-mEndString (inOperand.mEndString),
-mEndStringLength (inOperand.mEndStringLength),
-mReplacementFunction (inOperand.mReplacementFunction),
-mDiscardStartString (inOperand.mDiscardStartString) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
 Lexique::Lexique (Compiler * inCallerCompiler,
                   const String & inSourceFileName
                   COMMA_LOCATION_ARGS) :
@@ -198,11 +171,6 @@ void Lexique::enterTokenFromPointer (cToken * inToken) {
     gCout.appendCString (", column ") ;
     gCout.appendSigned (inToken->mEndLocation.columnNumber ()) ;
     gCout.appendCString (")") ;
-    if (inToken->mTemplateStringBeforeToken.length () > 0) {
-      gCout.appendCString (", template '") ;
-      gCout.appendString (inToken->mTemplateStringBeforeToken) ;
-      gCout.appendCString ("'") ;
-    }
     gCout.appendNewLine () ; ;
   }else if (executionModeIsLatex ()) {
     while (mLatexNextCharacterToEnterIndex < inToken->mStartLocation.index ()) {

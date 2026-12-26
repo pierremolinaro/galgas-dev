@@ -25,9 +25,7 @@
 class Compiler ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//  Exception raised when maximum error count is reached                                         
-//
+//  Exception raised when maximum error count is reached
 //--------------------------------------------------------------------------------------------------
 
 class max_error_count_reached_exception : public::std::exception {
@@ -35,9 +33,7 @@ class max_error_count_reached_exception : public::std::exception {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//  Exception raised when maximum warning count is reached                                       
-//
+//  Exception raised when maximum warning count is reached
 //--------------------------------------------------------------------------------------------------
 
 class max_warning_count_reached_exception : public::std::exception {
@@ -45,18 +41,14 @@ class max_warning_count_reached_exception : public::std::exception {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//     Internal exception thrown when a lexical error has been detected                          
-//
+//     Internal exception thrown when a lexical error has been detected
 //--------------------------------------------------------------------------------------------------
 
 class C_lexicalErrorException {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//   Class used for defining a reserved words table entry                                        
-//
+//   Class used for defining a reserved words table entry
 //--------------------------------------------------------------------------------------------------
 
 class C_unicode_lexique_table_entry final {
@@ -72,16 +64,13 @@ class C_unicode_lexique_table_entry final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//                 Token class                                                                   
-//
+//                 Token class
 //--------------------------------------------------------------------------------------------------
 
 class cToken {
   public: cToken * mNextToken ;
   public: LocationInSource mStartLocation ;
   public: LocationInSource mEndLocation ;
-  public: String mTemplateStringBeforeToken ; // Template string before the token
   public: String mSeparatorStringBeforeToken ;
   public: int32_t mTokenCode ;
 

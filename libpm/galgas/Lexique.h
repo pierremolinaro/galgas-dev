@@ -10,7 +10,6 @@
 
 #include "Compiler.h"
 #include "ProductionNameDescriptor.h"
-#include "TemplateDelimiter.h"
 #include "galgas-input-output.h"
 
 //--------------------------------------------------------------------------------------------------

@@ -708,7 +708,6 @@ cToken::cToken (void) :
 mNextToken (nullptr),
 mStartLocation (),
 mEndLocation (),
-mTemplateStringBeforeToken (),
 mSeparatorStringBeforeToken (),
 mTokenCode (0) {
 }

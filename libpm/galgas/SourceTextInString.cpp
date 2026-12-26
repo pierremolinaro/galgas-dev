@@ -16,8 +16,8 @@ mObject (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 SourceTextInString::SourceTextInString (const String & inSourceString,
-                                            const String & inFilePath,
-                                            const bool inShowSourceOnDetailledErrorMessage) :
+                                        const String & inFilePath,
+                                        const bool inShowSourceOnDetailledErrorMessage) :
 mObject (nullptr) {
   macroMyNew (mObject, cSourceTextInString (inSourceString, inFilePath, inShowSourceOnDetailledErrorMessage COMMA_HERE)) ;
 }

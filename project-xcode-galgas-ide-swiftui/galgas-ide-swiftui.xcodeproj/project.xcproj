@@ -899,7 +899,9 @@
                 "galgas4/compile-sources",
                 "galgas4-debug/compile-sources",
               ],
-            }, {
+            },
+            { "path": "LocationInSource.h" },
+            {
               "path": "LocationInSource.cpp",
               "target-membership": [
                 "galgas4/compile-sources",
@@ -924,7 +926,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "TemplateDelimiter.h" },
           ],
         }, {
           "kind": "group",

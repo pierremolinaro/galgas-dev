@@ -3903,8 +3903,6 @@ void Lexique_galgasScanner_34_::enterToken (cTokenFor_galgasScanner_34_ & ioToke
   ptr->mTokenCode = ioToken.mTokenCode ;
   ptr->mStartLocation = mTokenStartLocation ;
   ptr->mEndLocation = mTokenEndLocation ;
-  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;
-  ioToken.mTemplateStringBeforeToken = "" ;
   ptr->mLexicalAttribute_bigintValue = ioToken.mLexicalAttribute_bigintValue ;
   ptr->mLexicalAttribute_charValue = ioToken.mLexicalAttribute_charValue ;
   ptr->mLexicalAttribute_floatValue = ioToken.mLexicalAttribute_floatValue ;

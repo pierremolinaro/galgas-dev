@@ -8282,8 +8282,6 @@ void Lexique_projectComponentScanner::enterToken (cTokenFor_projectComponentScan
   ptr->mTokenCode = ioToken.mTokenCode ;
   ptr->mStartLocation = mTokenStartLocation ;
   ptr->mEndLocation = mTokenEndLocation ;
-  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;
-  ioToken.mTemplateStringBeforeToken = "" ;
   ptr->mLexicalAttribute_bigintValue = ioToken.mLexicalAttribute_bigintValue ;
   ptr->mLexicalAttribute_charValue = ioToken.mLexicalAttribute_charValue ;
   ptr->mLexicalAttribute_tokenString = ioToken.mLexicalAttribute_tokenString ;

@@ -586,7 +586,6 @@ proc updateGalgasTargets (?absoluteBuildDir: let @string inAbsoluteBuildDirector
         "IssueDescriptor.h",
         "LexiqueIntrospection.cpp",
         "LexiqueIntrospection.h",
-        "TemplateDelimiter.h",
         "GGS_application.cpp",
         "GGS_binaryset.cpp",
         "GGS_bigint.cpp",
