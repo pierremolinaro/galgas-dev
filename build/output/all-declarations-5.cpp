@@ -10619,13 +10619,13 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_overrideKind_5D_ ("[overr
 //  Enum @overrideKind  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_overrideKind_selectOverrideFirstBranch final : public EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_overrideKind_selectOverrideFirstBranch final : public SharedObject {
 
   public: const GGS_overrideKind_2E_selectOverrideFirstBranch mValue ;
 
   public: AssociatedValues_overrideKind_selectOverrideFirstBranch (const GGS_currentVarManager & inAssociatedValue0
                                                                    COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_overrideKind::Enumeration::enum_selectOverrideFirstBranch) COMMA_THERE),
+  SharedObject (THERE),
   mValue (GGS_overrideKind_2E_selectOverrideFirstBranch (inAssociatedValue0)) {
   }
 
@@ -10633,14 +10633,14 @@ class AssociatedValues_overrideKind_selectOverrideFirstBranch final : public Enu
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_overrideKind_selectOverrideNextBranches final : public EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_overrideKind_selectOverrideNextBranches final : public SharedObject {
 
   public: const GGS_overrideKind_2E_selectOverrideNextBranches mValue ;
 
   public: AssociatedValues_overrideKind_selectOverrideNextBranches (const GGS_currentVarManager & inAssociatedValue0 ,
                                                                     const GGS_currentVarManager & inAssociatedValue1
                                                                     COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_overrideKind::Enumeration::enum_selectOverrideNextBranches) COMMA_THERE),
+  SharedObject (THERE),
   mValue (GGS_overrideKind_2E_selectOverrideNextBranches (inAssociatedValue0, inAssociatedValue1)) {
   }
 
@@ -10649,13 +10649,40 @@ class AssociatedValues_overrideKind_selectOverrideNextBranches final : public En
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_overrideKind::Enumeration GGS_overrideKind::enumValue (void) const {
-  GGS_overrideKind::Enumeration result = GGS_overrideKind::Enumeration::invalid ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = GGS_overrideKind::Enumeration (mPtr->mEnumerationValue) ;
+GGS_overrideKind::GGS_overrideKind (void) :
+mEnumerationValue (Enumeration::invalid),
+mAssociatedValuesPtr (nullptr) {
+}
+  
+//--------------------------------------------------------------------------------------------------
+
+GGS_overrideKind::GGS_overrideKind (const GGS_overrideKind & inSource) :
+mEnumerationValue (inSource.mEnumerationValue),
+mAssociatedValuesPtr (nullptr) {
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_overrideKind& GGS_overrideKind::operator = (const GGS_overrideKind & inSource) {
+  if (&inSource != this) {
+    mEnumerationValue = inSource.mEnumerationValue ;
+    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   }
-  return result ;
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_overrideKind:: ~ GGS_overrideKind (void) {
+  macroDetachSharedObject (mAssociatedValuesPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_overrideKind::drop (void) {
+  mEnumerationValue = Enumeration::invalid ;
+  macroDetachSharedObject (mAssociatedValuesPtr) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10663,7 +10690,8 @@ GGS_overrideKind::Enumeration GGS_overrideKind::enumValue (void) const {
 GGS_overrideKind GGS_overrideKind::class_func_selectOverrideFirstBranch (const GGS_currentVarManager & inAssociatedValue0
                                                                          COMMA_LOCATION_ARGS) {
   GGS_overrideKind result ;
-  macroMyNew (result.mPtr, AssociatedValues_overrideKind_selectOverrideFirstBranch (inAssociatedValue0 COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_selectOverrideFirstBranch ;
+  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_overrideKind_selectOverrideFirstBranch (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
@@ -10673,15 +10701,16 @@ GGS_overrideKind GGS_overrideKind::class_func_selectOverrideNextBranches (const 
                                                                           const GGS_currentVarManager & inAssociatedValue1
                                                                           COMMA_LOCATION_ARGS) {
   GGS_overrideKind result ;
-  macroMyNew (result.mPtr, AssociatedValues_overrideKind_selectOverrideNextBranches (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_selectOverrideNextBranches ;
+  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_overrideKind_selectOverrideNextBranches (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_overrideKind GGS_overrideKind::class_func_repeatOverride (LOCATION_ARGS) {
+GGS_overrideKind GGS_overrideKind::class_func_repeatOverride (UNUSED_LOCATION_ARGS) {
   GGS_overrideKind result ;
-  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_repeatOverride) COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_repeatOverride ;
   return result ;
 }
 
@@ -10689,14 +10718,12 @@ GGS_overrideKind GGS_overrideKind::class_func_repeatOverride (LOCATION_ARGS) {
 
 GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ GGS_overrideKind::getter_getSelectOverrideFirstBranch (UNUSED_LOCATION_ARGS) const {
   GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    const auto ptr = dynamic_cast <const AssociatedValues_overrideKind_selectOverrideFirstBranch *> (mPtr) ;
-    if (ptr == nullptr) {
-      result = GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::init_nil () ;
-    }else{
-      result = ptr->mValue ;
-    }
+  if (mEnumerationValue == Enumeration::enum_selectOverrideFirstBranch) {
+    macroValidPointer (mAssociatedValuesPtr) ;
+    const auto ptr = (const AssociatedValues_overrideKind_selectOverrideFirstBranch *) mAssociatedValuesPtr ;
+    result = ptr->mValue ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_overrideKind_2E_selectOverrideFirstBranch_3F_::init_nil () ;
   }
   return result ;
 }
@@ -10704,8 +10731,8 @@ GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ GGS_overrideKind::getter_getSe
 //--------------------------------------------------------------------------------------------------
 
 void GGS_overrideKind::getAssociatedValuesFor_selectOverrideFirstBranch (GGS_currentVarManager & out_savedManager) const {
-  macroValidPointer (mPtr) ;
-  const auto ptr = (const AssociatedValues_overrideKind_selectOverrideFirstBranch *) mPtr ;
+  macroValidPointer (mAssociatedValuesPtr) ;
+  const auto ptr = (const AssociatedValues_overrideKind_selectOverrideFirstBranch *) mAssociatedValuesPtr ;
   out_savedManager = ptr->mValue.mProperty_savedManager ;
 }
 
@@ -10713,14 +10740,12 @@ void GGS_overrideKind::getAssociatedValuesFor_selectOverrideFirstBranch (GGS_cur
 
 GGS_overrideKind_2E_selectOverrideNextBranches_3F_ GGS_overrideKind::getter_getSelectOverrideNextBranches (UNUSED_LOCATION_ARGS) const {
   GGS_overrideKind_2E_selectOverrideNextBranches_3F_ result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    const auto ptr = dynamic_cast <const AssociatedValues_overrideKind_selectOverrideNextBranches *> (mPtr) ;
-    if (ptr == nullptr) {
-      result = GGS_overrideKind_2E_selectOverrideNextBranches_3F_::init_nil () ;
-    }else{
-      result = ptr->mValue ;
-    }
+  if (mEnumerationValue == Enumeration::enum_selectOverrideNextBranches) {
+    macroValidPointer (mAssociatedValuesPtr) ;
+    const auto ptr = (const AssociatedValues_overrideKind_selectOverrideNextBranches *) mAssociatedValuesPtr ;
+    result = ptr->mValue ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_overrideKind_2E_selectOverrideNextBranches_3F_::init_nil () ;
   }
   return result ;
 }
@@ -10729,28 +10754,20 @@ GGS_overrideKind_2E_selectOverrideNextBranches_3F_ GGS_overrideKind::getter_getS
 
 void GGS_overrideKind::getAssociatedValuesFor_selectOverrideNextBranches (GGS_currentVarManager & out_savedManager,
                                                                           GGS_currentVarManager & out_referenceManager) const {
-  macroValidPointer (mPtr) ;
-  const auto ptr = (const AssociatedValues_overrideKind_selectOverrideNextBranches *) mPtr ;
+  macroValidPointer (mAssociatedValuesPtr) ;
+  const auto ptr = (const AssociatedValues_overrideKind_selectOverrideNextBranches *) mAssociatedValuesPtr ;
   out_savedManager = ptr->mValue.mProperty_savedManager ;
   out_referenceManager = ptr->mValue.mProperty_referenceManager ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * gEnumNameArrayFor_overrideKind [4] = {
-  "(not built)",
-  "selectOverrideFirstBranch",
-  "selectOverrideNextBranches",
-  "repeatOverride"
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_bool GGS_overrideKind::getter_isSelectOverrideFirstBranch (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_selectOverrideFirstBranch) ;
+  if (mEnumerationValue == Enumeration::enum_selectOverrideFirstBranch) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
   }
   return result ;
 }
@@ -10759,9 +10776,10 @@ GGS_bool GGS_overrideKind::getter_isSelectOverrideFirstBranch (UNUSED_LOCATION_A
 
 GGS_bool GGS_overrideKind::getter_isSelectOverrideNextBranches (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_selectOverrideNextBranches) ;
+  if (mEnumerationValue == Enumeration::enum_selectOverrideNextBranches) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
   }
   return result ;
 }
@@ -10770,24 +10788,27 @@ GGS_bool GGS_overrideKind::getter_isSelectOverrideNextBranches (UNUSED_LOCATION_
 
 GGS_bool GGS_overrideKind::getter_isRepeatOverride (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_repeatOverride) ;
+  if (mEnumerationValue == Enumeration::enum_repeatOverride) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
+static const char * gEnumNameArrayFor_overrideKind [4] = {
+  "<not built>",
+  "selectOverrideFirstBranch",
+  "selectOverrideNextBranches",
+  "repeatOverride"
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_overrideKind::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (mPtr == nullptr) {
-    s = "<not built>" ;
-  }else{
-    macroValidPointer (mPtr) ;
-    s = gEnumNameArrayFor_overrideKind [mPtr->mEnumerationValue] ;
-  }
-  return GGS_string (s) ;
+  return GGS_string (gEnumNameArrayFor_overrideKind [uint32_t (mEnumerationValue)]) ;
 }
 
 
@@ -11040,13 +11061,13 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableAttributes ("loc
 //  Enum @localVarValuation  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_localVarValuation_declared final : public EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_localVarValuation_declared final : public SharedObject {
 
   public: const GGS_localVarValuation_2E_declared mValue ;
 
   public: AssociatedValues_localVarValuation_declared (const GGS_bool & inAssociatedValue0
                                                        COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_localVarValuation::Enumeration::enum_declared) COMMA_THERE),
+  SharedObject (THERE),
   mValue (GGS_localVarValuation_2E_declared (inAssociatedValue0)) {
   }
 
@@ -11055,20 +11076,47 @@ class AssociatedValues_localVarValuation_declared final : public EnumerationWith
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localVarValuation::Enumeration GGS_localVarValuation::enumValue (void) const {
-  GGS_localVarValuation::Enumeration result = GGS_localVarValuation::Enumeration::invalid ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = GGS_localVarValuation::Enumeration (mPtr->mEnumerationValue) ;
-  }
-  return result ;
+GGS_localVarValuation::GGS_localVarValuation (void) :
+mEnumerationValue (Enumeration::invalid),
+mAssociatedValuesPtr (nullptr) {
+}
+  
+//--------------------------------------------------------------------------------------------------
+
+GGS_localVarValuation::GGS_localVarValuation (const GGS_localVarValuation & inSource) :
+mEnumerationValue (inSource.mEnumerationValue),
+mAssociatedValuesPtr (nullptr) {
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localVarValuation GGS_localVarValuation::class_func_invalid (LOCATION_ARGS) {
+GGS_localVarValuation& GGS_localVarValuation::operator = (const GGS_localVarValuation & inSource) {
+  if (&inSource != this) {
+    mEnumerationValue = inSource.mEnumerationValue ;
+    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
+  }
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_localVarValuation:: ~ GGS_localVarValuation (void) {
+  macroDetachSharedObject (mAssociatedValuesPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_localVarValuation::drop (void) {
+  mEnumerationValue = Enumeration::invalid ;
+  macroDetachSharedObject (mAssociatedValuesPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_localVarValuation GGS_localVarValuation::class_func_invalid (UNUSED_LOCATION_ARGS) {
   GGS_localVarValuation result ;
-  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_invalid) COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_invalid ;
   return result ;
 }
 
@@ -11077,31 +11125,32 @@ GGS_localVarValuation GGS_localVarValuation::class_func_invalid (LOCATION_ARGS) 
 GGS_localVarValuation GGS_localVarValuation::class_func_declared (const GGS_bool & inAssociatedValue0
                                                                   COMMA_LOCATION_ARGS) {
   GGS_localVarValuation result ;
-  macroMyNew (result.mPtr, AssociatedValues_localVarValuation_declared (inAssociatedValue0 COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_declared ;
+  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_localVarValuation_declared (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localVarValuation GGS_localVarValuation::class_func_initialized (LOCATION_ARGS) {
+GGS_localVarValuation GGS_localVarValuation::class_func_initialized (UNUSED_LOCATION_ARGS) {
   GGS_localVarValuation result ;
-  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_initialized) COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_initialized ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localVarValuation GGS_localVarValuation::class_func_read (LOCATION_ARGS) {
+GGS_localVarValuation GGS_localVarValuation::class_func_read (UNUSED_LOCATION_ARGS) {
   GGS_localVarValuation result ;
-  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_read) COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_read ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_localVarValuation GGS_localVarValuation::class_func_mutated (LOCATION_ARGS) {
+GGS_localVarValuation GGS_localVarValuation::class_func_mutated (UNUSED_LOCATION_ARGS) {
   GGS_localVarValuation result ;
-  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_mutated) COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_mutated ;
   return result ;
 }
 
@@ -11109,14 +11158,12 @@ GGS_localVarValuation GGS_localVarValuation::class_func_mutated (LOCATION_ARGS) 
 
 GGS_localVarValuation_2E_declared_3F_ GGS_localVarValuation::getter_getDeclared (UNUSED_LOCATION_ARGS) const {
   GGS_localVarValuation_2E_declared_3F_ result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    const auto ptr = dynamic_cast <const AssociatedValues_localVarValuation_declared *> (mPtr) ;
-    if (ptr == nullptr) {
-      result = GGS_localVarValuation_2E_declared_3F_::init_nil () ;
-    }else{
-      result = ptr->mValue ;
-    }
+  if (mEnumerationValue == Enumeration::enum_declared) {
+    macroValidPointer (mAssociatedValuesPtr) ;
+    const auto ptr = (const AssociatedValues_localVarValuation_declared *) mAssociatedValuesPtr ;
+    result = ptr->mValue ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_localVarValuation_2E_declared_3F_::init_nil () ;
   }
   return result ;
 }
@@ -11124,15 +11171,75 @@ GGS_localVarValuation_2E_declared_3F_ GGS_localVarValuation::getter_getDeclared 
 //--------------------------------------------------------------------------------------------------
 
 void GGS_localVarValuation::getAssociatedValuesFor_declared (GGS_bool & out_usedInSubscope) const {
-  macroValidPointer (mPtr) ;
-  const auto ptr = (const AssociatedValues_localVarValuation_declared *) mPtr ;
+  macroValidPointer (mAssociatedValuesPtr) ;
+  const auto ptr = (const AssociatedValues_localVarValuation_declared *) mAssociatedValuesPtr ;
   out_usedInSubscope = ptr->mValue.mProperty_usedInSubscope ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_bool GGS_localVarValuation::getter_isInvalid (UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (mEnumerationValue == Enumeration::enum_invalid) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_localVarValuation::getter_isDeclared (UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (mEnumerationValue == Enumeration::enum_declared) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_localVarValuation::getter_isInitialized (UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (mEnumerationValue == Enumeration::enum_initialized) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_localVarValuation::getter_isRead (UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (mEnumerationValue == Enumeration::enum_read) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_localVarValuation::getter_isMutated (UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (mEnumerationValue == Enumeration::enum_mutated) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 static const char * gEnumNameArrayFor_localVarValuation [6] = {
-  "(not built)",
+  "<not built>",
   "invalid",
   "declared",
   "initialized",
@@ -11142,70 +11249,8 @@ static const char * gEnumNameArrayFor_localVarValuation [6] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_localVarValuation::getter_isInvalid (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_invalid) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_localVarValuation::getter_isDeclared (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_declared) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_localVarValuation::getter_isInitialized (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_initialized) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_localVarValuation::getter_isRead (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_read) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_localVarValuation::getter_isMutated (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_mutated) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_string GGS_localVarValuation::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (mPtr == nullptr) {
-    s = "<not built>" ;
-  }else{
-    macroValidPointer (mPtr) ;
-    s = gEnumNameArrayFor_localVarValuation [mPtr->mEnumerationValue] ;
-  }
-  return GGS_string (s) ;
+  return GGS_string (gEnumNameArrayFor_localVarValuation [uint32_t (mEnumerationValue)]) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11213,17 +11258,15 @@ GGS_string GGS_localVarValuation::getter_description (UNUSED_LOCATION_ARGS) cons
 ComparisonResult GGS_localVarValuation::objectCompare (const GGS_localVarValuation & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
-    macroValidPointer (mPtr) ;
-    macroValidPointer (inOperand.mPtr) ;
-    if (mPtr->mEnumerationValue < inOperand.mPtr->mEnumerationValue) {
+    if (mEnumerationValue < inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mPtr->mEnumerationValue > inOperand.mPtr->mEnumerationValue) {
+    }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
       switch (enumValue ()) {
       case Enumeration::enum_declared: {
-        const auto leftPtr = (const AssociatedValues_localVarValuation_declared *) mPtr ;
-        const auto rightPtr = (const AssociatedValues_localVarValuation_declared *) inOperand.mPtr ;
+        const auto leftPtr = (const AssociatedValues_localVarValuation_declared *) mAssociatedValuesPtr ;
+        const auto rightPtr = (const AssociatedValues_localVarValuation_declared *) inOperand.mAssociatedValuesPtr ;
         result = leftPtr->mValue.objectCompare (rightPtr->mValue) ;
         }break ;
       default:
@@ -13838,13 +13881,13 @@ void extensionSetter_removeAll (GGS_unifiedTypeMap & ioObject,
 //  Enum @typeDefinition  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_typeDefinition_solved final : public EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_typeDefinition_solved final : public SharedObject {
 
   public: const GGS_typeDefinition_2E_solved mValue ;
 
   public: AssociatedValues_typeDefinition_solved (const GGS_unifiedTypeDefinition & inAssociatedValue0
                                                   COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_typeDefinition::Enumeration::enum_solved) COMMA_THERE),
+  SharedObject (THERE),
   mValue (GGS_typeDefinition_2E_solved (inAssociatedValue0)) {
   }
 
@@ -13853,20 +13896,47 @@ class AssociatedValues_typeDefinition_solved final : public EnumerationWithAssoc
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeDefinition::Enumeration GGS_typeDefinition::enumValue (void) const {
-  GGS_typeDefinition::Enumeration result = GGS_typeDefinition::Enumeration::invalid ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = GGS_typeDefinition::Enumeration (mPtr->mEnumerationValue) ;
-  }
-  return result ;
+GGS_typeDefinition::GGS_typeDefinition (void) :
+mEnumerationValue (Enumeration::invalid),
+mAssociatedValuesPtr (nullptr) {
+}
+  
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeDefinition::GGS_typeDefinition (const GGS_typeDefinition & inSource) :
+mEnumerationValue (inSource.mEnumerationValue),
+mAssociatedValuesPtr (nullptr) {
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_typeDefinition GGS_typeDefinition::class_func_unsolved (LOCATION_ARGS) {
+GGS_typeDefinition& GGS_typeDefinition::operator = (const GGS_typeDefinition & inSource) {
+  if (&inSource != this) {
+    mEnumerationValue = inSource.mEnumerationValue ;
+    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
+  }
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeDefinition:: ~ GGS_typeDefinition (void) {
+  macroDetachSharedObject (mAssociatedValuesPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_typeDefinition::drop (void) {
+  mEnumerationValue = Enumeration::invalid ;
+  macroDetachSharedObject (mAssociatedValuesPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeDefinition GGS_typeDefinition::class_func_unsolved (UNUSED_LOCATION_ARGS) {
   GGS_typeDefinition result ;
-  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_unsolved) COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_unsolved ;
   return result ;
 }
 
@@ -13875,7 +13945,8 @@ GGS_typeDefinition GGS_typeDefinition::class_func_unsolved (LOCATION_ARGS) {
 GGS_typeDefinition GGS_typeDefinition::class_func_solved (const GGS_unifiedTypeDefinition & inAssociatedValue0
                                                           COMMA_LOCATION_ARGS) {
   GGS_typeDefinition result ;
-  macroMyNew (result.mPtr, AssociatedValues_typeDefinition_solved (inAssociatedValue0 COMMA_THERE)) ;
+  result.mEnumerationValue = Enumeration::enum_solved ;
+  macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_typeDefinition_solved (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
@@ -13883,14 +13954,12 @@ GGS_typeDefinition GGS_typeDefinition::class_func_solved (const GGS_unifiedTypeD
 
 GGS_typeDefinition_2E_solved_3F_ GGS_typeDefinition::getter_getSolved (UNUSED_LOCATION_ARGS) const {
   GGS_typeDefinition_2E_solved_3F_ result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    const auto ptr = dynamic_cast <const AssociatedValues_typeDefinition_solved *> (mPtr) ;
-    if (ptr == nullptr) {
-      result = GGS_typeDefinition_2E_solved_3F_::init_nil () ;
-    }else{
-      result = ptr->mValue ;
-    }
+  if (mEnumerationValue == Enumeration::enum_solved) {
+    macroValidPointer (mAssociatedValuesPtr) ;
+    const auto ptr = (const AssociatedValues_typeDefinition_solved *) mAssociatedValuesPtr ;
+    result = ptr->mValue ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_typeDefinition_2E_solved_3F_::init_nil () ;
   }
   return result ;
 }
@@ -13898,26 +13967,19 @@ GGS_typeDefinition_2E_solved_3F_ GGS_typeDefinition::getter_getSolved (UNUSED_LO
 //--------------------------------------------------------------------------------------------------
 
 void GGS_typeDefinition::getAssociatedValuesFor_solved (GGS_unifiedTypeDefinition & out_definition) const {
-  macroValidPointer (mPtr) ;
-  const auto ptr = (const AssociatedValues_typeDefinition_solved *) mPtr ;
+  macroValidPointer (mAssociatedValuesPtr) ;
+  const auto ptr = (const AssociatedValues_typeDefinition_solved *) mAssociatedValuesPtr ;
   out_definition = ptr->mValue.mProperty_definition ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * gEnumNameArrayFor_typeDefinition [3] = {
-  "(not built)",
-  "unsolved",
-  "solved"
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_bool GGS_typeDefinition::getter_isUnsolved (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_unsolved) ;
+  if (mEnumerationValue == Enumeration::enum_unsolved) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
   }
   return result ;
 }
@@ -13926,24 +13988,26 @@ GGS_bool GGS_typeDefinition::getter_isUnsolved (UNUSED_LOCATION_ARGS) const {
 
 GGS_bool GGS_typeDefinition::getter_isSolved (UNUSED_LOCATION_ARGS) const {
   GGS_bool result ;
-  if (mPtr != nullptr) {
-    macroValidPointer (mPtr) ;
-    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_solved) ;
+  if (mEnumerationValue == Enumeration::enum_solved) {
+    result = GGS_bool (true) ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_bool (false) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
+static const char * gEnumNameArrayFor_typeDefinition [3] = {
+  "<not built>",
+  "unsolved",
+  "solved"
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_typeDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (mPtr == nullptr) {
-    s = "<not built>" ;
-  }else{
-    macroValidPointer (mPtr) ;
-    s = gEnumNameArrayFor_typeDefinition [mPtr->mEnumerationValue] ;
-  }
-  return GGS_string (s) ;
+  return GGS_string (gEnumNameArrayFor_typeDefinition [uint32_t (mEnumerationValue)]) ;
 }
 
 
@@ -17027,127 +17091,4 @@ void callExtensionMethod_analyzeSyntaxInstruction (cPtr_syntaxInstructionAST * i
     inObject->method_analyzeSyntaxInstruction (constin_inUsefulnessCallerEntityName, io_ioUsefulEntitiesGraph, constin_inAnalysisContext, io_ioTypeMap, constin_inHasTranslateFeature, constin_inTerminalMap, constin_inLexiqueName, constin_inNonterminalMap, constin_inComponentName, constin_inIndexNameSet, io_ioInstructionListForGeneration, io_ioVariableMap, io_ioSelectMethodCount, inCompiler COMMA_THERE) ;
   }
 }
-
-//--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @syntaxInstructionAST.transformInstructionForGrammarAnalysis
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_transformInstructionForGrammarAnalysis (cPtr_syntaxInstructionAST * inObject,
-                                                                 GGS_terminalSymbolsMapForGrammarAnalysis & io_ioActuallyUsedTerminalSymbolMap,
-                                                                 const GGS_nonTerminalSymbolMapForGrammarAnalysis constin_inNonTerminalSymbolMap,
-                                                                 GGS_u_33__32_ & io_ioAddedNonTerminalIndex,
-                                                                 GGS__5B_abstractSyntaxInstructionForGrammarAnalysis_5D_ & io_ioSyntaxInstructionList,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) {
-//--- Drop output arguments
-//--- Find proc
-  if (nullptr != inObject) {
-    macroValidSharedObject (inObject, cPtr_syntaxInstructionAST) ;
-    inObject->method_transformInstructionForGrammarAnalysis (io_ioActuallyUsedTerminalSymbolMap, constin_inNonTerminalSymbolMap, io_ioAddedNonTerminalIndex, io_ioSyntaxInstructionList, inCompiler COMMA_THERE) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxRuleLabelAST::GGS_syntaxRuleLabelAST (void) :
-mProperty_mLabelName (),
-mProperty_mFormalArguments (),
-mProperty_mEndOfArgumentLocation (),
-mProperty_mSyntaxInstructionList (),
-mProperty_mEndOfInstructionList () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxRuleLabelAST::GGS_syntaxRuleLabelAST (const GGS_syntaxRuleLabelAST & inSource) :
-mProperty_mLabelName (inSource.mProperty_mLabelName),
-mProperty_mFormalArguments (inSource.mProperty_mFormalArguments),
-mProperty_mEndOfArgumentLocation (inSource.mProperty_mEndOfArgumentLocation),
-mProperty_mSyntaxInstructionList (inSource.mProperty_mSyntaxInstructionList),
-mProperty_mEndOfInstructionList (inSource.mProperty_mEndOfInstructionList) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxRuleLabelAST & GGS_syntaxRuleLabelAST::operator = (const GGS_syntaxRuleLabelAST & inSource) {
-  mProperty_mLabelName = inSource.mProperty_mLabelName ;
-  mProperty_mFormalArguments = inSource.mProperty_mFormalArguments ;
-  mProperty_mEndOfArgumentLocation = inSource.mProperty_mEndOfArgumentLocation ;
-  mProperty_mSyntaxInstructionList = inSource.mProperty_mSyntaxInstructionList ;
-  mProperty_mEndOfInstructionList = inSource.mProperty_mEndOfInstructionList ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_syntaxRuleLabelAST GGS_syntaxRuleLabelAST::init_21__21__21__21__21_ (const GGS_lstring & in_mLabelName,
-                                                                         const GGS__5B_formalParameterAST_5D_ & in_mFormalArguments,
-                                                                         const GGS_location & in_mEndOfArgumentLocation,
-                                                                         const GGS__5B_syntaxInstructionAST_5D_ & in_mSyntaxInstructionList,
-                                                                         const GGS_location & in_mEndOfInstructionList,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_syntaxRuleLabelAST result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_mLabelName = in_mLabelName ;
-  result.mProperty_mFormalArguments = in_mFormalArguments ;
-  result.mProperty_mEndOfArgumentLocation = in_mEndOfArgumentLocation ;
-  result.mProperty_mSyntaxInstructionList = in_mSyntaxInstructionList ;
-  result.mProperty_mEndOfInstructionList = in_mEndOfInstructionList ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxRuleLabelAST::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_syntaxRuleLabelAST::GGS_syntaxRuleLabelAST (const GGS_lstring & inOperand0,
-                                                const GGS__5B_formalParameterAST_5D_ & inOperand1,
-                                                const GGS_location & inOperand2,
-                                                const GGS__5B_syntaxInstructionAST_5D_ & inOperand3,
-                                                const GGS_location & inOperand4) :
-mProperty_mLabelName (inOperand0),
-mProperty_mFormalArguments (inOperand1),
-mProperty_mEndOfArgumentLocation (inOperand2),
-mProperty_mSyntaxInstructionList (inOperand3),
-mProperty_mEndOfInstructionList (inOperand4) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_syntaxRuleLabelAST::isValid (void) const {
-  return mProperty_mLabelName.isValid () && mProperty_mFormalArguments.isValid () && mProperty_mEndOfArgumentLocation.isValid () && mProperty_mSyntaxInstructionList.isValid () && mProperty_mEndOfInstructionList.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_syntaxRuleLabelAST::drop (void) {
-  mProperty_mLabelName.drop () ;
-  mProperty_mFormalArguments.drop () ;
-  mProperty_mEndOfArgumentLocation.drop () ;
-  mProperty_mSyntaxInstructionList.drop () ;
-  mProperty_mEndOfInstructionList.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_syntaxRuleLabelAST::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@syntaxRuleLabelAST" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + syntaxRuleLabelAST generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_syntaxRuleLabelAST ("syntaxRuleLabelAST",
-                                                                       nullptr) ;
 

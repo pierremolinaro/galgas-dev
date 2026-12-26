@@ -678,14 +678,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "AC_GALGAS_enumAssociatedValues.h" },
-            {
-              "path": "AC_GALGAS_enumAssociatedValues.cpp",
-              "target-membership": [
-                "galgas4/compile-sources",
-                "galgas4-debug/compile-sources",
-              ],
-            },
             { "path": "AC_GALGAS_reference_class.h" },
             {
               "path": "AC_GALGAS_reference_class.cpp",

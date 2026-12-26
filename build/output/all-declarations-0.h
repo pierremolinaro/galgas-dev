@@ -765,7 +765,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterForGene
 //   enum @unifiedTypeMapEntry (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMapEntry final : public EnumerationWithAssociatedValuesBase {
+class GGS_unifiedTypeMapEntry final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -773,12 +773,30 @@ class GGS_unifiedTypeMapEntry final : public EnumerationWithAssociatedValuesBase
     enum_null = 1,
     enum_element = 2
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_unifiedTypeMapEntry (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_unifiedTypeMapEntry (const GGS_unifiedTypeMapEntry & inSource) ;
+  public: GGS_unifiedTypeMapEntry & operator = (const GGS_unifiedTypeMapEntry & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_unifiedTypeMapEntry (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_element (class GGS_unifiedTypeMapElementClass & out_weakElement) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -1616,7 +1634,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
 //   enum @fixitElementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementAST final : public EnumerationWithAssociatedValuesBase {
+class GGS_fixitElementAST final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -1626,7 +1644,21 @@ class GGS_fixitElementAST final : public EnumerationWithAssociatedValuesBase {
     enum_fixItInsertAfter = 3,
     enum_fixItInsertBefore = 4
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_fixitElementAST (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_fixitElementAST (const GGS_fixitElementAST & inSource) ;
+  public: GGS_fixitElementAST & operator = (const GGS_fixitElementAST & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_fixitElementAST (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fixItReplace (class GGS_semanticExpressionAST & out_exp,
                                                     class GGS_location & out_errorLocation) const ;
@@ -1636,7 +1668,11 @@ class GGS_fixitElementAST final : public EnumerationWithAssociatedValuesBase {
                                                          class GGS_location & out_errorLocation) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -2489,7 +2525,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticEx
 //   enum @fixitElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementForGeneration final : public EnumerationWithAssociatedValuesBase {
+class GGS_fixitElementForGeneration final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -2499,14 +2535,32 @@ class GGS_fixitElementForGeneration final : public EnumerationWithAssociatedValu
     enum_fixItInsertBefore = 3,
     enum_fixItInsertAfter = 4
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_fixitElementForGeneration (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_fixitElementForGeneration (const GGS_fixitElementForGeneration & inSource) ;
+  public: GGS_fixitElementForGeneration & operator = (const GGS_fixitElementForGeneration & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_fixitElementForGeneration (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fixItReplace (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_fixItInsertBefore (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_fixItInsertAfter (class GGS_semanticExpressionForGeneration & out_exp) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -4272,7 +4326,7 @@ void callExtensionMethod_analyzeSDT (class cPtr_abstractGrammarInstructionSyntax
 //   enum @selfAvailability (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_selfAvailability final : public EnumerationWithAssociatedValuesBase {
+class GGS_selfAvailability final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -4280,13 +4334,31 @@ class GGS_selfAvailability final : public EnumerationWithAssociatedValuesBase {
     enum_none = 1,
     enum_available = 2
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_selfAvailability (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_selfAvailability (const GGS_selfAvailability & inSource) ;
+  public: GGS_selfAvailability & operator = (const GGS_selfAvailability & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_selfAvailability (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_available (class GGS_unifiedTypeMapEntry & out_type,
                                                  class GGS_selfMutability & out_selfMutability) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -9489,7 +9561,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpr
 //   enum @CommaSeparatedExpressionElement (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_CommaSeparatedExpressionElement final : public EnumerationWithAssociatedValuesBase {
+class GGS_CommaSeparatedExpressionElement final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -9497,7 +9569,21 @@ class GGS_CommaSeparatedExpressionElement final : public EnumerationWithAssociat
     enum_regularExp = 1,
     enum_letVarExp = 2
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_CommaSeparatedExpressionElement (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_CommaSeparatedExpressionElement (const GGS_CommaSeparatedExpressionElement & inSource) ;
+  public: GGS_CommaSeparatedExpressionElement & operator = (const GGS_CommaSeparatedExpressionElement & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_CommaSeparatedExpressionElement (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_regularExp (class GGS_semanticExpressionAST & out_exp,
                                                   class GGS_location & out_endOfExp) const ;
@@ -9508,7 +9594,11 @@ class GGS_CommaSeparatedExpressionElement final : public EnumerationWithAssociat
                                                  class GGS_lstring & out_typeName) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -10049,7 +10139,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpr
 //   enum @CommaSeparatedExpressionElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_CommaSeparatedExpressionElementForGeneration final : public EnumerationWithAssociatedValuesBase {
+class GGS_CommaSeparatedExpressionElementForGeneration final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -10058,7 +10148,21 @@ class GGS_CommaSeparatedExpressionElementForGeneration final : public Enumeratio
     enum_letVarExp = 2,
     enum_optionalExp = 3
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_CommaSeparatedExpressionElementForGeneration (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_CommaSeparatedExpressionElementForGeneration (const GGS_CommaSeparatedExpressionElementForGeneration & inSource) ;
+  public: GGS_CommaSeparatedExpressionElementForGeneration & operator = (const GGS_CommaSeparatedExpressionElementForGeneration & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_CommaSeparatedExpressionElementForGeneration (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_regular (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_letVarExp (class GGS_string & out_targetVarCppName,
@@ -10071,7 +10175,11 @@ class GGS_CommaSeparatedExpressionElementForGeneration final : public Enumeratio
                                                    class GGS_unifiedTypeMapEntry & out_targetType) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -14229,7 +14337,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
 //   enum @assignmentSupplementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_assignmentSupplementAST final : public EnumerationWithAssociatedValuesBase {
+class GGS_assignmentSupplementAST final {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -14238,14 +14346,32 @@ class GGS_assignmentSupplementAST final : public EnumerationWithAssociatedValues
     enum_property = 2,
     enum_subcript = 3
   } ;
+
+//--------------------------------- Properties
+  private: Enumeration mEnumerationValue ;
+  private: SharedObject * mAssociatedValuesPtr ;
+
+//--------------------------------- Default constructor
+  public: GGS_assignmentSupplementAST (void) ;
   
+//--------------------------------- Handle copy
+  public: GGS_assignmentSupplementAST (const GGS_assignmentSupplementAST & inSource) ;
+  public: GGS_assignmentSupplementAST & operator = (const GGS_assignmentSupplementAST & inSource) ;
+
+//--------------------------------- Destructor
+  public: ~ GGS_assignmentSupplementAST (void) ;
+ 
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_property (class GGS_lstring & out_name) const ;
   public: void getAssociatedValuesFor_subcript (class GGS__5B_actualOutputArgumentAST_5D_ & out_subscriptArgs,
                                                 class GGS_location & out_errorLocation) const ;
 
 //--------------------------------- Accessors
-  public: Enumeration enumValue (void) const ;
+  public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
+
+  public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
+
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
@@ -15252,111 +15378,4 @@ class GGS__5B_semanticExpressionForGeneration_5D_ final {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticExpressionForGeneration_5D_ ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @superInitInstructionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_superInitInstructionForGeneration : public GGS_semanticInstructionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_superInitInstructionForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_superInitInstructionForGeneration (const class cPtr_superInitInstructionForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_location readProperty_mInstructionLocation (void) const ;
-
-  public: class GGS_string readProperty_mSuperInitializerSignature (void) const ;
-
-  public: class GGS__5B_semanticExpressionForGeneration_5D_ readProperty_mActualParameterList (void) const ;
-
-  public: class GGS_string readProperty_mSuperTypeName (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_superInitInstructionForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                             const class GGS_string & inOperand1,
-                                                                             const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand2,
-                                                                             const class GGS_string & inOperand3,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_superInitInstructionForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superInitInstructionForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @superInitInstructionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_superInitInstructionForGeneration : public cPtr_semanticInstructionForGeneration {
-
-//--------------------------------- Initializers
-  public: void superInitInstructionForGeneration_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                       const class GGS_string & inOperand1,
-                                                                       const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand2,
-                                                                       const class GGS_string & inOperand3,
-                                                                       Compiler * inCompiler) ;
-
-
-//--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-  public: GGS_location mProperty_mInstructionLocation ;
-  public: GGS_string mProperty_mSuperInitializerSignature ;
-  public: GGS__5B_semanticExpressionForGeneration_5D_ mProperty_mActualParameterList ;
-  public: GGS_string mProperty_mSuperTypeName ;
-
-
-//--- Default constructor
-  public: cPtr_superInitInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_superInitInstructionForGeneration (const GGS_location & in_mInstructionLocation,
-                                                  const GGS_string & in_mSuperInitializerSignature,
-                                                  const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualParameterList,
-                                                  const GGS_string & in_mSuperTypeName,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@superInitInstructionForGeneration" ; }
-
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
 
