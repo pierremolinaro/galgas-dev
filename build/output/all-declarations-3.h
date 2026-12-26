@@ -10777,9 +10777,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_propertyInCollecti
 //   enum @AccessControlAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControlAST final {
-//--------------------------------- Default constructor
-  public: GGS_AccessControlAST (void) ;
+class GGS_AccessControlAST final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -10793,27 +10791,12 @@ class GGS_AccessControlAST final {
     enum_fileprivateSetAccess = 7
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fileprivateAccess (class GGS_location & out_declarationLocation) const ;
   public: void getAssociatedValuesFor_fileprivateSetAccess (class GGS_location & out_declarationLocation) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 

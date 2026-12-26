@@ -120,9 +120,7 @@ class cPtr_typeMethodCallInstructionForGeneration : public cPtr_semanticInstruct
 //   enum @assignmentSupplementIR (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_assignmentSupplementIR final {
-//--------------------------------- Default constructor
-  public: GGS_assignmentSupplementIR (void) ;
+class GGS_assignmentSupplementIR final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -132,28 +130,13 @@ class GGS_assignmentSupplementIR final {
     enum_subcript = 3
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_property (class GGS_string & out_name) const ;
   public: void getAssociatedValuesFor_subcript (class GGS__5B_collectionValueElementForGeneration_5D_ & out_expressions,
                                                 class GGS_string & out_subcriptSignature) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -6452,9 +6435,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_typedProperty_5D_ 
 //   enum @propertyInCollectionInitializationAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_propertyInCollectionInitializationAST final {
-//--------------------------------- Default constructor
-  public: GGS_propertyInCollectionInitializationAST (void) ;
+class GGS_propertyInCollectionInitializationAST final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -6463,26 +6444,11 @@ class GGS_propertyInCollectionInitializationAST final {
     enum_some = 2
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_some (class GGS_semanticExpressionAST & out_expression) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -6887,9 +6853,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumerationDescriptor 
 //   enum @typeKindEnum (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_typeKindEnum final {
-//--------------------------------- Default constructor
-  public: GGS_typeKindEnum (void) ;
+class GGS_typeKindEnum final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -6901,26 +6865,11 @@ class GGS_typeKindEnum final {
     enum_nameSpaceType = 5
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_enumType (class GGS_constantIndexMap & out_constantMap) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -7521,9 +7470,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap ;
 //   enum @AccessControl (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl final {
-//--------------------------------- Default constructor
-  public: GGS_AccessControl (void) ;
+class GGS_AccessControl final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -7537,10 +7484,6 @@ class GGS_AccessControl final {
     enum_fileprivateSetAccess = 7
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_protectedAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
   public: void getAssociatedValuesFor_protectedSetAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
@@ -7550,18 +7493,7 @@ class GGS_AccessControl final {
   public: void getAssociatedValuesFor_fileprivateSetAccess (class GGS_location & out_declarationLocation) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 

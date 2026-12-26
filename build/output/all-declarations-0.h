@@ -765,9 +765,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterForGene
 //   enum @unifiedTypeMapEntry (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unifiedTypeMapEntry final {
-//--------------------------------- Default constructor
-  public: GGS_unifiedTypeMapEntry (void) ;
+class GGS_unifiedTypeMapEntry final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -776,26 +774,11 @@ class GGS_unifiedTypeMapEntry final {
     enum_element = 2
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_element (class GGS_unifiedTypeMapElementClass & out_weakElement) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -1633,9 +1616,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
 //   enum @fixitElementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementAST final {
-//--------------------------------- Default constructor
-  public: GGS_fixitElementAST (void) ;
+class GGS_fixitElementAST final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -1646,10 +1627,6 @@ class GGS_fixitElementAST final {
     enum_fixItInsertBefore = 4
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fixItReplace (class GGS_semanticExpressionAST & out_exp,
                                                     class GGS_location & out_errorLocation) const ;
@@ -1659,18 +1636,7 @@ class GGS_fixitElementAST final {
                                                          class GGS_location & out_errorLocation) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -2523,9 +2489,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticEx
 //   enum @fixitElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_fixitElementForGeneration final {
-//--------------------------------- Default constructor
-  public: GGS_fixitElementForGeneration (void) ;
+class GGS_fixitElementForGeneration final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -2536,28 +2500,13 @@ class GGS_fixitElementForGeneration final {
     enum_fixItInsertAfter = 4
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fixItReplace (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_fixItInsertBefore (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_fixItInsertAfter (class GGS_semanticExpressionForGeneration & out_exp) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -4323,9 +4272,7 @@ void callExtensionMethod_analyzeSDT (class cPtr_abstractGrammarInstructionSyntax
 //   enum @selfAvailability (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_selfAvailability final {
-//--------------------------------- Default constructor
-  public: GGS_selfAvailability (void) ;
+class GGS_selfAvailability final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -4334,27 +4281,12 @@ class GGS_selfAvailability final {
     enum_available = 2
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_available (class GGS_unifiedTypeMapEntry & out_type,
                                                  class GGS_selfMutability & out_selfMutability) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -9557,9 +9489,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpr
 //   enum @CommaSeparatedExpressionElement (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_CommaSeparatedExpressionElement final {
-//--------------------------------- Default constructor
-  public: GGS_CommaSeparatedExpressionElement (void) ;
+class GGS_CommaSeparatedExpressionElement final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -9568,10 +9498,6 @@ class GGS_CommaSeparatedExpressionElement final {
     enum_letVarExp = 2
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_regularExp (class GGS_semanticExpressionAST & out_exp,
                                                   class GGS_location & out_endOfExp) const ;
@@ -9582,18 +9508,7 @@ class GGS_CommaSeparatedExpressionElement final {
                                                  class GGS_lstring & out_typeName) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -10134,9 +10049,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpr
 //   enum @CommaSeparatedExpressionElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_CommaSeparatedExpressionElementForGeneration final {
-//--------------------------------- Default constructor
-  public: GGS_CommaSeparatedExpressionElementForGeneration (void) ;
+class GGS_CommaSeparatedExpressionElementForGeneration final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -10146,10 +10059,6 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
     enum_optionalExp = 3
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_regular (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_letVarExp (class GGS_string & out_targetVarCppName,
@@ -10162,18 +10071,7 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
                                                    class GGS_unifiedTypeMapEntry & out_targetType) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -14331,9 +14229,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
 //   enum @assignmentSupplementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_assignmentSupplementAST final {
-//--------------------------------- Default constructor
-  public: GGS_assignmentSupplementAST (void) ;
+class GGS_assignmentSupplementAST final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -14343,28 +14239,13 @@ class GGS_assignmentSupplementAST final {
     enum_subcript = 3
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_property (class GGS_lstring & out_name) const ;
   public: void getAssociatedValuesFor_subcript (class GGS__5B_actualOutputArgumentAST_5D_ & out_subscriptArgs,
                                                 class GGS_location & out_errorLocation) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 

@@ -5203,9 +5203,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_galgasDeclarationAST ;
 //   enum @overrideKind (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_overrideKind final {
-//--------------------------------- Default constructor
-  public: GGS_overrideKind (void) ;
+class GGS_overrideKind final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -5215,28 +5213,13 @@ class GGS_overrideKind final {
     enum_repeatOverride = 3
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_selectOverrideFirstBranch (class GGS_currentVarManager & out_savedManager) const ;
   public: void getAssociatedValuesFor_selectOverrideNextBranches (class GGS_currentVarManager & out_savedManager,
                                                                   class GGS_currentVarManager & out_referenceManager) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -5658,9 +5641,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableAttribute
 //   enum @localVarValuation (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_localVarValuation final {
-//--------------------------------- Default constructor
-  public: GGS_localVarValuation (void) ;
+class GGS_localVarValuation final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -5672,26 +5653,11 @@ class GGS_localVarValuation final {
     enum_mutated = 5
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_declared (class GGS_bool & out_usedInSubscope) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 
@@ -6443,9 +6409,7 @@ void extensionSetter_makeEntry (class GGS_unifiedTypeMap & ioObject,
 //   enum @typeDefinition (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_typeDefinition final {
-//--------------------------------- Default constructor
-  public: GGS_typeDefinition (void) ;
+class GGS_typeDefinition final : public EnumerationWithAssociatedValuesBase {
 
 //--------------------------------- Enumeration
   public: enum class Enumeration : uint32_t {
@@ -6454,26 +6418,11 @@ class GGS_typeDefinition final {
     enum_solved = 2
   } ;
   
-//--------------------------------- Private properties
-  private: AC_GALGAS_enumerationAssociatedValues mAssociatedValues ;
-  private: Enumeration mEnum ;
-
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_solved (class GGS_unifiedTypeDefinition & out_definition) const ;
 
 //--------------------------------- Accessors
-  public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
-  }
-
-  public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
-    mAssociatedValues.drop () ;
-  }
-
-  public: inline Enumeration enumValue (void) const {
-    return mEnum ;
-  }
+  public: Enumeration enumValue (void) const ;
 
 //-- Start of type generic part
 

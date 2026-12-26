@@ -30,7 +30,7 @@ class EnumerationWithAssociatedValuesPtr : public SharedObject {
 
 class EnumerationWithAssociatedValuesBase {
 //--- Property
-  private: EnumerationWithAssociatedValuesPtr * mPtr ;
+  protected: EnumerationWithAssociatedValuesPtr * mPtr ;
 
 //--- Constructor
   public: EnumerationWithAssociatedValuesBase (void) ;

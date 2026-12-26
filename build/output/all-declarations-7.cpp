@@ -21740,7 +21740,7 @@ const char * gWrapperFileContent_136_libpmFileWrapper =
   "\n"
   "class EnumerationWithAssociatedValuesBase {\n"
   "//--- Property\n"
-  "  private: EnumerationWithAssociatedValuesPtr * mPtr ;\n"
+  "  protected: EnumerationWithAssociatedValuesPtr * mPtr ;\n"
   "\n"
   "//--- Constructor\n"
   "  public: EnumerationWithAssociatedValuesBase (void) ;\n"
@@ -21806,7 +21806,7 @@ const RegularFileWrapper gWrapperFile_136_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.h",
   "h",
   true, // Text file
- 3508, // Text length
+ 3510, // Text length
   gWrapperFileContent_136_libpmFileWrapper
 ) ;
 

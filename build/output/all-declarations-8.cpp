@@ -3,13 +3,13 @@
 //  Enum @AccessControlAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_AccessControlAST_fileprivateAccess final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_AccessControlAST_fileprivateAccess final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_AccessControlAST_2E_fileprivateAccess mValue ;
 
   public: AssociatedValues_AccessControlAST_fileprivateAccess (const GGS_location & inAssociatedValue0
                                                                COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (6 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_AccessControlAST::Enumeration::enum_fileprivateAccess) COMMA_THERE),
   mValue (GGS_AccessControlAST_2E_fileprivateAccess (inAssociatedValue0)) {
   }
 
@@ -17,13 +17,13 @@ class AssociatedValues_AccessControlAST_fileprivateAccess final : EnumerationWit
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_AccessControlAST_fileprivateSetAccess final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_AccessControlAST_fileprivateSetAccess final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_AccessControlAST_2E_fileprivateSetAccess mValue ;
 
   public: AssociatedValues_AccessControlAST_fileprivateSetAccess (const GGS_location & inAssociatedValue0
                                                                   COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (7 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_AccessControlAST::Enumeration::enum_fileprivateSetAccess) COMMA_THERE),
   mValue (GGS_AccessControlAST_2E_fileprivateSetAccess (inAssociatedValue0)) {
   }
 
@@ -32,98 +32,85 @@ class AssociatedValues_AccessControlAST_fileprivateSetAccess final : Enumeration
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST::GGS_AccessControlAST (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST GGS_AccessControlAST::class_func_publicAccess (UNUSED_LOCATION_ARGS) {
-  GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_publicAccess ;
+GGS_AccessControlAST::Enumeration GGS_AccessControlAST::enumValue (void) const {
+  GGS_AccessControlAST::Enumeration result = GGS_AccessControlAST::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_AccessControlAST::Enumeration (mPtr->mEnumerationValue) ;
+  }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST GGS_AccessControlAST::class_func_protectedAccess (UNUSED_LOCATION_ARGS) {
+GGS_AccessControlAST GGS_AccessControlAST::class_func_publicAccess (LOCATION_ARGS) {
   GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_protectedAccess ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_publicAccess) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST GGS_AccessControlAST::class_func_protectedSetAccess (UNUSED_LOCATION_ARGS) {
+GGS_AccessControlAST GGS_AccessControlAST::class_func_protectedAccess (LOCATION_ARGS) {
   GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_protectedSetAccess ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_protectedAccess) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST GGS_AccessControlAST::class_func_privateAccess (UNUSED_LOCATION_ARGS) {
+GGS_AccessControlAST GGS_AccessControlAST::class_func_protectedSetAccess (LOCATION_ARGS) {
   GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_privateAccess ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_protectedSetAccess) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST GGS_AccessControlAST::class_func_privateSetAccess (UNUSED_LOCATION_ARGS) {
+GGS_AccessControlAST GGS_AccessControlAST::class_func_privateAccess (LOCATION_ARGS) {
   GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_privateSetAccess ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_privateAccess) COMMA_THERE)) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_AccessControlAST GGS_AccessControlAST::class_func_privateSetAccess (LOCATION_ARGS) {
+  GGS_AccessControlAST result ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_privateSetAccess) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST GGS_AccessControlAST::class_func_fileprivateAccess (const GGS_location & inAssociatedValue0
-                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+                                                                         COMMA_LOCATION_ARGS) {
   GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_fileprivateAccess ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_AccessControlAST_2E_fileprivateAccess (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_AccessControlAST_fileprivateAccess (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST GGS_AccessControlAST::class_func_fileprivateSetAccess (const GGS_location & inAssociatedValue0
-                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+                                                                            COMMA_LOCATION_ARGS) {
   GGS_AccessControlAST result ;
-  result.mEnum = Enumeration::enum_fileprivateSetAccess ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_AccessControlAST_2E_fileprivateSetAccess (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_AccessControlAST_fileprivateSetAccess (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_AccessControlAST_2E_fileprivateAccess_3F_ GGS_AccessControlAST::getter_getFileprivateAccess (UNUSED_LOCATION_ARGS) const {
   GGS_AccessControlAST_2E_fileprivateAccess_3F_ result ;
-  if (mEnum == Enumeration::enum_fileprivateAccess) {
-    const auto ptr = (const GGS_AccessControlAST_2E_fileprivateAccess *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_AccessControlAST_2E_fileprivateAccess (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_AccessControlAST_fileprivateAccess *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_AccessControlAST_2E_fileprivateAccess_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -131,17 +118,23 @@ GGS_AccessControlAST_2E_fileprivateAccess_3F_ GGS_AccessControlAST::getter_getFi
 //--------------------------------------------------------------------------------------------------
 
 void GGS_AccessControlAST::getAssociatedValuesFor_fileprivateAccess (GGS_location & out_declarationLocation) const {
-  const auto ptr = (const GGS_AccessControlAST_2E_fileprivateAccess *) mAssociatedValues.associatedValuesPointer () ;
-  out_declarationLocation = ptr->mProperty_declarationLocation ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_AccessControlAST_fileprivateAccess *) mPtr ;
+  out_declarationLocation = ptr->mValue.mProperty_declarationLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ GGS_AccessControlAST::getter_getFileprivateSetAccess (UNUSED_LOCATION_ARGS) const {
   GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ result ;
-  if (mEnum == Enumeration::enum_fileprivateSetAccess) {
-    const auto ptr = (const GGS_AccessControlAST_2E_fileprivateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_AccessControlAST_2E_fileprivateSetAccess (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_AccessControlAST_fileprivateSetAccess *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -149,8 +142,9 @@ GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ GGS_AccessControlAST::getter_ge
 //--------------------------------------------------------------------------------------------------
 
 void GGS_AccessControlAST::getAssociatedValuesFor_fileprivateSetAccess (GGS_location & out_declarationLocation) const {
-  const auto ptr = (const GGS_AccessControlAST_2E_fileprivateSetAccess *) mAssociatedValues.associatedValuesPointer () ;
-  out_declarationLocation = ptr->mProperty_declarationLocation ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_AccessControlAST_fileprivateSetAccess *) mPtr ;
+  out_declarationLocation = ptr->mValue.mProperty_declarationLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -169,53 +163,89 @@ static const char * gEnumNameArrayFor_AccessControlAST [8] = {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isPublicAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_publicAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_publicAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isProtectedAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_protectedAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_protectedAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isProtectedSetAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_protectedSetAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_protectedSetAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isPrivateAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_privateAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_privateAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isPrivateSetAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_privateSetAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_privateSetAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isFileprivateAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fileprivateAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fileprivateAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_AccessControlAST::getter_isFileprivateSetAccess (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fileprivateSetAccess == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fileprivateSetAccess) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_AccessControlAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_AccessControlAST [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_AccessControlAST [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }

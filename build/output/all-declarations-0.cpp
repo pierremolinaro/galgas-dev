@@ -1361,13 +1361,13 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualParameterForGenerat
 //  Enum @unifiedTypeMapEntry  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_unifiedTypeMapEntry_element final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_unifiedTypeMapEntry_element final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_unifiedTypeMapEntry_2E_element mValue ;
 
   public: AssociatedValues_unifiedTypeMapEntry_element (const GGS_unifiedTypeMapElementClass & inAssociatedValue0
                                                         COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_unifiedTypeMapEntry::Enumeration::enum_element) COMMA_THERE),
   mValue (GGS_unifiedTypeMapEntry_2E_element (inAssociatedValue0)) {
   }
 
@@ -1376,43 +1376,44 @@ class AssociatedValues_unifiedTypeMapEntry_element final : EnumerationWithAssoci
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_unifiedTypeMapEntry::GGS_unifiedTypeMapEntry (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
+GGS_unifiedTypeMapEntry::Enumeration GGS_unifiedTypeMapEntry::enumValue (void) const {
+  GGS_unifiedTypeMapEntry::Enumeration result = GGS_unifiedTypeMapEntry::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_unifiedTypeMapEntry::Enumeration (mPtr->mEnumerationValue) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_unifiedTypeMapEntry GGS_unifiedTypeMapEntry::class_func_null (UNUSED_LOCATION_ARGS) {
+GGS_unifiedTypeMapEntry GGS_unifiedTypeMapEntry::class_func_null (LOCATION_ARGS) {
   GGS_unifiedTypeMapEntry result ;
-  result.mEnum = Enumeration::enum_null ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_null) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry GGS_unifiedTypeMapEntry::class_func_element (const GGS_unifiedTypeMapElementClass & inAssociatedValue0
-                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+                                                                     COMMA_LOCATION_ARGS) {
   GGS_unifiedTypeMapEntry result ;
-  result.mEnum = Enumeration::enum_element ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_unifiedTypeMapEntry_2E_element (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_unifiedTypeMapEntry_element (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-
 GGS_unifiedTypeMapEntry_2E_element_3F_ GGS_unifiedTypeMapEntry::getter_getElement (UNUSED_LOCATION_ARGS) const {
   GGS_unifiedTypeMapEntry_2E_element_3F_ result ;
-  if (mEnum == Enumeration::enum_element) {
-    const auto ptr = (const GGS_unifiedTypeMapEntry_2E_element *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_unifiedTypeMapEntry_2E_element (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_unifiedTypeMapEntry_element *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_unifiedTypeMapEntry_2E_element_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -1420,8 +1421,9 @@ GGS_unifiedTypeMapEntry_2E_element_3F_ GGS_unifiedTypeMapEntry::getter_getElemen
 //--------------------------------------------------------------------------------------------------
 
 void GGS_unifiedTypeMapEntry::getAssociatedValuesFor_element (GGS_unifiedTypeMapElementClass & out_weakElement) const {
-  const auto ptr = (const GGS_unifiedTypeMapEntry_2E_element *) mAssociatedValues.associatedValuesPointer () ;
-  out_weakElement = ptr->mProperty_weakElement ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_unifiedTypeMapEntry_element *) mPtr ;
+  out_weakElement = ptr->mValue.mProperty_weakElement ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1435,23 +1437,34 @@ static const char * gEnumNameArrayFor_unifiedTypeMapEntry [3] = {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_unifiedTypeMapEntry::getter_isNull (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_null == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_null) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_unifiedTypeMapEntry::getter_isElement (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_element == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_element) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_unifiedTypeMapEntry::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_unifiedTypeMapEntry [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_unifiedTypeMapEntry [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }
@@ -1461,16 +1474,18 @@ GGS_string GGS_unifiedTypeMapEntry::getter_description (UNUSED_LOCATION_ARGS) co
 ComparisonResult GGS_unifiedTypeMapEntry::objectCompare (const GGS_unifiedTypeMapEntry & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
-    if (mEnum < inOperand.mEnum) {
+    macroValidPointer (mPtr) ;
+    macroValidPointer (inOperand.mPtr) ;
+    if (mPtr->mEnumerationValue < inOperand.mPtr->mEnumerationValue) {
       result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mEnum > inOperand.mEnum) {
+    }else if (mPtr->mEnumerationValue > inOperand.mPtr->mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (mEnum) {
+      switch (enumValue ()) {
       case Enumeration::enum_element: {
-        const auto left = (GGS_unifiedTypeMapEntry_2E_element *) mAssociatedValues.associatedValuesPointer () ;
-        const auto right = (GGS_unifiedTypeMapEntry_2E_element *) inOperand.mAssociatedValues.associatedValuesPointer () ;
-        result = left->objectCompare (*right) ;
+        const auto leftPtr = (const AssociatedValues_unifiedTypeMapEntry_element *) mPtr ;
+        const auto rightPtr = (const AssociatedValues_unifiedTypeMapEntry_element *) inOperand.mPtr ;
+        result = leftPtr->mValue.objectCompare (rightPtr->mValue) ;
         }break ;
       default:
         result = ComparisonResult::operandEqual ;
@@ -2299,14 +2314,14 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionForGenerati
 //  Enum @fixitElementAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_fixitElementAST_fixItReplace final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_fixitElementAST_fixItReplace final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_fixitElementAST_2E_fixItReplace mValue ;
 
   public: AssociatedValues_fixitElementAST_fixItReplace (const GGS_semanticExpressionAST & inAssociatedValue0 ,
                                                          const GGS_location & inAssociatedValue1
                                                          COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_fixitElementAST::Enumeration::enum_fixItReplace) COMMA_THERE),
   mValue (GGS_fixitElementAST_2E_fixItReplace (inAssociatedValue0, inAssociatedValue1)) {
   }
 
@@ -2314,14 +2329,14 @@ class AssociatedValues_fixitElementAST_fixItReplace final : EnumerationWithAssoc
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_fixitElementAST_fixItInsertAfter final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_fixitElementAST_fixItInsertAfter final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_fixitElementAST_2E_fixItInsertAfter mValue ;
 
   public: AssociatedValues_fixitElementAST_fixItInsertAfter (const GGS_semanticExpressionAST & inAssociatedValue0 ,
                                                              const GGS_location & inAssociatedValue1
                                                              COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (3 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_fixitElementAST::Enumeration::enum_fixItInsertAfter) COMMA_THERE),
   mValue (GGS_fixitElementAST_2E_fixItInsertAfter (inAssociatedValue0, inAssociatedValue1)) {
   }
 
@@ -2329,14 +2344,14 @@ class AssociatedValues_fixitElementAST_fixItInsertAfter final : EnumerationWithA
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_fixitElementAST_fixItInsertBefore final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_fixitElementAST_fixItInsertBefore final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_fixitElementAST_2E_fixItInsertBefore mValue ;
 
   public: AssociatedValues_fixitElementAST_fixItInsertBefore (const GGS_semanticExpressionAST & inAssociatedValue0 ,
                                                               const GGS_location & inAssociatedValue1
                                                               COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (4 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_fixitElementAST::Enumeration::enum_fixItInsertBefore) COMMA_THERE),
   mValue (GGS_fixitElementAST_2E_fixItInsertBefore (inAssociatedValue0, inAssociatedValue1)) {
   }
 
@@ -2345,16 +2360,20 @@ class AssociatedValues_fixitElementAST_fixItInsertBefore final : EnumerationWith
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fixitElementAST::GGS_fixitElementAST (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
+GGS_fixitElementAST::Enumeration GGS_fixitElementAST::enumValue (void) const {
+  GGS_fixitElementAST::Enumeration result = GGS_fixitElementAST::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_fixitElementAST::Enumeration (mPtr->mEnumerationValue) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItRemove (UNUSED_LOCATION_ARGS) {
+GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItRemove (LOCATION_ARGS) {
   GGS_fixitElementAST result ;
-  result.mEnum = Enumeration::enum_fixItRemove ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_fixItRemove) COMMA_THERE)) ;
   return result ;
 }
 
@@ -2362,15 +2381,9 @@ GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItRemove (UNUSED_LOCATION
 
 GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItReplace (const GGS_semanticExpressionAST & inAssociatedValue0,
                                                                   const GGS_location & inAssociatedValue1
-                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+                                                                  COMMA_LOCATION_ARGS) {
   GGS_fixitElementAST result ;
-  result.mEnum = Enumeration::enum_fixItReplace ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_fixitElementAST_2E_fixItReplace (inAssociatedValue0, inAssociatedValue1)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_fixitElementAST_fixItReplace (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
   return result ;
 }
 
@@ -2378,15 +2391,9 @@ GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItReplace (const GGS_sema
 
 GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItInsertAfter (const GGS_semanticExpressionAST & inAssociatedValue0,
                                                                       const GGS_location & inAssociatedValue1
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+                                                                      COMMA_LOCATION_ARGS) {
   GGS_fixitElementAST result ;
-  result.mEnum = Enumeration::enum_fixItInsertAfter ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_fixitElementAST_2E_fixItInsertAfter (inAssociatedValue0, inAssociatedValue1)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_fixitElementAST_fixItInsertAfter (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
   return result ;
 }
 
@@ -2394,27 +2401,24 @@ GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItInsertAfter (const GGS_
 
 GGS_fixitElementAST GGS_fixitElementAST::class_func_fixItInsertBefore (const GGS_semanticExpressionAST & inAssociatedValue0,
                                                                        const GGS_location & inAssociatedValue1
-                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+                                                                       COMMA_LOCATION_ARGS) {
   GGS_fixitElementAST result ;
-  result.mEnum = Enumeration::enum_fixItInsertBefore ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_fixitElementAST_2E_fixItInsertBefore (inAssociatedValue0, inAssociatedValue1)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_fixitElementAST_fixItInsertBefore (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-
 GGS_fixitElementAST_2E_fixItReplace_3F_ GGS_fixitElementAST::getter_getFixItReplace (UNUSED_LOCATION_ARGS) const {
   GGS_fixitElementAST_2E_fixItReplace_3F_ result ;
-  if (mEnum == Enumeration::enum_fixItReplace) {
-    const auto ptr = (const GGS_fixitElementAST_2E_fixItReplace *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_fixitElementAST_2E_fixItReplace (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_fixitElementAST_fixItReplace *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_fixitElementAST_2E_fixItReplace_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -2423,18 +2427,24 @@ GGS_fixitElementAST_2E_fixItReplace_3F_ GGS_fixitElementAST::getter_getFixItRepl
 
 void GGS_fixitElementAST::getAssociatedValuesFor_fixItReplace (GGS_semanticExpressionAST & out_exp,
                                                                GGS_location & out_errorLocation) const {
-  const auto ptr = (const GGS_fixitElementAST_2E_fixItReplace *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
-  out_errorLocation = ptr->mProperty_errorLocation ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_fixitElementAST_fixItReplace *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_errorLocation = ptr->mValue.mProperty_errorLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItInsertAfter_3F_ GGS_fixitElementAST::getter_getFixItInsertAfter (UNUSED_LOCATION_ARGS) const {
   GGS_fixitElementAST_2E_fixItInsertAfter_3F_ result ;
-  if (mEnum == Enumeration::enum_fixItInsertAfter) {
-    const auto ptr = (const GGS_fixitElementAST_2E_fixItInsertAfter *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_fixitElementAST_2E_fixItInsertAfter (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_fixitElementAST_fixItInsertAfter *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_fixitElementAST_2E_fixItInsertAfter_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -2443,18 +2453,24 @@ GGS_fixitElementAST_2E_fixItInsertAfter_3F_ GGS_fixitElementAST::getter_getFixIt
 
 void GGS_fixitElementAST::getAssociatedValuesFor_fixItInsertAfter (GGS_semanticExpressionAST & out_exp,
                                                                    GGS_location & out_errorLocation) const {
-  const auto ptr = (const GGS_fixitElementAST_2E_fixItInsertAfter *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
-  out_errorLocation = ptr->mProperty_errorLocation ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_fixitElementAST_fixItInsertAfter *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_errorLocation = ptr->mValue.mProperty_errorLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST_2E_fixItInsertBefore_3F_ GGS_fixitElementAST::getter_getFixItInsertBefore (UNUSED_LOCATION_ARGS) const {
   GGS_fixitElementAST_2E_fixItInsertBefore_3F_ result ;
-  if (mEnum == Enumeration::enum_fixItInsertBefore) {
-    const auto ptr = (const GGS_fixitElementAST_2E_fixItInsertBefore *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_fixitElementAST_2E_fixItInsertBefore (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_fixitElementAST_fixItInsertBefore *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_fixitElementAST_2E_fixItInsertBefore_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -2463,9 +2479,10 @@ GGS_fixitElementAST_2E_fixItInsertBefore_3F_ GGS_fixitElementAST::getter_getFixI
 
 void GGS_fixitElementAST::getAssociatedValuesFor_fixItInsertBefore (GGS_semanticExpressionAST & out_exp,
                                                                     GGS_location & out_errorLocation) const {
-  const auto ptr = (const GGS_fixitElementAST_2E_fixItInsertBefore *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
-  out_errorLocation = ptr->mProperty_errorLocation ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_fixitElementAST_fixItInsertBefore *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_errorLocation = ptr->mValue.mProperty_errorLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2481,35 +2498,56 @@ static const char * gEnumNameArrayFor_fixitElementAST [5] = {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementAST::getter_isFixItRemove (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItRemove == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItRemove) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementAST::getter_isFixItReplace (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItReplace == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItReplace) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementAST::getter_isFixItInsertAfter (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItInsertAfter == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItInsertAfter) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementAST::getter_isFixItInsertBefore (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItInsertBefore == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItInsertBefore) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_fixitElementAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_fixitElementAST [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_fixitElementAST [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }
@@ -2987,13 +3025,13 @@ void extensionMethod_enterFixItListInSemanticContext (const GGS__5B_fixitElement
 //  Enum @fixitElementForGeneration  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_fixitElementForGeneration_fixItReplace final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_fixitElementForGeneration_fixItReplace final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_fixitElementForGeneration_2E_fixItReplace mValue ;
 
   public: AssociatedValues_fixitElementForGeneration_fixItReplace (const GGS_semanticExpressionForGeneration & inAssociatedValue0
                                                                    COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_fixitElementForGeneration::Enumeration::enum_fixItReplace) COMMA_THERE),
   mValue (GGS_fixitElementForGeneration_2E_fixItReplace (inAssociatedValue0)) {
   }
 
@@ -3001,13 +3039,13 @@ class AssociatedValues_fixitElementForGeneration_fixItReplace final : Enumeratio
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_fixitElementForGeneration_fixItInsertBefore final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_fixitElementForGeneration_fixItInsertBefore final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_fixitElementForGeneration_2E_fixItInsertBefore mValue ;
 
   public: AssociatedValues_fixitElementForGeneration_fixItInsertBefore (const GGS_semanticExpressionForGeneration & inAssociatedValue0
                                                                         COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (3 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_fixitElementForGeneration::Enumeration::enum_fixItInsertBefore) COMMA_THERE),
   mValue (GGS_fixitElementForGeneration_2E_fixItInsertBefore (inAssociatedValue0)) {
   }
 
@@ -3015,13 +3053,13 @@ class AssociatedValues_fixitElementForGeneration_fixItInsertBefore final : Enume
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_fixitElementForGeneration_fixItInsertAfter final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_fixitElementForGeneration_fixItInsertAfter final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_fixitElementForGeneration_2E_fixItInsertAfter mValue ;
 
   public: AssociatedValues_fixitElementForGeneration_fixItInsertAfter (const GGS_semanticExpressionForGeneration & inAssociatedValue0
                                                                        COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (4 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_fixitElementForGeneration::Enumeration::enum_fixItInsertAfter) COMMA_THERE),
   mValue (GGS_fixitElementForGeneration_2E_fixItInsertAfter (inAssociatedValue0)) {
   }
 
@@ -3030,73 +3068,62 @@ class AssociatedValues_fixitElementForGeneration_fixItInsertAfter final : Enumer
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fixitElementForGeneration::GGS_fixitElementForGeneration (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
+GGS_fixitElementForGeneration::Enumeration GGS_fixitElementForGeneration::enumValue (void) const {
+  GGS_fixitElementForGeneration::Enumeration result = GGS_fixitElementForGeneration::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_fixitElementForGeneration::Enumeration (mPtr->mEnumerationValue) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fixitElementForGeneration GGS_fixitElementForGeneration::class_func_fixItRemove (UNUSED_LOCATION_ARGS) {
+GGS_fixitElementForGeneration GGS_fixitElementForGeneration::class_func_fixItRemove (LOCATION_ARGS) {
   GGS_fixitElementForGeneration result ;
-  result.mEnum = Enumeration::enum_fixItRemove ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_fixItRemove) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration GGS_fixitElementForGeneration::class_func_fixItReplace (const GGS_semanticExpressionForGeneration & inAssociatedValue0
-                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                      COMMA_LOCATION_ARGS) {
   GGS_fixitElementForGeneration result ;
-  result.mEnum = Enumeration::enum_fixItReplace ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_fixitElementForGeneration_2E_fixItReplace (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_fixitElementForGeneration_fixItReplace (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration GGS_fixitElementForGeneration::class_func_fixItInsertBefore (const GGS_semanticExpressionForGeneration & inAssociatedValue0
-                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                           COMMA_LOCATION_ARGS) {
   GGS_fixitElementForGeneration result ;
-  result.mEnum = Enumeration::enum_fixItInsertBefore ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_fixitElementForGeneration_2E_fixItInsertBefore (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_fixitElementForGeneration_fixItInsertBefore (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration GGS_fixitElementForGeneration::class_func_fixItInsertAfter (const GGS_semanticExpressionForGeneration & inAssociatedValue0
-                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                          COMMA_LOCATION_ARGS) {
   GGS_fixitElementForGeneration result ;
-  result.mEnum = Enumeration::enum_fixItInsertAfter ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_fixitElementForGeneration_2E_fixItInsertAfter (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_fixitElementForGeneration_fixItInsertAfter (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-
 GGS_fixitElementForGeneration_2E_fixItReplace_3F_ GGS_fixitElementForGeneration::getter_getFixItReplace (UNUSED_LOCATION_ARGS) const {
   GGS_fixitElementForGeneration_2E_fixItReplace_3F_ result ;
-  if (mEnum == Enumeration::enum_fixItReplace) {
-    const auto ptr = (const GGS_fixitElementForGeneration_2E_fixItReplace *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_fixitElementForGeneration_2E_fixItReplace (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_fixitElementForGeneration_fixItReplace *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_fixitElementForGeneration_2E_fixItReplace_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -3104,17 +3131,23 @@ GGS_fixitElementForGeneration_2E_fixItReplace_3F_ GGS_fixitElementForGeneration:
 //--------------------------------------------------------------------------------------------------
 
 void GGS_fixitElementForGeneration::getAssociatedValuesFor_fixItReplace (GGS_semanticExpressionForGeneration & out_exp) const {
-  const auto ptr = (const GGS_fixitElementForGeneration_2E_fixItReplace *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_fixitElementForGeneration_fixItReplace *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ GGS_fixitElementForGeneration::getter_getFixItInsertBefore (UNUSED_LOCATION_ARGS) const {
   GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ result ;
-  if (mEnum == Enumeration::enum_fixItInsertBefore) {
-    const auto ptr = (const GGS_fixitElementForGeneration_2E_fixItInsertBefore *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_fixitElementForGeneration_2E_fixItInsertBefore (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_fixitElementForGeneration_fixItInsertBefore *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -3122,17 +3155,23 @@ GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ GGS_fixitElementForGenera
 //--------------------------------------------------------------------------------------------------
 
 void GGS_fixitElementForGeneration::getAssociatedValuesFor_fixItInsertBefore (GGS_semanticExpressionForGeneration & out_exp) const {
-  const auto ptr = (const GGS_fixitElementForGeneration_2E_fixItInsertBefore *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_fixitElementForGeneration_fixItInsertBefore *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ GGS_fixitElementForGeneration::getter_getFixItInsertAfter (UNUSED_LOCATION_ARGS) const {
   GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ result ;
-  if (mEnum == Enumeration::enum_fixItInsertAfter) {
-    const auto ptr = (const GGS_fixitElementForGeneration_2E_fixItInsertAfter *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_fixitElementForGeneration_2E_fixItInsertAfter (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_fixitElementForGeneration_fixItInsertAfter *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -3140,8 +3179,9 @@ GGS_fixitElementForGeneration_2E_fixItInsertAfter_3F_ GGS_fixitElementForGenerat
 //--------------------------------------------------------------------------------------------------
 
 void GGS_fixitElementForGeneration::getAssociatedValuesFor_fixItInsertAfter (GGS_semanticExpressionForGeneration & out_exp) const {
-  const auto ptr = (const GGS_fixitElementForGeneration_2E_fixItInsertAfter *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_fixitElementForGeneration_fixItInsertAfter *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3157,35 +3197,56 @@ static const char * gEnumNameArrayFor_fixitElementForGeneration [5] = {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementForGeneration::getter_isFixItRemove (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItRemove == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItRemove) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementForGeneration::getter_isFixItReplace (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItReplace == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItReplace) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementForGeneration::getter_isFixItInsertBefore (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItInsertBefore == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItInsertBefore) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_fixitElementForGeneration::getter_isFixItInsertAfter (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_fixItInsertAfter == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_fixItInsertAfter) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_fixitElementForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_fixitElementForGeneration [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_fixitElementForGeneration [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }
@@ -7488,14 +7549,14 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionE
 //  Enum @CommaSeparatedExpressionElement  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_CommaSeparatedExpressionElement_regularExp final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_CommaSeparatedExpressionElement_regularExp final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_CommaSeparatedExpressionElement_2E_regularExp mValue ;
 
   public: AssociatedValues_CommaSeparatedExpressionElement_regularExp (const GGS_semanticExpressionAST & inAssociatedValue0 ,
                                                                        const GGS_location & inAssociatedValue1
                                                                        COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (1 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_CommaSeparatedExpressionElement::Enumeration::enum_regularExp) COMMA_THERE),
   mValue (GGS_CommaSeparatedExpressionElement_2E_regularExp (inAssociatedValue0, inAssociatedValue1)) {
   }
 
@@ -7503,7 +7564,7 @@ class AssociatedValues_CommaSeparatedExpressionElement_regularExp final : Enumer
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_CommaSeparatedExpressionElement_letVarExp final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_CommaSeparatedExpressionElement_letVarExp final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_CommaSeparatedExpressionElement_2E_letVarExp mValue ;
 
@@ -7513,7 +7574,7 @@ class AssociatedValues_CommaSeparatedExpressionElement_letVarExp final : Enumera
                                                                       const GGS_location & inAssociatedValue3 ,
                                                                       const GGS_lstring & inAssociatedValue4
                                                                       COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_CommaSeparatedExpressionElement::Enumeration::enum_letVarExp) COMMA_THERE),
   mValue (GGS_CommaSeparatedExpressionElement_2E_letVarExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3, inAssociatedValue4)) {
   }
 
@@ -7522,24 +7583,22 @@ class AssociatedValues_CommaSeparatedExpressionElement_letVarExp final : Enumera
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement::GGS_CommaSeparatedExpressionElement (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
+GGS_CommaSeparatedExpressionElement::Enumeration GGS_CommaSeparatedExpressionElement::enumValue (void) const {
+  GGS_CommaSeparatedExpressionElement::Enumeration result = GGS_CommaSeparatedExpressionElement::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_CommaSeparatedExpressionElement::Enumeration (mPtr->mEnumerationValue) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement GGS_CommaSeparatedExpressionElement::class_func_regularExp (const GGS_semanticExpressionAST & inAssociatedValue0,
                                                                                                 const GGS_location & inAssociatedValue1
-                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                                COMMA_LOCATION_ARGS) {
   GGS_CommaSeparatedExpressionElement result ;
-  result.mEnum = Enumeration::enum_regularExp ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElement_2E_regularExp (inAssociatedValue0, inAssociatedValue1)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_CommaSeparatedExpressionElement_regularExp (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
   return result ;
 }
 
@@ -7550,15 +7609,9 @@ GGS_CommaSeparatedExpressionElement GGS_CommaSeparatedExpressionElement::class_f
                                                                                                const GGS_semanticExpressionAST & inAssociatedValue2,
                                                                                                const GGS_location & inAssociatedValue3,
                                                                                                const GGS_lstring & inAssociatedValue4
-                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                               COMMA_LOCATION_ARGS) {
   GGS_CommaSeparatedExpressionElement result ;
-  result.mEnum = Enumeration::enum_letVarExp ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElement_2E_letVarExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3, inAssociatedValue4)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_CommaSeparatedExpressionElement_letVarExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3, inAssociatedValue4 COMMA_THERE)) ;
   return result ;
 }
 
@@ -7566,9 +7619,14 @@ GGS_CommaSeparatedExpressionElement GGS_CommaSeparatedExpressionElement::class_f
 
 GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ GGS_CommaSeparatedExpressionElement::getter_getRegularExp (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ result ;
-  if (mEnum == Enumeration::enum_regularExp) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElement_2E_regularExp *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElement_2E_regularExp (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_CommaSeparatedExpressionElement_regularExp *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -7577,18 +7635,24 @@ GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ GGS_CommaSeparatedExpressi
 
 void GGS_CommaSeparatedExpressionElement::getAssociatedValuesFor_regularExp (GGS_semanticExpressionAST & out_exp,
                                                                              GGS_location & out_endOfExp) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElement_2E_regularExp *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
-  out_endOfExp = ptr->mProperty_endOfExp ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_CommaSeparatedExpressionElement_regularExp *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_endOfExp = ptr->mValue.mProperty_endOfExp ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ GGS_CommaSeparatedExpressionElement::getter_getLetVarExp (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ result ;
-  if (mEnum == Enumeration::enum_letVarExp) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElement_2E_letVarExp *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElement_2E_letVarExp (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_CommaSeparatedExpressionElement_letVarExp *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -7600,12 +7664,13 @@ void GGS_CommaSeparatedExpressionElement::getAssociatedValuesFor_letVarExp (GGS_
                                                                             GGS_semanticExpressionAST & out_exp,
                                                                             GGS_location & out_endOfExp,
                                                                             GGS_lstring & out_typeName) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElement_2E_letVarExp *) mAssociatedValues.associatedValuesPointer () ;
-  out_varName = ptr->mProperty_varName ;
-  out_isConstant = ptr->mProperty_isConstant ;
-  out_exp = ptr->mProperty_exp ;
-  out_endOfExp = ptr->mProperty_endOfExp ;
-  out_typeName = ptr->mProperty_typeName ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_CommaSeparatedExpressionElement_letVarExp *) mPtr ;
+  out_varName = ptr->mValue.mProperty_varName ;
+  out_isConstant = ptr->mValue.mProperty_isConstant ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_endOfExp = ptr->mValue.mProperty_endOfExp ;
+  out_typeName = ptr->mValue.mProperty_typeName ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7619,23 +7684,34 @@ static const char * gEnumNameArrayFor_CommaSeparatedExpressionElement [3] = {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_CommaSeparatedExpressionElement::getter_isRegularExp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_regularExp == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_regularExp) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_CommaSeparatedExpressionElement::getter_isLetVarExp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_letVarExp == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_letVarExp) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_CommaSeparatedExpressionElement::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_CommaSeparatedExpressionElement [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_CommaSeparatedExpressionElement [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }
@@ -8067,13 +8143,13 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionE
 //  Enum @CommaSeparatedExpressionElementForGeneration  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_CommaSeparatedExpressionElementForGeneration_2E_regular mValue ;
 
   public: AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular (const GGS_semanticExpressionForGeneration & inAssociatedValue0
                                                                                  COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (1 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_CommaSeparatedExpressionElementForGeneration::Enumeration::enum_regular) COMMA_THERE),
   mValue (GGS_CommaSeparatedExpressionElementForGeneration_2E_regular (inAssociatedValue0)) {
   }
 
@@ -8081,7 +8157,7 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular fina
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp mValue ;
 
@@ -8090,7 +8166,7 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp fi
                                                                                    const GGS_unifiedTypeMapEntry & inAssociatedValue2 ,
                                                                                    const GGS_unifiedTypeMapEntry & inAssociatedValue3
                                                                                    COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_CommaSeparatedExpressionElementForGeneration::Enumeration::enum_letVarExp) COMMA_THERE),
   mValue (GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3)) {
   }
 
@@ -8098,7 +8174,7 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp fi
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp mValue ;
 
@@ -8107,7 +8183,7 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp 
                                                                                      const GGS_semanticExpressionForGeneration & inAssociatedValue2 ,
                                                                                      const GGS_unifiedTypeMapEntry & inAssociatedValue3
                                                                                      COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (3 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_CommaSeparatedExpressionElementForGeneration::Enumeration::enum_optionalExp) COMMA_THERE),
   mValue (GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3)) {
   }
 
@@ -8116,23 +8192,21 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration::GGS_CommaSeparatedExpressionElementForGeneration (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
+GGS_CommaSeparatedExpressionElementForGeneration::Enumeration GGS_CommaSeparatedExpressionElementForGeneration::enumValue (void) const {
+  GGS_CommaSeparatedExpressionElementForGeneration::Enumeration result = GGS_CommaSeparatedExpressionElementForGeneration::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_CommaSeparatedExpressionElementForGeneration::Enumeration (mPtr->mEnumerationValue) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionElementForGeneration::class_func_regular (const GGS_semanticExpressionForGeneration & inAssociatedValue0
-                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                                                       COMMA_LOCATION_ARGS) {
   GGS_CommaSeparatedExpressionElementForGeneration result ;
-  result.mEnum = Enumeration::enum_regular ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElementForGeneration_2E_regular (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
@@ -8142,15 +8216,9 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionEle
                                                                                                                          const GGS_semanticExpressionForGeneration & inAssociatedValue1,
                                                                                                                          const GGS_unifiedTypeMapEntry & inAssociatedValue2,
                                                                                                                          const GGS_unifiedTypeMapEntry & inAssociatedValue3
-                                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                                                         COMMA_LOCATION_ARGS) {
   GGS_CommaSeparatedExpressionElementForGeneration result ;
-  result.mEnum = Enumeration::enum_letVarExp ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3 COMMA_THERE)) ;
   return result ;
 }
 
@@ -8160,15 +8228,9 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionEle
                                                                                                                            const GGS_bool & inAssociatedValue1,
                                                                                                                            const GGS_semanticExpressionForGeneration & inAssociatedValue2,
                                                                                                                            const GGS_unifiedTypeMapEntry & inAssociatedValue3
-                                                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
+                                                                                                                           COMMA_LOCATION_ARGS) {
   GGS_CommaSeparatedExpressionElementForGeneration result ;
-  result.mEnum = Enumeration::enum_optionalExp ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3 COMMA_THERE)) ;
   return result ;
 }
 
@@ -8176,9 +8238,14 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionEle
 
 GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_ GGS_CommaSeparatedExpressionElementForGeneration::getter_getRegular (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_ result ;
-  if (mEnum == Enumeration::enum_regular) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_regular *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElementForGeneration_2E_regular (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -8186,17 +8253,23 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_ GGS_CommaSeparat
 //--------------------------------------------------------------------------------------------------
 
 void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_regular (GGS_semanticExpressionForGeneration & out_exp) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_regular *) mAssociatedValues.associatedValuesPointer () ;
-  out_exp = ptr->mProperty_exp ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular *) mPtr ;
+  out_exp = ptr->mValue.mProperty_exp ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_ GGS_CommaSeparatedExpressionElementForGeneration::getter_getLetVarExp (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_ result ;
-  if (mEnum == Enumeration::enum_letVarExp) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -8207,20 +8280,26 @@ void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_le
                                                                                          GGS_semanticExpressionForGeneration & out_exp,
                                                                                          GGS_unifiedTypeMapEntry & out_targetType,
                                                                                          GGS_unifiedTypeMapEntry & out_testType) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp *) mAssociatedValues.associatedValuesPointer () ;
-  out_targetVarCppName = ptr->mProperty_targetVarCppName ;
-  out_exp = ptr->mProperty_exp ;
-  out_targetType = ptr->mProperty_targetType ;
-  out_testType = ptr->mProperty_testType ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_CommaSeparatedExpressionElementForGeneration_letVarExp *) mPtr ;
+  out_targetVarCppName = ptr->mValue.mProperty_targetVarCppName ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_targetType = ptr->mValue.mProperty_targetType ;
+  out_testType = ptr->mValue.mProperty_testType ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_ GGS_CommaSeparatedExpressionElementForGeneration::getter_getOptionalExp (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_ result ;
-  if (mEnum == Enumeration::enum_optionalExp) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -8231,11 +8310,12 @@ void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_op
                                                                                            GGS_bool & out_isConstant,
                                                                                            GGS_semanticExpressionForGeneration & out_exp,
                                                                                            GGS_unifiedTypeMapEntry & out_targetType) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp *) mAssociatedValues.associatedValuesPointer () ;
-  out_targetVarCppName = ptr->mProperty_targetVarCppName ;
-  out_isConstant = ptr->mProperty_isConstant ;
-  out_exp = ptr->mProperty_exp ;
-  out_targetType = ptr->mProperty_targetType ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp *) mPtr ;
+  out_targetVarCppName = ptr->mValue.mProperty_targetVarCppName ;
+  out_isConstant = ptr->mValue.mProperty_isConstant ;
+  out_exp = ptr->mValue.mProperty_exp ;
+  out_targetType = ptr->mValue.mProperty_targetType ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8250,29 +8330,45 @@ static const char * gEnumNameArrayFor_CommaSeparatedExpressionElementForGenerati
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isRegular (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_regular == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_regular) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isLetVarExp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_letVarExp == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_letVarExp) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isOptionalExp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_optionalExp == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_optionalExp) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_CommaSeparatedExpressionElementForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_CommaSeparatedExpressionElementForGeneration [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_CommaSeparatedExpressionElementForGeneration [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }
@@ -14062,13 +14158,13 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableDeclarationForGe
 //  Enum @assignmentSupplementAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_assignmentSupplementAST_property final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_assignmentSupplementAST_property final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_assignmentSupplementAST_2E_property mValue ;
 
   public: AssociatedValues_assignmentSupplementAST_property (const GGS_lstring & inAssociatedValue0
                                                              COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_assignmentSupplementAST::Enumeration::enum_property) COMMA_THERE),
   mValue (GGS_assignmentSupplementAST_2E_property (inAssociatedValue0)) {
   }
 
@@ -14076,14 +14172,14 @@ class AssociatedValues_assignmentSupplementAST_property final : EnumerationWithA
 
 //--------------------------------------------------------------------------------------------------
 
-class AssociatedValues_assignmentSupplementAST_subcript final : EnumerationWithAssociatedValuesPtr {
+class AssociatedValues_assignmentSupplementAST_subcript final : public EnumerationWithAssociatedValuesPtr {
 
   public: const GGS_assignmentSupplementAST_2E_subcript mValue ;
 
   public: AssociatedValues_assignmentSupplementAST_subcript (const GGS__5B_actualOutputArgumentAST_5D_ & inAssociatedValue0 ,
                                                              const GGS_location & inAssociatedValue1
                                                              COMMA_LOCATION_ARGS) :
-  EnumerationWithAssociatedValuesPtr (3 COMMA_THERE),
+  EnumerationWithAssociatedValuesPtr (uint32_t (GGS_assignmentSupplementAST::Enumeration::enum_subcript) COMMA_THERE),
   mValue (GGS_assignmentSupplementAST_2E_subcript (inAssociatedValue0, inAssociatedValue1)) {
   }
 
@@ -14092,31 +14188,29 @@ class AssociatedValues_assignmentSupplementAST_subcript final : EnumerationWithA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_assignmentSupplementAST::GGS_assignmentSupplementAST (void) :
-mAssociatedValues (),
-mEnum (Enumeration::invalid) {
+GGS_assignmentSupplementAST::Enumeration GGS_assignmentSupplementAST::enumValue (void) const {
+  GGS_assignmentSupplementAST::Enumeration result = GGS_assignmentSupplementAST::Enumeration::invalid ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = GGS_assignmentSupplementAST::Enumeration (mPtr->mEnumerationValue) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_assignmentSupplementAST GGS_assignmentSupplementAST::class_func_none (UNUSED_LOCATION_ARGS) {
+GGS_assignmentSupplementAST GGS_assignmentSupplementAST::class_func_none (LOCATION_ARGS) {
   GGS_assignmentSupplementAST result ;
-  result.mEnum = Enumeration::enum_none ;
+  macroMyNew (result.mPtr, EnumerationWithAssociatedValuesPtr (uint32_t (Enumeration::enum_none) COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST GGS_assignmentSupplementAST::class_func_property (const GGS_lstring & inAssociatedValue0
-                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+                                                                              COMMA_LOCATION_ARGS) {
   GGS_assignmentSupplementAST result ;
-  result.mEnum = Enumeration::enum_property ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_assignmentSupplementAST_2E_property (inAssociatedValue0)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_assignmentSupplementAST_property (inAssociatedValue0 COMMA_THERE)) ;
   return result ;
 }
 
@@ -14124,27 +14218,24 @@ GGS_assignmentSupplementAST GGS_assignmentSupplementAST::class_func_property (co
 
 GGS_assignmentSupplementAST GGS_assignmentSupplementAST::class_func_subcript (const GGS__5B_actualOutputArgumentAST_5D_ & inAssociatedValue0,
                                                                               const GGS_location & inAssociatedValue1
-                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+                                                                              COMMA_LOCATION_ARGS) {
   GGS_assignmentSupplementAST result ;
-  result.mEnum = Enumeration::enum_subcript ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_assignmentSupplementAST_2E_subcript (inAssociatedValue0, inAssociatedValue1)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
+  macroMyNew (result.mPtr, AssociatedValues_assignmentSupplementAST_subcript (inAssociatedValue0, inAssociatedValue1 COMMA_THERE)) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-
 GGS_assignmentSupplementAST_2E_property_3F_ GGS_assignmentSupplementAST::getter_getProperty (UNUSED_LOCATION_ARGS) const {
   GGS_assignmentSupplementAST_2E_property_3F_ result ;
-  if (mEnum == Enumeration::enum_property) {
-    const auto ptr = (const GGS_assignmentSupplementAST_2E_property *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_assignmentSupplementAST_2E_property (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_assignmentSupplementAST_property *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_assignmentSupplementAST_2E_property_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -14152,17 +14243,23 @@ GGS_assignmentSupplementAST_2E_property_3F_ GGS_assignmentSupplementAST::getter_
 //--------------------------------------------------------------------------------------------------
 
 void GGS_assignmentSupplementAST::getAssociatedValuesFor_property (GGS_lstring & out_name) const {
-  const auto ptr = (const GGS_assignmentSupplementAST_2E_property *) mAssociatedValues.associatedValuesPointer () ;
-  out_name = ptr->mProperty_name ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_assignmentSupplementAST_property *) mPtr ;
+  out_name = ptr->mValue.mProperty_name ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST_2E_subcript_3F_ GGS_assignmentSupplementAST::getter_getSubcript (UNUSED_LOCATION_ARGS) const {
   GGS_assignmentSupplementAST_2E_subcript_3F_ result ;
-  if (mEnum == Enumeration::enum_subcript) {
-    const auto ptr = (const GGS_assignmentSupplementAST_2E_subcript *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_assignmentSupplementAST_2E_subcript (*ptr) ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    const auto ptr = dynamic_cast <const AssociatedValues_assignmentSupplementAST_subcript *> (mPtr) ;
+    if (ptr == nullptr) {
+      result = GGS_assignmentSupplementAST_2E_subcript_3F_::init_nil () ;
+    }else{
+      result = ptr->mValue ;
+    }
   }
   return result ;
 }
@@ -14171,9 +14268,10 @@ GGS_assignmentSupplementAST_2E_subcript_3F_ GGS_assignmentSupplementAST::getter_
 
 void GGS_assignmentSupplementAST::getAssociatedValuesFor_subcript (GGS__5B_actualOutputArgumentAST_5D_ & out_subscriptArgs,
                                                                    GGS_location & out_errorLocation) const {
-  const auto ptr = (const GGS_assignmentSupplementAST_2E_subcript *) mAssociatedValues.associatedValuesPointer () ;
-  out_subscriptArgs = ptr->mProperty_subscriptArgs ;
-  out_errorLocation = ptr->mProperty_errorLocation ;
+  macroValidPointer (mPtr) ;
+  const auto ptr = (const AssociatedValues_assignmentSupplementAST_subcript *) mPtr ;
+  out_subscriptArgs = ptr->mValue.mProperty_subscriptArgs ;
+  out_errorLocation = ptr->mValue.mProperty_errorLocation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14188,29 +14286,45 @@ static const char * gEnumNameArrayFor_assignmentSupplementAST [4] = {
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_assignmentSupplementAST::getter_isNone (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_none == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_none) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_assignmentSupplementAST::getter_isProperty (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_property == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_property) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_bool GGS_assignmentSupplementAST::getter_isSubcript (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_subcript == mEnum) ;
+  GGS_bool result ;
+  if (mPtr != nullptr) {
+    macroValidPointer (mPtr) ;
+    result = mPtr->mEnumerationValue == uint32_t (Enumeration::enum_subcript) ;
+  }
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_assignmentSupplementAST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
-  if (!isValid ()) {
+  if (mPtr == nullptr) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_assignmentSupplementAST [size_t (mEnum)] ;
+    macroValidPointer (mPtr) ;
+    s = gEnumNameArrayFor_assignmentSupplementAST [mPtr->mEnumerationValue] ;
   }
   return GGS_string (s) ;
 }
