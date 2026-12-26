@@ -10665,41 +10665,6 @@ GGS_overrideKind GGS_overrideKind::class_func_repeatOverride (UNUSED_LOCATION_AR
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_overrideKind::method_extractSelectOverrideFirstBranch (GGS_currentVarManager & outAssociatedValue_savedManager,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const {
-  if (mEnum != Enumeration::enum_selectOverrideFirstBranch) {
-    outAssociatedValue_savedManager.drop () ;
-    String s ;
-    s.appendCString ("proc @overrideKind.selectOverrideFirstBranch invoked with an invalid enum value") ;
-    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
-  }else{
-    const auto ptr = (GGS_overrideKind_2E_selectOverrideFirstBranch *) mAssociatedValues.associatedValuesPointer () ;
-    outAssociatedValue_savedManager = ptr->mProperty_savedManager ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_overrideKind::method_extractSelectOverrideNextBranches (GGS_currentVarManager & outAssociatedValue_savedManager,
-                                                                 GGS_currentVarManager & outAssociatedValue_referenceManager,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) const {
-  if (mEnum != Enumeration::enum_selectOverrideNextBranches) {
-    outAssociatedValue_savedManager.drop () ;
-    outAssociatedValue_referenceManager.drop () ;
-    String s ;
-    s.appendCString ("proc @overrideKind.selectOverrideNextBranches invoked with an invalid enum value") ;
-    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
-  }else{
-    const auto ptr = (GGS_overrideKind_2E_selectOverrideNextBranches *) mAssociatedValues.associatedValuesPointer () ;
-    outAssociatedValue_savedManager = ptr->mProperty_savedManager ;
-    outAssociatedValue_referenceManager = ptr->mProperty_referenceManager ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ GGS_overrideKind::getter_getSelectOverrideFirstBranch (UNUSED_LOCATION_ARGS) const {
   GGS_overrideKind_2E_selectOverrideFirstBranch_3F_ result ;
   if (mEnum == Enumeration::enum_selectOverrideFirstBranch) {
@@ -11077,22 +11042,6 @@ GGS_localVarValuation GGS_localVarValuation::class_func_mutated (UNUSED_LOCATION
   GGS_localVarValuation result ;
   result.mEnum = Enumeration::enum_mutated ;
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_localVarValuation::method_extractDeclared (GGS_bool & outAssociatedValue_usedInSubscope,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const {
-  if (mEnum != Enumeration::enum_declared) {
-    outAssociatedValue_usedInSubscope.drop () ;
-    String s ;
-    s.appendCString ("proc @localVarValuation.declared invoked with an invalid enum value") ;
-    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
-  }else{
-    const auto ptr = (GGS_localVarValuation_2E_declared *) mAssociatedValues.associatedValuesPointer () ;
-    outAssociatedValue_usedInSubscope = ptr->mProperty_usedInSubscope ;
-  }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13832,22 +13781,6 @@ GGS_typeDefinition GGS_typeDefinition::class_func_solved (const GGS_unifiedTypeD
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_typeDefinition::method_extractSolved (GGS_unifiedTypeDefinition & outAssociatedValue_definition,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const {
-  if (mEnum != Enumeration::enum_solved) {
-    outAssociatedValue_definition.drop () ;
-    String s ;
-    s.appendCString ("proc @typeDefinition.solved invoked with an invalid enum value") ;
-    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;
-  }else{
-    const auto ptr = (GGS_typeDefinition_2E_solved *) mAssociatedValues.associatedValuesPointer () ;
-    outAssociatedValue_definition = ptr->mProperty_definition ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition_2E_solved_3F_ GGS_typeDefinition::getter_getSolved (UNUSED_LOCATION_ARGS) const {
@@ -14003,7 +13936,7 @@ GGS_unifiedTypeMapEntry extensionGetter_baseType (const GGS_unifiedTypeMapEntry 
   while (loop_7832) {
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 216)).readProperty_superType ().getter_isNull (SOURCE_FILE ("unified-type-map.galgas4", 216)).operator_not (SOURCE_FILE ("unified-type-map.galgas4", 216)).boolEnum () ;
+      test_1 = GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 216)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("unified-type-map.galgas4", 216)))).boolEnum () ;
       loop_7832 = test_1 == GalgasBool::boolTrue ;
       if (loop_7832) {
         result = extensionGetter_definition (result, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 217)).readProperty_superType () ;
@@ -14025,12 +13958,12 @@ void extensionMethod_addHeaderFileName (const GGS_unifiedTypeMapEntry inObject,
                                         Compiler * inCompiler
                                         COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
-  GGS_unifiedTypeDefinition var_typeDefinition_8104 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 224)) ;
+  GGS_unifiedTypeDefinition var_typeDefinition_8102 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 224)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = var_typeDefinition_8104.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 225)).operator_and (GGS_bool (ComparisonKind::notEqual, var_typeDefinition_8104.readProperty_headerKind ().objectCompare (GGS_headerKind::class_func_noHeader (SOURCE_FILE ("unified-type-map.galgas4", 225)))) COMMA_SOURCE_FILE ("unified-type-map.galgas4", 225)).boolEnum () ;
+    test_1 = var_typeDefinition_8102.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 225)).operator_and (GGS_bool (ComparisonKind::notEqual, var_typeDefinition_8102.readProperty_headerKind ().objectCompare (GGS_headerKind::class_func_noHeader (SOURCE_FILE ("unified-type-map.galgas4", 225)))) COMMA_SOURCE_FILE ("unified-type-map.galgas4", 225)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8104.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 226)) ;
+      ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8102.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 226)) ;
     }
   }
 }
@@ -14045,24 +13978,24 @@ void extensionMethod_addHeaderFileName_31_ (const GGS_unifiedTypeMapEntry inObje
                                             Compiler * inCompiler
                                             COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_unifiedTypeMapEntry temp_0 = inObject ;
-  GGS_unifiedTypeDefinition var_typeDefinition_8456 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 233)) ;
+  GGS_unifiedTypeDefinition var_typeDefinition_8454 = extensionGetter_definition (temp_0, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 233)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = var_typeDefinition_8456.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 234)).boolEnum () ;
+    test_1 = var_typeDefinition_8454.readProperty_isPredefined ().operator_not (SOURCE_FILE ("unified-type-map.galgas4", 234)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      switch (var_typeDefinition_8456.readProperty_headerKind ().enumValue ()) {
+      switch (var_typeDefinition_8454.readProperty_headerKind ().enumValue ()) {
       case GGS_headerKind::Enumeration::invalid:
         break ;
       case GGS_headerKind::Enumeration::enum_noHeader:
         break ;
       case GGS_headerKind::Enumeration::enum_oneHeader:
         {
-          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8456.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 238)) ;
+          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8454.readProperty_headerFileName ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 238)) ;
         }
         break ;
       case GGS_headerKind::Enumeration::enum_twoHeaders:
         {
-          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8456.readProperty_headerFileName ().add_operation (GGS_string ("-1"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 240))  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 240)) ;
+          ioArgument_ioInclusions.plusPlusAssignOperation (var_typeDefinition_8454.readProperty_headerFileName ().add_operation (GGS_string ("-1"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 240))  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 240)) ;
         }
         break ;
       }

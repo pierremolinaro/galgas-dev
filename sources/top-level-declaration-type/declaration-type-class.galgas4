@@ -495,13 +495,13 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendDeclaration1 (?!@stringset ioInclusionSet,
                                      !@string outHeader) {
-    if not self.mSuperClass.isNull then
+    if self.mSuperClass != .null then
       self.mSuperClass.addHeaderFileName (!?ioInclusionSet)
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = referenceClassTypeHeader1 (
       self.mSelfTypeEntry.identifierRepresentation,
-      if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
+      if self.mSuperClass == .null then "" else self.mSuperClass.identifierRepresentation end,
       self.mCurrentTypedAttributeList
     )
     outHeader += unifiedClassBodyForType (
@@ -534,7 +534,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
         let @string part1 = referenceClassTypeHeader2part1 (
           selfTypeDefinition.typeName.string,
           self.mSelfTypeEntry.identifierRepresentation,
-          if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
+          if self.mSuperClass == .null then "" else self.mSuperClass.identifierRepresentation end,
           self.mSelfTypeEntry.definition.getterMap,
           self.mSelfTypeEntry.definition.instanceMethodMap,
           self.initializerMap
@@ -563,7 +563,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
         outHeader = referenceClassTypeHeader2part1 (
           selfTypeDefinition.typeName.string,
           self.mSelfTypeEntry.identifierRepresentation,
-          if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
+          if self.mSuperClass == .null then "" else self.mSuperClass.identifierRepresentation end,
           self.mSelfTypeEntry.definition.getterMap,
           self.mSelfTypeEntry.definition.instanceMethodMap,
           self.initializerMap
@@ -588,7 +588,7 @@ final class @classTypeForGeneration : @semanticTypeForGeneration {
     outImplementation = referenceClassTypeSpecificImplementation (
       selfTypeDefinition.typeName.string,
       self.mSelfTypeEntry.identifierRepresentation,
-      if self.mSuperClass.isNull then "" else self.mSuperClass.identifierRepresentation end,
+      if self.mSuperClass == .null then "" else self.mSuperClass.identifierRepresentation end,
       !currentPropertyList: self.mCurrentTypedAttributeList,
       !allPropertyList: self.mAllTypedAttributeList,
       self.mIsAbstract,

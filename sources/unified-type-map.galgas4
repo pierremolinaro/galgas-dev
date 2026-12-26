@@ -213,7 +213,7 @@ enum @unifiedTypeMapEntry #equatable {
 
   func baseType () -> @unifiedTypeMapEntry {
     result = self
-    loop while not result.definition.superType.isNull do
+    loop while result.definition.superType != .null do
       result = result.definition.superType
     end
   }

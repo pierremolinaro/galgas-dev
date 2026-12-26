@@ -65,7 +65,7 @@ final class @superInitInstructionAST : @semanticInstructionAST {
   //--- Check the call occurs in an class initializer
    if let selfAvailable = inAnalysisContext.selfAvailability.getAvailable,
         selfAvailable.selfMutability == .initializer,
-        selfAvailable.type.definition.typeKind.isClassType then
+        selfAvailable.type.definition.typeKind == .classType then
       switch selfAvailable.type.definition.superType
       case element (superType) :
         let superTypeDefinition = superType.definition

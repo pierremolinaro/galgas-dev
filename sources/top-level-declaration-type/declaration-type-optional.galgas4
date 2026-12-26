@@ -215,7 +215,7 @@ final class @optionalTypeForGeneration : @semanticTypeForGeneration {
                                               !@string outImplementation) {
     self.unwrappedType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
-    if not self.weakType.isNull then
+    if self.weakType != .null then
       self.weakType.addHeaderFileName (!?ioInclusionSet)
     end
     let selfTypeDefinition = self.mSelfTypeEntry.definition

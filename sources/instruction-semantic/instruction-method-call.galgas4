@@ -81,7 +81,7 @@ final class @methodCallInstructionAST : @semanticInstructionAST {
     var searching = true
     if @application.errorCount == 0 then
       loop (@u32.max) while searching do
-        if baseType.definition.superType.isNull then
+        if baseType.definition.superType == .null then
           searching = false
         else
           if baseType.definition.superType.definition.instanceMethodMap.contains (self.mMethodName.string) then
@@ -146,7 +146,7 @@ override proc @methodCallInstructionForGeneration.generateInstruction (?!@string
   switch self.mKind
   case definedAsExtension :
     ioInclusionSet ++= "proc-" + self.mMethodBaseType.definition.typeName.string.fileNameRepresentation + "-" + self.mMethodName.fileNameRepresentation
-    if self.mReceiverType.definition.typeKind.isClassType then
+    if self.mReceiverType.definition.typeKind == .classType then
       ioGeneratedCode += "callExtensionMethod_" + self.mMethodName.identifierRepresentation
                       + " ((cPtr_" + self.mReceiverExpression.mResultType.identifierRepresentation
                       + " *) " + receiverCppName + ".ptr (), "

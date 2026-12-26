@@ -231,26 +231,26 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     end
   //--- Methods
     var @instanceMethodMap instanceMethodMap = @()
-    for constant in self.mConstantList do
-      if constant.associatedValueTypeList.count > 0 then
-        var [@unifiedTypeMapEntry] associatedTypeList = @()
-        var [@formalParameterSignatureElement] argumentTypeList = @()
-        for associatedValue in constant.associatedValueTypeList do
-          !?ioTypeMap.makeEntry (associatedValue.typeName, ?let associatedTypeEntry)
-          argumentTypeList ++= @(associatedValue.valueName, associatedTypeEntry, .argumentOut, associatedValue.typeName.string)
-          associatedTypeList ++= associatedTypeEntry
-          hasAssociatedValues = true
-        end
-        !?instanceMethodMap.insertKey
-          (@("extract" + constant.name.string.capitalizingFirstCharacter, constant.name),
-          .definedAsMember,
-          argumentTypeList,
-          constant.name.location,
-          true,
-          .isBasicFinal
-        )
-      end
-    end
+//    for constant in self.mConstantList do
+//      if constant.associatedValueTypeList.count > 0 then
+//        var [@unifiedTypeMapEntry] associatedTypeList = @()
+//        var [@formalParameterSignatureElement] argumentTypeList = @()
+//        for associatedValue in constant.associatedValueTypeList do
+//          !?ioTypeMap.makeEntry (associatedValue.typeName, ?let associatedTypeEntry)
+//          argumentTypeList ++= @(associatedValue.valueName, associatedTypeEntry, .argumentOut, associatedValue.typeName.string)
+//          associatedTypeList ++= associatedTypeEntry
+//          hasAssociatedValues = true
+//        end
+//        !?instanceMethodMap.insertKey
+//          (@("extract" + constant.name.string.capitalizingFirstCharacter, constant.name),
+//          .definedAsMember,
+//          argumentTypeList,
+//          constant.name.location,
+//          true,
+//          .isBasicFinal
+//        )
+//      end
+//    end
   //--- getters
     commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
     for constant in self.mConstantList do
@@ -604,31 +604,31 @@ for cst in CONSTANT_LIST do
   )#}\n\n#(
 end
 
-for cst in CONSTANT_LIST do
-  if cst.associatedValueTypeList.count > 0 then
-    )#//--------------------------------------------------------------------------------------------------\n\n#(
-    )#void GGS_#(!TYPE_IDENTIFIER)#::method_extract#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (#(?^
-    for associatedValue in cst.associatedValueTypeList do
-      )#GGS_#(!associatedValue.type.identifierRepresentation)# & outAssociatedValue_#(!associatedValue.name)#,\n#(!^
-    end
-    !^)#Compiler * inCompiler\n#(
-    !^)#COMMA_LOCATION_ARGS) const {\n#(
-    )#  if (mEnum != Enumeration::enum_#(!cst.name.identifierRepresentation)#) {\n#(
-    for associatedValue in cst.associatedValueTypeList do
-      )#    outAssociatedValue_#(!associatedValue.name)#.drop () ;\n#(
-    end
-    )#    String s ;\n#(
-    )#    s.appendCString ("proc @#(!TYPE_IDENTIFIER)#.#(!cst.name)# invoked with an invalid enum value") ;\n#(
-    )#    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n#(
-    )#  }else{\n#(
-    )#    const auto ptr = (GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# *) mAssociatedValues.associatedValuesPointer () ;\n#(
-    for associatedValue in cst.associatedValueTypeList do
-      )#    outAssociatedValue_#(!associatedValue.name)# = ptr->mProperty_#(!associatedValue.name.identifierRepresentation)# ;\n#(
-    end
-    )#  }\n#(
-    )#}\n\n#(
-  end
-end
+//for cst in CONSTANT_LIST do
+//  if cst.associatedValueTypeList.count > 0 then
+//    )#//--------------------------------------------------------------------------------------------------\n\n#(
+//    )#void GGS_#(!TYPE_IDENTIFIER)#::method_extract#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (#(?^
+//    for associatedValue in cst.associatedValueTypeList do
+//      )#GGS_#(!associatedValue.type.identifierRepresentation)# & outAssociatedValue_#(!associatedValue.name)#,\n#(!^
+//    end
+//    !^)#Compiler * inCompiler\n#(
+//    !^)#COMMA_LOCATION_ARGS) const {\n#(
+//    )#  if (mEnum != Enumeration::enum_#(!cst.name.identifierRepresentation)#) {\n#(
+//    for associatedValue in cst.associatedValueTypeList do
+//      )#    outAssociatedValue_#(!associatedValue.name)#.drop () ;\n#(
+//    end
+//    )#    String s ;\n#(
+//    )#    s.appendCString ("proc @#(!TYPE_IDENTIFIER)#.#(!cst.name)# invoked with an invalid enum value") ;\n#(
+//    )#    inCompiler->onTheFlyRunTimeError (s COMMA_THERE) ;\n#(
+//    )#  }else{\n#(
+//    )#    const auto ptr = (GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# *) mAssociatedValues.associatedValuesPointer () ;\n#(
+//    for associatedValue in cst.associatedValueTypeList do
+//      )#    outAssociatedValue_#(!associatedValue.name)# = ptr->mProperty_#(!associatedValue.name.identifierRepresentation)# ;\n#(
+//    end
+//    )#  }\n#(
+//    )#}\n\n#(
+//  end
+//end
 
 for cst in CONSTANT_LIST do
 )#//--------------------------------------------------------------------------------------------------\n\n#(

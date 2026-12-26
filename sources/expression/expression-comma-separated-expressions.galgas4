@@ -226,15 +226,6 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
       else
         error endOfExpression: "this expression should be an enumeration instance"
       end
-
-
-
-
- 
-
-
-
-
     case letVarExp (varName, isConstant, exp, *, @lstring typeName) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -249,7 +240,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
       var testType = @unifiedTypeMapEntry.null
     //--- Check result type is an optional
       let unwrappedType = analyzedExpression.mResultType.definition.unwrappedType
-      if not unwrappedType.isNull then
+      if unwrappedType != .null then
         !?ioVariableMap.openOverrideForSelectBlock ()
         !?ioVariableMap.openBranch ()
         let targetVariableCppName = "var_" + varName.string.identifierRepresentation
@@ -281,7 +272,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
           !targetType: unwrappedType
         )
     //--- Check this is a class
-      elsif analyzedExpression.mResultType.definition.typeKind.isClassType then
+      elsif analyzedExpression.mResultType.definition.typeKind == .classType then
         if typeName.string == "" then
           error typeName.location : "on a class object, the 'as' clause is required" spoil castType, testType
         else
@@ -291,7 +282,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @lstr
           var @unifiedTypeMapEntry t = castType
           var @bool found = t == analyzedExpression.mResultType
           loop (ioTypeMap.count + 1)
-          while (not found) & not t.definition.superType.isNull do
+          while (not found) & t.definition.superType != .null do
             t = t.definition.superType
             found = t == analyzedExpression.mResultType
           end
@@ -426,9 +417,12 @@ proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@str
         !?ioUnusedVariableCppNameSet,
         ?let cppVarName
       )
+      for associatedTargetValue in extractedValues do
+        ioGeneratedCode += "  GGS_" + associatedTargetValue.mType.identifierRepresentation + " " + associatedTargetValue.mCppName + " ;\n"
+      end
       let targetTypeIdentifier = exp.mResultType.identifierRepresentation
-      ioGeneratedCode += "if (" + cppVarName + ".enumValue () == GGS_" + targetTypeIdentifier + "::enum_" + enumConstantName + ") {\n"
-      ioGeneratedCode += "    " + cppVarName + ".getAssociatedValuesFor_"
+      ioGeneratedCode += "if (" + cppVarName + ".enumValue () == GGS_" + targetTypeIdentifier + "::Enumeration::enum_" + enumConstantName + ") {\n"
+      ioGeneratedCode += "  " + cppVarName + ".getAssociatedValuesFor_"
       ioGeneratedCode += enumConstantName.identifierRepresentation + " ("
       for associatedTargetValue in extractedValues
         do ioGeneratedCode += associatedTargetValue.mCppName

@@ -177,7 +177,7 @@ override proc @overridingExtensionGetterAST.semanticAnalysis (
   var inheritedReturnType = @unifiedTypeMapEntry.null
   var @location inheritedDeclarationLocation = @location.here
   loop (ioTypeMap.count + 1)
-  while (not superType.isNull) & (baseTypeName == "") do
+  while (superType != .null) & (baseTypeName == "") do
     if superType.definition.getterMap.contains (self.mOverridingExtensionGetterName.string) then
        superType.definition.getterMap.searchKey (
         self.mOverridingExtensionGetterName,

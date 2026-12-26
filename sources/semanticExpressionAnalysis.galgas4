@@ -79,7 +79,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (let @unifiedTypeMapEntry inTarge
                                                 ?!@semanticExpressionForGeneration ioExpression ) {
 //--- Target is optional ?
   let targetTypeDef = inTargetType.definition
-  let targetTypeForBigIntAssignment = if not targetTypeDef.unwrappedType.isNull
+  let targetTypeForBigIntAssignment = if targetTypeDef.unwrappedType != .null
     then targetTypeDef.unwrappedType
     else inTargetType
   end
@@ -88,18 +88,18 @@ proc checkAssignmentTypeWithImplicitGetterCall (let @unifiedTypeMapEntry inTarge
   convertBigInt (!?handled, !?ioExpression, !fromType: targetTypeForBigIntAssignment) 
 //--- Assignment to optional ?
   if not handled,
-        not targetTypeDef.unwrappedType.isNull, // Target is optional
-        not inSourceType.definition.unwrappedType.isNull then
+        targetTypeDef.unwrappedType != .null, // Target is optional
+        inSourceType.definition.unwrappedType != .null then
     let targetUnwrappedType = targetTypeDef.unwrappedType
     let sourceUnwrappedType = inSourceType.definition.unwrappedType
     handled = targetUnwrappedType.typeName == sourceUnwrappedType.typeName
   end
 //--- Assignment to optional from strong ?
-  if not handled, not inTargetType.definition.unwrappedType.isNull then // Target is optional
+  if not handled, inTargetType.definition.unwrappedType != .null then // Target is optional
     let targetUnwrappedTypeName = inTargetType.definition.unwrappedType.typeName
     handled = targetUnwrappedTypeName == inSourceType.typeName
     var sourceType = inSourceType
-    loop (@u32.max) while (not handled) & (not sourceType.definition.superType.isNull) do
+    loop (@u32.max) while (not handled) & (sourceType.definition.superType != .null) do
       sourceType = sourceType.definition.superType
       handled = targetUnwrappedTypeName == sourceType.typeName
     end
@@ -108,7 +108,7 @@ proc checkAssignmentTypeWithImplicitGetterCall (let @unifiedTypeMapEntry inTarge
   if not handled then
     var sourceType = inSourceType
     var ok = inTargetType.typeName == inSourceType.typeName
-    loop (@u32.max) while (not ok) & (not sourceType.definition.superType.isNull) do
+    loop (@u32.max) while (not ok) & (sourceType.definition.superType != .null) do
       sourceType = sourceType.definition.superType
       ok = inTargetType == sourceType
     end
@@ -177,7 +177,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
   else
     var @unifiedTypeMapEntry rightType = rightResultType
     var @bool ok = leftResultType == rightType
-    loop (@u32.max) while (not ok) & (not rightType.definition.superType.isNull) do
+    loop (@u32.max) while (not ok) & (rightType.definition.superType != .null) do
       rightType = rightType.definition.superType
       ok = leftResultType == rightType
     end

@@ -10,16 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Function referenceClassTypeHeader1
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_referenceClassTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                        const class GGS_string & constinArgument1,
-                                                        const class GGS__5B_typedProperty_5D_ & constinArgument2,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function referenceClassTypeHeader2part1
 //--------------------------------------------------------------------------------------------------
 

@@ -103,7 +103,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
     var searching = true
     if @application.errorCount == 0 then
       loop (@u32.max) while searching do
-        if baseType.definition.superType.isNull then
+        if baseType.definition.superType == .null then
           searching = false
         else
           if baseType.definition.superType.definition.instanceMethodMap.contains (self.mMethodName.string) then

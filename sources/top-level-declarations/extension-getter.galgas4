@@ -322,7 +322,7 @@ final class @extensionGetterForGeneration : @semanticDeclarationWithHeaderForGen
       var @unifiedTypeMapEntry baseType = self.mReceiverType
       var @bool searching = true
       loop (@u32.max) while searching do
-        if not baseType.definition.superType.isNull then
+        if baseType.definition.superType != .null then
           if baseType.definition.superType.definition.getterMap.contains (self.mExtensionGetterName) then
             baseType = baseType.definition.superType
           else

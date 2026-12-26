@@ -843,7 +843,7 @@ class DownEnumerator_#(!TYPE_IDENTIFIER)# final {
   for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#  public: class GGS_#(!entry.mEnumeratedType.identifierRepresentation)# current_#(!entry.mEnumerationName.identifierRepresentation)# (LOCATION_ARGS) const ;\n\n#(
   end
-  if not ENUMERATED_OBJECT_TYPE.isNull then
+  if ENUMERATED_OBJECT_TYPE != .null then
 )#  public: class GGS_#(!ENUMERATED_OBJECT_TYPE.identifierRepresentation)# current (LOCATION_ARGS) const ;\n#(
   end
 )#
@@ -871,7 +871,7 @@ class UpEnumerator_#(!TYPE_IDENTIFIER)# final {
   for entry in ENUMERATION_DESCRIPTOR_LIST do
 )#  public: class GGS_#(!entry.mEnumeratedType.identifierRepresentation)# current_#(!entry.mEnumerationName.identifierRepresentation)# (LOCATION_ARGS) const ;\n#(
   end
-  if not ENUMERATED_OBJECT_TYPE.isNull then
+  if ENUMERATED_OBJECT_TYPE != .null then
 )#  public: class GGS_#(!ENUMERATED_OBJECT_TYPE.identifierRepresentation)# current (LOCATION_ARGS) const ;\n#(
   end
 )#

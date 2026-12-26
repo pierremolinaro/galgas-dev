@@ -251,7 +251,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
      baseType.addHeaderFileName (!?ioInclusionSet)
       var @bool searching = true
       loop (@u32.max) while searching do
-        if not baseType.definition.superType.isNull then
+        if baseType.definition.superType != .null then
           if baseType.definition.superType.definition.getterMap.contains (self.mGetterName) then
             baseType = baseType.definition.superType
           else

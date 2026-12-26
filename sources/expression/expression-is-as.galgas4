@@ -94,7 +94,7 @@ final class @asCastingInExpressionAST : @semanticExpressionAST {
       var @unifiedTypeMapEntry t = type
       var @bool found = t == expression.mResultType
       loop (ioTypeMap.count + 1)
-      while (not found) & not t.definition.superType.isNull do
+      while (not found) & t.definition.superType != .null do
         t = t.definition.superType
         found = t == expression.mResultType
       end
@@ -164,7 +164,7 @@ final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
       var @unifiedTypeMapEntry t = castType
       var @bool found = t == expression.mResultType
       loop (ioTypeMap.count + 1)
-      while (not found) & not t.definition.superType.isNull do
+      while (not found) & t.definition.superType != .null do
         t = t.definition.superType
         found = t == expression.mResultType
       end

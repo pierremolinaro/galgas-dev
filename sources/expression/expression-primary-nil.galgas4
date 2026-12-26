@@ -51,11 +51,11 @@ final class @nilExpressionAST : @semanticExpressionAST {
                     ?!@unifiedTypeMap _ioTypeMap,
                     ?!@localVarManager _ioVariableMap,
                     !@semanticExpressionForGeneration outExpression ) {
-    if inType.isNull then
+    if inType == .null then
       error self.mLocation : "cannot infer type" spoil outExpression
     else
       let unwrappedType = inType.definition.unwrappedType
-      if unwrappedType.isNull then
+      if unwrappedType == .null then
         error self.mLocation : "the inferred type @" + unwrappedType.typeName
          + " is not an optional type" spoil outExpression
       else

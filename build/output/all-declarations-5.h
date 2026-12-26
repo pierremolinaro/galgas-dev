@@ -5258,15 +5258,6 @@ class GGS_overrideKind final {
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
-  public: void method_extractSelectOverrideFirstBranch (class GGS_currentVarManager & outArgument0,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: void method_extractSelectOverrideNextBranches (class GGS_currentVarManager & outArgument0,
-                                                         class GGS_currentVarManager & outArgument1,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const ;
-
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
@@ -5726,10 +5717,6 @@ class GGS_localVarValuation final {
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
-  public: void method_extractDeclared (class GGS_bool & outArgument0,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) const ;
-
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
@@ -6504,10 +6491,6 @@ class GGS_typeDefinition final {
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
-  public: void method_extractSolved (class GGS_unifiedTypeDefinition & outArgument0,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) const ;
-
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters

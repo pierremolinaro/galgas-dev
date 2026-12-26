@@ -461,7 +461,7 @@ proc generateExtensionMethodNew (let @unifiedTypeMapEntry inReceiverType,
   var @unifiedTypeMapEntry baseType = inReceiverType
   var @bool searching = true
   loop (@u32. max) while searching do
-    if not baseType.definition.superType.isNull then
+    if baseType.definition.superType != .null then
       if baseType.definition.superType.definition.instanceMethodMap.contains (inMethodName) then
         baseType = baseType.definition.superType
       else
@@ -1029,7 +1029,7 @@ private func genericTypeImplementation (@string TYPE_NAME,
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# (#(?^)#"#(!TYPE_NAME)#",
-                       #(!^ if SUPER_TYPE_INDEX.isNull then )#nullptr#( else )#& kTypeDescriptor_GALGAS_#(!SUPER_TYPE_INDEX.identifierRepresentation end )#) ;
+                       #(!^ if SUPER_TYPE_INDEX == .null then )#nullptr#( else )#& kTypeDescriptor_GALGAS_#(!SUPER_TYPE_INDEX.identifierRepresentation end )#) ;
 
 """
 }

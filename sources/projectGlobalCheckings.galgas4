@@ -265,7 +265,7 @@ proc performGalgas3ProjectGlobalCheckings (?!@unifiedTypeMap ioTypeMap,
   var @descendantClassListMap descendantClassListMap = @()
   for type in ioTypeMap do
      let superType = type.mElement.definition.superType
-     if not superType.isNull then
+     if superType != .null then
        !?descendantClassListMap.insertKey (
          superType.definition.typeName.string,
          ioTypeMap.typeMapEntryForLKey (type.lkey)
