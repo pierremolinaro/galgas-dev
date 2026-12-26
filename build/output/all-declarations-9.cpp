@@ -15223,181 +15223,6 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionEleme
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_caseExp::GGS_CommaSeparatedExpressionElement_2E_caseExp (void) :
-mProperty_enumConstantName (),
-mProperty_associatedFormalArguments (),
-mProperty_exp (),
-mProperty_endOfExp () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp::GGS_CommaSeparatedExpressionElement_2E_caseExp (const GGS_CommaSeparatedExpressionElement_2E_caseExp & inSource) :
-mProperty_enumConstantName (inSource.mProperty_enumConstantName),
-mProperty_associatedFormalArguments (inSource.mProperty_associatedFormalArguments),
-mProperty_exp (inSource.mProperty_exp),
-mProperty_endOfExp (inSource.mProperty_endOfExp) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp & GGS_CommaSeparatedExpressionElement_2E_caseExp::operator = (const GGS_CommaSeparatedExpressionElement_2E_caseExp & inSource) {
-  mProperty_enumConstantName = inSource.mProperty_enumConstantName ;
-  mProperty_associatedFormalArguments = inSource.mProperty_associatedFormalArguments ;
-  mProperty_exp = inSource.mProperty_exp ;
-  mProperty_endOfExp = inSource.mProperty_endOfExp ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp GGS_CommaSeparatedExpressionElement_2E_caseExp::init_21__21__21__21_ (const GGS_lstring & in_enumConstantName,
-                                                                                                                     const GGS__5B_switchExtractedValuesAST_5D_ & in_associatedFormalArguments,
-                                                                                                                     const GGS_semanticExpressionAST & in_exp,
-                                                                                                                     const GGS_location & in_endOfExp,
-                                                                                                                     Compiler * inCompiler
-                                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement_2E_caseExp result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_enumConstantName = in_enumConstantName ;
-  result.mProperty_associatedFormalArguments = in_associatedFormalArguments ;
-  result.mProperty_exp = in_exp ;
-  result.mProperty_endOfExp = in_endOfExp ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElement_2E_caseExp::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp::GGS_CommaSeparatedExpressionElement_2E_caseExp (const GGS_lstring & inOperand0,
-                                                                                                const GGS__5B_switchExtractedValuesAST_5D_ & inOperand1,
-                                                                                                const GGS_semanticExpressionAST & inOperand2,
-                                                                                                const GGS_location & inOperand3) :
-mProperty_enumConstantName (inOperand0),
-mProperty_associatedFormalArguments (inOperand1),
-mProperty_exp (inOperand2),
-mProperty_endOfExp (inOperand3) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_CommaSeparatedExpressionElement_2E_caseExp::isValid (void) const {
-  return mProperty_enumConstantName.isValid () && mProperty_associatedFormalArguments.isValid () && mProperty_exp.isValid () && mProperty_endOfExp.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElement_2E_caseExp::drop (void) {
-  mProperty_enumConstantName.drop () ;
-  mProperty_associatedFormalArguments.drop () ;
-  mProperty_exp.drop () ;
-  mProperty_endOfExp.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_CommaSeparatedExpressionElement_2E_caseExp::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@CommaSeparatedExpressionElement.caseExp" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + CommaSeparatedExpressionElement.caseExp generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionElement_2E_caseExp ("CommaSeparatedExpressionElement.caseExp",
-                                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement.caseExp?
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_ (void) :
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_ (const GGS_CommaSeparatedExpressionElement_2E_caseExp & inSource) :
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_ GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElement_2E_caseExp () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + CommaSeparatedExpressionElement.caseExp? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionElement_2E_caseExp_3F_ ("CommaSeparatedExpressionElement.caseExp?",
-                                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_CommaSeparatedExpressionElementForGeneration_2E_regular::GGS_CommaSeparatedExpressionElementForGeneration_2E_regular (void) :
 mProperty_exp () {
 }
@@ -15896,173 +15721,6 @@ GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_::
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_ ("CommaSeparatedExpressionElementForGeneration.optionalExp?",
                                                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp (void) :
-mProperty_enumConstantName (),
-mProperty_extractedValues (),
-mProperty_exp () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp (const GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp & inSource) :
-mProperty_enumConstantName (inSource.mProperty_enumConstantName),
-mProperty_extractedValues (inSource.mProperty_extractedValues),
-mProperty_exp (inSource.mProperty_exp) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp & GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp & inSource) {
-  mProperty_enumConstantName = inSource.mProperty_enumConstantName ;
-  mProperty_extractedValues = inSource.mProperty_extractedValues ;
-  mProperty_exp = inSource.mProperty_exp ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::init_21__21__21_ (const GGS_string & in_enumConstantName,
-                                                                                                                                           const GGS__5B_extractedAssociatedValueForGeneration_5D_ & in_extractedValues,
-                                                                                                                                           const GGS_semanticExpressionForGeneration & in_exp,
-                                                                                                                                           Compiler * inCompiler
-                                                                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_enumConstantName = in_enumConstantName ;
-  result.mProperty_extractedValues = in_extractedValues ;
-  result.mProperty_exp = in_exp ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp (const GGS_string & inOperand0,
-                                                                                                                          const GGS__5B_extractedAssociatedValueForGeneration_5D_ & inOperand1,
-                                                                                                                          const GGS_semanticExpressionForGeneration & inOperand2) :
-mProperty_enumConstantName (inOperand0),
-mProperty_extractedValues (inOperand1),
-mProperty_exp (inOperand2) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::isValid (void) const {
-  return mProperty_enumConstantName.isValid () && mProperty_extractedValues.isValid () && mProperty_exp.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::drop (void) {
-  mProperty_enumConstantName.drop () ;
-  mProperty_extractedValues.drop () ;
-  mProperty_exp.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@CommaSeparatedExpressionElementForGeneration.caseExp" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + CommaSeparatedExpressionElementForGeneration.caseExp generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionElementForGeneration_2E_caseExp ("CommaSeparatedExpressionElementForGeneration.caseExp",
-                                                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration.caseExp?
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ (void) :
-mValue (),
-mState (OptionalState::invalid) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp & inSource) :
-mValue (inSource),
-mState (OptionalState::valuated) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ result ;
-  result.mState = OptionalState::isNil ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::isValid (void) const {
-  bool result = false ;
-  switch (mState) {
-  case OptionalState::invalid :
-    break ;
-  case OptionalState::isNil :
-    result = true ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.isValid () ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::isValuated (void) const {
-  return (mState == OptionalState::valuated) && mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::drop (void) {
-  mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
-  GGS_string result ;
-  switch (mState) {
-  case OptionalState::invalid :
-    result = GGS_string ("<not built>") ;
-    break ;
-  case OptionalState::isNil :
-    result = GGS_string ("<nil>") ;
-    break ;
-  case OptionalState::valuated :
-    result = mValue.getter_description (HERE) ;
-    break ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + CommaSeparatedExpressionElementForGeneration.caseExp? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ ("CommaSeparatedExpressionElementForGeneration.caseExp?",
-                                                                                                                nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
 
@@ -18514,5 +18172,339 @@ GGS_string GGS_filewrapperMap_2E_element::getter_description (UNUSED_LOCATION_AR
 //--------------------------------------------------------------------------------------------------
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap_2E_element ("filewrapperMap.element",
+                                                                              nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+//Optional @filewrapperMap.element?
+//--------------------------------------------------------------------------------------------------
+
+GGS_filewrapperMap_2E_element_3F_::GGS_filewrapperMap_2E_element_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_filewrapperMap_2E_element_3F_::GGS_filewrapperMap_2E_element_3F_ (const GGS_filewrapperMap_2E_element & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_filewrapperMap_2E_element_3F_ GGS_filewrapperMap_2E_element_3F_::init_nil (void) {
+  GGS_filewrapperMap_2E_element_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_filewrapperMap_2E_element_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_filewrapperMap_2E_element_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_filewrapperMap_2E_element_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_filewrapperMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_filewrapperMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + filewrapperMap.element? generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_filewrapperMap_2E_element_3F_ ("filewrapperMap.element?",
+                                                                                  nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element::GGS_wrapperExtensionMap_2E_element (void) :
+mProperty_lkey () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element::GGS_wrapperExtensionMap_2E_element (const GGS_wrapperExtensionMap_2E_element & inSource) :
+mProperty_lkey (inSource.mProperty_lkey) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element & GGS_wrapperExtensionMap_2E_element::operator = (const GGS_wrapperExtensionMap_2E_element & inSource) {
+  mProperty_lkey = inSource.mProperty_lkey ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element GGS_wrapperExtensionMap_2E_element::init_21_ (const GGS_lstring & in_lkey,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_wrapperExtensionMap_2E_element result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_lkey = in_lkey ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperExtensionMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element::GGS_wrapperExtensionMap_2E_element (const GGS_lstring & inOperand0) :
+mProperty_lkey (inOperand0) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperExtensionMap_2E_element::isValid (void) const {
+  return mProperty_lkey.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperExtensionMap_2E_element::drop (void) {
+  mProperty_lkey.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_wrapperExtensionMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@wrapperExtensionMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + wrapperExtensionMap.element generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_element ("wrapperExtensionMap.element",
+                                                                                   nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+//Optional @wrapperExtensionMap.element?
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element_3F_::GGS_wrapperExtensionMap_2E_element_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element_3F_::GGS_wrapperExtensionMap_2E_element_3F_ (const GGS_wrapperExtensionMap_2E_element & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperExtensionMap_2E_element_3F_ GGS_wrapperExtensionMap_2E_element_3F_::init_nil (void) {
+  GGS_wrapperExtensionMap_2E_element_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperExtensionMap_2E_element_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperExtensionMap_2E_element_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperExtensionMap_2E_element_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_wrapperExtensionMap_2E_element () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_wrapperExtensionMap_2E_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + wrapperExtensionMap.element? generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperExtensionMap_2E_element_3F_ ("wrapperExtensionMap.element?",
+                                                                                       nullptr) ;
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element::GGS_wrapperFileMap_2E_element (void) :
+mProperty_lkey (),
+mProperty_mAbsoluteFilePath (),
+mProperty_mIsTextFile (),
+mProperty_mWrapperDirectoryIndex (),
+mProperty_mWrapperFileIndex () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element::GGS_wrapperFileMap_2E_element (const GGS_wrapperFileMap_2E_element & inSource) :
+mProperty_lkey (inSource.mProperty_lkey),
+mProperty_mAbsoluteFilePath (inSource.mProperty_mAbsoluteFilePath),
+mProperty_mIsTextFile (inSource.mProperty_mIsTextFile),
+mProperty_mWrapperDirectoryIndex (inSource.mProperty_mWrapperDirectoryIndex),
+mProperty_mWrapperFileIndex (inSource.mProperty_mWrapperFileIndex) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element & GGS_wrapperFileMap_2E_element::operator = (const GGS_wrapperFileMap_2E_element & inSource) {
+  mProperty_lkey = inSource.mProperty_lkey ;
+  mProperty_mAbsoluteFilePath = inSource.mProperty_mAbsoluteFilePath ;
+  mProperty_mIsTextFile = inSource.mProperty_mIsTextFile ;
+  mProperty_mWrapperDirectoryIndex = inSource.mProperty_mWrapperDirectoryIndex ;
+  mProperty_mWrapperFileIndex = inSource.mProperty_mWrapperFileIndex ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element GGS_wrapperFileMap_2E_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
+                                                                                       const GGS_string & in_mAbsoluteFilePath,
+                                                                                       const GGS_bool & in_mIsTextFile,
+                                                                                       const GGS_u_33__32_ & in_mWrapperDirectoryIndex,
+                                                                                       const GGS_u_33__32_ & in_mWrapperFileIndex,
+                                                                                       Compiler * inCompiler
+                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_wrapperFileMap_2E_element result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_lkey = in_lkey ;
+  result.mProperty_mAbsoluteFilePath = in_mAbsoluteFilePath ;
+  result.mProperty_mIsTextFile = in_mIsTextFile ;
+  result.mProperty_mWrapperDirectoryIndex = in_mWrapperDirectoryIndex ;
+  result.mProperty_mWrapperFileIndex = in_mWrapperFileIndex ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperFileMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_wrapperFileMap_2E_element::GGS_wrapperFileMap_2E_element (const GGS_lstring & inOperand0,
+                                                              const GGS_string & inOperand1,
+                                                              const GGS_bool & inOperand2,
+                                                              const GGS_u_33__32_ & inOperand3,
+                                                              const GGS_u_33__32_ & inOperand4) :
+mProperty_lkey (inOperand0),
+mProperty_mAbsoluteFilePath (inOperand1),
+mProperty_mIsTextFile (inOperand2),
+mProperty_mWrapperDirectoryIndex (inOperand3),
+mProperty_mWrapperFileIndex (inOperand4) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_wrapperFileMap_2E_element::isValid (void) const {
+  return mProperty_lkey.isValid () && mProperty_mAbsoluteFilePath.isValid () && mProperty_mIsTextFile.isValid () && mProperty_mWrapperDirectoryIndex.isValid () && mProperty_mWrapperFileIndex.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_wrapperFileMap_2E_element::drop (void) {
+  mProperty_lkey.drop () ;
+  mProperty_mAbsoluteFilePath.drop () ;
+  mProperty_mIsTextFile.drop () ;
+  mProperty_mWrapperDirectoryIndex.drop () ;
+  mProperty_mWrapperFileIndex.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_wrapperFileMap_2E_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@wrapperFileMap.element" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @" + wrapperFileMap.element generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_wrapperFileMap_2E_element ("wrapperFileMap.element",
                                                                               nullptr) ;
 

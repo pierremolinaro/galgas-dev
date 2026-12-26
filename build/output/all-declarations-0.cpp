@@ -7444,24 +7444,6 @@ GGS_CommaSeparatedExpressionElement GGS_CommaSeparatedExpressionElement::class_f
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement GGS_CommaSeparatedExpressionElement::class_func_caseExp (const GGS_lstring & inAssociatedValue0,
-                                                                                             const GGS__5B_switchExtractedValuesAST_5D_ & inAssociatedValue1,
-                                                                                             const GGS_semanticExpressionAST & inAssociatedValue2,
-                                                                                             const GGS_location & inAssociatedValue3
-                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement result ;
-  result.mEnum = Enumeration::enum_caseExp ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElement_2E_caseExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2, inAssociatedValue3)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ GGS_CommaSeparatedExpressionElement::getter_getRegularExp (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ result ;
   if (mEnum == Enumeration::enum_regularExp) {
@@ -7508,35 +7490,10 @@ void GGS_CommaSeparatedExpressionElement::getAssociatedValuesFor_letVarExp (GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_ GGS_CommaSeparatedExpressionElement::getter_getCaseExp (UNUSED_LOCATION_ARGS) const {
-  GGS_CommaSeparatedExpressionElement_2E_caseExp_3F_ result ;
-  if (mEnum == Enumeration::enum_caseExp) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElement_2E_caseExp *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElement_2E_caseExp (*ptr) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElement::getAssociatedValuesFor_caseExp (GGS_lstring & out_enumConstantName,
-                                                                          GGS__5B_switchExtractedValuesAST_5D_ & out_associatedFormalArguments,
-                                                                          GGS_semanticExpressionAST & out_exp,
-                                                                          GGS_location & out_endOfExp) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElement_2E_caseExp *) mAssociatedValues.associatedValuesPointer () ;
-  out_enumConstantName = ptr->mProperty_enumConstantName ;
-  out_associatedFormalArguments = ptr->mProperty_associatedFormalArguments ;
-  out_exp = ptr->mProperty_exp ;
-  out_endOfExp = ptr->mProperty_endOfExp ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-static const char * gEnumNameArrayFor_CommaSeparatedExpressionElement [4] = {
+static const char * gEnumNameArrayFor_CommaSeparatedExpressionElement [3] = {
   "(not built)",
   "regularExp",
-  "letVarExp",
-  "caseExp"
+  "letVarExp"
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7549,12 +7506,6 @@ GGS_bool GGS_CommaSeparatedExpressionElement::getter_isRegularExp (UNUSED_LOCATI
 
 GGS_bool GGS_CommaSeparatedExpressionElement::getter_isLetVarExp (UNUSED_LOCATION_ARGS) const {
   return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_letVarExp == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_CommaSeparatedExpressionElement::getter_isCaseExp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_caseExp == mEnum) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8054,23 +8005,6 @@ GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionEle
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration GGS_CommaSeparatedExpressionElementForGeneration::class_func_caseExp (const GGS_string & inAssociatedValue0,
-                                                                                                                       const GGS__5B_extractedAssociatedValueForGeneration_5D_ & inAssociatedValue1,
-                                                                                                                       const GGS_semanticExpressionForGeneration & inAssociatedValue2
-                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration result ;
-  result.mEnum = Enumeration::enum_caseExp ;
-  AC_GALGAS_root * p = nullptr ;
-  macroMyNew (p, GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp (inAssociatedValue0, inAssociatedValue1, inAssociatedValue2)) ;
-  EnumerationAssociatedValues * eav = nullptr ;
-  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;
-  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues
-  macroDetachSharedObject (eav) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_ GGS_CommaSeparatedExpressionElementForGeneration::getter_getRegular (UNUSED_LOCATION_ARGS) const {
   GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_ result ;
   if (mEnum == Enumeration::enum_regular) {
@@ -8137,34 +8071,11 @@ void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_op
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ GGS_CommaSeparatedExpressionElementForGeneration::getter_getCaseExp (UNUSED_LOCATION_ARGS) const {
-  GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp_3F_ result ;
-  if (mEnum == Enumeration::enum_caseExp) {
-    const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp *) mAssociatedValues.associatedValuesPointer () ;
-    result = GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp (*ptr) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_caseExp (GGS_string & out_enumConstantName,
-                                                                                       GGS__5B_extractedAssociatedValueForGeneration_5D_ & out_extractedValues,
-                                                                                       GGS_semanticExpressionForGeneration & out_exp) const {
-  const auto ptr = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_caseExp *) mAssociatedValues.associatedValuesPointer () ;
-  out_enumConstantName = ptr->mProperty_enumConstantName ;
-  out_extractedValues = ptr->mProperty_extractedValues ;
-  out_exp = ptr->mProperty_exp ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-static const char * gEnumNameArrayFor_CommaSeparatedExpressionElementForGeneration [5] = {
+static const char * gEnumNameArrayFor_CommaSeparatedExpressionElementForGeneration [4] = {
   "(not built)",
   "regular",
   "letVarExp",
-  "optionalExp",
-  "caseExp"
+  "optionalExp"
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8183,12 +8094,6 @@ GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isLetVarExp (U
 
 GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isOptionalExp (UNUSED_LOCATION_ARGS) const {
   return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_optionalExp == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isCaseExp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_caseExp == mEnum) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -15694,4 +15599,169 @@ AbstractPtrClass * cPtr_superInitInstructionForGeneration::duplicate (Compiler *
 
 const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superInitInstructionForGeneration ("superInitInstructionForGeneration",
                                                                                       & kTypeDescriptor_GALGAS_semanticInstructionForGeneration) ;
+
+//--------------------------------------------------------------------------------------------------
+// @typeMethodCallInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_typeMethodCallInstructionForGeneration::objectCompare (const GGS_typeMethodCallInstructionForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeMethodCallInstructionForGeneration::GGS_typeMethodCallInstructionForGeneration (void) :
+GGS_semanticInstructionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_typeMethodCallInstructionForGeneration GGS_typeMethodCallInstructionForGeneration::
+init_21__21__21__21_ (const GGS_lstring & in_mTypeName,
+                      const GGS_lstring & in_mMethodName,
+                      const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
+                      const GGS_bool & in_mHasCompilerArgument,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) {
+  cPtr_typeMethodCallInstructionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_typeMethodCallInstructionForGeneration (inCompiler COMMA_THERE)) ;
+  object->typeMethodCallInstructionForGeneration_init_21__21__21__21_ (in_mTypeName, in_mMethodName, in_mActualParameterList, in_mHasCompilerArgument, inCompiler) ;
+  const GGS_typeMethodCallInstructionForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_typeMethodCallInstructionForGeneration::
+typeMethodCallInstructionForGeneration_init_21__21__21__21_ (const GGS_lstring & in_mTypeName,
+                                                             const GGS_lstring & in_mMethodName,
+                                                             const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
+                                                             const GGS_bool & in_mHasCompilerArgument,
+                                                             Compiler * /* inCompiler */) {
+  mProperty_mTypeName = in_mTypeName ;
+  mProperty_mMethodName = in_mMethodName ;
+  mProperty_mActualParameterList = in_mActualParameterList ;
+  mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_typeMethodCallInstructionForGeneration::GGS_typeMethodCallInstructionForGeneration (const cPtr_typeMethodCallInstructionForGeneration * inSourcePtr) :
+GGS_semanticInstructionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_typeMethodCallInstructionForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_typeMethodCallInstructionForGeneration::readProperty_mTypeName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_typeMethodCallInstructionForGeneration * p = (cPtr_typeMethodCallInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_typeMethodCallInstructionForGeneration) ;
+    return p->mProperty_mTypeName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_typeMethodCallInstructionForGeneration::readProperty_mMethodName (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_typeMethodCallInstructionForGeneration * p = (cPtr_typeMethodCallInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_typeMethodCallInstructionForGeneration) ;
+    return p->mProperty_mMethodName ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_actualParameterForGeneration_5D_ GGS_typeMethodCallInstructionForGeneration::readProperty_mActualParameterList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_actualParameterForGeneration_5D_ () ;
+  }else{
+    cPtr_typeMethodCallInstructionForGeneration * p = (cPtr_typeMethodCallInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_typeMethodCallInstructionForGeneration) ;
+    return p->mProperty_mActualParameterList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_typeMethodCallInstructionForGeneration::readProperty_mHasCompilerArgument (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_typeMethodCallInstructionForGeneration * p = (cPtr_typeMethodCallInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_typeMethodCallInstructionForGeneration) ;
+    return p->mProperty_mHasCompilerArgument ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @typeMethodCallInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_typeMethodCallInstructionForGeneration::cPtr_typeMethodCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_semanticInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_mTypeName (),
+mProperty_mMethodName (),
+mProperty_mActualParameterList (),
+mProperty_mHasCompilerArgument () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_typeMethodCallInstructionForGeneration::cPtr_typeMethodCallInstructionForGeneration (const GGS_lstring & in_mTypeName,
+                                                                                          const GGS_lstring & in_mMethodName,
+                                                                                          const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
+                                                                                          const GGS_bool & in_mHasCompilerArgument,
+                                                                                          Compiler * inCompiler
+                                                                                          COMMA_LOCATION_ARGS) :
+cPtr_semanticInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_mTypeName (),
+mProperty_mMethodName (),
+mProperty_mActualParameterList (),
+mProperty_mHasCompilerArgument () {
+  mProperty_mTypeName = in_mTypeName ;
+  mProperty_mMethodName = in_mMethodName ;
+  mProperty_mActualParameterList = in_mActualParameterList ;
+  mProperty_mHasCompilerArgument = in_mHasCompilerArgument ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor * cPtr_typeMethodCallInstructionForGeneration::classDescriptor (void) const {
+  return & kTypeDescriptor_GALGAS_typeMethodCallInstructionForGeneration ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractPtrClass * cPtr_typeMethodCallInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_typeMethodCallInstructionForGeneration (mProperty_mTypeName, mProperty_mMethodName, mProperty_mActualParameterList, mProperty_mHasCompilerArgument, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+// @" + typeMethodCallInstructionForGeneration generic code implementation
+//--------------------------------------------------------------------------------------------------
+
+const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeMethodCallInstructionForGeneration ("typeMethodCallInstructionForGeneration",
+                                                                                           & kTypeDescriptor_GALGAS_semanticInstructionForGeneration) ;
 
