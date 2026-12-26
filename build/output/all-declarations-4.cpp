@@ -1920,7 +1920,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalSendDefaultActionAST (
                                                                                 nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @selfMutability (no associated values)
+//  Enum @selfMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfMutability::GGS_selfMutability (void) :
@@ -2062,6 +2062,22 @@ GGS_bool extensionGetter_selfIsMutable (const GGS_selfMutability & inObject,
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @selfAvailability  (with associated values)
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_selfAvailability_available final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_selfAvailability_2E_available mValue ;
+
+  public: AssociatedValues_selfAvailability_available (const GGS_unifiedTypeMapEntry & inAssociatedValue0 ,
+                                                       const GGS_selfMutability & inAssociatedValue1
+                                                       COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  mValue (GGS_selfAvailability_2E_available (inAssociatedValue0, inAssociatedValue1)) {
+  }
+
+} ;
+
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfAvailability::GGS_selfAvailability (void) :
@@ -11143,7 +11159,7 @@ GGS_string extensionGetter_subcriptSignature (const GGS__5B_functionSignatureEle
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @methodQualifier (no associated values)
+//  Enum @methodQualifier (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_methodQualifier::GGS_methodQualifier (void) :
@@ -11397,6 +11413,21 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalMethodSignatureElemen
 //  Enum @propertyInCollectionInitializationAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
+class AssociatedValues_propertyInCollectionInitializationAST_some final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_propertyInCollectionInitializationAST_2E_some mValue ;
+
+  public: AssociatedValues_propertyInCollectionInitializationAST_some (const GGS_semanticExpressionAST & inAssociatedValue0
+                                                                       COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  mValue (GGS_propertyInCollectionInitializationAST_2E_some (inAssociatedValue0)) {
+  }
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_propertyInCollectionInitializationAST::GGS_propertyInCollectionInitializationAST (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
@@ -11546,6 +11577,91 @@ GGS_string extensionGetter_initializerSignature (const GGS__5B_typedProperty_5D_
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @AccessControl  (with associated values)
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControl_protectedAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControl_2E_protectedAccess mValue ;
+
+  public: AssociatedValues_AccessControl_protectedAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                          COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  mValue (GGS_AccessControl_2E_protectedAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControl_protectedSetAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControl_2E_protectedSetAccess mValue ;
+
+  public: AssociatedValues_AccessControl_protectedSetAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                             COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (3 COMMA_THERE),
+  mValue (GGS_AccessControl_2E_protectedSetAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControl_privateAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControl_2E_privateAccess mValue ;
+
+  public: AssociatedValues_AccessControl_privateAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                        COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (4 COMMA_THERE),
+  mValue (GGS_AccessControl_2E_privateAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControl_privateSetAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControl_2E_privateSetAccess mValue ;
+
+  public: AssociatedValues_AccessControl_privateSetAccess (const GGS_unifiedTypeMapEntry & inAssociatedValue0
+                                                           COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (5 COMMA_THERE),
+  mValue (GGS_AccessControl_2E_privateSetAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControl_fileprivateAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControl_2E_fileprivateAccess mValue ;
+
+  public: AssociatedValues_AccessControl_fileprivateAccess (const GGS_location & inAssociatedValue0
+                                                            COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (6 COMMA_THERE),
+  mValue (GGS_AccessControl_2E_fileprivateAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControl_fileprivateSetAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControl_2E_fileprivateSetAccess mValue ;
+
+  public: AssociatedValues_AccessControl_fileprivateSetAccess (const GGS_location & inAssociatedValue0
+                                                               COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (7 COMMA_THERE),
+  mValue (GGS_AccessControl_2E_fileprivateSetAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl::GGS_AccessControl (void) :

@@ -12242,7 +12242,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_subExpressionNoOverflowAST ("
                                                                                & kTypeDescriptor_GALGAS_semanticExpressionAST) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @binaryOperator (no associated values)
+//  Enum @binaryOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_binaryOperator::GGS_binaryOperator (void) :
@@ -14614,7 +14614,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_tildeExpressionForGeneration 
                                                                                  & kTypeDescriptor_GALGAS_semanticExpressionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @comparison (no associated values)
+//  Enum @comparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_comparison::GGS_comparison (void) :

@@ -4232,7 +4232,7 @@ class cPtr_routineImplementationForGeneration : public cPtr_routinePrototypeDecl
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @equatableComparableExtension (no associated values)
+//   enum @equatableComparableExtension (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_equatableComparableExtension final {
@@ -4240,10 +4240,10 @@ class GGS_equatableComparableExtension final {
   public: GGS_equatableComparableExtension (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_equatable,
-    enum_comparable
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_equatable = 1,
+    enum_comparable = 2
   } ;
   
 //--------------------------------- Private properties

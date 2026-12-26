@@ -10619,6 +10619,36 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_overrideKind_5D_ ("[overr
 //  Enum @overrideKind  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
+class AssociatedValues_overrideKind_selectOverrideFirstBranch final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_overrideKind_2E_selectOverrideFirstBranch mValue ;
+
+  public: AssociatedValues_overrideKind_selectOverrideFirstBranch (const GGS_currentVarManager & inAssociatedValue0
+                                                                   COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (1 COMMA_THERE),
+  mValue (GGS_overrideKind_2E_selectOverrideFirstBranch (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_overrideKind_selectOverrideNextBranches final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_overrideKind_2E_selectOverrideNextBranches mValue ;
+
+  public: AssociatedValues_overrideKind_selectOverrideNextBranches (const GGS_currentVarManager & inAssociatedValue0 ,
+                                                                    const GGS_currentVarManager & inAssociatedValue1
+                                                                    COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  mValue (GGS_overrideKind_2E_selectOverrideNextBranches (inAssociatedValue0, inAssociatedValue1)) {
+  }
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_overrideKind::GGS_overrideKind (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
@@ -10990,6 +11020,21 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableAttributes ("loc
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @localVarValuation  (with associated values)
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_localVarValuation_declared final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_localVarValuation_2E_declared mValue ;
+
+  public: AssociatedValues_localVarValuation_declared (const GGS_bool & inAssociatedValue0
+                                                       COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  mValue (GGS_localVarValuation_2E_declared (inAssociatedValue0)) {
+  }
+
+} ;
+
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarValuation::GGS_localVarValuation (void) :
@@ -13749,6 +13794,21 @@ void extensionSetter_removeAll (GGS_unifiedTypeMap & ioObject,
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @typeDefinition  (with associated values)
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_typeDefinition_solved final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_typeDefinition_2E_solved mValue ;
+
+  public: AssociatedValues_typeDefinition_solved (const GGS_unifiedTypeDefinition & inAssociatedValue0
+                                                  COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (2 COMMA_THERE),
+  mValue (GGS_typeDefinition_2E_solved (inAssociatedValue0)) {
+  }
+
+} ;
+
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition::GGS_typeDefinition (void) :

@@ -1645,7 +1645,7 @@ class GGS_typeFeatures final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeFeatures ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @headerKind (no associated values)
+//   enum @headerKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_headerKind final {
@@ -1653,11 +1653,11 @@ class GGS_headerKind final {
   public: GGS_headerKind (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_noHeader,
-    enum_oneHeader,
-    enum_twoHeaders
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_noHeader = 1,
+    enum_oneHeader = 2,
+    enum_twoHeaders = 3
   } ;
   
 //--------------------------------- Private properties
@@ -8082,7 +8082,7 @@ class GGS_lexicalMessageMap_2E_element_3F_ {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @lexicalArgumentModeAST (no associated values)
+//   enum @lexicalArgumentModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lexicalArgumentModeAST final {
@@ -8090,10 +8090,10 @@ class GGS_lexicalArgumentModeAST final {
   public: GGS_lexicalArgumentModeAST (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_lexicalInputMode,
-    enum_lexicalInputOutputMode
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_lexicalInputMode = 1,
+    enum_lexicalInputOutputMode = 2
   } ;
   
 //--------------------------------- Private properties

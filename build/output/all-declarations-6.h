@@ -7559,7 +7559,7 @@ class cPtr_subExpressionNoOverflowAST : public cPtr_semanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @binaryOperator (no associated values)
+//   enum @binaryOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_binaryOperator final {
@@ -7567,22 +7567,22 @@ class GGS_binaryOperator final {
   public: GGS_binaryOperator (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_rightShift,
-    enum_leftShift,
-    enum_add,
-    enum_wrappingAdd,
-    enum_sub,
-    enum_wrappingSub,
-    enum_operator_5F_and,
-    enum_operator_5F_or,
-    enum_operator_5F_xor,
-    enum_wrappingMul,
-    enum_multiply_5F_operation,
-    enum_divide_5F_operation,
-    enum_wrappingDiv,
-    enum_modulo_5F_operation
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_rightShift = 1,
+    enum_leftShift = 2,
+    enum_add = 3,
+    enum_wrappingAdd = 4,
+    enum_sub = 5,
+    enum_wrappingSub = 6,
+    enum_operator_5F_and = 7,
+    enum_operator_5F_or = 8,
+    enum_operator_5F_xor = 9,
+    enum_wrappingMul = 10,
+    enum_multiply_5F_operation = 11,
+    enum_divide_5F_operation = 12,
+    enum_wrappingDiv = 13,
+    enum_modulo_5F_operation = 14
   } ;
   
 //--------------------------------- Private properties
@@ -9247,7 +9247,7 @@ class cPtr_tildeExpressionForGeneration : public cPtr_semanticExpressionForGener
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @comparison (no associated values)
+//   enum @comparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_comparison final {
@@ -9255,16 +9255,16 @@ class GGS_comparison final {
   public: GGS_comparison (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_equal,
-    enum_notEqual,
-    enum_lowerOrEqual,
-    enum_lowerThan,
-    enum_greaterOrEqual,
-    enum_greaterThan,
-    enum_sameInstance,
-    enum_differentInstances
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_equal = 1,
+    enum_notEqual = 2,
+    enum_lowerOrEqual = 3,
+    enum_lowerThan = 4,
+    enum_greaterOrEqual = 5,
+    enum_greaterThan = 6,
+    enum_sameInstance = 7,
+    enum_differentInstances = 8
   } ;
   
 //--------------------------------- Private properties

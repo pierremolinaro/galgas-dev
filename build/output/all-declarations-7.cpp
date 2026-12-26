@@ -5786,7 +5786,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineImplementationForGener
                                                                                        & kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @equatableComparableExtension (no associated values)
+//  Enum @equatableComparableExtension (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_equatableComparableExtension::GGS_equatableComparableExtension (void) :

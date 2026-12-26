@@ -2726,7 +2726,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeFeatures ("typeFeatures",
                                                                  nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @headerKind (no associated values)
+//  Enum @headerKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_headerKind::GGS_headerKind (void) :
@@ -7080,7 +7080,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualInputParameterAST_5
                                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @formalArgumentPassingModeAST (no associated values)
+//  Enum @formalArgumentPassingModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_formalArgumentPassingModeAST::GGS_formalArgumentPassingModeAST (void) :
@@ -13727,7 +13727,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap ("lexicalMe
                                                                       nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @lexicalArgumentModeAST (no associated values)
+//  Enum @lexicalArgumentModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalArgumentModeAST::GGS_lexicalArgumentModeAST (void) :
@@ -13807,7 +13807,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalArgumentModeAST ("lexi
                                                                            nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @lexicalTypeEnum (no associated values)
+//  Enum @lexicalTypeEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_lexicalTypeEnum::GGS_lexicalTypeEnum (void) :

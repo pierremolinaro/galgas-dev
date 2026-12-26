@@ -770,10 +770,10 @@ class GGS_unifiedTypeMapEntry final {
   public: GGS_unifiedTypeMapEntry (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_null,
-    enum_element
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_null = 1,
+    enum_element = 2
   } ;
   
 //--------------------------------- Private properties
@@ -1638,12 +1638,12 @@ class GGS_fixitElementAST final {
   public: GGS_fixitElementAST (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_fixItRemove,
-    enum_fixItReplace,
-    enum_fixItInsertAfter,
-    enum_fixItInsertBefore
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_fixItRemove = 1,
+    enum_fixItReplace = 2,
+    enum_fixItInsertAfter = 3,
+    enum_fixItInsertBefore = 4
   } ;
   
 //--------------------------------- Private properties
@@ -2528,12 +2528,12 @@ class GGS_fixitElementForGeneration final {
   public: GGS_fixitElementForGeneration (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_fixItRemove,
-    enum_fixItReplace,
-    enum_fixItInsertBefore,
-    enum_fixItInsertAfter
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_fixItRemove = 1,
+    enum_fixItReplace = 2,
+    enum_fixItInsertBefore = 3,
+    enum_fixItInsertAfter = 4
   } ;
   
 //--------------------------------- Private properties
@@ -3492,7 +3492,7 @@ class GGS__5B_formalParameterSignatureElement_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterSignatureElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @formalArgumentPassingModeAST (no associated values)
+//   enum @formalArgumentPassingModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_formalArgumentPassingModeAST final {
@@ -3500,12 +3500,12 @@ class GGS_formalArgumentPassingModeAST final {
   public: GGS_formalArgumentPassingModeAST (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_argumentVarIn,
-    enum_argumentOut,
-    enum_argumentInOut,
-    enum_argumentConstantIn
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_argumentVarIn = 1,
+    enum_argumentOut = 2,
+    enum_argumentInOut = 3,
+    enum_argumentConstantIn = 4
   } ;
   
 //--------------------------------- Private properties
@@ -3761,7 +3761,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @opAssignmentOperator (no associated values)
+//   enum @opAssignmentOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_opAssignmentOperator final {
@@ -3769,15 +3769,15 @@ class GGS_opAssignmentOperator final {
   public: GGS_opAssignmentOperator (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_andAssign,
-    enum_orAssign,
-    enum_xorAssign,
-    enum_plusAssign,
-    enum_minusAssign,
-    enum_mulAssign,
-    enum_divAssign
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_andAssign = 1,
+    enum_orAssign = 2,
+    enum_xorAssign = 3,
+    enum_plusAssign = 4,
+    enum_minusAssign = 5,
+    enum_mulAssign = 6,
+    enum_divAssign = 7
   } ;
   
 //--------------------------------- Private properties
@@ -4328,10 +4328,10 @@ class GGS_selfAvailability final {
   public: GGS_selfAvailability (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_none,
-    enum_available
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_none = 1,
+    enum_available = 2
   } ;
   
 //--------------------------------- Private properties
@@ -9310,7 +9310,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @methodKind (no associated values)
+//   enum @methodKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_methodKind final {
@@ -9318,10 +9318,10 @@ class GGS_methodKind final {
   public: GGS_methodKind (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_definedAsMember,
-    enum_definedAsExtension
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_definedAsMember = 1,
+    enum_definedAsExtension = 2
   } ;
   
 //--------------------------------- Private properties
@@ -9562,10 +9562,10 @@ class GGS_CommaSeparatedExpressionElement final {
   public: GGS_CommaSeparatedExpressionElement (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_regularExp,
-    enum_letVarExp
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_regularExp = 1,
+    enum_letVarExp = 2
   } ;
   
 //--------------------------------- Private properties
@@ -10139,11 +10139,11 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
   public: GGS_CommaSeparatedExpressionElementForGeneration (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_regular,
-    enum_letVarExp,
-    enum_optionalExp
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_regular = 1,
+    enum_letVarExp = 2,
+    enum_optionalExp = 3
   } ;
   
 //--------------------------------- Private properties
@@ -14336,11 +14336,11 @@ class GGS_assignmentSupplementAST final {
   public: GGS_assignmentSupplementAST (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_none,
-    enum_property,
-    enum_subcript
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_none = 1,
+    enum_property = 2,
+    enum_subcript = 3
   } ;
   
 //--------------------------------- Private properties
@@ -15471,113 +15471,6 @@ class cPtr_superInitInstructionForGeneration : public cPtr_semanticInstructionFo
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@superInitInstructionForGeneration" ; }
-
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @typeMethodCallInstructionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_typeMethodCallInstructionForGeneration : public GGS_semanticInstructionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_typeMethodCallInstructionForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_typeMethodCallInstructionForGeneration (const class cPtr_typeMethodCallInstructionForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_lstring readProperty_mTypeName (void) const ;
-
-  public: class GGS_lstring readProperty_mMethodName (void) const ;
-
-  public: class GGS__5B_actualParameterForGeneration_5D_ readProperty_mActualParameterList (void) const ;
-
-  public: class GGS_bool readProperty_mHasCompilerArgument (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_typeMethodCallInstructionForGeneration init_21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                  const class GGS_lstring & inOperand1,
-                                                                                  const class GGS__5B_actualParameterForGeneration_5D_ & inOperand2,
-                                                                                  const class GGS_bool & inOperand3,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_typeMethodCallInstructionForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeMethodCallInstructionForGeneration ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @typeMethodCallInstructionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_typeMethodCallInstructionForGeneration : public cPtr_semanticInstructionForGeneration {
-
-//--------------------------------- Initializers
-  public: void typeMethodCallInstructionForGeneration_init_21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                            const class GGS_lstring & inOperand1,
-                                                                            const class GGS__5B_actualParameterForGeneration_5D_ & inOperand2,
-                                                                            const class GGS_bool & inOperand3,
-                                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc generateInstruction
-  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
-           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
-           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
-           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
-           class GGS_string & arg_ioGeneratedCode,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-  public: GGS_lstring mProperty_mTypeName ;
-  public: GGS_lstring mProperty_mMethodName ;
-  public: GGS__5B_actualParameterForGeneration_5D_ mProperty_mActualParameterList ;
-  public: GGS_bool mProperty_mHasCompilerArgument ;
-
-
-//--- Default constructor
-  public: cPtr_typeMethodCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_typeMethodCallInstructionForGeneration (const GGS_lstring & in_mTypeName,
-                                                       const GGS_lstring & in_mMethodName,
-                                                       const GGS__5B_actualParameterForGeneration_5D_ & in_mActualParameterList,
-                                                       const GGS_bool & in_mHasCompilerArgument,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@typeMethodCallInstructionForGeneration" ; }
 
 //--- Attribute accessors
 //--- Class descriptor

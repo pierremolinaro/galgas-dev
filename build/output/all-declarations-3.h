@@ -10782,15 +10782,15 @@ class GGS_AccessControlAST final {
   public: GGS_AccessControlAST (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_publicAccess,
-    enum_protectedAccess,
-    enum_protectedSetAccess,
-    enum_privateAccess,
-    enum_privateSetAccess,
-    enum_fileprivateAccess,
-    enum_fileprivateSetAccess
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_publicAccess = 1,
+    enum_protectedAccess = 2,
+    enum_protectedSetAccess = 3,
+    enum_privateAccess = 4,
+    enum_privateSetAccess = 5,
+    enum_fileprivateAccess = 6,
+    enum_fileprivateSetAccess = 7
   } ;
   
 //--------------------------------- Private properties
@@ -10876,7 +10876,7 @@ class GGS_AccessControlAST final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @propertyMutability (no associated values)
+//   enum @propertyMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_propertyMutability final {
@@ -10884,10 +10884,10 @@ class GGS_propertyMutability final {
   public: GGS_propertyMutability (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_constantProperty,
-    enum_mutableProperty
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_constantProperty = 1,
+    enum_mutableProperty = 2
   } ;
   
 //--------------------------------- Private properties

@@ -1370,7 +1370,7 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @structComparison (no associated values)
+//   enum @structComparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_structComparison final {
@@ -1378,11 +1378,11 @@ class GGS_structComparison final {
   public: GGS_structComparison (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_none,
-    enum_equatable,
-    enum_comparable
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_none = 1,
+    enum_equatable = 2,
+    enum_comparable = 3
   } ;
   
 //--------------------------------- Private properties

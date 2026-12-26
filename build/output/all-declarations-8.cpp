@@ -3,6 +3,35 @@
 //  Enum @AccessControlAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
+class AssociatedValues_AccessControlAST_fileprivateAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControlAST_2E_fileprivateAccess mValue ;
+
+  public: AssociatedValues_AccessControlAST_fileprivateAccess (const GGS_location & inAssociatedValue0
+                                                               COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (6 COMMA_THERE),
+  mValue (GGS_AccessControlAST_2E_fileprivateAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_AccessControlAST_fileprivateSetAccess final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_AccessControlAST_2E_fileprivateSetAccess mValue ;
+
+  public: AssociatedValues_AccessControlAST_fileprivateSetAccess (const GGS_location & inAssociatedValue0
+                                                                  COMMA_LOCATION_ARGS) :
+  EnumerationWithAssociatedValuesPtr (7 COMMA_THERE),
+  mValue (GGS_AccessControlAST_2E_fileprivateSetAccess (inAssociatedValue0)) {
+  }
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_AccessControlAST::GGS_AccessControlAST (void) :
 mAssociatedValues (),
 mEnum (Enumeration::invalid) {
@@ -2639,7 +2668,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dictionaryTypeForGeneration (
                                                                                 & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @structComparison (no associated values)
+//  Enum @structComparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_structComparison::GGS_structComparison (void) :
@@ -3102,7 +3131,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structTypeForGeneration ("str
                                                                             & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @propertyMutability (no associated values)
+//  Enum @propertyMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyMutability::GGS_propertyMutability (void) :

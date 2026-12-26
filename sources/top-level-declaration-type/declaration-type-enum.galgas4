@@ -491,7 +491,7 @@ private func enumTypeHeader1NoAssociatedValues (?@string TYPE_IDENTIFIER,
                                                 ?[@enumConstantForGeneration] CONSTANT_LIST) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   enum @#(!TYPE_IDENTIFIER)# (no associated values)
+//   enum @#(!TYPE_IDENTIFIER)# (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!TYPE_IDENTIFIER)# final {
@@ -499,10 +499,10 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid#(
-    for cst in CONSTANT_LIST do
-      )#,\n    enum_#(!cst.name.identifierRepresentation
+  public: enum class Enumeration : uint32_t {
+    invalid = 0#(
+    for cst in CONSTANT_LIST do (IDX)
+      )#,\n    enum_#(!cst.name.identifierRepresentation)# = #(!(IDX + 1).string
     end
 )#
   } ;
@@ -534,7 +534,7 @@ private func enumTypeSpecificImplementationNoAssociatedValues (@string TYPE_NAME
                                              ?@bool GENERATE_COMPARISON) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Enum @#(!TYPE_NAME)# (no associated values)
+//  Enum @#(!TYPE_NAME)# (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
@@ -622,10 +622,10 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid#(
-    for cst in CONSTANT_LIST do
-      )#,\n    enum_#(!cst.name.identifierRepresentation
+  public: enum class Enumeration : uint32_t {
+    invalid = 0#(
+    for cst in CONSTANT_LIST do (IDX)
+      )#,\n    enum_#(!cst.name.identifierRepresentation)# = #(!(IDX + 1).string
     end
 )#
   } ;
@@ -673,6 +673,53 @@ private func enumTypeSpecificImplementationWithAssociatedValues (@string TYPE_NA
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Enum @#(!TYPE_NAME)#  (with associated values)
+#(
+for cst in CONSTANT_LIST do (CST_IDX)
+  if cst.associatedValueTypeList.count > 0 then
+)#//--------------------------------------------------------------------------------------------------
+
+class AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# final : EnumerationWithAssociatedValuesPtr {
+
+  public: const GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# mValue ;
+
+  public: AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# (#(?^
+    for associatedValue in cst.associatedValueTypeList
+    do (idx) )#const GGS_#(!associatedValue.type.identifierRepresentation)# & inAssociatedValue#(!idx.string
+    between )# ,\n#(!^
+    end
+    )#\n#(!^)#COMMA_LOCATION_ARGS#(
+)#) :
+  EnumerationWithAssociatedValuesPtr (#(!(CST_IDX + 1).string)# COMMA_THERE),
+  mValue (GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# (#(
+    for * in cst.associatedValueTypeList
+    do (idx) )#inAssociatedValue#(!idx.string
+    between )#, #(
+    end
+)#)) {\n#(
+//  )#  GGS_#(!TYPE_IDENTIFIER)# result ;\n#(
+//  )#  result.mEnum = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;\n#(
+//  if cst.associatedValueTypeList.count > 0 then
+//    )#  AC_GALGAS_root * p = nullptr ;\n#(
+//    )#  macroMyNew (p, GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)# (#(
+//    for * in cst.associatedValueTypeList
+//    do (idx) )#inAssociatedValue#(!idx.string
+//    between )#, #(
+//    end
+//    )#)) ;\n#(
+//    )#  EnumerationAssociatedValues * eav = nullptr ;\n#(
+//    )#  macroMyNew (eav, EnumerationAssociatedValues (p COMMA_HERE)) ;\n#(
+//    )#  result.mAssociatedValues.assignPointer (eav) ; // Ownership is transfered to mAssociatedValues\n#(
+//    )#  macroDetachSharedObject (eav) ;\n#(
+//  end
+//  )#  return result ;\n#(
+)#  }
+
+} ;
+
+#(
+  end
+end
+)#
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :

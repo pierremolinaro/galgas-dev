@@ -5208,11 +5208,11 @@ class GGS_overrideKind final {
   public: GGS_overrideKind (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_selectOverrideFirstBranch,
-    enum_selectOverrideNextBranches,
-    enum_repeatOverride
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_selectOverrideFirstBranch = 1,
+    enum_selectOverrideNextBranches = 2,
+    enum_repeatOverride = 3
   } ;
   
 //--------------------------------- Private properties
@@ -5663,13 +5663,13 @@ class GGS_localVarValuation final {
   public: GGS_localVarValuation (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_invalid,
-    enum_declared,
-    enum_initialized,
-    enum_read,
-    enum_mutated
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_invalid = 1,
+    enum_declared = 2,
+    enum_initialized = 3,
+    enum_read = 4,
+    enum_mutated = 5
   } ;
   
 //--------------------------------- Private properties
@@ -6448,10 +6448,10 @@ class GGS_typeDefinition final {
   public: GGS_typeDefinition (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_unsolved,
-    enum_solved
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_unsolved = 1,
+    enum_solved = 2
   } ;
   
 //--------------------------------- Private properties

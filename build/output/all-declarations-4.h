@@ -1074,7 +1074,7 @@ class cPtr_lexicalSendDefaultActionAST : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @selfMutability (no associated values)
+//   enum @selfMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_selfMutability final {
@@ -1082,12 +1082,12 @@ class GGS_selfMutability final {
   public: GGS_selfMutability (void) ;
 
 //--------------------------------- Enumeration
-  public: enum class Enumeration {
-    invalid,
-    enum_none,
-    enum_propertiesAreMutableSelfIsNot,
-    enum_selfAndPropertiesAreMutable,
-    enum_initializer
+  public: enum class Enumeration : uint32_t {
+    invalid = 0,
+    enum_none = 1,
+    enum_propertiesAreMutableSelfIsNot = 2,
+    enum_selfAndPropertiesAreMutable = 3,
+    enum_initializer = 4
   } ;
   
 //--------------------------------- Private properties
