@@ -262,9 +262,9 @@ final class @asCastingInExpressionForGeneration : @semanticExpressionForGenerati
       + receiverExpression + ".ptr () ;\n"
       + "}else{\n"
     !?ioGeneratedCode.incIndentation (2)
-    ioGeneratedCode += gCompilerCppName + "->castError (\""
+    ioGeneratedCode += gCompilerCppName + "->castError (\"@"
       + self.mTypeName.identifierRepresentation
-      + "\", " + receiverExpression + ".ptr ()->classDescriptor ()"
+      + "\", " + receiverExpression + ".ptr ()->internalDescription ()"
       + self.mLocation.commaSourceFile + ") ;\n"
     !?ioGeneratedCode.decIndentation (2)
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)

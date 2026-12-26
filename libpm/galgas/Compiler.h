@@ -166,7 +166,7 @@ class Compiler : public SharedObject {
 
 //--- Cast error
   public: void castError (const String & inTargetTypeName,
-                          const GALGAS_TypeDescriptor * inObjectDynamicTypeDescriptor
+                          const String & inSourceTypeName
                           COMMA_LOCATION_ARGS) ;
 
 //--- File read logging

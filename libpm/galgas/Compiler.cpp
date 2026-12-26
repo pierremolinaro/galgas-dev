@@ -247,11 +247,11 @@ void Compiler::loopRunTimeVariantError (LOCATION_ARGS) {
 //--------------------------------------------------------------------------------------------------
 
 void Compiler::castError (const String & inTargetTypeName,
-                          const GALGAS_TypeDescriptor * inObjectDynamicTypeDescriptor
+                          const String & inSourceTypeName
                           COMMA_LOCATION_ARGS) {
-  String m = "cannot cast an @" ;
-  m.appendString (inObjectDynamicTypeDescriptor->mGalgasTypeName) ;
-  m.appendCString (" to an @") ;
+  String m = "cannot cast an " ;
+  m.appendString (inSourceTypeName) ;
+  m.appendCString (" to an ") ;
   m.appendString (inTargetTypeName) ;
   onTheFlyRunTimeError (m COMMA_THERE) ;
 }

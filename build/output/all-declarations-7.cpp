@@ -22502,11 +22502,11 @@ const char * gWrapperFileContent_113_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "void Compiler::castError (const String & inTargetTypeName,\n"
-  "                          const GALGAS_TypeDescriptor * inObjectDynamicTypeDescriptor\n"
+  "                          const String & inSourceTypeName\n"
   "                          COMMA_LOCATION_ARGS) {\n"
-  "  String m = \"cannot cast an @\" ;\n"
-  "  m.appendString (inObjectDynamicTypeDescriptor->mGalgasTypeName) ;\n"
-  "  m.appendCString (\" to an @\") ;\n"
+  "  String m = \"cannot cast an \" ;\n"
+  "  m.appendString (inSourceTypeName) ;\n"
+  "  m.appendCString (\" to an \") ;\n"
   "  m.appendString (inTargetTypeName) ;\n"
   "  onTheFlyRunTimeError (m COMMA_THERE) ;\n"
   "}\n"
@@ -22989,7 +22989,7 @@ const RegularFileWrapper gWrapperFile_113_libpmFileWrapper (
   "Compiler.cpp",
   "cpp",
   true, // Text file
- 28981, // Text length
+ 28921, // Text length
   gWrapperFileContent_113_libpmFileWrapper
 ) ;
 
@@ -23164,7 +23164,7 @@ const char * gWrapperFileContent_111_libpmFileWrapper =
   "\n"
   "//--- Cast error\n"
   "  public: void castError (const String & inTargetTypeName,\n"
-  "                          const GALGAS_TypeDescriptor * inObjectDynamicTypeDescriptor\n"
+  "                          const String & inSourceTypeName\n"
   "                          COMMA_LOCATION_ARGS) ;\n"
   "\n"
   "//--- File read logging\n"
@@ -23210,7 +23210,7 @@ const RegularFileWrapper gWrapperFile_111_libpmFileWrapper (
   "Compiler.h",
   "h",
   true, // Text file
- 9027, // Text length
+ 8999, // Text length
   gWrapperFileContent_111_libpmFileWrapper
 ) ;
 
