@@ -4580,8 +4580,6 @@ GGS_string function_codeblocks_5F_project (const GGS_string & constinArgument_PR
   str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/LexiqueIntrospection.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
-  str0.appendCString ("/galgas/AC_GALGAS_root.cpp\" />\n   <Unit filename=\"") ;
-  str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/AC_GALGAS_reference_class.cpp\" />\n   <Unit filename=\"") ;
   str0.plusAssignOperation (constinArgument_LIBPM_5F_PATH, inCompiler COMMA_HERE) ;
   str0.appendCString ("/galgas/AbstractPtrClass.cpp\" />\n   <Unit filename=\"") ;
@@ -7857,5 +7855,32 @@ void cPtr_orShortExpressionAST::method_enterExpressionInSemanticContext (GGS_uni
   callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mLeftExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 172)) ;
   const GGS_orShortExpressionAST temp_1 = this ;
   callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_1.readProperty_mRightExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 173)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @orShortExpressionAST.analyzeSemanticExpression
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_orShortExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
+                                                                  GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
+                                                                  const GGS_unifiedTypeMapEntry constinArgument_inInferenceType,
+                                                                  const GGS_analysisContext constinArgument_inAnalysisContext,
+                                                                  GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                                  GGS_localVarManager & ioArgument_ioVariableMap,
+                                                                  GGS_semanticExpressionForGeneration & outArgument_outExpression,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_semanticExpressionForGeneration var_leftExpression_7994 ;
+  const GGS_orShortExpressionAST temp_0 = this ;
+  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mLeftExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inInferenceType, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_leftExpression_7994, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 187)) ;
+  GGS_semanticExpressionForGeneration var_rightExpression_8336 ;
+  const GGS_orShortExpressionAST temp_1 = this ;
+  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_1.readProperty_mRightExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, var_leftExpression_7994.readProperty_mResultType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_rightExpression_8336, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 197)) ;
+  {
+  const GGS_orShortExpressionAST temp_2 = this ;
+  routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (extensionGetter_definition (var_leftExpression_7994.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 208)).readProperty_features ().getter_contains (GGS_typeFeatures::class_func_infixOrOperator (SOURCE_FILE ("expression-or.galgas4", 208)) COMMA_SOURCE_FILE ("expression-or.galgas4", 208)), GGS_string ("|"), temp_2.readProperty_mOperatorLocation (), var_leftExpression_7994, var_rightExpression_8336, inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 207)) ;
+  }
+  const GGS_orShortExpressionAST temp_3 = this ;
+  outArgument_outExpression = GGS_orShortExpressionForGeneration::init_21__21__21__21_ (var_leftExpression_7994.readProperty_mResultType (), temp_3.readProperty_mOperatorLocation (), var_leftExpression_7994, var_rightExpression_8336, inCompiler COMMA_HERE) ;
 }
 

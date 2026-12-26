@@ -704,8 +704,7 @@ class AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation
 #(
   end
 end
-)#
-//--------------------------------------------------------------------------------------------------
+)#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
 mEnumerationValue (Enumeration::invalid),
@@ -723,10 +722,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#& GGS_#(!TYPE_IDENTIFIER)#::operator = (const GGS_#(!TYPE_IDENTIFIER)# & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -852,7 +849,7 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
     }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (enumValue ()) {\n#(
+      switch (mEnumerationValue) {\n#(
 for cst in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
 )#      case Enumeration::enum_#(!cst.name.identifierRepresentation)#: {\n#(

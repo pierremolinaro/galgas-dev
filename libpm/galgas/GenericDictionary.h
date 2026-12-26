@@ -472,7 +472,7 @@ template <typename KEY, typename VALUE> class GenericDictionaryRoot final : publ
 //  GenericDictionary
 //--------------------------------------------------------------------------------------------------
 
-template <typename KEY, typename VALUE> class GenericDictionary : public AC_GALGAS_root {
+template <typename KEY, typename VALUE> class GenericDictionary {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -508,7 +508,7 @@ template <typename KEY, typename VALUE> class GenericDictionary : public AC_GALG
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public: void drop (void)  {
+  public: inline void drop (void)  {
     mSharedRoot.setToNil () ;
   }
 

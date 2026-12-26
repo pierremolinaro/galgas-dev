@@ -2157,7 +2157,6 @@ class AssociatedValues_selfAvailability_available final : public SharedObject {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfAvailability::GGS_selfAvailability (void) :
@@ -2176,10 +2175,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfAvailability& GGS_selfAvailability::operator = (const GGS_selfAvailability & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -2287,7 +2284,7 @@ ComparisonResult GGS_selfAvailability::objectCompare (const GGS_selfAvailability
     }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (enumValue ()) {
+      switch (mEnumerationValue) {
       case Enumeration::enum_available: {
         const auto leftPtr = (const AssociatedValues_selfAvailability_available *) mAssociatedValuesPtr ;
         const auto rightPtr = (const AssociatedValues_selfAvailability_available *) inOperand.mAssociatedValuesPtr ;
@@ -11539,7 +11536,6 @@ class AssociatedValues_propertyInCollectionInitializationAST_some final : public
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyInCollectionInitializationAST::GGS_propertyInCollectionInitializationAST (void) :
@@ -11558,10 +11554,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyInCollectionInitializationAST& GGS_propertyInCollectionInitializationAST::operator = (const GGS_propertyInCollectionInitializationAST & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -11666,7 +11660,7 @@ ComparisonResult GGS_propertyInCollectionInitializationAST::objectCompare (const
     }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (enumValue ()) {
+      switch (mEnumerationValue) {
       case Enumeration::enum_some: {
         const auto leftPtr = (const AssociatedValues_propertyInCollectionInitializationAST_some *) mAssociatedValuesPtr ;
         const auto rightPtr = (const AssociatedValues_propertyInCollectionInitializationAST_some *) inOperand.mAssociatedValuesPtr ;
@@ -11809,7 +11803,6 @@ class AssociatedValues_AccessControl_fileprivateSetAccess final : public SharedO
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl::GGS_AccessControl (void) :
@@ -11828,10 +11821,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl& GGS_AccessControl::operator = (const GGS_AccessControl & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 

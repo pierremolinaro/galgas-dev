@@ -405,7 +405,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_terminalSymbolsMapForG
 // Phase 1: @syntaxRuleLabelAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_syntaxRuleLabelAST final : public AC_GALGAS_root {
+class GGS_syntaxRuleLabelAST final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mLabelName ;
   public: inline GGS_lstring readProperty_mLabelName (void) const {
@@ -433,8 +433,8 @@ class GGS_syntaxRuleLabelAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_syntaxRuleLabelAST (void) ;
@@ -654,7 +654,7 @@ class cPtr_galgas_33_SyntaxComponentAST : public cPtr_semanticDeclarationAST {
 // Phase 1: @lexicalRoutineFormalArgumentAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalRoutineFormalArgumentAST final : public AC_GALGAS_root {
+class GGS_lexicalRoutineFormalArgumentAST final {
 //--------------------------------- Properties
   public: GGS_lexicalArgumentModeAST mProperty_mLexicalFormalArgumentMode ;
   public: inline GGS_lexicalArgumentModeAST readProperty_mLexicalFormalArgumentMode (void) const {
@@ -672,8 +672,8 @@ class GGS_lexicalRoutineFormalArgumentAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lexicalRoutineFormalArgumentAST (void) ;
@@ -923,7 +923,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_nonterminalSymbolLabel
 // Phase 1: @nonTerminalSymbolMapForGrammarAnalysis.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element final : public AC_GALGAS_root {
+class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -941,8 +941,8 @@ class GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element final : public AC_GA
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_nonTerminalSymbolMapForGrammarAnalysis_2E_element (void) ;
@@ -1780,7 +1780,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbo
 // Phase 1: @unusedNonTerminalSymbolMapForGrammarAnalysis.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element final : public AC_GALGAS_root {
+class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -1793,8 +1793,8 @@ class GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element final : public
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_unusedNonTerminalSymbolMapForGrammarAnalysis_2E_element (void) ;
@@ -1920,7 +1920,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_unusedNonTerminalSymbo
 // Phase 1: @nonterminalSymbolLabelMapForGrammarAnalysis.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element final : public AC_GALGAS_root {
+class GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -1933,8 +1933,8 @@ class GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element final : public 
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_nonterminalSymbolLabelMapForGrammarAnalysis_2E_element (void) ;
@@ -2210,7 +2210,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_repeatInstructionForGr
 // Phase 1: @terminalSymbolsMapForGrammarAnalysis.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_terminalSymbolsMapForGrammarAnalysis_2E_element final : public AC_GALGAS_root {
+class GGS_terminalSymbolsMapForGrammarAnalysis_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -2223,8 +2223,8 @@ class GGS_terminalSymbolsMapForGrammarAnalysis_2E_element final : public AC_GALG
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_terminalSymbolsMapForGrammarAnalysis_2E_element (void) ;
@@ -2937,7 +2937,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_collectionValueEle
 // Phase 1: @collectionValueElementAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_collectionValueElementAST final : public AC_GALGAS_root {
+class GGS_collectionValueElementAST final {
 //--------------------------------- Properties
   public: GGS_semanticExpressionAST mProperty_mExpression ;
   public: inline GGS_semanticExpressionAST readProperty_mExpression (void) const {
@@ -2950,8 +2950,8 @@ class GGS_collectionValueElementAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_collectionValueElementAST (void) ;

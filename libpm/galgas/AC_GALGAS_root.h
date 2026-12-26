@@ -45,23 +45,6 @@ class GALGAS_TypeDescriptor ;
 #endif
 
 //--------------------------------------------------------------------------------------------------
-//   AC_GALGAS_root                                                                              
-//--------------------------------------------------------------------------------------------------
-
-class AC_GALGAS_root {
-//--- Default constructor
-  public: inline AC_GALGAS_root (void) {}
-
-//--- Destructor
-  public: inline virtual ~ AC_GALGAS_root (void) {}
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const = 0 ;
-  
-  public: virtual void drop (void) = 0 ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
 
 enum class OptionalState {
   invalid, isNil, valuated

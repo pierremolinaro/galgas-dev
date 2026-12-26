@@ -5,8 +5,35 @@
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
+//   SOURCE FILE                                                                                 
+//--------------------------------------------------------------------------------------------------
 
-#include "AC_GALGAS_root.h"
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  #define SOURCE_FILE(file,line) file, line
+  #define COMMA_SOURCE_FILE(file,line) , SOURCE_FILE(file,line)
+#else
+  #define SOURCE_FILE(file,line)
+  #define COMMA_SOURCE_FILE(file,line)
+#endif
+
+//--------------------------------------------------------------------------------------------------
+//   VIRTUAL_IN_DEBUG
+//--------------------------------------------------------------------------------------------------
+
+#ifndef DO_NOT_GENERATE_CHECKINGS
+  #define VIRTUAL_IN_DEBUG virtual
+#else
+  #define VIRTUAL_IN_DEBUG
+#endif
+
+//--------------------------------------------------------------------------------------------------
+
+enum class OptionalState {
+  invalid, isNil, valuated
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
 #include "GALGAS_TypeDescriptor.h"
 #include "ComparisonResult.h"
 #include "ComparisonKind.h"
@@ -2009,14 +2036,14 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_f_36__34_ ;
 //   filewrapper GGS_filewrapper
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapper final : public AC_GALGAS_root {
+class GGS_filewrapper final {
 //--------------------------------- Private data members
   private: const DirectoryWrapper * mRootDirectoryPtr ;
   private: String mCurrentDirectory ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return nullptr != mRootDirectoryPtr ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mRootDirectoryPtr = nullptr ; }
+  public: inline bool isValid (void) const { return nullptr != mRootDirectoryPtr ; }
+  public: inline void drop (void) { mRootDirectoryPtr = nullptr ; }
 
 //--------------------------------- Default constructor
   public: GGS_filewrapper (void) ;
@@ -3639,7 +3666,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D_ ;
 // Phase 1: @lstring struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lstring final : public AC_GALGAS_root {
+class GGS_lstring final {
 //--------------------------------- Properties
   public: GGS_string mProperty_string ;
   public: inline GGS_string readProperty_string (void) const {
@@ -3652,8 +3679,8 @@ class GGS_lstring final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lstring (void) ;
@@ -4070,7 +4097,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_u_33__32__5D_ ;
 // Phase 1: @lbool struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lbool final : public AC_GALGAS_root {
+class GGS_lbool final {
 //--------------------------------- Properties
   public: GGS_bool mProperty_bool ;
   public: inline GGS_bool readProperty_bool (void) const {
@@ -4083,8 +4110,8 @@ class GGS_lbool final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lbool (void) ;
@@ -4147,7 +4174,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbool ;
 // Phase 1: @lbigint struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lbigint final : public AC_GALGAS_root {
+class GGS_lbigint final {
 //--------------------------------- Properties
   public: GGS_bigint mProperty_bigint ;
   public: inline GGS_bigint readProperty_bigint (void) const {
@@ -4160,8 +4187,8 @@ class GGS_lbigint final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lbigint (void) ;
@@ -4224,7 +4251,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lbigint ;
 // Phase 1: @lchar struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lchar final : public AC_GALGAS_root {
+class GGS_lchar final {
 //--------------------------------- Properties
   public: GGS_char mProperty_char ;
   public: inline GGS_char readProperty_char (void) const {
@@ -4237,8 +4264,8 @@ class GGS_lchar final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lchar (void) ;
@@ -4301,7 +4328,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lchar ;
 // Phase 1: @lf64 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lf_36__34_ final : public AC_GALGAS_root {
+class GGS_lf_36__34_ final {
 //--------------------------------- Properties
   public: GGS_f_36__34_ mProperty_f_36__34_ ;
   public: inline GGS_f_36__34_ readProperty_f_36__34_ (void) const {
@@ -4314,8 +4341,8 @@ class GGS_lf_36__34_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lf_36__34_ (void) ;
@@ -4378,7 +4405,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lf_36__34_ ;
 // Phase 1: @ls32 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ls_33__32_ final : public AC_GALGAS_root {
+class GGS_ls_33__32_ final {
 //--------------------------------- Properties
   public: GGS_s_33__32_ mProperty_s_33__32_ ;
   public: inline GGS_s_33__32_ readProperty_s_33__32_ (void) const {
@@ -4391,8 +4418,8 @@ class GGS_ls_33__32_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_ls_33__32_ (void) ;
@@ -4455,7 +4482,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_33__32_ ;
 // Phase 1: @ls64 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_ls_36__34_ final : public AC_GALGAS_root {
+class GGS_ls_36__34_ final {
 //--------------------------------- Properties
   public: GGS_s_36__34_ mProperty_s_36__34_ ;
   public: inline GGS_s_36__34_ readProperty_s_36__34_ (void) const {
@@ -4468,8 +4495,8 @@ class GGS_ls_36__34_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_ls_36__34_ (void) ;
@@ -4532,7 +4559,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ls_36__34_ ;
 // Phase 1: @lu32 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lu_33__32_ final : public AC_GALGAS_root {
+class GGS_lu_33__32_ final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_u_33__32_ ;
   public: inline GGS_u_33__32_ readProperty_u_33__32_ (void) const {
@@ -4545,8 +4572,8 @@ class GGS_lu_33__32_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lu_33__32_ (void) ;
@@ -4609,7 +4636,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_33__32_ ;
 // Phase 1: @lu64 struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lu_36__34_ final : public AC_GALGAS_root {
+class GGS_lu_36__34_ final {
 //--------------------------------- Properties
   public: GGS_u_36__34_ mProperty_u_36__34_ ;
   public: inline GGS_u_36__34_ readProperty_u_36__34_ (void) const {
@@ -4622,8 +4649,8 @@ class GGS_lu_36__34_ final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lu_36__34_ (void) ;
@@ -4686,7 +4713,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lu_36__34_ ;
 // Phase 1: @range struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_range final : public AC_GALGAS_root {
+class GGS_range final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_start ;
   public: inline GGS_u_33__32_ readProperty_start (void) const {
@@ -4699,8 +4726,8 @@ class GGS_range final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_range (void) ;
@@ -5024,7 +5051,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bigint_3F_ ;
 // Phase 1: @stringString struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringString final : public AC_GALGAS_root {
+class GGS_stringString final {
 //--------------------------------- Properties
   public: GGS_string mProperty_left ;
   public: inline GGS_string readProperty_left (void) const {
@@ -5037,8 +5064,8 @@ class GGS_stringString final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_stringString (void) ;

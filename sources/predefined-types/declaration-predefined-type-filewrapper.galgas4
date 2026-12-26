@@ -38,14 +38,14 @@ final class @filewrapperPredefinedTypeAST : @predefinedTypeAST {
 //   filewrapper GGS_filewrapper
 //--------------------------------------------------------------------------------------------------
 
-class GGS_filewrapper final : public AC_GALGAS_root {
+class GGS_filewrapper final {
 //--------------------------------- Private data members
   private: const DirectoryWrapper * mRootDirectoryPtr ;
   private: String mCurrentDirectory ;
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override { return nullptr != mRootDirectoryPtr ; }
-  public: VIRTUAL_IN_DEBUG inline void drop (void) override { mRootDirectoryPtr = nullptr ; }
+  public: inline bool isValid (void) const { return nullptr != mRootDirectoryPtr ; }
+  public: inline void drop (void) { mRootDirectoryPtr = nullptr ; }
 
 //--------------------------------- Default constructor
   public: GGS_filewrapper (void) ;

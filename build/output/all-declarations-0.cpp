@@ -1373,7 +1373,6 @@ class AssociatedValues_unifiedTypeMapEntry_element final : public SharedObject {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry::GGS_unifiedTypeMapEntry (void) :
@@ -1392,10 +1391,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry& GGS_unifiedTypeMapEntry::operator = (const GGS_unifiedTypeMapEntry & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -1500,7 +1497,7 @@ ComparisonResult GGS_unifiedTypeMapEntry::objectCompare (const GGS_unifiedTypeMa
     }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (enumValue ()) {
+      switch (mEnumerationValue) {
       case Enumeration::enum_element: {
         const auto leftPtr = (const AssociatedValues_unifiedTypeMapEntry_element *) mAssociatedValuesPtr ;
         const auto rightPtr = (const AssociatedValues_unifiedTypeMapEntry_element *) inOperand.mAssociatedValuesPtr ;
@@ -2376,7 +2373,6 @@ class AssociatedValues_fixitElementAST_fixItInsertBefore final : public SharedOb
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST::GGS_fixitElementAST (void) :
@@ -2395,10 +2391,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST& GGS_fixitElementAST::operator = (const GGS_fixitElementAST & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -3105,7 +3099,6 @@ class AssociatedValues_fixitElementForGeneration_fixItInsertAfter final : public
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration::GGS_fixitElementForGeneration (void) :
@@ -3124,10 +3117,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration& GGS_fixitElementForGeneration::operator = (const GGS_fixitElementForGeneration & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -7641,7 +7632,6 @@ class AssociatedValues_CommaSeparatedExpressionElement_letVarExp final : public 
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement::GGS_CommaSeparatedExpressionElement (void) :
@@ -7660,10 +7650,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement& GGS_CommaSeparatedExpressionElement::operator = (const GGS_CommaSeparatedExpressionElement & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -8270,7 +8258,6 @@ class AssociatedValues_CommaSeparatedExpressionElementForGeneration_optionalExp 
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration::GGS_CommaSeparatedExpressionElementForGeneration (void) :
@@ -8289,10 +8276,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration& GGS_CommaSeparatedExpressionElementForGeneration::operator = (const GGS_CommaSeparatedExpressionElementForGeneration & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -14286,7 +14271,6 @@ class AssociatedValues_assignmentSupplementAST_subcript final : public SharedObj
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST::GGS_assignmentSupplementAST (void) :
@@ -14305,10 +14289,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST& GGS_assignmentSupplementAST::operator = (const GGS_assignmentSupplementAST & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 

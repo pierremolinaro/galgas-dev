@@ -4407,7 +4407,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_equatableComparableExt
 // Phase 1: @equatableExtensionMap.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_equatableExtensionMap_2E_element final : public AC_GALGAS_root {
+class GGS_equatableExtensionMap_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -4420,8 +4420,8 @@ class GGS_equatableExtensionMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_equatableExtensionMap_2E_element (void) ;

@@ -11,14 +11,12 @@
 //--------------------------------------------------------------------------------------------------
 
 AC_GALGAS_reference_class::AC_GALGAS_reference_class (void) :
-AC_GALGAS_root (),
 mObjectPtr (nullptr) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 AC_GALGAS_reference_class::AC_GALGAS_reference_class (const AbstractStrongPtrClass * inPointer) :
-AC_GALGAS_root (),
 mObjectPtr (nullptr) {
   macroAssignSharedObject (mObjectPtr, (AbstractStrongPtrClass *) inPointer) ;
 }
@@ -31,14 +29,7 @@ AC_GALGAS_reference_class::~AC_GALGAS_reference_class (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void AC_GALGAS_reference_class::drop (void) {
-  macroDetachSharedObject (mObjectPtr) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 AC_GALGAS_reference_class::AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) :
-AC_GALGAS_root (),
 mObjectPtr (nullptr) {
   macroAssignSharedObject (mObjectPtr, inSource.mObjectPtr) ;
 }
@@ -47,7 +38,7 @@ mObjectPtr (nullptr) {
 
 AC_GALGAS_reference_class & AC_GALGAS_reference_class::operator = (const AC_GALGAS_reference_class & inSource) {
   macroAssignSharedObject (mObjectPtr, inSource.mObjectPtr) ;
-  return * this ;
+  return *this ;
 }
 
 //--------------------------------------------------------------------------------------------------

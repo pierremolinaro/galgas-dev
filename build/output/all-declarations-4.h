@@ -367,7 +367,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxRuleLabelAST
 // Phase 1: @syntaxRuleAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_syntaxRuleAST final : public AC_GALGAS_root {
+class GGS_syntaxRuleAST final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mNonterminalName ;
   public: inline GGS_lstring readProperty_mNonterminalName (void) const {
@@ -380,8 +380,8 @@ class GGS_syntaxRuleAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_syntaxRuleAST (void) ;
@@ -619,7 +619,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_prologueEpilogueAS
 // Phase 1: @prologueEpilogueAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_prologueEpilogueAST final : public AC_GALGAS_root {
+class GGS_prologueEpilogueAST final {
 //--------------------------------- Properties
   public: GGS__5B_semanticInstructionAST_5D_ mProperty_mInstructionList ;
   public: inline GGS__5B_semanticInstructionAST_5D_ readProperty_mInstructionList (void) const {
@@ -632,8 +632,8 @@ class GGS_prologueEpilogueAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_prologueEpilogueAST (void) ;
@@ -694,7 +694,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_prologueEpilogueAST ;
 // Phase 1: @buildRuleGeneration struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_buildRuleGeneration final : public AC_GALGAS_root {
+class GGS_buildRuleGeneration final {
 //--------------------------------- Properties
   public: GGS_string mProperty_mSourceFileExtension ;
   public: inline GGS_string readProperty_mSourceFileExtension (void) const {
@@ -727,8 +727,8 @@ class GGS_buildRuleGeneration final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_buildRuleGeneration (void) ;
@@ -1162,7 +1162,7 @@ class GGS_bool extensionGetter_selfIsMutable (const class GGS_selfMutability & i
 // Phase 1: @selfAvailability.available struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_selfAvailability_2E_available final : public AC_GALGAS_root {
+class GGS_selfAvailability_2E_available final {
 //--------------------------------- Properties
   public: GGS_unifiedTypeMapEntry mProperty_type ;
   public: inline GGS_unifiedTypeMapEntry readProperty_type (void) const {
@@ -1175,8 +1175,8 @@ class GGS_selfAvailability_2E_available final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_selfAvailability_2E_available (void) ;
@@ -1483,7 +1483,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_nonTerminalToAdd_5
 // Phase 1: @nonTerminalToAdd struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_nonTerminalToAdd final : public AC_GALGAS_root {
+class GGS_nonTerminalToAdd final {
 //--------------------------------- Properties
   public: GGS_string mProperty_mSyntaxComponentName ;
   public: inline GGS_string readProperty_mSyntaxComponentName (void) const {
@@ -1496,8 +1496,8 @@ class GGS_nonTerminalToAdd final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_nonTerminalToAdd (void) ;
@@ -3366,7 +3366,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractTemplateString
 // Phase 1: @templateStringForInstructionEnumeratedObjectAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_templateStringForInstructionEnumeratedObjectAST final : public AC_GALGAS_root {
+class GGS_templateStringForInstructionEnumeratedObjectAST final {
 //--------------------------------- Properties
   public: GGS_bool mProperty_mAscending ;
   public: inline GGS_bool readProperty_mAscending (void) const {
@@ -3379,8 +3379,8 @@ class GGS_templateStringForInstructionEnumeratedObjectAST final : public AC_GALG
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_templateStringForInstructionEnumeratedObjectAST (void) ;
@@ -3618,7 +3618,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringForI
 // Phase 1: @templateStringForInstructionEnumeratedElementAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_templateStringForInstructionEnumeratedElementAST final : public AC_GALGAS_root {
+class GGS_templateStringForInstructionEnumeratedElementAST final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mOptionalTypeName ;
   public: inline GGS_lstring readProperty_mOptionalTypeName (void) const {
@@ -3636,8 +3636,8 @@ class GGS_templateStringForInstructionEnumeratedElementAST final : public AC_GAL
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_templateStringForInstructionEnumeratedElementAST (void) ;
@@ -4160,7 +4160,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringForI
 // Phase 1: @templateStringForInstructionEnumeratedObjectForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_templateStringForInstructionEnumeratedObjectForGeneration final : public AC_GALGAS_root {
+class GGS_templateStringForInstructionEnumeratedObjectForGeneration final {
 //--------------------------------- Properties
   public: GGS_string mProperty_mEnumerationOrder ;
   public: inline GGS_string readProperty_mEnumerationOrder (void) const {
@@ -4178,8 +4178,8 @@ class GGS_templateStringForInstructionEnumeratedObjectForGeneration final : publ
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_templateStringForInstructionEnumeratedObjectForGeneration (void) ;
@@ -4728,7 +4728,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringInst
 // Phase 1: @templateStringInstructionSwitchBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_templateStringInstructionSwitchBranchAST final : public AC_GALGAS_root {
+class GGS_templateStringInstructionSwitchBranchAST final {
 //--------------------------------- Properties
   public: GGS__5B_lstring_5D_ mProperty_constantList ;
   public: inline GGS__5B_lstring_5D_ readProperty_constantList (void) const {
@@ -4751,8 +4751,8 @@ class GGS_templateStringInstructionSwitchBranchAST final : public AC_GALGAS_root
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_templateStringInstructionSwitchBranchAST (void) ;
@@ -5002,7 +5002,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_templateStringInst
 // Phase 1: @templateStringInstructionSwitchBranchForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_templateStringInstructionSwitchBranchForGeneration final : public AC_GALGAS_root {
+class GGS_templateStringInstructionSwitchBranchForGeneration final {
 //--------------------------------- Properties
   public: GGS__5B_lstring_5D_ mProperty_mConstantList ;
   public: inline GGS__5B_lstring_5D_ readProperty_mConstantList (void) const {
@@ -5025,8 +5025,8 @@ class GGS_templateStringInstructionSwitchBranchForGeneration final : public AC_G
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_templateStringInstructionSwitchBranchForGeneration (void) ;
@@ -5278,7 +5278,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_associatedValueDes
 // Phase 1: @associatedValueDescriptor struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_associatedValueDescriptor final : public AC_GALGAS_root {
+class GGS_associatedValueDescriptor final {
 //--------------------------------- Properties
   public: GGS_unifiedTypeMapEntry mProperty_type ;
   public: inline GGS_unifiedTypeMapEntry readProperty_type (void) const {
@@ -5291,8 +5291,8 @@ class GGS_associatedValueDescriptor final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_associatedValueDescriptor (void) ;
@@ -6788,7 +6788,7 @@ class GGS_string extensionGetter_subcriptSignature (const class GGS__5B_function
 // Phase 1: @optionalMethodSignatureElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_optionalMethodSignatureElement final : public AC_GALGAS_root {
+class GGS_optionalMethodSignatureElement final {
 //--------------------------------- Properties
   public: GGS_bool mProperty_mInputArgument ;
   public: inline GGS_bool readProperty_mInputArgument (void) const {
@@ -6811,8 +6811,8 @@ class GGS_optionalMethodSignatureElement final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_optionalMethodSignatureElement (void) ;
@@ -6885,7 +6885,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalMethodSignatur
 // Phase 1: @propertyInCollectionInitializationAST.some struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_propertyInCollectionInitializationAST_2E_some final : public AC_GALGAS_root {
+class GGS_propertyInCollectionInitializationAST_2E_some final {
 //--------------------------------- Properties
   public: GGS_semanticExpressionAST mProperty_expression ;
   public: inline GGS_semanticExpressionAST readProperty_expression (void) const {
@@ -6893,8 +6893,8 @@ class GGS_propertyInCollectionInitializationAST_2E_some final : public AC_GALGAS
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_propertyInCollectionInitializationAST_2E_some (void) ;
@@ -7026,7 +7026,7 @@ class GGS_string extensionGetter_initializerSignature (const class GGS__5B_typed
 // Phase 1: @AccessControl.fileprivateAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl_2E_fileprivateAccess final : public AC_GALGAS_root {
+class GGS_AccessControl_2E_fileprivateAccess final {
 //--------------------------------- Properties
   public: GGS_location mProperty_declarationLocation ;
   public: inline GGS_location readProperty_declarationLocation (void) const {
@@ -7034,8 +7034,8 @@ class GGS_AccessControl_2E_fileprivateAccess final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_AccessControl_2E_fileprivateAccess (void) ;
@@ -7155,7 +7155,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_filep
 // Phase 1: @AccessControl.fileprivateSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl_2E_fileprivateSetAccess final : public AC_GALGAS_root {
+class GGS_AccessControl_2E_fileprivateSetAccess final {
 //--------------------------------- Properties
   public: GGS_location mProperty_declarationLocation ;
   public: inline GGS_location readProperty_declarationLocation (void) const {
@@ -7163,8 +7163,8 @@ class GGS_AccessControl_2E_fileprivateSetAccess final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_AccessControl_2E_fileprivateSetAccess (void) ;
@@ -7284,7 +7284,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_filep
 // Phase 1: @AccessControl.privateAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl_2E_privateAccess final : public AC_GALGAS_root {
+class GGS_AccessControl_2E_privateAccess final {
 //--------------------------------- Properties
   public: GGS_unifiedTypeMapEntry mProperty_declaringType ;
   public: inline GGS_unifiedTypeMapEntry readProperty_declaringType (void) const {
@@ -7292,8 +7292,8 @@ class GGS_AccessControl_2E_privateAccess final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_AccessControl_2E_privateAccess (void) ;
@@ -7413,7 +7413,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_priva
 // Phase 1: @AccessControl.privateSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl_2E_privateSetAccess final : public AC_GALGAS_root {
+class GGS_AccessControl_2E_privateSetAccess final {
 //--------------------------------- Properties
   public: GGS_unifiedTypeMapEntry mProperty_declaringType ;
   public: inline GGS_unifiedTypeMapEntry readProperty_declaringType (void) const {
@@ -7421,8 +7421,8 @@ class GGS_AccessControl_2E_privateSetAccess final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_AccessControl_2E_privateSetAccess (void) ;
@@ -7542,7 +7542,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_priva
 // Phase 1: @AccessControl.protectedAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl_2E_protectedAccess final : public AC_GALGAS_root {
+class GGS_AccessControl_2E_protectedAccess final {
 //--------------------------------- Properties
   public: GGS_unifiedTypeMapEntry mProperty_declaringType ;
   public: inline GGS_unifiedTypeMapEntry readProperty_declaringType (void) const {
@@ -7550,8 +7550,8 @@ class GGS_AccessControl_2E_protectedAccess final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_AccessControl_2E_protectedAccess (void) ;
@@ -7671,7 +7671,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_prote
 // Phase 1: @AccessControl.protectedSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_AccessControl_2E_protectedSetAccess final : public AC_GALGAS_root {
+class GGS_AccessControl_2E_protectedSetAccess final {
 //--------------------------------- Properties
   public: GGS_unifiedTypeMapEntry mProperty_declaringType ;
   public: inline GGS_unifiedTypeMapEntry readProperty_declaringType (void) const {
@@ -7679,8 +7679,8 @@ class GGS_AccessControl_2E_protectedSetAccess final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_AccessControl_2E_protectedSetAccess (void) ;
@@ -7800,7 +7800,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControl_2E_prote
 // Phase 1: @constantIndexMap.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_constantIndexMap_2E_element final : public AC_GALGAS_root {
+class GGS_constantIndexMap_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -7818,8 +7818,8 @@ class GGS_constantIndexMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_constantIndexMap_2E_element (void) ;
@@ -7955,7 +7955,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantIndexMap_2E_el
 // Phase 1: @lexicalSendSearchAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalSendSearchAST final : public AC_GALGAS_root {
+class GGS_lexicalSendSearchAST final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mAttributeName ;
   public: inline GGS_lstring readProperty_mAttributeName (void) const {
@@ -7968,8 +7968,8 @@ class GGS_lexicalSendSearchAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lexicalSendSearchAST (void) ;
@@ -8225,7 +8225,7 @@ class cPtr_lexicalErrorByDefaultAST : public cPtr_lexicalSendDefaultActionAST {
 // Phase 1: @lexicalWhileBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalWhileBranchAST final : public AC_GALGAS_root {
+class GGS_lexicalWhileBranchAST final {
 //--------------------------------- Properties
   public: GGS_lexicalExpressionAST mProperty_mWhileExpression ;
   public: inline GGS_lexicalExpressionAST readProperty_mWhileExpression (void) const {
@@ -8238,8 +8238,8 @@ class GGS_lexicalWhileBranchAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lexicalWhileBranchAST (void) ;
@@ -8300,7 +8300,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalWhileBranchAST 
 // Phase 1: @lexicalSelectBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalSelectBranchAST final : public AC_GALGAS_root {
+class GGS_lexicalSelectBranchAST final {
 //--------------------------------- Properties
   public: GGS_lexicalExpressionAST mProperty_mSelectExpression ;
   public: inline GGS_lexicalExpressionAST readProperty_mSelectExpression (void) const {
@@ -8313,8 +8313,8 @@ class GGS_lexicalSelectBranchAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lexicalSelectBranchAST (void) ;
@@ -8558,7 +8558,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalTypeMap ;
 // Phase 1: @lexicalTypeMap.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lexicalTypeMap_2E_element final : public AC_GALGAS_root {
+class GGS_lexicalTypeMap_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -8571,8 +8571,8 @@ class GGS_lexicalTypeMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_lexicalTypeMap_2E_element (void) ;
@@ -8875,7 +8875,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_syntaxComponentAST
 // Phase 1: @syntaxComponentAST struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_syntaxComponentAST final : public AC_GALGAS_root {
+class GGS_syntaxComponentAST final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mSyntaxComponentName ;
   public: inline GGS_lstring readProperty_mSyntaxComponentName (void) const {
@@ -8903,8 +8903,8 @@ class GGS_syntaxComponentAST final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_syntaxComponentAST (void) ;

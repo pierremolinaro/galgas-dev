@@ -408,7 +408,7 @@ private func structTypeHeader1 (@string TYPE_NAME,
 //#(!" Phase 1: @" + TYPE_NAME + " struct")#
 //--------------------------------------------------------------------------------------------------
 
-class GGS_#(!TYPE_IDENTIFIER)# final : public AC_GALGAS_root {
+class GGS_#(!TYPE_IDENTIFIER)# final {
 //--------------------------------- Properties
 #(
 for property in PROPERTY_LIST do
@@ -418,8 +418,8 @@ for property in PROPERTY_LIST do
   )#  }\n\n#(
 end
 )#//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_#(!TYPE_IDENTIFIER)# (void) ;

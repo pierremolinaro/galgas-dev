@@ -21753,14 +21753,12 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "AC_GALGAS_reference_class::AC_GALGAS_reference_class (void) :\n"
-  "AC_GALGAS_root (),\n"
   "mObjectPtr (nullptr) {\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "AC_GALGAS_reference_class::AC_GALGAS_reference_class (const AbstractStrongPtrClass * inPointer) :\n"
-  "AC_GALGAS_root (),\n"
   "mObjectPtr (nullptr) {\n"
   "  macroAssignSharedObject (mObjectPtr, (AbstractStrongPtrClass *) inPointer) ;\n"
   "}\n"
@@ -21773,14 +21771,7 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "void AC_GALGAS_reference_class::drop (void) {\n"
-  "  macroDetachSharedObject (mObjectPtr) ;\n"
-  "}\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
   "AC_GALGAS_reference_class::AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) :\n"
-  "AC_GALGAS_root (),\n"
   "mObjectPtr (nullptr) {\n"
   "  macroAssignSharedObject (mObjectPtr, inSource.mObjectPtr) ;\n"
   "}\n"
@@ -21789,7 +21780,7 @@ const char * gWrapperFileContent_114_libpmFileWrapper =
   "\n"
   "AC_GALGAS_reference_class & AC_GALGAS_reference_class::operator = (const AC_GALGAS_reference_class & inSource) {\n"
   "  macroAssignSharedObject (mObjectPtr, inSource.mObjectPtr) ;\n"
-  "  return * this ;\n"
+  "  return *this ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -21811,7 +21802,7 @@ const RegularFileWrapper gWrapperFile_114_libpmFileWrapper (
   "AC_GALGAS_reference_class.cpp",
   "cpp",
   true, // Text file
- 2388, // Text length
+ 2138, // Text length
   gWrapperFileContent_114_libpmFileWrapper
 ) ;
 
@@ -21828,17 +21819,16 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "#include \"AC_GALGAS_root.h\"\n"
+  "#include \"AbstractStrongPtrClass.h\"\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "class String ;\n"
   "class GALGAS_TypeDescriptor ;\n"
-  "class AbstractStrongPtrClass ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "class AC_GALGAS_reference_class : public AC_GALGAS_root { // AC_GALGAS_reference_class est une classe abstraite\n"
+  "class AC_GALGAS_reference_class {\n"
   "//--- Properties\n"
   "  protected: AbstractStrongPtrClass * mObjectPtr ;\n"
   "  public: inline const AbstractStrongPtrClass * ptr (void) const { return mObjectPtr ; }\n"
@@ -21853,13 +21843,13 @@ const char * gWrapperFileContent_99_libpmFileWrapper =
   "  protected: virtual ~ AC_GALGAS_reference_class (void) ;\n"
   "\n"
   "//--- Is valid\n"
-  "  public: virtual bool isValid (void) const override { return nullptr != mObjectPtr ; }\n"
+  "  public: bool isValid (void) const { return nullptr != mObjectPtr ; }\n"
   "\n"
   "//--- Description\n"
-  " public: virtual GGS_string getter_description (UNUSED_LOCATION_ARGS) const ;\n"
+  " public: class GGS_string getter_description (UNUSED_LOCATION_ARGS) const ;\n"
   "\n"
   "//--- Drop\n"
-  "  public: virtual void drop (void) override ;\n"
+  "  public: void drop (void) { macroDetachSharedObject (mObjectPtr) ; }\n"
   "\n"
   "//--- Handle copy\n"
   "  protected: AC_GALGAS_reference_class (const AC_GALGAS_reference_class & inSource) ;\n"
@@ -21873,7 +21863,7 @@ const RegularFileWrapper gWrapperFile_99_libpmFileWrapper (
   "AC_GALGAS_reference_class.h",
   "h",
   true, // Text file
- 1791, // Text length
+ 1695, // Text length
   gWrapperFileContent_99_libpmFileWrapper
 ) ;
 
@@ -21952,23 +21942,6 @@ const char * gWrapperFileContent_132_libpmFileWrapper =
   "#endif\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
-  "//   AC_GALGAS_root                                                                              \n"
-  "//--------------------------------------------------------------------------------------------------\n"
-  "\n"
-  "class AC_GALGAS_root {\n"
-  "//--- Default constructor\n"
-  "  public: inline AC_GALGAS_root (void) {}\n"
-  "\n"
-  "//--- Destructor\n"
-  "  public: inline virtual ~ AC_GALGAS_root (void) {}\n"
-  "  \n"
-  "//--- Methods that every type should implement\n"
-  "  public: virtual bool isValid (void) const = 0 ;\n"
-  "  \n"
-  "  public: virtual void drop (void) = 0 ;\n"
-  "} ;\n"
-  "\n"
-  "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "enum class OptionalState {\n"
   "  invalid, isNil, valuated\n"
@@ -21981,7 +21954,7 @@ const RegularFileWrapper gWrapperFile_132_libpmFileWrapper (
   "AC_GALGAS_root.h",
   "h",
   true, // Text file
- 2465, // Text length
+ 1854, // Text length
   gWrapperFileContent_132_libpmFileWrapper
 ) ;
 
@@ -27464,7 +27437,6 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_filewrapper::GGS_filewrapper (const DirectoryWrapper & inRootDirectory) :\n"
-  "AC_GALGAS_root (),\n"
   "mRootDirectoryPtr (& inRootDirectory),\n"
   "mCurrentDirectory (\"/\") {\n"
   "}\n"
@@ -27479,7 +27451,6 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
   "GGS_filewrapper::GGS_filewrapper (const GGS_filewrapper & inSource) :\n"
-  "AC_GALGAS_root (),\n"
   "mRootDirectoryPtr (inSource.mRootDirectoryPtr),\n"
   "mCurrentDirectory (inSource.mCurrentDirectory) {\n"
   "}\n"
@@ -27489,7 +27460,7 @@ const char * gWrapperFileContent_104_libpmFileWrapper =
   "GGS_filewrapper & GGS_filewrapper::operator = (const GGS_filewrapper & inSource) {\n"
   "  mRootDirectoryPtr = inSource.mRootDirectoryPtr ;\n"
   "  mCurrentDirectory = inSource.mCurrentDirectory ;\n"
-  "  return * this ;\n"
+  "  return *this ;\n"
   "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
@@ -27938,7 +27909,7 @@ const RegularFileWrapper gWrapperFile_104_libpmFileWrapper (
   "GGS_filewrapper.cpp",
   "cpp",
   true, // Text file
- 19951, // Text length
+ 19912, // Text length
   gWrapperFileContent_104_libpmFileWrapper
 ) ;
 
@@ -35903,7 +35874,7 @@ const char * gWrapperFileContent_159_libpmFileWrapper =
   "//  GenericDictionary\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "template <typename KEY, typename VALUE> class GenericDictionary : public AC_GALGAS_root {\n"
+  "template <typename KEY, typename VALUE> class GenericDictionary {\n"
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
@@ -35939,7 +35910,7 @@ const char * gWrapperFileContent_159_libpmFileWrapper =
   "\n"
   "  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n"
   "\n"
-  "  public: void drop (void)  {\n"
+  "  public: inline void drop (void)  {\n"
   "    mSharedRoot.setToNil () ;\n"
   "  }\n"
   "\n"
@@ -36074,7 +36045,7 @@ const RegularFileWrapper gWrapperFile_159_libpmFileWrapper (
   "GenericDictionary.h",
   "h",
   true, // Text file
- 25617, // Text length
+ 25600, // Text length
   gWrapperFileContent_159_libpmFileWrapper
 ) ;
 

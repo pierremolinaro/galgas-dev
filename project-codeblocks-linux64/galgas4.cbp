@@ -202,7 +202,6 @@
    <Unit filename="../libpm/galgas/IndexingDictionary.cpp" />
    <Unit filename="../libpm/galgas/IssueDescriptor.cpp" />
    <Unit filename="../libpm/galgas/LexiqueIntrospection.cpp" />
-   <Unit filename="../libpm/galgas/AC_GALGAS_root.cpp" />
    <Unit filename="../libpm/galgas/AC_GALGAS_reference_class.cpp" />
    <Unit filename="../libpm/galgas/AbstractPtrClass.cpp" />
    <Unit filename="../libpm/galgas/AbstractStrongPtrClass.cpp" />

@@ -178,7 +178,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionSetterMapForG
 // Phase 1: @extensionSetterMapForGlobalCheckings.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionSetterMapForGlobalCheckings_2E_element final : public AC_GALGAS_root {
+class GGS_extensionSetterMapForGlobalCheckings_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -186,8 +186,8 @@ class GGS_extensionSetterMapForGlobalCheckings_2E_element final : public AC_GALG
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_extensionSetterMapForGlobalCheckings_2E_element (void) ;
@@ -472,7 +472,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_extensionGetterMapForG
 // Phase 1: @extensionGetterMapForGlobalCheckings.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_extensionGetterMapForGlobalCheckings_2E_element final : public AC_GALGAS_root {
+class GGS_extensionGetterMapForGlobalCheckings_2E_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -480,8 +480,8 @@ class GGS_extensionGetterMapForGlobalCheckings_2E_element final : public AC_GALG
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_extensionGetterMapForGlobalCheckings_2E_element (void) ;

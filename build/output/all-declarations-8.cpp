@@ -29,7 +29,6 @@ class AssociatedValues_AccessControlAST_fileprivateSetAccess final : public Shar
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST::GGS_AccessControlAST (void) :
@@ -48,10 +47,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST& GGS_AccessControlAST::operator = (const GGS_AccessControlAST & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 

@@ -10646,7 +10646,6 @@ class AssociatedValues_overrideKind_selectOverrideNextBranches final : public Sh
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind::GGS_overrideKind (void) :
@@ -10665,10 +10664,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind& GGS_overrideKind::operator = (const GGS_overrideKind & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -11073,7 +11070,6 @@ class AssociatedValues_localVarValuation_declared final : public SharedObject {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarValuation::GGS_localVarValuation (void) :
@@ -11092,10 +11088,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarValuation& GGS_localVarValuation::operator = (const GGS_localVarValuation & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -11263,7 +11257,7 @@ ComparisonResult GGS_localVarValuation::objectCompare (const GGS_localVarValuati
     }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (enumValue ()) {
+      switch (mEnumerationValue) {
       case Enumeration::enum_declared: {
         const auto leftPtr = (const AssociatedValues_localVarValuation_declared *) mAssociatedValuesPtr ;
         const auto rightPtr = (const AssociatedValues_localVarValuation_declared *) inOperand.mAssociatedValuesPtr ;
@@ -13893,7 +13887,6 @@ class AssociatedValues_typeDefinition_solved final : public SharedObject {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition::GGS_typeDefinition (void) :
@@ -13912,10 +13905,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition& GGS_typeDefinition::operator = (const GGS_typeDefinition & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 

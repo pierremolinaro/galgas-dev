@@ -11,7 +11,6 @@
 //--------------------------------------------------------------------------------------------------
 
 GGS_filewrapper::GGS_filewrapper (const DirectoryWrapper & inRootDirectory) :
-AC_GALGAS_root (),
 mRootDirectoryPtr (& inRootDirectory),
 mCurrentDirectory ("/") {
 }
@@ -26,7 +25,6 @@ mCurrentDirectory () {
 //--------------------------------------------------------------------------------------------------
 
 GGS_filewrapper::GGS_filewrapper (const GGS_filewrapper & inSource) :
-AC_GALGAS_root (),
 mRootDirectoryPtr (inSource.mRootDirectoryPtr),
 mCurrentDirectory (inSource.mCurrentDirectory) {
 }
@@ -36,7 +34,7 @@ mCurrentDirectory (inSource.mCurrentDirectory) {
 GGS_filewrapper & GGS_filewrapper::operator = (const GGS_filewrapper & inSource) {
   mRootDirectoryPtr = inSource.mRootDirectoryPtr ;
   mCurrentDirectory = inSource.mCurrentDirectory ;
-  return * this ;
+  return *this ;
 }
 
 //--------------------------------------------------------------------------------------------------

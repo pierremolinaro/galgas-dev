@@ -686,14 +686,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "AC_GALGAS_root.h" },
-            {
-              "path": "AC_GALGAS_root.cpp",
-              "target-membership": [
-                "galgas4/compile-sources",
-                "galgas4-debug/compile-sources",
-              ],
-            },
             { "path": "ComparisonKind.h" },
             { "path": "ComparisonResult.h" },
             { "path": "Compiler.h" },

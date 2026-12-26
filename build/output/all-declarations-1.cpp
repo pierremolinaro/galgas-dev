@@ -360,7 +360,6 @@ class AssociatedValues_assignmentSupplementIR_subcript final : public SharedObje
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR::GGS_assignmentSupplementIR (void) :
@@ -379,10 +378,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR& GGS_assignmentSupplementIR::operator = (const GGS_assignmentSupplementIR & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -14446,7 +14443,6 @@ class AssociatedValues_typeKindEnum_enumType final : public SharedObject {
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeKindEnum::GGS_typeKindEnum (void) :
@@ -14465,10 +14461,8 @@ mAssociatedValuesPtr (nullptr) {
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeKindEnum& GGS_typeKindEnum::operator = (const GGS_typeKindEnum & inSource) {
-  if (&inSource != this) {
-    mEnumerationValue = inSource.mEnumerationValue ;
-    macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
-  }
+  mEnumerationValue = inSource.mEnumerationValue ;
+  macroAssignSharedObject (mAssociatedValuesPtr, inSource.mAssociatedValuesPtr) ;
   return *this ;
 }
 
@@ -14636,7 +14630,7 @@ ComparisonResult GGS_typeKindEnum::objectCompare (const GGS_typeKindEnum & inOpe
     }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
-      switch (enumValue ()) {
+      switch (mEnumerationValue) {
       case Enumeration::enum_enumType: {
         const auto leftPtr = (const AssociatedValues_typeKindEnum_enumType *) mAssociatedValuesPtr ;
         const auto rightPtr = (const AssociatedValues_typeKindEnum_enumType *) inOperand.mAssociatedValuesPtr ;

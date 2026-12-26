@@ -13,7 +13,7 @@
 // Phase 1: @XcodeProjectDescriptor struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
+class GGS_XcodeProjectDescriptor final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_mSequenceNumber ;
   public: inline GGS_u_33__32_ readProperty_mSequenceNumber (void) const {
@@ -126,8 +126,8 @@ class GGS_XcodeProjectDescriptor final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_XcodeProjectDescriptor (void) ;
@@ -1068,7 +1068,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 // Phase 1: @sortedNonTerminalSymbolForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_sortedNonTerminalSymbolForGrammarAnalysis final : public AC_GALGAS_root {
+class GGS_sortedNonTerminalSymbolForGrammarAnalysis final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mNonTerminalSymbol ;
   public: inline GGS_lstring readProperty_mNonTerminalSymbol (void) const {
@@ -1086,8 +1086,8 @@ class GGS_sortedNonTerminalSymbolForGrammarAnalysis final : public AC_GALGAS_roo
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_sortedNonTerminalSymbolForGrammarAnalysis (void) ;
