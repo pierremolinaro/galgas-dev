@@ -1074,7 +1074,7 @@ class cPtr_lexicalSendDefaultActionAST : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum selfMutability
+//   enum @selfMutability (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_selfMutability final {
@@ -1092,8 +1092,6 @@ class GGS_selfMutability final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

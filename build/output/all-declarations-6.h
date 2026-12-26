@@ -7559,7 +7559,7 @@ class cPtr_subExpressionNoOverflowAST : public cPtr_semanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum binaryOperator
+//   enum @binaryOperator (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_binaryOperator final {
@@ -7587,8 +7587,6 @@ class GGS_binaryOperator final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -9249,7 +9247,7 @@ class cPtr_tildeExpressionForGeneration : public cPtr_semanticExpressionForGener
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum comparison
+//   enum @comparison (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_comparison final {
@@ -9271,8 +9269,6 @@ class GGS_comparison final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

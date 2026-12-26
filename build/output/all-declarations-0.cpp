@@ -1358,7 +1358,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_actualParameterForGenerat
                                                                                          nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum unifiedTypeMapEntry
+//  Enum @unifiedTypeMapEntry  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_unifiedTypeMapEntry::GGS_unifiedTypeMapEntry (void) :
@@ -2281,7 +2281,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticExpressionForGenerati
                                                                                     nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum fixitElementAST
+//  Enum @fixitElementAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementAST::GGS_fixitElementAST (void) :
@@ -2923,7 +2923,7 @@ void extensionMethod_enterFixItListInSemanticContext (const GGS__5B_fixitElement
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum fixitElementForGeneration
+//  Enum @fixitElementForGeneration  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_fixitElementForGeneration::GGS_fixitElementForGeneration (void) :
@@ -4296,7 +4296,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_procCallInstructionForGenerat
                                                                                      & kTypeDescriptor_GALGAS_semanticInstructionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum opAssignmentOperator
+//  Enum @opAssignmentOperator (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_opAssignmentOperator::GGS_opAssignmentOperator (void) :
@@ -4358,20 +4358,6 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_divAssign (UNUSED_
   result.mEnum = Enumeration::enum_divAssign ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -6901,7 +6887,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_loopInstructionWithVariantFor
                                                                                             & kTypeDescriptor_GALGAS_semanticInstructionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum methodKind
+//  Enum @methodKind (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_methodKind::GGS_methodKind (void) :
@@ -6923,10 +6909,6 @@ GGS_methodKind GGS_methodKind::class_func_definedAsExtension (UNUSED_LOCATION_AR
   result.mEnum = Enumeration::enum_definedAsExtension ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7399,7 +7381,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionE
                                                                                             nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum CommaSeparatedExpressionElement
+//  Enum @CommaSeparatedExpressionElement  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement::GGS_CommaSeparatedExpressionElement (void) :
@@ -7944,7 +7926,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionE
                                                                                                          nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum CommaSeparatedExpressionElementForGeneration
+//  Enum @CommaSeparatedExpressionElementForGeneration  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration::GGS_CommaSeparatedExpressionElementForGeneration (void) :
@@ -13890,7 +13872,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableDeclarationForGe
                                                                                           & kTypeDescriptor_GALGAS_semanticInstructionForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum assignmentSupplementAST
+//  Enum @assignmentSupplementAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementAST::GGS_assignmentSupplementAST (void) :

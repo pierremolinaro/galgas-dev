@@ -24,7 +24,7 @@ final class @stringPredefinedTypeAST : @predefinedTypeAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations ) {
+  override proc addAssociatedElement (?!@galgasDeclarationAST ioDeclarations) {
     !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: @("bigint", .nowhere), !isPredefined: true)
   }
 

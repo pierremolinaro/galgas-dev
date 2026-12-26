@@ -26,7 +26,7 @@ syntax extension galgas4Syntax {
   //          Start symbol
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <start_symbol> (?!@galgasDeclarationAST ioDeclarations ) {
+  rule <start_symbol> (?!@galgasDeclarationAST ioDeclarations) {
     repeat
     while
       <declaration> (!?ioDeclarations)

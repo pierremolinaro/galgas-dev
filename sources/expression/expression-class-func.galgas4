@@ -149,7 +149,7 @@ private proc analyzeConstructorInvocation (let @lstring inUsefulnessCallerEntity
                       !@unifiedTypeMapEntry outConstructorType,
                       ![@semanticExpressionForGeneration] outConstructorEffectiveParameterList,
                       !@bool outHasCompilerArgument,
-                      ![@unifiedTypeMapEntry] outRequiredTypes ) {
+                      ![@unifiedTypeMapEntry] outRequiredTypes) {
   outConstructorType = inType
   outRequiredTypes = @()
   if inTypeName.string != "" then

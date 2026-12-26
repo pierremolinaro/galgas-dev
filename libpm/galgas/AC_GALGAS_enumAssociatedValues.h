@@ -14,17 +14,39 @@
 
 //--------------------------------------------------------------------------------------------------
 
-/* class AbstractEnumerationAssociatedValues : public SharedObject {
+class EnumerationWithAssociatedValuesPtr : public SharedObject {
   public: const uint32_t mEnumerationValue ;
 
-  public: AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue COMMA_LOCATION_ARGS) ;
+  public: EnumerationWithAssociatedValuesPtr (const uint32_t inEnumerationValue COMMA_LOCATION_ARGS) ;
 
-  public: inline virtual ~ AbstractEnumerationAssociatedValues (void) { }
+  public: inline virtual ~ EnumerationWithAssociatedValuesPtr (void) { }
 
 //--- No copy
-  private: AbstractEnumerationAssociatedValues (const AbstractEnumerationAssociatedValues &) = delete ;
-  private: AbstractEnumerationAssociatedValues operator = (const AbstractEnumerationAssociatedValues &) = delete ;
-} ; */
+  private: EnumerationWithAssociatedValuesPtr (const EnumerationWithAssociatedValuesPtr &) = delete ;
+  private: EnumerationWithAssociatedValuesPtr operator = (const EnumerationWithAssociatedValuesPtr &) = delete ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class EnumerationWithAssociatedValuesBase {
+//--- Property
+  private: EnumerationWithAssociatedValuesPtr * mPtr ;
+
+//--- Constructor
+  public: EnumerationWithAssociatedValuesBase (void) ;
+
+//--- Handle copy
+  public: EnumerationWithAssociatedValuesBase (const EnumerationWithAssociatedValuesBase & inSource) ;
+  public: EnumerationWithAssociatedValuesBase & operator = (const EnumerationWithAssociatedValuesBase & inSource) ;
+
+//--- Destructor
+  public: ~ EnumerationWithAssociatedValuesBase (void) ;
+
+//--------------------------------- Accessors
+  public: inline bool isValid (void) const { return mPtr != nullptr ; }
+
+  public: inline void drop (void) { macroDetachSharedObject (mPtr) ; }
+} ;
 
 //--------------------------------------------------------------------------------------------------
 

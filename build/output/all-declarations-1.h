@@ -10,7 +10,7 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum assignmentSupplementIR
+//   enum @assignmentSupplementIR (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_assignmentSupplementIR final {
@@ -3845,7 +3845,7 @@ class GGS__5B_lexicalSentValue_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_lexicalSentValue_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum lexicalTypeEnum
+//   enum @lexicalTypeEnum (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lexicalTypeEnum final {
@@ -3867,8 +3867,6 @@ class GGS_lexicalTypeEnum final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -4767,7 +4765,7 @@ class cPtr_lexiqueComponentAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum xcodeProject
+//   enum @xcodeProject (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_xcodeProject final {
@@ -4783,8 +4781,6 @@ class GGS_xcodeProject final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -6346,7 +6342,7 @@ class GGS__5B_typedProperty_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_typedProperty_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum propertyInCollectionInitializationAST
+//   enum @propertyInCollectionInitializationAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_propertyInCollectionInitializationAST final {
@@ -6781,7 +6777,7 @@ class GGS_enumerationDescriptor final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumerationDescriptor ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum typeKindEnum
+//   enum @typeKindEnum (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeKindEnum final {
@@ -7415,7 +7411,7 @@ class GGS_propertyMap final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_propertyMap ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum AccessControl
+//   enum @AccessControl (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl final {
@@ -8861,7 +8857,7 @@ class GGS_getterMap final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_getterMap ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum methodQualifier
+//   enum @methodQualifier (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_methodQualifier final {
@@ -8882,8 +8878,6 @@ class GGS_methodQualifier final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

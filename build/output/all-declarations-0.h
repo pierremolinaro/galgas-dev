@@ -762,7 +762,7 @@ class GGS_actualParameterForGeneration : public AC_GALGAS_reference_class {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualParameterForGeneration ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum unifiedTypeMapEntry
+//   enum @unifiedTypeMapEntry (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_unifiedTypeMapEntry final {
@@ -1630,7 +1630,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum fixitElementAST
+//   enum @fixitElementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementAST final {
@@ -2520,7 +2520,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_semanticEx
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum fixitElementForGeneration
+//   enum @fixitElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_fixitElementForGeneration final {
@@ -3492,7 +3492,7 @@ class GGS__5B_formalParameterSignatureElement_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_formalParameterSignatureElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum formalArgumentPassingModeAST
+//   enum @formalArgumentPassingModeAST (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_formalArgumentPassingModeAST final {
@@ -3510,8 +3510,6 @@ class GGS_formalArgumentPassingModeAST final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -3763,7 +3761,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum opAssignmentOperator
+//   enum @opAssignmentOperator (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_opAssignmentOperator final {
@@ -3784,8 +3782,6 @@ class GGS_opAssignmentOperator final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -4324,7 +4320,7 @@ void callExtensionMethod_analyzeSDT (class cPtr_abstractGrammarInstructionSyntax
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum selfAvailability
+//   enum @selfAvailability (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_selfAvailability final {
@@ -9314,7 +9310,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum methodKind
+//   enum @methodKind (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_methodKind final {
@@ -9330,8 +9326,6 @@ class GGS_methodKind final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -9560,7 +9554,7 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum CommaSeparatedExpressionElement
+//   enum @CommaSeparatedExpressionElement (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElement final {
@@ -10137,7 +10131,7 @@ class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_CommaSeparatedExpressionElementForGeneration_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum CommaSeparatedExpressionElementForGeneration
+//   enum @CommaSeparatedExpressionElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElementForGeneration final {
@@ -14334,7 +14328,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum assignmentSupplementAST
+//   enum @assignmentSupplementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_assignmentSupplementAST final {

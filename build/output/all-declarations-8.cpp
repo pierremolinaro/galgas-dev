@@ -1,6 +1,6 @@
 #include "all-declarations-8.h"
 //--------------------------------------------------------------------------------------------------
-//  Enum AccessControlAST
+//  Enum @AccessControlAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST::GGS_AccessControlAST (void) :
@@ -2639,7 +2639,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_dictionaryTypeForGeneration (
                                                                                 & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum structComparison
+//  Enum @structComparison (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_structComparison::GGS_structComparison (void) :
@@ -2669,12 +2669,6 @@ GGS_structComparison GGS_structComparison::class_func_comparable (UNUSED_LOCATIO
   result.mEnum = Enumeration::enum_comparable ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3108,7 +3102,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_structTypeForGeneration ("str
                                                                             & kTypeDescriptor_GALGAS_semanticTypeForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum propertyMutability
+//  Enum @propertyMutability (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyMutability::GGS_propertyMutability (void) :
@@ -3130,10 +3124,6 @@ GGS_propertyMutability GGS_propertyMutability::class_func_mutableProperty (UNUSE
   result.mEnum = Enumeration::enum_mutableProperty ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 

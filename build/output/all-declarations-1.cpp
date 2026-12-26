@@ -1,6 +1,6 @@
 #include "all-declarations-1.h"
 //--------------------------------------------------------------------------------------------------
-//  Enum assignmentSupplementIR
+//  Enum @assignmentSupplementIR  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_assignmentSupplementIR::GGS_assignmentSupplementIR (void) :
@@ -7658,7 +7658,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexiqueComponentAST ("lexique
                                                                         & kTypeDescriptor_GALGAS_semanticDeclarationAST) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum xcodeProject
+//  Enum @xcodeProject (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_xcodeProject::GGS_xcodeProject (void) :
@@ -7680,10 +7680,6 @@ GGS_xcodeProject GGS_xcodeProject::class_func_swiftApp (UNUSED_LOCATION_ARGS) {
   result.mEnum = Enumeration::enum_swiftApp ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -14036,7 +14032,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_enumerationDescriptor ("enume
                                                                           nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum typeKindEnum
+//  Enum @typeKindEnum  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeKindEnum::GGS_typeKindEnum (void) :

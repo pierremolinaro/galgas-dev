@@ -1920,7 +1920,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalSendDefaultActionAST (
                                                                                 nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum selfMutability
+//  Enum @selfMutability (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfMutability::GGS_selfMutability (void) :
@@ -1958,14 +1958,6 @@ GGS_selfMutability GGS_selfMutability::class_func_initializer (UNUSED_LOCATION_A
   result.mEnum = Enumeration::enum_initializer ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2069,7 +2061,7 @@ GGS_bool extensionGetter_selfIsMutable (const GGS_selfMutability & inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum selfAvailability
+//  Enum @selfAvailability  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_selfAvailability::GGS_selfAvailability (void) :
@@ -11151,7 +11143,7 @@ GGS_string extensionGetter_subcriptSignature (const GGS__5B_functionSignatureEle
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum methodQualifier
+//  Enum @methodQualifier (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_methodQualifier::GGS_methodQualifier (void) :
@@ -11213,20 +11205,6 @@ GGS_methodQualifier GGS_methodQualifier::class_func_isVirtualOverridingAbstract 
   result.mEnum = Enumeration::enum_isVirtualOverridingAbstract ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11416,7 +11394,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_optionalMethodSignatureElemen
                                                                                    nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum propertyInCollectionInitializationAST
+//  Enum @propertyInCollectionInitializationAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyInCollectionInitializationAST::GGS_propertyInCollectionInitializationAST (void) :
@@ -11567,7 +11545,7 @@ GGS_string extensionGetter_initializerSignature (const GGS__5B_typedProperty_5D_
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum AccessControl
+//  Enum @AccessControl  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl::GGS_AccessControl (void) :

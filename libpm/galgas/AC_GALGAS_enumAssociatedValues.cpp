@@ -5,12 +5,44 @@
 #include "AC_GALGAS_enumAssociatedValues.h"
 
 //--------------------------------------------------------------------------------------------------
+//   EnumerationWithAssociatedValuesPtr
+//--------------------------------------------------------------------------------------------------
 
-/* AbstractEnumerationAssociatedValues::AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue
-                                                                          COMMA_LOCATION_ARGS) :
+EnumerationWithAssociatedValuesPtr::EnumerationWithAssociatedValuesPtr (const uint32_t inEnumerationValue
+                                                                        COMMA_LOCATION_ARGS) :
 SharedObject (THERE),
 mEnumerationValue (inEnumerationValue) {
-} */
+}
+
+//--------------------------------------------------------------------------------------------------
+//   EnumerationWithAssociatedValuesBase
+//--------------------------------------------------------------------------------------------------
+
+EnumerationWithAssociatedValuesBase::EnumerationWithAssociatedValuesBase (void) :
+mPtr (nullptr) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+EnumerationWithAssociatedValuesBase::EnumerationWithAssociatedValuesBase (const EnumerationWithAssociatedValuesBase & inSource) :
+mPtr (nullptr) {
+  macroAssignSharedObject (mPtr, inSource.mPtr) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+EnumerationWithAssociatedValuesBase & EnumerationWithAssociatedValuesBase::operator = (const EnumerationWithAssociatedValuesBase & inSource) {
+  if (&inSource != this) {
+    macroAssignSharedObject (mPtr, inSource.mPtr) ;
+  }
+  return *this ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+EnumerationWithAssociatedValuesBase::~ EnumerationWithAssociatedValuesBase (void) {
+  macroDetachSharedObject (mPtr) ;
+}
 
 //--------------------------------------------------------------------------------------------------
 

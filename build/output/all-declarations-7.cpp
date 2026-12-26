@@ -5786,7 +5786,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineImplementationForGener
                                                                                        & kTypeDescriptor_GALGAS_routinePrototypeDeclarationForGeneration) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum equatableComparableExtension
+//  Enum @equatableComparableExtension (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_equatableComparableExtension::GGS_equatableComparableExtension (void) :
@@ -5808,10 +5808,6 @@ GGS_equatableComparableExtension GGS_equatableComparableExtension::class_func_co
   result.mEnum = Enumeration::enum_comparable ;
   return result ;
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
 
@@ -21605,12 +21601,44 @@ const char * gWrapperFileContent_115_libpmFileWrapper =
   "#include \"AC_GALGAS_enumAssociatedValues.h\"\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
+  "//   EnumerationWithAssociatedValuesPtr\n"
+  "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "/* AbstractEnumerationAssociatedValues::AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue\n"
-  "                                                                          COMMA_LOCATION_ARGS) :\n"
+  "EnumerationWithAssociatedValuesPtr::EnumerationWithAssociatedValuesPtr (const uint32_t inEnumerationValue\n"
+  "                                                                        COMMA_LOCATION_ARGS) :\n"
   "SharedObject (THERE),\n"
   "mEnumerationValue (inEnumerationValue) {\n"
-  "} */\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "//   EnumerationWithAssociatedValuesBase\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "EnumerationWithAssociatedValuesBase::EnumerationWithAssociatedValuesBase (void) :\n"
+  "mPtr (nullptr) {\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "EnumerationWithAssociatedValuesBase::EnumerationWithAssociatedValuesBase (const EnumerationWithAssociatedValuesBase & inSource) :\n"
+  "mPtr (nullptr) {\n"
+  "  macroAssignSharedObject (mPtr, inSource.mPtr) ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "EnumerationWithAssociatedValuesBase & EnumerationWithAssociatedValuesBase::operator = (const EnumerationWithAssociatedValuesBase & inSource) {\n"
+  "  if (&inSource != this) {\n"
+  "    macroAssignSharedObject (mPtr, inSource.mPtr) ;\n"
+  "  }\n"
+  "  return *this ;\n"
+  "}\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "EnumerationWithAssociatedValuesBase::~ EnumerationWithAssociatedValuesBase (void) {\n"
+  "  macroDetachSharedObject (mPtr) ;\n"
+  "}\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -21673,7 +21701,7 @@ const RegularFileWrapper gWrapperFile_115_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.cpp",
   "cpp",
   true, // Text file
- 2925, // Text length
+ 4276, // Text length
   gWrapperFileContent_115_libpmFileWrapper
 ) ;
 
@@ -21696,17 +21724,39 @@ const char * gWrapperFileContent_136_libpmFileWrapper =
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
-  "/* class AbstractEnumerationAssociatedValues : public SharedObject {\n"
+  "class EnumerationWithAssociatedValuesPtr : public SharedObject {\n"
   "  public: const uint32_t mEnumerationValue ;\n"
   "\n"
-  "  public: AbstractEnumerationAssociatedValues (const uint32_t inEnumerationValue COMMA_LOCATION_ARGS) ;\n"
+  "  public: EnumerationWithAssociatedValuesPtr (const uint32_t inEnumerationValue COMMA_LOCATION_ARGS) ;\n"
   "\n"
-  "  public: inline virtual ~ AbstractEnumerationAssociatedValues (void) { }\n"
+  "  public: inline virtual ~ EnumerationWithAssociatedValuesPtr (void) { }\n"
   "\n"
   "//--- No copy\n"
-  "  private: AbstractEnumerationAssociatedValues (const AbstractEnumerationAssociatedValues &) = delete ;\n"
-  "  private: AbstractEnumerationAssociatedValues operator = (const AbstractEnumerationAssociatedValues &) = delete ;\n"
-  "} ; */\n"
+  "  private: EnumerationWithAssociatedValuesPtr (const EnumerationWithAssociatedValuesPtr &) = delete ;\n"
+  "  private: EnumerationWithAssociatedValuesPtr operator = (const EnumerationWithAssociatedValuesPtr &) = delete ;\n"
+  "} ;\n"
+  "\n"
+  "//--------------------------------------------------------------------------------------------------\n"
+  "\n"
+  "class EnumerationWithAssociatedValuesBase {\n"
+  "//--- Property\n"
+  "  private: EnumerationWithAssociatedValuesPtr * mPtr ;\n"
+  "\n"
+  "//--- Constructor\n"
+  "  public: EnumerationWithAssociatedValuesBase (void) ;\n"
+  "\n"
+  "//--- Handle copy\n"
+  "  public: EnumerationWithAssociatedValuesBase (const EnumerationWithAssociatedValuesBase & inSource) ;\n"
+  "  public: EnumerationWithAssociatedValuesBase & operator = (const EnumerationWithAssociatedValuesBase & inSource) ;\n"
+  "\n"
+  "//--- Destructor\n"
+  "  public: ~ EnumerationWithAssociatedValuesBase (void) ;\n"
+  "\n"
+  "//--------------------------------- Accessors\n"
+  "  public: inline bool isValid (void) const { return mPtr != nullptr ; }\n"
+  "\n"
+  "  public: inline void drop (void) { macroDetachSharedObject (mPtr) ; }\n"
+  "} ;\n"
   "\n"
   "//--------------------------------------------------------------------------------------------------\n"
   "\n"
@@ -21756,7 +21806,7 @@ const RegularFileWrapper gWrapperFile_136_libpmFileWrapper (
   "AC_GALGAS_enumAssociatedValues.h",
   "h",
   true, // Text file
- 2722, // Text length
+ 3508, // Text length
   gWrapperFileContent_136_libpmFileWrapper
 ) ;
 

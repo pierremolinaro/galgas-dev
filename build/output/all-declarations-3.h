@@ -10774,7 +10774,7 @@ class GGS__5B_propertyInCollectionAST_5D_ final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_propertyInCollectionAST_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum AccessControlAST
+//   enum @AccessControlAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControlAST final {
@@ -10876,7 +10876,7 @@ class GGS_AccessControlAST final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AccessControlAST ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum propertyMutability
+//   enum @propertyMutability (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_propertyMutability final {
@@ -10892,8 +10892,6 @@ class GGS_propertyMutability final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

@@ -279,7 +279,7 @@ proc addExtensions (let @extensionInitializerForBuildingContext inExtensionIniti
      ?!@getterMap ioGetterMap,
      ?!@setterMap ioSetterMap,
      ?!@instanceMethodMap ioInstanceMethodMap,
-     ?acceptSetters: let @bool inAcceptSetters ) {
+     ?acceptSetters: let @bool inAcceptSetters) {
 //-----------------------  Extension getters
   if inExtensionGetterMapForBuildingContext.contains (inTypeName.string) then
     inExtensionGetterMapForBuildingContext.searchKey (inTypeName, ?let extensionGetterMapForType)
@@ -484,7 +484,7 @@ graph @semanticTypePrecedenceGraph : @semanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 proc @semanticDeclarationAST.addAssociatedElement
-  (?!@galgasDeclarationAST _ioDeclarations ) {
+  (?!@galgasDeclarationAST _ioDeclarations) {
 }
 
 //--------------------------------------------------------------------------------------------------

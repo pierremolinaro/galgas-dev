@@ -1370,7 +1370,7 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum structComparison
+//   enum @structComparison (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_structComparison final {
@@ -1387,8 +1387,6 @@ class GGS_structComparison final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

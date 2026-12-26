@@ -91,26 +91,44 @@ class GGS_string function_makeOptionalTypeName (const class GGS_string & constin
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function enumTypeHeader1
+//  Function enumTypeHeader1NoAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_enumTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                              const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument1,
-                                              const class GGS_bool & constinArgument2,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
+class GGS_string function_enumTypeHeader_31_NoAssociatedValues (const class GGS_string & constinArgument0,
+                                                                const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument1,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function enumTypeSpecificImplementation
+//  Function enumTypeHeader1WithAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string function_enumTypeSpecificImplementation (const class GGS_string & constinArgument0,
-                                                          const class GGS_string & constinArgument1,
-                                                          const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
-                                                          const class GGS_bool & constinArgument3,
-                                                          const class GGS_bool & constinArgument4,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
+class GGS_string function_enumTypeHeader_31_WithAssociatedValues (const class GGS_string & constinArgument0,
+                                                                  const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument1,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function enumTypeSpecificImplementationNoAssociatedValues
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_enumTypeSpecificImplementationNoAssociatedValues (const class GGS_string & constinArgument0,
+                                                                            const class GGS_string & constinArgument1,
+                                                                            const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
+                                                                            const class GGS_bool & constinArgument3,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function enumTypeSpecificImplementationWithAssociatedValues
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string function_enumTypeSpecificImplementationWithAssociatedValues (const class GGS_string & constinArgument0,
+                                                                              const class GGS_string & constinArgument1,
+                                                                              const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
+                                                                              const class GGS_bool & constinArgument3,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  Function optionSetTypeHeader1
@@ -311,14 +329,4 @@ class GGS_string function_sortedArrayTypeSpecificImplementation (const class GGS
                                                                  const class GGS__5B_sortedArraySortProperty_5D_ & constinArgument4,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function referenceClassTypeHeader1
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_referenceClassTypeHeader_31_ (const class GGS_string & constinArgument0,
-                                                        const class GGS_string & constinArgument1,
-                                                        const class GGS__5B_typedProperty_5D_ & constinArgument2,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
 

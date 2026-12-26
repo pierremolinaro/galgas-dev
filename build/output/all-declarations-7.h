@@ -4232,7 +4232,7 @@ class cPtr_routineImplementationForGeneration : public cPtr_routinePrototypeDecl
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum equatableComparableExtension
+//   enum @equatableComparableExtension (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_equatableComparableExtension final {
@@ -4248,8 +4248,6 @@ class GGS_equatableComparableExtension final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

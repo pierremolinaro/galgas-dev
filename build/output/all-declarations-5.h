@@ -5200,7 +5200,7 @@ class GGS_galgasDeclarationAST final : public AC_GALGAS_root {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_galgasDeclarationAST ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum overrideKind
+//   enum @overrideKind (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_overrideKind final {
@@ -5655,7 +5655,7 @@ class GGS_localVariableAttributes final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableAttributes ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum localVarValuation
+//   enum @localVarValuation (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_localVarValuation final {
@@ -6440,7 +6440,7 @@ void extensionSetter_makeEntry (class GGS_unifiedTypeMap & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum typeDefinition
+//   enum @typeDefinition (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_typeDefinition final {

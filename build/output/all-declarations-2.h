@@ -1645,7 +1645,7 @@ class GGS_typeFeatures final {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeFeatures ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum headerKind
+//   enum @headerKind (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_headerKind final {
@@ -1662,8 +1662,6 @@ class GGS_headerKind final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
@@ -8084,7 +8082,7 @@ class GGS_lexicalMessageMap_2E_element_3F_ {
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_lexicalMessageMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum lexicalArgumentModeAST
+//   enum @lexicalArgumentModeAST (no associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_lexicalArgumentModeAST final {
@@ -8100,8 +8098,6 @@ class GGS_lexicalArgumentModeAST final {
   
 //--------------------------------- Private properties
   private: Enumeration mEnum ;
-
-//--------------------------------- Associated value extraction
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {

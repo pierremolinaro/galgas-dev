@@ -104,7 +104,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@galgasDeclarationAST ioDeclarations ) {
+  rule <declaration> (?!@galgasDeclarationAST ioDeclarations) {
     $gui$
     $identifier$ (?let @lstring mGUIName)
     ${$
@@ -205,7 +205,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <gui_attributes> (?![@guiSimpleAttributeAST] ioSimpleGlobalAttributes ) {
+  rule <gui_attributes> (?![@guiSimpleAttributeAST] ioSimpleGlobalAttributes) {
     $identifier$ (?let @lstring mKey)
     $:$
     var mValue = @lstring ("", .here)

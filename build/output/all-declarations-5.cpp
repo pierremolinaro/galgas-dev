@@ -10616,7 +10616,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_overrideKind_5D_ ("[overr
                                                                          nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum overrideKind
+//  Enum @overrideKind  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_overrideKind::GGS_overrideKind (void) :
@@ -10989,7 +10989,7 @@ const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_localVariableAttributes ("loc
                                                                             nullptr) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Enum localVarValuation
+//  Enum @localVarValuation  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_localVarValuation::GGS_localVarValuation (void) :
@@ -13748,7 +13748,7 @@ void extensionSetter_removeAll (GGS_unifiedTypeMap & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum typeDefinition
+//  Enum @typeDefinition  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 GGS_typeDefinition::GGS_typeDefinition (void) :
