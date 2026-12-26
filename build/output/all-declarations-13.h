@@ -10,14 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Function transformLabelMap
-//--------------------------------------------------------------------------------------------------
-
-class GGS_nonterminalSymbolLabelMapForGrammarAnalysis function_transformLabelMap (const class GGS__5B_nonTerminalLabelAST_5D_ & constinArgument0,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine transformInstructionListForGrammarAnalysis?&usedTerminalMap?nonTerminalSymbolMap&addedTerminalIndex&
 //--------------------------------------------------------------------------------------------------
 
@@ -706,4 +698,26 @@ void routine_guiComponentSemanticAnalysis_3F__3F__26_ (const class GGS_galgasGUI
 class GGS_string function_swiftui_5F_gui_5F_implementation (const class GGS_guiAnalysisContext & constinArgument0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine analyzeSyntaxInstructionList?&?&????????&&!
+//--------------------------------------------------------------------------------------------------
+
+void routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F__3F__3F__26__26__21_ (const class GGS_lstring constinArgument0,
+                                                                                                       class GGS_usefulEntitiesGraph & ioArgument1,
+                                                                                                       const class GGS_analysisContext constinArgument2,
+                                                                                                       class GGS_unifiedTypeMap & ioArgument3,
+                                                                                                       const class GGS_bool constinArgument4,
+                                                                                                       const class GGS_terminalMap constinArgument5,
+                                                                                                       const class GGS_string constinArgument6,
+                                                                                                       const class GGS_nonterminalMap constinArgument7,
+                                                                                                       const class GGS_string constinArgument8,
+                                                                                                       const class GGS__5B_syntaxInstructionAST_5D_ constinArgument9,
+                                                                                                       const class GGS_location constinArgument10,
+                                                                                                       const class GGS_stringset constinArgument11,
+                                                                                                       class GGS_localVarManager & ioArgument12,
+                                                                                                       class GGS_u_33__32_ & ioArgument13,
+                                                                                                       class GGS__5B_semanticInstructionForGeneration_5D_ & outArgument14,
+                                                                                                       Compiler * inCompiler
+                                                                                                       COMMA_LOCATION_ARGS) ;
 

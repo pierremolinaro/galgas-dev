@@ -5423,7 +5423,7 @@ class cPtr_lexicalImplicitRuleAST : public cPtr_abstractLexicalRuleAST {
                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@lexicalImplicitRuleAST" ; }
@@ -10209,7 +10209,7 @@ class cPtr_outputActualParameterAST : public cPtr_actualParameterAST {
                                          COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@outputActualParameterAST" ; }
@@ -10496,7 +10496,7 @@ class cPtr_outputInputActualParameterAST : public cPtr_actualParameterAST {
                                               COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@outputInputActualParameterAST" ; }
@@ -10604,7 +10604,7 @@ class cPtr_outputInputJokerParameterAST : public cPtr_actualParameterAST {
                                              COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@outputInputJokerParameterAST" ; }
@@ -10706,7 +10706,7 @@ class cPtr_outputInputSelfParameterAST : public cPtr_actualParameterAST {
                                             COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@outputInputSelfParameterAST" ; }

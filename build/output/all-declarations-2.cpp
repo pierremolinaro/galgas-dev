@@ -4847,7 +4847,6 @@ mProperty_implementationCppFileName () {
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 // @semanticTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
@@ -4921,7 +4920,6 @@ mProperty_mSelfTypeEntry () {
   mProperty_infoMessage = in_infoMessage ;
   mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -9929,13 +9927,11 @@ mProperty_mListName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalImplicitRuleAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalImplicitRuleAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalImplicitRuleAST (mProperty_mListName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @lexicalExplicitTokenListMap
@@ -17090,13 +17086,11 @@ mProperty_mEndOfExpressionLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_outputActualParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_outputActualParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_outputActualParameterAST (mProperty_mActualSelector, mProperty_mOutputActualParameterExpression, mProperty_mEndOfExpressionLocation, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_unifiedTypeMapEntry_5D_' array
@@ -17630,13 +17624,11 @@ mProperty_mStructAttributeList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_outputInputActualParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_outputInputActualParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_outputInputActualParameterAST (mProperty_mActualSelector, mProperty_mOutputInputActualParameterName, mProperty_mStructAttributeList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @outputInputJokerParameterAST reference class
@@ -17744,13 +17736,11 @@ mProperty_expression () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_outputInputJokerParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_outputInputJokerParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_outputInputJokerParameterAST (mProperty_mActualSelector, mProperty_expression, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @outputInputSelfParameterAST reference class
@@ -17839,11 +17829,9 @@ mProperty_mActualSelector () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_outputInputSelfParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_outputInputSelfParameterAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_outputInputSelfParameterAST (mProperty_mActualSelector, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 

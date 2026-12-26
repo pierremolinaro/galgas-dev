@@ -1,48 +1,5 @@
 #include "all-declarations-14.h"
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @selectInstruction.analyzeSyntaxInstruction
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_selectInstruction::method_analyzeSyntaxInstruction (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
-                                                              GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
-                                                              const GGS_analysisContext constinArgument_inAnalysisContext,
-                                                              GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                              const GGS_bool constinArgument_inHasTranslateFeature,
-                                                              const GGS_terminalMap constinArgument_inTerminalMap,
-                                                              const GGS_string constinArgument_inLexiqueName,
-                                                              const GGS_nonterminalMap constinArgument_inNonterminalMap,
-                                                              const GGS_string constinArgument_inComponentName,
-                                                              const GGS_stringset constinArgument_inIndexNameSet,
-                                                              GGS__5B_semanticInstructionForGeneration_5D_ & ioArgument_ioInstructionListForGeneration,
-                                                              GGS_localVarManager & ioArgument_ioVariableMap,
-                                                              GGS_u_33__32_ & ioArgument_ioSelectMethodCount,
-                                                              Compiler * inCompiler
-                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_choiceIndex_4929 = ioArgument_ioSelectMethodCount ;
-  ioArgument_ioSelectMethodCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-select.galgas4", 112)) ;
-  {
-  extensionSetter_openOverrideForSelectBlock (ioArgument_ioVariableMap, inCompiler COMMA_SOURCE_FILE ("instruction-select.galgas4", 114)) ;
-  }
-  GGS__5B_semanticInstructionListForGeneration_5D_ var_listOfSemanticInstructionListForGeneration_5080 = GGS__5B_semanticInstructionListForGeneration_5D_::init (HERE) ;
-  const GGS_selectInstruction temp_0 = this ;
-  UpEnumerator__5B_SyntaxInstructionListAST_5D_ enumerator_5195 (temp_0.readProperty_mSelectBranchList ()) ;
-  while (enumerator_5195.hasCurrentObject ()) {
-    GGS__5B_semanticInstructionForGeneration_5D_ var_instructionList_5648 ;
-    {
-    routine_analyzeSyntaxInstructionList_3F__26__3F__26__3F__3F__3F__3F__3F__3F__3F__3F__26__26__21_ (constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext, ioArgument_ioTypeMap, constinArgument_inHasTranslateFeature, constinArgument_inTerminalMap, constinArgument_inLexiqueName, constinArgument_inNonterminalMap, constinArgument_inComponentName, enumerator_5195.current (HERE).readProperty_mSyntaxInstructionList (), enumerator_5195.current (HERE).readProperty_mEndOf_5F_instructions (), constinArgument_inIndexNameSet, ioArgument_ioVariableMap, ioArgument_ioSelectMethodCount, var_instructionList_5648, inCompiler  COMMA_SOURCE_FILE ("instruction-select.galgas4", 118)) ;
-    }
-    var_listOfSemanticInstructionListForGeneration_5080.plusPlusAssignOperation (GGS_semanticInstructionListForGeneration::init_21__21_ (var_instructionList_5648, enumerator_5195.current (HERE).readProperty_mEndOf_5F_instructions (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-select.galgas4", 135)) ;
-    enumerator_5195.gotoNextObject () ;
-  }
-  {
-  const GGS_selectInstruction temp_1 = this ;
-  extensionSetter_closeOverride (ioArgument_ioVariableMap, temp_1.readProperty_mEndOf_5F_select_5F_instruction (), inCompiler COMMA_SOURCE_FILE ("instruction-select.galgas4", 138)) ;
-  }
-  const GGS_selectInstruction temp_2 = this ;
-  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_selectInstructionForGeneration::init_21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), constinArgument_inComponentName, var_choiceIndex_4929, var_listOfSemanticInstructionListForGeneration_5080, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-select.galgas4", 139)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //   Overriding extension proc @selectInstructionForGeneration.appendSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
@@ -3707,7 +3664,7 @@ GGS_string function_predefinedTypesImplementation (const GGS_sortedLexicalStyleA
 GGS_string function_primitiveTypesHeaderPrologue (Compiler * /* inCompiler */
                                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ; // Returned variable
-  result = GGS_string ("#pragma once\n\n//--------------------------------------------------------------------------------------------------\n//   SOURCE FILE                                                                                 \n//--------------------------------------------------------------------------------------------------\n\n#ifndef DO_NOT_GENERATE_CHECKINGS\n  #define SOURCE_FILE(file,line) file, line\n  #define COMMA_SOURCE_FILE(file,line) , SOURCE_FILE(file,line)\n#else\n  #define SOURCE_FILE(file,line)\n  #define COMMA_SOURCE_FILE(file,line)\n#endif\n\n//--------------------------------------------------------------------------------------------------\n//   VIRTUAL_IN_DEBUG\n//--------------------------------------------------------------------------------------------------\n\n#ifndef DO_NOT_GENERATE_CHECKINGS\n  #define VIRTUAL_IN_DEBUG virtual\n#else\n  #define VIRTUAL_IN_DEBUG\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nenum class OptionalState {\n  invalid, isNil, valuated\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\n#include \"MF_MemoryControl.h\"\n#include \"ComparisonResult.h\"\n#include \"ComparisonKind.h\"\n#include \"EnumerationOrder.h\"\n#include \"Enumerator_range.h\"\n#include \"String-class.h\"\n#include \"Timer.h\"\n#include \"AC_GALGAS_reference_class.h\"\n#include \"DirectedGraph.h\"\n#include \"AbstractStrongPtrClass.h\"\n#include \"BoolCommandLineOption.h\"\n#include \"UIntCommandLineOption.h\"\n#include \"StringCommandLineOption.h\"\n#include \"PrologueEpilogue.h\"\n#include \"BigSigned.h\"\n#include \"GenericDictionary.h\"\n#include \"Lexique.h\"\n#include \"FileManager.h\"\n#include \"execution-mode.h\"\n#include \"filewrapper-utilities.h\"\n#include \"SharedGenericPtrWithValueSemantics.h\"\n\n//--------------------------------------------------------------------------------------------------\n// Lexical styles\n//--------------------------------------------------------------------------------------------------\n\nString styleNameForIndex (const uint32_t inStyleIndex) ;") ;
+  result = GGS_string ("#pragma once\n\n//--------------------------------------------------------------------------------------------------\n//   SOURCE FILE                                                                                 \n//--------------------------------------------------------------------------------------------------\n\n#ifndef DO_NOT_GENERATE_CHECKINGS\n  #define SOURCE_FILE(file,line) file, line\n  #define COMMA_SOURCE_FILE(file,line) , SOURCE_FILE(file,line)\n#else\n  #define SOURCE_FILE(file,line)\n  #define COMMA_SOURCE_FILE(file,line)\n#endif\n\n//--------------------------------------------------------------------------------------------------\n//   VIRTUAL_IN_DEBUG\n//--------------------------------------------------------------------------------------------------\n\n#ifndef DO_NOT_GENERATE_CHECKINGS\n  #define VIRTUAL_IN_DEBUG virtual\n#else\n  #define VIRTUAL_IN_DEBUG\n#endif\n\n//--------------------------------------------------------------------------------------------------\n\nenum class OptionalState {\n  invalid, isNil, valuated\n} ;\n\n//--------------------------------------------------------------------------------------------------\n\n#include \"MF_MemoryControl.h\"\n#include \"ComparisonResult.h\"\n#include \"ComparisonKind.h\"\n#include \"Enumerator_range.h\"\n#include \"String-class.h\"\n#include \"Timer.h\"\n#include \"AC_GALGAS_reference_class.h\"\n#include \"DirectedGraph.h\"\n#include \"AbstractStrongPtrClass.h\"\n#include \"BoolCommandLineOption.h\"\n#include \"UIntCommandLineOption.h\"\n#include \"StringCommandLineOption.h\"\n#include \"PrologueEpilogue.h\"\n#include \"BigSigned.h\"\n#include \"GenericDictionary.h\"\n#include \"Lexique.h\"\n#include \"FileManager.h\"\n#include \"execution-mode.h\"\n#include \"filewrapper-utilities.h\"\n#include \"SharedGenericPtrWithValueSemantics.h\"\n\n//--------------------------------------------------------------------------------------------------\n// Lexical styles\n//--------------------------------------------------------------------------------------------------\n\nString styleNameForIndex (const uint32_t inStyleIndex) ;") ;
 //---
   return result ;
 }

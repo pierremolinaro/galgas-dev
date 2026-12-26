@@ -1823,7 +1823,6 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_indexingAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -3168,7 +3167,6 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalRoutineOrFunctionFormalInputArgumentAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -3624,7 +3622,6 @@ cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST::cPtr_lexicalRoutineOrFuncti
                                                                                                           COMMA_LOCATION_ARGS) :
 AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 }
-
 
 
 //--------------------------------------------------------------------------------------------------
@@ -5073,7 +5070,6 @@ mProperty_isPredefined () {
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_lexicalSentValue_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -5959,7 +5955,6 @@ mProperty_infoMessage () {
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_terminalAST_5D_' array
 //--------------------------------------------------------------------------------------------------
@@ -6689,13 +6684,11 @@ mProperty_mIndexingListAST () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexiqueComponentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexiqueComponentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexiqueComponentAST (mProperty_isPredefined, mProperty_mLexiqueComponentName, mProperty_mLexicalPropertyListAST, mProperty_mTerminalDeclarationListAST, mProperty_mLexicalMessageDeclarationListAST, mProperty_mLexicalListDeclarationListAST, mProperty_mLexicalRuleListAST, mProperty_mLexicalRoutineListAST, mProperty_mIndexingListAST, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @xcodeProject (no associated value)

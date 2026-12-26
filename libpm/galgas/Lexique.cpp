@@ -631,34 +631,6 @@ void Lexique::generateIndexFile (void) {
 //--------------------------------------------------------------------------------------------------
 
 #ifdef PRAGMA_MARK_ALLOWED
-  #pragma mark Handling Parsing context
-#endif
-
-//--------------------------------------------------------------------------------------------------
-
-ParsingContext Lexique::parsingContext (void) const {
-  ParsingContext context ;
-  context.mParsingArrayIndex = mIndexForSecondPassParsing ;
-  context.mLocation = mCurrentLocation ;
-  context.mCurrentChar = mCurrentChar ;
-  context.mPreviousChar = mPreviousChar ;
-  context.mCurrentTokenPtr = mCurrentTokenPtr ;
-  return context ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void Lexique::setParsingContext (const ParsingContext & inContext) {
-  mIndexForSecondPassParsing = inContext.mParsingArrayIndex ;
-  mCurrentTokenPtr = inContext.mCurrentTokenPtr ;
-  mCurrentLocation = inContext.mLocation ;
-  mCurrentChar = inContext.mCurrentChar ;
-  mPreviousChar = inContext.mPreviousChar ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-#ifdef PRAGMA_MARK_ALLOWED
   #pragma mark For Debugging parser
 #endif
 

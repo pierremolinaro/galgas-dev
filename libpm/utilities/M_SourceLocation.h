@@ -1,9 +1,5 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Collection of macros for determining a location in a source file.                            
-//
-//  This file is part of libpm library                                                           
-//
 //  Copyright (C) 1997 Pierre Molinaro.                                                          
 //
 //  e-mail : pierre@pcmolinaro.name

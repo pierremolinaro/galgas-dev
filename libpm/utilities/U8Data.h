@@ -1,10 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  U8Data : a class for handling arbitrary data array                                           
-//
-//  This file is part of libpm library                                                           
-//
-//  Copyright (C) 2012, ..., 2023 Pierre Molinaro.
+//  Copyright (C) 2012, ..., 2026 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name
 //
@@ -57,15 +53,15 @@ class U8Data final {
   
 //---
   public: uint8_t operator () (const int32_t inIndex
-                                COMMA_LOCATION_ARGS) const ;
+                               COMMA_LOCATION_ARGS) const ;
 
 
 //--- Data from pointer
   public: void setDataFromPointer (uint8_t * & ioDataPtr,
-                                    const int32_t inDataLength) ;
+                                   const int32_t inDataLength) ;
 
   public: void appendDataFromPointer (const uint8_t * inDataPtr,
-                                       const int32_t inDataLength) ;
+                                      const int32_t inDataLength) ;
 
   public: void appendByte (const uint8_t inByte) ;
 

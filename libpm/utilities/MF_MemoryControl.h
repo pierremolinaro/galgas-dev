@@ -1,10 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Declaration of macros and routines for handling dynamic allocation checking.
-//
-//  This file is part of libpm library
-//
-//  Copyright (C) 1994, ..., 2024 Pierre Molinaro.
+//  Copyright (C) 1994, ..., 2026 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name
 //
@@ -235,9 +231,7 @@
 void displayAllocatedBlocksInfo (void) ;
 
 //--------------------------------------------------------------------------------------------------
-//
 //         Internal routines (do not call them directly)
-//
 //--------------------------------------------------------------------------------------------------
 
 #ifndef DO_NOT_GENERATE_CHECKINGS

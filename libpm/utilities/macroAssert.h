@@ -1,9 +1,5 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Definition of 'macroAssert' and related routine prototypes                                     
-//
-//  This file is part of libpm library                                                           
-//
 //  Copyright (C) 1997, ..., 2023 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name

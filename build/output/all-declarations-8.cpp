@@ -2219,13 +2219,11 @@ mProperty_isUsefull () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_arrayTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_arrayTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_arrayTypeDeclarationAST (mProperty_isPredefined, mProperty_arrayTypeName, mProperty_elementTypeName, mProperty_isUsefull, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @arrayTypeForGeneration reference class
@@ -2324,13 +2322,11 @@ mProperty_elementType () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_arrayTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_arrayTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_arrayTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_elementType, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @dictionaryDeclarationAST reference class
@@ -2481,13 +2477,11 @@ mProperty_equatable () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_dictionaryDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_dictionaryDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_dictionaryDeclarationAST (mProperty_isPredefined, mProperty_dictionaryTypeName, mProperty_keyTypeName, mProperty_valueTypeName, mProperty_equatable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @dictionaryTypeForGeneration reference class
@@ -2624,13 +2618,11 @@ mProperty_optionalValueType () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_dictionaryTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_dictionaryTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_dictionaryTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_valueType, mProperty_keyType, mProperty_optionalValueType, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @structComparison (no associated value)
@@ -2873,13 +2865,11 @@ mProperty_isUsefullStruct () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_structDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_structDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_structDeclarationAST (mProperty_isPredefined, mProperty_structTypeName, mProperty_mStructurePropertyListAST, mProperty_enumeratedElementTypeName, mProperty_comparison, mProperty_isUsefullStruct, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @structTypeForGeneration reference class
@@ -3054,13 +3044,11 @@ mProperty_synthetizeAnInitializer () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_structTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_structTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_structTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mTypedPropertyList, mProperty_mConstructorArgumentList, mProperty_mConstructorInitializationCode, mProperty_mConstructorNeedsCompilerVar, mProperty_synthetizeAnInitializer, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Enum @propertyMutability (no associated value)
@@ -4671,13 +4659,11 @@ mProperty_comparison () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_enumDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_enumDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_enumDeclarationAST (mProperty_isPredefined, mProperty_enumTypeName, mProperty_mConstantList, mProperty_comparison, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @enumTypeForGeneration reference class
@@ -4795,13 +4781,11 @@ mProperty_associatedValuesTypes () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_enumTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_enumTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_enumTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_constantList, mProperty_associatedValuesTypes, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @optionSetDeclarationAST reference class
@@ -4933,13 +4917,11 @@ mProperty_isEquatable () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_optionSetDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_optionSetDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_optionSetDeclarationAST (mProperty_isPredefined, mProperty_mOptionSetTypeName, mProperty_mFlagList, mProperty_isEquatable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @optionSetTypeForGeneration reference class
@@ -5057,13 +5039,11 @@ mProperty_equatable () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_optionSetTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_optionSetTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_optionSetTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mFlagList, mProperty_equatable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_graphInsertModifier_5D_' array
@@ -5694,13 +5674,11 @@ mProperty_mInsertModifierList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_graphDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_graphDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_graphDeclarationAST (mProperty_isPredefined, mProperty_mGraphTypeName, mProperty_mAssociatedArrayTypeName, mProperty_mAssociatedElementTypeName, mProperty_mInsertModifierList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @graphDeclarationForGeneration reference class
@@ -5875,13 +5853,11 @@ mProperty_mInsertModifierList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_graphDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_graphDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_graphDeclarationForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mAssociatedArrayTypeEntry, mProperty_mAssociatedElementTypeEntry, mProperty_mLStringArrayType, mProperty_mStringArrayType, mProperty_mInsertModifierList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @optionalTypeDeclarationAST reference class
@@ -6013,13 +5989,11 @@ mProperty_isUsefull () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_optionalTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_optionalTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_optionalTypeDeclarationAST (mProperty_isPredefined, mProperty_optionalTypeName, mProperty_unwrappedTypeName, mProperty_isUsefull, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @optionalTypeForGeneration reference class
@@ -6137,13 +6111,11 @@ mProperty_weakType () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_optionalTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_optionalTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_optionalTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_unwrappedType, mProperty_weakType, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_insertSetterAST_5D_' array
@@ -8829,13 +8801,11 @@ mProperty_equatable () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_mapDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_mapDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_mapDeclarationAST (mProperty_isPredefined, mProperty_mMapTypeName, mProperty_mPropertyList, mProperty_mInsertSetterList, mProperty_mSearchMethodList, mProperty_mSearchSubcriptList, mProperty_mRemoveSetterList, mProperty_mReplaceSetterList, mProperty_mInsertOrReplaceDeclarationListAST, mProperty_equatable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @mapTypeForGeneration reference class
@@ -9105,13 +9075,11 @@ mProperty_mOptionalElementTypeEntry () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_mapTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_mapTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_mapTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mElementTypeEntry, mProperty_mMapTypeName, mProperty_mTypedAttributeList, mProperty_mInsertSetterList, mProperty_mSearchMethodList, mProperty_mSearchSubcriptList, mProperty_mRemoveSetterList, mProperty_mReplaceSetterList, mProperty_mHasInsertOrReplaceModifier, mProperty_mOptionalElementTypeEntry, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @wrapperFileMap
@@ -10726,13 +10694,11 @@ mProperty_mFilewrapperBinaryFileExtensionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_filewrapperDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_filewrapperDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_filewrapperDeclarationAST (mProperty_isPredefined, mProperty_mIsInternal, mProperty_mSourceFileAbsolutePath, mProperty_mFilewrapperName, mProperty_mFilewrapperPath, mProperty_mFilewrapperTextFileExtensionList, mProperty_mFilewrapperBinaryFileExtensionList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @filewrapperTypeForGeneration reference class
@@ -10850,13 +10816,11 @@ mProperty_wrapperDirectoryMap () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_filewrapperTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_filewrapperTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_filewrapperTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_regularRootFileMap, mProperty_wrapperDirectoryMap, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_sortedArraySortDescriptorAST_5D_' array
@@ -11956,13 +11920,11 @@ mProperty_sortDescriptorList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_sortedArrayTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_sortedArrayTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_sortedArrayTypeDeclarationAST (mProperty_isPredefined, mProperty_sortedArrayTypeName, mProperty_elementTypeName, mProperty_sortDescriptorList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @sortedArrayTypeForGeneration reference class
@@ -12080,13 +12042,11 @@ mProperty_typedSortPropertyList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_sortedArrayTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_sortedArrayTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_sortedArrayTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_elementType, mProperty_typedSortPropertyList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @classDeclarationAST reference class
@@ -12294,13 +12254,11 @@ mProperty_clonable () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_classDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_classDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_classDeclarationAST (mProperty_isPredefined, mProperty_mIsAbstract, mProperty_mIsFinal, mProperty_mClassTypeName, mProperty_mSuperClassName, mProperty_mGenerateInSeparateFile, mProperty_mPropertyList, mProperty_clonable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @classTypeForGeneration reference class
@@ -12589,13 +12547,11 @@ mProperty_clonable () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_classTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_classTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_classTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mIsAbstract, mProperty_mSuperClass, mProperty_mAllTypedAttributeList, mProperty_mCurrentTypedAttributeList, mProperty_generateHeaderInSeparateFile, mProperty_initializerNeedsCompilerVariable, mProperty_propertyInitializationCode, mProperty_synthetizedInitializerArgumentList, mProperty_inheritedSynthetizedInitializerArgumentList, mProperty_initializerMap, mProperty_clonable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_typeNameFormalParameterName_5D_' array
@@ -15175,13 +15131,11 @@ mProperty_mExternTypeMethodList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_externTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_externTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_externTypeDeclarationAST (mProperty_isPredefined, mProperty_mExternTypeName, mProperty_mCppPreDeclarationCode, mProperty_mCppClassCode, mProperty_externTypeInitializerList, mProperty_mExternTypeGetterList, mProperty_mExternTypeSetterList, mProperty_mExternTypeMethodList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @externTypeDeclarationForGeneration reference class
@@ -15318,13 +15272,11 @@ mProperty_mCppClassCode () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_externTypeDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_externTypeDeclarationForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_externTypeDeclarationForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mExternTypeName, mProperty_mCppPreDeclarationCode, mProperty_mCppClassCode, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 

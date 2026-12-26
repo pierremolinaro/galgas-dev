@@ -3155,7 +3155,7 @@ class cPtr_errorInstructionForGeneration : public cPtr_semanticInstructionForGen
                                               COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@errorInstructionForGeneration" ; }
@@ -3583,7 +3583,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
                                                  COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@procCallInstructionForGeneration" ; }
@@ -3804,7 +3804,7 @@ class cPtr_opAssignInstructionForGeneration : public cPtr_semanticInstructionFor
                                                  COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@opAssignInstructionForGeneration" ; }
@@ -3917,7 +3917,7 @@ class cPtr_plusPlusAssignInstructionForGeneration : public cPtr_semanticInstruct
                                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@plusPlusAssignInstructionForGeneration" ; }
@@ -4018,7 +4018,7 @@ class cPtr_warningInstructionForGeneration : public cPtr_semanticInstructionForG
                                                 COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@warningInstructionForGeneration" ; }
@@ -7917,7 +7917,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_a
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultNone" ; }
@@ -8015,7 +8015,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_a
                                                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationDropResult" ; }
@@ -8113,7 +8113,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
                                                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInVar" ; }
@@ -8217,7 +8217,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
                                                                                COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar" ; }
@@ -8321,7 +8321,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst" ; }
@@ -8446,7 +8446,7 @@ class cPtr_grammarInstructionWithSourceFileForGeneration : public cPtr_semanticI
                                                               COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionWithSourceFileForGeneration" ; }
@@ -8577,7 +8577,7 @@ class cPtr_grammarInstructionWithSourceExpressionForGeneration : public cPtr_sem
                                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionWithSourceExpressionForGeneration" ; }
@@ -8959,7 +8959,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
                                                         COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithVariantForGeneration" ; }
@@ -10374,7 +10374,7 @@ class cPtr_ifInstructionForGeneration : public cPtr_semanticInstructionForGenera
                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@ifInstructionForGeneration" ; }
@@ -11530,7 +11530,7 @@ class cPtr_enumeratedCollectionVarInExpAST : public cPtr_abstractEnumeratedColle
                                                 COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@enumeratedCollectionVarInExpAST" ; }
@@ -11632,7 +11632,7 @@ class cPtr_enumeratedCollectionCstListInExpAST : public cPtr_abstractEnumeratedC
                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@enumeratedCollectionCstListInExpAST" ; }
@@ -12012,7 +12012,7 @@ class cPtr_forInstructionForGeneration : public cPtr_semanticInstructionForGener
                                             COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@forInstructionForGeneration" ; }
@@ -13149,7 +13149,7 @@ class cPtr_switchInstructionForGeneration : public cPtr_semanticInstructionForGe
                                                COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@switchInstructionForGeneration" ; }
@@ -13286,7 +13286,7 @@ class cPtr_setterCallInstructionForGeneration : public cPtr_semanticInstructionF
                                                    COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@setterCallInstructionForGeneration" ; }
@@ -13399,7 +13399,7 @@ class cPtr_selfSetterCallInstructionForGeneration : public cPtr_semanticInstruct
                                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@selfSetterCallInstructionForGeneration" ; }
@@ -13500,7 +13500,7 @@ class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInst
                                                            COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithoutVariantForGeneration" ; }
@@ -13589,7 +13589,7 @@ class cPtr_undefinedLocalConstantDeclarationForGeneration : public cPtr_semantic
                                                                COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@undefinedLocalConstantDeclarationForGeneration" ; }
@@ -13690,7 +13690,7 @@ class cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration :
                                                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@localVariableOrConstantDeclarationWithSourceExpressionForGeneration" ; }
@@ -13779,7 +13779,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
                                                       COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@localVariableDeclarationForGeneration" ; }
@@ -14886,7 +14886,7 @@ class cPtr_superInitInstructionForGeneration : public cPtr_semanticInstructionFo
                                                   COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@superInitInstructionForGeneration" ; }
@@ -14987,7 +14987,7 @@ class cPtr_typeMethodCallInstructionForGeneration : public cPtr_semanticInstruct
                                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@typeMethodCallInstructionForGeneration" ; }
@@ -15440,7 +15440,7 @@ class cPtr_assignmentInstructionForGeneration : public cPtr_semanticInstructionF
                                                    COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@assignmentInstructionForGeneration" ; }

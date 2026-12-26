@@ -1,9 +1,5 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  UInt32Set : algorithms on sets of uint32_t
-//
-//  This file is part of libpm library
-//
 //  Copyright (C) 2013, ..., 2025 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name

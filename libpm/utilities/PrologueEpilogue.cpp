@@ -1,10 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  GALGAS prologue / epilogue handling class
-//
-//  This file is part of libpm library
-//
-//  Copyright (C) 2009, ..., 2010 Pierre Molinaro.
+//  Copyright (C) 2009, ..., 2026 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name
 //
@@ -25,9 +21,7 @@
 #include <string.h>
 
 //--------------------------------------------------------------------------------------------------
-//
 //                 Prologue / Epilogue Action class
-//
 //--------------------------------------------------------------------------------------------------
 
 static PrologueEpilogue * gPrologueEpilogueActionList = nullptr ;
@@ -35,7 +29,7 @@ static PrologueEpilogue * gPrologueEpilogueActionList = nullptr ;
 //--------------------------------------------------------------------------------------------------
 
 PrologueEpilogue::PrologueEpilogue (void (* inPrologueAction) (void),
-                                        void (* inEpilogueAction) (void)) :
+                                    void (* inEpilogueAction) (void)) :
 mNextObject (gPrologueEpilogueActionList),
 mPrologueAction (inPrologueAction),
 mEpilogueAction (inEpilogueAction) {

@@ -8638,13 +8638,11 @@ mProperty_mInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalExplicitRuleAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalExplicitRuleAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalExplicitRuleAST (mProperty_mLexicalRuleExpression, mProperty_mInstructionList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @unifiedTypeMap
@@ -11962,7 +11960,6 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 }
 
 
-
 //--------------------------------------------------------------------------------------------------
 // @inputParameterAnonymousVariable reference class
 //--------------------------------------------------------------------------------------------------
@@ -12028,13 +12025,11 @@ cPtr_abstractInputParameter (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_inputParameterAnonymousVariable::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_inputParameterAnonymousVariable::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_inputParameterAnonymousVariable (inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @inputParameterVariable reference class
@@ -12123,13 +12118,11 @@ mProperty_mActualParameterName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_inputParameterVariable::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_inputParameterVariable::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_inputParameterVariable (mProperty_mActualParameterName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @inputParameterDeclaredVariable reference class
@@ -12237,13 +12230,11 @@ mProperty_mActualParameterName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_inputParameterDeclaredVariable::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_inputParameterDeclaredVariable::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_inputParameterDeclaredVariable (mProperty_mActualParameterTypeName, mProperty_mActualParameterName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @inputParameterDeclaredConstant reference class
@@ -12351,13 +12342,11 @@ mProperty_mActualParameterName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_inputParameterDeclaredConstant::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_inputParameterDeclaredConstant::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_inputParameterDeclaredConstant (mProperty_mActualParameterTypeName, mProperty_mActualParameterName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Abstract extension proc @syntaxInstructionAST.analyzeSyntaxInstruction
@@ -13078,13 +13067,11 @@ mProperty_mHasTranslateFeature () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_galgas_33_SyntaxComponentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_galgas_33_SyntaxComponentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_galgas_33_SyntaxComponentAST (mProperty_isPredefined, mProperty_mSyntaxComponentName, mProperty_mLexiqueName, mProperty_mNonterminalDeclarationList, mProperty_mRuleList, mProperty_mHasTranslateFeature, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 
@@ -14176,13 +14163,11 @@ mProperty_mAttributeName () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalAttributeInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalAttributeInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalAttributeInputArgumentAST (mProperty_mAttributeName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @lexicalCharacterInputArgumentAST reference class
@@ -14271,13 +14256,11 @@ mProperty_mCharacter () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalCharacterInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalCharacterInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalCharacterInputArgumentAST (mProperty_mCharacter, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @lexicalUnsignedInputArgumentAST reference class
@@ -14366,13 +14349,11 @@ mProperty_mUnsigned () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalUnsignedInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalUnsignedInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalUnsignedInputArgumentAST (mProperty_mUnsigned, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @lexicalCurrentCharacterInputArgumentAST reference class
@@ -14461,13 +14442,11 @@ mProperty_mLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalCurrentCharacterInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalCurrentCharacterInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalCurrentCharacterInputArgumentAST (mProperty_mLocation, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @lexicalFunctionInputArgumentAST reference class
@@ -14575,13 +14554,11 @@ mProperty_mFunctionActualArgumentList () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_lexicalFunctionInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_lexicalFunctionInputArgumentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_lexicalFunctionInputArgumentAST (mProperty_mFunctionName, mProperty_mFunctionActualArgumentList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Abstract extension func @"lexicalRoutineOrFunctionFormalInputArgumentAST.generateSwiftCocoaRoutineOrFunctionArgument
@@ -15535,13 +15512,11 @@ mProperty_mNonterminalSymbolIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_nonTerminalInstructionForGrammarAnalysis::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_nonTerminalInstructionForGrammarAnalysis::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_nonTerminalInstructionForGrammarAnalysis (mProperty_mStartLocation, mProperty_mNonterminalSymbolName, mProperty_mNonterminalSymbolIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @selectInstructionForGrammarAnalysis reference class
@@ -15654,13 +15629,11 @@ mProperty_mAddedNonTerminalSymbolIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_selectInstructionForGrammarAnalysis::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_selectInstructionForGrammarAnalysis::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_selectInstructionForGrammarAnalysis (mProperty_mStartLocation, mProperty_mSelectBranchList, mProperty_mAddedNonTerminalSymbolIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 // @repeatInstructionForGrammarAnalysis reference class
@@ -15773,13 +15746,11 @@ mProperty_mAddedNonTerminalSymbolIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_repeatInstructionForGrammarAnalysis::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_repeatInstructionForGrammarAnalysis::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_repeatInstructionForGrammarAnalysis (mProperty_mStartLocation, mProperty_mRepeatBranchList, mProperty_mAddedNonTerminalSymbolIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
-
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @terminalSymbolsMapForGrammarAnalysis

@@ -222,6 +222,9 @@ class AbstractScanner {
             let r = inTokenArray [tokenWithRangeIndex].range
             let s = self.mSourceString.substring (with: r)
             title += " " + s
+            while title.hasSuffix ("\n") {
+              title.removeLast ()
+            }
             idx += 2
             tokenWithRangeIndex += 1
           }

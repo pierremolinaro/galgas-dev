@@ -37,7 +37,6 @@ enum class OptionalState {
 #include "MF_MemoryControl.h"
 #include "ComparisonResult.h"
 #include "ComparisonKind.h"
-#include "EnumerationOrder.h"
 #include "Enumerator_range.h"
 #include "String-class.h"
 #include "Timer.h"

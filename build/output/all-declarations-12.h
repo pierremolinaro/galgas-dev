@@ -649,3 +649,11 @@ void routine_updateLIBPMatPath_3F_ (const class GGS_string constinArgument0,
                                     Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//  Function transformLabelMap
+//--------------------------------------------------------------------------------------------------
+
+class GGS_nonterminalSymbolLabelMapForGrammarAnalysis function_transformLabelMap (const class GGS__5B_nonTerminalLabelAST_5D_ & constinArgument0,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) ;
+

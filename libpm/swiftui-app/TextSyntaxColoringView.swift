@@ -30,7 +30,7 @@ struct TextSyntaxColoringView : View {
   @State private var mTopViewPopUpMenuItems : [IdentifiableAttributedString] = []
 
   @State private var mTopViewSelectedPopUp : Int = 0
-  private var mUserTopViewSelectedPopUp : Binding<Int> {
+  private var mUserTopViewSelectedPopUp : Binding <Int> {
     Binding (
       get: { self.mTopViewSelectedPopUp },
       set: { newValue in

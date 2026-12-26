@@ -131,7 +131,6 @@
     "IssueDescriptor.cpp",
     "LexiqueIntrospection.cpp",
     "AC_GALGAS_reference_class.cpp",
-    "AbstractPtrClass.cpp",
     "AbstractStrongPtrClass.cpp",
     "GGS_application.cpp",
     "GGS_bigint.cpp",

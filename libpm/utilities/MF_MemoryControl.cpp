@@ -1,10 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Implementation of routines for handling dynamic allocation checking.
-//
-//  This file is part of libpm library
-//
-//  Copyright (C) 1994, ..., 2016 Pierre Molinaro.
+//  Copyright (C) 1994, ..., 2026 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name
 //

@@ -662,14 +662,6 @@
           "kind": "group",
           "path": "galgas",
           "children": [
-            { "path": "AbstractPtrClass.h" },
-            {
-              "path": "AbstractPtrClass.cpp",
-              "target-membership": [
-                "galgas4/compile-sources",
-                "galgas4-debug/compile-sources",
-              ],
-            },
             { "path": "AbstractStrongPtrClass.h" },
             {
               "path": "AbstractStrongPtrClass.cpp",
@@ -696,7 +688,6 @@
                 "galgas4-debug/compile-sources",
               ],
             },
-            { "path": "EnumerationOrder.h" },
             { "path": "Enumerator_range.h" },
             {
               "path": "Enumerator_range.cpp",

@@ -828,7 +828,7 @@ private func referenceClassTypeHeader2part2 (@string TYPE_NAME,
 
 #(if not IS_ABSTRACT then
 )#//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@#(!TYPE_NAME)#" ; }
@@ -1022,8 +1022,8 @@ cPtr_#(!TYPE_IDENTIFIER)#::cPtr_#(!TYPE_IDENTIFIER)# (#(?^
 if not IS_ABSTRACT then
 )#//--------------------------------------------------------------------------------------------------
 
-AbstractPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_#(!TYPE_IDENTIFIER)# (#(
   for property in INITIALIZER_ARGUMENT_LIST
   do  )#mProperty_#(!property.name.string.identifierRepresentation)#, #(
@@ -1031,10 +1031,8 @@ AbstractPtrClass * cPtr_#(!TYPE_IDENTIFIER)#::duplicate (Compiler * inCompiler C
   )#inCompiler COMMA_THERE)) ;
   return ptr ;
 }
-
 #(end
 )#
-
 """
 }
 

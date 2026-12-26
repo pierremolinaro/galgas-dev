@@ -147,9 +147,7 @@ let ISSUE_MARK_WIDTH = 5.0
         value: NSFont (name: "Menlo", size: 16.0)!,
         range: NSRange (location: 0, length: attributedStr.length)
       )
- //     self.mTextStorage.beginEditing ()
       self.mTextStorage.setAttributedString (attributedStr)
-//      self.mTextStorage.endEditing ()
     }
   }
 

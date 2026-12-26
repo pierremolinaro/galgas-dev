@@ -156,7 +156,6 @@
    <Unit filename="../build/libpm/galgas/IssueDescriptor.cpp" />
    <Unit filename="../build/libpm/galgas/LexiqueIntrospection.cpp" />
    <Unit filename="../build/libpm/galgas/AC_GALGAS_reference_class.cpp" />
-   <Unit filename="../build/libpm/galgas/AbstractPtrClass.cpp" />
    <Unit filename="../build/libpm/galgas/AbstractStrongPtrClass.cpp" />
    <Unit filename="../build/libpm/galgas/PtrObject.cpp" />
    <Unit filename="../build/libpm/galgas/GGS_application.cpp" />

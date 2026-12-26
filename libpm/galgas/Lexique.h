@@ -131,10 +131,6 @@ class Lexique : public Compiler {
 //--- Reset Scanner for performing second pass
   private: void resetForSecondPass (void) ;
 
-//--- Handling parsing context (for parse ... rewind ... end parse ; instruction)
-  public: ParsingContext parsingContext (void) const ;
-  public: void setParsingContext (const ParsingContext & inContext) ;
-
 //--- Internal error during bottom-up parsing
   public: void internalBottomUpParserError (LOCATION_ARGS) ;
 

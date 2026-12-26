@@ -1,7 +1,5 @@
 //--------------------------------------------------------------------------------------------------
-//
-//  Copyright (C) 1996, ..., 2016 Pierre Molinaro.
-//
+//  Copyright (C) 1996, ..., 2026 Pierre Molinaro.
 //--------------------------------------------------------------------------------------------------
 
 #pragma once
@@ -44,7 +42,7 @@ class max_warning_count_reached_exception : public::std::exception {
 //     Internal exception thrown when a lexical error has been detected
 //--------------------------------------------------------------------------------------------------
 
-class C_lexicalErrorException {
+class C_lexicalErrorException final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -80,27 +78,6 @@ class cToken {
 //--- No copy
   private: cToken (const cToken &) = delete ;
   private: cToken & operator = (const cToken &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//                 Class for handling parsing context
-//          (used by parse ... rewind ... end parse ; instruction)                               
-//--------------------------------------------------------------------------------------------------
-
-class ParsingContext final {
-  private: int32_t mParsingArrayIndex ;
-  private: LocationInSource mLocation ;
-  private: cToken * mCurrentTokenPtr ;
-  private: utf32 mCurrentChar ;
-  private: utf32 mPreviousChar ;
-
-  friend class Lexique ;
-  
-  public: ParsingContext (void) ;
-
-//--- Copy
-  public: ParsingContext (const ParsingContext & inSource) ;
-  public: ParsingContext & operator = (const ParsingContext & inSource) ;
 } ;
 
 //--------------------------------------------------------------------------------------------------

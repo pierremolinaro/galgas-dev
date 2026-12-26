@@ -1,10 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  GALGAS prologue / epilogue handling class                                                    
-//
-//  This file is part of libpm library                                                           
-//
-//  Copyright (C) 2009, ..., 2010 Pierre Molinaro.
+//  Copyright (C) 2009, ..., 2026 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name
 //
@@ -21,9 +17,7 @@
 #pragma once
 
 //--------------------------------------------------------------------------------------------------
-//
-//                 Prologue / Epilogue Action class                                              
-//
+//                 Prologue / Epilogue Action class
 //--------------------------------------------------------------------------------------------------
 
 class PrologueEpilogue final {

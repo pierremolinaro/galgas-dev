@@ -22,9 +22,9 @@
 
 AbstractStrongPtrClass::AbstractStrongPtrClass (Compiler * COMMA_LOCATION_ARGS) :
 #ifdef DO_NOT_GENERATE_CHECKINGS
-  AbstractPtrClass (THERE)
+  SharedObject (THERE)
 #else
-  AbstractPtrClass (THERE),
+  SharedObject (THERE),
   mPreviousPtr (nullptr),
   mNextPtr (nullptr)
 #endif

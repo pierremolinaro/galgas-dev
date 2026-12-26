@@ -1,9 +1,5 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  Definition of a random function
-//
-//  This file is part of libpm library                                                           
-//
 //  Copyright (C) 2023, ..., 2023 Pierre Molinaro.
 //
 //  e-mail : pierre@pcmolinaro.name
