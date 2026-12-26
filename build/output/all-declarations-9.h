@@ -692,9 +692,7 @@ class cPtr_semanticBlockInstructionForGeneration : public cPtr_semanticInstructi
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@semanticBlockInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -888,9 +886,7 @@ class cPtr_programComponentForGeneration : public cPtr_semanticDeclarationWithHe
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@programComponentForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

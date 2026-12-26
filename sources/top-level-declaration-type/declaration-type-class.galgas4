@@ -834,21 +834,8 @@ private func referenceClassTypeHeader2part2 (@string TYPE_NAME,
   public: virtual const char * internalDescription (void) const override { return "@#(!TYPE_NAME)#" ; }
 
 #(end
-)#//--- Attribute accessors
-#(
-
-if IS_ABSTRACT then
-)#//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-#(
-
-else
-)#//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-#(
-end
-
 )#
+
 } ;
 
 
@@ -1032,13 +1019,6 @@ cPtr_#(!TYPE_IDENTIFIER)#::cPtr_#(!TYPE_IDENTIFIER)# (#(?^
 )#}
 
 #(
-if not IS_ABSTRACT then
-  )#//--------------------------------------------------------------------------------------------------\n\n#(
-  )#const GALGAS_TypeDescriptor * cPtr_#(!TYPE_IDENTIFIER)#::classDescriptor (void) const {\n#(
-  )#  return & kTypeDescriptor_GALGAS_#(!TYPE_IDENTIFIER)# ;\n#(
-  )#}\n\n#(
-end
-
 if not IS_ABSTRACT then
 )#//--------------------------------------------------------------------------------------------------
 

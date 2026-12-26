@@ -61,9 +61,7 @@ class cPtr_abstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPt
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 

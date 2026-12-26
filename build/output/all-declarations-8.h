@@ -1015,9 +1015,7 @@ class cPtr_arrayTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@arrayTypeDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1113,9 +1111,7 @@ class cPtr_arrayTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@arrayTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1252,9 +1248,7 @@ class cPtr_dictionaryDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@dictionaryDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1362,9 +1356,7 @@ class cPtr_dictionaryTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@dictionaryTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1573,9 +1565,7 @@ class cPtr_structDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@structDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1695,9 +1685,7 @@ class cPtr_structTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@structTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -2617,9 +2605,7 @@ class cPtr_enumDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@enumDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -2721,9 +2707,7 @@ class cPtr_enumTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@enumTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -2850,9 +2834,7 @@ class cPtr_optionSetDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@optionSetDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -2954,9 +2936,7 @@ class cPtr_optionSetTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@optionSetTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -3341,9 +3321,7 @@ class cPtr_graphDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@graphDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -3463,9 +3441,7 @@ class cPtr_graphDeclarationForGeneration : public cPtr_semanticTypeForGeneration
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@graphDeclarationForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -3596,9 +3572,7 @@ class cPtr_optionalTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@optionalTypeDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -3700,9 +3674,7 @@ class cPtr_optionalTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@optionalTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -5326,9 +5298,7 @@ class cPtr_mapDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@mapDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -5478,9 +5448,7 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@mapTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -6254,9 +6222,7 @@ class cPtr_filewrapperDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@filewrapperDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -6358,9 +6324,7 @@ class cPtr_filewrapperTypeForGeneration : public cPtr_semanticTypeForGeneration 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@filewrapperTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -7006,9 +6970,7 @@ class cPtr_sortedArrayTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@sortedArrayTypeDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -7110,9 +7072,7 @@ class cPtr_sortedArrayTypeForGeneration : public cPtr_semanticTypeForGeneration 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@sortedArrayTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -7263,9 +7223,7 @@ class cPtr_classDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@classDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -7427,9 +7385,7 @@ class cPtr_classTypeForGeneration : public cPtr_semanticTypeForGeneration {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@classTypeForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8806,9 +8762,7 @@ class cPtr_externTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@externTypeDeclarationAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8910,9 +8864,7 @@ class cPtr_externTypeDeclarationForGeneration : public cPtr_semanticTypeForGener
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@externTypeDeclarationForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

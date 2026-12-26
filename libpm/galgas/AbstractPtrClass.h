@@ -25,8 +25,6 @@ class AbstractPtrClass : public SharedObject {
     return ComparisonResult::invalid ;
   }
 
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const = 0 ;
-
   public: virtual AbstractPtrClass * duplicate (class Compiler * COMMA_UNUSED_LOCATION_ARGS) const = 0 ;
 } ;
 

@@ -70,9 +70,7 @@ class cPtr_selectInstructionForGrammarAnalysis : public cPtr_abstractSyntaxInstr
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@selectInstructionForGrammarAnalysis" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

@@ -69,9 +69,7 @@ class cPtr_terminalInstructionForGrammarAnalysis : public cPtr_abstractSyntaxIns
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@terminalInstructionForGrammarAnalysis" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

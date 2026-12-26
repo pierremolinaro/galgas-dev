@@ -636,9 +636,7 @@ class cPtr_s_33__32_PredefinedTypeAST : public cPtr_predefinedTypeAST {
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@s32PredefinedTypeAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1057,9 +1055,7 @@ class cPtr_grammarForGeneration : public cPtr_semanticDeclarationWithHeaderForGe
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1450,9 +1446,7 @@ class cPtr_outputActualParameterForGeneration : public cPtr_actualParameterForGe
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@outputActualParameterForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1561,9 +1555,7 @@ class cPtr_outputInputActualParameterForGeneration : public cPtr_actualParameter
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@outputInputActualParameterForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1666,9 +1658,7 @@ class cPtr_inputActualParameterForGeneration : public cPtr_actualParameterForGen
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@inputActualParameterForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -1771,9 +1761,7 @@ class cPtr_inputJokerParameterForGeneration : public cPtr_actualParameterForGene
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@inputJokerParameterForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

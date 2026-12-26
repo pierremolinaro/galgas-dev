@@ -272,9 +272,7 @@ class cPtr_actualParameterAST : public AbstractStrongPtrClass {
   public: cPtr_actualParameterAST (Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -533,9 +531,7 @@ class cPtr_semanticInstructionForGeneration : public AbstractStrongPtrClass {
   public: cPtr_semanticInstructionForGeneration (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -876,9 +872,7 @@ class cPtr_actualParameterForGeneration : public AbstractStrongPtrClass {
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -1375,9 +1369,7 @@ class cPtr_syntaxInstructionAST : public AbstractStrongPtrClass {
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -1456,9 +1448,7 @@ class cPtr_semanticExpressionAST : public AbstractStrongPtrClass {
   public: cPtr_semanticExpressionAST (Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -1531,9 +1521,7 @@ class cPtr_syntaxInstructionForGeneration : public cPtr_semanticInstructionForGe
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -1623,9 +1611,7 @@ class cPtr_semanticExpressionForGeneration : public AbstractStrongPtrClass {
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -3310,9 +3296,7 @@ class cPtr_errorInstructionForGeneration : public cPtr_semanticInstructionForGen
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@errorInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -3756,9 +3740,7 @@ class cPtr_procCallInstructionForGeneration : public cPtr_semanticInstructionFor
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@procCallInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -3987,9 +3969,7 @@ class cPtr_opAssignInstructionForGeneration : public cPtr_semanticInstructionFor
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@opAssignInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -4106,9 +4086,7 @@ class cPtr_plusPlusAssignInstructionForGeneration : public cPtr_semanticInstruct
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@plusPlusAssignInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -4213,9 +4191,7 @@ class cPtr_warningInstructionForGeneration : public cPtr_semanticInstructionForG
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@warningInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -4303,9 +4279,7 @@ class cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult : public Ab
   public: cPtr_abstractGrammarInstructionSyntaxDirectedTranslationResult (Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -8212,9 +8186,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_a
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultNone" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8316,9 +8288,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_a
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationDropResult" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8420,9 +8390,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInVar" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8530,9 +8498,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInDeclaredVar" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8640,9 +8606,7 @@ class cPtr_grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionSyntaxDirectedTranslationResultInDeclaredConst" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8771,9 +8735,7 @@ class cPtr_grammarInstructionWithSourceFileForGeneration : public cPtr_semanticI
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionWithSourceFileForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -8908,9 +8870,7 @@ class cPtr_grammarInstructionWithSourceExpressionForGeneration : public cPtr_sem
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@grammarInstructionWithSourceExpressionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -9193,9 +9153,7 @@ class cPtr_semanticInstructionAST : public cPtr_syntaxInstructionAST {
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -9306,9 +9264,7 @@ class cPtr_loopInstructionWithVariantForGeneration : public cPtr_semanticInstruc
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithVariantForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -10787,9 +10743,7 @@ class cPtr_ifInstructionForGeneration : public cPtr_semanticInstructionForGenera
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@ifInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -11384,9 +11338,7 @@ class cPtr_abstractEnumeratedCollectionAST : public AbstractStrongPtrClass {
   public: cPtr_abstractEnumeratedCollectionAST (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
+
 
 } ;
 
@@ -11983,9 +11935,7 @@ class cPtr_enumeratedCollectionVarInExpAST : public cPtr_abstractEnumeratedColle
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@enumeratedCollectionVarInExpAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -12091,9 +12041,7 @@ class cPtr_enumeratedCollectionCstListInExpAST : public cPtr_abstractEnumeratedC
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@enumeratedCollectionCstListInExpAST" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -12485,9 +12433,7 @@ class cPtr_forInstructionForGeneration : public cPtr_semanticInstructionForGener
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@forInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -13660,9 +13606,7 @@ class cPtr_switchInstructionForGeneration : public cPtr_semanticInstructionForGe
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@switchInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -13803,9 +13747,7 @@ class cPtr_setterCallInstructionForGeneration : public cPtr_semanticInstructionF
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@setterCallInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -13922,9 +13864,7 @@ class cPtr_selfSetterCallInstructionForGeneration : public cPtr_semanticInstruct
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@selfSetterCallInstructionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -14029,9 +13969,7 @@ class cPtr_loopInstructionWithoutVariantForGeneration : public cPtr_semanticInst
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@loopInstructionWithoutVariantForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -14124,9 +14062,7 @@ class cPtr_undefinedLocalConstantDeclarationForGeneration : public cPtr_semantic
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@undefinedLocalConstantDeclarationForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -14231,9 +14167,7 @@ class cPtr_localVariableOrConstantDeclarationWithSourceExpressionForGeneration :
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@localVariableOrConstantDeclarationWithSourceExpressionForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -14326,9 +14260,7 @@ class cPtr_localVariableDeclarationForGeneration : public cPtr_semanticInstructi
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@localVariableDeclarationForGeneration" ; }
 
-//--- Attribute accessors
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 
@@ -15378,4 +15310,109 @@ class GGS__5B_semanticExpressionForGeneration_5D_ final {
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_semanticExpressionForGeneration_5D_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @superInitInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_superInitInstructionForGeneration : public GGS_semanticInstructionForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_superInitInstructionForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_superInitInstructionForGeneration (const class cPtr_superInitInstructionForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_location readProperty_mInstructionLocation (void) const ;
+
+  public: class GGS_string readProperty_mSuperInitializerSignature (void) const ;
+
+  public: class GGS__5B_semanticExpressionForGeneration_5D_ readProperty_mActualParameterList (void) const ;
+
+  public: class GGS_string readProperty_mSuperTypeName (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_superInitInstructionForGeneration init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                             const class GGS_string & inOperand1,
+                                                                             const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand2,
+                                                                             const class GGS_string & inOperand3,
+                                                                             Compiler * inCompiler
+                                                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_superInitInstructionForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_superInitInstructionForGeneration ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @superInitInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_superInitInstructionForGeneration : public cPtr_semanticInstructionForGeneration {
+
+//--------------------------------- Initializers
+  public: void superInitInstructionForGeneration_init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                       const class GGS_string & inOperand1,
+                                                                       const class GGS__5B_semanticExpressionForGeneration_5D_ & inOperand2,
+                                                                       const class GGS_string & inOperand3,
+                                                                       Compiler * inCompiler) ;
+
+
+//--- Extension proc generateInstruction
+  public: virtual void method_generateInstruction (class GGS_stringset & arg_ioInclusionSet,
+           class GGS_u_33__32_ & arg_ioTemporaryVariableIndex,
+           class GGS_stringset & arg_ioUnusedVariableCppNameSet,
+           const class GGS_bool arg_inGenerateSyntaxDirectedTranslationString,
+           class GGS_string & arg_ioGeneratedCode,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_location mProperty_mInstructionLocation ;
+  public: GGS_string mProperty_mSuperInitializerSignature ;
+  public: GGS__5B_semanticExpressionForGeneration_5D_ mProperty_mActualParameterList ;
+  public: GGS_string mProperty_mSuperTypeName ;
+
+
+//--- Default constructor
+  public: cPtr_superInitInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_superInitInstructionForGeneration (const GGS_location & in_mInstructionLocation,
+                                                  const GGS_string & in_mSuperInitializerSignature,
+                                                  const GGS__5B_semanticExpressionForGeneration_5D_ & in_mActualParameterList,
+                                                  const GGS_string & in_mSuperTypeName,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@superInitInstructionForGeneration" ; }
+
+
+
+} ;
+
 
