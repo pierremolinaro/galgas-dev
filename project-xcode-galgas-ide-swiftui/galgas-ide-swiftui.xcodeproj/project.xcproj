@@ -295,14 +295,6 @@
             "galgas4-debug/compile-sources",
           ],
         },
-        { "path": "all-declarations-18.h" },
-        {
-          "path": "all-declarations-18.cpp",
-          "target-membership": [
-            "galgas4/compile-sources",
-            "galgas4-debug/compile-sources",
-          ],
-        },
         { "path": "all-predefined-types.h" },
         {
           "path": "all-predefined-types.cpp",

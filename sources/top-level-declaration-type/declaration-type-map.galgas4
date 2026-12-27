@@ -277,24 +277,33 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     var @setterMap setterMap = @()
     var @instanceMethodMap instanceMethodMap = @()
   //--- Getters
-    enterBaseGetterWithoutArgument (
-      !?getterMap,
-      !?ioTypeMap,
-      !getterName: "levels",
-      !returnedTypeName: "u32",
-      !hasCompilerArgument: false
-    )
-    enterBaseGetterWith2Arguments (
-      !?getterMap,
-      !?ioTypeMap,
-      "hasKeyAtLevel",
-      "string",
-      "inKey",
-      "u32",
-      "inLevel",
-      !returnedTypeName: "bool",
-      !hasCompilerArgument: false
-    )
+    if self.overridable then
+      enterBaseGetterWithoutArgument (
+        !?getterMap,
+        !?ioTypeMap,
+        !getterName: "levels",
+        !returnedTypeName: "u32",
+        !hasCompilerArgument: false
+      )
+      enterBaseGetterWith2Arguments (
+        !?getterMap,
+        !?ioTypeMap,
+        "containsAtLevel",
+        "string",
+        "inKey",
+        "u32",
+        "inLevel",
+        !returnedTypeName: "bool",
+        !hasCompilerArgument: false
+      )
+      enterBaseGetterWithoutArgument (
+        !?getterMap,
+        !?ioTypeMap,
+        !getterName: "overriddenMap",
+        !returnedTypeName:self.mMapTypeName.string,
+        !hasCompilerArgument:true
+      )
+    end
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
@@ -326,13 +335,6 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       !argumentName: "inKey",
       !returnedTypeName: "location",
       !hasCompilerArgument: true
-    )
-    enterBaseGetterWithoutArgument (
-      !?getterMap,
-      !?ioTypeMap,
-      !getterName: "overriddenMap",
-      !returnedTypeName:self.mMapTypeName.string,
-      !hasCompilerArgument:true
     )
     enterBaseGetterWithoutArgument (
       !?getterMap,
@@ -445,7 +447,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         )
       end
     end
-  //--- Handle search methods (methods if no state, setters if states)
+  //--- Handle search methods
     for searchMethod in self.mSearchMethodList do
       !?instanceMethodMap.insertKey (
         searchMethod.mName,
@@ -1024,6 +1026,42 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init_21_overridenMap (#(?^)#c
   }
   return result ;
 }
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_overriddenMap (#(?^)#Compiler * inCompiler\n#(
+        !^)#COMMA_LOCATION_ARGS) const {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (isValid ()) {
+    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
+    if (result.mSharedRoot.isNil ()) {
+      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_levels (UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ;
+  if (isValid ()) {
+    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_containsAtLevel (#(?^)#const GGS_string & inKey,
+            #(!^)#const GGS_u_33__32_ & inLevel
+            #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_bool result ;
+  if (isValid () && inKey.isValid ()) {
+    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
+  }
+  return result ;
+}
 #(end)#
 //--------------------------------------------------------------------------------------------------
 
@@ -1055,32 +1093,10 @@ GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_contains (#(?^)#const GGS_string & inK
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_hasKeyAtLevel (#(?^)#const GGS_string & inKey,
-            #(!^)#const GGS_u_33__32_ & inLevel
-            #(!^)#COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
     result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_#(!TYPE_IDENTIFIER)#::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
   }
   return result ;
 }
@@ -1262,32 +1278,8 @@ GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_#(!
 
 #(
 end
-)#//--------------------------------------------------------------------------------------------------
 
-/* GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_mapWithMapToOverride (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMapToOverride
-       #(!^)#COMMA_LOCATION_ARGS) {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-} */
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::getter_overriddenMap (#(?^)#Compiler * inCompiler\n#(
-        !^)#COMMA_LOCATION_ARGS) const {
-  GGS_#(!TYPE_IDENTIFIER)# result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
-    }
-  }
-  return result ;
-}
-
-#(for entry in INSERT_SETTER_LIST do
+for entry in INSERT_SETTER_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 void GGS_#(!TYPE_IDENTIFIER)#::setter_#(!entry.mInsertMethodName.string.identifierRepresentation)# (#(?^)#GGS_lstring inLKey#(
