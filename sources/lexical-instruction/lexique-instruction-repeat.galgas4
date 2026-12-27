@@ -78,12 +78,12 @@ final class @lexicalRepeatInstructionAST : @lexicalInstructionAST {
                                          ?!@lexicalTagMap ioTagMap)  {
     for lexicalWhileBranch in self.mLexicalWhileBranchList do
       lexicalWhileBranch.mWhileExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-      var tagMap = @lexicalTagMap.mapWithMapToOverride(ioTagMap)
+      var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
       for instr in lexicalWhileBranch.mWhileInstructionList do
         instr.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
       end
     end
-    var tagMap = @lexicalTagMap.mapWithMapToOverride(ioTagMap)
+    var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
     for entry in self.mRepeatedInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end

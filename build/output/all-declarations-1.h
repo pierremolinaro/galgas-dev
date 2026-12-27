@@ -6052,10 +6052,6 @@ class GGS_constantIndexMap final {
 //--------------------------------- Initializers
   public: static GGS_constantIndexMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_constantIndexMap class_func_mapWithMapToOverride (const class GGS_constantIndexMap & inOperand0
-                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -6372,10 +6368,6 @@ class GGS_propertyMap final {
 
 //--------------------------------- Initializers
   public: static GGS_propertyMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_propertyMap class_func_mapWithMapToOverride (const class GGS_propertyMap & inOperand0
-                                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -6845,10 +6837,6 @@ class GGS_initializerMap final {
 
 //--------------------------------- Initializers
   public: static GGS_initializerMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_initializerMap class_func_mapWithMapToOverride (const class GGS_initializerMap & inOperand0
-                                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -7358,10 +7346,6 @@ class GGS_classFunctionMap final {
 //--------------------------------- Initializers
   public: static GGS_classFunctionMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_classFunctionMap class_func_mapWithMapToOverride (const class GGS_classFunctionMap & inOperand0
-                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -7733,10 +7717,6 @@ class GGS_getterMap final {
 
 //--------------------------------- Initializers
   public: static GGS_getterMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_getterMap class_func_mapWithMapToOverride (const class GGS_getterMap & inOperand0
-                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -8261,10 +8241,6 @@ class GGS_setterMap final {
 //--------------------------------- Initializers
   public: static GGS_setterMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_setterMap class_func_mapWithMapToOverride (const class GGS_setterMap & inOperand0
-                                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -8656,10 +8632,6 @@ class GGS_instanceMethodMap final {
 
 //--------------------------------- Initializers
   public: static GGS_instanceMethodMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_instanceMethodMap class_func_mapWithMapToOverride (const class GGS_instanceMethodMap & inOperand0
-                                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -9068,10 +9040,6 @@ class GGS_classMethodMap final {
 //--------------------------------- Initializers
   public: static GGS_classMethodMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_classMethodMap class_func_mapWithMapToOverride (const class GGS_classMethodMap & inOperand0
-                                                                           COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -9408,10 +9376,6 @@ class GGS_readSubscriptMap final {
 
 //--------------------------------- Initializers
   public: static GGS_readSubscriptMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_readSubscriptMap class_func_mapWithMapToOverride (const class GGS_readSubscriptMap & inOperand0
-                                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;

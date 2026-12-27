@@ -697,6 +697,7 @@ GGS_propertyIndexMap GGS_propertyIndexMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_propertyIndexMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -910,14 +911,14 @@ GGS_propertyIndexMap_2E_element_3F_ GGS_propertyIndexMap::readSubscript__3F_ (co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_propertyIndexMap GGS_propertyIndexMap::class_func_mapWithMapToOverride (const GGS_propertyIndexMap & inMapToOverride
-                                                                            COMMA_LOCATION_ARGS) {
+/* GGS_propertyIndexMap GGS_propertyIndexMap::class_func_mapWithMapToOverride (const GGS_propertyIndexMap & inMapToOverride
+                                                                               COMMA_LOCATION_ARGS) {
   GGS_propertyIndexMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_propertyIndexMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1102,6 +1103,7 @@ GGS_nonterminalLabelMap GGS_nonterminalLabelMap::init (LOCATION_ARGS) {
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1318,14 +1320,14 @@ GGS_nonterminalLabelMap_2E_element_3F_ GGS_nonterminalLabelMap::readSubscript__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_nonterminalLabelMap GGS_nonterminalLabelMap::class_func_mapWithMapToOverride (const GGS_nonterminalLabelMap & inMapToOverride
-                                                                                  COMMA_LOCATION_ARGS) {
+/* GGS_nonterminalLabelMap GGS_nonterminalLabelMap::class_func_mapWithMapToOverride (const GGS_nonterminalLabelMap & inMapToOverride
+                                                                                     COMMA_LOCATION_ARGS) {
   GGS_nonterminalLabelMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_nonterminalLabelMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7530,6 +7532,7 @@ GGS_insertMethodMap GGS_insertMethodMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_insertMethodMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -7742,14 +7745,14 @@ GGS_insertMethodMap_2E_element_3F_ GGS_insertMethodMap::readSubscript__3F_ (cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_insertMethodMap GGS_insertMethodMap::class_func_mapWithMapToOverride (const GGS_insertMethodMap & inMapToOverride
-                                                                          COMMA_LOCATION_ARGS) {
+/* GGS_insertMethodMap GGS_insertMethodMap::class_func_mapWithMapToOverride (const GGS_insertMethodMap & inMapToOverride
+                                                                             COMMA_LOCATION_ARGS) {
   GGS_insertMethodMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_insertMethodMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7858,6 +7861,7 @@ GGS_searchMethodMap GGS_searchMethodMap::init (LOCATION_ARGS) {
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8071,14 +8075,14 @@ GGS_searchMethodMap_2E_element_3F_ GGS_searchMethodMap::readSubscript__3F_ (cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_searchMethodMap GGS_searchMethodMap::class_func_mapWithMapToOverride (const GGS_searchMethodMap & inMapToOverride
-                                                                          COMMA_LOCATION_ARGS) {
+/* GGS_searchMethodMap GGS_searchMethodMap::class_func_mapWithMapToOverride (const GGS_searchMethodMap & inMapToOverride
+                                                                             COMMA_LOCATION_ARGS) {
   GGS_searchMethodMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_searchMethodMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8586,21 +8590,22 @@ GGS_semanticDeclarationAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_mapDeclarationAST GGS_mapDeclarationAST::
-init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable (const GGS_bool & in_isPredefined,
-                                                                   const GGS_lstring & in_mMapTypeName,
-                                                                   const GGS__5B_propertyInCollectionAST_5D_ & in_mPropertyList,
-                                                                   const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
-                                                                   const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
-                                                                   const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
-                                                                   const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
-                                                                   const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
-                                                                   const GGS__5B_location_5D_ & in_mInsertOrReplaceDeclarationListAST,
-                                                                   const GGS_bool & in_equatable,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) {
+init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable_21_overridable (const GGS_bool & in_isPredefined,
+                                                                                  const GGS_lstring & in_mMapTypeName,
+                                                                                  const GGS__5B_propertyInCollectionAST_5D_ & in_mPropertyList,
+                                                                                  const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
+                                                                                  const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
+                                                                                  const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
+                                                                                  const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
+                                                                                  const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
+                                                                                  const GGS__5B_location_5D_ & in_mInsertOrReplaceDeclarationListAST,
+                                                                                  const GGS_bool & in_equatable,
+                                                                                  const GGS_bool & in_overridable,
+                                                                                  Compiler * inCompiler
+                                                                                  COMMA_LOCATION_ARGS) {
   cPtr_mapDeclarationAST * object = nullptr ;
   macroMyNew (object, cPtr_mapDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable (in_isPredefined, in_mMapTypeName, in_mPropertyList, in_mInsertSetterList, in_mSearchMethodList, in_mSearchSubcriptList, in_mRemoveSetterList, in_mReplaceSetterList, in_mInsertOrReplaceDeclarationListAST, in_equatable, inCompiler) ;
+  object->mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable_21_overridable (in_isPredefined, in_mMapTypeName, in_mPropertyList, in_mInsertSetterList, in_mSearchMethodList, in_mSearchSubcriptList, in_mRemoveSetterList, in_mReplaceSetterList, in_mInsertOrReplaceDeclarationListAST, in_equatable, in_overridable, inCompiler) ;
   const GGS_mapDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -8609,17 +8614,18 @@ init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable (const GGS_boo
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_mapDeclarationAST::
-mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable (const GGS_bool & in_isPredefined,
-                                                                                     const GGS_lstring & in_mMapTypeName,
-                                                                                     const GGS__5B_propertyInCollectionAST_5D_ & in_mPropertyList,
-                                                                                     const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
-                                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
-                                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
-                                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
-                                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
-                                                                                     const GGS__5B_location_5D_ & in_mInsertOrReplaceDeclarationListAST,
-                                                                                     const GGS_bool & in_equatable,
-                                                                                     Compiler * /* inCompiler */) {
+mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable_21_overridable (const GGS_bool & in_isPredefined,
+                                                                                                    const GGS_lstring & in_mMapTypeName,
+                                                                                                    const GGS__5B_propertyInCollectionAST_5D_ & in_mPropertyList,
+                                                                                                    const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
+                                                                                                    const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
+                                                                                                    const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
+                                                                                                    const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
+                                                                                                    const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
+                                                                                                    const GGS__5B_location_5D_ & in_mInsertOrReplaceDeclarationListAST,
+                                                                                                    const GGS_bool & in_equatable,
+                                                                                                    const GGS_bool & in_overridable,
+                                                                                                    Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mMapTypeName = in_mMapTypeName ;
   mProperty_mPropertyList = in_mPropertyList ;
@@ -8630,6 +8636,7 @@ mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equata
   mProperty_mReplaceSetterList = in_mReplaceSetterList ;
   mProperty_mInsertOrReplaceDeclarationListAST = in_mInsertOrReplaceDeclarationListAST ;
   mProperty_equatable = in_equatable ;
+  mProperty_overridable = in_overridable ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8747,6 +8754,18 @@ GGS_bool GGS_mapDeclarationAST::readProperty_equatable (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_mapDeclarationAST::readProperty_overridable (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_mapDeclarationAST * p = (cPtr_mapDeclarationAST *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_mapDeclarationAST) ;
+    return p->mProperty_overridable ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //Pointer class for @mapDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
@@ -8760,7 +8779,8 @@ mProperty_mSearchSubcriptList (),
 mProperty_mRemoveSetterList (),
 mProperty_mReplaceSetterList (),
 mProperty_mInsertOrReplaceDeclarationListAST (),
-mProperty_equatable () {
+mProperty_equatable (),
+mProperty_overridable () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8775,6 +8795,7 @@ cPtr_mapDeclarationAST::cPtr_mapDeclarationAST (const GGS_bool & in_isPredefined
                                                 const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
                                                 const GGS__5B_location_5D_ & in_mInsertOrReplaceDeclarationListAST,
                                                 const GGS_bool & in_equatable,
+                                                const GGS_bool & in_overridable,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE),
@@ -8786,7 +8807,8 @@ mProperty_mSearchSubcriptList (),
 mProperty_mRemoveSetterList (),
 mProperty_mReplaceSetterList (),
 mProperty_mInsertOrReplaceDeclarationListAST (),
-mProperty_equatable () {
+mProperty_equatable (),
+mProperty_overridable () {
   mProperty_isPredefined = in_isPredefined ;
   mProperty_mMapTypeName = in_mMapTypeName ;
   mProperty_mPropertyList = in_mPropertyList ;
@@ -8797,13 +8819,14 @@ mProperty_equatable () {
   mProperty_mReplaceSetterList = in_mReplaceSetterList ;
   mProperty_mInsertOrReplaceDeclarationListAST = in_mInsertOrReplaceDeclarationListAST ;
   mProperty_equatable = in_equatable ;
+  mProperty_overridable = in_overridable ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 AbstractStrongPtrClass * cPtr_mapDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_mapDeclarationAST (mProperty_isPredefined, mProperty_mMapTypeName, mProperty_mPropertyList, mProperty_mInsertSetterList, mProperty_mSearchMethodList, mProperty_mSearchSubcriptList, mProperty_mRemoveSetterList, mProperty_mReplaceSetterList, mProperty_mInsertOrReplaceDeclarationListAST, mProperty_equatable, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_mapDeclarationAST (mProperty_isPredefined, mProperty_mMapTypeName, mProperty_mPropertyList, mProperty_mInsertSetterList, mProperty_mSearchMethodList, mProperty_mSearchSubcriptList, mProperty_mRemoveSetterList, mProperty_mReplaceSetterList, mProperty_mInsertOrReplaceDeclarationListAST, mProperty_equatable, mProperty_overridable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -8836,23 +8859,24 @@ GGS_semanticTypeForGeneration () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_mapTypeForGeneration GGS_mapTypeForGeneration::
-init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                 const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                                                 const GGS_unifiedTypeMapEntry & in_mElementTypeEntry,
-                                                                 const GGS_lstring & in_mMapTypeName,
-                                                                 const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                 const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
-                                                                 const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
-                                                                 const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
-                                                                 const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
-                                                                 const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
-                                                                 const GGS_bool & in_mHasInsertOrReplaceModifier,
-                                                                 const GGS_unifiedTypeMapEntry & in_mOptionalElementTypeEntry,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) {
+init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+                                                                     const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
+                                                                     const GGS_unifiedTypeMapEntry & in_mElementTypeEntry,
+                                                                     const GGS_lstring & in_mMapTypeName,
+                                                                     const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
+                                                                     const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
+                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
+                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
+                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
+                                                                     const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
+                                                                     const GGS_bool & in_mHasInsertOrReplaceModifier,
+                                                                     const GGS_unifiedTypeMapEntry & in_mOptionalElementTypeEntry,
+                                                                     const GGS_bool & in_overridable,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) {
   cPtr_mapTypeForGeneration * object = nullptr ;
   macroMyNew (object, cPtr_mapTypeForGeneration (inCompiler COMMA_THERE)) ;
-  object->mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21_ (in_infoMessage, in_mSelfTypeEntry, in_mElementTypeEntry, in_mMapTypeName, in_mTypedAttributeList, in_mInsertSetterList, in_mSearchMethodList, in_mSearchSubcriptList, in_mRemoveSetterList, in_mReplaceSetterList, in_mHasInsertOrReplaceModifier, in_mOptionalElementTypeEntry, inCompiler) ;
+  object->mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21__21_ (in_infoMessage, in_mSelfTypeEntry, in_mElementTypeEntry, in_mMapTypeName, in_mTypedAttributeList, in_mInsertSetterList, in_mSearchMethodList, in_mSearchSubcriptList, in_mRemoveSetterList, in_mReplaceSetterList, in_mHasInsertOrReplaceModifier, in_mOptionalElementTypeEntry, in_overridable, inCompiler) ;
   const GGS_mapTypeForGeneration result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
@@ -8861,19 +8885,20 @@ init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21_ (const GGS_strin
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_mapTypeForGeneration::
-mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
-                                                                                      const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
-                                                                                      const GGS_unifiedTypeMapEntry & in_mElementTypeEntry,
-                                                                                      const GGS_lstring & in_mMapTypeName,
-                                                                                      const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
-                                                                                      const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
-                                                                                      const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
-                                                                                      const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
-                                                                                      const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
-                                                                                      const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
-                                                                                      const GGS_bool & in_mHasInsertOrReplaceModifier,
-                                                                                      const GGS_unifiedTypeMapEntry & in_mOptionalElementTypeEntry,
-                                                                                      Compiler * /* inCompiler */) {
+mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21__21_ (const GGS_string & in_infoMessage,
+                                                                                          const GGS_unifiedTypeMapEntry & in_mSelfTypeEntry,
+                                                                                          const GGS_unifiedTypeMapEntry & in_mElementTypeEntry,
+                                                                                          const GGS_lstring & in_mMapTypeName,
+                                                                                          const GGS__5B_typedProperty_5D_ & in_mTypedAttributeList,
+                                                                                          const GGS__5B_insertSetterAST_5D_ & in_mInsertSetterList,
+                                                                                          const GGS__5B_mapAccessorAST_5D_ & in_mSearchMethodList,
+                                                                                          const GGS__5B_mapAccessorAST_5D_ & in_mSearchSubcriptList,
+                                                                                          const GGS__5B_mapAccessorAST_5D_ & in_mRemoveSetterList,
+                                                                                          const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
+                                                                                          const GGS_bool & in_mHasInsertOrReplaceModifier,
+                                                                                          const GGS_unifiedTypeMapEntry & in_mOptionalElementTypeEntry,
+                                                                                          const GGS_bool & in_overridable,
+                                                                                          Compiler * /* inCompiler */) {
   mProperty_infoMessage = in_infoMessage ;
   mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
   mProperty_mElementTypeEntry = in_mElementTypeEntry ;
@@ -8886,6 +8911,7 @@ mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21_
   mProperty_mReplaceSetterList = in_mReplaceSetterList ;
   mProperty_mHasInsertOrReplaceModifier = in_mHasInsertOrReplaceModifier ;
   mProperty_mOptionalElementTypeEntry = in_mOptionalElementTypeEntry ;
+  mProperty_overridable = in_overridable ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9015,6 +9041,18 @@ GGS_unifiedTypeMapEntry GGS_mapTypeForGeneration::readProperty_mOptionalElementT
 }
 
 //--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_mapTypeForGeneration::readProperty_overridable (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_mapTypeForGeneration * p = (cPtr_mapTypeForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_mapTypeForGeneration) ;
+    return p->mProperty_overridable ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //Pointer class for @mapTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
@@ -9029,7 +9067,8 @@ mProperty_mSearchSubcriptList (),
 mProperty_mRemoveSetterList (),
 mProperty_mReplaceSetterList (),
 mProperty_mHasInsertOrReplaceModifier (),
-mProperty_mOptionalElementTypeEntry () {
+mProperty_mOptionalElementTypeEntry (),
+mProperty_overridable () {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9046,6 +9085,7 @@ cPtr_mapTypeForGeneration::cPtr_mapTypeForGeneration (const GGS_string & in_info
                                                       const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
                                                       const GGS_bool & in_mHasInsertOrReplaceModifier,
                                                       const GGS_unifiedTypeMapEntry & in_mOptionalElementTypeEntry,
+                                                      const GGS_bool & in_overridable,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) :
 cPtr_semanticTypeForGeneration (in_infoMessage, in_mSelfTypeEntry, inCompiler COMMA_THERE),
@@ -9058,7 +9098,8 @@ mProperty_mSearchSubcriptList (),
 mProperty_mRemoveSetterList (),
 mProperty_mReplaceSetterList (),
 mProperty_mHasInsertOrReplaceModifier (),
-mProperty_mOptionalElementTypeEntry () {
+mProperty_mOptionalElementTypeEntry (),
+mProperty_overridable () {
   mProperty_infoMessage = in_infoMessage ;
   mProperty_mSelfTypeEntry = in_mSelfTypeEntry ;
   mProperty_mElementTypeEntry = in_mElementTypeEntry ;
@@ -9071,13 +9112,14 @@ mProperty_mOptionalElementTypeEntry () {
   mProperty_mReplaceSetterList = in_mReplaceSetterList ;
   mProperty_mHasInsertOrReplaceModifier = in_mHasInsertOrReplaceModifier ;
   mProperty_mOptionalElementTypeEntry = in_mOptionalElementTypeEntry ;
+  mProperty_overridable = in_overridable ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
 AbstractStrongPtrClass * cPtr_mapTypeForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_mapTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mElementTypeEntry, mProperty_mMapTypeName, mProperty_mTypedAttributeList, mProperty_mInsertSetterList, mProperty_mSearchMethodList, mProperty_mSearchSubcriptList, mProperty_mRemoveSetterList, mProperty_mReplaceSetterList, mProperty_mHasInsertOrReplaceModifier, mProperty_mOptionalElementTypeEntry, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_mapTypeForGeneration (mProperty_infoMessage, mProperty_mSelfTypeEntry, mProperty_mElementTypeEntry, mProperty_mMapTypeName, mProperty_mTypedAttributeList, mProperty_mInsertSetterList, mProperty_mSearchMethodList, mProperty_mSearchSubcriptList, mProperty_mRemoveSetterList, mProperty_mReplaceSetterList, mProperty_mHasInsertOrReplaceModifier, mProperty_mOptionalElementTypeEntry, mProperty_overridable, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -9118,6 +9160,7 @@ GGS_wrapperFileMap GGS_wrapperFileMap::init (LOCATION_ARGS) {
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9335,14 +9378,14 @@ GGS_wrapperFileMap_2E_element_3F_ GGS_wrapperFileMap::readSubscript__3F_ (const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_wrapperFileMap GGS_wrapperFileMap::class_func_mapWithMapToOverride (const GGS_wrapperFileMap & inMapToOverride
-                                                                        COMMA_LOCATION_ARGS) {
+/* GGS_wrapperFileMap GGS_wrapperFileMap::class_func_mapWithMapToOverride (const GGS_wrapperFileMap & inMapToOverride
+                                                                           COMMA_LOCATION_ARGS) {
   GGS_wrapperFileMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_wrapperFileMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9696,6 +9739,7 @@ GGS_wrapperDirectoryMap GGS_wrapperDirectoryMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_wrapperDirectoryMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -9911,14 +9955,14 @@ GGS_wrapperDirectoryMap_2E_element_3F_ GGS_wrapperDirectoryMap::readSubscript__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_wrapperDirectoryMap GGS_wrapperDirectoryMap::class_func_mapWithMapToOverride (const GGS_wrapperDirectoryMap & inMapToOverride
-                                                                                  COMMA_LOCATION_ARGS) {
+/* GGS_wrapperDirectoryMap GGS_wrapperDirectoryMap::class_func_mapWithMapToOverride (const GGS_wrapperDirectoryMap & inMapToOverride
+                                                                                     COMMA_LOCATION_ARGS) {
   GGS_wrapperDirectoryMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_wrapperDirectoryMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10216,6 +10260,7 @@ GGS_wrapperExtensionMap GGS_wrapperExtensionMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_wrapperExtensionMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -10428,14 +10473,14 @@ GGS_wrapperExtensionMap_2E_element_3F_ GGS_wrapperExtensionMap::readSubscript__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_wrapperExtensionMap GGS_wrapperExtensionMap::class_func_mapWithMapToOverride (const GGS_wrapperExtensionMap & inMapToOverride
-                                                                                  COMMA_LOCATION_ARGS) {
+/* GGS_wrapperExtensionMap GGS_wrapperExtensionMap::class_func_mapWithMapToOverride (const GGS_wrapperExtensionMap & inMapToOverride
+                                                                                     COMMA_LOCATION_ARGS) {
   GGS_wrapperExtensionMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_wrapperExtensionMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15932,6 +15977,7 @@ GGS_extensionMethodMapForGlobalCheckings GGS_extensionMethodMapForGlobalChecking
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_extensionMethodMapForGlobalCheckings::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -16144,14 +16190,14 @@ GGS_extensionMethodMapForGlobalCheckings_2E_element_3F_ GGS_extensionMethodMapFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionMethodMapForGlobalCheckings GGS_extensionMethodMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionMethodMapForGlobalCheckings & inMapToOverride
-                                                                                                                    COMMA_LOCATION_ARGS) {
+/* GGS_extensionMethodMapForGlobalCheckings GGS_extensionMethodMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionMethodMapForGlobalCheckings & inMapToOverride
+                                                                                                                       COMMA_LOCATION_ARGS) {
   GGS_extensionMethodMapForGlobalCheckings result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionMethodMapForGlobalCheckings_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16260,6 +16306,7 @@ GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalChecking
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16473,14 +16520,14 @@ GGS_extensionSetterMapForGlobalCheckings_2E_element_3F_ GGS_extensionSetterMapFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionSetterMapForGlobalCheckings & inMapToOverride
-                                                                                                                    COMMA_LOCATION_ARGS) {
+/* GGS_extensionSetterMapForGlobalCheckings GGS_extensionSetterMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionSetterMapForGlobalCheckings & inMapToOverride
+                                                                                                                       COMMA_LOCATION_ARGS) {
   GGS_extensionSetterMapForGlobalCheckings result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionSetterMapForGlobalCheckings_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16589,6 +16636,7 @@ GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalChecking
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16802,14 +16850,14 @@ GGS_extensionGetterMapForGlobalCheckings_2E_element_3F_ GGS_extensionGetterMapFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionGetterMapForGlobalCheckings & inMapToOverride
-                                                                                                                    COMMA_LOCATION_ARGS) {
+/* GGS_extensionGetterMapForGlobalCheckings GGS_extensionGetterMapForGlobalCheckings::class_func_mapWithMapToOverride (const GGS_extensionGetterMapForGlobalCheckings & inMapToOverride
+                                                                                                                       COMMA_LOCATION_ARGS) {
   GGS_extensionGetterMapForGlobalCheckings result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionGetterMapForGlobalCheckings_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16880,25 +16928,4 @@ GGS_lstring UpEnumerator_extensionGetterMapForGlobalCheckings::current_lkey (LOC
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @semanticExpressionForGeneration.generateExpression
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_generateExpression (cPtr_semanticExpressionForGeneration * inObject,
-                                             GGS_string & io_ioGeneratedCode,
-                                             GGS_stringset & io_ioInclusionSet,
-                                             GGS_u_33__32_ & io_ioTemporaryVariableIndex,
-                                             GGS_stringset & io_ioUnusedVariableCppNameSet,
-                                             GGS_string & out_outCppExpression,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) {
-//--- Drop output arguments
-  out_outCppExpression.drop () ;
-//--- Find proc
-  if (nullptr != inObject) {
-    macroValidSharedObject (inObject, cPtr_semanticExpressionForGeneration) ;
-    inObject->method_generateExpression (io_ioGeneratedCode, io_ioInclusionSet, io_ioTemporaryVariableIndex, io_ioUnusedVariableCppNameSet, out_outCppExpression, inCompiler COMMA_THERE) ;
-  }
-}
 

@@ -33,6 +33,13 @@ syntax extension galgas4Syntax {
       $#equatable$
       isEquatable = true
     end
+    let @bool isOverridable
+    select
+      isOverridable = false
+    or
+      $#overridable$
+      isOverridable = true
+    end
     ${$
     var propertyList = [@propertyInCollectionAST] ()
     var mInsertSetterList = [@insertSetterAST] ()
@@ -70,7 +77,8 @@ syntax extension galgas4Syntax {
       mRemoveSetterList,
       replaceMethodList,
       insertOrReplaceDeclarationListAST,
-      !equatable: isEquatable
+      !equatable: isEquatable,
+      !overridable: isOverridable
     )
   }
 
@@ -186,6 +194,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   private let [@mapAccessorAST] mReplaceSetterList
   private let [@location] mInsertOrReplaceDeclarationListAST
   private let @bool equatable #initArgLabel
+  private let @bool overridable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -230,14 +239,13 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInGraph (
-    ?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@equatableExtensionMap _ioEquatableExtensionMap,
-    ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!@semanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                                         ?!@equatableExtensionMap _ioEquatableExtensionMap,
+                                         ?!@extensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                                         ?!@extensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                                         ?!@extensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                                         ?!@extensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                                         ?![@semanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
     let key = @lstring ("@" + self.mMapTypeName, self.mMapTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mPropertyList do
@@ -255,6 +263,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     let @extensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
     ?!@unifiedTypeMap ioTypeMap,
     ?!@semanticContext ioSemanticContext) {
+  //--- Map type Entry
+    !?ioTypeMap.makeEntry (self.mMapTypeName, ?let selfType)
   //--- string type index
     !?ioTypeMap.makeEntryFromString ("string", ?let stringTypeIndex)
   //--- lstring type index
@@ -262,20 +272,10 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   //--- Enumeration description
     var [@enumerationDescriptor] enumerationDescriptor = [@(lstringTypeIndex, "lkey")]
   //---
-    var @classFunctionMap classFunctionMap = @()
+    let @classFunctionMap classFunctionMap = @()
     commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
     var @setterMap setterMap = @()
     var @instanceMethodMap instanceMethodMap = @()
-  //--- Class functions
-    enterClassFunctionWithArgument (
-      !?classFunctionMap,
-      !?ioTypeMap,
-      !name:"mapWithMapToOverride",
-      !argTypeName:self.mMapTypeName.string,
-      !argName:"inMap",
-      !resultTypeName:self.mMapTypeName.string,
-      !hasLexiqueArg:false
-    )
   //--- Getters
     enterBaseGetterWithoutArgument (
       !?getterMap,
@@ -412,8 +412,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     end
   //--- Element type index
     let elementTypeName = makeEmbeddedElementTypeLName (self.mMapTypeName)
-    !?ioTypeMap.makeEntry
-      (elementTypeName,
+    !?ioTypeMap.makeEntry (
+      elementTypeName,
       ?let @unifiedTypeMapEntry elementTypeEntry
     )
   //--- Handle replace setters
@@ -460,8 +460,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     for property in self.mPropertyList do
       let accessorName = @lstring (property.name.string + "ForKey", property.name.location)
       !?ioTypeMap.makeEntry (property.typeName, ?let attributeTypeIndex)
-      !?getterMap.insertOrReplace
-        (accessorName,
+      !?getterMap.insertOrReplace (
+        accessorName,
         .definedAsMember,
         [@functionSignatureElement] [@("".nowhere, stringTypeIndex, "inKey", true)],
         .here,
@@ -502,7 +502,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
         @methodQualifier.isBasic
       )
     end
-  //--- Add initializer without argument
+  //--- Add initializers
     var @initializerMap initializerMap = @()
     let [@functionSignatureElement] emptyArgumentList = @()
     !?initializerMap.insertKey (
@@ -510,9 +510,16 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       emptyArgumentList,
       !hasCompilerArgument: false
     )
+    if self.overridable then
+      let [@functionSignatureElement] argumentList = [@("overridenMap".nowhere, selfType, "inMap".nowhere, true)]
+      !?initializerMap.insertKey (
+        @(argumentList.initializerSignature, self.mMapTypeName),
+        argumentList,
+        !hasCompilerArgument: false
+      )
+    end
   //--- Features
-    var features = @typeFeatures.doNotGenererateObjectCompare
-      | .generateDescriptionGetterDeclaration
+    var features = @typeFeatures.doNotGenererateObjectCompare | .generateDescriptionGetterDeclaration
     if self.equatable then
       features |= .equatable
     end
@@ -541,8 +548,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
     )
   //--- Optional Element type index
     let optionalElementTypeName = makeOptionalTypeLName (!forTypeNamed: elementTypeName)
-    !?ioTypeMap.makeEntry
-      (optionalElementTypeName,
+    !?ioTypeMap.makeEntry (
+      optionalElementTypeName,
       ?let @unifiedTypeMapEntry optionalElementTypeEntry
     )
   //--- Read subcripts
@@ -595,13 +602,12 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (?![@lstring] ioUsefulnessRootEntities,
-    ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
-    let @string _inProductDirectory,
-    let @semanticContext _inSemanticContext,
+                                  ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  @string _inProductDirectory,
+                                  @semanticContext _inSemanticContext,
                                   ?!@unifiedTypeMap ioTypeMap,
-    let @predefinedTypes _inPredefinedTypes,
-    ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration
-  ) {
+                                  @predefinedTypes _inPredefinedTypes,
+                                  ?![@semanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mMapTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -613,14 +619,27 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       ioUsefulnessRootEntities ++= nameForUsefulness
     end
   //--- Useful entities graph for initializer without any argument
-    let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
+    let initializerNameForUsefulness0 = initializerNameForUsefulEntitiesGraph (
       self.mMapTypeName,
       [@formalInputParameterAST] ().initializerSignature
     )
-    !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
-    !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness, !to: nameForUsefulness)
+    !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness0, initializerNameForUsefulness0)
+    !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness0, !to: nameForUsefulness)
     if self.isPredefined then
-      ioUsefulnessRootEntities ++= initializerNameForUsefulness
+      ioUsefulnessRootEntities ++= initializerNameForUsefulness0
+    end
+  //--- Useful entities graph for init (?overridenMap: inMap) initializer
+    if self.overridable then
+      let [@formalInputParameterAST] formalParameterList = [@("overridenMap".nowhere, self.mMapTypeName, "inMap".nowhere, false, true)]
+       let initializerNameForUsefulness1 = initializerNameForUsefulEntitiesGraph (
+        self.mMapTypeName,
+        formalParameterList.initializerSignature
+      )
+      !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness1, initializerNameForUsefulness1)
+      !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness1, !to: nameForUsefulness)
+      if self.isPredefined then
+        ioUsefulnessRootEntities ++= initializerNameForUsefulness1
+      end
     end
   //----- Enter property
     var [@typedProperty] typedAttributeList = @()
@@ -694,7 +713,8 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       self.mRemoveSetterList,
       self.mReplaceSetterList,
       hasInsertOrReplaceModifier,
-      optionalElementTypeEntry
+      optionalElementTypeEntry,
+      self.overridable
     )
   }
 
@@ -755,6 +775,8 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
   private let [@mapAccessorAST] mReplaceSetterList
   private let @bool mHasInsertOrReplaceModifier
   private let @unifiedTypeMapEntry mOptionalElementTypeEntry
+  private let @bool overridable
+
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -805,7 +827,8 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
       !removeSetters: self.mRemoveSetterList,
       !replaceSetters: self.mReplaceSetterList,
       self.mHasInsertOrReplaceModifier,
-      selfTypeDefinition.features.generateCppObjectComparison
+      selfTypeDefinition.features.generateCppObjectComparison,
+      self.overridable
     )
   }
 
@@ -949,7 +972,8 @@ private func mapTypeSpecificImplementation (@string TYPE_IDENTIFIER,
                                             ?removeSetters: [@mapAccessorAST] REMOVE_SETTER_LIST,
                                             ?replaceSetters: [@mapAccessorAST] REPLACE_SETTER_LIST,
                                             ?@bool HAS_INSERT_OR_REPLACE,
-                                            ?@bool GENERATE_COMPARISON) -> @string {
+                                            ?@bool GENERATE_COMPARISON,
+                                            ?@bool OVERRIDABLE) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Map type @#(!TYPE_IDENTIFIER)#
@@ -989,6 +1013,18 @@ GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init (LOCATION_ARGS) {
   return result ;
 }
 
+#(if OVERRIDABLE then
+)#//--------------------------------------------------------------------------------------------------
+
+GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::init_21_overridenMap (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMapToOverride
+                 #(!^)#COMMA_LOCATION_ARGS) {
+  GGS_#(!TYPE_IDENTIFIER)# result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+#(end)#
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -1228,14 +1264,14 @@ GGS_#(!ELEMENT_TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::readSubscript__3F_#(!
 end
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_mapWithMapToOverride (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMapToOverride
+/* GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_mapWithMapToOverride (#(?^)#const GGS_#(!TYPE_IDENTIFIER)# & inMapToOverride
        #(!^)#COMMA_LOCATION_ARGS) {
   GGS_#(!TYPE_IDENTIFIER)# result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_#(!ELEMENT_TYPE_IDENTIFIER)#>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 

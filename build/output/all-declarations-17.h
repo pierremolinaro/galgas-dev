@@ -264,6 +264,7 @@ class GGS_string function_mapTypeSpecificImplementation (const class GGS_string 
                                                          const class GGS__5B_mapAccessorAST_5D_ & constinArgument8,
                                                          const class GGS_bool & constinArgument9,
                                                          const class GGS_bool & constinArgument10,
+                                                         const class GGS_bool & constinArgument11,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 

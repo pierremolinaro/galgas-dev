@@ -388,10 +388,6 @@ class GGS_propertyIndexMap final {
 //--------------------------------- Initializers
   public: static GGS_propertyIndexMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_propertyIndexMap class_func_mapWithMapToOverride (const class GGS_propertyIndexMap & inOperand0
-                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -4324,10 +4320,6 @@ class GGS_insertMethodMap final {
 //--------------------------------- Initializers
   public: static GGS_insertMethodMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_insertMethodMap class_func_mapWithMapToOverride (const class GGS_insertMethodMap & inOperand0
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -4605,10 +4597,6 @@ class GGS_searchMethodMap final {
 
 //--------------------------------- Initializers
   public: static GGS_searchMethodMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_searchMethodMap class_func_mapWithMapToOverride (const class GGS_searchMethodMap & inOperand0
-                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -4986,23 +4974,26 @@ class GGS_mapDeclarationAST : public GGS_semanticDeclarationAST {
 
   public: class GGS_bool readProperty_equatable (void) const ;
 
+  public: class GGS_bool readProperty_overridable (void) const ;
+
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_mapDeclarationAST init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable (const class GGS_bool & inOperand0,
-                                                                                                          const class GGS_lstring & inOperand1,
-                                                                                                          const class GGS__5B_propertyInCollectionAST_5D_ & inOperand2,
-                                                                                                          const class GGS__5B_insertSetterAST_5D_ & inOperand3,
-                                                                                                          const class GGS__5B_mapAccessorAST_5D_ & inOperand4,
-                                                                                                          const class GGS__5B_mapAccessorAST_5D_ & inOperand5,
-                                                                                                          const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
-                                                                                                          const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
-                                                                                                          const class GGS__5B_location_5D_ & inOperand8,
-                                                                                                          const class GGS_bool & inOperand9,
-                                                                                                          Compiler * inCompiler
-                                                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_mapDeclarationAST init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable_21_overridable (const class GGS_bool & inOperand0,
+                                                                                                                         const class GGS_lstring & inOperand1,
+                                                                                                                         const class GGS__5B_propertyInCollectionAST_5D_ & inOperand2,
+                                                                                                                         const class GGS__5B_insertSetterAST_5D_ & inOperand3,
+                                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand4,
+                                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand5,
+                                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
+                                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
+                                                                                                                         const class GGS__5B_location_5D_ & inOperand8,
+                                                                                                                         const class GGS_bool & inOperand9,
+                                                                                                                         const class GGS_bool & inOperand10,
+                                                                                                                         Compiler * inCompiler
+                                                                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_mapDeclarationAST & inOperand) const ;
@@ -5028,17 +5019,18 @@ class GGS_mapDeclarationAST : public GGS_semanticDeclarationAST {
 class cPtr_mapDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable (const class GGS_bool & inOperand0,
-                                                                                                    const class GGS_lstring & inOperand1,
-                                                                                                    const class GGS__5B_propertyInCollectionAST_5D_ & inOperand2,
-                                                                                                    const class GGS__5B_insertSetterAST_5D_ & inOperand3,
-                                                                                                    const class GGS__5B_mapAccessorAST_5D_ & inOperand4,
-                                                                                                    const class GGS__5B_mapAccessorAST_5D_ & inOperand5,
-                                                                                                    const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
-                                                                                                    const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
-                                                                                                    const class GGS__5B_location_5D_ & inOperand8,
-                                                                                                    const class GGS_bool & inOperand9,
-                                                                                                    Compiler * inCompiler) ;
+  public: void mapDeclarationAST_init_21_isPredefined_21__21__21__21__21__21__21__21__21_equatable_21_overridable (const class GGS_bool & inOperand0,
+                                                                                                                   const class GGS_lstring & inOperand1,
+                                                                                                                   const class GGS__5B_propertyInCollectionAST_5D_ & inOperand2,
+                                                                                                                   const class GGS__5B_insertSetterAST_5D_ & inOperand3,
+                                                                                                                   const class GGS__5B_mapAccessorAST_5D_ & inOperand4,
+                                                                                                                   const class GGS__5B_mapAccessorAST_5D_ & inOperand5,
+                                                                                                                   const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
+                                                                                                                   const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
+                                                                                                                   const class GGS__5B_location_5D_ & inOperand8,
+                                                                                                                   const class GGS_bool & inOperand9,
+                                                                                                                   const class GGS_bool & inOperand10,
+                                                                                                                   Compiler * inCompiler) ;
 
 
 //--- Extension func keyRepresentation
@@ -5089,6 +5081,7 @@ class cPtr_mapDeclarationAST : public cPtr_semanticDeclarationAST {
   public: GGS__5B_mapAccessorAST_5D_ mProperty_mReplaceSetterList ;
   public: GGS__5B_location_5D_ mProperty_mInsertOrReplaceDeclarationListAST ;
   public: GGS_bool mProperty_equatable ;
+  public: GGS_bool mProperty_overridable ;
 
 
 //--- Default constructor
@@ -5105,6 +5098,7 @@ class cPtr_mapDeclarationAST : public cPtr_semanticDeclarationAST {
                                   const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
                                   const GGS__5B_location_5D_ & in_mInsertOrReplaceDeclarationListAST,
                                   const GGS_bool & in_equatable,
+                                  const GGS_bool & in_overridable,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) ;
 
@@ -5151,25 +5145,28 @@ class GGS_mapTypeForGeneration : public GGS_semanticTypeForGeneration {
 
   public: class GGS_unifiedTypeMapEntry readProperty_mOptionalElementTypeEntry (void) const ;
 
+  public: class GGS_bool readProperty_overridable (void) const ;
+
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_mapTypeForGeneration init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                           const class GGS_unifiedTypeMapEntry & inOperand1,
-                                                                                                           const class GGS_unifiedTypeMapEntry & inOperand2,
-                                                                                                           const class GGS_lstring & inOperand3,
-                                                                                                           const class GGS__5B_typedProperty_5D_ & inOperand4,
-                                                                                                           const class GGS__5B_insertSetterAST_5D_ & inOperand5,
-                                                                                                           const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
-                                                                                                           const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
-                                                                                                           const class GGS__5B_mapAccessorAST_5D_ & inOperand8,
-                                                                                                           const class GGS__5B_mapAccessorAST_5D_ & inOperand9,
-                                                                                                           const class GGS_bool & inOperand10,
-                                                                                                           const class GGS_unifiedTypeMapEntry & inOperand11,
-                                                                                                           Compiler * inCompiler
-                                                                                                           COMMA_LOCATION_ARGS) ;
+  public: static GGS_mapTypeForGeneration init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
+                                                                                                               const class GGS_unifiedTypeMapEntry & inOperand1,
+                                                                                                               const class GGS_unifiedTypeMapEntry & inOperand2,
+                                                                                                               const class GGS_lstring & inOperand3,
+                                                                                                               const class GGS__5B_typedProperty_5D_ & inOperand4,
+                                                                                                               const class GGS__5B_insertSetterAST_5D_ & inOperand5,
+                                                                                                               const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
+                                                                                                               const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
+                                                                                                               const class GGS__5B_mapAccessorAST_5D_ & inOperand8,
+                                                                                                               const class GGS__5B_mapAccessorAST_5D_ & inOperand9,
+                                                                                                               const class GGS_bool & inOperand10,
+                                                                                                               const class GGS_unifiedTypeMapEntry & inOperand11,
+                                                                                                               const class GGS_bool & inOperand12,
+                                                                                                               Compiler * inCompiler
+                                                                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_mapTypeForGeneration & inOperand) const ;
@@ -5195,19 +5192,20 @@ class GGS_mapTypeForGeneration : public GGS_semanticTypeForGeneration {
 class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
 
 //--------------------------------- Initializers
-  public: void mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
-                                                                                                     const class GGS_unifiedTypeMapEntry & inOperand1,
-                                                                                                     const class GGS_unifiedTypeMapEntry & inOperand2,
-                                                                                                     const class GGS_lstring & inOperand3,
-                                                                                                     const class GGS__5B_typedProperty_5D_ & inOperand4,
-                                                                                                     const class GGS__5B_insertSetterAST_5D_ & inOperand5,
-                                                                                                     const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
-                                                                                                     const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
-                                                                                                     const class GGS__5B_mapAccessorAST_5D_ & inOperand8,
-                                                                                                     const class GGS__5B_mapAccessorAST_5D_ & inOperand9,
-                                                                                                     const class GGS_bool & inOperand10,
-                                                                                                     const class GGS_unifiedTypeMapEntry & inOperand11,
-                                                                                                     Compiler * inCompiler) ;
+  public: void mapTypeForGeneration_init_21_infoMessage_21__21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_string & inOperand0,
+                                                                                                         const class GGS_unifiedTypeMapEntry & inOperand1,
+                                                                                                         const class GGS_unifiedTypeMapEntry & inOperand2,
+                                                                                                         const class GGS_lstring & inOperand3,
+                                                                                                         const class GGS__5B_typedProperty_5D_ & inOperand4,
+                                                                                                         const class GGS__5B_insertSetterAST_5D_ & inOperand5,
+                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand6,
+                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand7,
+                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand8,
+                                                                                                         const class GGS__5B_mapAccessorAST_5D_ & inOperand9,
+                                                                                                         const class GGS_bool & inOperand10,
+                                                                                                         const class GGS_unifiedTypeMapEntry & inOperand11,
+                                                                                                         const class GGS_bool & inOperand12,
+                                                                                                         Compiler * inCompiler) ;
 
 
 //--- Extension proc appendDeclaration1
@@ -5233,6 +5231,7 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
   public: GGS__5B_mapAccessorAST_5D_ mProperty_mReplaceSetterList ;
   public: GGS_bool mProperty_mHasInsertOrReplaceModifier ;
   public: GGS_unifiedTypeMapEntry mProperty_mOptionalElementTypeEntry ;
+  public: GGS_bool mProperty_overridable ;
 
 
 //--- Default constructor
@@ -5251,6 +5250,7 @@ class cPtr_mapTypeForGeneration : public cPtr_semanticTypeForGeneration {
                                      const GGS__5B_mapAccessorAST_5D_ & in_mReplaceSetterList,
                                      const GGS_bool & in_mHasInsertOrReplaceModifier,
                                      const GGS_unifiedTypeMapEntry & in_mOptionalElementTypeEntry,
+                                     const GGS_bool & in_overridable,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
@@ -5688,10 +5688,6 @@ class GGS_wrapperExtensionMap final {
 
 //--------------------------------- Initializers
   public: static GGS_wrapperExtensionMap init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_wrapperExtensionMap class_func_mapWithMapToOverride (const class GGS_wrapperExtensionMap & inOperand0
-                                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -9240,10 +9236,6 @@ class GGS_extensionMethodMapForGlobalCheckings final {
 //--------------------------------- Initializers
   public: static GGS_extensionMethodMapForGlobalCheckings init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionMethodMapForGlobalCheckings class_func_mapWithMapToOverride (const class GGS_extensionMethodMapForGlobalCheckings & inOperand0
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -9522,10 +9514,6 @@ class GGS_extensionSetterMapForGlobalCheckings final {
 //--------------------------------- Initializers
   public: static GGS_extensionSetterMapForGlobalCheckings init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionSetterMapForGlobalCheckings class_func_mapWithMapToOverride (const class GGS_extensionSetterMapForGlobalCheckings & inOperand0
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -9803,10 +9791,6 @@ class GGS_extensionGetterMapForGlobalCheckings final {
 
 //--------------------------------- Initializers
   public: static GGS_extensionGetterMapForGlobalCheckings init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionGetterMapForGlobalCheckings class_func_mapWithMapToOverride (const class GGS_extensionGetterMapForGlobalCheckings & inOperand0
-                                                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;

@@ -1363,20 +1363,20 @@ void cPtr_lexicalSelectInstructionAST::method_checkLexicalInstruction (GGS_lexiq
   UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_2947 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
   while (enumerator_2947.hasCurrentObject ()) {
     callExtensionMethod_checkLexicalExpression ((cPtr_lexicalExpressionAST *) enumerator_2947.current (HERE).readProperty_mSelectExpression ().ptr (), ioArgument_ioLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 70)) ;
-    GGS_lexicalTagMap var_tagMap_3081 = GGS_lexicalTagMap::class_func_mapWithMapToOverride (ioArgument_ioTagMap  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 71)) ;
-    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3175 (enumerator_2947.current (HERE).readProperty_mSelectInstructionList ()) ;
-    while (enumerator_3175.hasCurrentObject ()) {
-      callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3175.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3081, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 73)) ;
-      enumerator_3175.gotoNextObject () ;
+    GGS_lexicalTagMap var_tagMap_3081 = GGS_lexicalTagMap::init_21_overridenMap (ioArgument_ioTagMap COMMA_HERE) ;
+    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3170 (enumerator_2947.current (HERE).readProperty_mSelectInstructionList ()) ;
+    while (enumerator_3170.hasCurrentObject ()) {
+      callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3170.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3081, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 73)) ;
+      enumerator_3170.gotoNextObject () ;
     }
     enumerator_2947.gotoNextObject () ;
   }
-  GGS_lexicalTagMap var_tagMap_3304 = GGS_lexicalTagMap::class_func_mapWithMapToOverride (ioArgument_ioTagMap  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 76)) ;
+  GGS_lexicalTagMap var_tagMap_3299 = GGS_lexicalTagMap::init_21_overridenMap (ioArgument_ioTagMap COMMA_HERE) ;
   const GGS_lexicalSelectInstructionAST temp_1 = this ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3381 (temp_1.readProperty_mDefaultInstructionList ()) ;
-  while (enumerator_3381.hasCurrentObject ()) {
-    callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3381.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3304, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 78)) ;
-    enumerator_3381.gotoNextObject () ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3371 (temp_1.readProperty_mDefaultInstructionList ()) ;
+  while (enumerator_3371.hasCurrentObject ()) {
+    callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3371.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3299, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 78)) ;
+    enumerator_3371.gotoNextObject () ;
   }
 }
 
@@ -1391,24 +1391,24 @@ GGS_string cPtr_lexicalSelectInstructionAST::getter_generateSwiftInstructionCode
   GGS_string result ; // Returned variable
   result = GGS_string::makeEmptyString () ;
   const GGS_lexicalSelectInstructionAST temp_0 = this ;
-  UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_3855 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
-  while (enumerator_3855.hasCurrentObject ()) {
+  UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_3845 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
+  while (enumerator_3845.hasCurrentObject ()) {
     result.plusAssignOperation(GGS_string ("if scanningOk && ("), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 90)) ;
-    result.plusAssignOperation(callExtensionGetter_generateSwiftConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_3855.current (HERE).readProperty_mSelectExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 91)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 91)) ;
+    result.plusAssignOperation(callExtensionGetter_generateSwiftConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_3845.current (HERE).readProperty_mSelectExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 91)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 91)) ;
     result.plusAssignOperation(GGS_string (") {\n"), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 92)) ;
     {
     result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 93)) ;
     }
-    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4129 (enumerator_3855.current (HERE).readProperty_mSelectInstructionList ()) ;
-    while (enumerator_4129.hasCurrentObject ()) {
-      result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4129.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 95)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 95)) ;
-      enumerator_4129.gotoNextObject () ;
+    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4119 (enumerator_3845.current (HERE).readProperty_mSelectInstructionList ()) ;
+    while (enumerator_4119.hasCurrentObject ()) {
+      result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4119.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 95)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 95)) ;
+      enumerator_4119.gotoNextObject () ;
     }
     {
     result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 97)) ;
     }
-    enumerator_3855.gotoNextObject () ;
-    if (enumerator_3855.hasCurrentObject ()) {
+    enumerator_3845.gotoNextObject () ;
+    if (enumerator_3845.hasCurrentObject ()) {
       result.plusAssignOperation(GGS_string ("}else "), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 99)) ;
     }
   }
@@ -1422,10 +1422,10 @@ GGS_string cPtr_lexicalSelectInstructionAST::getter_generateSwiftInstructionCode
       result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 104)) ;
       }
       const GGS_lexicalSelectInstructionAST temp_3 = this ;
-      UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4503 (temp_3.readProperty_mDefaultInstructionList ()) ;
-      while (enumerator_4503.hasCurrentObject ()) {
-        result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4503.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 106)) ;
-        enumerator_4503.gotoNextObject () ;
+      UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4493 (temp_3.readProperty_mDefaultInstructionList ()) ;
+      while (enumerator_4493.hasCurrentObject ()) {
+        result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4493.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 106)) ;
+        enumerator_4493.gotoNextObject () ;
       }
       {
       result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 108)) ;
@@ -1447,35 +1447,35 @@ GGS_bool cPtr_lexicalSelectInstructionAST::getter_lexicalInstructionUsesLoopLoca
   GGS_bool result ; // Returned variable
   result = GGS_bool (false) ;
   const GGS_lexicalSelectInstructionAST temp_0 = this ;
-  UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_4924 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
+  UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_4914 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
   bool bool_1 = result.operator_not (SOURCE_FILE ("lexique-instruction-select.galgas4", 117)).isValidAndTrue () ;
-  if (enumerator_4924.hasCurrentObject () && bool_1) {
-    while (enumerator_4924.hasCurrentObject () && bool_1) {
-      UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4993 (enumerator_4924.current (HERE).readProperty_mSelectInstructionList ()) ;
+  if (enumerator_4914.hasCurrentObject () && bool_1) {
+    while (enumerator_4914.hasCurrentObject () && bool_1) {
+      UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4983 (enumerator_4914.current (HERE).readProperty_mSelectInstructionList ()) ;
       bool bool_2 = result.operator_not (SOURCE_FILE ("lexique-instruction-select.galgas4", 118)).isValidAndTrue () ;
-      if (enumerator_4993.hasCurrentObject () && bool_2) {
-        while (enumerator_4993.hasCurrentObject () && bool_2) {
-          result = callExtensionGetter_lexicalInstructionUsesLoopLocalVariable ((const cPtr_lexicalInstructionAST *) enumerator_4993.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 119)) ;
-          enumerator_4993.gotoNextObject () ;
-          if (enumerator_4993.hasCurrentObject ()) {
+      if (enumerator_4983.hasCurrentObject () && bool_2) {
+        while (enumerator_4983.hasCurrentObject () && bool_2) {
+          result = callExtensionGetter_lexicalInstructionUsesLoopLocalVariable ((const cPtr_lexicalInstructionAST *) enumerator_4983.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 119)) ;
+          enumerator_4983.gotoNextObject () ;
+          if (enumerator_4983.hasCurrentObject ()) {
             bool_2 = result.operator_not (SOURCE_FILE ("lexique-instruction-select.galgas4", 118)).isValidAndTrue () ;
           }
         }
       }
-      enumerator_4924.gotoNextObject () ;
-      if (enumerator_4924.hasCurrentObject ()) {
+      enumerator_4914.gotoNextObject () ;
+      if (enumerator_4914.hasCurrentObject ()) {
         bool_1 = result.operator_not (SOURCE_FILE ("lexique-instruction-select.galgas4", 117)).isValidAndTrue () ;
       }
     }
   }
   const GGS_lexicalSelectInstructionAST temp_3 = this ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_5138 (temp_3.readProperty_mDefaultInstructionList ()) ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_5128 (temp_3.readProperty_mDefaultInstructionList ()) ;
   bool bool_4 = result.operator_not (SOURCE_FILE ("lexique-instruction-select.galgas4", 122)).isValidAndTrue () ;
-  if (enumerator_5138.hasCurrentObject () && bool_4) {
-    while (enumerator_5138.hasCurrentObject () && bool_4) {
-      result = callExtensionGetter_lexicalInstructionUsesLoopLocalVariable ((const cPtr_lexicalInstructionAST *) enumerator_5138.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 123)) ;
-      enumerator_5138.gotoNextObject () ;
-      if (enumerator_5138.hasCurrentObject ()) {
+  if (enumerator_5128.hasCurrentObject () && bool_4) {
+    while (enumerator_5128.hasCurrentObject () && bool_4) {
+      result = callExtensionGetter_lexicalInstructionUsesLoopLocalVariable ((const cPtr_lexicalInstructionAST *) enumerator_5128.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 123)) ;
+      enumerator_5128.gotoNextObject () ;
+      if (enumerator_5128.hasCurrentObject ()) {
         bool_4 = result.operator_not (SOURCE_FILE ("lexique-instruction-select.galgas4", 122)).isValidAndTrue () ;
       }
     }
@@ -1496,24 +1496,24 @@ GGS_string cPtr_lexicalSelectInstructionAST::getter_generateLexicalInstructionCo
   GGS_string result ; // Returned variable
   result = GGS_string::makeEmptyString () ;
   const GGS_lexicalSelectInstructionAST temp_0 = this ;
-  UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_5605 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
-  while (enumerator_5605.hasCurrentObject ()) {
+  UpEnumerator__5B_lexicalSelectBranchAST_5D_ enumerator_5595 (temp_0.readProperty_mLexicalSelectBranchList ()) ;
+  while (enumerator_5595.hasCurrentObject ()) {
     result.plusAssignOperation(GGS_string ("if ("), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 135)) ;
-    result.plusAssignOperation(callExtensionGetter_generateCppConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_5605.current (HERE).readProperty_mSelectExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 136)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 136)) ;
+    result.plusAssignOperation(callExtensionGetter_generateCppConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_5595.current (HERE).readProperty_mSelectExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 136)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 136)) ;
     result.plusAssignOperation(GGS_string (") {\n"), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 137)) ;
     {
     result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 138)) ;
     }
-    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_5872 (enumerator_5605.current (HERE).readProperty_mSelectInstructionList ()) ;
-    while (enumerator_5872.hasCurrentObject ()) {
-      result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_5872.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 140)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 140)) ;
-      enumerator_5872.gotoNextObject () ;
+    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_5862 (enumerator_5595.current (HERE).readProperty_mSelectInstructionList ()) ;
+    while (enumerator_5862.hasCurrentObject ()) {
+      result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_5862.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 140)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 140)) ;
+      enumerator_5862.gotoNextObject () ;
     }
     {
     result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 142)) ;
     }
-    enumerator_5605.gotoNextObject () ;
-    if (enumerator_5605.hasCurrentObject ()) {
+    enumerator_5595.gotoNextObject () ;
+    if (enumerator_5595.hasCurrentObject ()) {
       result.plusAssignOperation(GGS_string ("}else "), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 144)) ;
     }
   }
@@ -1527,10 +1527,10 @@ GGS_string cPtr_lexicalSelectInstructionAST::getter_generateLexicalInstructionCo
       result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 149)) ;
       }
       const GGS_lexicalSelectInstructionAST temp_3 = this ;
-      UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_6248 (temp_3.readProperty_mDefaultInstructionList ()) ;
-      while (enumerator_6248.hasCurrentObject ()) {
-        result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_6248.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 151)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 151)) ;
-        enumerator_6248.gotoNextObject () ;
+      UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_6238 (temp_3.readProperty_mDefaultInstructionList ()) ;
+      while (enumerator_6238.hasCurrentObject ()) {
+        result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_6238.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 151)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 151)) ;
+        enumerator_6238.gotoNextObject () ;
       }
       {
       result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-select.galgas4", 153)) ;
@@ -1683,20 +1683,20 @@ void cPtr_lexicalRepeatInstructionAST::method_checkLexicalInstruction (GGS_lexiq
   UpEnumerator__5B_lexicalWhileBranchAST_5D_ enumerator_3356 (temp_0.readProperty_mLexicalWhileBranchList ()) ;
   while (enumerator_3356.hasCurrentObject ()) {
     callExtensionMethod_checkLexicalExpression ((cPtr_lexicalExpressionAST *) enumerator_3356.current (HERE).readProperty_mWhileExpression ().ptr (), ioArgument_ioLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 80)) ;
-    GGS_lexicalTagMap var_tagMap_3487 = GGS_lexicalTagMap::class_func_mapWithMapToOverride (ioArgument_ioTagMap  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 81)) ;
-    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3580 (enumerator_3356.current (HERE).readProperty_mWhileInstructionList ()) ;
-    while (enumerator_3580.hasCurrentObject ()) {
-      callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3580.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3487, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 83)) ;
-      enumerator_3580.gotoNextObject () ;
+    GGS_lexicalTagMap var_tagMap_3487 = GGS_lexicalTagMap::init_21_overridenMap (ioArgument_ioTagMap COMMA_HERE) ;
+    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3575 (enumerator_3356.current (HERE).readProperty_mWhileInstructionList ()) ;
+    while (enumerator_3575.hasCurrentObject ()) {
+      callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3575.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3487, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 83)) ;
+      enumerator_3575.gotoNextObject () ;
     }
     enumerator_3356.gotoNextObject () ;
   }
-  GGS_lexicalTagMap var_tagMap_3708 = GGS_lexicalTagMap::class_func_mapWithMapToOverride (ioArgument_ioTagMap  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 86)) ;
+  GGS_lexicalTagMap var_tagMap_3703 = GGS_lexicalTagMap::init_21_overridenMap (ioArgument_ioTagMap COMMA_HERE) ;
   const GGS_lexicalRepeatInstructionAST temp_1 = this ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3785 (temp_1.readProperty_mRepeatedInstructionList ()) ;
-  while (enumerator_3785.hasCurrentObject ()) {
-    callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3785.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3708, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 88)) ;
-    enumerator_3785.gotoNextObject () ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_3775 (temp_1.readProperty_mRepeatedInstructionList ()) ;
+  while (enumerator_3775.hasCurrentObject ()) {
+    callExtensionMethod_checkLexicalInstruction ((cPtr_lexicalInstructionAST *) enumerator_3775.current (HERE).ptr (), ioArgument_ioLexiqueAnalysisContext, var_tagMap_3703, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 88)) ;
+    enumerator_3775.gotoNextObject () ;
   }
 }
 
@@ -1714,30 +1714,30 @@ GGS_string cPtr_lexicalRepeatInstructionAST::getter_generateSwiftInstructionCode
   result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 97)) ;
   }
   const GGS_lexicalRepeatInstructionAST temp_0 = this ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4325 (temp_0.readProperty_mRepeatedInstructionList ()) ;
-  while (enumerator_4325.hasCurrentObject ()) {
-    result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4325.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 100)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 100)) ;
-    enumerator_4325.gotoNextObject () ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4315 (temp_0.readProperty_mRepeatedInstructionList ()) ;
+  while (enumerator_4315.hasCurrentObject ()) {
+    result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4315.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 100)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 100)) ;
+    enumerator_4315.gotoNextObject () ;
   }
   const GGS_lexicalRepeatInstructionAST temp_1 = this ;
-  UpEnumerator__5B_lexicalWhileBranchAST_5D_ enumerator_4502 (temp_1.readProperty_mLexicalWhileBranchList ()) ;
-  while (enumerator_4502.hasCurrentObject ()) {
+  UpEnumerator__5B_lexicalWhileBranchAST_5D_ enumerator_4492 (temp_1.readProperty_mLexicalWhileBranchList ()) ;
+  while (enumerator_4492.hasCurrentObject ()) {
     result.plusAssignOperation(GGS_string ("if scanningOk && ("), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 105)) ;
-    result.plusAssignOperation(callExtensionGetter_generateSwiftConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_4502.current (HERE).readProperty_mWhileExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 106)) ;
+    result.plusAssignOperation(callExtensionGetter_generateSwiftConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_4492.current (HERE).readProperty_mWhileExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 106)) ;
     result.plusAssignOperation(GGS_string (") {\n"), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 107)) ;
     {
     result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 108)) ;
     }
-    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4772 (enumerator_4502.current (HERE).readProperty_mWhileInstructionList ()) ;
-    while (enumerator_4772.hasCurrentObject ()) {
-      result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4772.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 110)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 110)) ;
-      enumerator_4772.gotoNextObject () ;
+    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_4762 (enumerator_4492.current (HERE).readProperty_mWhileInstructionList ()) ;
+    while (enumerator_4762.hasCurrentObject ()) {
+      result.plusAssignOperation(callExtensionGetter_generateSwiftInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_4762.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 110)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 110)) ;
+      enumerator_4762.gotoNextObject () ;
     }
     {
     result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 112)) ;
     }
-    enumerator_4502.gotoNextObject () ;
-    if (enumerator_4502.hasCurrentObject ()) {
+    enumerator_4492.gotoNextObject () ;
+    if (enumerator_4492.hasCurrentObject ()) {
       result.plusAssignOperation(GGS_string ("}else "), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 114)) ;
     }
   }
@@ -1778,30 +1778,30 @@ GGS_string cPtr_lexicalRepeatInstructionAST::getter_generateLexicalInstructionCo
   result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 135)) ;
   }
   const GGS_lexicalRepeatInstructionAST temp_0 = this ;
-  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_5754 (temp_0.readProperty_mRepeatedInstructionList ()) ;
-  while (enumerator_5754.hasCurrentObject ()) {
-    result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_5754.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 138)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 138)) ;
-    enumerator_5754.gotoNextObject () ;
+  UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_5744 (temp_0.readProperty_mRepeatedInstructionList ()) ;
+  while (enumerator_5744.hasCurrentObject ()) {
+    result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_5744.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 138)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 138)) ;
+    enumerator_5744.gotoNextObject () ;
   }
   const GGS_lexicalRepeatInstructionAST temp_1 = this ;
-  UpEnumerator__5B_lexicalWhileBranchAST_5D_ enumerator_5933 (temp_1.readProperty_mLexicalWhileBranchList ()) ;
-  while (enumerator_5933.hasCurrentObject ()) {
+  UpEnumerator__5B_lexicalWhileBranchAST_5D_ enumerator_5923 (temp_1.readProperty_mLexicalWhileBranchList ()) ;
+  while (enumerator_5923.hasCurrentObject ()) {
     result.plusAssignOperation(GGS_string ("if ("), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 143)) ;
-    result.plusAssignOperation(callExtensionGetter_generateCppConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_5933.current (HERE).readProperty_mWhileExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 144)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 144)) ;
+    result.plusAssignOperation(callExtensionGetter_generateCppConditionCode ((const cPtr_lexicalExpressionAST *) enumerator_5923.current (HERE).readProperty_mWhileExpression ().ptr (), constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 144)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 144)) ;
     result.plusAssignOperation(GGS_string (") {\n"), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 145)) ;
     {
     result.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 146)) ;
     }
-    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_6196 (enumerator_5933.current (HERE).readProperty_mWhileInstructionList ()) ;
-    while (enumerator_6196.hasCurrentObject ()) {
-      result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_6196.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 148)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 148)) ;
-      enumerator_6196.gotoNextObject () ;
+    UpEnumerator__5B_lexicalInstructionAST_5D_ enumerator_6186 (enumerator_5923.current (HERE).readProperty_mWhileInstructionList ()) ;
+    while (enumerator_6186.hasCurrentObject ()) {
+      result.plusAssignOperation(callExtensionGetter_generateLexicalInstructionCode ((const cPtr_lexicalInstructionAST *) enumerator_6186.current (HERE).ptr (), constinArgument_inScannerClassName, constinArgument_inLexiqueAnalysisContext, inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 148)), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 148)) ;
+      enumerator_6186.gotoNextObject () ;
     }
     {
     result.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 150)) ;
     }
-    enumerator_5933.gotoNextObject () ;
-    if (enumerator_5933.hasCurrentObject ()) {
+    enumerator_5923.gotoNextObject () ;
+    if (enumerator_5923.hasCurrentObject ()) {
       result.plusAssignOperation(GGS_string ("}else "), inCompiler  COMMA_SOURCE_FILE ("lexique-instruction-repeat.galgas4", 152)) ;
     }
   }

@@ -1,5 +1,26 @@
 #include "all-declarations-9.h"
 //--------------------------------------------------------------------------------------------------
+//  Abstract extension proc @semanticExpressionForGeneration.generateExpression
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_generateExpression (cPtr_semanticExpressionForGeneration * inObject,
+                                             GGS_string & io_ioGeneratedCode,
+                                             GGS_stringset & io_ioInclusionSet,
+                                             GGS_u_33__32_ & io_ioTemporaryVariableIndex,
+                                             GGS_stringset & io_ioUnusedVariableCppNameSet,
+                                             GGS_string & out_outCppExpression,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) {
+//--- Drop output arguments
+  out_outCppExpression.drop () ;
+//--- Find proc
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_semanticExpressionForGeneration) ;
+    inObject->method_generateExpression (io_ioGeneratedCode, io_ioInclusionSet, io_ioTemporaryVariableIndex, io_ioUnusedVariableCppNameSet, out_outCppExpression, inCompiler COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //  Abstract extension proc @semanticInstructionForGeneration.generateInstruction
 //--------------------------------------------------------------------------------------------------
 
@@ -525,8 +546,8 @@ static const char * gLexicalMessage_galgasScanner_34__undefinedAttribute = "unde
 
 String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTerminalIndex) const {
   String result = "<unknown>" ;
-  if ((inTerminalIndex >= 0) && (inTerminalIndex < 173)) {
-    static const char * syntaxErrorMessageArray [173] = {kEndOfSourceLexicalErrorMessage,
+  if ((inTerminalIndex >= 0) && (inTerminalIndex < 174)) {
+    static const char * syntaxErrorMessageArray [174] = {kEndOfSourceLexicalErrorMessage,
         "an identifier",
         "a float number",
         "a literal integer",
@@ -639,6 +660,7 @@ String Lexique_galgasScanner_34_::getMessageForTerminal (const int32_t inTermina
         "the '#insertSetter' keyword",
         "the '#noAdvanceOnMatch' keyword",
         "the '#nonAtomicSelection' keyword",
+        "the '#overridable' keyword",
         "the '#replaceBy' keyword",
         "the '#remove' keyword",
         "the '#removeSetter' keyword",
@@ -1680,6 +1702,21 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__or =
   utf32 ('r'),
 } ;
 
+//--- Unicode string for '$overridable$'
+static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__overridable = {
+  utf32 ('o'),
+  utf32 ('v'),
+  utf32 ('e'),
+  utf32 ('r'),
+  utf32 ('r'),
+  utf32 ('i'),
+  utf32 ('d'),
+  utf32 ('a'),
+  utf32 ('b'),
+  utf32 ('l'),
+  utf32 ('e'),
+} ;
+
 //--- Unicode string for '$override$'
 static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34__override = {
   utf32 ('o'),
@@ -2147,7 +2184,7 @@ static const std::initializer_list <utf32> kUnicodeString_galgasScanner_34___7E_
 //             Key words table 'attributeKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
-static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 25 ;
+static const int32_t ktable_size_galgasScanner_34__attributeKeyWordList = 26 ;
 
 static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attributeKeyWordList [ktable_size_galgasScanner_34__attributeKeyWordList] = {
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__from, Lexique_galgasScanner_34_::kToken__23_from),
@@ -2159,6 +2196,7 @@ static const C_unicode_lexique_table_entry ktable_for_galgasScanner_34__attribut
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__replaceBy, Lexique_galgasScanner_34_::kToken__23_replaceBy),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__comparable, Lexique_galgasScanner_34_::kToken__23_comparable),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertAfter, Lexique_galgasScanner_34_::kToken__23_insertAfter),
+  C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__overridable, Lexique_galgasScanner_34_::kToken__23_overridable),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__errorMessage, Lexique_galgasScanner_34_::kToken__23_errorMessage),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__initArgLabel, Lexique_galgasScanner_34_::kToken__23_initArgLabel),
   C_unicode_lexique_table_entry (kUnicodeString_galgasScanner_34__insertBefore, Lexique_galgasScanner_34_::kToken__23_insertBefore),
@@ -2934,6 +2972,11 @@ String Lexique_galgasScanner_34_::getCurrentTokenString (const cToken * inTokenP
     case kToken__23_nonAtomicSelection:
       s.appendChar (utf32 ('$')) ;
       s.appendCString ("#nonAtomicSelection") ;
+      s.appendChar (utf32 ('$')) ;
+      break ;
+    case kToken__23_overridable:
+      s.appendChar (utf32 ('$')) ;
+      s.appendCString ("#overridable") ;
       s.appendChar (utf32 ('$')) ;
       break ;
     case kToken__23_replaceBy:
@@ -4119,6 +4162,7 @@ GGS_lu_33__32_ Lexique_galgasScanner_34_::synthetizedAttribute_uint_33__32_value
   result.plusPlusAssignOperation (GGS_string ("#insertSetter") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#noAdvanceOnMatch") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#nonAtomicSelection") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_string ("#overridable") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#replaceBy") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#remove") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("#removeSetter") COMMA_HERE) ;
@@ -4206,6 +4250,7 @@ static void getKeywordsForIdentifier_galgasScanner_34_ (const String & inIdentif
     ioList.appendObject ("replaceBy") ;
     ioList.appendObject ("comparable") ;
     ioList.appendObject ("insertAfter") ;
+    ioList.appendObject ("overridable") ;
     ioList.appendObject ("errorMessage") ;
     ioList.appendObject ("initArgLabel") ;
     ioList.appendObject ("insertBefore") ;
@@ -4367,7 +4412,7 @@ __attribute__ ((unused)) (getKeywordLists_galgasScanner_34_, getKeywordsForIdent
 //--------------------------------------------------------------------------------------------------
 
 uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTerminalIndex) const {
-  static const uint32_t kTerminalSymbolStyles [173] = {0,
+  static const uint32_t kTerminalSymbolStyles [174] = {0,
     0 /* galgasScanner4_1_identifier */,
     9 /* galgasScanner4_1_literalDouble */,
     8 /* galgasScanner4_1_literalInt */,
@@ -4480,6 +4525,7 @@ uint32_t Lexique_galgasScanner_34_::styleIndexForTerminal (const int32_t inTermi
     2 /* galgasScanner4_1__23_insertSetter */,
     2 /* galgasScanner4_1__23_noAdvanceOnMatch */,
     2 /* galgasScanner4_1__23_nonAtomicSelection */,
+    2 /* galgasScanner4_1__23_overridable */,
     2 /* galgasScanner4_1__23_replaceBy */,
     2 /* galgasScanner4_1__23_remove */,
     2 /* galgasScanner4_1__23_removeSetter */,
@@ -19048,178 +19094,4 @@ GGS_typeFeatures extensionGetter_features (const GGS_opAssignmentOperator & inOb
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @opAssignExpressionInstructionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_opAssignExpressionInstructionAST::objectCompare (const GGS_opAssignExpressionInstructionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_opAssignExpressionInstructionAST::GGS_opAssignExpressionInstructionAST (void) :
-GGS_semanticInstructionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_opAssignExpressionInstructionAST GGS_opAssignExpressionInstructionAST::
-init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                              const GGS_bool & in_mPrefixedBySelf,
-                              const GGS_lstring & in_mReceiverName,
-                              const GGS__5B_lstring_5D_ & in_mStructAttributeList,
-                              const GGS_opAssignmentOperator & in_mOperator,
-                              const GGS_semanticExpressionAST & in_mExpression,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) {
-  cPtr_opAssignExpressionInstructionAST * object = nullptr ;
-  macroMyNew (object, cPtr_opAssignExpressionInstructionAST (inCompiler COMMA_THERE)) ;
-  object->opAssignExpressionInstructionAST_init_21__21__21__21__21__21_ (in_mInstructionLocation, in_mPrefixedBySelf, in_mReceiverName, in_mStructAttributeList, in_mOperator, in_mExpression, inCompiler) ;
-  const GGS_opAssignExpressionInstructionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_opAssignExpressionInstructionAST::
-opAssignExpressionInstructionAST_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                               const GGS_bool & in_mPrefixedBySelf,
-                                                               const GGS_lstring & in_mReceiverName,
-                                                               const GGS__5B_lstring_5D_ & in_mStructAttributeList,
-                                                               const GGS_opAssignmentOperator & in_mOperator,
-                                                               const GGS_semanticExpressionAST & in_mExpression,
-                                                               Compiler * /* inCompiler */) {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mPrefixedBySelf = in_mPrefixedBySelf ;
-  mProperty_mReceiverName = in_mReceiverName ;
-  mProperty_mStructAttributeList = in_mStructAttributeList ;
-  mProperty_mOperator = in_mOperator ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_opAssignExpressionInstructionAST::GGS_opAssignExpressionInstructionAST (const cPtr_opAssignExpressionInstructionAST * inSourcePtr) :
-GGS_semanticInstructionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_opAssignExpressionInstructionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignExpressionInstructionAST::readProperty_mPrefixedBySelf (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
-  }else{
-    cPtr_opAssignExpressionInstructionAST * p = (cPtr_opAssignExpressionInstructionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_opAssignExpressionInstructionAST) ;
-    return p->mProperty_mPrefixedBySelf ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_opAssignExpressionInstructionAST::readProperty_mReceiverName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_opAssignExpressionInstructionAST * p = (cPtr_opAssignExpressionInstructionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_opAssignExpressionInstructionAST) ;
-    return p->mProperty_mReceiverName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lstring_5D_ GGS_opAssignExpressionInstructionAST::readProperty_mStructAttributeList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
-  }else{
-    cPtr_opAssignExpressionInstructionAST * p = (cPtr_opAssignExpressionInstructionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_opAssignExpressionInstructionAST) ;
-    return p->mProperty_mStructAttributeList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_opAssignmentOperator GGS_opAssignExpressionInstructionAST::readProperty_mOperator (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_opAssignmentOperator () ;
-  }else{
-    cPtr_opAssignExpressionInstructionAST * p = (cPtr_opAssignExpressionInstructionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_opAssignExpressionInstructionAST) ;
-    return p->mProperty_mOperator ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_opAssignExpressionInstructionAST::readProperty_mExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_opAssignExpressionInstructionAST * p = (cPtr_opAssignExpressionInstructionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_opAssignExpressionInstructionAST) ;
-    return p->mProperty_mExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @opAssignExpressionInstructionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_opAssignExpressionInstructionAST::cPtr_opAssignExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
-mProperty_mPrefixedBySelf (),
-mProperty_mReceiverName (),
-mProperty_mStructAttributeList (),
-mProperty_mOperator (),
-mProperty_mExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_opAssignExpressionInstructionAST::cPtr_opAssignExpressionInstructionAST (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_bool & in_mPrefixedBySelf,
-                                                                              const GGS_lstring & in_mReceiverName,
-                                                                              const GGS__5B_lstring_5D_ & in_mStructAttributeList,
-                                                                              const GGS_opAssignmentOperator & in_mOperator,
-                                                                              const GGS_semanticExpressionAST & in_mExpression,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
-mProperty_mPrefixedBySelf (),
-mProperty_mReceiverName (),
-mProperty_mStructAttributeList (),
-mProperty_mOperator (),
-mProperty_mExpression () {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mPrefixedBySelf = in_mPrefixedBySelf ;
-  mProperty_mReceiverName = in_mReceiverName ;
-  mProperty_mStructAttributeList = in_mStructAttributeList ;
-  mProperty_mOperator = in_mOperator ;
-  mProperty_mExpression = in_mExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_opAssignExpressionInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_opAssignExpressionInstructionAST (mProperty_mInstructionLocation, mProperty_mPrefixedBySelf, mProperty_mReceiverName, mProperty_mStructAttributeList, mProperty_mOperator, mProperty_mExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
 

@@ -2219,10 +2219,6 @@ class GGS_extensionMap final {
 //--------------------------------- Initializers
   public: static GGS_extensionMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionMap class_func_mapWithMapToOverride (const class GGS_extensionMap & inOperand0
-                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -3696,10 +3692,6 @@ class GGS_optionComponentMapForGeneration final {
 
 //--------------------------------- Initializers
   public: static GGS_optionComponentMapForGeneration init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_optionComponentMapForGeneration class_func_mapWithMapToOverride (const class GGS_optionComponentMapForGeneration & inOperand0
-                                                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -6516,10 +6508,6 @@ class GGS_equatableExtensionMap final {
 //--------------------------------- Initializers
   public: static GGS_equatableExtensionMap init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_equatableExtensionMap class_func_mapWithMapToOverride (const class GGS_equatableExtensionMap & inOperand0
-                                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -6694,10 +6682,6 @@ class GGS_extensionGetterMapForBuildingContext final {
 
 //--------------------------------- Initializers
   public: static GGS_extensionGetterMapForBuildingContext init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionGetterMapForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionGetterMapForBuildingContext & inOperand0
-                                                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
@@ -6882,10 +6866,6 @@ class GGS_extensionInitializerForBuildingContext final {
 //--------------------------------- Initializers
   public: static GGS_extensionInitializerForBuildingContext init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionInitializerForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionInitializerForBuildingContext & inOperand0
-                                                                                                   COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -7069,10 +7049,6 @@ class GGS_extensionMethodMapForBuildingContext final {
 //--------------------------------- Initializers
   public: static GGS_extensionMethodMapForBuildingContext init (LOCATION_ARGS) ;
 
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionMethodMapForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionMethodMapForBuildingContext & inOperand0
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
@@ -7255,10 +7231,6 @@ class GGS_extensionSetterMapForBuildingContext final {
 
 //--------------------------------- Initializers
   public: static GGS_extensionSetterMapForBuildingContext init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_extensionSetterMapForBuildingContext class_func_mapWithMapToOverride (const class GGS_extensionSetterMapForBuildingContext & inOperand0
-                                                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;

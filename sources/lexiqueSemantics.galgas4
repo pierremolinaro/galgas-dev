@@ -93,20 +93,9 @@ map @lexicalFunctionMap {
   #searchMethod searchKey #errorMessage "the '%K' lexical function is not declared"
 }
 
-
 //--------------------------------------------------------------------------------------------------
 
-//struct @templateDelimitorAST {
-//  public let @lstring mStartString
-//  public let @lstring mEndString
-//  public let @bool mPreservesStartDelimiter
-//}
-
-//-----------------------------------------------------------------*
-//                       Styles map
-//-----------------------------------------------------------------*
-
-map @lexicalTagMap {
+map @lexicalTagMap #overridable {
   #insertSetter insertKey #errorMessage "the '%K' tag is already declared in %L",
                                  "the '%K' tag declaration shadows the tag declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' tag is not declared"

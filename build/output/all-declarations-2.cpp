@@ -37,6 +37,7 @@ GGS_writeSubscriptMap GGS_writeSubscriptMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_writeSubscriptMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -251,14 +252,14 @@ GGS_writeSubscriptMap_2E_element_3F_ GGS_writeSubscriptMap::readSubscript__3F_ (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_writeSubscriptMap GGS_writeSubscriptMap::class_func_mapWithMapToOverride (const GGS_writeSubscriptMap & inMapToOverride
-                                                                              COMMA_LOCATION_ARGS) {
+/* GGS_writeSubscriptMap GGS_writeSubscriptMap::class_func_mapWithMapToOverride (const GGS_writeSubscriptMap & inMapToOverride
+                                                                                 COMMA_LOCATION_ARGS) {
   GGS_writeSubscriptMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_writeSubscriptMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3882,6 +3883,7 @@ GGS_nonterminalMap GGS_nonterminalMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_nonterminalMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -4095,14 +4097,14 @@ GGS_nonterminalMap_2E_element_3F_ GGS_nonterminalMap::readSubscript__3F_ (const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_nonterminalMap GGS_nonterminalMap::class_func_mapWithMapToOverride (const GGS_nonterminalMap & inMapToOverride
-                                                                        COMMA_LOCATION_ARGS) {
+/* GGS_nonterminalMap GGS_nonterminalMap::class_func_mapWithMapToOverride (const GGS_nonterminalMap & inMapToOverride
+                                                                           COMMA_LOCATION_ARGS) {
   GGS_nonterminalMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_nonterminalMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -8572,6 +8574,7 @@ GGS_uselessEntityLocationMap GGS_uselessEntityLocationMap::init (LOCATION_ARGS) 
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_uselessEntityLocationMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -8786,14 +8789,14 @@ GGS_uselessEntityLocationMap_2E_element_3F_ GGS_uselessEntityLocationMap::readSu
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_uselessEntityLocationMap GGS_uselessEntityLocationMap::class_func_mapWithMapToOverride (const GGS_uselessEntityLocationMap & inMapToOverride
-                                                                                            COMMA_LOCATION_ARGS) {
+/* GGS_uselessEntityLocationMap GGS_uselessEntityLocationMap::class_func_mapWithMapToOverride (const GGS_uselessEntityLocationMap & inMapToOverride
+                                                                                               COMMA_LOCATION_ARGS) {
   GGS_uselessEntityLocationMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_uselessEntityLocationMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9009,6 +9012,7 @@ GGS_headerCompositionMap GGS_headerCompositionMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_headerCompositionMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -9223,14 +9227,14 @@ GGS_headerCompositionMap_2E_element_3F_ GGS_headerCompositionMap::readSubscript_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_headerCompositionMap GGS_headerCompositionMap::class_func_mapWithMapToOverride (const GGS_headerCompositionMap & inMapToOverride
-                                                                                    COMMA_LOCATION_ARGS) {
+/* GGS_headerCompositionMap GGS_headerCompositionMap::class_func_mapWithMapToOverride (const GGS_headerCompositionMap & inMapToOverride
+                                                                                       COMMA_LOCATION_ARGS) {
   GGS_headerCompositionMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_headerCompositionMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9472,6 +9476,7 @@ GGS_headerRepartitionMap GGS_headerRepartitionMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_headerRepartitionMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -9685,14 +9690,14 @@ GGS_headerRepartitionMap_2E_element_3F_ GGS_headerRepartitionMap::readSubscript_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_headerRepartitionMap GGS_headerRepartitionMap::class_func_mapWithMapToOverride (const GGS_headerRepartitionMap & inMapToOverride
-                                                                                    COMMA_LOCATION_ARGS) {
+/* GGS_headerRepartitionMap GGS_headerRepartitionMap::class_func_mapWithMapToOverride (const GGS_headerRepartitionMap & inMapToOverride
+                                                                                       COMMA_LOCATION_ARGS) {
   GGS_headerRepartitionMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_headerRepartitionMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -9971,6 +9976,7 @@ GGS_lexicalExplicitTokenListMap GGS_lexicalExplicitTokenListMap::init (LOCATION_
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexicalExplicitTokenListMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -10185,14 +10191,14 @@ GGS_lexicalExplicitTokenListMap_2E_element_3F_ GGS_lexicalExplicitTokenListMap::
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalExplicitTokenListMap GGS_lexicalExplicitTokenListMap::class_func_mapWithMapToOverride (const GGS_lexicalExplicitTokenListMap & inMapToOverride
-                                                                                                  COMMA_LOCATION_ARGS) {
+/* GGS_lexicalExplicitTokenListMap GGS_lexicalExplicitTokenListMap::class_func_mapWithMapToOverride (const GGS_lexicalExplicitTokenListMap & inMapToOverride
+                                                                                                     COMMA_LOCATION_ARGS) {
   GGS_lexicalExplicitTokenListMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalExplicitTokenListMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -10866,6 +10872,7 @@ GGS_lexicalExplicitTokenListMapMap GGS_lexicalExplicitTokenListMapMap::init (LOC
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexicalExplicitTokenListMapMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -11081,14 +11088,14 @@ GGS_lexicalExplicitTokenListMapMap_2E_element_3F_ GGS_lexicalExplicitTokenListMa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalExplicitTokenListMapMap GGS_lexicalExplicitTokenListMapMap::class_func_mapWithMapToOverride (const GGS_lexicalExplicitTokenListMapMap & inMapToOverride
-                                                                                                        COMMA_LOCATION_ARGS) {
+/* GGS_lexicalExplicitTokenListMapMap GGS_lexicalExplicitTokenListMapMap::class_func_mapWithMapToOverride (const GGS_lexicalExplicitTokenListMapMap & inMapToOverride
+                                                                                                           COMMA_LOCATION_ARGS) {
   GGS_lexicalExplicitTokenListMapMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalExplicitTokenListMapMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -11386,6 +11393,7 @@ GGS_lexicalMessageMap GGS_lexicalMessageMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexicalMessageMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -11621,14 +11629,14 @@ GGS_lexicalMessageMap_2E_element GGS_lexicalMessageMap::readSubscript__3F_search
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalMessageMap GGS_lexicalMessageMap::class_func_mapWithMapToOverride (const GGS_lexicalMessageMap & inMapToOverride
-                                                                              COMMA_LOCATION_ARGS) {
+/* GGS_lexicalMessageMap GGS_lexicalMessageMap::class_func_mapWithMapToOverride (const GGS_lexicalMessageMap & inMapToOverride
+                                                                                 COMMA_LOCATION_ARGS) {
   GGS_lexicalMessageMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalMessageMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -12610,6 +12618,7 @@ GGS_lexicalFunctionMap GGS_lexicalFunctionMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_lexicalFunctionMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -12824,14 +12833,14 @@ GGS_lexicalFunctionMap_2E_element_3F_ GGS_lexicalFunctionMap::readSubscript__3F_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalFunctionMap GGS_lexicalFunctionMap::class_func_mapWithMapToOverride (const GGS_lexicalFunctionMap & inMapToOverride
-                                                                                COMMA_LOCATION_ARGS) {
+/* GGS_lexicalFunctionMap GGS_lexicalFunctionMap::class_func_mapWithMapToOverride (const GGS_lexicalFunctionMap & inMapToOverride
+                                                                                   COMMA_LOCATION_ARGS) {
   GGS_lexicalFunctionMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalFunctionMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13075,6 +13084,17 @@ GGS_lexicalTagMap GGS_lexicalTagMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_lexicalTagMap GGS_lexicalTagMap::init_21_overridenMap (const GGS_lexicalTagMap & inMapToOverride
+                                                           COMMA_LOCATION_ARGS) {
+  GGS_lexicalTagMap result ;
+  if (inMapToOverride.isValid ()) {
+    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalTagMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_string GGS_lexicalTagMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
@@ -13285,14 +13305,14 @@ GGS_lexicalTagMap_2E_element_3F_ GGS_lexicalTagMap::readSubscript__3F_ (const cl
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalTagMap GGS_lexicalTagMap::class_func_mapWithMapToOverride (const GGS_lexicalTagMap & inMapToOverride
-                                                                      COMMA_LOCATION_ARGS) {
+/* GGS_lexicalTagMap GGS_lexicalTagMap::class_func_mapWithMapToOverride (const GGS_lexicalTagMap & inMapToOverride
+                                                                         COMMA_LOCATION_ARGS) {
   GGS_lexicalTagMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalTagMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13421,6 +13441,7 @@ GGS_lexicalRoutineMap GGS_lexicalRoutineMap::init (LOCATION_ARGS) {
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13637,14 +13658,14 @@ GGS_lexicalRoutineMap_2E_element_3F_ GGS_lexicalRoutineMap::readSubscript__3F_ (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalRoutineMap GGS_lexicalRoutineMap::class_func_mapWithMapToOverride (const GGS_lexicalRoutineMap & inMapToOverride
-                                                                              COMMA_LOCATION_ARGS) {
+/* GGS_lexicalRoutineMap GGS_lexicalRoutineMap::class_func_mapWithMapToOverride (const GGS_lexicalRoutineMap & inMapToOverride
+                                                                                 COMMA_LOCATION_ARGS) {
   GGS_lexicalRoutineMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalRoutineMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13942,6 +13963,7 @@ GGS_terminalMap GGS_terminalMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_terminalMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -14155,14 +14177,14 @@ GGS_terminalMap_2E_element_3F_ GGS_terminalMap::readSubscript__3F_ (const class 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_terminalMap GGS_terminalMap::class_func_mapWithMapToOverride (const GGS_terminalMap & inMapToOverride
-                                                                  COMMA_LOCATION_ARGS) {
+/* GGS_terminalMap GGS_terminalMap::class_func_mapWithMapToOverride (const GGS_terminalMap & inMapToOverride
+                                                                     COMMA_LOCATION_ARGS) {
   GGS_terminalMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_terminalMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -14347,6 +14369,7 @@ GGS_lexicalAttributeMap GGS_lexicalAttributeMap::init (LOCATION_ARGS) {
   result.build (THERE) ;
   return result ;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 
@@ -14561,14 +14584,14 @@ GGS_lexicalAttributeMap_2E_element_3F_ GGS_lexicalAttributeMap::readSubscript__3
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lexicalAttributeMap GGS_lexicalAttributeMap::class_func_mapWithMapToOverride (const GGS_lexicalAttributeMap & inMapToOverride
-                                                                                  COMMA_LOCATION_ARGS) {
+/* GGS_lexicalAttributeMap GGS_lexicalAttributeMap::class_func_mapWithMapToOverride (const GGS_lexicalAttributeMap & inMapToOverride
+                                                                                     COMMA_LOCATION_ARGS) {
   GGS_lexicalAttributeMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_lexicalAttributeMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 

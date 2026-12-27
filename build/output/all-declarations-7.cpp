@@ -369,6 +369,7 @@ GGS_equatableExtensionMap GGS_equatableExtensionMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_equatableExtensionMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -582,14 +583,14 @@ GGS_equatableExtensionMap_2E_element_3F_ GGS_equatableExtensionMap::readSubscrip
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_equatableExtensionMap GGS_equatableExtensionMap::class_func_mapWithMapToOverride (const GGS_equatableExtensionMap & inMapToOverride
-                                                                                      COMMA_LOCATION_ARGS) {
+/* GGS_equatableExtensionMap GGS_equatableExtensionMap::class_func_mapWithMapToOverride (const GGS_equatableExtensionMap & inMapToOverride
+                                                                                         COMMA_LOCATION_ARGS) {
   GGS_equatableExtensionMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_equatableExtensionMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 

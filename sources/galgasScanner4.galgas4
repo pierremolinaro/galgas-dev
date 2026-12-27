@@ -262,6 +262,7 @@ lexique galgasScanner4 {
     "insertSetter" -> $#insertSetter$,
     "noAdvanceOnMatch" -> $#noAdvanceOnMatch$,
     "nonAtomicSelection" -> $#nonAtomicSelection$,
+    "overridable" -> $#overridable$,
     "replaceBy" -> $#replaceBy$,
     "remove" -> $#remove$,
     "removeSetter" -> $#removeSetter$,

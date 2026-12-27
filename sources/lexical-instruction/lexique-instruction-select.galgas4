@@ -68,12 +68,12 @@ final class @lexicalSelectInstructionAST : @lexicalInstructionAST {
                                          ?!@lexicalTagMap ioTagMap)  {
     for lexicalSelectBranch in self.mLexicalSelectBranchList do
       lexicalSelectBranch.mSelectExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-      var tagMap = @lexicalTagMap.mapWithMapToOverride(ioTagMap)
+      var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
       for entry in lexicalSelectBranch.mSelectInstructionList do
         entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
       end
     end
-    var tagMap = @lexicalTagMap.mapWithMapToOverride(ioTagMap)
+    var tagMap = @lexicalTagMap (!overridenMap: ioTagMap)
     for entry in self.mDefaultInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end

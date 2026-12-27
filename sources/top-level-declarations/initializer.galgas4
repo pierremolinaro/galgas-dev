@@ -77,14 +77,14 @@ final class @initializerAST : @semanticDeclarationAST {
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
   //---
     if not ioExtensionInitializerForBuildingContext.contains (self.mTypeName.string) then
-      !?ioExtensionInitializerForBuildingContext.insertKey
-        (self.mTypeName,
+      !?ioExtensionInitializerForBuildingContext.insertKey (
+        self.mTypeName,
         @()
       )
     end
     var entry = ioExtensionInitializerForBuildingContext [!searchKey: self.mTypeName]
-    !?entry.mExtensionInitializerMapForType.insertKey
-      (@lstring (self.mFormalParameterList.initializerSignature, self.mTypeName.location),
+    !?entry.mExtensionInitializerMapForType.insertKey (
+      @lstring (self.mFormalParameterList.initializerSignature, self.mTypeName.location),
       self.mFormalParameterList
     )
     !?ioExtensionInitializerForBuildingContext.replaceKey (!with: entry)

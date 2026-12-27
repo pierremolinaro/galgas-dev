@@ -3087,6 +3087,7 @@ GGS_extensionMap GGS_extensionMap::init (LOCATION_ARGS) {
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_extensionMap::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -3301,14 +3302,14 @@ GGS_extensionMap_2E_element_3F_ GGS_extensionMap::readSubscript__3F_ (const clas
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_extensionMap GGS_extensionMap::class_func_mapWithMapToOverride (const GGS_extensionMap & inMapToOverride
-                                                                    COMMA_LOCATION_ARGS) {
+/* GGS_extensionMap GGS_extensionMap::class_func_mapWithMapToOverride (const GGS_extensionMap & inMapToOverride
+                                                                       COMMA_LOCATION_ARGS) {
   GGS_extensionMap result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_extensionMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
@@ -5591,6 +5592,7 @@ GGS_optionComponentMapForGeneration GGS_optionComponentMapForGeneration::init (L
   return result ;
 }
 
+
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_optionComponentMapForGeneration::getter_description (UNUSED_LOCATION_ARGS) const {
@@ -5804,14 +5806,14 @@ GGS_optionComponentMapForGeneration_2E_element_3F_ GGS_optionComponentMapForGene
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_optionComponentMapForGeneration GGS_optionComponentMapForGeneration::class_func_mapWithMapToOverride (const GGS_optionComponentMapForGeneration & inMapToOverride
-                                                                                                          COMMA_LOCATION_ARGS) {
+/* GGS_optionComponentMapForGeneration GGS_optionComponentMapForGeneration::class_func_mapWithMapToOverride (const GGS_optionComponentMapForGeneration & inMapToOverride
+                                                                                                             COMMA_LOCATION_ARGS) {
   GGS_optionComponentMapForGeneration result ;
   if (inMapToOverride.isValid ()) {
     result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_optionComponentMapForGeneration_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
   }
   return result ;
-}
+} */
 
 //--------------------------------------------------------------------------------------------------
 
