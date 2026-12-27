@@ -1079,24 +1079,6 @@ final class @lexiqueDeclarationForGeneration : @semanticDeclarationWithHeaderFor
 }
 
 //--------------------------------------------------------------------------------------------------
-//! Program
-//--------------------------------------------------------------------------------------------------
-
-override func @programComponentForGeneration.headerKind () ->@headerKind {
-  result = @headerKind.noHeader
-}
-
-//--------------------------------------------------------------------------------------------------
-
-override proc @programComponentForGeneration.appendSpecificImplementation
-  (let @unifiedTypeMap _inTypeMap,
-  ?!@stringset ioInclusionSet,
-  !@string outImplementation ) {
-  ioInclusionSet +=self. mInclusionSet
-  outImplementation = self.mImplementationString
-}
-
-//--------------------------------------------------------------------------------------------------
 //    P R I M I T I V E    T Y P E
 //--------------------------------------------------------------------------------------------------
 
@@ -1188,7 +1170,7 @@ proc generatePredefinedTypeFiles (let @string inDirectory,
   for declaration in inSemanticDeclarationListForGeneration do
     if declaration.isPredefined then
       generatedCode += declaration.appendTypeGenericImplementation
-      declaration.appendSpecificImplementation ( @(), !? #from @(), ?let @string code)
+      declaration.appendSpecificImplementation (@(), !? #from @(), ?let @string code)
       generatedCode += code
     end
   end
@@ -1197,8 +1179,8 @@ proc generatePredefinedTypeFiles (let @string inDirectory,
     ioAllProductFileSet ++= "all-predefined-types.cpp"
     @string.generateFileWithPattern (
       !startPath:inDirectory,
-      !fileName:"all-predefined-types.cpp",
-      !lineComment:"//",
+      !fileName: "all-predefined-types.cpp",
+      !lineComment: "//",
       !header:"",
       !defaultUserZone1:"\n\n",
       !generatedZone2:generatedCode,

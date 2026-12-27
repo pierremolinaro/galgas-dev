@@ -450,9 +450,6 @@ private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMa
         if useOneHugeHeader then
           inclusionSet = ["all-declarations"]
         end
-//        let header = filewrapper [semanticFileGenerationTemplate.semanticFileImplementation :
-//          inclusionSet.stringArray
-//        ]
         var header = ""
         for str in inclusionSet do
           header += "#include \"" + str + ".h\"\n"
@@ -477,9 +474,6 @@ private proc generateFewImplementationFiles (let @unifiedTypeMap inUnifiedTypeMa
     if useOneHugeHeader then
       inclusionSet = ["all-declarations"]
     end
-//    let header = filewrapper [semanticFileGenerationTemplate.semanticFileImplementation :
-//      inclusionSet.stringArray
-//    ]
     var header = ""
     for str in inclusionSet do
       header += "#include \"" + str + ".h\"\n"

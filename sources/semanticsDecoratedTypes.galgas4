@@ -349,6 +349,24 @@ abstract class @syntaxInstructionForGeneration : @semanticInstructionForGenerati
 final class @programComponentForGeneration : @semanticDeclarationWithHeaderForGeneration {
   public let @stringset mInclusionSet
   public let @string mImplementationString
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override func headerKind () -> @headerKind {
+    result = .noHeader
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc appendSpecificImplementation (@unifiedTypeMap _inTypeMap,
+                                              ?!@stringset ioInclusionSet,
+                                              !@string outImplementation) {
+    ioInclusionSet += self.mInclusionSet
+    outImplementation = self.mImplementationString
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 }
 
 //--------------------------------------------------------------------------------------------------

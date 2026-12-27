@@ -459,25 +459,24 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
 //! GENERATION (source string)
 //--------------------------------------------------------------------------------------------------
 
-  final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInstructionForGeneration {
-    private let @location mInstructionLocation
-    private let @string mGrammarName
-    private let @string mLabelName
-    private let @semanticExpressionForGeneration mSourceStringExpression
-    private let @semanticExpressionForGeneration mNameStringExpression
-    private let [@actualParameterForGeneration] mActualParameterList
-    private let @bool mGrammarHasTranslateFeature
-    private let [@string] mAssignementList
-    private let @string mSyntaxDirectedTranslationResultVarName
-  }
+final class @grammarInstructionWithSourceExpressionForGeneration : @semanticInstructionForGeneration {
+  private let @location mInstructionLocation
+  private let @string mGrammarName
+  private let @string mLabelName
+  private let @semanticExpressionForGeneration mSourceStringExpression
+  private let @semanticExpressionForGeneration mNameStringExpression
+  private let [@actualParameterForGeneration] mActualParameterList
+  private let @bool mGrammarHasTranslateFeature
+  private let [@string] mAssignementList
+  private let @string mSyntaxDirectedTranslationResultVarName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc @grammarInstructionWithSourceExpressionForGeneration.generateInstruction (?!@stringset ioInclusionSet,
-    ?!@u32 ioTemporaryVariableIndex,
-    ?!@stringset ioUnusedVariableCppNameSet,
-    let @bool _inGenerateSyntaxDirectedTranslationString,
-    ?!@string ioGeneratedCode) {
+  override proc generateInstruction (?!@stringset ioInclusionSet,
+                                     ?!@u32 ioTemporaryVariableIndex,
+                                     ?!@stringset ioUnusedVariableCppNameSet,
+                                     @bool _inGenerateSyntaxDirectedTranslationString,
+                                     ?!@string ioGeneratedCode) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
   //--- Source string
     self.mSourceStringExpression.generateExpression
@@ -488,8 +487,8 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
       ?let @string sourceVar
     )
   //--- Name string
-    self.mNameStringExpression.generateExpression
-      (!?ioGeneratedCode,
+    self.mNameStringExpression.generateExpression (
+      !?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
@@ -532,5 +531,9 @@ override proc @grammarInStringInstructionAST.analyzeSemanticInstruction (
       ioGeneratedCode += s + "\n"
     end
   }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
 
 //--------------------------------------------------------------------------------------------------

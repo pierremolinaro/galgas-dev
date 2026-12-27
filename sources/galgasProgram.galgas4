@@ -84,41 +84,6 @@ proc buildFromGalgas4Source (?sourceFilePath: @string inSourceFilePath) {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-//case . "galgas4"
-//#errorMessage "a GALGAS 4 source file"
-//grammar galgas4Grammar ?sourceFilePath: @lstring inSourceFile {
-////--- Search for a project file in parent directory
-//  let parentDirectory = inSourceFile.string.deletingLastPathComponent.deletingLastPathComponent
-//  let candidateProjectFiles = parentDirectory.regularFilesWithExtensions (!recursive: false, ["galgas4project"])
-//  if candidateProjectFiles.count == 0 then
-//    error inSourceFile : "no project file in parent directory of source file"
-//  elsif candidateProjectFiles.count > 1 then
-//    var s = "several project files in source file parent directory:"
-//    for value in candidateProjectFiles do
-//      s += "\n  - " + value
-//    end
-//    error inSourceFile : s
-//  else
-//    let projectFilePath = parentDirectory + "/" + candidateProjectFiles.first
-//    parseAndAnalyzeProject (@(projectFilePath, inSourceFile.location), inSourceFile.string)
-//  end
-//}
-
-//--------------------------------------------------------------------------------------------------
-//
-//          galgas Project
-//
-//--------------------------------------------------------------------------------------------------
-
-//case . "galgas4project"
-//#errorMessage "a GALGAS4 project source file"
-//grammar projectComponentGrammar
-//?sourceFilePath: @lstring inProjectSourceFile {
-//  parseAndAnalyzeProject (inProjectSourceFile, "")
-//}
-
-//--------------------------------------------------------------------------------------------------
 //
 //          compileProject
 //

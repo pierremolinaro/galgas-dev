@@ -156,7 +156,6 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
       ioUsefulnessRootEntities ++= usefulnessName
       let grammarUsefulnessName = grammarNameForUsefulEntitiesGraph (src.mGrammar)
       ioUsefulnessRootEntities ++= grammarUsefulnessName
-//      !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: grammarUsefulnessName)
     //---
       buildRuleGenerationArray ++= @(
         src.mSourceExtension.string,
@@ -177,9 +176,8 @@ proc compileProgramComponentGalgas3 (?![@lstring] ioUsefulnessRootEntities,
     beforeAfterRulesString += code
   end
   for prgmRule in buildRuleGenerationArray do
-    if prgmRule.mPerformParsing then
-      inclusionSet ++= "grammar-" + prgmRule.mGrammarName.fileNameRepresentation
-    end
+    println ("Grammar '" + prgmRule.mGrammarName + "'")
+    inclusionSet ++= "grammar-" + prgmRule.mGrammarName.fileNameRepresentation
     inclusionSet ++= "proc-" + prgmRule.mRoutineMangledName.fileNameRepresentation
     for argument in prgmRule.mStartSymbolFormalArguments do
       argument.mFormalArgumentType.addHeaderFileName1 (!?inclusionSet)
