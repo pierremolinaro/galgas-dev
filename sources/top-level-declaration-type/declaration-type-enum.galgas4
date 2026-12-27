@@ -231,19 +231,6 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     end
   //--- getters
     commonGetterMapForAllTypes (!?ioTypeMap, ?var @getterMap getterMap)
-    for constant in self.mConstantList do
-      if constant.associatedValueTypeList.count > 0 then
-        let associatedTypeName = makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name)
-        let optionalTypeName = makeOptionalTypeName (!forTypeNamed: associatedTypeName)
-        enterBaseGetterWithoutArgument (
-          !?getterMap,
-          !?ioTypeMap,
-          !getterName: "get" + constant.name.string.capitalizingFirstCharacter,
-          !returnedTypeName: optionalTypeName,
-          !hasCompilerArgument: false
-        )
-      end
-    end
   //--- Methods
     var @instanceMethodMap instanceMethodMap = @()
   //--- Add Extensions
@@ -331,10 +318,8 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
     var constantList = [@string] ()
     var [@enumConstantForGeneration] enumConstantListForGeneration = @()
     var constantMap = @constantIndexMap ()
-//    var hasAssociatedValues = false
     for constant in self.mConstantList do
       if constant.associatedValueTypeList.count > 0 then
-//        hasAssociatedValues = true
         let associatedTypeName = makeEmbeddedTypeName (!outer: self.enumTypeName, !inner: constant.name)
         let optionalTypeName = makeOptionalTypeName (!forTypeNamed: associatedTypeName)
         let associatedType = ioTypeMap.typeMapEntryForLKey (@(optionalTypeName, constant.name))
@@ -405,6 +390,9 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
 
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
                                      !@string outHeader ) {
+//    for type in self.associatedValuesTypes do
+//      type.addHeaderFileName1 (!?ioInclusionSet)
+//    end
     var @bool hasAssociatedValues = false
     for constant in self.constantList while not hasAssociatedValues do
       hasAssociatedValues = constant.associatedValueTypeList.count > 0
@@ -771,20 +759,6 @@ end
 for cst in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
 )#//--------------------------------------------------------------------------------------------------
-
-GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!TYPE_IDENTIFIER)#::getter_get#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {
-  GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ result ;
-  if (mEnumerationValue == Enumeration::enum_#(!cst.name.identifierRepresentation)#) {
-    macroValidPointer (mAssociatedValuesPtr) ;
-    const auto ptr = (const AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;
-    result = ptr->mValue ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_::init_nil () ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
 
 GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!TYPE_IDENTIFIER)#::getOptional_#(!cst.name.identifierRepresentation)# (void) const {
   GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ result ;

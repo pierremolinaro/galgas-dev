@@ -201,7 +201,7 @@ proc analyzeRoutineBody (let @lstring inUsefulnessCallerEntityName,
                          ![@formalParameterForGeneration] outRoutineSignature ) {
   var variableMap = @localVarManager (inAnalysisContext.semanticContext.mGlobalConstantMap)
 //--- Enter properties that should be explicitly initialized
-  if let selfAvailable = inAnalysisContext.selfAvailability.getAvailable then
+  if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     for property in selfAvailable.type.definition.allTypedPropertyList do
       let initialized = if selfAvailable.selfMutability == .initializer
         then property.initialization != .none
@@ -293,7 +293,7 @@ proc analyzeFunctionBody (let @lstring inUsefulnessCallerEntityName,
   outResultVariableCppName = "result"
   !?variableMap.insertOutputFormalArgument ("result".nowhere, outReturnedType, outResultVariableCppName, outResultVariableCppName)
 //--- Enter properties that should be explicitly initialized
-  if let selfAvailable = inAnalysisContext.selfAvailability.getAvailable then
+  if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     for property in selfAvailable.type.definition.allTypedPropertyList do
       !?variableMap.insertInitializerSelfProperty
         (property.name.string,

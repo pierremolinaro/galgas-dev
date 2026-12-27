@@ -769,7 +769,7 @@ final class @mapTypeForGeneration : @semanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1 (?!@stringset _ioInclusionSet,
-                                    !@string outHeader ) {
+                                    !@string outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = mapTypeHeader1 (
       self.mSelfTypeEntry.identifierRepresentation,

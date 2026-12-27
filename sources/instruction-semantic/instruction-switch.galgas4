@@ -162,7 +162,7 @@ final class @switchInstructionAST : @semanticInstructionAST {
       ?let switchExpression
     )
   //--- Check switch expression type is and enum instance
-    if let enumType = switchExpression.mResultType.definition.typeKind.getEnumType then
+    if let enumType = switchExpression.mResultType.definition.typeKind as? enumType then
     //--- Enum constant map
       var @stringset constantsNamedInSwitchInstruction = @()
     //--- Analyze branches

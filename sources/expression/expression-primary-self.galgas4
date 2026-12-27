@@ -59,7 +59,7 @@ override proc @selfInExpressionAST.analyzeSemanticExpression
   ?!@localVarManager _ioVariableMap,
   !@semanticExpressionForGeneration outExpression
 ) {
-  if let selfAvailable = inAnalysisContext.selfAvailability.getAvailable then
+  if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     let @string selfCppName = inAnalysisContext.selfObjectCppName
     outExpression = @selfInExpressionForGeneration (selfAvailable.type, self.mSelfLocation, selfCppName)
   else

@@ -127,20 +127,6 @@ GGS_AccessControlAST GGS_AccessControlAST::class_func_fileprivateSetAccess (cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AccessControlAST_2E_fileprivateAccess_3F_ GGS_AccessControlAST::getter_getFileprivateAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_AccessControlAST_2E_fileprivateAccess_3F_ result ;
-  if (mEnumerationValue == Enumeration::enum_fileprivateAccess) {
-    macroValidPointer (mAssociatedValuesPtr) ;
-    const auto ptr = (const AssociatedValues_AccessControlAST_fileprivateAccess *) mAssociatedValuesPtr ;
-    result = ptr->mValue ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_AccessControlAST_2E_fileprivateAccess_3F_::init_nil () ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_AccessControlAST_2E_fileprivateAccess_3F_ GGS_AccessControlAST::getOptional_fileprivateAccess (void) const {
   GGS_AccessControlAST_2E_fileprivateAccess_3F_ result ;
   if (mEnumerationValue == Enumeration::enum_fileprivateAccess) {
@@ -159,20 +145,6 @@ void GGS_AccessControlAST::getAssociatedValuesFor_fileprivateAccess (GGS_locatio
   macroValidPointer (mAssociatedValuesPtr) ;
   const auto ptr = (const AssociatedValues_AccessControlAST_fileprivateAccess *) mAssociatedValuesPtr ;
   out_declarationLocation = ptr->mValue.mProperty_declarationLocation ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ GGS_AccessControlAST::getter_getFileprivateSetAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_AccessControlAST_2E_fileprivateSetAccess_3F_ result ;
-  if (mEnumerationValue == Enumeration::enum_fileprivateSetAccess) {
-    macroValidPointer (mAssociatedValuesPtr) ;
-    const auto ptr = (const AssociatedValues_AccessControlAST_fileprivateSetAccess *) mAssociatedValuesPtr ;
-    result = ptr->mValue ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_AccessControlAST_2E_fileprivateSetAccess_3F_::init_nil () ;
-  }
-  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
