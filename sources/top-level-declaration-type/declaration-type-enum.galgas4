@@ -146,8 +146,8 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
           !isUsefullStruct: true
         )
         ioDeclarations.mDeclarationList ++= s
-        !?ioDeclarations.getOptionalTypeName
-          (?*,
+        !?ioDeclarations.getOptionalTypeName (
+          ?*,
           !forTypeNamed: associatedTypeName,
           !isPredefined: false
         )
@@ -186,7 +186,7 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
       for constant in self.mConstantList do
         for associatedValue in constant.associatedValueTypeList do
           let propertyKey = @lstring ("@" + associatedValue.typeName, associatedValue.typeName)
-          if (propertyKey.string != key.string) then
+          if propertyKey.string != key.string then
             !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
           end
         end
@@ -196,8 +196,8 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext
-        (?!@equatableExtensionMap ioEquatableExtensionMap,
+  override proc enterDeclarationInSemanticContext (
+        ?!@equatableExtensionMap ioEquatableExtensionMap,
         let @extensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
         let @extensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
         let @extensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
@@ -413,6 +413,7 @@ final class @enumTypeForGeneration : @semanticTypeForGeneration {
     if hasAssociatedValues then
       outHeader = enumTypeHeader1WithAssociatedValues (
         selfTypeDefinition.typeName.string.identifierRepresentation,
+        selfTypeDefinition.typeName.string,
         self.constantList
       )
     else
@@ -600,6 +601,7 @@ ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDEN
 //--------------------------------------------------------------------------------------------------
 
 private func enumTypeHeader1WithAssociatedValues (?@string TYPE_IDENTIFIER,
+                                                  ?@string TYPE_NAME,
                                                   ?[@enumConstantForGeneration] CONSTANT_LIST) -> @string {
   result = """
 //--------------------------------------------------------------------------------------------------
@@ -634,20 +636,20 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
 //--------------------------------- Value test
   public: GGS_bool is (const Enumeration inTestedValue) const ;
 
-//--------------------------------- Associated value extraction
+//--------------------------------- Associated values
 #(
 for cst in CONSTANT_LIST do
   if cst.associatedValueTypeList.count > 0 then
-    )#  public: void getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
+)#  public: class GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ getOptional_#(!cst.name.identifierRepresentation)# (void) const ;
+  public: void getAssociatedValuesFor_#(!cst.name.identifierRepresentation)# (#(?^
     for associatedValue in cst.associatedValueTypeList
     do)#class GGS_#(!associatedValue.type.identifierRepresentation)# & out_#(!associatedValue.name
     between )#,\n#(!^
     end
-    )#) const ;\n#(
+    )#) const ;\n\n#(
   end
 end
-)#
-//--------------------------------- Accessors
+)#//--------------------------------- Accessors
   public: inline Enumeration enumValue (void) const { return mEnumerationValue ; }
 
   public: inline bool isValid (void) const { return mEnumerationValue != Enumeration::invalid ; }
@@ -771,6 +773,20 @@ for cst in CONSTANT_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
 GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!TYPE_IDENTIFIER)#::getter_get#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {
+  GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ result ;
+  if (mEnumerationValue == Enumeration::enum_#(!cst.name.identifierRepresentation)#) {
+    macroValidPointer (mAssociatedValuesPtr) ;
+    const auto ptr = (const AssociatedValues_#(!TYPE_IDENTIFIER)#_#(!cst.name.identifierRepresentation)# *) mAssociatedValuesPtr ;
+    result = ptr->mValue ;
+  }else if (mEnumerationValue != Enumeration::invalid) {
+    result = GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_::init_nil () ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ GGS_#(!TYPE_IDENTIFIER)#::getOptional_#(!cst.name.identifierRepresentation)# (void) const {
   GGS_#(!makeEmbeddedTypeName (!outer:TYPE_NAME, !inner: cst.name).identifierRepresentation)#_3F_ result ;
   if (mEnumerationValue == Enumeration::enum_#(!cst.name.identifierRepresentation)#) {
     macroValidPointer (mAssociatedValuesPtr) ;

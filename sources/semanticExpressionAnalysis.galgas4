@@ -236,7 +236,7 @@ proc checkDiadicOperator (?operatorIsHandled: let @bool inOperandIsHandled,
 private proc convertBigInt (?!@bool ioHandled,
                             ?!@semanticExpressionForGeneration ioExpression,
                             ?fromType: @unifiedTypeMapEntry inType) {
-  if not ioHandled, let bigIntSource = ioExpression as @literalBigIntExpressionForGeneration then
+  if not ioHandled, let bigIntSource = ioExpression as? @literalBigIntExpressionForGeneration then
     if "u8" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
       if (bigIntValue < 0) | (bigIntValue > @u8.max) then

@@ -164,15 +164,15 @@ override proc @rightShiftExpressionAST.analyzeSemanticExpression
   )
 //--- Check operator availability
   let @unifiedTypeMapEntry leftType = leftExpression.mResultType
-  if let left = leftExpression as @literalBigIntExpressionForGeneration,
-     let right = rightExpression as @literalU32ExpressionForGeneration then
+  if let left = leftExpression as? @literalBigIntExpressionForGeneration,
+     let right = rightExpression as? @literalU32ExpressionForGeneration then
      outExpression = @literalBigIntExpressionForGeneration (
        inAnalysisContext.predefinedTypes.mBigIntType,
        self.mOperatorLocation,
        left.mValue >> right.mValue
      )
-  elsif let left = leftExpression as @literalBigIntExpressionForGeneration,
-     let right = rightExpression as @literalBigIntExpressionForGeneration then
+  elsif let left = leftExpression as? @literalBigIntExpressionForGeneration,
+     let right = rightExpression as? @literalBigIntExpressionForGeneration then
      outExpression = @literalBigIntExpressionForGeneration (
        inAnalysisContext.predefinedTypes.mBigIntType,
        self.mOperatorLocation,
@@ -236,15 +236,15 @@ override proc @leftShiftExpressionAST.analyzeSemanticExpression
   )
 //--- Check operator availability
   let @unifiedTypeMapEntry leftType = leftExpression.mResultType
-  if let left = leftExpression as @literalBigIntExpressionForGeneration,
-     let right = rightExpression as @literalU32ExpressionForGeneration then
+  if let left = leftExpression as? @literalBigIntExpressionForGeneration,
+     let right = rightExpression as? @literalU32ExpressionForGeneration then
      outExpression = @literalBigIntExpressionForGeneration (
        inAnalysisContext.predefinedTypes.mBigIntType,
        self.mOperatorLocation,
        left.mValue << right.mValue
      )
-  elsif let left = leftExpression as @literalBigIntExpressionForGeneration,
-     let right = rightExpression as @literalBigIntExpressionForGeneration then
+  elsif let left = leftExpression as? @literalBigIntExpressionForGeneration,
+     let right = rightExpression as? @literalBigIntExpressionForGeneration then
      outExpression = @literalBigIntExpressionForGeneration (
        inAnalysisContext.predefinedTypes.mBigIntType,
        self.mOperatorLocation,
@@ -315,8 +315,8 @@ override proc @addExpressionNoOverflowAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  if let leftBigint  = leftExpression as @literalBigIntExpressionForGeneration,
-     let rightBigint = rightExpression as @literalBigIntExpressionForGeneration then
+  if let leftBigint  = leftExpression as? @literalBigIntExpressionForGeneration,
+     let rightBigint = rightExpression as? @literalBigIntExpressionForGeneration then
     outExpression = @literalBigIntExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBigIntType,
       self.mOperatorLocation,
@@ -381,8 +381,8 @@ override proc @addExpressionAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  if let leftBigint  = leftExpression as @literalBigIntExpressionForGeneration,
-     let rightBigint = rightExpression as @literalBigIntExpressionForGeneration then
+  if let leftBigint  = leftExpression as? @literalBigIntExpressionForGeneration,
+     let rightBigint = rightExpression as? @literalBigIntExpressionForGeneration then
     outExpression = @literalBigIntExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBigIntType,
       self.mOperatorLocation,
@@ -448,8 +448,8 @@ override proc @subExpressionNoOverflowAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  if let leftBigint  = leftExpression as @literalBigIntExpressionForGeneration,
-     let rightBigint = rightExpression as @literalBigIntExpressionForGeneration then
+  if let leftBigint  = leftExpression as? @literalBigIntExpressionForGeneration,
+     let rightBigint = rightExpression as? @literalBigIntExpressionForGeneration then
     outExpression = @literalBigIntExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBigIntType,
       self.mOperatorLocation,
@@ -514,8 +514,8 @@ override proc @subExpressionAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  if let leftBigint  = leftExpression as @literalBigIntExpressionForGeneration,
-     let rightBigint = rightExpression as @literalBigIntExpressionForGeneration then
+  if let leftBigint  = leftExpression as? @literalBigIntExpressionForGeneration,
+     let rightBigint = rightExpression as? @literalBigIntExpressionForGeneration then
     outExpression = @literalBigIntExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBigIntType,
       self.mOperatorLocation,

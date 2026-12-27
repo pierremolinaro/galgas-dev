@@ -184,7 +184,7 @@ override func @selectInstructionForGeneration.compareInstructionSyntaxSignature
   (?let @semanticInstructionForGeneration inTestedInstruction
   ) ->@bool
 {
-  if let si = inTestedInstruction as @selectInstructionForGeneration then
+  if let si = inTestedInstruction as? @selectInstructionForGeneration then
     result = true
     if result & (self.mListOfSemanticInstructionListForGeneration.count != si.mListOfSemanticInstructionListForGeneration.count) then
       error si.mInstructionLocation
@@ -197,7 +197,7 @@ override func @selectInstructionForGeneration.compareInstructionSyntaxSignature
     for ref in self.mListOfSemanticInstructionListForGeneration, test in si.mListOfSemanticInstructionListForGeneration while result do
       result = compareSyntaxSignature (ref.mInstructionList, test.mInstructionList, test.mEndOfInstructionList)
     end
-  elsif let si = inTestedInstruction as @syntaxInstructionForGeneration then
+  elsif let si = inTestedInstruction as? @syntaxInstructionForGeneration then
     error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is a 'select' instruction"
     result = false

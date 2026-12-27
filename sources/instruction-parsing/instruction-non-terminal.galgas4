@@ -156,13 +156,13 @@ override proc @nonterminalInstructionForGeneration.appendSyntaxSignature
 override func @nonterminalInstructionForGeneration.compareInstructionSyntaxSignature
   (?let @semanticInstructionForGeneration inTestedInstruction
   ) ->@bool {
-  if let si = inTestedInstruction as @nonterminalInstructionForGeneration then
+  if let si = inTestedInstruction as? @nonterminalInstructionForGeneration then
     result = self.mNonterminalName == si.mNonterminalName
     if not result then
       error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is the '<" + self.mNonterminalName + ">' nonterminal invocation"
     end
-  elsif let si = inTestedInstruction as @syntaxInstructionForGeneration then
+  elsif let si = inTestedInstruction as? @syntaxInstructionForGeneration then
     error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is the '<" + self.mNonterminalName + ">' nonterminal invocation"
     result = false

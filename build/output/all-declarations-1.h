@@ -10,6 +10,250 @@
 
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: [lexicalAttributeAST] array
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator__5B_lexicalAttributeAST_5D_ final {
+//--- Constructor
+  public: DownEnumerator__5B_lexicalAttributeAST_5D_ (const class GGS__5B_lexicalAttributeAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: DownEnumerator__5B_lexicalAttributeAST_5D_ (const DownEnumerator__5B_lexicalAttributeAST_5D_ &) = delete ;
+  private: DownEnumerator__5B_lexicalAttributeAST_5D_ & operator = (const DownEnumerator__5B_lexicalAttributeAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent >= 0 ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent -= 1 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_lexicalAttributeAST current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_lexicalAttributeAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class UpEnumerator__5B_lexicalAttributeAST_5D_ final {
+//--- Constructor
+  public: UpEnumerator__5B_lexicalAttributeAST_5D_ (const class GGS__5B_lexicalAttributeAST_5D_ & inOperand) ;
+
+//--- No copy
+  private: UpEnumerator__5B_lexicalAttributeAST_5D_ (const UpEnumerator__5B_lexicalAttributeAST_5D_ &) = delete ;
+  private: UpEnumerator__5B_lexicalAttributeAST_5D_ & operator = (const UpEnumerator__5B_lexicalAttributeAST_5D_ &) = delete ;
+
+//---
+  public: inline bool hasCurrentObject (void) const { return mCurrent < mSharedArray.count () ; }
+
+//---
+  public: inline void gotoNextObject (void) { mCurrent += 1 ; }
+
+//---
+  public: inline void rewind (void) { mCurrent = 0 ; }
+  public: inline int32_t index (void) { return mCurrent ; }
+
+//--- Current element access
+  public: class GGS_lexicalAttributeAST current (LOCATION_ARGS) const ;
+
+//---- Properties
+  private: const GenericArray <GGS_lexicalAttributeAST> mSharedArray ;
+  private: int32_t mCurrent ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS__5B_lexicalAttributeAST_5D_ final {
+//--------------------------------- Private property
+  private: GenericArray <GGS_lexicalAttributeAST> mSharedArray ;
+  private: bool mIsValid ;
+
+//--------------------------------- Default constructor
+  public: GGS__5B_lexicalAttributeAST_5D_ (void) ;
+
+//--------------------------------- Handle copy
+  public: GGS__5B_lexicalAttributeAST_5D_ (const GGS__5B_lexicalAttributeAST_5D_ & inSource) ;
+  public: GGS__5B_lexicalAttributeAST_5D_ & operator = (const GGS__5B_lexicalAttributeAST_5D_ & inSource) ;
+
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_lexicalAttributeAST_5D_ ;
+ friend class DownEnumerator__5B_lexicalAttributeAST_5D_ ;
+
+//--------------------------------- Direct access
+  public: void removeAll (void) ;
+  public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
+
+//--- Methods that every type should implement
+  public: bool isValid (void) const { return mIsValid ; }
+
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS__5B_lexicalAttributeAST_5D_ init (LOCATION_ARGS) ;
+
+//--------------------------------- += operator
+  public: void plusAssignOperation (const GGS__5B_lexicalAttributeAST_5D_ inOperand,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- ++= operator
+  public: void plusPlusAssignOperation (const GGS_lexicalAttributeAST & inOperand
+                                        COMMA_LOCATION_ARGS) ;
+//--------------------------------- + operator
+  public: GGS__5B_lexicalAttributeAST_5D_ add_operation (const GGS__5B_lexicalAttributeAST_5D_ & inOperand,
+                                                         Compiler * inCompiler
+                                                         COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+  public: void setter_append (class GGS_lexicalAttributeAST constinArgument0,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_insert (class GGS_lexicalAttributeAST constinArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_remove (class GGS_lexicalAttributeAST & outArgument0,
+                              class GGS_u_33__32_ constinArgument1,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeAll (Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeFirst (class GGS_lexicalAttributeAST & outArgument0,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+  public: void setter_removeLast (class GGS_lexicalAttributeAST & outArgument0,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
+
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_lexicalAttributeAST getter_first (Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_lexicalAttributeAST getter_last (Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalAttributeAST_5D_ getter_removingFirst (const class GGS_u_33__32_ & constinOperand0,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalAttributeAST_5D_ getter_removingLast (const class GGS_u_33__32_ & constinOperand0,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lexicalAttributeAST_5D_ getter_sublist (const class GGS_u_33__32_ & constinOperand0,
+                                                                const class GGS_u_33__32_ & constinOperand1,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+  public: class GGS_lexicalAttributeAST readSubscript__3F_ (const class GGS_u_33__32_ & in0,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
+  public: void writeSubscript__3F_ (const class GGS_u_33__32_ in0,
+                                    const class GGS_lexicalAttributeAST inValue,
+                                    Compiler * inCompiler
+                                    COMMA_LOCATION_ARGS) ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @lexicalAttributeAST struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_lexicalAttributeAST final {
+//--------------------------------- Properties
+  public: GGS_lstring mProperty_mTypeName ;
+  public: inline GGS_lstring readProperty_mTypeName (void) const {
+    return mProperty_mTypeName ;
+  }
+
+  public: GGS_lstring mProperty_mName ;
+  public: inline GGS_lstring readProperty_mName (void) const {
+    return mProperty_mName ;
+  }
+
+//--------------------------------- Accessors
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
+
+//--------------------------------- Default constructor
+  public: GGS_lexicalAttributeAST (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setMTypeName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mTypeName = inValue ;
+  }
+
+  public: inline void setter_setMName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mName = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_lexicalAttributeAST (const GGS_lstring & in_mTypeName,
+                                   const GGS_lstring & in_mName) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_lexicalAttributeAST (const GGS_lexicalAttributeAST & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_lexicalAttributeAST & operator = (const GGS_lexicalAttributeAST & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_lexicalAttributeAST init_21__21_ (const class GGS_lstring & inOperand0,
+                                                       const class GGS_lstring & inOperand1,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: [terminalDeclarationAST] array
 //--------------------------------------------------------------------------------------------------
 
@@ -5447,7 +5691,8 @@ class GGS_propertyInCollectionInitializationAST final {
 //--------------------------------- Value test
   public: GGS_bool is (const Enumeration inTestedValue) const ;
 
-//--------------------------------- Associated value extraction
+//--------------------------------- Associated values
+  public: class GGS_propertyInCollectionInitializationAST_2E_some_3F_ getOptional_some (void) const ;
   public: void getAssociatedValuesFor_some (class GGS_semanticExpressionAST & out_expression) const ;
 
 //--------------------------------- Accessors
@@ -5869,7 +6114,8 @@ class GGS_typeKindEnum final {
 //--------------------------------- Value test
   public: GGS_bool is (const Enumeration inTestedValue) const ;
 
-//--------------------------------- Associated value extraction
+//--------------------------------- Associated values
+  public: class GGS_typeKindEnum_2E_enumType_3F_ getOptional_enumType (void) const ;
   public: void getAssociatedValuesFor_enumType (class GGS_constantIndexMap & out_constantMap) const ;
 
 //--------------------------------- Accessors
@@ -6433,12 +6679,23 @@ class GGS_AccessControl final {
 //--------------------------------- Value test
   public: GGS_bool is (const Enumeration inTestedValue) const ;
 
-//--------------------------------- Associated value extraction
+//--------------------------------- Associated values
+  public: class GGS_AccessControl_2E_protectedAccess_3F_ getOptional_protectedAccess (void) const ;
   public: void getAssociatedValuesFor_protectedAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
+
+  public: class GGS_AccessControl_2E_protectedSetAccess_3F_ getOptional_protectedSetAccess (void) const ;
   public: void getAssociatedValuesFor_protectedSetAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
+
+  public: class GGS_AccessControl_2E_privateAccess_3F_ getOptional_privateAccess (void) const ;
   public: void getAssociatedValuesFor_privateAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
+
+  public: class GGS_AccessControl_2E_privateSetAccess_3F_ getOptional_privateSetAccess (void) const ;
   public: void getAssociatedValuesFor_privateSetAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
+
+  public: class GGS_AccessControl_2E_fileprivateAccess_3F_ getOptional_fileprivateAccess (void) const ;
   public: void getAssociatedValuesFor_fileprivateAccess (class GGS_location & out_declarationLocation) const ;
+
+  public: class GGS_AccessControl_2E_fileprivateSetAccess_3F_ getOptional_fileprivateSetAccess (void) const ;
   public: void getAssociatedValuesFor_fileprivateSetAccess (class GGS_location & out_declarationLocation) const ;
 
 //--------------------------------- Accessors
@@ -9664,156 +9921,6 @@ class GGS_writeSubscriptMap_2E_element_3F_ {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: optionset @typeFeatures
-//--------------------------------------------------------------------------------------------------
-
-class GGS_typeFeatures final {
-//--------------------------------- Properties
-  private: uint64_t mFlags ;
-  private: bool mIsValid ;
-
-//--------------------------------- Accessors
-  public: inline bool isValid (void) const { return mIsValid ; }
-  public: inline void drop (void) { mIsValid = false ; }
-
-//--------------------------------- Default constructor
-  public: GGS_typeFeatures (void) ;
-
-//--------------------------------- Private constructor
-  private: GGS_typeFeatures (const uint64_t inFlags) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_typeFeatures init (LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_typeFeatures class_func_andAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_clonable (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_comparable (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_divAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_doNotGenererateObjectCompare (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_equatable (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_generateDescriptionGetterDeclaration (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_generateSynthetizedInitializer (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixAddOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixAddOperatorNoOVF (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixAndOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixDivOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixDivOperatorNoOVF (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixModOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixMulOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixMulOperatorNoOVF (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixOrOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixShiftOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixSubOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixSubOperatorNoOVF (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_infixXorOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_minusAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_mulAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_orAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_plusAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_prefixMinusOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_prefixMinusOperatorNoOVF (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_prefixNotOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_prefixPlusOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_prefixTildeOperator (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_referenceEquatable (LOCATION_ARGS) ;
-
-  public: static class GGS_typeFeatures class_func_xorAssignOperatorWithExpression (LOCATION_ARGS) ;
-
-//--------------------------------- &= operator
-  public: void andAssignOperation (const GGS_typeFeatures inOperand,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- |= operator
-  public: void orAssignOperation (const GGS_typeFeatures inOperand,
-                                  Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ^= operator
-  public: void xorAssignOperation (const GGS_typeFeatures inOperand,
-                                   Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- -= operator
-  public: void minusAssignOperation (const GGS_typeFeatures inOperand,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- & operator
-  public: GGS_typeFeatures operator_and (const GGS_typeFeatures & inOperand
-                                         COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- | operator
-  public: GGS_typeFeatures operator_or (const GGS_typeFeatures & inOperand
-                                        COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- ^ operator
-  public: GGS_typeFeatures operator_xor (const GGS_typeFeatures & inOperand
-                                         COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- ~ operator
-  public: GGS_typeFeatures operator_tilde (LOCATION_ARGS) const ;
-
-//--------------------------------- - operator
-  public: GGS_typeFeatures subtract_operation (const GGS_typeFeatures & inOperand,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_typeFeatures & constinOperand0
-                                          COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 

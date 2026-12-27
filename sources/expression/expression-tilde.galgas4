@@ -70,7 +70,7 @@ final class @tildeExpressionAST : @semanticExpressionAST {
     )
   //--- Check operator availability
     let @unifiedTypeMapEntry type = expression.mResultType
-    if let exp = expression as @literalBigIntExpressionForGeneration then
+    if let exp = expression as? @literalBigIntExpressionForGeneration then
       outExpression = @literalBigIntExpressionForGeneration (
         exp.mResultType,
         exp.mLocation,

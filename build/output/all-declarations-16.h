@@ -74,23 +74,6 @@ class GGS_string function_structTypeSpecificImplementation (const class GGS_stri
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Function makeEmbeddedTypeName
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_makeEmbeddedTypeName (const class GGS_string & constinArgument0,
-                                                const class GGS_string & constinArgument1,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function makeOptionalTypeName
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_makeOptionalTypeName (const class GGS_string & constinArgument0,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //  Function enumTypeHeader1NoAssociatedValues
 //--------------------------------------------------------------------------------------------------
 
@@ -104,7 +87,8 @@ class GGS_string function_enumTypeHeader_31_NoAssociatedValues (const class GGS_
 //--------------------------------------------------------------------------------------------------
 
 class GGS_string function_enumTypeHeader_31_WithAssociatedValues (const class GGS_string & constinArgument0,
-                                                                  const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument1,
+                                                                  const class GGS_string & constinArgument1,
+                                                                  const class GGS__5B_enumConstantForGeneration_5D_ & constinArgument2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -395,15 +379,4 @@ class GGS_string function_generateClassGetterDeclaration (const class GGS_lstrin
                                                           const class GGS_methodQualifier & constinArgument4,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function generateClassInstanceMethodDeclaration
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string function_generateClassInstanceMethodDeclaration (const class GGS_lstring & constinArgument0,
-                                                                  const class GGS__5B_formalParameterSignatureElement_5D_ & constinArgument1,
-                                                                  const class GGS_bool & constinArgument2,
-                                                                  const class GGS_methodQualifier & constinArgument3,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
 

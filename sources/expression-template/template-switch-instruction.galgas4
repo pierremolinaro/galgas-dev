@@ -143,7 +143,7 @@ final class @templateStringInstructionSwitchAST : @templateStringAbstractInstruc
       !?ioVariableMap,
       ?let @semanticExpressionForGeneration switchExpression
     )
-    if let enumType = switchExpression.mResultType.definition.typeKind.getEnumType then
+    if let enumType = switchExpression.mResultType.definition.typeKind as? enumType then
       var @stringset constantsNamedInSwitchInstruction = @()
     //--- Analyze branches
       var [@templateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList = @()

@@ -48,8 +48,12 @@ syntax extension galgas4Syntax {
     or
       let endOfReceiverExpression = @location.here
       $as$
+      if @string.separatorString != "" then
+        error .here : "no separator allowed between 'as' and '!'"
+      end
+      $!$
       $@type$ (?let typeName)
-      outExpression = @asCastingInExpressionAST (
+      outExpression = @asClassCastingInExpressionAST (
         outExpression,
         endOfReceiverExpression,
         typeName
@@ -62,10 +66,10 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//!   @asCastingInExpressionAST
+//!   @asClassCastingInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @asCastingInExpressionAST : @semanticExpressionAST {
+final class @asClassCastingInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
   private let @location mEndOfReceiverExpression
   private let @lstring mTypeName
@@ -86,8 +90,8 @@ final class @asCastingInExpressionAST : @semanticExpressionAST {
                                            ?!@localVarManager ioVariableMap,
                                            !@semanticExpressionForGeneration outExpression) {
   //--- Receiver expression analysis
-    self.mReceiverExpression.analyzeSemanticExpression
-      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+    self.mReceiverExpression.analyzeSemanticExpression (
+      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
       !inferenceType: @unifiedTypeMapEntry.null,
       inAnalysisContext,
@@ -118,7 +122,7 @@ final class @asCastingInExpressionAST : @semanticExpressionAST {
        + expression.mResultType.definition.typeName.string + " instance"
     end
   //--- Generate expression
-    outExpression = @asCastingInExpressionForGeneration (
+    outExpression = @asClassCastingInExpressionForGeneration (
       type,
       self.mTypeName.location,
       expression,
@@ -232,7 +236,7 @@ final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
       ?let expression
     )
   //--- Expression type should be an enum type
-    if let enumType = expression.mResultType.definition.typeKind.getEnumType then
+    if let enumType = expression.mResultType.definition.typeKind as? enumType then
     //--- Check named constant is defined by this enum
       if not enumType.constantMap.contains (self.mEnumConstantName.string) then
         var s = "the @" + expression.mResultType.typeName + " enumeration type does not define the '"
@@ -328,7 +332,7 @@ final class @isInstanceOfEnumInExpressionForGeneration : @semanticExpressionForG
 
 //--------------------------------------------------------------------------------------------------
 
-final class @asCastingInExpressionForGeneration : @semanticExpressionForGeneration {
+final class @asClassCastingInExpressionForGeneration : @semanticExpressionForGeneration {
   public let @semanticExpressionForGeneration mReceiverExpression
   public let @string mTypeName
   public let @unifiedTypeMapEntry mCastType

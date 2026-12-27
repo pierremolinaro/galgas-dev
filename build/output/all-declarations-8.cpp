@@ -8807,21 +8807,21 @@ GGS_string GGS_terminalSymbolsMapForGrammarAnalysis_2E_element_3F_::getter_descr
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp::GGS_CommaSeparatedExpressionElement_2E_regularExp (void) :
+GGS_CommaSeparatedExpressionElement_2E_regularExpression::GGS_CommaSeparatedExpressionElement_2E_regularExpression (void) :
 mProperty_exp (),
 mProperty_endOfExp () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp::GGS_CommaSeparatedExpressionElement_2E_regularExp (const GGS_CommaSeparatedExpressionElement_2E_regularExp & inSource) :
+GGS_CommaSeparatedExpressionElement_2E_regularExpression::GGS_CommaSeparatedExpressionElement_2E_regularExpression (const GGS_CommaSeparatedExpressionElement_2E_regularExpression & inSource) :
 mProperty_exp (inSource.mProperty_exp),
 mProperty_endOfExp (inSource.mProperty_endOfExp) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp & GGS_CommaSeparatedExpressionElement_2E_regularExp::operator = (const GGS_CommaSeparatedExpressionElement_2E_regularExp & inSource) {
+GGS_CommaSeparatedExpressionElement_2E_regularExpression & GGS_CommaSeparatedExpressionElement_2E_regularExpression::operator = (const GGS_CommaSeparatedExpressionElement_2E_regularExpression & inSource) {
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_endOfExp = inSource.mProperty_endOfExp ;
   return *this ;
@@ -8829,11 +8829,11 @@ GGS_CommaSeparatedExpressionElement_2E_regularExp & GGS_CommaSeparatedExpression
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp GGS_CommaSeparatedExpressionElement_2E_regularExp::init_21__21_ (const GGS_semanticExpressionAST & in_exp,
-                                                                                                                   const GGS_location & in_endOfExp,
-                                                                                                                   Compiler * inCompiler
-                                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement_2E_regularExp result ;
+GGS_CommaSeparatedExpressionElement_2E_regularExpression GGS_CommaSeparatedExpressionElement_2E_regularExpression::init_21__21_ (const GGS_semanticExpressionAST & in_exp,
+                                                                                                                                 const GGS_location & in_endOfExp,
+                                                                                                                                 Compiler * inCompiler
+                                                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_CommaSeparatedExpressionElement_2E_regularExpression result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_exp = in_exp ;
   result.mProperty_endOfExp = in_endOfExp ;
@@ -8842,69 +8842,69 @@ GGS_CommaSeparatedExpressionElement_2E_regularExp GGS_CommaSeparatedExpressionEl
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2E_regularExp::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElement_2E_regularExpression::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp::GGS_CommaSeparatedExpressionElement_2E_regularExp (const GGS_semanticExpressionAST & inOperand0,
-                                                                                                      const GGS_location & inOperand1) :
+GGS_CommaSeparatedExpressionElement_2E_regularExpression::GGS_CommaSeparatedExpressionElement_2E_regularExpression (const GGS_semanticExpressionAST & inOperand0,
+                                                                                                                    const GGS_location & inOperand1) :
 mProperty_exp (inOperand0),
 mProperty_endOfExp (inOperand1) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2E_regularExp::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_2E_regularExpression::isValid (void) const {
   return mProperty_exp.isValid () && mProperty_endOfExp.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2E_regularExp::drop (void) {
+void GGS_CommaSeparatedExpressionElement_2E_regularExpression::drop (void) {
   mProperty_exp.drop () ;
   mProperty_endOfExp.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_CommaSeparatedExpressionElement_2E_regularExp::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_CommaSeparatedExpressionElement_2E_regularExpression::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement.regularExp" ;
+    s = "@CommaSeparatedExpressionElement.regularExpression" ;
   }
   return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement.regularExp?
+//Optional @CommaSeparatedExpressionElement.regularExpression?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ (void) :
+GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ (const GGS_CommaSeparatedExpressionElement_2E_regularExp & inSource) :
+GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_ (const GGS_CommaSeparatedExpressionElement_2E_regularExpression & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ result ;
+GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_ GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8921,20 +8921,20 @@ bool GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::isValid (void) const
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElement_2E_regularExp () ;
+  mValue = GGS_CommaSeparatedExpressionElement_2E_regularExpression () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_CommaSeparatedExpressionElement_2E_regularExpression_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -8952,7 +8952,7 @@ GGS_string GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_::getter_descrip
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp::GGS_CommaSeparatedExpressionElement_2E_letVarExp (void) :
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast (void) :
 mProperty_varName (),
 mProperty_isConstant (),
 mProperty_exp (),
@@ -8962,7 +8962,7 @@ mProperty_typeName () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp::GGS_CommaSeparatedExpressionElement_2E_letVarExp (const GGS_CommaSeparatedExpressionElement_2E_letVarExp & inSource) :
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast (const GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast & inSource) :
 mProperty_varName (inSource.mProperty_varName),
 mProperty_isConstant (inSource.mProperty_isConstant),
 mProperty_exp (inSource.mProperty_exp),
@@ -8972,7 +8972,7 @@ mProperty_typeName (inSource.mProperty_typeName) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp & GGS_CommaSeparatedExpressionElement_2E_letVarExp::operator = (const GGS_CommaSeparatedExpressionElement_2E_letVarExp & inSource) {
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast & GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::operator = (const GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast & inSource) {
   mProperty_varName = inSource.mProperty_varName ;
   mProperty_isConstant = inSource.mProperty_isConstant ;
   mProperty_exp = inSource.mProperty_exp ;
@@ -8983,14 +8983,14 @@ GGS_CommaSeparatedExpressionElement_2E_letVarExp & GGS_CommaSeparatedExpressionE
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp GGS_CommaSeparatedExpressionElement_2E_letVarExp::init_21__21__21__21__21_ (const GGS_lstring & in_varName,
-                                                                                                                             const GGS_bool & in_isConstant,
-                                                                                                                             const GGS_semanticExpressionAST & in_exp,
-                                                                                                                             const GGS_location & in_endOfExp,
-                                                                                                                             const GGS_lstring & in_typeName,
-                                                                                                                             Compiler * inCompiler
-                                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElement_2E_letVarExp result ;
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::init_21__21__21__21__21_ (const GGS_lstring & in_varName,
+                                                                                                                                               const GGS_bool & in_isConstant,
+                                                                                                                                               const GGS_semanticExpressionAST & in_exp,
+                                                                                                                                               const GGS_location & in_endOfExp,
+                                                                                                                                               const GGS_lstring & in_typeName,
+                                                                                                                                               Compiler * inCompiler
+                                                                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_varName = in_varName ;
   result.mProperty_isConstant = in_isConstant ;
@@ -9002,16 +9002,16 @@ GGS_CommaSeparatedExpressionElement_2E_letVarExp GGS_CommaSeparatedExpressionEle
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2E_letVarExp::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp::GGS_CommaSeparatedExpressionElement_2E_letVarExp (const GGS_lstring & inOperand0,
-                                                                                                    const GGS_bool & inOperand1,
-                                                                                                    const GGS_semanticExpressionAST & inOperand2,
-                                                                                                    const GGS_location & inOperand3,
-                                                                                                    const GGS_lstring & inOperand4) :
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast (const GGS_lstring & inOperand0,
+                                                                                                                      const GGS_bool & inOperand1,
+                                                                                                                      const GGS_semanticExpressionAST & inOperand2,
+                                                                                                                      const GGS_location & inOperand3,
+                                                                                                                      const GGS_lstring & inOperand4) :
 mProperty_varName (inOperand0),
 mProperty_isConstant (inOperand1),
 mProperty_exp (inOperand2),
@@ -9021,13 +9021,13 @@ mProperty_typeName (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2E_letVarExp::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::isValid (void) const {
   return mProperty_varName.isValid () && mProperty_isConstant.isValid () && mProperty_exp.isValid () && mProperty_endOfExp.isValid () && mProperty_typeName.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2E_letVarExp::drop (void) {
+void GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::drop (void) {
   mProperty_varName.drop () ;
   mProperty_isConstant.drop () ;
   mProperty_exp.drop () ;
@@ -9037,43 +9037,43 @@ void GGS_CommaSeparatedExpressionElement_2E_letVarExp::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_CommaSeparatedExpressionElement_2E_letVarExp::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement.letVarExp" ;
+    s = "@CommaSeparatedExpressionElement.letVarExpClassCast" ;
   }
   return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement.letVarExp?
+//Optional @CommaSeparatedExpressionElement.letVarExpClassCast?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ (void) :
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ (const GGS_CommaSeparatedExpressionElement_2E_letVarExp & inSource) :
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_ (const GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ result ;
+GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_ GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9090,20 +9090,189 @@ bool GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::isValid (void) const 
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElement_2E_letVarExp () ;
+  mValue = GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_CommaSeparatedExpressionElement_2E_letVarExpClassCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast (void) :
+mProperty_varName (),
+mProperty_isConstant (),
+mProperty_expression (),
+mProperty_endOfExpression (),
+mProperty_enumConstantName () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast (const GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast & inSource) :
+mProperty_varName (inSource.mProperty_varName),
+mProperty_isConstant (inSource.mProperty_isConstant),
+mProperty_expression (inSource.mProperty_expression),
+mProperty_endOfExpression (inSource.mProperty_endOfExpression),
+mProperty_enumConstantName (inSource.mProperty_enumConstantName) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast & GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::operator = (const GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast & inSource) {
+  mProperty_varName = inSource.mProperty_varName ;
+  mProperty_isConstant = inSource.mProperty_isConstant ;
+  mProperty_expression = inSource.mProperty_expression ;
+  mProperty_endOfExpression = inSource.mProperty_endOfExpression ;
+  mProperty_enumConstantName = inSource.mProperty_enumConstantName ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::init_21__21__21__21__21_ (const GGS_lstring & in_varName,
+                                                                                                                                             const GGS_bool & in_isConstant,
+                                                                                                                                             const GGS_semanticExpressionAST & in_expression,
+                                                                                                                                             const GGS_location & in_endOfExpression,
+                                                                                                                                             const GGS_lstring & in_enumConstantName,
+                                                                                                                                             Compiler * inCompiler
+                                                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_varName = in_varName ;
+  result.mProperty_isConstant = in_isConstant ;
+  result.mProperty_expression = in_expression ;
+  result.mProperty_endOfExpression = in_endOfExpression ;
+  result.mProperty_enumConstantName = in_enumConstantName ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast (const GGS_lstring & inOperand0,
+                                                                                                                    const GGS_bool & inOperand1,
+                                                                                                                    const GGS_semanticExpressionAST & inOperand2,
+                                                                                                                    const GGS_location & inOperand3,
+                                                                                                                    const GGS_lstring & inOperand4) :
+mProperty_varName (inOperand0),
+mProperty_isConstant (inOperand1),
+mProperty_expression (inOperand2),
+mProperty_endOfExpression (inOperand3),
+mProperty_enumConstantName (inOperand4) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::isValid (void) const {
+  return mProperty_varName.isValid () && mProperty_isConstant.isValid () && mProperty_expression.isValid () && mProperty_endOfExpression.isValid () && mProperty_enumConstantName.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::drop (void) {
+  mProperty_varName.drop () ;
+  mProperty_isConstant.drop () ;
+  mProperty_expression.drop () ;
+  mProperty_endOfExpression.drop () ;
+  mProperty_enumConstantName.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@CommaSeparatedExpressionElement.letVarExpEnumCast" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Optional @CommaSeparatedExpressionElement.letVarExpEnumCast?
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_ (const GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_ GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_CommaSeparatedExpressionElement_2E_letVarExpEnumCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9258,7 +9427,7 @@ GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_::gett
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast (void) :
 mProperty_targetVarCppName (),
 mProperty_exp (),
 mProperty_targetType (),
@@ -9267,7 +9436,7 @@ mProperty_testType () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast & inSource) :
 mProperty_targetVarCppName (inSource.mProperty_targetVarCppName),
 mProperty_exp (inSource.mProperty_exp),
 mProperty_targetType (inSource.mProperty_targetType),
@@ -9276,7 +9445,7 @@ mProperty_testType (inSource.mProperty_testType) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp & GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp & inSource) {
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast & GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast & inSource) {
   mProperty_targetVarCppName = inSource.mProperty_targetVarCppName ;
   mProperty_exp = inSource.mProperty_exp ;
   mProperty_targetType = inSource.mProperty_targetType ;
@@ -9286,13 +9455,13 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp & GGS_CommaSeparat
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::init_21__21__21__21_ (const GGS_string & in_targetVarCppName,
-                                                                                                                                                   const GGS_semanticExpressionForGeneration & in_exp,
-                                                                                                                                                   const GGS_unifiedTypeMapEntry & in_targetType,
-                                                                                                                                                   const GGS_unifiedTypeMapEntry & in_testType,
-                                                                                                                                                   Compiler * inCompiler
-                                                                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp result ;
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::init_21__21__21__21_ (const GGS_string & in_targetVarCppName,
+                                                                                                                                                                     const GGS_semanticExpressionForGeneration & in_exp,
+                                                                                                                                                                     const GGS_unifiedTypeMapEntry & in_targetType,
+                                                                                                                                                                     const GGS_unifiedTypeMapEntry & in_testType,
+                                                                                                                                                                     Compiler * inCompiler
+                                                                                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_targetVarCppName = in_targetVarCppName ;
   result.mProperty_exp = in_exp ;
@@ -9303,15 +9472,15 @@ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp GGS_CommaSeparated
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp (const GGS_string & inOperand0,
-                                                                                                                              const GGS_semanticExpressionForGeneration & inOperand1,
-                                                                                                                              const GGS_unifiedTypeMapEntry & inOperand2,
-                                                                                                                              const GGS_unifiedTypeMapEntry & inOperand3) :
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast (const GGS_string & inOperand0,
+                                                                                                                                                const GGS_semanticExpressionForGeneration & inOperand1,
+                                                                                                                                                const GGS_unifiedTypeMapEntry & inOperand2,
+                                                                                                                                                const GGS_unifiedTypeMapEntry & inOperand3) :
 mProperty_targetVarCppName (inOperand0),
 mProperty_exp (inOperand1),
 mProperty_targetType (inOperand2),
@@ -9320,13 +9489,13 @@ mProperty_testType (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::isValid (void) const {
   return mProperty_targetVarCppName.isValid () && mProperty_exp.isValid () && mProperty_targetType.isValid () && mProperty_testType.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::drop (void) {
   mProperty_targetVarCppName.drop () ;
   mProperty_exp.drop () ;
   mProperty_targetType.drop () ;
@@ -9335,43 +9504,43 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::drop (void) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration.letVarExp" ;
+    s = "@CommaSeparatedExpressionElementForGeneration.letVarExpClassCast" ;
   }
   return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration.letVarExp?
+//Optional @CommaSeparatedExpressionElementForGeneration.letVarExpClassCast?
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_ (void) :
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp & inSource) :
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::init_nil (void) {
-  GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_ result ;
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::isValid (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9388,20 +9557,20 @@ bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::isValid 
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::isValuated (void) const {
+bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::drop (void) {
+void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp () ;
+  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpClassCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -9563,6 +9732,191 @@ void GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_::drop (
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
+  switch (mState) {
+  case OptionalState::invalid :
+    result = GGS_string ("<not built>") ;
+    break ;
+  case OptionalState::isNil :
+    result = GGS_string ("<nil>") ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.getter_description (HERE) ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast (void) :
+mProperty_unwrappedTargetVariableCppName (),
+mProperty_isConstant (),
+mProperty_wrappedTargetVariableCppName (),
+mProperty_wrappedTypeIdentifier (),
+mProperty_unwrappedTypeIdentifier (),
+mProperty_expression (),
+mProperty_enumConstantName () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast & inSource) :
+mProperty_unwrappedTargetVariableCppName (inSource.mProperty_unwrappedTargetVariableCppName),
+mProperty_isConstant (inSource.mProperty_isConstant),
+mProperty_wrappedTargetVariableCppName (inSource.mProperty_wrappedTargetVariableCppName),
+mProperty_wrappedTypeIdentifier (inSource.mProperty_wrappedTypeIdentifier),
+mProperty_unwrappedTypeIdentifier (inSource.mProperty_unwrappedTypeIdentifier),
+mProperty_expression (inSource.mProperty_expression),
+mProperty_enumConstantName (inSource.mProperty_enumConstantName) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast & GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::operator = (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast & inSource) {
+  mProperty_unwrappedTargetVariableCppName = inSource.mProperty_unwrappedTargetVariableCppName ;
+  mProperty_isConstant = inSource.mProperty_isConstant ;
+  mProperty_wrappedTargetVariableCppName = inSource.mProperty_wrappedTargetVariableCppName ;
+  mProperty_wrappedTypeIdentifier = inSource.mProperty_wrappedTypeIdentifier ;
+  mProperty_unwrappedTypeIdentifier = inSource.mProperty_unwrappedTypeIdentifier ;
+  mProperty_expression = inSource.mProperty_expression ;
+  mProperty_enumConstantName = inSource.mProperty_enumConstantName ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::init_21__21__21__21__21__21__21_ (const GGS_string & in_unwrappedTargetVariableCppName,
+                                                                                                                                                                               const GGS_bool & in_isConstant,
+                                                                                                                                                                               const GGS_string & in_wrappedTargetVariableCppName,
+                                                                                                                                                                               const GGS_string & in_wrappedTypeIdentifier,
+                                                                                                                                                                               const GGS_string & in_unwrappedTypeIdentifier,
+                                                                                                                                                                               const GGS_semanticExpressionForGeneration & in_expression,
+                                                                                                                                                                               const GGS_string & in_enumConstantName,
+                                                                                                                                                                               Compiler * inCompiler
+                                                                                                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_unwrappedTargetVariableCppName = in_unwrappedTargetVariableCppName ;
+  result.mProperty_isConstant = in_isConstant ;
+  result.mProperty_wrappedTargetVariableCppName = in_wrappedTargetVariableCppName ;
+  result.mProperty_wrappedTypeIdentifier = in_wrappedTypeIdentifier ;
+  result.mProperty_unwrappedTypeIdentifier = in_unwrappedTypeIdentifier ;
+  result.mProperty_expression = in_expression ;
+  result.mProperty_enumConstantName = in_enumConstantName ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast (const GGS_string & inOperand0,
+                                                                                                                                              const GGS_bool & inOperand1,
+                                                                                                                                              const GGS_string & inOperand2,
+                                                                                                                                              const GGS_string & inOperand3,
+                                                                                                                                              const GGS_string & inOperand4,
+                                                                                                                                              const GGS_semanticExpressionForGeneration & inOperand5,
+                                                                                                                                              const GGS_string & inOperand6) :
+mProperty_unwrappedTargetVariableCppName (inOperand0),
+mProperty_isConstant (inOperand1),
+mProperty_wrappedTargetVariableCppName (inOperand2),
+mProperty_wrappedTypeIdentifier (inOperand3),
+mProperty_unwrappedTypeIdentifier (inOperand4),
+mProperty_expression (inOperand5),
+mProperty_enumConstantName (inOperand6) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::isValid (void) const {
+  return mProperty_unwrappedTargetVariableCppName.isValid () && mProperty_isConstant.isValid () && mProperty_wrappedTargetVariableCppName.isValid () && mProperty_wrappedTypeIdentifier.isValid () && mProperty_unwrappedTypeIdentifier.isValid () && mProperty_expression.isValid () && mProperty_enumConstantName.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::drop (void) {
+  mProperty_unwrappedTargetVariableCppName.drop () ;
+  mProperty_isConstant.drop () ;
+  mProperty_wrappedTargetVariableCppName.drop () ;
+  mProperty_wrappedTypeIdentifier.drop () ;
+  mProperty_unwrappedTypeIdentifier.drop () ;
+  mProperty_expression.drop () ;
+  mProperty_enumConstantName.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@CommaSeparatedExpressionElementForGeneration.letVarExpEnumCast" ;
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Optional @CommaSeparatedExpressionElementForGeneration.letVarExpEnumCast?
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_ (void) :
+mValue (),
+mState (OptionalState::invalid) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_ (const GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast & inSource) :
+mValue (inSource),
+mState (OptionalState::valuated) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_ GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::init_nil (void) {
+  GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_ result ;
+  result.mState = OptionalState::isNil ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::isValid (void) const {
+  bool result = false ;
+  switch (mState) {
+  case OptionalState::invalid :
+    break ;
+  case OptionalState::isNil :
+    result = true ;
+    break ;
+  case OptionalState::valuated :
+    result = mValue.isValid () ;
+    break ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::isValuated (void) const {
+  return (mState == OptionalState::valuated) && mValue.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::drop (void) {
+  mState = OptionalState::invalid ;
+  mValue = GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_CommaSeparatedExpressionElementForGeneration_2E_letVarExpEnumCast_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
@@ -17586,338 +17940,6 @@ mProperty_mSourceExpression () {
 AbstractStrongPtrClass * cPtr_localConstantDeclarationWithAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_localConstantDeclarationWithAssignmentAST (mProperty_mInstructionLocation, mProperty_mVariableName, mProperty_mSourceExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @dropInstructionAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_dropInstructionAST::objectCompare (const GGS_dropInstructionAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_dropInstructionAST::GGS_dropInstructionAST (void) :
-GGS_semanticInstructionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_dropInstructionAST GGS_dropInstructionAST::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS__5B_lstring_5D_ & in_mDropList,
-              Compiler * inCompiler
-              COMMA_LOCATION_ARGS) {
-  cPtr_dropInstructionAST * object = nullptr ;
-  macroMyNew (object, cPtr_dropInstructionAST (inCompiler COMMA_THERE)) ;
-  object->dropInstructionAST_init_21__21_ (in_mInstructionLocation, in_mDropList, inCompiler) ;
-  const GGS_dropInstructionAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_dropInstructionAST::
-dropInstructionAST_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                 const GGS__5B_lstring_5D_ & in_mDropList,
-                                 Compiler * /* inCompiler */) {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mDropList = in_mDropList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_dropInstructionAST::GGS_dropInstructionAST (const cPtr_dropInstructionAST * inSourcePtr) :
-GGS_semanticInstructionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_dropInstructionAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_lstring_5D_ GGS_dropInstructionAST::readProperty_mDropList (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
-  }else{
-    cPtr_dropInstructionAST * p = (cPtr_dropInstructionAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_dropInstructionAST) ;
-    return p->mProperty_mDropList ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @dropInstructionAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_dropInstructionAST::cPtr_dropInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
-mProperty_mDropList () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_dropInstructionAST::cPtr_dropInstructionAST (const GGS_location & in_mInstructionLocation,
-                                                  const GGS__5B_lstring_5D_ & in_mDropList,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
-mProperty_mDropList () {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mDropList = in_mDropList ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_dropInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_dropInstructionAST (mProperty_mInstructionLocation, mProperty_mDropList, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @localVariableDeclarationWithAssignmentAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_localVariableDeclarationWithAssignmentAST::objectCompare (const GGS_localVariableDeclarationWithAssignmentAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_localVariableDeclarationWithAssignmentAST::GGS_localVariableDeclarationWithAssignmentAST (void) :
-GGS_semanticInstructionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_localVariableDeclarationWithAssignmentAST GGS_localVariableDeclarationWithAssignmentAST::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mVariableName,
-                  const GGS_semanticExpressionAST & in_mSourceExpression,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_localVariableDeclarationWithAssignmentAST * object = nullptr ;
-  macroMyNew (object, cPtr_localVariableDeclarationWithAssignmentAST (inCompiler COMMA_THERE)) ;
-  object->localVariableDeclarationWithAssignmentAST_init_21__21__21_ (in_mInstructionLocation, in_mVariableName, in_mSourceExpression, inCompiler) ;
-  const GGS_localVariableDeclarationWithAssignmentAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_localVariableDeclarationWithAssignmentAST::
-localVariableDeclarationWithAssignmentAST_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                            const GGS_lstring & in_mVariableName,
-                                                            const GGS_semanticExpressionAST & in_mSourceExpression,
-                                                            Compiler * /* inCompiler */) {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mVariableName = in_mVariableName ;
-  mProperty_mSourceExpression = in_mSourceExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_localVariableDeclarationWithAssignmentAST::GGS_localVariableDeclarationWithAssignmentAST (const cPtr_localVariableDeclarationWithAssignmentAST * inSourcePtr) :
-GGS_semanticInstructionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_localVariableDeclarationWithAssignmentAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_localVariableDeclarationWithAssignmentAST::readProperty_mVariableName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_localVariableDeclarationWithAssignmentAST * p = (cPtr_localVariableDeclarationWithAssignmentAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_localVariableDeclarationWithAssignmentAST) ;
-    return p->mProperty_mVariableName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_semanticExpressionAST GGS_localVariableDeclarationWithAssignmentAST::readProperty_mSourceExpression (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_semanticExpressionAST () ;
-  }else{
-    cPtr_localVariableDeclarationWithAssignmentAST * p = (cPtr_localVariableDeclarationWithAssignmentAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_localVariableDeclarationWithAssignmentAST) ;
-    return p->mProperty_mSourceExpression ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @localVariableDeclarationWithAssignmentAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_localVariableDeclarationWithAssignmentAST::cPtr_localVariableDeclarationWithAssignmentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
-mProperty_mVariableName (),
-mProperty_mSourceExpression () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_localVariableDeclarationWithAssignmentAST::cPtr_localVariableDeclarationWithAssignmentAST (const GGS_location & in_mInstructionLocation,
-                                                                                                const GGS_lstring & in_mVariableName,
-                                                                                                const GGS_semanticExpressionAST & in_mSourceExpression,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
-mProperty_mVariableName (),
-mProperty_mSourceExpression () {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mVariableName = in_mVariableName ;
-  mProperty_mSourceExpression = in_mSourceExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_localVariableDeclarationWithAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_localVariableDeclarationWithAssignmentAST (mProperty_mInstructionLocation, mProperty_mVariableName, mProperty_mSourceExpression, inCompiler COMMA_THERE)) ;
-  return ptr ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @localVariableDeclarationNoAssignmentAST reference class
-//--------------------------------------------------------------------------------------------------
-
-ComparisonResult GGS_localVariableDeclarationNoAssignmentAST::objectCompare (const GGS_localVariableDeclarationNoAssignmentAST & inOperand) const {
-  ComparisonResult result = ComparisonResult::invalid ;
-  if (isValid () && inOperand.isValid ()) {
-    const size_t myObjectPtr = size_t (mObjectPtr) ;
-    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
-    if (myObjectPtr < operandObjectPtr) {
-      result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (myObjectPtr > operandObjectPtr) {
-      result = ComparisonResult::firstOperandGreaterThanSecond ;
-    }else{
-      result = ComparisonResult::operandEqual ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_localVariableDeclarationNoAssignmentAST::GGS_localVariableDeclarationNoAssignmentAST (void) :
-GGS_semanticInstructionAST () {
-}
-
-//--- Synthetized initializer ----------------------------------------------------------------------
-
-GGS_localVariableDeclarationNoAssignmentAST GGS_localVariableDeclarationNoAssignmentAST::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mTypeName,
-                  const GGS_lstring & in_mVariableName,
-                  Compiler * inCompiler
-                  COMMA_LOCATION_ARGS) {
-  cPtr_localVariableDeclarationNoAssignmentAST * object = nullptr ;
-  macroMyNew (object, cPtr_localVariableDeclarationNoAssignmentAST (inCompiler COMMA_THERE)) ;
-  object->localVariableDeclarationNoAssignmentAST_init_21__21__21_ (in_mInstructionLocation, in_mTypeName, in_mVariableName, inCompiler) ;
-  const GGS_localVariableDeclarationNoAssignmentAST result (object) ;
-  macroDetachSharedObject (object) ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_localVariableDeclarationNoAssignmentAST::
-localVariableDeclarationNoAssignmentAST_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                          const GGS_lstring & in_mTypeName,
-                                                          const GGS_lstring & in_mVariableName,
-                                                          Compiler * /* inCompiler */) {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mTypeName = in_mTypeName ;
-  mProperty_mVariableName = in_mVariableName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_localVariableDeclarationNoAssignmentAST::GGS_localVariableDeclarationNoAssignmentAST (const cPtr_localVariableDeclarationNoAssignmentAST * inSourcePtr) :
-GGS_semanticInstructionAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_localVariableDeclarationNoAssignmentAST) ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_localVariableDeclarationNoAssignmentAST::readProperty_mTypeName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_localVariableDeclarationNoAssignmentAST * p = (cPtr_localVariableDeclarationNoAssignmentAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_localVariableDeclarationNoAssignmentAST) ;
-    return p->mProperty_mTypeName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lstring GGS_localVariableDeclarationNoAssignmentAST::readProperty_mVariableName (void) const {
-  if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
-  }else{
-    cPtr_localVariableDeclarationNoAssignmentAST * p = (cPtr_localVariableDeclarationNoAssignmentAST *) mObjectPtr ;
-    macroValidSharedObject (p, cPtr_localVariableDeclarationNoAssignmentAST) ;
-    return p->mProperty_mVariableName ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//Pointer class for @localVariableDeclarationNoAssignmentAST class
-//--------------------------------------------------------------------------------------------------
-
-cPtr_localVariableDeclarationNoAssignmentAST::cPtr_localVariableDeclarationNoAssignmentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (inCompiler COMMA_THERE),
-mProperty_mTypeName (),
-mProperty_mVariableName () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-cPtr_localVariableDeclarationNoAssignmentAST::cPtr_localVariableDeclarationNoAssignmentAST (const GGS_location & in_mInstructionLocation,
-                                                                                            const GGS_lstring & in_mTypeName,
-                                                                                            const GGS_lstring & in_mVariableName,
-                                                                                            Compiler * inCompiler
-                                                                                            COMMA_LOCATION_ARGS) :
-cPtr_semanticInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE),
-mProperty_mTypeName (),
-mProperty_mVariableName () {
-  mProperty_mInstructionLocation = in_mInstructionLocation ;
-  mProperty_mTypeName = in_mTypeName ;
-  mProperty_mVariableName = in_mVariableName ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractStrongPtrClass * cPtr_localVariableDeclarationNoAssignmentAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_localVariableDeclarationNoAssignmentAST (mProperty_mInstructionLocation, mProperty_mTypeName, mProperty_mVariableName, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

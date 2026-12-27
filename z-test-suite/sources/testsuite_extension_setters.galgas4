@@ -62,7 +62,7 @@ abstract class @abstractOverridingTestExtensionSetter : @TestExtensionSetter {
 
 private proc typeCastInSetterCall () {
   let @baseClassForTypeCastInSetterCall object = @inheritedClassForTypeCastInSetterCall ()
-  let x = object as @inheritedClassForTypeCastInSetterCall ; x.unSetter ()
+  let x = object as! @inheritedClassForTypeCastInSetterCall ; x.unSetter ()
 
 }
 

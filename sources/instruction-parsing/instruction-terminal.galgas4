@@ -270,13 +270,13 @@ override proc @terminalCheckInstructionForGeneration.appendSyntaxSignature (
 
 override func @terminalCheckInstructionForGeneration.compareInstructionSyntaxSignature
       (?let @semanticInstructionForGeneration inTestedInstruction) -> @bool {
-  if let si = inTestedInstruction as @terminalCheckInstructionForGeneration then
+  if let si = inTestedInstruction as? @terminalCheckInstructionForGeneration then
     result = self.mTerminalName.string == si.mTerminalName.string
     if not result then
       error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is the '$" + self.mTerminalName + "$' terminal check"
     end
-  elsif let si = inTestedInstruction as @syntaxInstructionForGeneration then
+  elsif let si = inTestedInstruction as? @syntaxInstructionForGeneration then
     error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is the '$" + self.mTerminalName + "$' terminal check"
     result = false
