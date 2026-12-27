@@ -33,9 +33,6 @@ Si le contexte le permet, l'annotation de type peut être omis lors de l'appel d
 \begin{galgas4}
 var @maStructure aVariable = @(123, true)
 \end{galgas4}
-\begin{galgas4}
-var @maStructure aVariable = @{!123 !true}
-\end{galgas4}
 
 
 Il est possible d'ajouter l'attribut \ggsq=%initArgLabel= à la déclaration d'une propriété non initialisée, pour ajouter dans l'appel de l'initialisateur synthétisé l'étiquette d'argument pour cette propriété. Par exemple, si on déclare~:
@@ -72,9 +69,9 @@ var aVariable = @maStructure ()
 var @maStructure aVariable = @()
 \end{galgas4}
 \begin{galgas4}
-var aVariable = @maStructure {}
+var aVariable = @maStructure ()
 // Ou :
-var @maStructure aVariable = @{}
+var @maStructure aVariable = @()
 \end{galgas4}
 
 

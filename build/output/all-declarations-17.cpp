@@ -1459,16 +1459,17 @@ static void buildRule_galgas_34_ (const GGS_lstring & inSourceFilePath,
     routine_buildFromGalgas_34_Source_3F_sourceFilePath (inSourceFilePath.mProperty_string, inCompiler COMMA_THERE) ;
     break ;
   case kExecutionModeLexicalAnalysisOnly :
-    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=lexical-only\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    cGrammar_galgas_34_Grammar::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
     break ;
   case kExecutionModeSyntaxAnalysisOnly :
-    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=syntax-only\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    cGrammar_galgas_34_Grammar::performOnlySyntaxAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
     break ;
   case kExecutionModeIndexing :
-    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=indexing\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    cGrammar_galgas_34_Grammar::performIndexing (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
     break ;
   case kExecutionModeLatex :
-    inCompiler->onTheFlyRunTimeError ("Cannot handle \"--mode=latex\" #no-parsing option in #build-source-with-extension" COMMA_THERE) ;
+    cGrammar_galgas_34_Grammar::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
   }
 }
 

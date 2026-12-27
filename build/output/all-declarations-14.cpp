@@ -1,5 +1,20 @@
 #include "all-declarations-14.h"
 //--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @templateStringExpressionAST.enterExpressionInSemanticContext
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_templateStringExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_templateStringExpressionAST temp_0 = this ;
+  UpEnumerator__5B_templateStringAbstractInstructionAST_5D_ enumerator_2837 (temp_0.readProperty_mInstructionList ()) ;
+  while (enumerator_2837.hasCurrentObject ()) {
+    callExtensionMethod_enterExpressionInSemanticContext ((cPtr_templateStringAbstractInstructionAST *) enumerator_2837.current (HERE).ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-primary-template-string.galgas4", 55)) ;
+    enumerator_2837.gotoNextObject () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
 //   Overriding extension proc @templateStringExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
