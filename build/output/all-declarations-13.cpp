@@ -5579,7 +5579,7 @@ void routine_emitClassGraphFile_3F__3F_ (const GGS_string constinArgument_inDotD
         enumerator_20661.current (HERE).readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_20771_definition_0) ;
         GalgasBool test_0 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_0) {
-          test_0 = extractedValue_20771_definition_0.readProperty_typeKind ().getter_isClassType (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 489)).boolEnum () ;
+          test_0 = extractedValue_20771_definition_0.readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
           if (GalgasBool::boolTrue == test_0) {
             switch (extractedValue_20771_definition_0.readProperty_superType ().enumValue ()) {
             case GGS_unifiedTypeMapEntry::Enumeration::invalid:
@@ -5591,18 +5591,18 @@ void routine_emitClassGraphFile_3F__3F_ (const GGS_string constinArgument_inDotD
               break ;
             case GGS_unifiedTypeMapEntry::Enumeration::enum_element:
               {
-                GGS_unifiedTypeMapElementClass extractedValue_20972_superType_0 ;
-                extractedValue_20771_definition_0.readProperty_superType ().getAssociatedValuesFor_element (extractedValue_20972_superType_0) ;
+                GGS_unifiedTypeMapElementClass extractedValue_20973_superType_0 ;
+                extractedValue_20771_definition_0.readProperty_superType ().getAssociatedValuesFor_element (extractedValue_20973_superType_0) ;
                 GalgasBool test_1 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_1) {
-                  const GGS_typeDefinition_2E_solved var_solvedType_21002 = extractedValue_20972_superType_0.readProperty_mDefinition ().getter_getSolved (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 494)).unwrappedValue () ;
-                  if (!extractedValue_20972_superType_0.readProperty_mDefinition ().getter_getSolved (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 494)).isValuated ()) {
+                  const GGS_typeDefinition_2E_solved var_solvedType_21003 = extractedValue_20973_superType_0.readProperty_mDefinition ().getter_getSolved (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 494)).unwrappedValue () ;
+                  if (!extractedValue_20973_superType_0.readProperty_mDefinition ().getter_getSolved (SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 494)).isValuated ()) {
                     test_1 = GalgasBool::boolFalse ;
                   }
                   if (GalgasBool::boolTrue == test_1) {
                     var_document_20512.plusAssignOperation(GGS_string ("  \"@").add_operation (extractedValue_20771_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)).add_operation (GGS_string ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 495)) ;
                     var_document_20512.plusAssignOperation(GGS_string ("  \"@").add_operation (extractedValue_20771_definition_0.readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)).add_operation (GGS_string ("\" -> \"@"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 496)) ;
-                    var_document_20512.plusAssignOperation(var_solvedType_21002.readProperty_definition ().readProperty_typeName ().readProperty_string ().add_operation (GGS_string ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)) ;
+                    var_document_20512.plusAssignOperation(var_solvedType_21003.readProperty_definition ().readProperty_typeName ().readProperty_string ().add_operation (GGS_string ("\" ;\n"), inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 497)) ;
                   }
                 }
               }
@@ -5616,8 +5616,8 @@ void routine_emitClassGraphFile_3F__3F_ (const GGS_string constinArgument_inDotD
     enumerator_20661.gotoNextObject () ;
   }
   var_document_20512.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 503)) ;
-  GGS_bool joker_21396 ; // Joker input parameter
-  var_document_20512.method_writeToFileWhenDifferentContents (constinArgument_inDotDocumentFilePath, joker_21396, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 504)) ;
+  GGS_bool joker_21397 ; // Joker input parameter
+  var_document_20512.method_writeToFileWhenDifferentContents (constinArgument_inDotDocumentFilePath, joker_21397, inCompiler COMMA_SOURCE_FILE ("galgas-grammar-component-ast.galgas4", 504)) ;
 }
 
 

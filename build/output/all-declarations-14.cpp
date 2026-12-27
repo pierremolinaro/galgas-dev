@@ -6883,7 +6883,7 @@ void cPtr_asCastingInExpressionAST::method_enterExpressionInSemanticContext (GGS
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_asCastingInExpressionAST temp_0 = this ;
-  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 67)) ;
+  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 76)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6899,66 +6899,133 @@ void cPtr_asCastingInExpressionAST::method_analyzeSemanticExpression (const GGS_
                                                                       GGS_semanticExpressionForGeneration & outArgument_outExpression,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_semanticExpressionForGeneration var_expression_3987 ;
+  GGS_semanticExpressionForGeneration var_expression_4233 ;
   const GGS_asCastingInExpressionAST temp_0 = this ;
-  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 83)), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_3987, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 80)) ;
+  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 92)), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_4233, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 89)) ;
   const GGS_asCastingInExpressionAST temp_1 = this ;
-  GGS_unifiedTypeMapEntry var_type_4043 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_1.readProperty_mTypeName (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 90)) ;
+  GGS_unifiedTypeMapEntry var_type_4289 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_1.readProperty_mTypeName (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 99)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = extensionGetter_definition (var_expression_3987.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 92)).readProperty_typeKind ().getter_isClassType (SOURCE_FILE ("expression-is-as.galgas4", 92)).boolEnum () ;
+    test_2 = extensionGetter_definition (var_expression_4233.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 101)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
-      GGS_unifiedTypeMapEntry var_t_4291 = var_type_4043 ;
-      GGS_bool var_found_4316 = GGS_bool (ComparisonKind::equal, var_t_4291.objectCompare (var_expression_3987.readProperty_mResultType ())) ;
-      bool loop_4358 = true ;
-      while (loop_4358) {
+      GGS_unifiedTypeMapEntry var_t_4538 = var_type_4289 ;
+      GGS_bool var_found_4563 = GGS_bool (ComparisonKind::equal, var_t_4538.objectCompare (var_expression_4233.readProperty_mResultType ())) ;
+      bool loop_4605 = true ;
+      while (loop_4605) {
         GalgasBool test_3 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_3) {
-          test_3 = var_found_4316.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 97)).operator_and (GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (var_t_4291, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 97)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 97)))) COMMA_SOURCE_FILE ("expression-is-as.galgas4", 97)).boolEnum () ;
-          loop_4358 = test_3 == GalgasBool::boolTrue ;
-          if (loop_4358) {
-            var_t_4291 = extensionGetter_definition (var_t_4291, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 98)).readProperty_superType () ;
-            var_found_4316 = GGS_bool (ComparisonKind::equal, var_t_4291.objectCompare (var_expression_3987.readProperty_mResultType ())) ;
+          test_3 = var_found_4563.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 106)).operator_and (GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (var_t_4538, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 106)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 106)))) COMMA_SOURCE_FILE ("expression-is-as.galgas4", 106)).boolEnum () ;
+          loop_4605 = test_3 == GalgasBool::boolTrue ;
+          if (loop_4605) {
+            var_t_4538 = extensionGetter_definition (var_t_4538, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 107)).readProperty_superType () ;
+            var_found_4563 = GGS_bool (ComparisonKind::equal, var_t_4538.objectCompare (var_expression_4233.readProperty_mResultType ())) ;
           }
         }
       }
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = var_found_4316.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 101)).boolEnum () ;
+        test_4 = var_found_4563.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 110)).boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           const GGS_asCastingInExpressionAST temp_5 = this ;
           const GGS_asCastingInExpressionAST temp_6 = this ;
           GenericArray <FixItDescription> fixItArray7 ;
-          inCompiler->emitSemanticError (temp_5.readProperty_mTypeName ().readProperty_location (), GGS_string ("the '@").add_operation (temp_6.readProperty_mTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 103)).add_operation (GGS_string ("' is not a descendant of the '@"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 103)).add_operation (extensionGetter_definition (var_expression_3987.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 104)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 103)).add_operation (GGS_string ("' type of the cast expression"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 104)), fixItArray7  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 102)) ;
+          inCompiler->emitSemanticError (temp_5.readProperty_mTypeName ().readProperty_location (), GGS_string ("the '@").add_operation (temp_6.readProperty_mTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 112)).add_operation (GGS_string ("' is not a descendant of the '@"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 112)).add_operation (extensionGetter_definition (var_expression_4233.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 113)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 112)).add_operation (GGS_string ("' type of the cast expression"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 113)), fixItArray7  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 111)) ;
         }
       }
     }
   }
   if (GalgasBool::boolFalse == test_2) {
     GenericArray <FixItDescription> fixItArray8 ;
-    inCompiler->emitSemanticError (var_expression_3987.readProperty_mLocation (), GGS_string ("cast expression should be a class instance: it is an @").add_operation (extensionGetter_definition (var_expression_3987.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 109)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 108)).add_operation (GGS_string (" instance"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 109)), fixItArray8  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 107)) ;
+    inCompiler->emitSemanticError (var_expression_4233.readProperty_mLocation (), GGS_string ("cast expression should be a class instance: it is an @").add_operation (extensionGetter_definition (var_expression_4233.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 118)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 117)).add_operation (GGS_string (" instance"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 118)), fixItArray8  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 116)) ;
   }
   const GGS_asCastingInExpressionAST temp_9 = this ;
   const GGS_asCastingInExpressionAST temp_10 = this ;
-  outArgument_outExpression = GGS_asCastingInExpressionForGeneration::init_21__21__21__21__21_ (var_type_4043, temp_9.readProperty_mTypeName ().readProperty_location (), var_expression_3987, temp_10.readProperty_mTypeName ().readProperty_string (), var_type_4043, inCompiler COMMA_HERE) ;
+  outArgument_outExpression = GGS_asCastingInExpressionForGeneration::init_21__21__21__21__21_ (var_type_4289, temp_9.readProperty_mTypeName ().readProperty_location (), var_expression_4233, temp_10.readProperty_mTypeName ().readProperty_string (), var_type_4289, inCompiler COMMA_HERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @testDynamicClassInExpressionAST.enterExpressionInSemanticContext
+//   Overriding extension proc @isInstanceOfClassInExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_testDynamicClassInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+void cPtr_isInstanceOfClassInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_isInstanceOfClassInExpressionAST temp_0 = this ;
+  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 146)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @isInstanceOfClassInExpressionAST.analyzeSemanticExpression
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_isInstanceOfClassInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
+                                                                              GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
+                                                                              const GGS_unifiedTypeMapEntry /* constinArgument__5F_inType */,
+                                                                              const GGS_analysisContext constinArgument_inAnalysisContext,
+                                                                              GGS_unifiedTypeMap & ioArgument_ioTypeMap,
+                                                                              GGS_localVarManager & ioArgument_ioVariableMap,
+                                                                              GGS_semanticExpressionForGeneration & outArgument_outExpression,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_semanticExpressionForGeneration var_expression_7241 ;
+  const GGS_isInstanceOfClassInExpressionAST temp_0 = this ;
+  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 162)), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_7241, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 159)) ;
+  const GGS_isInstanceOfClassInExpressionAST temp_1 = this ;
+  GGS_unifiedTypeMapEntry var_castType_7296 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_1.readProperty_mTypeName (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 169)) ;
+  GalgasBool test_2 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_2) {
+    test_2 = extensionGetter_definition (var_expression_7241.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 171)).readProperty_typeKind ().is (GGS_typeKindEnum::Enumeration::enum_classType).boolEnum () ;
+    if (GalgasBool::boolTrue == test_2) {
+      GGS_unifiedTypeMapEntry var_t_7551 = var_castType_7296 ;
+      GGS_bool var_found_7580 = GGS_bool (ComparisonKind::equal, var_t_7551.objectCompare (var_expression_7241.readProperty_mResultType ())) ;
+      bool loop_7622 = true ;
+      while (loop_7622) {
+        GalgasBool test_3 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_3) {
+          test_3 = var_found_7580.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 175)).operator_and (GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (var_t_7551, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 175)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 175)))) COMMA_SOURCE_FILE ("expression-is-as.galgas4", 175)).boolEnum () ;
+          loop_7622 = test_3 == GalgasBool::boolTrue ;
+          if (loop_7622) {
+            var_t_7551 = extensionGetter_definition (var_t_7551, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 176)).readProperty_superType () ;
+            var_found_7580 = GGS_bool (ComparisonKind::equal, var_t_7551.objectCompare (var_expression_7241.readProperty_mResultType ())) ;
+          }
+        }
+      }
+      GalgasBool test_4 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_4) {
+        test_4 = var_found_7580.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 179)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_4) {
+          const GGS_isInstanceOfClassInExpressionAST temp_5 = this ;
+          const GGS_isInstanceOfClassInExpressionAST temp_6 = this ;
+          GenericArray <FixItDescription> fixItArray7 ;
+          inCompiler->emitSemanticError (temp_5.readProperty_mTypeName ().readProperty_location (), GGS_string ("the '@").add_operation (temp_6.readProperty_mTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 181)).add_operation (GGS_string ("' is not a descendant of the '@"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 181)).add_operation (extensionGetter_definition (var_expression_7241.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 181)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 181)).add_operation (GGS_string ("' type of the cast expression"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 181)), fixItArray7  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 180)) ;
+        }
+      }
+    }
+  }
+  if (GalgasBool::boolFalse == test_2) {
+    GenericArray <FixItDescription> fixItArray8 ;
+    inCompiler->emitSemanticError (var_expression_7241.readProperty_mLocation (), GGS_string ("expression should be a class instance: it is an @").add_operation (extensionGetter_definition (var_expression_7241.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 185)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 184)).add_operation (GGS_string (" instance"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 185)), fixItArray8  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 184)) ;
+  }
+  const GGS_isInstanceOfClassInExpressionAST temp_9 = this ;
+  outArgument_outExpression = GGS_isInstanceOfClassInExpressionForGeneration::init_21__21__21__21_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mBoolType (), temp_9.readProperty_mTypeName ().readProperty_location (), var_expression_7241, var_castType_7296, inCompiler COMMA_HERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @isInstanceOfEnumInExpressionAST.enterExpressionInSemanticContext
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_isInstanceOfEnumInExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_testDynamicClassInExpressionAST temp_0 = this ;
-  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 137)) ;
+  const GGS_isInstanceOfEnumInExpressionAST temp_0 = this ;
+  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 212)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @testDynamicClassInExpressionAST.analyzeSemanticExpression
+//   Overriding extension proc @isInstanceOfEnumInExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_testDynamicClassInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
+void cPtr_isInstanceOfEnumInExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
                                                                              GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
                                                                              const GGS_unifiedTypeMapEntry /* constinArgument__5F_inType */,
                                                                              const GGS_analysisContext constinArgument_inAnalysisContext,
@@ -6967,68 +7034,83 @@ void cPtr_testDynamicClassInExpressionAST::method_analyzeSemanticExpression (con
                                                                              GGS_semanticExpressionForGeneration & outArgument_outExpression,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_semanticExpressionForGeneration var_expression_6992 ;
-  const GGS_testDynamicClassInExpressionAST temp_0 = this ;
-  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 153)), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_6992, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 150)) ;
-  const GGS_testDynamicClassInExpressionAST temp_1 = this ;
-  GGS_unifiedTypeMapEntry var_castType_7047 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_1.readProperty_mTypeName (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 160)) ;
-  GalgasBool test_2 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_2) {
-    test_2 = extensionGetter_definition (var_expression_6992.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 162)).readProperty_typeKind ().getter_isClassType (SOURCE_FILE ("expression-is-as.galgas4", 162)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_2) {
-      GGS_unifiedTypeMapEntry var_t_7301 = var_castType_7047 ;
-      GGS_bool var_found_7330 = GGS_bool (ComparisonKind::equal, var_t_7301.objectCompare (var_expression_6992.readProperty_mResultType ())) ;
-      bool loop_7372 = true ;
-      while (loop_7372) {
-        GalgasBool test_3 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_3) {
-          test_3 = var_found_7330.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 166)).operator_and (GGS_bool (ComparisonKind::notEqual, extensionGetter_definition (var_t_7301, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 166)).readProperty_superType ().objectCompare (GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 166)))) COMMA_SOURCE_FILE ("expression-is-as.galgas4", 166)).boolEnum () ;
-          loop_7372 = test_3 == GalgasBool::boolTrue ;
-          if (loop_7372) {
-            var_t_7301 = extensionGetter_definition (var_t_7301, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 167)).readProperty_superType () ;
-            var_found_7330 = GGS_bool (ComparisonKind::equal, var_t_7301.objectCompare (var_expression_6992.readProperty_mResultType ())) ;
+  GGS_semanticExpressionForGeneration var_expression_10261 ;
+  const GGS_isInstanceOfEnumInExpressionAST temp_0 = this ;
+  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mReceiverExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, GGS_unifiedTypeMapEntry::class_func_null (SOURCE_FILE ("expression-is-as.galgas4", 228)), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_expression_10261, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 225)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    const GGS_typeKindEnum_2E_enumType var_enumType_10336 = extensionGetter_definition (var_expression_10261.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 235)).readProperty_typeKind ().getter_getEnumType (SOURCE_FILE ("expression-is-as.galgas4", 235)).unwrappedValue () ;
+    if (!extensionGetter_definition (var_expression_10261.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 235)).readProperty_typeKind ().getter_getEnumType (SOURCE_FILE ("expression-is-as.galgas4", 235)).isValuated ()) {
+      test_1 = GalgasBool::boolFalse ;
+    }
+    if (GalgasBool::boolTrue == test_1) {
+      GalgasBool test_2 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_2) {
+        const GGS_isInstanceOfEnumInExpressionAST temp_3 = this ;
+        test_2 = var_enumType_10336.readProperty_constantMap ().getter_contains (temp_3.readProperty_mEnumConstantName ().readProperty_string () COMMA_SOURCE_FILE ("expression-is-as.galgas4", 237)).operator_not (SOURCE_FILE ("expression-is-as.galgas4", 237)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_2) {
+          const GGS_isInstanceOfEnumInExpressionAST temp_4 = this ;
+          GGS_string var_s_10554 = GGS_string ("the @").add_operation (extensionGetter_typeName (var_expression_10261.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 238)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 238)).add_operation (GGS_string (" enumeration type does not define the '"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 238)).add_operation (temp_4.readProperty_mEnumConstantName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 238)).add_operation (GGS_string ("' constant ; defined constants:"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 239)) ;
+          UpEnumerator_constantIndexMap enumerator_10735 (var_enumType_10336.readProperty_constantMap ()) ;
+          while (enumerator_10735.hasCurrentObject ()) {
+            var_s_10554.plusAssignOperation(GGS_string ("\n  - ").add_operation (enumerator_10735.current_lkey (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 241)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 241)) ;
+            enumerator_10735.gotoNextObject () ;
           }
+          const GGS_isInstanceOfEnumInExpressionAST temp_5 = this ;
+          GenericArray <FixItDescription> fixItArray6 ;
+          inCompiler->emitSemanticError (temp_5.readProperty_mEnumConstantName ().readProperty_location (), var_s_10554, fixItArray6  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 243)) ;
         }
       }
-      GalgasBool test_4 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_4) {
-        test_4 = var_found_7330.operator_not (SOURCE_FILE ("expression-is-as.galgas4", 170)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_4) {
-          const GGS_testDynamicClassInExpressionAST temp_5 = this ;
-          const GGS_testDynamicClassInExpressionAST temp_6 = this ;
-          GenericArray <FixItDescription> fixItArray7 ;
-          inCompiler->emitSemanticError (temp_5.readProperty_mTypeName ().readProperty_location (), GGS_string ("the '@").add_operation (temp_6.readProperty_mTypeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 172)).add_operation (GGS_string ("' is not a descendant of the '@"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 172)).add_operation (extensionGetter_definition (var_expression_6992.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 172)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 172)).add_operation (GGS_string ("' type of the cast expression"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 172)), fixItArray7  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 171)) ;
-        }
-      }
+      const GGS_isInstanceOfEnumInExpressionAST temp_7 = this ;
+      const GGS_isInstanceOfEnumInExpressionAST temp_8 = this ;
+      outArgument_outExpression = GGS_isInstanceOfEnumInExpressionForGeneration::init_21__21__21__21__21_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mBoolType (), temp_7.readProperty_mEnumConstantName ().readProperty_location (), var_expression_10261, extensionGetter_identifierRepresentation (var_expression_10261.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 250)), temp_8.readProperty_mEnumConstantName ().readProperty_string (), inCompiler COMMA_HERE) ;
     }
   }
-  if (GalgasBool::boolFalse == test_2) {
-    GenericArray <FixItDescription> fixItArray8 ;
-    inCompiler->emitSemanticError (var_expression_6992.readProperty_mLocation (), GGS_string ("expression should be a class instance: it is an @").add_operation (extensionGetter_definition (var_expression_6992.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 176)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 175)).add_operation (GGS_string (" instance"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 176)), fixItArray8  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 175)) ;
+  if (GalgasBool::boolFalse == test_1) {
+    GenericArray <FixItDescription> fixItArray9 ;
+    inCompiler->emitSemanticError (var_expression_10261.readProperty_mLocation (), GGS_string ("expression should be an enum instance: it is an @").add_operation (extensionGetter_definition (var_expression_10261.readProperty_mResultType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 255)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 254)).add_operation (GGS_string (" instance"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 255)), fixItArray9  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 254)) ;
+    outArgument_outExpression.drop () ; // Release error dropped variable
   }
-  const GGS_testDynamicClassInExpressionAST temp_9 = this ;
-  outArgument_outExpression = GGS_testDynamicClassInExpressionForGeneration::init_21__21__21__21_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mBoolType (), temp_9.readProperty_mTypeName ().readProperty_location (), var_expression_6992, var_castType_7047, inCompiler COMMA_HERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @testDynamicClassInExpressionForGeneration.generateExpression
+//   Overriding extension proc @isInstanceOfClassInExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_testDynamicClassInExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
+void cPtr_isInstanceOfClassInExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
+                                                                                 GGS_stringset & ioArgument_ioInclusionSet,
+                                                                                 GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
+                                                                                 GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
+                                                                                 GGS_string & outArgument_outCppExpression,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_isInstanceOfClassInExpressionForGeneration temp_0 = this ;
+  GGS_string var_typeNameRepresentation_12357 = extensionGetter_definition (temp_0.readProperty_mCastType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 279)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 279)) ;
+  GGS_string var_receiverExpression_12664 ;
+  const GGS_isInstanceOfClassInExpressionForGeneration temp_1 = this ;
+  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_1.readProperty_mReceiverExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverExpression_12664, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 281)) ;
+  const GGS_isInstanceOfClassInExpressionForGeneration temp_2 = this ;
+  extensionMethod_addHeaderFileName (temp_2.readProperty_mCastType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 289)) ;
+  outArgument_outCppExpression = GGS_string ("GGS_bool (nullptr != dynamic_cast <const cPtr_").add_operation (var_typeNameRepresentation_12357, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 290)).add_operation (GGS_string (" *> ("), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 291)).add_operation (var_receiverExpression_12664, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 292)).add_operation (GGS_string (".ptr ()))"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 292)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @isInstanceOfEnumInExpressionForGeneration.generateExpression
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_isInstanceOfEnumInExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
                                                                                 GGS_stringset & ioArgument_ioInclusionSet,
                                                                                 GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
                                                                                 GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
                                                                                 GGS_string & outArgument_outCppExpression,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_testDynamicClassInExpressionForGeneration temp_0 = this ;
-  GGS_string var_typeNameRepresentation_9118 = extensionGetter_definition (temp_0.readProperty_mCastType (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 206)).readProperty_typeName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 206)) ;
-  GGS_string var_receiverExpression_9425 ;
-  const GGS_testDynamicClassInExpressionForGeneration temp_1 = this ;
-  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_1.readProperty_mReceiverExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverExpression_9425, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 208)) ;
-  const GGS_testDynamicClassInExpressionForGeneration temp_2 = this ;
-  extensionMethod_addHeaderFileName (temp_2.readProperty_mCastType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 216)) ;
-  outArgument_outCppExpression = GGS_string ("GGS_bool (nullptr != dynamic_cast <const cPtr_").add_operation (var_typeNameRepresentation_9118, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 217)).add_operation (GGS_string (" *> ("), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 218)).add_operation (var_receiverExpression_9425, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 219)).add_operation (GGS_string (".ptr ()))"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 219)) ;
+  GGS_string var_expression_14043 ;
+  const GGS_isInstanceOfEnumInExpressionForGeneration temp_0 = this ;
+  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_0.readProperty_mReceiverExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_expression_14043, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 314)) ;
+  const GGS_isInstanceOfEnumInExpressionForGeneration temp_1 = this ;
+  const GGS_isInstanceOfEnumInExpressionForGeneration temp_2 = this ;
+  outArgument_outCppExpression = var_expression_14043.add_operation (GGS_string (".is (GGS_"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 322)).add_operation (temp_1.readProperty_mEnumTypeIdentifierRepresentation (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 322)).add_operation (GGS_string ("::Enumeration::enum_"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 322)).add_operation (temp_2.readProperty_mEnumConstantName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 322)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 322)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 322)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7043,37 +7125,37 @@ void cPtr_asCastingInExpressionForGeneration::method_generateExpression (GGS_str
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_asCastingInExpressionForGeneration temp_0 = this ;
-  extensionMethod_addHeaderFileName (temp_0.readProperty_mCastType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 240)) ;
-  outArgument_outCppExpression = GGS_string ("temp_").add_operation (ioArgument_ioTemporaryVariableIndex.getter_string (SOURCE_FILE ("expression-is-as.galgas4", 241)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 241)) ;
-  ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 242)) ;
-  GGS_string var_receiverExpression_10930 ;
+  extensionMethod_addHeaderFileName (temp_0.readProperty_mCastType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 343)) ;
+  outArgument_outCppExpression = GGS_string ("temp_").add_operation (ioArgument_ioTemporaryVariableIndex.getter_string (SOURCE_FILE ("expression-is-as.galgas4", 344)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 344)) ;
+  ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 345)) ;
+  GGS_string var_receiverExpression_15504 ;
   const GGS_asCastingInExpressionForGeneration temp_1 = this ;
-  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_1.readProperty_mReceiverExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverExpression_10930, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 244)) ;
+  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_1.readProperty_mReceiverExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverExpression_15504, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 347)) ;
   const GGS_asCastingInExpressionForGeneration temp_2 = this ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("GGS_").add_operation (temp_2.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 252)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 252)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 252)).add_operation (outArgument_outCppExpression, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 253)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 253)).add_operation (GGS_string ("if ("), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 253)).add_operation (var_receiverExpression_10930, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 254)).add_operation (GGS_string (".isValid ()) {\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 254)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 252)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("GGS_").add_operation (temp_2.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 355)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 355)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 355)).add_operation (outArgument_outCppExpression, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 356)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 356)).add_operation (GGS_string ("if ("), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 356)).add_operation (var_receiverExpression_15504, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 357)).add_operation (GGS_string (".isValid ()) {\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 357)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 355)) ;
   {
-  ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 255)) ;
+  ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 358)) ;
   }
   const GGS_asCastingInExpressionForGeneration temp_3 = this ;
   const GGS_asCastingInExpressionForGeneration temp_4 = this ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("if (nullptr != dynamic_cast <const cPtr_").add_operation (temp_3.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 258)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 257)).add_operation (GGS_string (" *> ("), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 258)).add_operation (var_receiverExpression_10930, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 259)).add_operation (GGS_string (".ptr ())) {\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 259)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 259)).add_operation (outArgument_outCppExpression, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 260)).add_operation (GGS_string (" = (cPtr_"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 260)).add_operation (temp_4.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 260)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 260)).add_operation (GGS_string (" *) "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 260)).add_operation (var_receiverExpression_10930, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 260)).add_operation (GGS_string (".ptr () ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 261)).add_operation (GGS_string ("}else{\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 261)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 257)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("if (nullptr != dynamic_cast <const cPtr_").add_operation (temp_3.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 361)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 360)).add_operation (GGS_string (" *> ("), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 361)).add_operation (var_receiverExpression_15504, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 362)).add_operation (GGS_string (".ptr ())) {\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 362)).add_operation (GGS_string ("  "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 362)).add_operation (outArgument_outCppExpression, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 363)).add_operation (GGS_string (" = (cPtr_"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 363)).add_operation (temp_4.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 363)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 363)).add_operation (GGS_string (" *) "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 363)).add_operation (var_receiverExpression_15504, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 363)).add_operation (GGS_string (".ptr () ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 364)).add_operation (GGS_string ("}else{\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 364)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 360)) ;
   {
-  ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 263)) ;
+  ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 366)) ;
   }
   const GGS_asCastingInExpressionForGeneration temp_5 = this ;
   const GGS_asCastingInExpressionForGeneration temp_6 = this ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(function_gCompilerCppName (inCompiler COMMA_HERE).add_operation (GGS_string ("->castError (\"@"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 264)).add_operation (temp_5.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 265)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 264)).add_operation (GGS_string ("\", "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 265)).add_operation (var_receiverExpression_10930, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 266)).add_operation (GGS_string (".ptr ()->internalDescription ()"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 266)).add_operation (extensionGetter_commaSourceFile (temp_6.readProperty_mLocation (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 267)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 266)).add_operation (GGS_string (") ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 267)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 264)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(function_gCompilerCppName (inCompiler COMMA_HERE).add_operation (GGS_string ("->castError (\"@"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 367)).add_operation (temp_5.readProperty_mTypeName ().getter_identifierRepresentation (SOURCE_FILE ("expression-is-as.galgas4", 368)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 367)).add_operation (GGS_string ("\", "), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 368)).add_operation (var_receiverExpression_15504, inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 369)).add_operation (GGS_string (".ptr ()->internalDescription ()"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 369)).add_operation (extensionGetter_commaSourceFile (temp_6.readProperty_mLocation (), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 370)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 369)).add_operation (GGS_string (") ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 370)), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 367)) ;
   {
-  ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 268)) ;
+  ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 371)) ;
   }
   {
-  ioArgument_ioUnusedVariableCppNameSet.setter_removeKey (function_gCompilerCppName (inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("expression-is-as.galgas4", 269)) ;
+  ioArgument_ioUnusedVariableCppNameSet.setter_removeKey (function_gCompilerCppName (inCompiler COMMA_HERE) COMMA_SOURCE_FILE ("expression-is-as.galgas4", 372)) ;
   }
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 270)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 373)) ;
   {
-  ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 271)) ;
+  ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-is-as.galgas4", 374)) ;
   }
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 272)) ;
+  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("expression-is-as.galgas4", 375)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7784,81 +7866,5 @@ void cPtr_closedSliceExpressionAST::method_analyzeSemanticExpression (const GGS_
   }
   const GGS_closedSliceExpressionAST temp_6 = this ;
   outArgument_outExpression = GGS_closedSliceExpressionForGeneration::init_21__21__21__21_ (extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, GGS_lstring::init_21__21_ (GGS_string ("range"), var_leftExpression_12031.readProperty_mLocation (), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 330)), temp_6.readProperty_mOperatorLocation (), var_leftExpression_12031, var_rightExpression_12395, inCompiler COMMA_HERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @openedSliceExpressionAST.enterExpressionInSemanticContext
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_openedSliceExpressionAST::method_enterExpressionInSemanticContext (GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_openedSliceExpressionAST temp_0 = this ;
-  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_0.readProperty_mLeftExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 342)) ;
-  const GGS_openedSliceExpressionAST temp_1 = this ;
-  callExtensionMethod_enterExpressionInSemanticContext ((cPtr_semanticExpressionAST *) temp_1.readProperty_mRightExpression ().ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 343)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @openedSliceExpressionAST.analyzeSemanticExpression
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_openedSliceExpressionAST::method_analyzeSemanticExpression (const GGS_lstring constinArgument_inUsefulnessCallerEntityName,
-                                                                      GGS_usefulEntitiesGraph & ioArgument_ioUsefulEntitiesGraph,
-                                                                      const GGS_unifiedTypeMapEntry /* constinArgument__5F_inInferenceType */,
-                                                                      const GGS_analysisContext constinArgument_inAnalysisContext,
-                                                                      GGS_unifiedTypeMap & ioArgument_ioTypeMap,
-                                                                      GGS_localVarManager & ioArgument_ioVariableMap,
-                                                                      GGS_semanticExpressionForGeneration & outArgument_outExpression,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_semanticExpressionForGeneration var_leftExpression_14624 ;
-  const GGS_openedSliceExpressionAST temp_0 = this ;
-  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_0.readProperty_mLeftExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mUIntType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_leftExpression_14624, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 357)) ;
-  GGS_semanticExpressionForGeneration var_rightExpression_14987 ;
-  const GGS_openedSliceExpressionAST temp_1 = this ;
-  callExtensionMethod_analyzeSemanticExpression ((cPtr_semanticExpressionAST *) temp_1.readProperty_mRightExpression ().ptr (), constinArgument_inUsefulnessCallerEntityName, ioArgument_ioUsefulEntitiesGraph, constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mUIntType (), constinArgument_inAnalysisContext, ioArgument_ioTypeMap, ioArgument_ioVariableMap, var_rightExpression_14987, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 367)) ;
-  {
-  routine_checkAssignmentTypeWithImplicitGetterCall_3F__3F__3F__26_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mUIntType (), var_leftExpression_14624.readProperty_mResultType (), var_leftExpression_14624.readProperty_mLocation (), var_leftExpression_14624, inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 377)) ;
-  }
-  {
-  routine_checkAssignmentTypeWithImplicitGetterCall_3F__3F__3F__26_ (constinArgument_inAnalysisContext.readProperty_predefinedTypes ().readProperty_mUIntType (), var_rightExpression_14987.readProperty_mResultType (), var_rightExpression_14987.readProperty_mLocation (), var_rightExpression_14987, inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 383)) ;
-  }
-  const GGS_openedSliceExpressionAST temp_2 = this ;
-  outArgument_outExpression = GGS_openedSliceExpressionForGeneration::init_21__21__21__21_ (extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, GGS_lstring::init_21__21_ (GGS_string ("range"), var_leftExpression_14624.readProperty_mLocation (), inCompiler COMMA_HERE), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 391)), temp_2.readProperty_mOperatorLocation (), var_leftExpression_14624, var_rightExpression_14987, inCompiler COMMA_HERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @orShortExpressionForGeneration.generateExpression
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_orShortExpressionForGeneration::method_generateExpression (GGS_string & ioArgument_ioGeneratedCode,
-                                                                     GGS_stringset & ioArgument_ioInclusionSet,
-                                                                     GGS_u_33__32_ & ioArgument_ioTemporaryVariableIndex,
-                                                                     GGS_stringset & ioArgument_ioUnusedVariableCppNameSet,
-                                                                     GGS_string & outArgument_outCppExpression,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_orShortExpressionForGeneration temp_0 = this ;
-  extensionMethod_addHeaderFileName (temp_0.readProperty_mLeftExpression ().readProperty_mResultType (), ioArgument_ioInclusionSet, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 429)) ;
-  GGS_string var_leftTemporaryOperand_17302 ;
-  const GGS_orShortExpressionForGeneration temp_1 = this ;
-  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_1.readProperty_mLeftExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_leftTemporaryOperand_17302, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 431)) ;
-  GGS_string var_testVar_17359 = GGS_string ("test_").add_operation (ioArgument_ioTemporaryVariableIndex.getter_string (SOURCE_FILE ("expression-or.galgas4", 439)), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 439)) ;
-  ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 440)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("GGS_bool ").add_operation (var_testVar_17359, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 441)).add_operation (GGS_string (" = "), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 441)).add_operation (var_leftTemporaryOperand_17302, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 441)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 441)), inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 441)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("if (GalgasBool::boolTrue != ").add_operation (var_testVar_17359, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 442)).add_operation (GGS_string (".boolEnum ()) {\n"), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 442)), inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 442)) ;
-  {
-  ioArgument_ioGeneratedCode.setter_incIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 444)) ;
-  }
-  GGS_string var_rightTemporaryOperand_17841 ;
-  const GGS_orShortExpressionForGeneration temp_2 = this ;
-  callExtensionMethod_generateExpression ((cPtr_semanticExpressionForGeneration *) temp_2.readProperty_mRightExpression ().ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_rightTemporaryOperand_17841, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 445)) ;
-  ioArgument_ioGeneratedCode.plusAssignOperation(var_testVar_17359.add_operation (GGS_string (" = "), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 452)).add_operation (var_rightTemporaryOperand_17841, inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 452)).add_operation (GGS_string (" ;\n"), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 452)), inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 452)) ;
-  {
-  ioArgument_ioGeneratedCode.setter_decIndentation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("expression-or.galgas4", 453)) ;
-  }
-  ioArgument_ioGeneratedCode.plusAssignOperation(GGS_string ("}\n"), inCompiler  COMMA_SOURCE_FILE ("expression-or.galgas4", 454)) ;
-  outArgument_outCppExpression = var_testVar_17359 ;
 }
 

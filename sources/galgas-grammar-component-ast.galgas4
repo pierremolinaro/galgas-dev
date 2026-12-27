@@ -486,7 +486,7 @@ private proc emitClassGraphFile (let @string inDotDocumentFilePath,
     switch type.mElement.mDefinition
     case unsolved :
     case solved (@unifiedTypeDefinition definition) :
-      if definition.typeKind.isClassType then
+      if definition.typeKind is classType then
         switch definition.superType
         case null :
           document += "  \"@" + definition.typeName + "\" ;\n"

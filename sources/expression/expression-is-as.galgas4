@@ -30,12 +30,21 @@ syntax extension galgas4Syntax {
     or
       let endOfReceiverExpression = @location.here
       $is$
-      $@type$ (?let typeName)
-      outExpression = @testDynamicClassInExpressionAST (
-        outExpression,
-        endOfReceiverExpression,
-        typeName
-      )
+      select
+        $@type$ (?let typeName)
+        outExpression = @isInstanceOfClassInExpressionAST (
+          outExpression,
+          endOfReceiverExpression,
+          typeName
+        )
+      or
+        $identifier$ (?let enumConstantName)
+        outExpression = @isInstanceOfEnumInExpressionAST (
+          outExpression,
+          endOfReceiverExpression,
+          enumConstantName
+        )
+      end
     or
       let endOfReceiverExpression = @location.here
       $as$
@@ -89,7 +98,7 @@ final class @asCastingInExpressionAST : @semanticExpressionAST {
   //--- Get type information
      let type = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
   //--- This type is a class type
-    if expression.mResultType.definition.typeKind.isClassType then
+    if expression.mResultType.definition.typeKind is classType then
     //--- Check expression type is a descendant of named type
       var @unifiedTypeMapEntry t = type
       var @bool found = t == expression.mResultType
@@ -123,10 +132,10 @@ final class @asCastingInExpressionAST : @semanticExpressionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//!   @testDynamicClassInExpressionAST
+//!   @isInstanceOfClassInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
+final class @isInstanceOfClassInExpressionAST : @semanticExpressionAST {
   private let @semanticExpressionAST mReceiverExpression
   private let @location mEndOfReceiverExpression
   private let @lstring mTypeName
@@ -159,7 +168,7 @@ final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
   //--- Get type information
      let castType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
   //--- This type is either a class
-    if expression.mResultType.definition.typeKind.isClassType then
+    if expression.mResultType.definition.typeKind is classType then
     //--- Check expression type is a descendant of named type
       var @unifiedTypeMapEntry t = castType
       var @bool found = t == expression.mResultType
@@ -176,12 +185,76 @@ final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
        + expression.mResultType.definition.typeName.string + " instance"
     end
   //--- Generate expression
-    outExpression = @testDynamicClassInExpressionForGeneration (
+    outExpression = @isInstanceOfClassInExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mBoolType,
       self.mTypeName.location,
       expression,
       castType
     )
+  }
+ 
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+//!   @isInstanceOfEnumInExpressionAST
+//--------------------------------------------------------------------------------------------------
+
+final class @isInstanceOfEnumInExpressionAST : @semanticExpressionAST {
+  private let @semanticExpressionAST mReceiverExpression
+  private let @location mEndOfReceiverExpression
+  private let @lstring mEnumConstantName
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc enterExpressionInSemanticContext (?!@unifiedTypeMap ioTypeMap) {
+    self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @lstring inUsefulnessCallerEntityName,
+                                           ?!@usefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let @unifiedTypeMapEntry _inType,
+                                           let @analysisContext inAnalysisContext,
+                                           ?!@unifiedTypeMap ioTypeMap,
+                                           ?!@localVarManager ioVariableMap,
+                                           !@semanticExpressionForGeneration outExpression) {
+  //--- Receiver expression analysis
+    self.mReceiverExpression.analyzeSemanticExpression (
+      !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
+      !?ioUsefulEntitiesGraph,
+      !inferenceType: @unifiedTypeMapEntry.null,
+      inAnalysisContext,
+      !?ioTypeMap,
+      !?ioVariableMap,
+      ?let expression
+    )
+  //--- Expression type should be an enum type
+    if let enumType = expression.mResultType.definition.typeKind.getEnumType then
+    //--- Check named constant is defined by this enum
+      if not enumType.constantMap.contains (self.mEnumConstantName.string) then
+        var s = "the @" + expression.mResultType.typeName + " enumeration type does not define the '"
+        + self.mEnumConstantName + "' constant ; defined constants:"
+        for (lkey, *, *) in enumType.constantMap do
+          s += "\n  - " + lkey
+        end
+        error self.mEnumConstantName.location : s 
+      end
+  //--- Generate expression
+    outExpression = @isInstanceOfEnumInExpressionForGeneration (
+      inAnalysisContext.predefinedTypes.mBoolType,
+      self.mEnumConstantName.location,
+      expression,
+      expression.mResultType.identifierRepresentation,
+      self.mEnumConstantName.string
+    )
+    else
+      error expression.mLocation: "expression should be an enum instance: it is an @"
+       + expression.mResultType.definition.typeName.string + " instance"
+      spoil outExpression
+    end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -192,7 +265,7 @@ final class @testDynamicClassInExpressionAST : @semanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @testDynamicClassInExpressionForGeneration : @semanticExpressionForGeneration {
+final class @isInstanceOfClassInExpressionForGeneration : @semanticExpressionForGeneration {
   private let @semanticExpressionForGeneration mReceiverExpression
   private let @unifiedTypeMapEntry mCastType
 
@@ -217,6 +290,36 @@ final class @testDynamicClassInExpressionForGeneration : @semanticExpressionForG
     outCppExpression = "GGS_bool (nullptr != dynamic_cast <const cPtr_"
     + typeNameRepresentation
     + " *> (" + receiverExpression + ".ptr ()))"
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+}
+
+//--------------------------------------------------------------------------------------------------
+
+final class @isInstanceOfEnumInExpressionForGeneration : @semanticExpressionForGeneration {
+  private let @semanticExpressionForGeneration mReceiverExpression
+  private let @string mEnumTypeIdentifierRepresentation
+  private let @string mEnumConstantName
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  override proc generateExpression (?!@string ioGeneratedCode,
+                                    ?!@stringset ioInclusionSet,
+                                    ?!@u32 ioTemporaryVariableIndex,
+                                    ?!@stringset ioUnusedVariableCppNameSet,
+                                    !@string outCppExpression) {
+  //--- Receiver expression
+    self.mReceiverExpression.generateExpression (
+      !?ioGeneratedCode,
+      !?ioInclusionSet,
+      !?ioTemporaryVariableIndex,
+      !?ioUnusedVariableCppNameSet,
+      ?let @string expression
+    )
+  //--- Generated test
+    outCppExpression = expression + ".is (GGS_" + self.mEnumTypeIdentifierRepresentation + "::Enumeration::enum_" + self.mEnumConstantName.identifierRepresentation + ")"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

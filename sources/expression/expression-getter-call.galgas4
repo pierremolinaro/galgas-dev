@@ -263,7 +263,7 @@ final class @getterCallExpressionForGeneration : @semanticExpressionForGeneratio
       end
       ioInclusionSet ++= "func-" + baseType.definition.typeName.string.fileNameRepresentation + "-" + self.mGetterName.fileNameRepresentation
       !?ioUnusedVariableCppNameSet.removeKey (receiverCppName)
-      if self.mReceiverExpression.mResultType.definition.typeKind.isClassType then
+      if self.mReceiverExpression.mResultType.definition.typeKind is classType then
         outCppExpression = "callExtensionGetter_" + self.mGetterName.identifierRepresentation
            + " ((const cPtr_" + self.mReceiverExpression.mResultType.identifierRepresentation + " *) " + receiverCppName + ".ptr (), "
       else

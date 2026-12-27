@@ -170,7 +170,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       attributeMap = superTypeDefinition.propertyMap
       generateHeaderInSeparateFile = superTypeDefinition.generateHeaderInSeparateFile
     //---
-      if not superTypeDefinition.typeKind.isClassType then
+      if not (superTypeDefinition.typeKind is classType) then
         error self.mSuperClassName : "the @" + self.mSuperClassName + " should be a class type"
       end
       if superTypeDefinition.isFinal then
@@ -238,7 +238,7 @@ final class @classDeclarationAST : @semanticDeclarationAST {
       !?attributeMap.insertKey
         (property.name,
         property.accessControl.accessControl (!forDeclaringType: classType),
-        property.mutability.isConstantProperty,
+        property.mutability is constantProperty,
         attributeTypeIndex
       )
       if getterMap.contains (property.name.string) then
@@ -255,13 +255,13 @@ final class @classDeclarationAST : @semanticDeclarationAST {
         attributeTypeIndex,
         property.name,
         property.initialization,
-        !hasSetter: not property.mutability.isConstantProperty,
+        !hasSetter: not (property.mutability is constantProperty),
         !hasSelector: property.hasSelector)
       allTypedAttributeList ++= @(
         attributeTypeIndex,
         property.name,
         property.initialization,
-        !hasSetter: not property.mutability.isConstantProperty,
+        !hasSetter: not (property.mutability is constantProperty),
         !hasSelector: property.hasSelector)
     end
   //--- Clonable ?
@@ -404,13 +404,13 @@ final class @classDeclarationAST : @semanticDeclarationAST {
         t,
         property.name,
         property.initialization,
-        !hasSetter: not property.mutability.isConstantProperty,
+        !hasSetter: not (property.mutability is constantProperty),
         !hasSelector: property.hasSelector)
       allAttributeList ++= @(
         t,
         property.name,
         property.initialization,
-        !hasSetter: not property.mutability.isConstantProperty,
+        !hasSetter: not (property.mutability is constantProperty),
         !hasSelector: property.hasSelector)
       !?attributeMap.insertKey (property.name, t)
     end

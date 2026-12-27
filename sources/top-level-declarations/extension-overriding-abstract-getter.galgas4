@@ -150,7 +150,7 @@ override proc @overridingAbstractExtensionGetterAST.semanticAnalysis (
 //--- Return type
   let returnType = ioTypeMap.typeMapEntryForLKey (self.mAbstractExtensionGetterReturnedTypeName)
 //--- Check type is an abstract class
-  if not selfType.definition.typeKind.isClassType then
+  if not (selfType.definition.typeKind is classType) then
     error self.mAbstractExtensionGetterName: "cannot declare a extension func: '@" + selfType.definition.typeName.string + "' is not a class"
   elsif selfType.definition.isConcrete then
     error self.mAbstractExtensionGetterName: "cannot declare an abstract extension func: '@" + selfType.definition.typeName.string + "' is not an abstract class"

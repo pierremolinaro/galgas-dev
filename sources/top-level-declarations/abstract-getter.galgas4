@@ -116,7 +116,7 @@ final class @abstractExtensionGetterAST : @semanticDeclarationAST {
   //--- Self type
     let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
   //--- Check self type is an abstract class
-    if not selfType.definition.typeKind.isClassType then
+    if not (selfType.definition.typeKind is classType) then
       error self.mAbstractExtensionGetterName
         : "cannot declare an extension func: '@" + selfType.definition.typeName.string + "' is not a class"
       

@@ -1414,27 +1414,9 @@ void GGS_unifiedTypeMapEntry::getAssociatedValuesFor_element (GGS_unifiedTypeMap
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_unifiedTypeMapEntry::getter_isNull (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_null) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_unifiedTypeMapEntry::getter_isElement (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_element) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_unifiedTypeMapEntry::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2433,51 +2415,9 @@ void GGS_fixitElementAST::getAssociatedValuesFor_fixItInsertBefore (GGS_semantic
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_fixitElementAST::getter_isFixItRemove (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItRemove) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_fixitElementAST::getter_isFixItReplace (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItReplace) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_fixitElementAST::getter_isFixItInsertAfter (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItInsertAfter) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_fixitElementAST::getter_isFixItInsertBefore (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItInsertBefore) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_fixitElementAST::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -3136,51 +3076,9 @@ void GGS_fixitElementForGeneration::getAssociatedValuesFor_fixItInsertAfter (GGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_fixitElementForGeneration::getter_isFixItRemove (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItRemove) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_fixitElementForGeneration::getter_isFixItReplace (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItReplace) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_fixitElementForGeneration::getter_isFixItInsertBefore (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItInsertBefore) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_fixitElementForGeneration::getter_isFixItInsertAfter (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fixItInsertAfter) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_fixitElementForGeneration::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4361,14 +4259,14 @@ AbstractStrongPtrClass * cPtr_procCallInstructionForGeneration::duplicate (Compi
 //--------------------------------------------------------------------------------------------------
 
 GGS_opAssignmentOperator::GGS_opAssignmentOperator (void) :
-mEnum (Enumeration::invalid) {
+mEnumerationValue (Enumeration::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_andAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_andAssign ;
+  result.mEnumerationValue = Enumeration::enum_andAssign ;
   return result ;
 }
 
@@ -4376,7 +4274,7 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_andAssign (UNUSED_
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_orAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_orAssign ;
+  result.mEnumerationValue = Enumeration::enum_orAssign ;
   return result ;
 }
 
@@ -4384,7 +4282,7 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_orAssign (UNUSED_L
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_xorAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_xorAssign ;
+  result.mEnumerationValue = Enumeration::enum_xorAssign ;
   return result ;
 }
 
@@ -4392,7 +4290,7 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_xorAssign (UNUSED_
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_plusAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_plusAssign ;
+  result.mEnumerationValue = Enumeration::enum_plusAssign ;
   return result ;
 }
 
@@ -4400,7 +4298,7 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_plusAssign (UNUSED
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_minusAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_minusAssign ;
+  result.mEnumerationValue = Enumeration::enum_minusAssign ;
   return result ;
 }
 
@@ -4408,7 +4306,7 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_minusAssign (UNUSE
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_mulAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_mulAssign ;
+  result.mEnumerationValue = Enumeration::enum_mulAssign ;
   return result ;
 }
 
@@ -4416,7 +4314,7 @@ GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_mulAssign (UNUSED_
 
 GGS_opAssignmentOperator GGS_opAssignmentOperator::class_func_divAssign (UNUSED_LOCATION_ARGS) {
   GGS_opAssignmentOperator result ;
-  result.mEnum = Enumeration::enum_divAssign ;
+  result.mEnumerationValue = Enumeration::enum_divAssign ;
   return result ;
 }
 
@@ -4435,45 +4333,9 @@ static const char * gEnumNameArrayFor_opAssignmentOperator [8] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_opAssignmentOperator::getter_isAndAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_andAssign == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignmentOperator::getter_isOrAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_orAssign == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignmentOperator::getter_isXorAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_xorAssign == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignmentOperator::getter_isPlusAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_plusAssign == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignmentOperator::getter_isMinusAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_minusAssign == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignmentOperator::getter_isMulAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_mulAssign == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_opAssignmentOperator::getter_isDivAssign (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_divAssign == mEnum) ;
-}
+GGS_bool GGS_opAssignmentOperator::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4482,7 +4344,7 @@ GGS_string GGS_opAssignmentOperator::getter_description (UNUSED_LOCATION_ARGS) c
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_opAssignmentOperator [size_t (mEnum)] ;
+    s = gEnumNameArrayFor_opAssignmentOperator [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }
@@ -6189,14 +6051,14 @@ AbstractStrongPtrClass * cPtr_grammarInstructionWithSourceExpressionForGeneratio
 //--------------------------------------------------------------------------------------------------
 
 GGS_methodKind::GGS_methodKind (void) :
-mEnum (Enumeration::invalid) {
+mEnumerationValue (Enumeration::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_methodKind GGS_methodKind::class_func_definedAsMember (UNUSED_LOCATION_ARGS) {
   GGS_methodKind result ;
-  result.mEnum = Enumeration::enum_definedAsMember ;
+  result.mEnumerationValue = Enumeration::enum_definedAsMember ;
   return result ;
 }
 
@@ -6204,7 +6066,7 @@ GGS_methodKind GGS_methodKind::class_func_definedAsMember (UNUSED_LOCATION_ARGS)
 
 GGS_methodKind GGS_methodKind::class_func_definedAsExtension (UNUSED_LOCATION_ARGS) {
   GGS_methodKind result ;
-  result.mEnum = Enumeration::enum_definedAsExtension ;
+  result.mEnumerationValue = Enumeration::enum_definedAsExtension ;
   return result ;
 }
 
@@ -6218,15 +6080,9 @@ static const char * gEnumNameArrayFor_methodKind [3] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_methodKind::getter_isDefinedAsMember (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_definedAsMember == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_methodKind::getter_isDefinedAsExtension (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_definedAsExtension == mEnum) ;
-}
+GGS_bool GGS_methodKind::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -6235,7 +6091,7 @@ GGS_string GGS_methodKind::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_methodKind [size_t (mEnum)] ;
+    s = gEnumNameArrayFor_methodKind [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }
@@ -6245,9 +6101,9 @@ GGS_string GGS_methodKind::getter_description (UNUSED_LOCATION_ARGS) const {
 ComparisonResult GGS_methodKind::objectCompare (const GGS_methodKind & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
-    if (mEnum < inOperand.mEnum) {
+    if (mEnumerationValue < inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mEnum > inOperand.mEnum) {
+    }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
       result = ComparisonResult::operandEqual ;
@@ -7223,27 +7079,9 @@ void GGS_CommaSeparatedExpressionElement::getAssociatedValuesFor_letVarExp (GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_CommaSeparatedExpressionElement::getter_isRegularExp (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_regularExp) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_CommaSeparatedExpressionElement::getter_isLetVarExp (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_letVarExp) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_CommaSeparatedExpressionElement::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -7870,39 +7708,9 @@ void GGS_CommaSeparatedExpressionElementForGeneration::getAssociatedValuesFor_op
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isRegular (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_regular) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isLetVarExp (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_letVarExp) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::getter_isOptionalExp (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_optionalExp) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_CommaSeparatedExpressionElementForGeneration::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -13573,39 +13381,9 @@ void GGS_assignmentSupplementAST::getAssociatedValuesFor_subcript (GGS__5B_actua
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_assignmentSupplementAST::getter_isNone (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_none) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_assignmentSupplementAST::getter_isProperty (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_property) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_assignmentSupplementAST::getter_isSubcript (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_subcript) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_assignmentSupplementAST::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -15443,39 +15221,9 @@ void GGS_assignmentSupplementIR::getAssociatedValuesFor_subcript (GGS__5B_collec
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_assignmentSupplementIR::getter_isNone (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_none) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_assignmentSupplementIR::getter_isProperty (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_property) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_assignmentSupplementIR::getter_isSubcript (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_subcript) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_assignmentSupplementIR::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -16106,5 +15854,78 @@ mCurrent (0) {
 
 GGS_lexicalAttributeAST UpEnumerator__5B_lexicalAttributeAST_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalAttributeAST::GGS_lexicalAttributeAST (void) :
+mProperty_mTypeName (),
+mProperty_mName () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalAttributeAST::GGS_lexicalAttributeAST (const GGS_lexicalAttributeAST & inSource) :
+mProperty_mTypeName (inSource.mProperty_mTypeName),
+mProperty_mName (inSource.mProperty_mName) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalAttributeAST & GGS_lexicalAttributeAST::operator = (const GGS_lexicalAttributeAST & inSource) {
+  mProperty_mTypeName = inSource.mProperty_mTypeName ;
+  mProperty_mName = inSource.mProperty_mName ;
+  return *this ;
+}
+
+//---Synthetized initializer -----------------------------------------------------------------------
+
+GGS_lexicalAttributeAST GGS_lexicalAttributeAST::init_21__21_ (const GGS_lstring & in_mTypeName,
+                                                               const GGS_lstring & in_mName,
+                                                               Compiler * inCompiler
+                                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_lexicalAttributeAST result ;
+  result.setInitializedProperties (inCompiler) ;
+  result.mProperty_mTypeName = in_mTypeName ;
+  result.mProperty_mName = in_mName ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalAttributeAST::setInitializedProperties (Compiler * /* inCompiler */) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lexicalAttributeAST::GGS_lexicalAttributeAST (const GGS_lstring & inOperand0,
+                                                  const GGS_lstring & inOperand1) :
+mProperty_mTypeName (inOperand0),
+mProperty_mName (inOperand1) {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+bool GGS_lexicalAttributeAST::isValid (void) const {
+  return mProperty_mTypeName.isValid () && mProperty_mName.isValid () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void GGS_lexicalAttributeAST::drop (void) {
+  mProperty_mTypeName.drop () ;
+  mProperty_mName.drop () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_lexicalAttributeAST::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    s = "@lexicalAttributeAST" ;
+  }
+  return GGS_string (s) ;
 }
 

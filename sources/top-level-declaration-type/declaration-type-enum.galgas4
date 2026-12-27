@@ -244,16 +244,6 @@ final class @enumDeclarationAST : @semanticDeclarationAST {
         )
       end
     end
-  //--- Add test getters
-    for constant in self.mConstantList do
-      enterBaseGetterWithoutArgument (
-        !?getterMap,
-        !?ioTypeMap,
-        !getterName: "is" + constant.name.string.capitalizingFirstCharacter,
-        !returnedTypeName: "bool",
-        !hasCompilerArgument:false
-      )
-    end
   //--- Methods
     var @instanceMethodMap instanceMethodMap = @()
   //--- Add Extensions
@@ -508,19 +498,22 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 """
@@ -538,7 +531,7 @@ private func enumTypeSpecificImplementationNoAssociatedValues (@string TYPE_NAME
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!TYPE_IDENTIFIER)#::GGS_#(!TYPE_IDENTIFIER)# (void) :
-mEnum (Enumeration::invalid) {
+mEnumerationValue (Enumeration::invalid) {
 }
 
 #(
@@ -547,7 +540,7 @@ for cst in CONSTANT_LIST do
 
 GGS_#(!TYPE_IDENTIFIER)# GGS_#(!TYPE_IDENTIFIER)#::class_func_#(!cst.name.identifierRepresentation)# (UNUSED_LOCATION_ARGS) {
   GGS_#(!TYPE_IDENTIFIER)# result ;
-  result.mEnum = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;
+  result.mEnumerationValue = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;
   return result ;
 }
 
@@ -563,24 +556,20 @@ for cst in CONSTANT_LIST
 end)#
 } ;
 
-#(
+//--------------------------------------------------------------------------------------------------
 
-for cst in CONSTANT_LIST do
-)#//--------------------------------------------------------------------------------------------------
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_is#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_#(!cst.name.identifierRepresentation)# == mEnum) ;
-}\n\n#(
-end
-
-)#//--------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [size_t (mEnum)] ;
+    s = gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }
@@ -591,9 +580,9 @@ GGS_string GGS_#(!TYPE_IDENTIFIER)#::getter_description (UNUSED_LOCATION_ARGS) c
 ComparisonResult GGS_#(!TYPE_IDENTIFIER)#::objectCompare (const GGS_#(!TYPE_IDENTIFIER)# & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
-    if (mEnum < inOperand.mEnum) {
+    if (mEnumerationValue < inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mEnum > inOperand.mEnum) {
+    }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
       result = ComparisonResult::operandEqual ;
@@ -641,7 +630,10 @@ class GGS_#(!TYPE_IDENTIFIER)# final {
 
 //--------------------------------- Destructor
   public: ~ GGS_#(!TYPE_IDENTIFIER)# (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
 #(
 for cst in CONSTANT_LIST do
@@ -807,23 +799,13 @@ void GGS_#(!TYPE_IDENTIFIER)#::getAssociatedValuesFor_#(!cst.name.identifierRepr
   end
 end
 
-for cst in CONSTANT_LIST do
 )#//--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_#(!TYPE_IDENTIFIER)#::getter_is#(!cst.name.capitalizingFirstCharacter.identifierRepresentation)# (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_#(!cst.name.identifierRepresentation)#) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_#(!TYPE_IDENTIFIER)#::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
-#(
-end
-
-)#//--------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 
 static const char * gEnumNameArrayFor_#(!TYPE_IDENTIFIER)# [#(!(CONSTANT_LIST.count + 1).string)#] = {
   "<not built>"#(

@@ -2976,6 +2976,8 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual int32_t select_galgas_34_Syntax_234 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_Syntax_235 (Lexique_galgasScanner_34_ *) ;
+
+  public: virtual int32_t select_galgas_34_Syntax_236 (Lexique_galgasScanner_34_ *) ;
 } ;
 
 //--------------------------------------------------------------------------------------------------

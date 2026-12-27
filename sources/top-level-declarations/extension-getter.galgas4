@@ -174,7 +174,7 @@ override proc @extensionGetterAST.semanticAnalysis (
   let @string selfObjectNameNew
   let @string selfObjectAccessorNew
   let @bool implementedAsFunctionNew
-  if selfType.definition.typeKind.isClassType then
+  if selfType.definition.typeKind is classType then
     selfObjectNameNew = "this"
     selfObjectAccessorNew = "this->"
     implementedAsFunctionNew = false

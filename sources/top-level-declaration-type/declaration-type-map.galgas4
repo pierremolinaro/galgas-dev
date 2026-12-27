@@ -371,7 +371,7 @@ final class @mapDeclarationAST : @semanticDeclarationAST {
       "inLKey")
     var [@unifiedTypeMapEntry] typesToIncludeInHeaderCompilation = @()
     for property in self.mPropertyList do
-      if property.initialization.isSome then
+      if property.initialization is some then
         error property.name : "property initialization is not handled for a map"
       end
       !?ioTypeMap.makeEntry (property.typeName, ?let attributeTypeIndex)

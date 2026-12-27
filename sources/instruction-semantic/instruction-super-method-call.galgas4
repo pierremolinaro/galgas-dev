@@ -73,7 +73,7 @@ final class @superMethodCallInstructionAST : @semanticInstructionAST {
       selfType = type
     end
   //--- Check self type is a class
-    if not selfType.definition.typeKind.isClassType then
+    if not (selfType.definition.typeKind is classType) then
       error self.mMethodName : "self type is not a class"
     end
   //--- Get type proc signature

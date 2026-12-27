@@ -1,78 +1,5 @@
 #include "all-declarations-1.h"
 //--------------------------------------------------------------------------------------------------
-
-GGS_lexicalAttributeAST::GGS_lexicalAttributeAST (void) :
-mProperty_mTypeName (),
-mProperty_mName () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalAttributeAST::GGS_lexicalAttributeAST (const GGS_lexicalAttributeAST & inSource) :
-mProperty_mTypeName (inSource.mProperty_mTypeName),
-mProperty_mName (inSource.mProperty_mName) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalAttributeAST & GGS_lexicalAttributeAST::operator = (const GGS_lexicalAttributeAST & inSource) {
-  mProperty_mTypeName = inSource.mProperty_mTypeName ;
-  mProperty_mName = inSource.mProperty_mName ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_lexicalAttributeAST GGS_lexicalAttributeAST::init_21__21_ (const GGS_lstring & in_mTypeName,
-                                                               const GGS_lstring & in_mName,
-                                                               Compiler * inCompiler
-                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lexicalAttributeAST result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_mTypeName = in_mTypeName ;
-  result.mProperty_mName = in_mName ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalAttributeAST::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_lexicalAttributeAST::GGS_lexicalAttributeAST (const GGS_lstring & inOperand0,
-                                                  const GGS_lstring & inOperand1) :
-mProperty_mTypeName (inOperand0),
-mProperty_mName (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_lexicalAttributeAST::isValid (void) const {
-  return mProperty_mTypeName.isValid () && mProperty_mName.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_lexicalAttributeAST::drop (void) {
-  mProperty_mTypeName.drop () ;
-  mProperty_mName.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_string GGS_lexicalAttributeAST::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@lexicalAttributeAST" ;
-  }
-  return GGS_string (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_terminalDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
@@ -6695,14 +6622,14 @@ AbstractStrongPtrClass * cPtr_lexiqueComponentAST::duplicate (Compiler * inCompi
 //--------------------------------------------------------------------------------------------------
 
 GGS_xcodeProject::GGS_xcodeProject (void) :
-mEnum (Enumeration::invalid) {
+mEnumerationValue (Enumeration::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_xcodeProject GGS_xcodeProject::class_func_none (UNUSED_LOCATION_ARGS) {
   GGS_xcodeProject result ;
-  result.mEnum = Enumeration::enum_none ;
+  result.mEnumerationValue = Enumeration::enum_none ;
   return result ;
 }
 
@@ -6710,7 +6637,7 @@ GGS_xcodeProject GGS_xcodeProject::class_func_none (UNUSED_LOCATION_ARGS) {
 
 GGS_xcodeProject GGS_xcodeProject::class_func_swiftApp (UNUSED_LOCATION_ARGS) {
   GGS_xcodeProject result ;
-  result.mEnum = Enumeration::enum_swiftApp ;
+  result.mEnumerationValue = Enumeration::enum_swiftApp ;
   return result ;
 }
 
@@ -6724,15 +6651,9 @@ static const char * gEnumNameArrayFor_xcodeProject [3] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_xcodeProject::getter_isNone (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_none == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_xcodeProject::getter_isSwiftApp (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_swiftApp == mEnum) ;
-}
+GGS_bool GGS_xcodeProject::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -6741,7 +6662,7 @@ GGS_string GGS_xcodeProject::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_xcodeProject [size_t (mEnum)] ;
+    s = gEnumNameArrayFor_xcodeProject [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }
@@ -6751,9 +6672,9 @@ GGS_string GGS_xcodeProject::getter_description (UNUSED_LOCATION_ARGS) const {
 ComparisonResult GGS_xcodeProject::objectCompare (const GGS_xcodeProject & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
-    if (mEnum < inOperand.mEnum) {
+    if (mEnumerationValue < inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandLowerThanSecond ;
-    }else if (mEnum > inOperand.mEnum) {
+    }else if (mEnumerationValue > inOperand.mEnumerationValue) {
       result = ComparisonResult::firstOperandGreaterThanSecond ;
     }else{
       result = ComparisonResult::operandEqual ;
@@ -12982,63 +12903,9 @@ void GGS_typeKindEnum::getAssociatedValuesFor_enumType (GGS_constantIndexMap & o
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_typeKindEnum::getter_isClassType (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_classType) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_typeKindEnum::getter_isEnumType (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_enumType) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_typeKindEnum::getter_isStructType (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_structType) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_typeKindEnum::getter_isValueType (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_valueType) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_typeKindEnum::getter_isNameSpaceType (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_nameSpaceType) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_typeKindEnum::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 

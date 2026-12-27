@@ -149,7 +149,7 @@ override proc @overridingAbstractExtensionMethodAST.semanticAnalysis (
 //--- Self type
   let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Check type is an abstract class
-  if not selfType.definition.typeKind.isClassType then
+  if not (selfType.definition.typeKind is classType) then
     error self.mOverridingExtensionMethodName: "cannot declare a extension proc: '@" + selfType.definition.typeName.string + "' is not a class"
   elsif selfType.definition.isConcrete then
     error self.mOverridingExtensionMethodName: "cannot declare an abstract extension proc: '@" + selfType.definition.typeName.string + "' is not an abstract class"

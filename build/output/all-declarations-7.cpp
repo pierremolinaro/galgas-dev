@@ -171,87 +171,9 @@ void GGS_AccessControlAST::getAssociatedValuesFor_fileprivateSetAccess (GGS_loca
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_AccessControlAST::getter_isPublicAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_publicAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_AccessControlAST::getter_isProtectedAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_protectedAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_AccessControlAST::getter_isProtectedSetAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_protectedSetAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_AccessControlAST::getter_isPrivateAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_privateAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_AccessControlAST::getter_isPrivateSetAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_privateSetAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_AccessControlAST::getter_isFileprivateAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fileprivateAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_AccessControlAST::getter_isFileprivateSetAccess (UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (mEnumerationValue == Enumeration::enum_fileprivateSetAccess) {
-    result = GGS_bool (true) ;
-  }else if (mEnumerationValue != Enumeration::invalid) {
-    result = GGS_bool (false) ;
-  }
-  return result ;
-}
+GGS_bool GGS_AccessControlAST::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2457,14 +2379,14 @@ AbstractStrongPtrClass * cPtr_dictionaryTypeForGeneration::duplicate (Compiler *
 //--------------------------------------------------------------------------------------------------
 
 GGS_structComparison::GGS_structComparison (void) :
-mEnum (Enumeration::invalid) {
+mEnumerationValue (Enumeration::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_structComparison GGS_structComparison::class_func_none (UNUSED_LOCATION_ARGS) {
   GGS_structComparison result ;
-  result.mEnum = Enumeration::enum_none ;
+  result.mEnumerationValue = Enumeration::enum_none ;
   return result ;
 }
 
@@ -2472,7 +2394,7 @@ GGS_structComparison GGS_structComparison::class_func_none (UNUSED_LOCATION_ARGS
 
 GGS_structComparison GGS_structComparison::class_func_equatable (UNUSED_LOCATION_ARGS) {
   GGS_structComparison result ;
-  result.mEnum = Enumeration::enum_equatable ;
+  result.mEnumerationValue = Enumeration::enum_equatable ;
   return result ;
 }
 
@@ -2480,7 +2402,7 @@ GGS_structComparison GGS_structComparison::class_func_equatable (UNUSED_LOCATION
 
 GGS_structComparison GGS_structComparison::class_func_comparable (UNUSED_LOCATION_ARGS) {
   GGS_structComparison result ;
-  result.mEnum = Enumeration::enum_comparable ;
+  result.mEnumerationValue = Enumeration::enum_comparable ;
   return result ;
 }
 
@@ -2495,21 +2417,9 @@ static const char * gEnumNameArrayFor_structComparison [4] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_structComparison::getter_isNone (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_none == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_structComparison::getter_isEquatable (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_equatable == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_structComparison::getter_isComparable (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_comparable == mEnum) ;
-}
+GGS_bool GGS_structComparison::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2518,7 +2428,7 @@ GGS_string GGS_structComparison::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_structComparison [size_t (mEnum)] ;
+    s = gEnumNameArrayFor_structComparison [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }
@@ -2883,14 +2793,14 @@ AbstractStrongPtrClass * cPtr_structTypeForGeneration::duplicate (Compiler * inC
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyMutability::GGS_propertyMutability (void) :
-mEnum (Enumeration::invalid) {
+mEnumerationValue (Enumeration::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_propertyMutability GGS_propertyMutability::class_func_constantProperty (UNUSED_LOCATION_ARGS) {
   GGS_propertyMutability result ;
-  result.mEnum = Enumeration::enum_constantProperty ;
+  result.mEnumerationValue = Enumeration::enum_constantProperty ;
   return result ;
 }
 
@@ -2898,7 +2808,7 @@ GGS_propertyMutability GGS_propertyMutability::class_func_constantProperty (UNUS
 
 GGS_propertyMutability GGS_propertyMutability::class_func_mutableProperty (UNUSED_LOCATION_ARGS) {
   GGS_propertyMutability result ;
-  result.mEnum = Enumeration::enum_mutableProperty ;
+  result.mEnumerationValue = Enumeration::enum_mutableProperty ;
   return result ;
 }
 
@@ -2912,15 +2822,9 @@ static const char * gEnumNameArrayFor_propertyMutability [3] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_propertyMutability::getter_isConstantProperty (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_constantProperty == mEnum) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_propertyMutability::getter_isMutableProperty (UNUSED_LOCATION_ARGS) const {
-  return GGS_bool (Enumeration::invalid != mEnum, Enumeration::enum_mutableProperty == mEnum) ;
-}
+GGS_bool GGS_propertyMutability::is (const Enumeration inTestedValue) const {
+  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+} 
 
 //--------------------------------------------------------------------------------------------------
 
@@ -2929,7 +2833,7 @@ GGS_string GGS_propertyMutability::getter_description (UNUSED_LOCATION_ARGS) con
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = gEnumNameArrayFor_propertyMutability [size_t (mEnum)] ;
+    s = gEnumNameArrayFor_propertyMutability [size_t (mEnumerationValue)] ;
   }
   return GGS_string (s) ;
 }

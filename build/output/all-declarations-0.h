@@ -759,7 +759,10 @@ class GGS_unifiedTypeMapEntry final {
 
 //--------------------------------- Destructor
   public: ~ GGS_unifiedTypeMapEntry (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_element (class GGS_unifiedTypeMapElementClass & out_weakElement) const ;
 
@@ -792,10 +795,6 @@ class GGS_unifiedTypeMapEntry final {
 
 //--------------------------------- Getters
   public: class GGS_unifiedTypeMapEntry_2E_element_3F_ getter_getElement (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isElement (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isNull (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -1580,7 +1579,10 @@ class GGS_fixitElementAST final {
 
 //--------------------------------- Destructor
   public: ~ GGS_fixitElementAST (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fixItReplace (class GGS_semanticExpressionAST & out_exp,
                                                     class GGS_location & out_errorLocation) const ;
@@ -1629,14 +1631,6 @@ class GGS_fixitElementAST final {
   public: class GGS_fixitElementAST_2E_fixItInsertBefore_3F_ getter_getFixItInsertBefore (LOCATION_ARGS) const ;
 
   public: class GGS_fixitElementAST_2E_fixItReplace_3F_ getter_getFixItReplace (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItInsertAfter (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItInsertBefore (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItRemove (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItReplace (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -2418,7 +2412,10 @@ class GGS_fixitElementForGeneration final {
 
 //--------------------------------- Destructor
   public: ~ GGS_fixitElementForGeneration (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_fixItReplace (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_fixItInsertBefore (class GGS_semanticExpressionForGeneration & out_exp) const ;
@@ -2461,14 +2458,6 @@ class GGS_fixitElementForGeneration final {
   public: class GGS_fixitElementForGeneration_2E_fixItInsertBefore_3F_ getter_getFixItInsertBefore (LOCATION_ARGS) const ;
 
   public: class GGS_fixitElementForGeneration_2E_fixItReplace_3F_ getter_getFixItReplace (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItInsertAfter (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItInsertBefore (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItRemove (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFixItReplace (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -3339,19 +3328,22 @@ class GGS_formalArgumentPassingModeAST final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 //-- Start of type generic part
@@ -3378,14 +3370,6 @@ class GGS_formalArgumentPassingModeAST final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isArgumentConstantIn (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isArgumentInOut (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isArgumentOut (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isArgumentVarIn (LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 
@@ -3597,19 +3581,22 @@ class GGS_opAssignmentOperator final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 //-- Start of type generic part
@@ -3640,20 +3627,6 @@ class GGS_opAssignmentOperator final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isAndAssign (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isDivAssign (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isMinusAssign (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isMulAssign (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isOrAssign (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isPlusAssign (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isXorAssign (LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 
@@ -4133,7 +4106,10 @@ class GGS_selfAvailability final {
 
 //--------------------------------- Destructor
   public: ~ GGS_selfAvailability (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_available (class GGS_unifiedTypeMapEntry & out_type,
                                                  class GGS_selfMutability & out_selfMutability) const ;
@@ -4168,10 +4144,6 @@ class GGS_selfAvailability final {
 
 //--------------------------------- Getters
   public: class GGS_selfAvailability_2E_available_3F_ getter_getAvailable (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isAvailable (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isNone (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -8349,19 +8321,22 @@ class GGS_methodKind final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 //-- Start of type generic part
@@ -8384,10 +8359,6 @@ class GGS_methodKind final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isDefinedAsExtension (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isDefinedAsMember (LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 
@@ -8870,7 +8841,10 @@ class GGS_CommaSeparatedExpressionElement final {
 
 //--------------------------------- Destructor
   public: ~ GGS_CommaSeparatedExpressionElement (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_regularExp (class GGS_semanticExpressionAST & out_exp,
                                                   class GGS_location & out_endOfExp) const ;
@@ -8915,10 +8889,6 @@ class GGS_CommaSeparatedExpressionElement final {
   public: class GGS_CommaSeparatedExpressionElement_2E_letVarExp_3F_ getter_getLetVarExp (LOCATION_ARGS) const ;
 
   public: class GGS_CommaSeparatedExpressionElement_2E_regularExp_3F_ getter_getRegularExp (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLetVarExp (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isRegularExp (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -9425,7 +9395,10 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
 
 //--------------------------------- Destructor
   public: ~ GGS_CommaSeparatedExpressionElementForGeneration (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_regular (class GGS_semanticExpressionForGeneration & out_exp) const ;
   public: void getAssociatedValuesFor_letVarExp (class GGS_string & out_targetVarCppName,
@@ -9478,12 +9451,6 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
   public: class GGS_CommaSeparatedExpressionElementForGeneration_2E_optionalExp_3F_ getter_getOptionalExp (LOCATION_ARGS) const ;
 
   public: class GGS_CommaSeparatedExpressionElementForGeneration_2E_regular_3F_ getter_getRegular (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLetVarExp (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isOptionalExp (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isRegular (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -13455,7 +13422,10 @@ class GGS_assignmentSupplementAST final {
 
 //--------------------------------- Destructor
   public: ~ GGS_assignmentSupplementAST (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_property (class GGS_lstring & out_name) const ;
   public: void getAssociatedValuesFor_subcript (class GGS__5B_actualOutputArgumentAST_5D_ & out_subscriptArgs,
@@ -13494,12 +13464,6 @@ class GGS_assignmentSupplementAST final {
   public: class GGS_assignmentSupplementAST_2E_property_3F_ getter_getProperty (LOCATION_ARGS) const ;
 
   public: class GGS_assignmentSupplementAST_2E_subcript_3F_ getter_getSubcript (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isNone (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isProperty (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isSubcript (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -14663,7 +14627,10 @@ class GGS_assignmentSupplementIR final {
 
 //--------------------------------- Destructor
   public: ~ GGS_assignmentSupplementIR (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_property (class GGS_string & out_name) const ;
   public: void getAssociatedValuesFor_subcript (class GGS__5B_collectionValueElementForGeneration_5D_ & out_expressions,
@@ -14702,12 +14669,6 @@ class GGS_assignmentSupplementIR final {
   public: class GGS_assignmentSupplementIR_2E_property_3F_ getter_getProperty (LOCATION_ARGS) const ;
 
   public: class GGS_assignmentSupplementIR_2E_subcript_3F_ getter_getSubcript (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isNone (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isProperty (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isSubcript (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts

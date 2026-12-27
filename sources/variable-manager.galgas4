@@ -433,7 +433,7 @@ proc @currentVarManager.checkSelfObjectIsFullyInitialized (let @location inError
   for entry in self.mLocalVarMap while fullyInitialized do
     let keyComponents = entry.lkey.string.componentsSeparatedByString (".")
     if (keyComponents.count == 2) && (keyComponents.first == "self") then
-      fullyInitialized = not entry.mState.isDeclared
+      fullyInitialized = not (entry.mState is declared)
     end
   end
   if not fullyInitialized then

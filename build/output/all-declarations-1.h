@@ -3036,19 +3036,22 @@ class GGS_lexicalTypeEnum final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 //-- Start of type generic part
@@ -3083,22 +3086,6 @@ class GGS_lexicalTypeEnum final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isLexicalType_5F_bigint (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_char (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_f_36__34_ (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_s_33__32_ (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_s_36__34_ (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_string (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_u_33__32_ (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isLexicalType_5F_u_36__34_ (LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 
@@ -3918,19 +3905,22 @@ class GGS_xcodeProject final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 //-- Start of type generic part
@@ -3953,10 +3943,6 @@ class GGS_xcodeProject final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isNone (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isSwiftApp (LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 
@@ -5457,7 +5443,10 @@ class GGS_propertyInCollectionInitializationAST final {
 
 //--------------------------------- Destructor
   public: ~ GGS_propertyInCollectionInitializationAST (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_some (class GGS_semanticExpressionAST & out_expression) const ;
 
@@ -5490,10 +5479,6 @@ class GGS_propertyInCollectionInitializationAST final {
 
 //--------------------------------- Getters
   public: class GGS_propertyInCollectionInitializationAST_2E_some_3F_ getter_getSome (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isNone (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isSome (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -5880,7 +5865,10 @@ class GGS_typeKindEnum final {
 
 //--------------------------------- Destructor
   public: ~ GGS_typeKindEnum (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_enumType (class GGS_constantIndexMap & out_constantMap) const ;
 
@@ -5919,16 +5907,6 @@ class GGS_typeKindEnum final {
 
 //--------------------------------- Getters
   public: class GGS_typeKindEnum_2E_enumType_3F_ getter_getEnumType (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isClassType (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isEnumType (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isNameSpaceType (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isStructType (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isValueType (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -6451,7 +6429,10 @@ class GGS_AccessControl final {
 
 //--------------------------------- Destructor
   public: ~ GGS_AccessControl (void) ;
- 
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
+
 //--------------------------------- Associated value extraction
   public: void getAssociatedValuesFor_protectedAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
   public: void getAssociatedValuesFor_protectedSetAccess (class GGS_unifiedTypeMapEntry & out_declaringType) const ;
@@ -6512,20 +6493,6 @@ class GGS_AccessControl final {
   public: class GGS_AccessControl_2E_protectedAccess_3F_ getter_getProtectedAccess (LOCATION_ARGS) const ;
 
   public: class GGS_AccessControl_2E_protectedSetAccess_3F_ getter_getProtectedSetAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFileprivateAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isFileprivateSetAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isPrivateAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isPrivateSetAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isProtectedAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isProtectedSetAccess (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isPublicAccess (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
@@ -7761,19 +7728,22 @@ class GGS_methodQualifier final {
   } ;
   
 //--------------------------------- Private properties
-  private: Enumeration mEnum ;
+  private: Enumeration mEnumerationValue ;
+
+//--------------------------------- Value test
+  public: GGS_bool is (const Enumeration inTestedValue) const ;
 
 //--------------------------------- Accessors
   public: inline bool isValid (void) const {
-    return Enumeration::invalid != mEnum ;
+    return Enumeration::invalid != mEnumerationValue ;
   }
 
   public: inline void drop (void) {
-    mEnum = Enumeration::invalid ;
+    mEnumerationValue = Enumeration::invalid ;
   }
 
   public: inline Enumeration enumValue (void) const {
-    return mEnum ;
+    return mEnumerationValue ;
   }
 
 //-- Start of type generic part
@@ -7806,20 +7776,6 @@ class GGS_methodQualifier final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_isIsBasic (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isIsBasicFinal (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isIsInherited (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isIsVirtual (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isIsVirtualAbstract (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isIsVirtualOverriding (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_isIsVirtualOverridingAbstract (LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
 

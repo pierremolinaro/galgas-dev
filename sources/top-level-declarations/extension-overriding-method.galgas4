@@ -159,7 +159,7 @@ override proc @overridingExtensionMethodAST.semanticAnalysis (
 //--- Self type
   let @unifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Check self type is a class
-  if not selfType.definition.typeKind.isClassType then
+  if not (selfType.definition.typeKind is classType) then
     error self.mOverridingExtensionMethodName: "cannot declare a extension proc: '@" + selfType.definition.typeName.string + "' is not a class"
   end
 //--- Find base type name

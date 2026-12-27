@@ -34,7 +34,7 @@ map @unifiedTypeMap {
   func unsolvedEntryList () -> [@lstring] {
     result = @()
     for (lkey, mElement) in self do
-      if mElement.mDefinition.isUnsolved then
+      if mElement.mDefinition is unsolved then
         result ++= lkey
       end
     end

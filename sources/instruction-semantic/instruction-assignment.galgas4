@@ -257,7 +257,7 @@ final class @selfPropertyAssignmentInstructionAST : @semanticInstructionAST {
       end
       let propertyMap = selfAvailable.type.definition.propertyMap
       propertyMap.searchKey (self.mTargetSelfPropertyName, ?*, ?let isConstant, ?var targetType)
-      if isConstant & not selfAvailable.selfMutability.isInitializer then
+      if isConstant & not (selfAvailable.selfMutability is initializer) then
         error self.mTargetSelfPropertyName : "a constant property cannot be modified"
       end
       let targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
@@ -383,7 +383,7 @@ class @assignmentInstructionForGeneration : @semanticInstructionForGeneration {
     case none :
       ioGeneratedCode += self.mTargetCppName + " = " + sourceVar + " ;\n"
     case property (propertyName) :
-      if self.mReceiverType.definition.typeKind.isClassType then
+      if self.mReceiverType.definition.typeKind is classType then
         ioGeneratedCode += self.mTargetCppName + ".setProperty_"
         ioGeneratedCode += propertyName.identifierRepresentation
         ioGeneratedCode += " (" + sourceVar + ") ;\n"
